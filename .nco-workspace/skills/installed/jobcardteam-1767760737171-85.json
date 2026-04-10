@@ -1,0 +1,14 @@
+{
+  "id": "jobcardteam-1767760737171-85",
+  "name": "JobCardTeam",
+  "type": "component",
+  "category": "UI Component",
+  "html": "<div class=\"job-card-team\" style=\"touch-action: pan-y;\"><div style=\"touch-action: pan-y;\">Graphic designer</div></div>",
+  "css": "div.job-card-team { touch-action: pan-y; }\n\ndiv { touch-action: pan-y; }",
+  "source": "https://kitpro-audrey.webflow.io",
+  "sourceFile": "index.html",
+  "taskId": "dl-1767760355323-po9gab6",
+  "reusabilityScore": 65,
+  "extractedAt": "2026-01-07T04:38:57.171Z",
+  "version": "1.0.0"
+}

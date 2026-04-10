@@ -1,0 +1,14 @@
+{
+  "id": "ctavideowrap-1767760735537-39",
+  "name": "CtaVideoWrap",
+  "type": "component",
+  "category": "UI Component",
+  "html": "<div class=\"cta-video-wrap\"><div data-poster-url=\"../images/68f23d0b14d2158ab1fa8dea_14471915_3840_2160_30fps_(1)-poster-00001.jpg\" data-video-urls=\"../media/68f23d0b14d2158ab1fa8dea_14471915_3840_2160_30fps_(1)-transcode.mp4,../media/68f23d0b14d2158ab1fa8dea_14471915_3840_2160_30fps_(1)-transcode.webm\" data-autoplay=\"true\" data-loop=\"true\" data-wf-ignore=\"true\" class=\"background-video w-background-video w-background-video-atom\"><video id=\"80d35003-1e2a-41ba-2a76-4551850c9ef3-video\" autoplay=\"\" loop=\"\" style=\"background-image:url(&quot;../images/68f23d0b14d2158ab1fa8dea_14471915_3840_2160_30fps_(1)-poster-00001.jpg&quot;)\" muted=\"\" playsinline=\"\" data-wf-ignore=\"true\" data-object-fit=\"cover\"><source src=\"../media/68f23d0b14d2158ab1fa8dea_14471915_3840_2160_30fps_(1)-transcode.mp4\" data-wf-ignore=\"true\"><source src=\"../media/68f23d0b14d2158ab1fa8dea_14471915_3840_2160_30fps_(1)-transcode.webm\" data-wf-ignore=\"true\"></video></div><div class=\"video-overlay\"></div></div>",
+  "css": "#80d35003-1e2a-41ba-2a76-4551850c9ef3-video { background-image:url(\"../images/68f23d0b14d2158ab1fa8dea_14471915_3840_2160_30fps_(1)-poster-00001.jpg\") }",
+  "source": "https://unusually.webflow.io",
+  "sourceFile": "about/index.html",
+  "taskId": "dl-1767760355312-xv1atzk",
+  "reusabilityScore": 90,
+  "extractedAt": "2026-01-07T04:38:55.537Z",
+  "version": "1.0.0"
+}

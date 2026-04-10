@@ -1,0 +1,14 @@
+{
+  "id": "accordiontitle-1767760735881-158",
+  "name": "AccordionTitle",
+  "type": "component",
+  "category": "UI Component",
+  "html": "<h2 class=\"accordion-title\" style=\"transform: translate3d(0rem, 0px, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d;\"><span class=\"faq-number\">(05)</span> / How can we start working?</h2>",
+  "css": "h2.accordion-title { transform: translate3d(0rem, 0px, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d; }",
+  "source": "https://unusually.webflow.io",
+  "sourceFile": "contact/index.html",
+  "taskId": "dl-1767760355312-xv1atzk",
+  "reusabilityScore": 60,
+  "extractedAt": "2026-01-07T04:38:55.881Z",
+  "version": "1.0.0"
+}

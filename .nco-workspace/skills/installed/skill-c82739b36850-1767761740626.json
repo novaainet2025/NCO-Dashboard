@@ -1,0 +1,24 @@
+{
+  "id": "skill-c82739b36850-1767761740626",
+  "name": "WCommerceCommercecartcloselink",
+  "type": "skill",
+  "category": "button",
+  "tags": [
+    "component"
+  ],
+  "html": "<a class=\"w-commerce-commercecartcloselink cart-close-button w-inline-block\" role=\"button\" aria-label=\"Close cart\" data-node-type=\"commerce-cart-close-link\"><img loading=\"lazy\" src=\"../images/68b8808d6147a903cb35c5f1_Close_Icon.svg\" alt=\"Times\" class=\"cart-close-button-icon\"></a>",
+  "css": ".w-commerce-commercecartcloselink {\n  width: 16px;\n    height: 16px;\n}\n\n.cart-close-button {\n  cursor: pointer;\n    flex-flow: column;\n    justify-content: center;\n    align-items: center;\n    width: 20px;\n    height: 20px;\n    display: flex;\n}\n\n.w-inline-block {\n  max-width: 100%;\n    display: inline-block;\n}\n\n.cart-close-button-icon {\n  width: 20px;\n}",
+  "reusabilityScore": 97,
+  "sourceUrl": "https://ritovex.webflow.io/401/index.html",
+  "fingerprint": {
+    "contentHash": "99a3ae39432e61a8",
+    "structureHash": "77dcef9deb7acfee",
+    "combined": "218a4247bee25e9aa81a160a"
+  },
+  "metadata": {
+    "extractedAt": "2026-01-07T04:55:40.626Z",
+    "extractorType": "skill",
+    "version": "1.0.0",
+    "registeredAt": "2026-01-07T04:55:41.371Z"
+  }
+}

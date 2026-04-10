@@ -1,0 +1,14 @@
+{
+  "id": "buttonaction-1767760736975-8",
+  "name": "ButtonAction",
+  "type": "component",
+  "category": "UI Component",
+  "html": "<div data-w-id=\"4694869a-23d6-293d-e800-8630a28fc140\" style=\"transform: translate3d(0px, 0px, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); opacity: 1; transform-style: preserve-3d;\" class=\"button-action\"><div class=\"text-button\"><div class=\"inner-text-button\">Contact us</div><div data-w-id=\"4694869a-23d6-293d-e800-8630a28fc144\" class=\"inner-text-button absolute\" style=\"transform: translate3d(0px, 100%, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d;\">Contact us</div></div><div class=\"wrapper-icon-hero\"><div data-w-id=\"4694869a-23d6-293d-e800-8630a28fc147\" class=\"icon-hero first\" style=\"transform: translate3d(0vw, 0vw, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d;\">arrow_outward</div><div data-w-id=\"4694869a-23d6-293d-e800-8630a28fc149\" class=\"icon-hero second\" style=\"transform: translate3d(-2vw, 2vw, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d;\">arrow_outward</div></div></div>",
+  "css": "div.button-action { transform: translate3d(0px, 0px, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); opacity: 1; transform-style: preserve-3d; }\n\ndiv.inner-text-button.absolute { transform: translate3d(0px, 100%, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d; }\n\ndiv.icon-hero.first { transform: translate3d(0vw, 0vw, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d; }\n\ndiv.icon-hero.second { transform: translate3d(-2vw, 2vw, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d; }",
+  "source": "https://kitpro-audrey.webflow.io",
+  "sourceFile": "index.html",
+  "taskId": "dl-1767760355323-po9gab6",
+  "reusabilityScore": 97,
+  "extractedAt": "2026-01-07T04:38:56.975Z",
+  "version": "1.0.0"
+}

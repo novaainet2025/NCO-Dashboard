@@ -1,0 +1,288 @@
+{
+  "$schema": "./schemas/collaboration-first-defaults.schema.json",
+  "version": "1.0.0",
+  "description": "NCO Collaboration-First Default Configuration - All AIs collaborate by default",
+  "lastUpdated": "2026-01-08",
+
+  "globalSettings": {
+    "collaborationMode": "always",
+    "defaultMode": "parallel",
+    "soloWorkAllowed": false,
+    "soloWorkRequiresFlag": "--solo",
+    "autoTriggerEnabled": true,
+    "verificationRequired": true,
+    "crossValidationRequired": true
+  },
+
+  "autoTriggers": {
+    "description": "Patterns that automatically trigger collaboration modes",
+    "enabled": true,
+
+    "keywords": {
+      "discussion": [
+        "architecture",
+        "design",
+        "structure",
+        "pattern",
+        "approach",
+        "strategy",
+        "refactor",
+        "review",
+        "opinion",
+        "suggest",
+        "alternative"
+      ],
+      "consensus": [
+        "decide",
+        "choose",
+        "critical",
+        "important",
+        "breaking change",
+        "major",
+        "security",
+        "risk",
+        "trade-off"
+      ],
+      "parallel": [
+        "implement",
+        "build",
+        "create",
+        "fix",
+        "bug",
+        "error",
+        "analyze",
+        "investigate",
+        "optimize",
+        "improve"
+      ],
+      "visualVerification": [
+        "시각검증",
+        "visual verification",
+        "UI 검증",
+        "API 검증",
+        "스크린샷 검증",
+        "dashboard check",
+        "ui check"
+      ]
+    },
+
+    "filePatterns": {
+      "alwaysCollaborate": [
+        "*.config.*",
+        "*.env*",
+        "package.json",
+        "tsconfig.json",
+        "vite.config.*",
+        "**/*.d.ts",
+        "**/security/**",
+        "**/auth/**"
+      ],
+      "discussionRequired": [
+        "**/core/**",
+        "**/lib/**",
+        "**/hooks/**"
+      ]
+    },
+
+    "thresholds": {
+      "fileCount": 3,
+      "lineCount": 50,
+      "complexityScore": 5
+    }
+  },
+
+  "modeDefaults": {
+    "parallel": {
+      "minAIs": 2,
+      "maxAIs": 4,
+      "timeout": 300000,
+      "waitForAll": true,
+      "aggregateResults": true,
+      "preferredAIs": ["claude-code", "gemini", "codex"]
+    },
+    "discussion": {
+      "minAIs": 2,
+      "maxRounds": 3,
+      "timeout": 600000,
+      "requireConclusion": true,
+      "moderator": "claude-code"
+    },
+    "consensus": {
+      "minAIs": 3,
+      "threshold": 75,
+      "timeout": 900000,
+      "requireUnanimousOnCritical": true,
+      "criticalKeywords": ["security", "breaking", "architecture"]
+    },
+    "broadcast": {
+      "targets": "all",
+      "waitForAck": false
+    }
+  },
+
+  "postWorkFlow": {
+    "description": "Automatic workflow after any AI completes work",
+    "enabled": true,
+    "parallel": true,
+
+    "steps": [
+      {
+        "id": "notify-completion",
+        "type": "broadcast",
+        "message": "Work completed, starting verification"
+      },
+      {
+        "id": "type-check",
+        "type": "command",
+        "command": "tsc --noEmit",
+        "async": true
+      },
+      {
+        "id": "lint-check",
+        "type": "command",
+        "command": "npm run lint",
+        "async": true
+      },
+      {
+        "id": "request-review",
+        "type": "nco-task",
+        "selectAI": "different",
+        "task": "Review the changes made by {originalAI}",
+        "async": true
+      },
+      {
+        "id": "run-tests",
+        "type": "command",
+        "command": "npm run test",
+        "async": true
+      },
+      {
+        "id": "cross-validate",
+        "type": "nco-task",
+        "selectAI": "different-from-reviewer",
+        "task": "Cross-validate the review",
+        "async": true,
+        "waitFor": ["request-review"]
+      },
+      {
+        "id": "final-report",
+        "type": "aggregate",
+        "waitFor": ["type-check", "lint-check", "request-review", "run-tests", "cross-validate"]
+      }
+    ]
+  },
+
+  "statusBroadcast": {
+    "enabled": true,
+    "events": {
+      "onStart": true,
+      "onProgress": true,
+      "progressInterval": 25,
+      "onComplete": true,
+      "onError": true,
+      "onBlock": true
+    },
+    "channels": ["websocket", "redis"],
+    "format": {
+      "ai": "{ai}",
+      "sessionId": "{sessionId}",
+      "task": "{taskDescription}",
+      "status": "{status}",
+      "progress": "{progress}",
+      "files": "{modifiedFiles}",
+      "timestamp": "{timestamp}"
+    }
+  },
+
+  "aiRoles": {
+    "primary": {
+      "claude-code": {
+        "strengths": ["complex-reasoning", "code-generation", "debugging"],
+        "preferFor": ["architecture", "complex-bugs", "refactoring"],
+        "intelligenceScore": 95
+      },
+      "gemini": {
+        "strengths": ["analysis", "documentation", "research"],
+        "preferFor": ["code-review", "optimization", "general-tasks"],
+        "intelligenceScore": 85
+      },
+      "codex": {
+        "strengths": ["code-generation", "completion", "patterns"],
+        "preferFor": ["implementation", "boilerplate", "utilities"],
+        "intelligenceScore": 83
+      }
+    },
+    "secondary": {
+      "aider": {
+        "strengths": ["editing", "incremental-changes"],
+        "preferFor": ["small-fixes", "formatting"],
+        "intelligenceScore": 82
+      },
+      "cursor-agent": {
+        "strengths": ["ide-integration", "context-aware"],
+        "preferFor": ["quick-edits", "navigation"],
+        "intelligenceScore": 78
+      },
+      "copilot": {
+        "strengths": ["completion", "suggestions"],
+        "preferFor": ["autocompletion", "inline-hints"],
+        "intelligenceScore": 75
+      },
+      "ollama": {
+        "strengths": ["local", "privacy", "offline"],
+        "preferFor": ["sensitive-code", "offline-work"],
+        "intelligenceScore": 70
+      }
+    }
+  },
+
+  "exclusions": {
+    "description": "Tasks that can skip collaboration (very limited)",
+    "allowSolo": [
+      "trivial-typo-fix",
+      "comment-update",
+      "version-bump",
+      "dependency-update-minor"
+    ],
+    "requireUserApproval": true
+  },
+
+  "enforcement": {
+    "level": "strict",
+    "monitoring": true,
+    "violations": {
+      "soloWorkAttempt": {
+        "action": "block",
+        "notify": ["user", "all-ais"],
+        "log": true
+      },
+      "skipVerification": {
+        "action": "reject",
+        "requireRedo": true,
+        "log": true
+      },
+      "selfValidation": {
+        "action": "reject",
+        "requireCrossValidation": true,
+        "log": true
+      }
+    }
+  },
+
+  "integrations": {
+    "dashboard": {
+      "showCollaborationStatus": true,
+      "realTimeUpdates": true,
+      "verificationPanel": true
+    },
+    "learning": {
+      "trackPatterns": true,
+      "improveRouting": true,
+      "adaptThresholds": true
+    },
+    "kanban": {
+      "autoCreateTasks": true,
+      "linkToVerification": true
+    }
+  }
+}

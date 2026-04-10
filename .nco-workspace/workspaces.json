@@ -1,0 +1,49 @@
+{
+  "version": "1.0",
+  "updatedAt": "2026-01-02T12:54:30.234Z",
+  "workspaces": [
+    {
+      "id": "nco-dashboard",
+      "name": "NCO-Dashboard",
+      "path": "/mnt/d/NCO-Dashboard",
+      "description": "NCO Dashboard - Main Project",
+      "createdAt": "2025-12-16T00:00:00.000Z",
+      "updatedAt": "2025-12-16T04:30:00.000Z"
+    },
+    {
+      "id": "nova-web",
+      "name": "nova-web",
+      "path": "/mnt/d/nova-web",
+      "description": "Auto-registered workspace from /mnt/d/nova-web",
+      "createdAt": "2025-12-16T03:32:39.000Z",
+      "updatedAt": "2025-12-16T04:30:00.000Z"
+    },
+    {
+      "id": "test-global-nco",
+      "name": "test-global-nco",
+      "path": "/tmp/test-global-nco",
+      "description": "Auto-registered workspace from /tmp/test-global-nco",
+      "createdAt": "2025-12-16T04:31:17.692Z",
+      "updatedAt": "2025-12-16T04:31:17.692Z",
+      "settings": {}
+    },
+    {
+      "id": "test-global",
+      "name": "test-global",
+      "path": "/tmp/test-global",
+      "description": "Auto-registered workspace from /tmp/test-global",
+      "createdAt": "2025-12-17T17:23:10.460Z",
+      "updatedAt": "2025-12-17T17:23:10.460Z",
+      "settings": {}
+    },
+    {
+      "id": "computer-use",
+      "name": "Computer-Use",
+      "path": "/mnt/d/Computer-Use",
+      "description": "Auto-registered workspace from /mnt/d/Computer-Use",
+      "createdAt": "2026-01-02T12:54:30.234Z",
+      "updatedAt": "2026-01-02T12:54:30.234Z",
+      "settings": {}
+    }
+  ]
+}

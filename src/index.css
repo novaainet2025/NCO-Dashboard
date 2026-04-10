@@ -1,0 +1,472 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================
+   NCO Dashboard - Unified Theme System v5.0
+   ============================================ */
+
+@layer base {
+  /* Light Theme Variables */
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 222.2 84% 4.9%;
+    --card: 0 0% 100%;
+    --card-foreground: 222.2 84% 4.9%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222.2 84% 4.9%;
+    --primary: 222.2 47.4% 11.2%;
+    --primary-foreground: 210 40% 98%;
+    --secondary: 210 40% 96.1%;
+    --secondary-foreground: 222.2 47.4% 11.2%;
+    --muted: 210 40% 96.1%;
+    --muted-foreground: 215.4 16.3% 46.9%;
+    --accent: 210 40% 96.1%;
+    --accent-foreground: 222.2 47.4% 11.2%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 214.3 31.8% 91.4%;
+    --input: 214.3 31.8% 91.4%;
+    --ring: 222.2 84% 4.9%;
+    --radius: 0.5rem;
+
+    /* Custom NCO Variables */
+    --sidebar-width: 288px;
+    --sidebar-collapsed-width: 64px;
+    --header-height: 56px;
+    --scrollbar-width: 8px;
+    --scrollbar-track: hsl(var(--muted));
+    --scrollbar-thumb: hsl(var(--muted-foreground) / 0.3);
+    --scrollbar-thumb-hover: hsl(var(--muted-foreground) / 0.5);
+    --resize-handle: hsl(var(--border));
+    --resize-handle-hover: hsl(var(--primary));
+  }
+
+  /* Dark Theme Variables */
+  .dark {
+    --background: 224 71% 4%;
+    --foreground: 213 31% 91%;
+    --card: 224 71% 6%;
+    --card-foreground: 213 31% 91%;
+    --popover: 224 71% 6%;
+    --popover-foreground: 213 31% 91%;
+    --primary: 210 40% 98%;
+    --primary-foreground: 222.2 47.4% 11.2%;
+    --secondary: 222.2 47.4% 11.2%;
+    --secondary-foreground: 210 40% 98%;
+    --muted: 223 47% 11%;
+    --muted-foreground: 215.4 16.3% 56.9%;
+    --accent: 216 34% 17%;
+    --accent-foreground: 210 40% 98%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 216 34% 17%;
+    --input: 216 34% 17%;
+    --ring: 212.7 26.8% 83.9%;
+
+    /* Dark Theme Scrollbar */
+    --scrollbar-track: hsl(223 47% 11%);
+    --scrollbar-thumb: hsl(215.4 16.3% 36.9%);
+    --scrollbar-thumb-hover: hsl(215.4 16.3% 46.9%);
+    --resize-handle: hsl(216 34% 22%);
+    --resize-handle-hover: hsl(210 40% 60%);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+
+  /* Prevent text selection during resize */
+  .resizing * {
+    user-select: none !important;
+    cursor: col-resize !important;
+  }
+}
+
+/* ============================================
+   Unified Scrollbar Styles
+   ============================================ */
+@layer utilities {
+  /* Custom Scrollbar - Webkit browsers */
+  ::-webkit-scrollbar {
+    width: var(--scrollbar-width);
+    height: var(--scrollbar-width);
+  }
+
+  ::-webkit-scrollbar-track {
+    background: var(--scrollbar-track);
+    border-radius: calc(var(--scrollbar-width) / 2);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: var(--scrollbar-thumb);
+    border-radius: calc(var(--scrollbar-width) / 2);
+    border: 2px solid transparent;
+    background-clip: padding-box;
+    transition: background 0.2s ease;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--scrollbar-thumb-hover);
+    border: 2px solid transparent;
+    background-clip: padding-box;
+  }
+
+  ::-webkit-scrollbar-corner {
+    background: var(--scrollbar-track);
+  }
+
+  /* Stable scroll container - prevents browser scroll anchoring conflicts */
+  .scroll-stable {
+    overflow-anchor: none;
+  }
+
+  /* Firefox Scrollbar */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+  }
+
+  /* Thin Scrollbar Variant */
+  .scrollbar-thin::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  .scrollbar-thin {
+    scrollbar-width: thin;
+  }
+
+  /* Hidden Scrollbar (but still scrollable) */
+  .scrollbar-hidden::-webkit-scrollbar {
+    display: none;
+  }
+
+  .scrollbar-hidden {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  /* Scrollbar on Hover Only */
+  .scrollbar-on-hover::-webkit-scrollbar-thumb {
+    background: transparent;
+  }
+
+  .scrollbar-on-hover:hover::-webkit-scrollbar-thumb {
+    background: var(--scrollbar-thumb);
+  }
+}
+
+/* ============================================
+   Resize Handle Styles
+   ============================================ */
+@layer utilities {
+  .resize-handle {
+    @apply absolute top-0 bottom-0 cursor-col-resize z-50;
+    width: 4px;
+    background: transparent;
+    transition: background 0.15s ease;
+  }
+
+  .resize-handle:hover,
+  .resize-handle.active {
+    background: var(--resize-handle-hover);
+  }
+
+  .resize-handle-left {
+    left: 0;
+    transform: translateX(-50%);
+  }
+
+  .resize-handle-right {
+    right: 0;
+    transform: translateX(50%);
+  }
+
+  /* Visual indicator line */
+  .resize-handle::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 2px;
+    height: 32px;
+    background: var(--resize-handle);
+    border-radius: 1px;
+    opacity: 0;
+    transition: opacity 0.15s ease;
+  }
+
+  .resize-handle:hover::before,
+  .resize-handle.active::before {
+    opacity: 1;
+    background: var(--resize-handle-hover);
+  }
+}
+
+/* ============================================
+   Panel & Sidebar Base Styles
+   ============================================ */
+@layer components {
+  .nco-panel {
+    @apply bg-card border-border transition-all duration-200;
+    will-change: width;
+  }
+
+  .nco-sidebar {
+    @apply fixed top-0 h-full bg-card border-r shadow-lg flex flex-col z-40;
+    transition: width 0.2s ease-out;
+  }
+
+  .nco-sidebar-right {
+    @apply fixed top-0 right-0 h-full bg-card border-l shadow-lg flex flex-col z-40;
+    transition: width 0.2s ease-out, right 0.2s ease-out;
+  }
+
+  .nco-header {
+    @apply sticky top-0 z-50 border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60;
+    height: var(--header-height);
+  }
+}
+
+/* ============================================
+   Animation Utilities
+   ============================================ */
+@layer utilities {
+  @keyframes shimmer {
+    0% {
+      transform: translateX(-100%);
+    }
+    100% {
+      transform: translateX(100%);
+    }
+  }
+
+  .animate-shimmer {
+    animation: shimmer 2s infinite;
+  }
+
+  @keyframes pulse-soft {
+    0%, 100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0.7;
+    }
+  }
+
+  .animate-pulse-soft {
+    animation: pulse-soft 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+
+  @keyframes slide-in-right {
+    from {
+      transform: translateX(100%);
+      opacity: 0;
+    }
+    to {
+      transform: translateX(0);
+      opacity: 1;
+    }
+  }
+
+  .animate-slide-in-right {
+    animation: slide-in-right 0.2s ease-out;
+  }
+
+  @keyframes slide-in-left {
+    from {
+      transform: translateX(-100%);
+      opacity: 0;
+    }
+    to {
+      transform: translateX(0);
+      opacity: 1;
+    }
+  }
+
+  .animate-slide-in-left {
+    animation: slide-in-left 0.2s ease-out;
+  }
+}
+
+/* ============================================
+   Focus & Accessibility
+   ============================================ */
+@layer base {
+  /* Consistent focus ring */
+  *:focus-visible {
+    @apply outline-none ring-2 ring-ring ring-offset-2 ring-offset-background;
+  }
+
+  /* Remove focus ring for mouse users */
+  *:focus:not(:focus-visible) {
+    @apply outline-none ring-0;
+  }
+}
+
+/* ============================================
+   Form Element Consistency
+   ============================================ */
+@layer components {
+  .nco-input {
+    @apply w-full px-3 py-2 bg-background border border-input rounded-md text-sm;
+    @apply focus:outline-none focus:ring-2 focus:ring-ring focus:border-transparent;
+    @apply placeholder:text-muted-foreground;
+    @apply disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  .nco-select {
+    @apply appearance-none px-3 py-2 pr-8 bg-background border border-input rounded-md text-sm cursor-pointer;
+    @apply focus:outline-none focus:ring-2 focus:ring-ring focus:border-transparent;
+    @apply disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  .nco-button {
+    @apply inline-flex items-center justify-center gap-2 px-4 py-2 rounded-md text-sm font-medium;
+    @apply transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring;
+    @apply disabled:pointer-events-none disabled:opacity-50;
+  }
+
+  .nco-button-primary {
+    @apply nco-button bg-primary text-primary-foreground hover:bg-primary/90;
+  }
+
+  .nco-button-secondary {
+    @apply nco-button bg-secondary text-secondary-foreground hover:bg-secondary/80;
+  }
+
+  .nco-button-ghost {
+    @apply nco-button hover:bg-accent hover:text-accent-foreground;
+  }
+
+  .nco-button-destructive {
+    @apply nco-button bg-destructive text-destructive-foreground hover:bg-destructive/90;
+  }
+}
+
+/* ============================================
+   Card & Container Consistency
+   ============================================ */
+@layer components {
+  .nco-card {
+    @apply bg-card text-card-foreground border border-border rounded-lg shadow-sm;
+  }
+
+  .nco-card-header {
+    @apply flex items-center justify-between p-4 border-b border-border;
+  }
+
+  .nco-card-content {
+    @apply p-4;
+  }
+
+  .nco-card-footer {
+    @apply flex items-center p-4 border-t border-border;
+  }
+}
+
+/* ============================================
+   Badge & Status Indicator
+   ============================================ */
+@layer components {
+  .nco-badge {
+    @apply inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium;
+  }
+
+  .nco-badge-success {
+    @apply nco-badge bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400;
+  }
+
+  .nco-badge-warning {
+    @apply nco-badge bg-yellow-100 text-yellow-700 dark:bg-yellow-900/30 dark:text-yellow-400;
+  }
+
+  .nco-badge-error {
+    @apply nco-badge bg-red-100 text-red-700 dark:bg-red-900/30 dark:text-red-400;
+  }
+
+  .nco-badge-info {
+    @apply nco-badge bg-blue-100 text-blue-700 dark:bg-blue-900/30 dark:text-blue-400;
+  }
+
+  .nco-status-dot {
+    @apply w-2 h-2 rounded-full;
+  }
+
+  .nco-status-online {
+    @apply nco-status-dot bg-green-500;
+  }
+
+  .nco-status-offline {
+    @apply nco-status-dot bg-gray-400;
+  }
+
+  .nco-status-warning {
+    @apply nco-status-dot bg-yellow-500;
+  }
+
+  .nco-status-error {
+    @apply nco-status-dot bg-red-500;
+  }
+}
+
+/* ============================================
+   Dev Tools Button Group Positioning
+   - Horizontal layout (left-right) with 12px gap
+   - 48px minimum touch targets
+   - Proper z-index ordering
+   - Safe-area support for mobile
+   ============================================ */
+@layer utilities {
+  /* TanStack Query DevTools button - rightmost position */
+  .tsqd-open-btn-container {
+    bottom: 16px !important;
+    right: 16px !important;
+    left: auto !important;
+    z-index: 49 !important;
+    /* Safe-area support for mobile devices */
+    padding-bottom: env(safe-area-inset-bottom, 0px) !important;
+  }
+
+  /* Ensure DevTools button has minimum touch target */
+  .tsqd-open-btn-container button {
+    min-width: 48px !important;
+    min-height: 48px !important;
+  }
+
+  /* DevTools panel positioning adjustment */
+  .tsqd-main-panel {
+    z-index: 99999 !important;
+  }
+}
+
+/* ★ React Resizable Panels Styles (Added for fix) */
+[data-panel-group] {
+  display: flex;
+  height: 100%;
+  width: 100%;
+}
+
+[data-panel] {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+[data-resize-handle] {
+  position: relative;
+  outline: none;
+}

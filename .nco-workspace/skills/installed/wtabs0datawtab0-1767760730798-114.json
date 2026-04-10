@@ -1,0 +1,14 @@
+{
+  "id": "wtabs0datawtab0-1767760730798-114",
+  "name": "WTabs0DataWTab0",
+  "type": "component",
+  "category": "UI Component",
+  "html": "<a data-w-tab=\"Tab 1\" class=\"about-v2-our_mission-tab_link is_with-title w-inline-block w-tab-link\" tabindex=\"-1\" id=\"w-tabs-0-data-w-tab-0\" href=\"#w-tabs-0-data-w-pane-0\" role=\"tab\" aria-controls=\"w-tabs-0-data-w-pane-0\" aria-selected=\"false\"><div class=\"max-width _410\"><h2>Oxbridge mission and vision.</h2></div><div class=\"wrap-of-tab-text\"><div class=\"tab-text\">Our Story</div></div></a>",
+  "css": "",
+  "source": "https://oxbridge-template.webflow.io",
+  "sourceFile": "about-v2/index.html",
+  "taskId": "dl-1767760355011-0kunbb2",
+  "reusabilityScore": 92,
+  "extractedAt": "2026-01-07T04:38:50.798Z",
+  "version": "1.0.0"
+}

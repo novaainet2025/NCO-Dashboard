@@ -1,0 +1,14 @@
+{
+  "id": "feedbackcard-1767760733098-65",
+  "name": "FeedbackCard",
+  "type": "component",
+  "category": "UI Component",
+  "html": "<div class=\"feedback-card\" aria-hidden=\"true\"><img loading=\"lazy\" src=\"images/68f14f1b78168e138d68bdbb_”_1.svg\" alt=\"\" aria-hidden=\"true\"><p class=\"feedback-text\" aria-hidden=\"true\">It's good, but not perfect. We found the battery life on the VRTX Ultra a bit shorter than expected, and charging times are longer than advertised. The build quality.</p><div class=\"feedback-names\" aria-hidden=\"true\"><img loading=\"lazy\" src=\"images/6900c3a7a4a241956e1e8974_Testimonial_Author_02.webp\" alt=\"\" class=\"testimonial-author-image\" aria-hidden=\"true\"><div class=\"feedback-author\" aria-hidden=\"true\"><div class=\"semi-bold\" aria-hidden=\"true\">Robert Chen</div><div class=\"text-sm\" aria-hidden=\"true\">Software Developer</div></div></div></div>",
+  "css": "",
+  "source": "https://vrtxs.webflow.io",
+  "sourceFile": "index.html",
+  "taskId": "dl-1767760355079-nl3wmx9",
+  "reusabilityScore": 90,
+  "extractedAt": "2026-01-07T04:38:53.098Z",
+  "version": "1.0.0"
+}

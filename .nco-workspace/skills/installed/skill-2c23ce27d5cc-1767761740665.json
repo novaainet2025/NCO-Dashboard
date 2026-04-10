@@ -1,0 +1,24 @@
+{
+  "id": "skill-2c23ce27d5cc-1767761740665",
+  "name": "InstructionsCardText",
+  "type": "skill",
+  "category": "navigation",
+  "tags": [
+    "component"
+  ],
+  "html": "<p class=\"instructions-card-text\">Once you've uploaded a font from Site Settings, navigate to the Variables panel, then choose the font family you uploaded.</p>",
+  "css": ".instructions-card-text {\n  color: var(--_colors-plates---gray);\n}",
+  "reusabilityScore": 85,
+  "sourceUrl": "https://ritovex.webflow.io/utility-pages/instructions/index.html",
+  "fingerprint": {
+    "contentHash": "70c825fc71bc17b7",
+    "structureHash": "f0d85fd54ce78eca",
+    "combined": "1ff6b0e2c7e59021d023b309"
+  },
+  "metadata": {
+    "extractedAt": "2026-01-07T04:55:40.665Z",
+    "extractorType": "skill",
+    "version": "1.0.0",
+    "registeredAt": "2026-01-07T04:55:45.219Z"
+  }
+}

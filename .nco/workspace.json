@@ -1,0 +1,23 @@
+{
+  "workspace_id": "nco-dashboard",
+  "workspace_name": "NCO-Dashboard",
+  "workspace_path": "/mnt/d/NCO-Dashboard",
+  "nco_engine": {
+    "api_url": "http://localhost:6200",
+    "ws_url": "ws://localhost:6201"
+  },
+  "providers": [
+    "gemini",
+    "gemini-api",
+    "ollama",
+    "copilot",
+    "codex",
+    "claude-code",
+    "cursor-agent",
+    "aider",
+    "opencode"
+  ],
+  "created_at": "2025-11-27T21:30:00+09:00",
+  "updated_at": "2026-01-10T20:26:00+09:00",
+  "version": "3.0.0"
+}

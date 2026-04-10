@@ -1,0 +1,844 @@
+[
+  {
+    "id": "workflow-mizg4bnu-frth1k",
+    "findingId": "scan-1765336480871-bz9dm3j",
+    "finding": {
+      "id": "scan-1765336480871-bz9dm3j",
+      "checkId": "sql-injection",
+      "title": "SQL Injection",
+      "description": "SQL Injection 취약점: 사용자 입력이 SQL 쿼리에 직접 삽입됨",
+      "severity": "critical",
+      "category": "web-security",
+      "status": "fixing",
+      "location": "src/lib/issue-auto-fixer.ts:414",
+      "evidence": "affectedCode: 'const query = `SELECT * FROM users WHERE id = ${userId}`;',",
+      "detectedAt": 1765336480871,
+      "autoFixAvailable": true,
+      "fix": "Use parameterized queries or prepared statements",
+      "cveId": "CWE-89",
+      "fixAttempts": 1,
+      "lastFixAttempt": 1765337084730,
+      "recommendation": "## 수정 제안 (Claude)\n\n### 수정 코드\n```typescript\n// 이전 코드 (취약)\nconst query = `SELECT * FROM users WHERE id = ${userId}`;\n\n// 수정된 코드 (안전)\nconst query = 'SELECT * FROM users WHERE id = ?';\nconst result = await db.query(query, [userId]);\n```\n\n### 설명\n파라미터화된 쿼리를 사용하여 SQL Injection을 방지합니다.\n\n### 부작용\n없음 - 기존 기능과 완전 호환됩니다.\n\n### 테스트 케이스\n- 정상 입력: userId = 123 ✓\n- 악의적 입력: userId = \"1; DROP TABLE users;\" ✓ (차단됨)"
+    },
+    "status": "completed",
+    "stages": [
+      {
+        "id": "backup",
+        "name": "Git Backup",
+        "type": "backup",
+        "status": "completed",
+        "output": "Git backup created for finding scan-1765336480871-bz9dm3j"
+      },
+      {
+        "id": "analysis",
+        "name": "AI Analysis",
+        "type": "analysis",
+        "status": "completed",
+        "output": "AI Analysis (Simulated - NCO Gateway Offline)"
+      },
+      {
+        "id": "fix",
+        "name": "Generate Fix",
+        "type": "fix",
+        "status": "completed",
+        "output": "## 수정 제안 (Claude)\n\n### 수정 코드\n```typescript\n// 이전 코드 (취약)\nconst query = `SELECT * FROM users WHERE id = ${userId}`;\n\n// 수정된 코드 (안전)\nconst query = 'SELECT * FROM users WHERE id = ?';\nconst result = await db.query(query, [userId]);\n```\n\n### 설명\n파라미터화된 쿼리를 사용하여 SQL Injection을 방지합니다.\n\n### 부작용\n없음 - 기존 기능과 완전 호환됩니다.\n\n### 테스트 케이스\n- 정상 입력: userId = 123 ✓\n- 악의적 입력: userId = \"1; DROP TABLE users;\" ✓ (차단됨)"
+      },
+      {
+        "id": "verify",
+        "name": "Verification",
+        "type": "verify",
+        "status": "completed",
+        "output": "Verification completed - Fix proposal ready for review"
+      }
+    ],
+    "currentStage": 0,
+    "startedAt": 1765337083914,
+    "executedBy": [
+      "claude-code (simulated)"
+    ],
+    "logs": [
+      {
+        "timestamp": 1765337083917,
+        "level": "info",
+        "message": "Starting security fix workflow for: SQL Injection"
+      },
+      {
+        "timestamp": 1765337084418,
+        "level": "success",
+        "message": "Git backup completed"
+      },
+      {
+        "timestamp": 1765337084418,
+        "level": "info",
+        "message": "Requesting AI analysis from NCO Gateway..."
+      },
+      {
+        "timestamp": 1765337084430,
+        "level": "success",
+        "message": "AI analysis completed by claude-code (simulated)",
+        "ai": "claude-code (simulated)"
+      },
+      {
+        "timestamp": 1765337084430,
+        "level": "info",
+        "message": "Generating fix proposal..."
+      },
+      {
+        "timestamp": 1765337084430,
+        "level": "success",
+        "message": "Fix proposal generated"
+      },
+      {
+        "timestamp": 1765337084430,
+        "level": "info",
+        "message": "Verifying fix..."
+      },
+      {
+        "timestamp": 1765337084730,
+        "level": "success",
+        "message": "Verification completed"
+      }
+    ],
+    "fixProposal": "## 수정 제안 (Claude)\n\n### 수정 코드\n```typescript\n// 이전 코드 (취약)\nconst query = `SELECT * FROM users WHERE id = ${userId}`;\n\n// 수정된 코드 (안전)\nconst query = 'SELECT * FROM users WHERE id = ?';\nconst result = await db.query(query, [userId]);\n```\n\n### 설명\n파라미터화된 쿼리를 사용하여 SQL Injection을 방지합니다.\n\n### 부작용\n없음 - 기존 기능과 완전 호환됩니다.\n\n### 테스트 케이스\n- 정상 입력: userId = 123 ✓\n- 악의적 입력: userId = \"1; DROP TABLE users;\" ✓ (차단됨)",
+    "completedAt": 1765337084730
+  },
+  {
+    "id": "workflow-mizt4ia5-ls50mx",
+    "findingId": "scan-1765336488053-uwfwsge",
+    "finding": {
+      "id": "scan-1765336488053-uwfwsge",
+      "checkId": "no-catch",
+      "title": "Missing Error Handling",
+      "description": "Promise 체인에 에러 핸들링 누락",
+      "severity": "medium",
+      "category": "configuration",
+      "status": "fixed",
+      "location": "src/App.tsx:63",
+      "evidence": "const UnifiedMarketplace = lazy(() => import('./pages/unified').then(m => ({ default: m.UnifiedMarketplace as any })));",
+      "detectedAt": 1765336488053,
+      "autoFixAvailable": true,
+      "fix": "Add .catch() or try-catch for error handling",
+      "cveId": "CWE-755",
+      "fixAttempts": 1,
+      "lastFixAttempt": 1765358928313,
+      "fixedBy": "gemini (simulated)",
+      "lastError": null,
+      "fixedAt": 1765358928313,
+      "recommendation": "## 수정 제안 (Gemini)\n\n### 수정 코드\n```typescript\n// 이전 코드 (취약)\nconst query = `SELECT * FROM users WHERE id = ${userId}`;\n\n// 수정된 코드 (안전)\nconst query = 'SELECT * FROM users WHERE id = ?';\nconst result = await db.query(query, [userId]);\n```\n\n### 설명\n파라미터화된 쿼리를 사용하여 SQL Injection을 방지합니다.\n\n### 부작용\n없음 - 기존 기능과 완전 호환됩니다.\n\n### 테스트 케이스\n- 정상 입력: userId = 123 ✓\n- 악의적 입력: userId = \"1; DROP TABLE users;\" ✓ (차단됨)"
+    },
+    "status": "completed",
+    "stages": [
+      {
+        "id": "backup",
+        "name": "Git Backup",
+        "type": "backup",
+        "status": "completed",
+        "output": "Git backup created for finding scan-1765336488053-uwfwsge"
+      },
+      {
+        "id": "analysis",
+        "name": "AI Analysis",
+        "type": "analysis",
+        "status": "completed",
+        "output": "AI Analysis (Simulated - NCO Gateway Offline)"
+      },
+      {
+        "id": "fix",
+        "name": "Generate Fix",
+        "type": "fix",
+        "status": "completed",
+        "output": "## 수정 제안 (Gemini)\n\n### 수정 코드\n```typescript\n// 이전 코드 (취약)\nconst query = `SELECT * FROM users WHERE id = ${userId}`;\n\n// 수정된 코드 (안전)\nconst query = 'SELECT * FROM users WHERE id = ?';\nconst result = await db.query(query, [userId]);\n```\n\n### 설명\n파라미터화된 쿼리를 사용하여 SQL Injection을 방지합니다.\n\n### 부작용\n없음 - 기존 기능과 완전 호환됩니다.\n\n### 테스트 케이스\n- 정상 입력: userId = 123 ✓\n- 악의적 입력: userId = \"1; DROP TABLE users;\" ✓ (차단됨)"
+      },
+      {
+        "id": "verify",
+        "name": "Verification",
+        "type": "verify",
+        "status": "completed",
+        "output": "Verification completed - Fix proposal ready for review"
+      }
+    ],
+    "currentStage": 0,
+    "startedAt": 1765358927501,
+    "executedBy": [
+      "gemini (simulated)"
+    ],
+    "logs": [
+      {
+        "timestamp": 1765358927504,
+        "level": "info",
+        "message": "Starting security fix workflow for: Missing Error Handling"
+      },
+      {
+        "timestamp": 1765358928005,
+        "level": "success",
+        "message": "Git backup completed"
+      },
+      {
+        "timestamp": 1765358928005,
+        "level": "info",
+        "message": "Requesting AI analysis from NCO Gateway..."
+      },
+      {
+        "timestamp": 1765358928012,
+        "level": "success",
+        "message": "AI analysis completed by gemini (simulated)",
+        "ai": "gemini (simulated)"
+      },
+      {
+        "timestamp": 1765358928012,
+        "level": "info",
+        "message": "Generating fix proposal..."
+      },
+      {
+        "timestamp": 1765358928012,
+        "level": "success",
+        "message": "Fix proposal generated"
+      },
+      {
+        "timestamp": 1765358928012,
+        "level": "info",
+        "message": "Verifying fix..."
+      },
+      {
+        "timestamp": 1765358928313,
+        "level": "success",
+        "message": "Verification completed"
+      }
+    ],
+    "fixProposal": "## 수정 제안 (Gemini)\n\n### 수정 코드\n```typescript\n// 이전 코드 (취약)\nconst query = `SELECT * FROM users WHERE id = ${userId}`;\n\n// 수정된 코드 (안전)\nconst query = 'SELECT * FROM users WHERE id = ?';\nconst result = await db.query(query, [userId]);\n```\n\n### 설명\n파라미터화된 쿼리를 사용하여 SQL Injection을 방지합니다.\n\n### 부작용\n없음 - 기존 기능과 완전 호환됩니다.\n\n### 테스트 케이스\n- 정상 입력: userId = 123 ✓\n- 악의적 입력: userId = \"1; DROP TABLE users;\" ✓ (차단됨)",
+    "completedAt": 1765358928313
+  },
+  {
+    "id": "workflow-mizzodsp-nxt7vs",
+    "findingId": "scan-1765336480871-bmsq9pc",
+    "finding": {
+      "id": "scan-1765336480871-bmsq9pc",
+      "checkId": "sql-injection",
+      "title": "SQL Injection",
+      "description": "SQL Injection 취약점: 사용자 입력이 SQL 쿼리에 직접 삽입됨",
+      "severity": "critical",
+      "category": "web-security",
+      "status": "fixed",
+      "location": "src/lib/issue-auto-fixer.ts:444",
+      "evidence": "const query = \\`SELECT * FROM users WHERE id = \\${userId}\\`;",
+      "detectedAt": 1765336480871,
+      "autoFixAvailable": true,
+      "fix": "Use parameterized queries or prepared statements",
+      "cveId": "CWE-89",
+      "fixAttempts": 2,
+      "lastFixAttempt": 1765369933315,
+      "fixedBy": "claude-code (simulated)",
+      "lastError": null,
+      "fixedAt": 1765369933315,
+      "recommendation": "## 수정 제안 (Claude)\n\n### 수정 코드\n```typescript\n// 이전 코드 (취약)\nconst query = `SELECT * FROM users WHERE id = ${userId}`;\n\n// 수정된 코드 (안전)\nconst query = 'SELECT * FROM users WHERE id = ?';\nconst result = await db.query(query, [userId]);\n```\n\n### 설명\n파라미터화된 쿼리를 사용하여 SQL Injection을 방지합니다.\n\n### 부작용\n없음 - 기존 기능과 완전 호환됩니다.\n\n### 테스트 케이스\n- 정상 입력: userId = 123 ✓\n- 악의적 입력: userId = \"1; DROP TABLE users;\" ✓ (차단됨)"
+    },
+    "status": "completed",
+    "stages": [
+      {
+        "id": "backup",
+        "name": "Git Backup",
+        "type": "backup",
+        "status": "completed",
+        "output": "Git backup created for finding scan-1765336480871-bmsq9pc"
+      },
+      {
+        "id": "analysis",
+        "name": "AI Analysis",
+        "type": "analysis",
+        "status": "completed",
+        "output": "AI Analysis (Simulated - NCO Gateway Offline)"
+      },
+      {
+        "id": "fix",
+        "name": "Generate Fix",
+        "type": "fix",
+        "status": "completed",
+        "output": "## 수정 제안 (Claude)\n\n### 수정 코드\n```typescript\n// 이전 코드 (취약)\nconst query = `SELECT * FROM users WHERE id = ${userId}`;\n\n// 수정된 코드 (안전)\nconst query = 'SELECT * FROM users WHERE id = ?';\nconst result = await db.query(query, [userId]);\n```\n\n### 설명\n파라미터화된 쿼리를 사용하여 SQL Injection을 방지합니다.\n\n### 부작용\n없음 - 기존 기능과 완전 호환됩니다.\n\n### 테스트 케이스\n- 정상 입력: userId = 123 ✓\n- 악의적 입력: userId = \"1; DROP TABLE users;\" ✓ (차단됨)"
+      },
+      {
+        "id": "verify",
+        "name": "Verification",
+        "type": "verify",
+        "status": "completed",
+        "output": "Verification completed - Fix proposal ready for review"
+      }
+    ],
+    "currentStage": 0,
+    "startedAt": 1765369932505,
+    "executedBy": [
+      "claude-code (simulated)"
+    ],
+    "logs": [
+      {
+        "timestamp": 1765369932508,
+        "level": "info",
+        "message": "Starting security fix workflow for: SQL Injection"
+      },
+      {
+        "timestamp": 1765369933009,
+        "level": "success",
+        "message": "Git backup completed"
+      },
+      {
+        "timestamp": 1765369933009,
+        "level": "info",
+        "message": "Requesting AI analysis from NCO Gateway..."
+      },
+      {
+        "timestamp": 1765369933015,
+        "level": "success",
+        "message": "AI analysis completed by claude-code (simulated)",
+        "ai": "claude-code (simulated)"
+      },
+      {
+        "timestamp": 1765369933015,
+        "level": "info",
+        "message": "Generating fix proposal..."
+      },
+      {
+        "timestamp": 1765369933015,
+        "level": "success",
+        "message": "Fix proposal generated"
+      },
+      {
+        "timestamp": 1765369933015,
+        "level": "info",
+        "message": "Verifying fix..."
+      },
+      {
+        "timestamp": 1765369933315,
+        "level": "success",
+        "message": "Verification completed"
+      }
+    ],
+    "fixProposal": "## 수정 제안 (Claude)\n\n### 수정 코드\n```typescript\n// 이전 코드 (취약)\nconst query = `SELECT * FROM users WHERE id = ${userId}`;\n\n// 수정된 코드 (안전)\nconst query = 'SELECT * FROM users WHERE id = ?';\nconst result = await db.query(query, [userId]);\n```\n\n### 설명\n파라미터화된 쿼리를 사용하여 SQL Injection을 방지합니다.\n\n### 부작용\n없음 - 기존 기능과 완전 호환됩니다.\n\n### 테스트 케이스\n- 정상 입력: userId = 123 ✓\n- 악의적 입력: userId = \"1; DROP TABLE users;\" ✓ (차단됨)",
+    "completedAt": 1765369933315
+  },
+  {
+    "id": "workflow-mje25kax-ypvmt0",
+    "findingId": "internet-GHSA-8452-54wp-rmv6-1766131413409",
+    "finding": {
+      "id": "internet-GHSA-8452-54wp-rmv6-1766131413409",
+      "title": "Storybook manager bundle may expose environment variables during build",
+      "description": "On December 11th, the Storybook team received a responsible disclosure alerting them to a potential vulnerability in certain built and published Storybooks. \n\nThe vulnerability is a bug in how Storybook handles environment variables defined in a `.env` file, which could, in specific circumstances, lead to those variables being unexpectedly bundled into the artifacts created by the `storybook build` command. When a built Storybook is published to the web, the bundle’s source is viewable, thus pot",
+      "severity": "high",
+      "status": "open",
+      "source": "internet-search",
+      "sourceDB": "GitHub Security Advisories",
+      "cveId": "CVE-2025-68429",
+      "affectedPackages": [
+        "storybook",
+        "storybook",
+        "storybook",
+        "storybook"
+      ],
+      "references": [
+        "https://github.com/advisories/GHSA-8452-54wp-rmv6"
+      ],
+      "publishedDate": "2025-12-18T18:49:21Z",
+      "createdAt": 1766131413409
+    },
+    "status": "completed",
+    "stages": [
+      {
+        "id": "backup",
+        "name": "Git Backup",
+        "type": "backup",
+        "status": "completed",
+        "output": "Git backup created for finding internet-GHSA-8452-54wp-rmv6-1766131413409"
+      },
+      {
+        "id": "analysis",
+        "name": "AI Analysis",
+        "type": "analysis",
+        "status": "completed",
+        "output": "AI Analysis (Simulated - NCO Gateway Offline)"
+      },
+      {
+        "id": "fix",
+        "name": "Generate Fix",
+        "type": "fix",
+        "status": "completed",
+        "output": "## 수정 제안 (Gemini)\n\n### 수정 코드\n```typescript\n// 이전 코드 (취약)\nconst query = `SELECT * FROM users WHERE id = ${userId}`;\n\n// 수정된 코드 (안전)\nconst query = 'SELECT * FROM users WHERE id = ?';\nconst result = await db.query(query, [userId]);\n```\n\n### 설명\n파라미터화된 쿼리를 사용하여 SQL Injection을 방지합니다.\n\n### 부작용\n없음 - 기존 기능과 완전 호환됩니다.\n\n### 테스트 케이스\n- 정상 입력: userId = 123 ✓\n- 악의적 입력: userId = \"1; DROP TABLE users;\" ✓ (차단됨)"
+      },
+      {
+        "id": "verify",
+        "name": "Verification",
+        "type": "verify",
+        "status": "completed",
+        "output": "Verification completed - Fix proposal ready for review"
+      }
+    ],
+    "currentStage": 0,
+    "startedAt": 1766220619785,
+    "executedBy": [
+      "gemini (simulated)"
+    ],
+    "logs": [
+      {
+        "timestamp": 1766220619788,
+        "level": "info",
+        "message": "Starting security fix workflow for: Storybook manager bundle may expose environment variables during build"
+      },
+      {
+        "timestamp": 1766220620289,
+        "level": "success",
+        "message": "Git backup completed"
+      },
+      {
+        "timestamp": 1766220620289,
+        "level": "info",
+        "message": "Requesting AI analysis from NCO Gateway..."
+      },
+      {
+        "timestamp": 1766220620291,
+        "level": "success",
+        "message": "AI analysis completed by gemini (simulated)",
+        "ai": "gemini (simulated)"
+      },
+      {
+        "timestamp": 1766220620291,
+        "level": "info",
+        "message": "Generating fix proposal..."
+      },
+      {
+        "timestamp": 1766220620291,
+        "level": "success",
+        "message": "Fix proposal generated"
+      },
+      {
+        "timestamp": 1766220620291,
+        "level": "info",
+        "message": "Verifying fix..."
+      },
+      {
+        "timestamp": 1766220620591,
+        "level": "success",
+        "message": "Verification completed"
+      }
+    ],
+    "fixProposal": "## 수정 제안 (Gemini)\n\n### 수정 코드\n```typescript\n// 이전 코드 (취약)\nconst query = `SELECT * FROM users WHERE id = ${userId}`;\n\n// 수정된 코드 (안전)\nconst query = 'SELECT * FROM users WHERE id = ?';\nconst result = await db.query(query, [userId]);\n```\n\n### 설명\n파라미터화된 쿼리를 사용하여 SQL Injection을 방지합니다.\n\n### 부작용\n없음 - 기존 기능과 완전 호환됩니다.\n\n### 테스트 케이스\n- 정상 입력: userId = 123 ✓\n- 악의적 입력: userId = \"1; DROP TABLE users;\" ✓ (차단됨)",
+    "completedAt": 1766220620591
+  },
+  {
+    "id": "workflow-mje25nw8-9hvm1g",
+    "findingId": "internet-GHSA-529f-9qwm-9628-1766131413409",
+    "finding": {
+      "id": "internet-GHSA-529f-9qwm-9628-1766131413409",
+      "title": "tinacms is vulnerable to arbitrary code execution",
+      "description": "### Summary\n```tinacms``` uses the ```gray-matter``` package in an insecure way allowing attackers that can control the content of the processed markdown files, e.g., blog posts, to execute arbitrary code.\n\n### Details\nThe ```gray-matter``` package executes by default the code in the markdown file's front matter. ```tinacms``` does not change this behavior when process markdown file, e.g., by passing a custom engine property for js/javascript in the options object.\n\n### PoC\n1. Create a tinacms a",
+      "severity": "high",
+      "status": "open",
+      "source": "internet-search",
+      "sourceDB": "GitHub Security Advisories",
+      "cveId": "CVE-2025-68278",
+      "affectedPackages": [
+        "tinacms",
+        "@tinacms/cli",
+        "@tinacms/graphql"
+      ],
+      "references": [
+        "https://github.com/advisories/GHSA-529f-9qwm-9628"
+      ],
+      "publishedDate": "2025-12-18T18:45:41Z",
+      "createdAt": 1766131413409
+    },
+    "status": "completed",
+    "stages": [
+      {
+        "id": "backup",
+        "name": "Git Backup",
+        "type": "backup",
+        "status": "completed",
+        "output": "Git backup created for finding internet-GHSA-529f-9qwm-9628-1766131413409"
+      },
+      {
+        "id": "analysis",
+        "name": "AI Analysis",
+        "type": "analysis",
+        "status": "completed",
+        "output": "AI Analysis (Simulated - NCO Gateway Offline)"
+      },
+      {
+        "id": "fix",
+        "name": "Generate Fix",
+        "type": "fix",
+        "status": "completed",
+        "output": "## 수정 제안 (Gemini)\n\n### 수정 코드\n```typescript\n// 이전 코드 (취약)\nconst query = `SELECT * FROM users WHERE id = ${userId}`;\n\n// 수정된 코드 (안전)\nconst query = 'SELECT * FROM users WHERE id = ?';\nconst result = await db.query(query, [userId]);\n```\n\n### 설명\n파라미터화된 쿼리를 사용하여 SQL Injection을 방지합니다.\n\n### 부작용\n없음 - 기존 기능과 완전 호환됩니다.\n\n### 테스트 케이스\n- 정상 입력: userId = 123 ✓\n- 악의적 입력: userId = \"1; DROP TABLE users;\" ✓ (차단됨)"
+      },
+      {
+        "id": "verify",
+        "name": "Verification",
+        "type": "verify",
+        "status": "completed",
+        "output": "Verification completed - Fix proposal ready for review"
+      }
+    ],
+    "currentStage": 0,
+    "startedAt": 1766220624440,
+    "executedBy": [
+      "gemini (simulated)"
+    ],
+    "logs": [
+      {
+        "timestamp": 1766220624443,
+        "level": "info",
+        "message": "Starting security fix workflow for: tinacms is vulnerable to arbitrary code execution"
+      },
+      {
+        "timestamp": 1766220624943,
+        "level": "success",
+        "message": "Git backup completed"
+      },
+      {
+        "timestamp": 1766220624943,
+        "level": "info",
+        "message": "Requesting AI analysis from NCO Gateway..."
+      },
+      {
+        "timestamp": 1766220624945,
+        "level": "success",
+        "message": "AI analysis completed by gemini (simulated)",
+        "ai": "gemini (simulated)"
+      },
+      {
+        "timestamp": 1766220624945,
+        "level": "info",
+        "message": "Generating fix proposal..."
+      },
+      {
+        "timestamp": 1766220624945,
+        "level": "success",
+        "message": "Fix proposal generated"
+      },
+      {
+        "timestamp": 1766220624945,
+        "level": "info",
+        "message": "Verifying fix..."
+      },
+      {
+        "timestamp": 1766220625245,
+        "level": "success",
+        "message": "Verification completed"
+      }
+    ],
+    "fixProposal": "## 수정 제안 (Gemini)\n\n### 수정 코드\n```typescript\n// 이전 코드 (취약)\nconst query = `SELECT * FROM users WHERE id = ${userId}`;\n\n// 수정된 코드 (안전)\nconst query = 'SELECT * FROM users WHERE id = ?';\nconst result = await db.query(query, [userId]);\n```\n\n### 설명\n파라미터화된 쿼리를 사용하여 SQL Injection을 방지합니다.\n\n### 부작용\n없음 - 기존 기능과 완전 호환됩니다.\n\n### 테스트 케이스\n- 정상 입력: userId = 123 ✓\n- 악의적 입력: userId = \"1; DROP TABLE users;\" ✓ (차단됨)",
+    "completedAt": 1766220625245
+  },
+  {
+    "id": "workflow-mje29pwo-m6gs6u",
+    "findingId": "internet-GHSA-wphj-fx3q-84ch-1766131413410",
+    "finding": {
+      "id": "internet-GHSA-wphj-fx3q-84ch-1766131413410",
+      "title": "systeminformation has a Command Injection vulnerability in fsSize() function on Windows",
+      "description": "## Summary\n\nThe `fsSize()` function in `systeminformation` is vulnerable to **OS Command Injection (CWE-78)** on Windows systems. The optional `drive` parameter is directly concatenated into a PowerShell command without sanitization, allowing arbitrary command execution when user-controlled input reaches this function.\n\n**Affected Platforms:** Windows only  \n\n**CVSS Breakdown:**\n- **Attack Vector (AV:N):** Network - if used in a web application/API\n- **Attack Complexity (AC:H):** High - requires",
+      "severity": "high",
+      "status": "open",
+      "source": "internet-search",
+      "sourceDB": "GitHub Security Advisories",
+      "cveId": "CVE-2025-68154",
+      "affectedPackages": [
+        "systeminformation"
+      ],
+      "references": [
+        "https://github.com/advisories/GHSA-wphj-fx3q-84ch"
+      ],
+      "publishedDate": "2025-12-16T22:37:23Z",
+      "createdAt": 1766131413410
+    },
+    "status": "completed",
+    "stages": [
+      {
+        "id": "backup",
+        "name": "Git Backup",
+        "type": "backup",
+        "status": "completed",
+        "output": "Git backup created for finding internet-GHSA-wphj-fx3q-84ch-1766131413410"
+      },
+      {
+        "id": "analysis",
+        "name": "AI Analysis",
+        "type": "analysis",
+        "status": "completed",
+        "output": "AI Analysis (Simulated - NCO Gateway Offline)"
+      },
+      {
+        "id": "fix",
+        "name": "Generate Fix",
+        "type": "fix",
+        "status": "completed",
+        "output": "## 수정 제안 (Gemini)\n\n### 수정 코드\n```typescript\n// 이전 코드 (취약)\nconst query = `SELECT * FROM users WHERE id = ${userId}`;\n\n// 수정된 코드 (안전)\nconst query = 'SELECT * FROM users WHERE id = ?';\nconst result = await db.query(query, [userId]);\n```\n\n### 설명\n파라미터화된 쿼리를 사용하여 SQL Injection을 방지합니다.\n\n### 부작용\n없음 - 기존 기능과 완전 호환됩니다.\n\n### 테스트 케이스\n- 정상 입력: userId = 123 ✓\n- 악의적 입력: userId = \"1; DROP TABLE users;\" ✓ (차단됨)"
+      },
+      {
+        "id": "verify",
+        "name": "Verification",
+        "type": "verify",
+        "status": "completed",
+        "output": "Verification completed - Fix proposal ready for review"
+      }
+    ],
+    "currentStage": 0,
+    "startedAt": 1766220813672,
+    "executedBy": [
+      "gemini (simulated)"
+    ],
+    "logs": [
+      {
+        "timestamp": 1766220813674,
+        "level": "info",
+        "message": "Starting security fix workflow for: systeminformation has a Command Injection vulnerability in fsSize() function on Windows"
+      },
+      {
+        "timestamp": 1766220814174,
+        "level": "success",
+        "message": "Git backup completed"
+      },
+      {
+        "timestamp": 1766220814174,
+        "level": "info",
+        "message": "Requesting AI analysis from NCO Gateway..."
+      },
+      {
+        "timestamp": 1766220814175,
+        "level": "success",
+        "message": "AI analysis completed by gemini (simulated)",
+        "ai": "gemini (simulated)"
+      },
+      {
+        "timestamp": 1766220814175,
+        "level": "info",
+        "message": "Generating fix proposal..."
+      },
+      {
+        "timestamp": 1766220814175,
+        "level": "success",
+        "message": "Fix proposal generated"
+      },
+      {
+        "timestamp": 1766220814175,
+        "level": "info",
+        "message": "Verifying fix..."
+      },
+      {
+        "timestamp": 1766220814475,
+        "level": "success",
+        "message": "Verification completed"
+      }
+    ],
+    "fixProposal": "## 수정 제안 (Gemini)\n\n### 수정 코드\n```typescript\n// 이전 코드 (취약)\nconst query = `SELECT * FROM users WHERE id = ${userId}`;\n\n// 수정된 코드 (안전)\nconst query = 'SELECT * FROM users WHERE id = ?';\nconst result = await db.query(query, [userId]);\n```\n\n### 설명\n파라미터화된 쿼리를 사용하여 SQL Injection을 방지합니다.\n\n### 부작용\n없음 - 기존 기능과 완전 호환됩니다.\n\n### 테스트 케이스\n- 정상 입력: userId = 123 ✓\n- 악의적 입력: userId = \"1; DROP TABLE users;\" ✓ (차단됨)",
+    "completedAt": 1766220814475
+  },
+  {
+    "id": "workflow-mje29qwv-yp076a",
+    "findingId": "internet-GHSA-3f5f-xgrj-97pf-1766131413410",
+    "finding": {
+      "id": "internet-GHSA-3f5f-xgrj-97pf-1766131413410",
+      "title": "Parse Server is vulnerable to Server-Side Request Forgery (SSRF) via Instagram OAuth Adapter",
+      "description": "## Impact\n\nThe Instagram authentication adapter allows clients to specify a custom API URL via the `apiURL` parameter in `authData`. This enables SSRF attacks and possibly authentication bypass if malicious endpoints return fake responses to validate unauthorized users.\n\n## Patches\n\nFixed by hardcoding the Instagram Graph API URL `https://graph.instagram.com` and ignoring client-provided `apiURL` values.\n\n## Workarounds\n\nNone.",
+      "severity": "high",
+      "status": "open",
+      "source": "internet-search",
+      "sourceDB": "GitHub Security Advisories",
+      "cveId": "CVE-2025-68150",
+      "affectedPackages": [
+        "parse-server",
+        "parse-server"
+      ],
+      "references": [
+        "https://github.com/advisories/GHSA-3f5f-xgrj-97pf"
+      ],
+      "publishedDate": "2025-12-16T22:35:40Z",
+      "createdAt": 1766131413410
+    },
+    "status": "completed",
+    "stages": [
+      {
+        "id": "backup",
+        "name": "Git Backup",
+        "type": "backup",
+        "status": "completed",
+        "output": "Git backup created for finding internet-GHSA-3f5f-xgrj-97pf-1766131413410"
+      },
+      {
+        "id": "analysis",
+        "name": "AI Analysis",
+        "type": "analysis",
+        "status": "completed",
+        "output": "AI Analysis (Simulated - NCO Gateway Offline)"
+      },
+      {
+        "id": "fix",
+        "name": "Generate Fix",
+        "type": "fix",
+        "status": "completed",
+        "output": "## 수정 제안 (Gemini)\n\n### 수정 코드\n```typescript\n// 이전 코드 (취약)\nconst query = `SELECT * FROM users WHERE id = ${userId}`;\n\n// 수정된 코드 (안전)\nconst query = 'SELECT * FROM users WHERE id = ?';\nconst result = await db.query(query, [userId]);\n```\n\n### 설명\n파라미터화된 쿼리를 사용하여 SQL Injection을 방지합니다.\n\n### 부작용\n없음 - 기존 기능과 완전 호환됩니다.\n\n### 테스트 케이스\n- 정상 입력: userId = 123 ✓\n- 악의적 입력: userId = \"1; DROP TABLE users;\" ✓ (차단됨)"
+      },
+      {
+        "id": "verify",
+        "name": "Verification",
+        "type": "verify",
+        "status": "completed",
+        "output": "Verification completed - Fix proposal ready for review"
+      }
+    ],
+    "currentStage": 0,
+    "startedAt": 1766220814975,
+    "executedBy": [
+      "gemini (simulated)"
+    ],
+    "logs": [
+      {
+        "timestamp": 1766220814978,
+        "level": "info",
+        "message": "Starting security fix workflow for: Parse Server is vulnerable to Server-Side Request Forgery (SSRF) via Instagram OAuth Adapter"
+      },
+      {
+        "timestamp": 1766220815478,
+        "level": "success",
+        "message": "Git backup completed"
+      },
+      {
+        "timestamp": 1766220815478,
+        "level": "info",
+        "message": "Requesting AI analysis from NCO Gateway..."
+      },
+      {
+        "timestamp": 1766220815480,
+        "level": "success",
+        "message": "AI analysis completed by gemini (simulated)",
+        "ai": "gemini (simulated)"
+      },
+      {
+        "timestamp": 1766220815480,
+        "level": "info",
+        "message": "Generating fix proposal..."
+      },
+      {
+        "timestamp": 1766220815480,
+        "level": "success",
+        "message": "Fix proposal generated"
+      },
+      {
+        "timestamp": 1766220815480,
+        "level": "info",
+        "message": "Verifying fix..."
+      },
+      {
+        "timestamp": 1766220815780,
+        "level": "success",
+        "message": "Verification completed"
+      }
+    ],
+    "fixProposal": "## 수정 제안 (Gemini)\n\n### 수정 코드\n```typescript\n// 이전 코드 (취약)\nconst query = `SELECT * FROM users WHERE id = ${userId}`;\n\n// 수정된 코드 (안전)\nconst query = 'SELECT * FROM users WHERE id = ?';\nconst result = await db.query(query, [userId]);\n```\n\n### 설명\n파라미터화된 쿼리를 사용하여 SQL Injection을 방지합니다.\n\n### 부작용\n없음 - 기존 기능과 완전 호환됩니다.\n\n### 테스트 케이스\n- 정상 입력: userId = 123 ✓\n- 악의적 입력: userId = \"1; DROP TABLE users;\" ✓ (차단됨)",
+    "completedAt": 1766220815780
+  },
+  {
+    "id": "workflow-mje29sm2-0mgt60",
+    "findingId": "internet-GHSA-3f5f-xgrj-97pf-1766131413410",
+    "finding": {
+      "id": "internet-GHSA-3f5f-xgrj-97pf-1766131413410",
+      "title": "Parse Server is vulnerable to Server-Side Request Forgery (SSRF) via Instagram OAuth Adapter",
+      "description": "## Impact\n\nThe Instagram authentication adapter allows clients to specify a custom API URL via the `apiURL` parameter in `authData`. This enables SSRF attacks and possibly authentication bypass if malicious endpoints return fake responses to validate unauthorized users.\n\n## Patches\n\nFixed by hardcoding the Instagram Graph API URL `https://graph.instagram.com` and ignoring client-provided `apiURL` values.\n\n## Workarounds\n\nNone.",
+      "severity": "high",
+      "status": "fixed",
+      "source": "internet-search",
+      "sourceDB": "GitHub Security Advisories",
+      "cveId": "CVE-2025-68150",
+      "affectedPackages": [
+        "parse-server",
+        "parse-server"
+      ],
+      "references": [
+        "https://github.com/advisories/GHSA-3f5f-xgrj-97pf"
+      ],
+      "publishedDate": "2025-12-16T22:35:40Z",
+      "createdAt": 1766131413410,
+      "fixAttempts": 1,
+      "lastFixAttempt": 1766220815780,
+      "fixedAt": 1766220815780,
+      "fixedBy": "gemini (simulated)",
+      "recommendation": "## 수정 제안 (Gemini)\n\n### 수정 코드\n```typescript\n// 이전 코드 (취약)\nconst query = `SELECT * FROM users WHERE id = ${userId}`;\n\n// 수정된 코드 (안전)\nconst query = 'SELECT * FROM users WHERE id = ?';\nconst result = await db.query(query, [userId]);\n```\n\n### 설명\n파라미터화된 쿼리를 사용하여 SQL Injection을 방지합니다.\n\n### 부작용\n없음 - 기존 기능과 완전 호환됩니다.\n\n### 테스트 케이스\n- 정상 입력: userId = 123 ✓\n- 악의적 입력: userId = \"1; DROP TABLE users;\" ✓ (차단됨)"
+    },
+    "status": "completed",
+    "stages": [
+      {
+        "id": "backup",
+        "name": "Git Backup",
+        "type": "backup",
+        "status": "completed",
+        "output": "Git backup created for finding internet-GHSA-3f5f-xgrj-97pf-1766131413410"
+      },
+      {
+        "id": "analysis",
+        "name": "AI Analysis",
+        "type": "analysis",
+        "status": "completed",
+        "output": "AI Analysis (Simulated - NCO Gateway Offline)"
+      },
+      {
+        "id": "fix",
+        "name": "Generate Fix",
+        "type": "fix",
+        "status": "completed",
+        "output": "## 수정 제안 (Gemini)\n\n### 수정 코드\n```typescript\n// 이전 코드 (취약)\nconst query = `SELECT * FROM users WHERE id = ${userId}`;\n\n// 수정된 코드 (안전)\nconst query = 'SELECT * FROM users WHERE id = ?';\nconst result = await db.query(query, [userId]);\n```\n\n### 설명\n파라미터화된 쿼리를 사용하여 SQL Injection을 방지합니다.\n\n### 부작용\n없음 - 기존 기능과 완전 호환됩니다.\n\n### 테스트 케이스\n- 정상 입력: userId = 123 ✓\n- 악의적 입력: userId = \"1; DROP TABLE users;\" ✓ (차단됨)"
+      },
+      {
+        "id": "verify",
+        "name": "Verification",
+        "type": "verify",
+        "status": "completed",
+        "output": "Verification completed - Fix proposal ready for review"
+      }
+    ],
+    "currentStage": 0,
+    "startedAt": 1766220817178,
+    "executedBy": [
+      "gemini (simulated)"
+    ],
+    "logs": [
+      {
+        "timestamp": 1766220817181,
+        "level": "info",
+        "message": "Starting security fix workflow for: Parse Server is vulnerable to Server-Side Request Forgery (SSRF) via Instagram OAuth Adapter"
+      },
+      {
+        "timestamp": 1766220817681,
+        "level": "success",
+        "message": "Git backup completed"
+      },
+      {
+        "timestamp": 1766220817681,
+        "level": "info",
+        "message": "Requesting AI analysis from NCO Gateway..."
+      },
+      {
+        "timestamp": 1766220817682,
+        "level": "success",
+        "message": "AI analysis completed by gemini (simulated)",
+        "ai": "gemini (simulated)"
+      },
+      {
+        "timestamp": 1766220817682,
+        "level": "info",
+        "message": "Generating fix proposal..."
+      },
+      {
+        "timestamp": 1766220817682,
+        "level": "success",
+        "message": "Fix proposal generated"
+      },
+      {
+        "timestamp": 1766220817682,
+        "level": "info",
+        "message": "Verifying fix..."
+      },
+      {
+        "timestamp": 1766220817983,
+        "level": "success",
+        "message": "Verification completed"
+      }
+    ],
+    "fixProposal": "## 수정 제안 (Gemini)\n\n### 수정 코드\n```typescript\n// 이전 코드 (취약)\nconst query = `SELECT * FROM users WHERE id = ${userId}`;\n\n// 수정된 코드 (안전)\nconst query = 'SELECT * FROM users WHERE id = ?';\nconst result = await db.query(query, [userId]);\n```\n\n### 설명\n파라미터화된 쿼리를 사용하여 SQL Injection을 방지합니다.\n\n### 부작용\n없음 - 기존 기능과 완전 호환됩니다.\n\n### 테스트 케이스\n- 정상 입력: userId = 123 ✓\n- 악의적 입력: userId = \"1; DROP TABLE users;\" ✓ (차단됨)",
+    "completedAt": 1766220817983
+  }
+]

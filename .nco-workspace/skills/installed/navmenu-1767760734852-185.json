@@ -1,0 +1,14 @@
+{
+  "id": "navmenu-1767760734852-185",
+  "name": "NavMenu",
+  "type": "component",
+  "category": "UI Component",
+  "html": "<nav role=\"navigation\" class=\"nav-menu w-nav-menu\"><div class=\"nav-menu-flex\"><a href=\"#Home\" class=\"nav-link w-nav-link w--current\" style=\"max-width: 1360px;\">Home</a><a href=\"#Demo\" class=\"nav-link w-nav-link\" style=\"max-width: 1360px;\">Demos</a><a href=\"#inner-pages\" class=\"nav-link w-nav-link\" style=\"max-width: 1360px;\">Inner pages</a><a href=\"#utilitys-pages\" class=\"nav-link w-nav-link\" style=\"max-width: 1360px;\">Utility Pages</a><div class=\"nav-buttom for-mobile\"><a data-w-id=\"e34d61a1-b67b-cdc6-105a-501f58ce474a\" href=\"#\" class=\"primary-button w-inline-block\"><div style=\"transform: translate3d(0px, 200%, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d;\" class=\"primary-button-div-flex main\"><div class=\"primary-button-div\"></div><div class=\"primary-button-text hover\">Purchase now</div></div><div style=\"transform: translate3d(0px, 0%, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d;\" class=\"primary-button-div-flex hover\"><div class=\"primary-button-div\"></div><div class=\"primary-button-text hover\">Purchase now</div></div></a></div></div></nav>",
+  "css": "a.nav-link.w-nav-link { max-width: 1360px; }\n\ndiv.primary-button-div-flex.main { transform: translate3d(0px, 200%, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d; }\n\ndiv.primary-button-div-flex.hover { transform: translate3d(0px, 0%, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d; }",
+  "source": "https://vistraa.webflow.io",
+  "sourceFile": "index.html",
+  "taskId": "dl-1767760355238-31uvkwa",
+  "reusabilityScore": 90,
+  "extractedAt": "2026-01-07T04:38:54.852Z",
+  "version": "1.0.0"
+}

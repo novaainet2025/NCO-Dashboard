@@ -1,0 +1,24 @@
+{
+  "id": "skill-205844cbacaa-1768313795992",
+  "name": "FooterSocialIcon",
+  "type": "skill",
+  "category": "footer",
+  "tags": [
+    "utility"
+  ],
+  "html": "<a href=\"https://dribbble.com/wrappixel\" class=\"footer-social-icon w-inline-block\"><img src=\"../images/67b02255fd7da562e4e9dd7a_si-dribbble.svg\" loading=\"lazy\" alt=\"\"></a>",
+  "css": ".footer-social-icon {\n  animation: none 0s ease 0s 1 normal none running;\n    animation-duration: 0s;\n    animation-timing-function: ease;\n    animation-delay: 0s;\n    animation-iteration-count: 1;\n    animation-direction: normal;\n    animation-play-state: running;\n    transition: all;\n    transition-property: all;\n    transition-duration: 0s;\n    transition-timing-function: ease;\n    transition-delay: 0s;\n    transform-origin: 10px 10.6484px;\n    opacity: 1;\n  animation: none 0s ease 0s 1 normal none running;\n    animation-duration: 0s;\n    animation-timing-function: ease;\n    animation-delay: 0s;\n    animation-iteration-count: 1;\n    animation-direction: normal;\n    animation-play-state: running;\n    transition: all;\n    transition-property: all;\n    transition-duration: 0s;\n    transition-timing-function: ease;\n    transition-delay: 0s;\n    transform-origin: 10px 10.6484px;\n    opacity: 1;\n  animation: none 0s ease 0s 1 normal none running;\n    animation-duration: 0s;\n    animation-timing-function: ease;\n    animation-delay: 0s;\n    animation-iteration-count: 1;\n    animation-direction: normal;\n    animation-play-state: running;\n    transition: all;\n    transition-property: all;\n    transition-duration: 0s;\n    transition-timing-function: ease;\n    transition-delay: 0s;\n    transform-origin: 10px 10.6484px;\n    opacity: 1;\n  animation: none 0s ease 0s 1 normal none running;\n    animation-duration: 0s;\n    animation-timing-function: ease;\n    animation-delay: 0s;\n    animation-iteration-count: 1;\n    animation-direction: normal;\n    animation-play-state: running;\n    transition: all;\n    transition-property: all;\n    transition-duration: 0s;\n    transition-timing-function: ease;\n    transition-delay: 0s;\n    transform-origin: 10px 10.6484px;\n    opacity: 1;\n}\n\n.w-inline-block {\n  max-width: 100%;\n    display: inline-block;\n}",
+  "reusabilityScore": 70,
+  "sourceUrl": "/mnt/d/NCO-Dashboard/downloads/dl-1767760355150-b8l3s2n/404/index.html",
+  "fingerprint": {
+    "contentHash": "e3f507905062977b",
+    "structureHash": "77dcef9deb7acfee",
+    "combined": "f906142032cbec5c42a7e5be"
+  },
+  "metadata": {
+    "extractedAt": "2026-01-13T14:16:35.992Z",
+    "extractorType": "skill",
+    "version": "1.0.0",
+    "registeredAt": "2026-01-13T14:16:36.235Z"
+  }
+}

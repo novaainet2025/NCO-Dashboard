@@ -1,0 +1,24 @@
+{
+  "id": "skill-5f99a7a76625-1767761740665",
+  "name": "InstructionsCardListItemText",
+  "type": "skill",
+  "category": "card",
+  "tags": [
+    "component"
+  ],
+  "html": "<div class=\"instructions-card-list-item-text\">SVG: For the best visual experience, we recommend using SVG icons and &nbsp;logotypes. You can explore a wide selection of SVG icons on Icon Finder &nbsp;or download them from the Iconstica icons web app.</div>",
+  "css": ".instructions-card-list-item-text {\n  color: var(--_colors-plates---gray);\n    font-size: var(--_typography---paragraphs--lg-body);\n    line-height: 150%;\n}",
+  "reusabilityScore": 85,
+  "sourceUrl": "https://ritovex.webflow.io/utility-pages/instructions/index.html",
+  "fingerprint": {
+    "contentHash": "087f1282aab6216f",
+    "structureHash": "878979a109efdf42",
+    "combined": "1df2d0ab842fc1b4c90281e9"
+  },
+  "metadata": {
+    "extractedAt": "2026-01-07T04:55:40.665Z",
+    "extractorType": "skill",
+    "version": "1.0.0",
+    "registeredAt": "2026-01-07T04:55:45.232Z"
+  }
+}

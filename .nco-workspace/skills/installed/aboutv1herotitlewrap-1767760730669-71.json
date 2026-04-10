@@ -1,0 +1,14 @@
+{
+  "id": "aboutv1herotitlewrap-1767760730669-71",
+  "name": "AboutV1HeroTitleWrap",
+  "type": "section",
+  "category": "Layout",
+  "html": "<div class=\"about-v1-hero-title-wrap\"><h1 data-w-id=\"67ab4d30-988b-86dc-bc5c-eaa1d27e8000\" style=\"opacity: 1; transform: translate3d(0px, 0px, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d;\">About Oxbridge University.</h1></div>",
+  "css": "h1 { opacity: 1; transform: translate3d(0px, 0px, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d; }",
+  "source": "https://oxbridge-template.webflow.io",
+  "sourceFile": "about-v1/index.html",
+  "taskId": "dl-1767760355011-0kunbb2",
+  "reusabilityScore": 70,
+  "extractedAt": "2026-01-07T04:38:50.669Z",
+  "version": "1.0.0"
+}

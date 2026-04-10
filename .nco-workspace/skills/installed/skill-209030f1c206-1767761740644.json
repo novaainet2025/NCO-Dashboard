@@ -1,0 +1,25 @@
+{
+  "id": "skill-209030f1c206-1767761740644",
+  "name": "PrimaryButtonTextWrap",
+  "type": "skill",
+  "category": "button",
+  "tags": [
+    "component",
+    "interactive"
+  ],
+  "html": "<div class=\"primary-button-text-wrap\"><div class=\"primary-button-text-block\" style=\"transform: translate3d(0px, 0%, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d;\">Connect With Us Now!</div><div class=\"primary-button-text-block is-text-absolute\" style=\"transform: translate3d(0px, 250%, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d;\">Connect With Us Now!</div></div>",
+  "css": ".primary-button-text-wrap {\n  flex-flow: column;\n    justify-content: center;\n    align-items: center;\n    display: flex;\n}\n\n.primary-button-text-block {\n  z-index: 1;\n    justify-content: flex-start;\n    display: flex;\n    position: relative;\n}\n\ndiv.primary-button-text-block { transform: translate3d(0px, 0%, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d; }\n\ndiv.primary-button-text-block.is-text-absolute { transform: translate3d(0px, 250%, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d; }",
+  "reusabilityScore": 95,
+  "sourceUrl": "https://ritovex.webflow.io/services/branding/index.html",
+  "fingerprint": {
+    "contentHash": "5829a8bf1ee84763",
+    "structureHash": "bef80b644afc5f7e",
+    "combined": "cfbac6aa25b1525904aa3e15"
+  },
+  "metadata": {
+    "extractedAt": "2026-01-07T04:55:40.644Z",
+    "extractorType": "skill",
+    "version": "1.0.0",
+    "registeredAt": "2026-01-07T04:55:42.660Z"
+  }
+}

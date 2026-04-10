@@ -1,0 +1,14 @@
+{
+  "id": "herobuttonblock-1767760732992-25",
+  "name": "HeroButtonBlock",
+  "type": "component",
+  "category": "UI Component",
+  "html": "<div class=\"hero-button-block\"><p class=\"heading-05 bold\">$449</p><a aria-label=\"Order Link\" href=\"#Product\" class=\"hero-button w-button\">Buy Now</a></div>",
+  "css": "",
+  "source": "https://vrtxs.webflow.io",
+  "sourceFile": "index.html",
+  "taskId": "dl-1767760355079-nl3wmx9",
+  "reusabilityScore": 95,
+  "extractedAt": "2026-01-07T04:38:52.992Z",
+  "version": "1.0.0"
+}

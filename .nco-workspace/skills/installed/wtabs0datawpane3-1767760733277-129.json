@@ -1,0 +1,14 @@
+{
+  "id": "wtabs0datawpane3-1767760733277-129",
+  "name": "WTabs0DataWPane3",
+  "type": "component",
+  "category": "UI Component",
+  "html": "<div data-w-tab=\"Tab 4\" class=\"w-tab-pane\" id=\"w-tabs-0-data-w-pane-3\" role=\"tabpanel\" aria-labelledby=\"w-tabs-0-data-w-tab-3\" style=\"\"><div class=\"gallery-tab-content\"><div class=\"gallery-image-wrap\"><img src=\"images/68f6754b628737499983ea18_3.webp\" loading=\"lazy\" alt=\"\" class=\"gallery-tab-image\"></div><div class=\"gallery-tab-text-block\"><div class=\"gallery-sub-title\">Pure Immersion</div><div class=\"gallery-tab-text-wrap\"><div class=\"text-white\"><h3 class=\"heading-05\">Block the world, hear pure details</h3></div><p>Our cutting-edge Hybrid Active Noise Cancellation (ANC) system uses dual microphones to neutralize a wide range of external noise. The result is a pristine listening environment where you can appreciate every detail of your music with crisp highs and deep bass.</p></div></div></div></div>",
+  "css": "",
+  "source": "https://vrtxs.webflow.io",
+  "sourceFile": "index.html",
+  "taskId": "dl-1767760355079-nl3wmx9",
+  "reusabilityScore": 82,
+  "extractedAt": "2026-01-07T04:38:53.277Z",
+  "version": "1.0.0"
+}

@@ -1,0 +1,14 @@
+{
+  "id": "aboutcard1-1767760733953-43",
+  "name": "AboutCard1",
+  "type": "component",
+  "category": "UI Component",
+  "html": "<div data-w-id=\"b8631148-6abb-dc69-9508-3392cf0c6905\" style=\"opacity: 1; transform: translate3d(0px, 0px, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d;\" class=\"about-card-1\"><div class=\"text-block-15\">Customer Stories</div><div class=\"div-block-28\"><p class=\"heading-11\">Awake’s expertise transformed my vision into success with creativity, precision, and a deep understanding of my goals.</p><div><div class=\"text-block-16\">Sarah Mitchell</div><div class=\"text-block-17\">Founder of Chipsland</div></div></div></div>",
+  "css": "div.about-card-1 { opacity: 1; transform: translate3d(0px, 0px, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d; }",
+  "source": "https://awakeagency.webflow.io",
+  "sourceFile": "index.html",
+  "taskId": "dl-1767760355150-b8l3s2n",
+  "reusabilityScore": 92,
+  "extractedAt": "2026-01-07T04:38:53.953Z",
+  "version": "1.0.0"
+}

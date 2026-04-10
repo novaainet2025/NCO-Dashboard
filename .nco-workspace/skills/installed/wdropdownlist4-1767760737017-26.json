@@ -1,0 +1,14 @@
+{
+  "id": "wdropdownlist4-1767760737017-26",
+  "name": "WDropdownList4",
+  "type": "component",
+  "category": "UI Component",
+  "html": "<nav class=\"paragraph-faq w-dropdown-list\" id=\"w-dropdown-list-4\" aria-labelledby=\"w-dropdown-toggle-4\"><div>Just reach out with your ideas, and we’ll schedule a quick consultation. From there, we’ll guide you through every step until your project is complete.</div></nav>",
+  "css": "",
+  "source": "https://kitpro-audrey.webflow.io",
+  "sourceFile": "index.html",
+  "taskId": "dl-1767760355323-po9gab6",
+  "reusabilityScore": 90,
+  "extractedAt": "2026-01-07T04:38:57.017Z",
+  "version": "1.0.0"
+}

@@ -1,0 +1,182 @@
+{
+  "version": "1.0.0",
+  "created": "2025-12-24T14:00:00.000Z",
+  "name": "NCO Master Orchestration Configuration",
+  "description": "NCO AI 오케스트레이션 최우선 규칙 설정",
+
+  "priority": 0,
+  "enforcement": "strict",
+  "autoLoad": true,
+
+  "rules": {
+    "masterRulesFile": ".nco-rules/MANDATORY-NCO-MASTER-RULES.md",
+    "skillGuide": ".nco-workspace/skills/installed/nco-master-orchestration/SKILL.md",
+    "quickReference": ".nco-workspace/skills/installed/nco-master-orchestration/QUICK-REFERENCE.md"
+  },
+
+  "principles": [
+    {
+      "id": 1,
+      "name": "독립적 작업 관리",
+      "key": "conflict-free-work",
+      "priority": "P0",
+      "mandatory": true
+    },
+    {
+      "id": 2,
+      "name": "멀티 에이전트 방향 유지",
+      "key": "direction-consistency",
+      "priority": "P0",
+      "mandatory": true
+    },
+    {
+      "id": 3,
+      "name": "코어 보호 원칙",
+      "key": "core-protection",
+      "priority": "P0",
+      "mandatory": true
+    },
+    {
+      "id": 4,
+      "name": "NCO AI 100% 활용",
+      "key": "full-utilization",
+      "priority": "P0",
+      "mandatory": true
+    },
+    {
+      "id": 5,
+      "name": "빠르고 정확한 작업",
+      "key": "speed-accuracy",
+      "priority": "P0",
+      "mandatory": true
+    },
+    {
+      "id": 6,
+      "name": "AI 지휘 감독",
+      "key": "ai-command-control",
+      "priority": "P0",
+      "mandatory": true
+    },
+    {
+      "id": 7,
+      "name": "최적 아키텍처 생성",
+      "key": "optimal-architecture",
+      "priority": "P0",
+      "mandatory": true
+    },
+    {
+      "id": 8,
+      "name": "세션 연속성",
+      "key": "session-continuity",
+      "priority": "P0",
+      "mandatory": true
+    },
+    {
+      "id": 9,
+      "name": "NCO 기능 극대화",
+      "key": "feature-maximization",
+      "priority": "P0",
+      "mandatory": true
+    },
+    {
+      "id": 10,
+      "name": "에러 없는 작업",
+      "key": "error-free-work",
+      "priority": "P0",
+      "mandatory": true
+    },
+    {
+      "id": 11,
+      "name": "거짓 보고 방지",
+      "key": "honest-reporting",
+      "priority": "P0",
+      "mandatory": true
+    },
+    {
+      "id": 12,
+      "name": "확실한 테스트",
+      "key": "reliable-testing",
+      "priority": "P0",
+      "mandatory": true
+    }
+  ],
+
+  "protocols": {
+    "beforeWork": {
+      "required": true,
+      "steps": [
+        "/nco-status",
+        "git checkout -b task/<id>",
+        "create checkpoint"
+      ]
+    },
+    "duringWork": {
+      "required": true,
+      "steps": [
+        "incremental changes",
+        "immediate verification",
+        "status sharing",
+        "decision logging"
+      ]
+    },
+    "afterWork": {
+      "required": true,
+      "steps": [
+        "npm run lint",
+        "npm run build",
+        "npm run test",
+        "report with unverified items"
+      ]
+    }
+  },
+
+  "collaborationModes": {
+    "codeReview": {
+      "mode": "discussion",
+      "minAIs": 2
+    },
+    "architectureDecision": {
+      "mode": "consensus",
+      "minAIs": 3
+    },
+    "bugAnalysis": {
+      "mode": "parallel",
+      "minAIs": 2
+    },
+    "featureImplementation": {
+      "mode": "parallel+discussion",
+      "minAIs": 2
+    },
+    "complexWork": {
+      "mode": "parallel",
+      "minAIs": 2,
+      "soloWorkForbidden": true
+    }
+  },
+
+  "violations": {
+    "P0": [
+      "core-direct-modification",
+      "false-reporting",
+      "no-test-completion-report",
+      "solo-complex-work"
+    ],
+    "P1": [
+      "no-collaboration-mode",
+      "no-checkpoint",
+      "direction-deviation"
+    ],
+    "P2": [
+      "status-not-shared"
+    ]
+  },
+
+  "appliesTo": [
+    "gemini",
+    "codex",
+    "ollama",
+    "claude-code",
+    "copilot",
+    "cursor-agent"
+  ]
+}

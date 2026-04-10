@@ -1,0 +1,24 @@
+{
+  "id": "skill-aebf09df0051-1767761740644",
+  "name": "PricingFeaturesList",
+  "type": "skill",
+  "category": "card",
+  "tags": [
+    "section"
+  ],
+  "html": "<ul role=\"list\" class=\"pricing-features-list\"><li class=\"pricing-features-list-item\"><img src=\"../../images/68b1c1df47e216d2acfe2681_Pricing_Features_List_Item_Icon1.svg\" loading=\"lazy\" alt=\"Check\" class=\"pricing-features-list-item-icon\"><div class=\"pricing-features-list-item-text\">Custom Website Design</div></li><li class=\"pricing-features-list-item\"><img src=\"../../images/68b1c1df47e216d2acfe2681_Pricing_Features_List_Item_Icon1.svg\" loading=\"lazy\" alt=\"Check\" class=\"pricing-features-list-item-icon\"><div class=\"pricing-features-list-item-text\">Basic &amp; Technical SEO</div></li><li class=\"pricing-features-list-item\"><img src=\"../../images/68b1c1dfd407c7e0524bb1c9_Pricing_Features_List_Item_Icon2.svg\" loading=\"lazy\" alt=\"Times\" class=\"pricing-features-list-item-icon\"><div class=\"pricing-features-list-item-text\">Support and Maintenance</div></li><li class=\"pricing-features-list-item\"><img src=\"../../images/68b1c1dfd407c7e0524bb1c9_Pricing_Features_List_Item_Icon2.svg\" loading=\"lazy\" alt=\"Times\" class=\"pricing-features-list-item-icon\"><div class=\"pricing-features-list-item-text\">E-commerce Integration</div></li><li class=\"pricing-features-list-item\"><img src=\"../../images/68b1c1dfd407c7e0524bb1c9_Pricing_Features_List_Item_Icon2.svg\" loading=\"lazy\" alt=\"Times\" class=\"pricing-features-list-item-icon\"><div class=\"pricing-features-list-item-text\">Brand Content Management System (CMS) Palette</div></li></ul>",
+  "css": ".pricing-features-list {\n  grid-row-gap: 20px;\n    margin-bottom: 0;\n    padding-left: 0;\n    list-style-type: none;\n    display: flex;\n  grid-row-gap: 12px;\n  grid-row-gap: 8px;\n}\n\n.pricing-features-list-item {\n  grid-column-gap: 10px;\n    justify-content: flex-start;\n    align-items: flex-start;\n    display: flex;\n  grid-column-gap: 8px;\n}\n\n.pricing-features-list-item-icon {\n  margin-top: 5px;\n}\n\n.pricing-features-list-item-text {\n  color: var(--_colors-plates---gray);\n    font-size: var(--_typography---paragraphs--md-body);\n    line-height: 150%;\n}",
+  "reusabilityScore": 70,
+  "sourceUrl": "https://ritovex.webflow.io/product/basic-plan/index.html",
+  "fingerprint": {
+    "contentHash": "993c0633d83d8198",
+    "structureHash": "bf7337e36b6569f5",
+    "combined": "ec1956b777e47e7e62bcc05b"
+  },
+  "metadata": {
+    "extractedAt": "2026-01-07T04:55:40.644Z",
+    "extractorType": "skill",
+    "version": "1.0.0",
+    "registeredAt": "2026-01-07T04:55:45.470Z"
+  }
+}

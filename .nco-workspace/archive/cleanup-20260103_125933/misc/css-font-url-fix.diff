@@ -1,0 +1,129 @@
+--- vite-web-downloader-plugin.ts	(original)
++++ vite-web-downloader-plugin.ts	(patched)
+@@ -1988,6 +1988,9 @@
+                 if (fontUrl.includes('fonts.googleapis.com')) {
+                   const filePath = await downloadUrl(fontUrl, 'css');
+                   if (filePath) {
++                    // ✅ PATCH_1: Google Fonts CSS를 cssFilePaths에 추가
++                    cssFilePaths.push({ filePath, cssUrl: fontUrl });
++
+                     try {
+                       const cssContent = await fs.readFile(filePath, 'utf-8');
+                       // @font-face 내 URL 추출
+@@ -2072,6 +2075,99 @@
+                 }
+               } catch {}
+             }
++
++            // ✅ PATCH_2: 모든 CSS 파일 재검증 (누락된 파일 처리)
++            try {
++              const cssDir = path.join(saveDir, 'css');
++              const allCssFiles = await fs.readdir(cssDir).catch(() => []);
++              const reprocessedFiles = [];
++
++              for (const cssFile of allCssFiles) {
++                const cssFilePath = path.join(cssDir, cssFile);
++
++                // 이미 처리된 파일은 스킵
++                const alreadyProcessed = cssFilePaths.some(item => item.filePath === cssFilePath);
++                if (alreadyProcessed) {
++                  continue;
++                }
++
++                try {
++                  let cssContent = await fs.readFile(cssFilePath, 'utf-8');
++                  let cssModified = false;
++                  let fixedUrls = [];
++
++                  // 모든 url() 패턴 추출
++                  const urlMatches = [...cssContent.matchAll(/url\(["']?([^"')]+)["']?\)/g)];
++
++                  for (const match of urlMatches) {
++                    const originalUrl = match[1];
++
++                    // data: URL, fragment는 스킵
++                    if (originalUrl.startsWith('data:') || originalUrl.startsWith('#')) {
++                      continue;
++                    }
++
++                    // resourceMap에서 로컬 경로 찾기 (다양한 매칭 방식 시도)
++                    let localPath = null;
++
++                    // 1. 완전 일치
++                    localPath = resourceMap.get(originalUrl);
++
++                    // 2. URL 정규화 후 매칭
++                    if (!localPath) {
++                      try {
++                        const normalizedUrl = new URL(originalUrl).href;
++                        localPath = resourceMap.get(normalizedUrl);
++                      } catch {}
++                    }
++
++                    // 3. 파일명 기준 매칭 (최후의 수단)
++                    if (!localPath) {
++                      try {
++                        const fileName = path.basename(new URL(originalUrl, 'https://example.com').pathname);
++                        for (const [mappedUrl, mappedPath] of resourceMap.entries()) {
++                          if (mappedPath.endsWith(fileName)) {
++                            localPath = mappedPath;
++                            break;
++                          }
++                        }
++                      } catch {}
++                    }
++
++                    if (localPath) {
++                      // CSS는 css/ 폴더에 있으므로 ../fonts/, ../images/ 등으로 참조
++                      const cssRelativePath = '../' + localPath;
++
++                      // URL 치환 (안전한 방식)
++                      const originalPattern = originalUrl.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
++                      const regex = new RegExp(originalPattern, 'g');
++                      cssContent = cssContent.replace(regex, cssRelativePath);
++
++                      cssModified = true;
++                      fixedUrls.push({ from: originalUrl, to: cssRelativePath });
++                    }
++                  }
++
++                  if (cssModified) {
++                    await fs.writeFile(cssFilePath, cssContent, 'utf-8');
++                    reprocessedFiles.push({
++                      file: cssFile,
++                      fixedCount: fixedUrls.length,
++                      details: fixedUrls
++                    });
++                    console.log(JSON.stringify({
++                      type: 'css-reprocessed',
++                      path: cssFilePath,
++                      fixedUrls: fixedUrls.length
++                    }));
++                  }
++                } catch (e) {
++                  console.error(JSON.stringify({
++                    type: 'css-reprocess-error',
++                    file: cssFile,
++                    error: e.message
++                  }));
++                }
++              }
++
++              // 재처리 통계 출력
++              if (reprocessedFiles.length > 0) {
++                console.log(JSON.stringify({
++                  type: 'css-reprocess-summary',
++                  totalReprocessed: reprocessedFiles.length,
++                  totalUrlsFixed: reprocessedFiles.reduce((sum, f) => sum + f.fixedCount, 0),
++                  files: reprocessedFiles.map(f => ({ file: f.file, fixedCount: f.fixedCount }))
++                }));
++              }
++            } catch (e) {
++              console.error(JSON.stringify({
++                type: 'css-reprocess-fatal-error',
++                error: e.message
++              }));
++            }
+
+             // 스크린샷 저장
+             console.log(JSON.stringify({ type: 'debug', step: 8, message: 'Taking screenshot' }));

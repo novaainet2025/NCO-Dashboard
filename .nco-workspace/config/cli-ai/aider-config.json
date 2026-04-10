@@ -1,0 +1,102 @@
+{
+  "cli": "aider",
+  "providerId": "aider",
+  "version": "1.0.0",
+  "description": "Aider CLI NCO 통합 설정",
+  "executable": {
+    "path": "aider",
+    "type": "cli",
+    "requiresTTY": false,
+    "supportsNonInteractive": true
+  },
+  "defaultOptions": {
+    "model": "claude-3-5-sonnet-20241022",
+    "yesAlways": true,
+    "noAutoCommits": true,
+    "noPretty": true
+  },
+  "ncoIntegration": {
+    "workerScript": "aider --model \"$MODEL\" --message \"$PROMPT\" --yes-always --no-auto-commits",
+    "outputFormat": "text",
+    "errorHandling": {
+      "parseJson": false,
+      "checkExitCode": true,
+      "timeout": 120000
+    }
+  },
+  "models": {
+    "recommended": [
+      "claude-3-5-sonnet-20241022",
+      "claude-3-opus-20240229",
+      "gpt-4o",
+      "gpt-4-turbo"
+    ],
+    "default": "claude-3-5-sonnet-20241022"
+  },
+  "security": {
+    "gitAware": true,
+    "forbiddenFiles": [
+      ".env",
+      ".env.local",
+      "credentials.json",
+      "secrets.json",
+      "*.pem",
+      "*.key"
+    ],
+    "aiderIgnore": ".aiderignore"
+  },
+  "strengths": {
+    "multiFileRefactoring": true,
+    "gitIntegration": true,
+    "diffBasedChanges": true,
+    "codeConsistency": true
+  },
+  "examples": {
+    "basic": "aider --model claude-3-5-sonnet-20241022 --message \"$PROMPT\" --yes-always /path/to/files",
+    "refactor": "aider --model claude-3-5-sonnet-20241022 --message \"Refactor: $INSTRUCTIONS\" --yes-always --no-auto-commits src/**/*.ts",
+    "multiFile": "aider --model claude-3-5-sonnet-20241022 --message \"$PROMPT\" --yes-always --read src/types/*.ts src/lib/*.ts"
+  },
+  "fileAccess": {
+    "native": true,
+    "tools": {
+      "read": "via git and file system",
+      "write": "via aider edit",
+      "edit": "via aider diff-based changes",
+      "bash": "not supported directly"
+    },
+    "gitModes": ["diff", "whole-file"],
+    "ncoFileApi": {
+      "enabled": true,
+      "baseUrl": "http://localhost:6260/api/file-tree",
+      "note": "Alternative for file operations"
+    }
+  },
+  "rateLimit": {
+    "quotaExceeded": 600,
+    "rateLimit": 60,
+    "default": 120
+  },
+  "fallback": {
+    "order": ["claude-code", "gemini", "codex"],
+    "note": "Fallback to similar code generation capabilities"
+  },
+  "skillTriggers": {
+    "claude-subagent-orchestration": {
+      "enabled": true,
+      "autoLoad": true,
+      "triggerPatterns": [
+        "subagent", "서브에이전트", "spawn agent", "create agent",
+        "delegate task", "작업 위임", "병렬 에이전트", "parallel agents",
+        "aider agent", "refactor codebase", "코드베이스 리팩토링", "멀티에이전트"
+      ],
+      "api": {
+        "spawn": "http://localhost:6260/api/subagent/spawn",
+        "status": "http://localhost:6260/api/subagent/status",
+        "list": "http://localhost:6260/api/subagent/list",
+        "stop": "http://localhost:6260/api/subagent/stop"
+      },
+      "cli": "./scripts/nco-subagent.sh",
+      "documentation": ".nco-workspace/docs/cli-ai/SUBAGENT-SKILL-GUIDE.md"
+    }
+  }
+}

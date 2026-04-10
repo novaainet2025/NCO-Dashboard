@@ -1,0 +1,24 @@
+{
+  "id": "skill-0a8990e682db-1767761740665",
+  "name": "InstructionsCardText",
+  "type": "skill",
+  "category": "card",
+  "tags": [
+    "component"
+  ],
+  "html": "<p class=\"instructions-card-text\">We'll be glad to help you out &nbsp;with your queries. Please contact us at the Webflow template support &nbsp;page and you shall hear back very soon.</p>",
+  "css": ".instructions-card-text {\n  color: var(--_colors-plates---gray);\n}",
+  "reusabilityScore": 85,
+  "sourceUrl": "https://ritovex.webflow.io/utility-pages/instructions/index.html",
+  "fingerprint": {
+    "contentHash": "9405d22ee7c85f7a",
+    "structureHash": "b9e79e025970338b",
+    "combined": "9458472305aa1552b11617c1"
+  },
+  "metadata": {
+    "extractedAt": "2026-01-07T04:55:40.665Z",
+    "extractorType": "skill",
+    "version": "1.0.0",
+    "registeredAt": "2026-01-07T04:55:45.225Z"
+  }
+}

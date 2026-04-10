@@ -1,0 +1,14 @@
+{
+  "id": "navbarlogoleftcontainer-1767760733917-30",
+  "name": "NavbarLogoLeftContainer",
+  "type": "section",
+  "category": "Layout",
+  "html": "<div data-animation=\"default\" data-collapse=\"medium\" data-duration=\"400\" data-easing=\"ease\" data-easing2=\"ease\" role=\"banner\" class=\"navbar-logo-left-container shadow-three w-nav\"><div data-w-id=\"03b7d350-5f42-547a-b4d6-be27ef8aff04\" class=\"navbar-wrapper-3\" style=\"will-change: background; background-color: rgba(255, 255, 255, 0);\"><div class=\"div-block-2\"><a href=\"./index.html\" aria-current=\"page\" class=\"navbar-brand-2 w-nav-brand w--current\" aria-label=\"home\"><img loading=\"lazy\" src=\"images/67a5fbb8c1bbd60c8bd785ca_Frame_2.png\" alt=\"\"></a></div><ul role=\"list\" class=\"nav-menu-two-2 w-list-unstyled\"><li class=\"list-item-14\"><a href=\"#home\" class=\"nav-link-4 w--current\">Home</a><a href=\"#about-us\" class=\"nav-link-4\">About us</a><a href=\"/#services\" class=\"nav-link-4\">Services</a><a href=\"/#work\" class=\"nav-link-4\">Work</a><a href=\"/#team\" class=\"nav-link-4\">Team</a><a href=\"/#pricing\" class=\"nav-link-4\">Pricing</a><a href=\"/#award\" class=\"nav-link-4\">Awards</a></li></ul><div class=\"div-block-50\"><div data-w-id=\"03b7d350-5f42-547a-b4d6-be27ef8aff17\" class=\"div-block-53\"><img data-w-id=\"03b7d350-5f42-547a-b4d6-be27ef8aff18\" loading=\"lazy\" alt=\"menu-icon\" src=\"images/68e4b4ad148fb73ce88066c5_menu-icon.svg\" class=\"image-28\"></div><a data-w-id=\"fd288f42-3e11-14d5-988f-4ecf39ac68a1\" href=\"contact/index.html\" class=\"c2a-button w-inline-block\"><div class=\"text-block-5\">Let's Collaborate</div><div class=\"btn-icon\"><img src=\"images/67a9e2599fa438b2b5ca91b6_arrow-top-right.png\" loading=\"lazy\" width=\"8\" height=\"8\" alt=\"\"></div></a></div></div><div class=\"w-nav-overlay\" data-wf-ignore=\"\" id=\"w-nav-overlay-0\"></div></div>",
+  "css": "div.navbar-wrapper-3 { will-change: background; background-color: rgba(255, 255, 255, 0); }",
+  "source": "https://awakeagency.webflow.io",
+  "sourceFile": "index.html",
+  "taskId": "dl-1767760355150-b8l3s2n",
+  "reusabilityScore": 95,
+  "extractedAt": "2026-01-07T04:38:53.917Z",
+  "version": "1.0.0"
+}

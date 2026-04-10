@@ -1,0 +1,291 @@
+{
+  "issues": [
+    {
+      "id": "ISSUE-WD-001",
+      "taskId": "WD-COMPLETE-2025",
+      "title": "NCO Web Downloader Complete System Implementation",
+      "description": "100% 웹사이트 다운로드, Next.js 마이그레이션, 컴포넌트화, AI 학습 시스템 구현",
+      "priority": "P0",
+      "status": "open",
+      "category": "web-downloader",
+      "createdAt": "2025-12-25T00:00:00Z",
+      "updatedAt": "2025-12-25T00:00:00Z",
+      "phases": 11,
+      "totalTasks": 45,
+      "completedTasks": 2,
+      "testSites": [
+        "https://congra-temlis.webflow.io/",
+        "https://wallettemplate.framer.website/",
+        "https://oxbridge-template.webflow.io/",
+        "https://vrtxs.webflow.io/",
+        "https://fitflow-template.framer.website/",
+        "https://awakeagency.webflow.io/",
+        "https://vistraa.webflow.io/",
+        "https://cryptix.framer.website/",
+        "https://fizens.framer.ai/",
+        "https://unusually.webflow.io/",
+        "https://kitpro-audrey.webflow.io/",
+        "https://ritovex.webflow.io/",
+        "https://viral-sma.framer.website/",
+        "https://pearl.framer.website/"
+      ],
+      "keyFeatures": [
+        "PHP/동적 스크립트 → HTML 변환",
+        "모든 리소스 다운로드 (이미지, 폰트, CSS, JS)",
+        "100% 애니메이션 피델리티 (3계층 검증)",
+        "Next.js 마이그레이션",
+        "자동 컴포넌트 추출 및 등록",
+        "컴포넌트 라이브러리 UI",
+        "실시간 WYSIWYG 편집기",
+        "CI/CD 통합",
+        "AI 학습 및 강화학습",
+        "자연어 기반 수정"
+      ],
+      "collaboration": {
+        "required": true,
+        "modes": ["/nco-parallel", "/nco-discussion", "/nco-consensus"]
+      },
+      "logs": [
+        {
+          "timestamp": "2025-12-25T00:00:00Z",
+          "action": "created",
+          "message": "Issue created with 11 phases, 45 tasks"
+        },
+        {
+          "timestamp": "2025-12-25T00:00:00Z",
+          "action": "completed",
+          "message": "Phase 2 - Task 2.1, 2.2 completed (Animation Library Suite, 3계층 검증)"
+        },
+        {
+          "timestamp": "2025-12-26T00:00:00Z",
+          "action": "analysis",
+          "message": "시스템 분석 완료: 55개 TS 파일, 31K+ 줄 코드, 완성도 85%"
+        },
+        {
+          "timestamp": "2025-12-26T00:00:00Z",
+          "action": "task_master",
+          "message": "Task Master 계획 수립 완료: web-downloader-complete-system.json"
+        },
+        {
+          "timestamp": "2025-12-26T00:00:00Z",
+          "action": "in_progress",
+          "message": "AI 협업 모드로 아키텍처 설계 시작"
+        }
+      ],
+      "references": {
+        "taskMaster": ".nco-workspace/tasks/active/task-master-web-downloader-complete.json",
+        "docs": ".nco-workspace/docs/animation-comparison-engine.md",
+        "rules": ".nco-rules/WEB-DOWNLOADER-VERIFICATION-RULES.md",
+        "skill": ".nco-workspace/skills/installed/nco-compare-animation.md"
+      }
+    },
+    {
+      "id": "ISSUE-PE-002",
+      "taskId": "PE-HTML-CORRUPTION-2025",
+      "title": "PreviewEditor HTML 손상 문제 - CSS가 텍스트로 표시됨",
+      "description": "미리보기 편집기에서 요소/코드 수정 시 HTML 페이지가 손상되어 CSS가 텍스트로 렌더링되는 문제",
+      "priority": "P1",
+      "status": "resolved",
+      "category": "preview-editor",
+      "createdAt": "2025-12-29T01:00:00Z",
+      "updatedAt": "2025-12-29T02:30:00Z",
+      "resolvedAt": "2025-12-29T02:30:00Z",
+      "rootCauses": [
+        {
+          "cause": "Framer 사이트 다운로드 시 <style> 태그 공백 손실",
+          "detail": "<styledata-framer-css-ssr-minified> → 유효하지 않은 태그로 인해 CSS가 텍스트로 렌더링",
+          "fix": "sed로 <styledata- → <style data- 공백 추가"
+        },
+        {
+          "cause": "실시간 미리보기의 postMessage/innerHTML 방식",
+          "detail": "body.innerHTML 교체 시 head의 style 태그 손실",
+          "fix": "iframe.srcdoc 방식으로 전체 HTML 안전하게 교체"
+        },
+        {
+          "cause": "Cheerio HTML 파싱 설정",
+          "detail": "decodeEntities: true(기본값)이 HTML 엔티티를 손상시킴",
+          "fix": "cheerio.load(html, { decodeEntities: false })"
+        }
+      ],
+      "fixes": [
+        {
+          "file": "src/components/web-downloader/PreviewEditor.tsx",
+          "change": "updateLivePreview 함수를 iframe.srcdoc 방식으로 변경",
+          "lines": "2531-2608"
+        },
+        {
+          "file": "vite-web-downloader-plugin.ts",
+          "change": "Cheerio 옵션에 decodeEntities: false 추가",
+          "lines": "8614-8620"
+        },
+        {
+          "file": "downloads/*/index.html",
+          "change": "<styledata- → <style data- 공백 수정",
+          "command": "sed -i 's/<styledata-/<style data-/g'"
+        }
+      ],
+      "testFiles": [
+        "tests/e2e/live-preview-test.spec.ts",
+        "tests/e2e/preview-editor-html-corruption-test.spec.ts"
+      ],
+      "logs": [
+        {
+          "timestamp": "2025-12-29T01:00:00Z",
+          "action": "reported",
+          "message": "사용자 보고: 미리보기 편집기에서 요소/코드 수정 시 HTML이 깨짐"
+        },
+        {
+          "timestamp": "2025-12-29T01:30:00Z",
+          "action": "analyzed",
+          "message": "원인 분석: update-html-content의 body.innerHTML 교체 방식 문제"
+        },
+        {
+          "timestamp": "2025-12-29T02:00:00Z",
+          "action": "fixed",
+          "message": "iframe.srcdoc 방식으로 실시간 미리보기 수정"
+        },
+        {
+          "timestamp": "2025-12-29T02:15:00Z",
+          "action": "root_cause_found",
+          "message": "<styledata- 태그 공백 누락 발견 - Framer 다운로드 시 발생"
+        },
+        {
+          "timestamp": "2025-12-29T02:30:00Z",
+          "action": "resolved",
+          "message": "모든 수정 적용 완료, 시각적 테스트 통과"
+        }
+      ],
+      "prevention": [
+        "다운로드 후 HTML 유효성 검사 추가",
+        "태그 속성 공백 보존 처리 추가",
+        "실시간 미리보기 E2E 테스트 자동화"
+      ]
+    }
+    ,
+    {
+      "id": "ISSUE-GK-003",
+      "taskId": "GK-SMART-ROTATION-2025",
+      "title": "Gemini API 키 스마트 로테이션 구현",
+      "description": "Gemini API 키 14개를 NCO 대시보드, n8n, bolt.diy에서 스마트하게 로테이션하여 레이트 리밋 시 자동 전환하는 기능",
+      "priority": "P1",
+      "status": "resolved",
+      "category": "ai-integration",
+      "createdAt": "2025-12-31T00:00:00Z",
+      "updatedAt": "2025-12-31T00:55:00Z",
+      "resolvedAt": "2025-12-31T00:55:00Z",
+      "features": [
+        "키별 레이트 리밋 상태 추적 (available, limited, error)",
+        "Round-robin 방식 건강한 키 우선 선택",
+        "레이트 리밋 시 자동으로 다음 키로 전환 (최대 3회 재시도)",
+        "에러 메시지에서 쿨다운 시간 자동 파싱",
+        "쿨다운 만료 시 자동 복구",
+        "localStorage 영구 저장",
+        "API 엔드포인트 (/api/gemini-keys/*)"
+      ],
+      "files": [
+        {
+          "path": "src/lib/gemini-key-manager.ts",
+          "description": "Gemini API 키 매니저 싱글톤 (키별 상태 추적, 스마트 선택)"
+        },
+        {
+          "path": "vite-gemini-keys-plugin.ts",
+          "description": "키 상태 모니터링 API 엔드포인트"
+        },
+        {
+          "path": "bolt-diy-integration/app/lib/modules/llm/providers/nco.ts",
+          "description": "스마트 키 로테이션 및 자동 재시도 래퍼"
+        },
+        {
+          "path": "vite.config.ts",
+          "description": "geminiKeysPlugin 등록"
+        }
+      ],
+      "apiEndpoints": [
+        "GET /api/gemini-keys/status - 전체 키 상태",
+        "GET /api/gemini-keys/stats - 요약 통계",
+        "POST /api/gemini-keys/reset - 상태 초기화",
+        "POST /api/gemini-keys/mark-limited - 키 리밋 설정",
+        "POST /api/gemini-keys/mark-success - 키 성공 표시",
+        "POST /api/gemini-keys/sync - 클라이언트-서버 동기화"
+      ],
+      "testResults": {
+        "passed": 7,
+        "failed": 0,
+        "testFile": "tests/e2e/gemini-api-integration.spec.ts",
+        "screenshots": [
+          "temp-ing/gemini-01-chat-page.png",
+          "temp-ing/gemini-03-monitoring-page.png",
+          "temp-ing/gemini-04-health-page.png",
+          "temp-ing/gemini-05-n8n-page.png",
+          "temp-ing/gemini-06-bolt-diy-page.png",
+          "temp-ing/gemini-07-final-dashboard.png"
+        ]
+      },
+      "integrationVerified": {
+        "ncoDashboard": true,
+        "n8n": true,
+        "boltDiy": true
+      },
+      "logs": [
+        {
+          "timestamp": "2025-12-31T00:00:00Z",
+          "action": "requested",
+          "message": "Gemini API 키 스마트 로테이션 기능 요청"
+        },
+        {
+          "timestamp": "2025-12-31T00:30:00Z",
+          "action": "implemented",
+          "message": "GeminiKeyManager 싱글톤 및 자동 재시도 래퍼 구현"
+        },
+        {
+          "timestamp": "2025-12-31T00:45:00Z",
+          "action": "tested",
+          "message": "Playwright E2E 테스트 7개 모두 통과"
+        },
+        {
+          "timestamp": "2025-12-31T00:55:00Z",
+          "action": "resolved",
+          "message": "NCO Dashboard, n8n, bolt.diy 통합 검증 완료"
+        }
+      ],
+      "configuration": {
+        "envVar": "GEMINI_API_KEYS",
+        "location": "C:\\opt\\neural-cli-orchestrator\\.env",
+        "keysCount": 14,
+        "cooldownTimes": {
+          "quotaExceeded": "10 hours",
+          "resourceExhausted": "1 minute",
+          "429": "1 minute",
+          "default": "5 minutes"
+        }
+      },
+      "keyValidation": {
+        "timestamp": "2025-12-31T01:35:00Z",
+        "validKeys": 14,
+        "workingKeys": 10,
+        "rateLimitedKeys": 4,
+        "failedKeys": 0,
+        "recommendedModel": "gemini-2.5-flash",
+        "modelCompatibility": {
+          "gemini-2.5-flash": "available",
+          "gemini-flash-latest": "available",
+          "gemma-3-*-it": "available",
+          "gemini-2.0-flash": "free tier quota 0",
+          "gemini-1.5-flash": "not available",
+          "gemini-pro": "not available"
+        },
+        "updatedFiles": [
+          "bolt-diy-integration/app/lib/modules/llm/providers/nco.ts",
+          "bolt-diy-integration/app/lib/modules/llm/providers/google.ts",
+          "vite-web-downloader-plugin.ts"
+        ]
+      }
+    }
+  ],
+  "metadata": {
+    "lastUpdated": "2025-12-31T01:40:00Z",
+    "totalIssues": 3,
+    "openIssues": 1,
+    "closedIssues": 2
+  }
+}

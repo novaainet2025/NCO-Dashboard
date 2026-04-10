@@ -1,0 +1,14 @@
+{
+  "id": "enrollmentbuttonnavbar-1767760732522-493",
+  "name": "EnrollmentButtonNavbar",
+  "type": "component",
+  "category": "UI Component",
+  "html": "<div class=\"enrollment-button-navbar\"><a data-wf--light-link--variant=\"is-bold-black\" href=\"enrollment/index.html\" class=\"link-item w-variant-ecbd62cf-ba8e-8ec7-3d15-b2451f326f78 w-inline-block\"><div class=\"link-default\" style=\"translate: none; rotate: none; scale: none; transform: translate(0px, 0%);\">Enrollment</div><div class=\"link-absolute\" style=\"translate: none; rotate: none; scale: none; transform: translate(0px, 0%);\">Enrollment</div></a></div>",
+  "css": "div.link-default { translate: none; rotate: none; scale: none; transform: translate(0px, 0%); }\n\ndiv.link-absolute { translate: none; rotate: none; scale: none; transform: translate(0px, 0%); }",
+  "source": "https://oxbridge-template.webflow.io",
+  "sourceFile": "index.html",
+  "taskId": "dl-1767760355011-0kunbb2",
+  "reusabilityScore": 90,
+  "extractedAt": "2026-01-07T04:38:52.522Z",
+  "version": "1.0.0"
+}

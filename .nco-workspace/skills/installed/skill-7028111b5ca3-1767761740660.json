@@ -1,0 +1,25 @@
+{
+  "id": "skill-7028111b5ca3-1767761740660",
+  "name": "WTabs0DataWTab0",
+  "type": "skill",
+  "category": "form",
+  "tags": [
+    "component",
+    "interactive"
+  ],
+  "html": "<a data-w-tab=\"Tab 1\" class=\"single-faq-accordion-wrap w-inline-block w-tab-link w--current\" id=\"w-tabs-0-data-w-tab-0\" href=\"#w-tabs-0-data-w-pane-0\" role=\"tab\" aria-controls=\"w-tabs-0-data-w-pane-0\" aria-selected=\"true\"><div class=\"faq-accordion-question-wrap\"><div class=\"faq-question\">What Services Do You Offer?</div><div class=\"faq-icon-wrapper\"><img loading=\"lazy\" src=\"../../images/68af5ce71c07351569a5efe0_Faq_Icon.svg\" alt=\"Plus\" class=\"faq-icon\" style=\"transform: translate3d(0px, 0px, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(225deg) skew(0deg, 0deg); transform-style: preserve-3d;\"></div></div><div class=\"core-values-accordion-answer-wrap\" style=\"width: 100%;\"><div class=\"faq-answer\"><p class=\"faq-answer-text\">The provided image already contains placeholder text for this section. I've retained it as requested, but typically, this would be more specific.</p></div></div></a>",
+  "css": ".single-faq-accordion-wrap {\n  background-color: var(--_colors-plates---light-gray);\n    border: 1px #0000001a;\n    border-bottom-style: solid;\n    border-radius: 14px;\n    padding: 24px 28px;\n    text-decoration: none;\n  border-radius: 12px;\n      padding: 20px;\n  border-radius: 10px;\n      padding: 16px;\n  padding: 15px 12px;\n}\n\n.w-inline-block {\n  max-width: 100%;\n    display: inline-block;\n}\n\n.w-tab-link {\n  vertical-align: top;\n    text-align: left;\n    cursor: pointer;\n    color: #222;\n    background-color: #ddd;\n    padding: 9px 30px;\n    text-decoration: none;\n    display: inline-block;\n    position: relative;\n}\n\n.faq-accordion-question-wrap {\n  grid-column-gap: 20px;\n    grid-row-gap: 20px;\n    justify-content: space-between;\n    align-items: center;\n    display: flex;\n  justify-content: space-between;\n      align-items: flex-start;\n  grid-column-gap: 8px;\n      grid-row-gap: 10px;\n}\n\n.faq-question {\n  color: var(--_colors-plates---primary);\n    font-size: var(--_typography---titles--h6);\n    letter-spacing: -.48px;\n    font-weight: 700;\n    line-height: 150%;\n  font-size: 24px;\n  letter-spacing: -.1px;\n      font-size: 20px;\n      line-height: 130%;\n  font-size: 18px;\n      font-weight: 500;\n}\n\n.faq-icon-wrapper {\n  justify-content: center;\n    align-items: center;\n    display: flex;\n  flex: none;\n      width: 100%;\n      max-width: 15px;\n  width: 100%;\n      max-width: 14px;\n}\n\n.faq-icon {\n  z-index: 1;\n    position: relative;\n}\n\n.core-values-accordion-answer-wrap {\n  overflow: hidden;\n}\n\n.faq-answer {\n  color: #5f7589;\n    width: 100%;\n    max-width: 100%;\n    padding-top: 18px;\n    font-size: 16px;\n    line-height: 26px;\n  max-width: 100%;\n      font-size: 16px;\n  font-size: 15px;\n      line-height: 25px;\n  letter-spacing: 0;\n      padding-top: 15px;\n      font-size: 14px;\n      line-height: 24px;\n}\n\n.faq-answer-text {\n  color: var(--_colors-plates---gray);\n    font-size: var(--_typography---paragraphs--md-body);\n    border-top: 1px solid #4948521a;\n    width: 100%;\n    max-width: 850px;\n    padding-top: 12px;\n    line-height: 150%;\n}\n\nimg.faq-icon { transform: translate3d(0px, 0px, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(225deg) skew(0deg, 0deg); transform-style: preserve-3d; }\n\ndiv.core-values-accordion-answer-wrap { width: 100%; }",
+  "reusabilityScore": 92,
+  "sourceUrl": "https://ritovex.webflow.io/template-pages/services/index.html",
+  "fingerprint": {
+    "contentHash": "dd11ee8341896fbf",
+    "structureHash": "4c380406f0c87583",
+    "combined": "5c0c04b988dcd56f70102dc1"
+  },
+  "metadata": {
+    "extractedAt": "2026-01-07T04:55:40.660Z",
+    "extractorType": "skill",
+    "version": "1.0.0",
+    "registeredAt": "2026-01-07T04:55:42.711Z"
+  }
+}

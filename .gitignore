@@ -1,0 +1,60 @@
+# Dependencies
+node_modules/
+.pnp
+.pnp.js
+
+# Build output
+dist/
+build/
+*.tsbuildinfo
+
+# Environment variables (NEVER commit real tokens)
+.env
+.env.local
+.env.*.local
+
+# Editor / IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Debug logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Test results
+test-results/
+playwright-report/
+
+# Temporary files
+*.tmp
+*.bak
+nul
+bundle-analysis-report.txt
+
+# Claude CLI temp files
+tmpclaude-*.cwd
+
+# Redis dump
+dump.rdb
+
+# MCP playwright screenshots (large binary files)
+.playwright-mcp/
+
+# Large log files
+logs/
+*.log
+
+# Downloaded project caches (large binaries)
+downloads/**/.next/
+downloads/**/node_modules/
+downloads/**/.nuxt/
+downloads/**/.output/

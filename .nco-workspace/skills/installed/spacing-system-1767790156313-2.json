@@ -1,0 +1,25 @@
+{
+  "id": "spacing-system-1767790156313-2",
+  "name": "Spacing System",
+  "type": "style",
+  "category": "spacing",
+  "css": ":root {\n  --spacing-0: 0px;\n  --spacing-1: 4px;\n  --spacing-2: 8px;\n  --spacing-3: 12px;\n  --spacing-4: 16px;\n  --spacing-5: 20px;\n  --spacing-6: 24px;\n  --spacing-7: 48px;\n  --spacing-8: 192px;\n  --container-0: 100%;\n  --container-1: 100%;\n}",
+  "js": "",
+  "tags": [
+    "spacing",
+    "layout",
+    "design-system"
+  ],
+  "metadata": {
+    "complexity": 2,
+    "usageCount": 0,
+    "dependencies": []
+  },
+  "variants": [],
+  "source": "https://cryptix.framer.website",
+  "sourceFile": "404/index.html",
+  "taskId": "dl-1767760823551-8f3v9nn",
+  "reusabilityScore": 20,
+  "extractedAt": "2026-01-07T12:49:16.313Z",
+  "version": "1.0.0"
+}

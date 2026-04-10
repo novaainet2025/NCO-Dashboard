@@ -1,0 +1,26 @@
+{
+  "id": "section---framer-4q7zm-1767785439410-10",
+  "name": "Section: .framer-4Q7zM",
+  "type": "layout",
+  "category": "section",
+  "css": ".framer-4Q7zM {\n  display: flex;\n  flex-direction: row;\n  padding: 80px 20px 24px;\n  width: 1920px;\n  background: rgba(0, 0, 0, 0) none repeat scroll 0% 0% / auto padding-box border-box;\n}",
+  "js": "",
+  "tags": [
+    "section",
+    "layout",
+    "structure"
+  ],
+  "metadata": {
+    "complexity": 3,
+    "usageCount": 0,
+    "dependencies": []
+  },
+  "variants": [],
+  "sourceSelector": ".framer-4Q7zM",
+  "source": "https://viral-sma.framer.website",
+  "sourceFile": "404/index.html",
+  "taskId": "dl-1767760824163-97x43xz",
+  "reusabilityScore": 30,
+  "extractedAt": "2026-01-07T11:30:39.410Z",
+  "version": "1.0.0"
+}

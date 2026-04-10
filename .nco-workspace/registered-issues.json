@@ -1,0 +1,1481 @@
+[
+  {
+    "id": "100-agent-console-1766056813619",
+    "type": "console",
+    "source": "100-agent",
+    "analysisId": "test-flow-1",
+    "count": 20,
+    "workspace": "default",
+    "timestamp": 1766056813619,
+    "status": "fixed",
+    "description": "console.log/warn/error 문 20개 발견 - 제거 또는 주석 처리 권장",
+    "fixedAt": 1766057073039,
+    "fixedCount": 50
+  },
+  {
+    "id": "100-agent-todo-1766056813619",
+    "type": "todo",
+    "source": "100-agent",
+    "analysisId": "test-flow-1",
+    "count": 3,
+    "workspace": "default",
+    "timestamp": 1766056813619,
+    "status": "dismissed",
+    "description": "TODO 주석 3개 발견 - 처리 필요",
+    "dismissedAt": 1766056824653
+  },
+  {
+    "id": "100-agent-fixme-1766056813619",
+    "type": "fixme",
+    "source": "100-agent",
+    "analysisId": "test-flow-1",
+    "count": 2,
+    "workspace": "default",
+    "timestamp": 1766056813619,
+    "status": "fixed",
+    "description": "FIXME 주석 2개 발견 - 긴급 수정 필요",
+    "fixedAt": 1766056885081,
+    "fixedCount": 0
+  },
+  {
+    "id": "100-agent-console-1766056883545",
+    "type": "console",
+    "source": "100-agent",
+    "analysisId": "dismiss-test-1766056883494",
+    "count": 5,
+    "workspace": "default",
+    "timestamp": 1766056883545,
+    "status": "fixed",
+    "description": "console.log/warn/error 문 5개 발견 - 제거 또는 주석 처리 권장",
+    "fixedAt": 1766056973697,
+    "fixedCount": 50
+  },
+  {
+    "id": "100-agent-console-1766056883558",
+    "type": "console",
+    "source": "100-agent",
+    "analysisId": "e2e-test-1766056883500",
+    "count": 10,
+    "workspace": "default",
+    "timestamp": 1766056883558,
+    "status": "fixed",
+    "description": "console.log/warn/error 문 10개 발견 - 제거 또는 주석 처리 권장",
+    "fixedAt": 1766057080870,
+    "fixedCount": 50
+  },
+  {
+    "id": "100-agent-todo-1766056883558",
+    "type": "todo",
+    "source": "100-agent",
+    "analysisId": "e2e-test-1766056883500",
+    "count": 5,
+    "workspace": "default",
+    "timestamp": 1766056883558,
+    "status": "fixed",
+    "description": "TODO 주석 5개 발견 - 처리 필요",
+    "fixedAt": 1766057087432,
+    "fixedCount": 0
+  },
+  {
+    "id": "100-agent-todo-1766056883580",
+    "type": "todo",
+    "source": "100-agent",
+    "analysisId": "fix-test-1766056883505",
+    "count": 5,
+    "workspace": "test",
+    "timestamp": 1766056883580,
+    "status": "fixed",
+    "description": "TODO 주석 5개 발견 - 처리 필요",
+    "fixedAt": 1766057092954,
+    "fixedCount": 0
+  },
+  {
+    "id": "AI-console-1766056883665",
+    "type": "console",
+    "source": "AI",
+    "analysisId": "api-test-1766056883536",
+    "count": 15,
+    "workspace": "test",
+    "timestamp": 1766056883665,
+    "status": "fixed",
+    "description": "console.log/warn/error 문 15개 발견 - 제거 또는 주석 처리 권장",
+    "fixedAt": 1766057098222,
+    "fixedCount": 50
+  },
+  {
+    "id": "AI-todo-1766056883665",
+    "type": "todo",
+    "source": "AI",
+    "analysisId": "api-test-1766056883536",
+    "count": 10,
+    "workspace": "test",
+    "timestamp": 1766056883665,
+    "status": "fixed",
+    "description": "TODO 주석 10개 발견 - 처리 필요",
+    "fixedAt": 1766057103356,
+    "fixedCount": 0
+  },
+  {
+    "id": "AI-fixme-1766056883665",
+    "type": "fixme",
+    "source": "AI",
+    "analysisId": "api-test-1766056883536",
+    "count": 5,
+    "workspace": "test",
+    "timestamp": 1766056883665,
+    "status": "fixed",
+    "description": "FIXME 주석 5개 발견 - 긴급 수정 필요",
+    "fixedAt": 1766057110369,
+    "fixedCount": 0
+  },
+  {
+    "id": "AI-console-1766056959479",
+    "type": "console",
+    "source": "AI",
+    "analysisId": "api-test-1766056959468",
+    "count": 15,
+    "workspace": "test",
+    "timestamp": 1766056959479,
+    "status": "fixed",
+    "description": "console.log/warn/error 문 15개 발견 - 제거 또는 주석 처리 권장",
+    "fixedAt": 1766057117646,
+    "fixedCount": 50
+  },
+  {
+    "id": "AI-todo-1766056959479",
+    "type": "todo",
+    "source": "AI",
+    "analysisId": "api-test-1766056959468",
+    "count": 10,
+    "workspace": "test",
+    "timestamp": 1766056959479,
+    "status": "fixed",
+    "description": "TODO 주석 10개 발견 - 처리 필요",
+    "fixedAt": 1766057121295,
+    "fixedCount": 0
+  },
+  {
+    "id": "AI-fixme-1766056959479",
+    "type": "fixme",
+    "source": "AI",
+    "analysisId": "api-test-1766056959468",
+    "count": 5,
+    "workspace": "test",
+    "timestamp": 1766056959479,
+    "status": "fixed",
+    "description": "FIXME 주석 5개 발견 - 긴급 수정 필요",
+    "fixedAt": 1766057126887,
+    "fixedCount": 0
+  },
+  {
+    "id": "100-agent-console-1766056972317",
+    "type": "console",
+    "source": "100-agent",
+    "analysisId": "dismiss-test-1766056972299",
+    "count": 5,
+    "workspace": "default",
+    "timestamp": 1766056972317,
+    "status": "fixed",
+    "description": "console.log/warn/error 문 5개 발견 - 제거 또는 주석 처리 권장",
+    "fixedAt": 1766057130114,
+    "fixedCount": 50
+  },
+  {
+    "id": "100-agent-console-1766056972339",
+    "type": "console",
+    "source": "100-agent",
+    "analysisId": "e2e-test-1766056972306",
+    "count": 10,
+    "workspace": "default",
+    "timestamp": 1766056972339,
+    "status": "fixed",
+    "description": "console.log/warn/error 문 10개 발견 - 제거 또는 주석 처리 권장",
+    "fixedAt": 1766057136632,
+    "fixedCount": 50
+  },
+  {
+    "id": "100-agent-todo-1766056972339",
+    "type": "todo",
+    "source": "100-agent",
+    "analysisId": "e2e-test-1766056972306",
+    "count": 5,
+    "workspace": "default",
+    "timestamp": 1766056972339,
+    "status": "fixed",
+    "description": "TODO 주석 5개 발견 - 처리 필요",
+    "fixedAt": 1766057139869,
+    "fixedCount": 0
+  },
+  {
+    "id": "100-agent-todo-1766056972352",
+    "type": "todo",
+    "source": "100-agent",
+    "analysisId": "fix-test-1766056972339",
+    "count": 5,
+    "workspace": "test",
+    "timestamp": 1766056972352,
+    "status": "fixed",
+    "description": "TODO 주석 5개 발견 - 처리 필요",
+    "fixedAt": 1766057145705,
+    "fixedCount": 0
+  },
+  {
+    "id": "100-agent-console-1766057036584",
+    "type": "console",
+    "source": "100-agent",
+    "analysisId": "analysis-1766057030479",
+    "count": 841,
+    "workspace": "/mnt/d/NCO-Dashboard",
+    "timestamp": 1766057036584,
+    "status": "fixed",
+    "description": "console.log/warn/error 문 841개 발견 - 제거 또는 주석 처리 권장",
+    "fixedAt": 1766057161844,
+    "fixedCount": 50
+  },
+  {
+    "id": "100-agent-magic-number-1766057036584",
+    "type": "magic-number",
+    "source": "100-agent",
+    "analysisId": "analysis-1766057030479",
+    "count": 188,
+    "workspace": "/mnt/d/NCO-Dashboard",
+    "timestamp": 1766057036584,
+    "status": "fixed",
+    "description": "매직 넘버 188개 발견 - 상수로 추출 권장",
+    "fixedAt": 1766057167667,
+    "fixedCount": 0
+  },
+  {
+    "id": "100-agent-todo-1766057036584",
+    "type": "todo",
+    "source": "100-agent",
+    "analysisId": "analysis-1766057030479",
+    "count": 19,
+    "workspace": "/mnt/d/NCO-Dashboard",
+    "timestamp": 1766057036584,
+    "status": "fixed",
+    "description": "TODO 주석 19개 발견 - 처리 필요",
+    "fixedAt": 1766057173204,
+    "fixedCount": 0
+  },
+  {
+    "id": "100-agent-fixme-1766057036584",
+    "type": "fixme",
+    "source": "100-agent",
+    "analysisId": "analysis-1766057030479",
+    "count": 3,
+    "workspace": "/mnt/d/NCO-Dashboard",
+    "timestamp": 1766057036584,
+    "status": "fixed",
+    "description": "FIXME 주석 3개 발견 - 긴급 수정 필요",
+    "fixedAt": 1766057183798,
+    "fixedCount": 0
+  },
+  {
+    "id": "100-agent-files-1766057036584",
+    "type": "high-issue-files",
+    "source": "100-agent",
+    "analysisId": "analysis-1766057030479",
+    "count": 268,
+    "workspace": "/mnt/d/NCO-Dashboard",
+    "timestamp": 1766057036584,
+    "status": "fixed",
+    "description": "이슈가 많은 파일 268개 발견",
+    "files": [
+      {
+        "file": "/mnt/d/NCO-Dashboard/src/components/analyzer/WorkspaceDiagramViewer.tsx",
+        "count": 10
+      },
+      {
+        "file": "/mnt/d/NCO-Dashboard/src/pages/unified/tabs/TaskMasterTab.tsx",
+        "count": 10
+      },
+      {
+        "file": "/mnt/d/NCO-Dashboard/src/components/chat/modes/ParallelChat.tsx",
+        "count": 10
+      },
+      {
+        "file": "/mnt/d/NCO-Dashboard/src/lib/diagram/dependency-analyzer.ts",
+        "count": 10
+      },
+      {
+        "file": "/mnt/d/NCO-Dashboard/src/components/chat/ChatSidebarV2.tsx",
+        "count": 10
+      },
+      {
+        "file": "/mnt/d/NCO-Dashboard/src/pages/WorkspaceTest.tsx",
+        "count": 10
+      },
+      {
+        "file": "/mnt/d/NCO-Dashboard/src/lib/debug-utils.ts",
+        "count": 10
+      },
+      {
+        "file": "/mnt/d/NCO-Dashboard/src/lib/terminal/fix-executor.ts",
+        "count": 10
+      },
+      {
+        "file": "/mnt/d/NCO-Dashboard/src/lib/security/vulnerability-search.ts",
+        "count": 10
+      },
+      {
+        "file": "/mnt/d/NCO-Dashboard/src/lib/smart-failover.ts",
+        "count": 10
+      },
+      {
+        "file": "/mnt/d/NCO-Dashboard/src/components/common/Mermaid.tsx",
+        "count": 10
+      },
+      {
+        "file": "/mnt/d/NCO-Dashboard/src/lib/tool-auto-trigger.ts",
+        "count": 10
+      },
+      {
+        "file": "/mnt/d/NCO-Dashboard/src/lib/security/batch-fix-engine.ts",
+        "count": 10
+      },
+      {
+        "file": "/mnt/d/NCO-Dashboard/src/lib/performance/performance-summary.ts",
+        "count": 10
+      },
+      {
+        "file": "/mnt/d/NCO-Dashboard/src/hooks/useSmartFailover.ts",
+        "count": 10
+      },
+      {
+        "file": "/mnt/d/NCO-Dashboard/src/components/diagram/UMLDiagramView.tsx",
+        "count": 10
+      },
+      {
+        "file": "/mnt/d/NCO-Dashboard/src/lib/mode-chat-storage.ts",
+        "count": 10
+      },
+      {
+        "file": "/mnt/d/NCO-Dashboard/src/lib/security/security-service.ts",
+        "count": 10
+      },
+      {
+        "file": "/mnt/d/NCO-Dashboard/src/lib/performance/sw-utils.ts",
+        "count": 10
+      },
+      {
+        "file": "/mnt/d/NCO-Dashboard/src/lib/nco-websocket.ts",
+        "count": 10
+      }
+    ],
+    "fixedAt": 1766057187582,
+    "fixedCount": 0
+  },
+  {
+    "id": "100-agent-console-1766057229578",
+    "type": "console",
+    "source": "100-agent",
+    "analysisId": "analysis-1766057223661",
+    "count": 841,
+    "workspace": "/mnt/d/NCO-Dashboard",
+    "timestamp": 1766057229578,
+    "status": "fixed",
+    "description": "console.log/warn/error 문 841개 발견 - 제거 또는 주석 처리 권장",
+    "fixedAt": 1766057369830,
+    "fixedCount": 50
+  },
+  {
+    "id": "100-agent-magic-number-1766057229578",
+    "type": "magic-number",
+    "source": "100-agent",
+    "analysisId": "analysis-1766057223661",
+    "count": 188,
+    "workspace": "/mnt/d/NCO-Dashboard",
+    "timestamp": 1766057229578,
+    "status": "fixed",
+    "description": "매직 넘버 188개 발견 - 상수로 추출 권장",
+    "fixedAt": 1766057374581,
+    "fixedCount": 0
+  },
+  {
+    "id": "100-agent-todo-1766057229578",
+    "type": "todo",
+    "source": "100-agent",
+    "analysisId": "analysis-1766057223661",
+    "count": 19,
+    "workspace": "/mnt/d/NCO-Dashboard",
+    "timestamp": 1766057229578,
+    "status": "fixed",
+    "description": "TODO 주석 19개 발견 - 처리 필요",
+    "fixedAt": 1766057379034,
+    "fixedCount": 0
+  },
+  {
+    "id": "100-agent-fixme-1766057229578",
+    "type": "fixme",
+    "source": "100-agent",
+    "analysisId": "analysis-1766057223661",
+    "count": 3,
+    "workspace": "/mnt/d/NCO-Dashboard",
+    "timestamp": 1766057229578,
+    "status": "fixed",
+    "description": "FIXME 주석 3개 발견 - 긴급 수정 필요",
+    "fixedAt": 1766057386689,
+    "fixedCount": 0
+  },
+  {
+    "id": "100-agent-files-1766057229578",
+    "type": "high-issue-files",
+    "source": "100-agent",
+    "analysisId": "analysis-1766057223661",
+    "count": 268,
+    "workspace": "/mnt/d/NCO-Dashboard",
+    "timestamp": 1766057229578,
+    "status": "fixed",
+    "description": "이슈가 많은 파일 268개 발견",
+    "files": [
+      {
+        "file": "/mnt/d/NCO-Dashboard/src/components/analyzer/WorkspaceDiagramViewer.tsx",
+        "count": 10
+      },
+      {
+        "file": "/mnt/d/NCO-Dashboard/src/pages/unified/tabs/TaskMasterTab.tsx",
+        "count": 10
+      },
+      {
+        "file": "/mnt/d/NCO-Dashboard/src/components/chat/modes/ParallelChat.tsx",
+        "count": 10
+      },
+      {
+        "file": "/mnt/d/NCO-Dashboard/src/lib/diagram/dependency-analyzer.ts",
+        "count": 10
+      },
+      {
+        "file": "/mnt/d/NCO-Dashboard/src/components/chat/ChatSidebarV2.tsx",
+        "count": 10
+      },
+      {
+        "file": "/mnt/d/NCO-Dashboard/src/hooks/useTerminalConnection.ts",
+        "count": 10
+      },
+      {
+        "file": "/mnt/d/NCO-Dashboard/src/pages/WorkspaceTest.tsx",
+        "count": 10
+      },
+      {
+        "file": "/mnt/d/NCO-Dashboard/src/lib/debug-utils.ts",
+        "count": 10
+      },
+      {
+        "file": "/mnt/d/NCO-Dashboard/src/lib/terminal/fix-executor.ts",
+        "count": 10
+      },
+      {
+        "file": "/mnt/d/NCO-Dashboard/src/lib/security/vulnerability-search.ts",
+        "count": 10
+      },
+      {
+        "file": "/mnt/d/NCO-Dashboard/src/lib/smart-failover.ts",
+        "count": 10
+      },
+      {
+        "file": "/mnt/d/NCO-Dashboard/src/lib/tool-auto-trigger.ts",
+        "count": 10
+      },
+      {
+        "file": "/mnt/d/NCO-Dashboard/src/core/fixed/plugin-loader.ts",
+        "count": 10
+      },
+      {
+        "file": "/mnt/d/NCO-Dashboard/src/lib/security/batch-fix-engine.ts",
+        "count": 10
+      },
+      {
+        "file": "/mnt/d/NCO-Dashboard/src/lib/performance/performance-summary.ts",
+        "count": 10
+      },
+      {
+        "file": "/mnt/d/NCO-Dashboard/src/components/diagram/UMLDiagramView.tsx",
+        "count": 10
+      },
+      {
+        "file": "/mnt/d/NCO-Dashboard/src/hooks/useSmartFailover.ts",
+        "count": 10
+      },
+      {
+        "file": "/mnt/d/NCO-Dashboard/src/lib/mode-chat-storage.ts",
+        "count": 10
+      },
+      {
+        "file": "/mnt/d/NCO-Dashboard/src/lib/security/security-service.ts",
+        "count": 10
+      },
+      {
+        "file": "/mnt/d/NCO-Dashboard/src/service-worker.ts",
+        "count": 10
+      }
+    ],
+    "fixedAt": 1766057390943,
+    "fixedCount": 0
+  },
+  {
+    "id": "100-agent-console-1766057942753",
+    "type": "console",
+    "source": "100-agent",
+    "analysisId": "e2e-test-1766057942738",
+    "count": 10,
+    "workspace": "default",
+    "timestamp": 1766057942753,
+    "status": "fixed",
+    "description": "console.log/warn/error 문 10개 발견 - 제거 또는 주석 처리 권장",
+    "fixedAt": 1766057956291,
+    "fixedCount": 50
+  },
+  {
+    "id": "100-agent-todo-1766057942753",
+    "type": "todo",
+    "source": "100-agent",
+    "analysisId": "e2e-test-1766057942738",
+    "count": 5,
+    "workspace": "default",
+    "timestamp": 1766057942753,
+    "status": "fixed",
+    "description": "TODO 주석 5개 발견 - 처리 필요",
+    "fixedAt": 1766058004929,
+    "fixedCount": 0
+  },
+  {
+    "id": "AI-console-1766057954835",
+    "type": "console",
+    "source": "AI",
+    "analysisId": "api-test-1766057954816",
+    "count": 15,
+    "workspace": "test",
+    "timestamp": 1766057954835,
+    "status": "fixed",
+    "description": "console.log/warn/error 문 15개 발견 - 제거 또는 주석 처리 권장",
+    "fixedAt": 1766058054273,
+    "fixedCount": 50
+  },
+  {
+    "id": "AI-todo-1766057954835",
+    "type": "todo",
+    "source": "AI",
+    "analysisId": "api-test-1766057954816",
+    "count": 10,
+    "workspace": "test",
+    "timestamp": 1766057954835,
+    "status": "fixed",
+    "description": "TODO 주석 10개 발견 - 처리 필요",
+    "fixedAt": 1766058126801,
+    "fixedCount": 0
+  },
+  {
+    "id": "AI-fixme-1766057954835",
+    "type": "fixme",
+    "source": "AI",
+    "analysisId": "api-test-1766057954816",
+    "count": 5,
+    "workspace": "test",
+    "timestamp": 1766057954835,
+    "status": "fixed",
+    "description": "FIXME 주석 5개 발견 - 긴급 수정 필요",
+    "fixedAt": 1766058139807,
+    "fixedCount": 0
+  },
+  {
+    "id": "100-agent-console-1766057954848",
+    "type": "console",
+    "source": "100-agent",
+    "analysisId": "dismiss-test-1766057954809",
+    "count": 5,
+    "workspace": "default",
+    "timestamp": 1766057954848,
+    "status": "fixed",
+    "description": "console.log/warn/error 문 5개 발견 - 제거 또는 주석 처리 권장",
+    "fixedAt": 1766058207199,
+    "fixedCount": 50
+  },
+  {
+    "id": "100-agent-todo-1766057954962",
+    "type": "todo",
+    "source": "100-agent",
+    "analysisId": "fix-test-1766057954847",
+    "count": 5,
+    "workspace": "test",
+    "timestamp": 1766057954962,
+    "status": "fixed",
+    "description": "TODO 주석 5개 발견 - 처리 필요",
+    "fixedAt": 1766058208291,
+    "fixedCount": 0
+  },
+  {
+    "id": "100-agent-console-1766057989778",
+    "type": "console",
+    "source": "100-agent",
+    "analysisId": "dismiss-test-1766057989750",
+    "count": 5,
+    "workspace": "default",
+    "timestamp": 1766057989778,
+    "status": "fixed",
+    "description": "console.log/warn/error 문 5개 발견 - 제거 또는 주석 처리 권장",
+    "fixedAt": 1766058217364,
+    "fixedCount": 50
+  },
+  {
+    "id": "AI-console-1766057990039",
+    "type": "console",
+    "source": "AI",
+    "analysisId": "api-test-1766057990020",
+    "count": 15,
+    "workspace": "test",
+    "timestamp": 1766057990039,
+    "status": "fixed",
+    "description": "console.log/warn/error 문 15개 발견 - 제거 또는 주석 처리 권장",
+    "fixedAt": 1766058220618,
+    "fixedCount": 50
+  },
+  {
+    "id": "AI-todo-1766057990039",
+    "type": "todo",
+    "source": "AI",
+    "analysisId": "api-test-1766057990020",
+    "count": 10,
+    "workspace": "test",
+    "timestamp": 1766057990039,
+    "status": "fixed",
+    "description": "TODO 주석 10개 발견 - 처리 필요",
+    "fixedAt": 1766058221695,
+    "fixedCount": 0
+  },
+  {
+    "id": "AI-fixme-1766057990039",
+    "type": "fixme",
+    "source": "AI",
+    "analysisId": "api-test-1766057990020",
+    "count": 5,
+    "workspace": "test",
+    "timestamp": 1766057990039,
+    "status": "fixed",
+    "description": "FIXME 주석 5개 발견 - 긴급 수정 필요",
+    "fixedAt": 1766058267034,
+    "fixedCount": 0
+  },
+  {
+    "id": "100-agent-console-1766057990054",
+    "type": "console",
+    "source": "100-agent",
+    "analysisId": "e2e-test-1766057990020",
+    "count": 10,
+    "workspace": "default",
+    "timestamp": 1766057990054,
+    "status": "fixed",
+    "description": "console.log/warn/error 문 10개 발견 - 제거 또는 주석 처리 권장",
+    "fixedAt": 1766058268510,
+    "fixedCount": 50
+  },
+  {
+    "id": "100-agent-todo-1766057990054",
+    "type": "todo",
+    "source": "100-agent",
+    "analysisId": "e2e-test-1766057990020",
+    "count": 5,
+    "workspace": "default",
+    "timestamp": 1766057990054,
+    "status": "fixed",
+    "description": "TODO 주석 5개 발견 - 처리 필요",
+    "fixedAt": 1766058269621,
+    "fixedCount": 0
+  },
+  {
+    "id": "100-agent-todo-1766058003515",
+    "type": "todo",
+    "source": "100-agent",
+    "analysisId": "fix-test-1766058003429",
+    "count": 5,
+    "workspace": "test",
+    "timestamp": 1766058003515,
+    "status": "fixed",
+    "description": "TODO 주석 5개 발견 - 처리 필요",
+    "fixedAt": 1766058270663,
+    "fixedCount": 0
+  },
+  {
+    "id": "100-agent-console-1766058003576",
+    "type": "console",
+    "source": "100-agent",
+    "analysisId": "fix-all-test-1766058003460",
+    "count": 15,
+    "workspace": "default",
+    "timestamp": 1766058003576,
+    "status": "fixed",
+    "description": "console.log/warn/error 문 15개 발견 - 제거 또는 주석 처리 권장",
+    "fixedAt": 1766058271786,
+    "fixedCount": 50
+  },
+  {
+    "id": "100-agent-todo-1766058003576",
+    "type": "todo",
+    "source": "100-agent",
+    "analysisId": "fix-all-test-1766058003460",
+    "count": 10,
+    "workspace": "default",
+    "timestamp": 1766058003576,
+    "status": "fixed",
+    "description": "TODO 주석 10개 발견 - 처리 필요",
+    "fixedAt": 1766058272827,
+    "fixedCount": 0
+  },
+  {
+    "id": "100-agent-fixme-1766058003576",
+    "type": "fixme",
+    "source": "100-agent",
+    "analysisId": "fix-all-test-1766058003460",
+    "count": 5,
+    "workspace": "default",
+    "timestamp": 1766058003576,
+    "status": "fixed",
+    "description": "FIXME 주석 5개 발견 - 긴급 수정 필요",
+    "fixedAt": 1766058273854,
+    "fixedCount": 0
+  },
+  {
+    "id": "AI-console-1766058052624",
+    "type": "console",
+    "source": "AI",
+    "analysisId": "api-test-1766058052608",
+    "count": 15,
+    "workspace": "test",
+    "timestamp": 1766058052624,
+    "status": "fixed",
+    "description": "console.log/warn/error 문 15개 발견 - 제거 또는 주석 처리 권장",
+    "fixedAt": 1766058280592,
+    "fixedCount": 50
+  },
+  {
+    "id": "AI-todo-1766058052624",
+    "type": "todo",
+    "source": "AI",
+    "analysisId": "api-test-1766058052608",
+    "count": 10,
+    "workspace": "test",
+    "timestamp": 1766058052624,
+    "status": "fixed",
+    "description": "TODO 주석 10개 발견 - 처리 필요",
+    "fixedAt": 1766058281711,
+    "fixedCount": 0
+  },
+  {
+    "id": "AI-fixme-1766058052624",
+    "type": "fixme",
+    "source": "AI",
+    "analysisId": "api-test-1766058052608",
+    "count": 5,
+    "workspace": "test",
+    "timestamp": 1766058052624,
+    "status": "fixed",
+    "description": "FIXME 주석 5개 발견 - 긴급 수정 필요",
+    "fixedAt": 1766058282831,
+    "fixedCount": 0
+  },
+  {
+    "id": "100-agent-todo-1766058052656",
+    "type": "todo",
+    "source": "100-agent",
+    "analysisId": "fix-test-1766058052643",
+    "count": 5,
+    "workspace": "test",
+    "timestamp": 1766058052656,
+    "status": "fixed",
+    "description": "TODO 주석 5개 발견 - 처리 필요",
+    "fixedAt": 1766058283963,
+    "fixedCount": 0
+  },
+  {
+    "id": "100-agent-console-1766058054291",
+    "type": "console",
+    "source": "100-agent",
+    "analysisId": "e2e-test-1766058052671",
+    "count": 10,
+    "workspace": "default",
+    "timestamp": 1766058054291,
+    "status": "fixed",
+    "description": "console.log/warn/error 문 10개 발견 - 제거 또는 주석 처리 권장",
+    "fixedAt": 1766058285066,
+    "fixedCount": 50
+  },
+  {
+    "id": "100-agent-todo-1766058054291",
+    "type": "todo",
+    "source": "100-agent",
+    "analysisId": "e2e-test-1766058052671",
+    "count": 5,
+    "workspace": "default",
+    "timestamp": 1766058054291,
+    "status": "fixed",
+    "description": "TODO 주석 5개 발견 - 처리 필요",
+    "fixedAt": 1766058286124,
+    "fixedCount": 0
+  },
+  {
+    "id": "100-agent-console-1766058066975",
+    "type": "console",
+    "source": "100-agent",
+    "analysisId": "fix-all-test-1766058066772",
+    "count": 15,
+    "workspace": "default",
+    "timestamp": 1766058066975,
+    "status": "fixed",
+    "description": "console.log/warn/error 문 15개 발견 - 제거 또는 주석 처리 권장",
+    "fixedAt": 1766058289425,
+    "fixedCount": 50
+  },
+  {
+    "id": "100-agent-todo-1766058066975",
+    "type": "todo",
+    "source": "100-agent",
+    "analysisId": "fix-all-test-1766058066772",
+    "count": 10,
+    "workspace": "default",
+    "timestamp": 1766058066975,
+    "status": "fixed",
+    "description": "TODO 주석 10개 발견 - 처리 필요",
+    "fixedAt": 1766058292660,
+    "fixedCount": 0
+  },
+  {
+    "id": "100-agent-fixme-1766058066975",
+    "type": "fixme",
+    "source": "100-agent",
+    "analysisId": "fix-all-test-1766058066772",
+    "count": 5,
+    "workspace": "default",
+    "timestamp": 1766058066975,
+    "status": "fixed",
+    "description": "FIXME 주석 5개 발견 - 긴급 수정 필요",
+    "fixedAt": 1766058293705,
+    "fixedCount": 0
+  },
+  {
+    "id": "100-agent-console-1766058073288",
+    "type": "console",
+    "source": "100-agent",
+    "analysisId": "dismiss-test-1766058067102",
+    "count": 5,
+    "workspace": "default",
+    "timestamp": 1766058073288,
+    "status": "fixed",
+    "description": "console.log/warn/error 문 5개 발견 - 제거 또는 주석 처리 권장",
+    "fixedAt": 1766058294814,
+    "fixedCount": 50
+  },
+  {
+    "id": "100-agent-console-1766058122374",
+    "type": "console",
+    "source": "100-agent",
+    "analysisId": "e2e-test-1766058122352",
+    "count": 10,
+    "workspace": "default",
+    "timestamp": 1766058122374,
+    "status": "fixed",
+    "description": "console.log/warn/error 문 10개 발견 - 제거 또는 주석 처리 권장",
+    "fixedAt": 1766058295907,
+    "fixedCount": 50
+  },
+  {
+    "id": "100-agent-todo-1766058122374",
+    "type": "todo",
+    "source": "100-agent",
+    "analysisId": "e2e-test-1766058122352",
+    "count": 5,
+    "workspace": "default",
+    "timestamp": 1766058122374,
+    "status": "fixed",
+    "description": "TODO 주석 5개 발견 - 처리 필요",
+    "fixedAt": 1766058296935,
+    "fixedCount": 0
+  },
+  {
+    "id": "100-agent-console-1766058122401",
+    "type": "console",
+    "source": "100-agent",
+    "analysisId": "dismiss-test-1766058122374",
+    "count": 5,
+    "workspace": "default",
+    "timestamp": 1766058122401,
+    "status": "fixed",
+    "description": "console.log/warn/error 문 5개 발견 - 제거 또는 주석 처리 권장",
+    "fixedAt": 1766058298017,
+    "fixedCount": 50
+  },
+  {
+    "id": "100-agent-console-1766058122951",
+    "type": "console",
+    "source": "100-agent",
+    "analysisId": "fix-all-api-test-1766058122844",
+    "count": 15,
+    "workspace": "default",
+    "timestamp": 1766058122951,
+    "status": "fixed",
+    "description": "console.log/warn/error 문 15개 발견 - 제거 또는 주석 처리 권장",
+    "fixedAt": 1766058299178,
+    "fixedCount": 50
+  },
+  {
+    "id": "100-agent-todo-1766058122951",
+    "type": "todo",
+    "source": "100-agent",
+    "analysisId": "fix-all-api-test-1766058122844",
+    "count": 10,
+    "workspace": "default",
+    "timestamp": 1766058122951,
+    "status": "fixed",
+    "description": "TODO 주석 10개 발견 - 처리 필요",
+    "fixedAt": 1766058365570,
+    "fixedCount": 0
+  },
+  {
+    "id": "100-agent-fixme-1766058122951",
+    "type": "fixme",
+    "source": "100-agent",
+    "analysisId": "fix-all-api-test-1766058122844",
+    "count": 5,
+    "workspace": "default",
+    "timestamp": 1766058122951,
+    "status": "dismissed",
+    "description": "FIXME 주석 5개 발견 - 긴급 수정 필요",
+    "dismissedAt": 1766058365964
+  },
+  {
+    "id": "AI-console-1766058123031",
+    "type": "console",
+    "source": "AI",
+    "analysisId": "api-test-1766058122896",
+    "count": 15,
+    "workspace": "test",
+    "timestamp": 1766058123031,
+    "status": "fixed",
+    "description": "console.log/warn/error 문 15개 발견 - 제거 또는 주석 처리 권장",
+    "fixedAt": 1766058683062,
+    "fixedCount": 50
+  },
+  {
+    "id": "AI-todo-1766058123031",
+    "type": "todo",
+    "source": "AI",
+    "analysisId": "api-test-1766058122896",
+    "count": 10,
+    "workspace": "test",
+    "timestamp": 1766058123031,
+    "status": "fixed",
+    "description": "TODO 주석 10개 발견 - 처리 필요",
+    "fixedAt": 1766058684086,
+    "fixedCount": 0
+  },
+  {
+    "id": "AI-fixme-1766058123031",
+    "type": "fixme",
+    "source": "AI",
+    "analysisId": "api-test-1766058122896",
+    "count": 5,
+    "workspace": "test",
+    "timestamp": 1766058123031,
+    "status": "fixed",
+    "description": "FIXME 주석 5개 발견 - 긴급 수정 필요",
+    "fixedAt": 1766058685105,
+    "fixedCount": 0
+  },
+  {
+    "id": "100-agent-todo-1766058138578",
+    "type": "todo",
+    "source": "100-agent",
+    "analysisId": "fix-test-1766058138564",
+    "count": 5,
+    "workspace": "test",
+    "timestamp": 1766058138578,
+    "status": "fixed",
+    "description": "TODO 주석 5개 발견 - 처리 필요",
+    "fixedAt": 1766058686117,
+    "fixedCount": 0
+  },
+  {
+    "id": "100-agent-console-1766058187729",
+    "type": "console",
+    "source": "100-agent",
+    "analysisId": "e2e-test-1766058187713",
+    "count": 10,
+    "workspace": "default",
+    "timestamp": 1766058187729,
+    "status": "fixed",
+    "description": "console.log/warn/error 문 10개 발견 - 제거 또는 주석 처리 권장",
+    "fixedAt": 1766058687179,
+    "fixedCount": 50
+  },
+  {
+    "id": "100-agent-todo-1766058187729",
+    "type": "todo",
+    "source": "100-agent",
+    "analysisId": "e2e-test-1766058187713",
+    "count": 5,
+    "workspace": "default",
+    "timestamp": 1766058187729,
+    "status": "fixed",
+    "description": "TODO 주석 5개 발견 - 처리 필요",
+    "fixedAt": 1766058688208,
+    "fixedCount": 0
+  },
+  {
+    "id": "100-agent-console-1766058204592",
+    "type": "console",
+    "source": "100-agent",
+    "analysisId": "dismiss-test-1766058204548",
+    "count": 5,
+    "workspace": "default",
+    "timestamp": 1766058204592,
+    "status": "fixed",
+    "description": "console.log/warn/error 문 5개 발견 - 제거 또는 주석 처리 권장",
+    "fixedAt": 1766058689265,
+    "fixedCount": 50
+  },
+  {
+    "id": "AI-console-1766058204604",
+    "type": "console",
+    "source": "AI",
+    "analysisId": "api-test-1766058204577",
+    "count": 15,
+    "workspace": "test",
+    "timestamp": 1766058204604,
+    "status": "fixed",
+    "description": "console.log/warn/error 문 15개 발견 - 제거 또는 주석 처리 권장",
+    "fixedAt": 1766058690369,
+    "fixedCount": 50
+  },
+  {
+    "id": "AI-todo-1766058204604",
+    "type": "todo",
+    "source": "AI",
+    "analysisId": "api-test-1766058204577",
+    "count": 10,
+    "workspace": "test",
+    "timestamp": 1766058204604,
+    "status": "fixed",
+    "description": "TODO 주석 10개 발견 - 처리 필요",
+    "fixedAt": 1766058691391,
+    "fixedCount": 0
+  },
+  {
+    "id": "AI-fixme-1766058204604",
+    "type": "fixme",
+    "source": "AI",
+    "analysisId": "api-test-1766058204577",
+    "count": 5,
+    "workspace": "test",
+    "timestamp": 1766058204604,
+    "status": "fixed",
+    "description": "FIXME 주석 5개 발견 - 긴급 수정 필요",
+    "fixedAt": 1766058692400,
+    "fixedCount": 0
+  },
+  {
+    "id": "100-agent-console-1766058204643",
+    "type": "console",
+    "source": "100-agent",
+    "analysisId": "fix-all-api-test-1766058204582",
+    "count": 15,
+    "workspace": "default",
+    "timestamp": 1766058204643,
+    "status": "fixed",
+    "description": "console.log/warn/error 문 15개 발견 - 제거 또는 주석 처리 권장",
+    "fixedAt": 1766058693451,
+    "fixedCount": 50
+  },
+  {
+    "id": "100-agent-todo-1766058204643",
+    "type": "todo",
+    "source": "100-agent",
+    "analysisId": "fix-all-api-test-1766058204582",
+    "count": 10,
+    "workspace": "default",
+    "timestamp": 1766058204643,
+    "status": "fixed",
+    "description": "TODO 주석 10개 발견 - 처리 필요",
+    "fixedAt": 1766058694475,
+    "fixedCount": 0
+  },
+  {
+    "id": "100-agent-fixme-1766058204643",
+    "type": "fixme",
+    "source": "100-agent",
+    "analysisId": "fix-all-api-test-1766058204582",
+    "count": 5,
+    "workspace": "default",
+    "timestamp": 1766058204643,
+    "status": "fixed",
+    "description": "FIXME 주석 5개 발견 - 긴급 수정 필요",
+    "fixedAt": 1766058695478,
+    "fixedCount": 0
+  },
+  {
+    "id": "100-agent-todo-1766058204757",
+    "type": "todo",
+    "source": "100-agent",
+    "analysisId": "fix-test-1766058204585",
+    "count": 5,
+    "workspace": "test",
+    "timestamp": 1766058204757,
+    "status": "fixed",
+    "description": "TODO 주석 5개 발견 - 처리 필요",
+    "fixedAt": 1766058696499,
+    "fixedCount": 0
+  },
+  {
+    "id": "AI-console-1766058265499",
+    "type": "console",
+    "source": "AI",
+    "analysisId": "api-test-1766058265488",
+    "count": 15,
+    "workspace": "test",
+    "timestamp": 1766058265499,
+    "status": "fixed",
+    "description": "console.log/warn/error 문 15개 발견 - 제거 또는 주석 처리 권장",
+    "fixedAt": 1766058697556,
+    "fixedCount": 50
+  },
+  {
+    "id": "AI-todo-1766058265499",
+    "type": "todo",
+    "source": "AI",
+    "analysisId": "api-test-1766058265488",
+    "count": 10,
+    "workspace": "test",
+    "timestamp": 1766058265499,
+    "status": "fixed",
+    "description": "TODO 주석 10개 발견 - 처리 필요",
+    "fixedAt": 1766058698560,
+    "fixedCount": 0
+  },
+  {
+    "id": "AI-fixme-1766058265499",
+    "type": "fixme",
+    "source": "AI",
+    "analysisId": "api-test-1766058265488",
+    "count": 5,
+    "workspace": "test",
+    "timestamp": 1766058265499,
+    "status": "fixed",
+    "description": "FIXME 주석 5개 발견 - 긴급 수정 필요",
+    "fixedAt": 1766058699577,
+    "fixedCount": 0
+  },
+  {
+    "id": "100-agent-todo-1766058265952",
+    "type": "todo",
+    "source": "100-agent",
+    "analysisId": "fix-test-1766058265946",
+    "count": 5,
+    "workspace": "test",
+    "timestamp": 1766058265952,
+    "status": "fixed",
+    "description": "TODO 주석 5개 발견 - 처리 필요",
+    "fixedAt": 1766058700609,
+    "fixedCount": 0
+  },
+  {
+    "id": "100-agent-console-1766058267369",
+    "type": "console",
+    "source": "100-agent",
+    "analysisId": "fix-all-api-test-1766058267365",
+    "count": 15,
+    "workspace": "default",
+    "timestamp": 1766058267369,
+    "status": "fixed",
+    "description": "console.log/warn/error 문 15개 발견 - 제거 또는 주석 처리 권장",
+    "fixedAt": 1766058701665,
+    "fixedCount": 50
+  },
+  {
+    "id": "100-agent-todo-1766058267369",
+    "type": "todo",
+    "source": "100-agent",
+    "analysisId": "fix-all-api-test-1766058267365",
+    "count": 10,
+    "workspace": "default",
+    "timestamp": 1766058267369,
+    "status": "fixed",
+    "description": "TODO 주석 10개 발견 - 처리 필요",
+    "fixedAt": 1766058702673,
+    "fixedCount": 0
+  },
+  {
+    "id": "100-agent-fixme-1766058267369",
+    "type": "fixme",
+    "source": "100-agent",
+    "analysisId": "fix-all-api-test-1766058267365",
+    "count": 5,
+    "workspace": "default",
+    "timestamp": 1766058267369,
+    "status": "fixed",
+    "description": "FIXME 주석 5개 발견 - 긴급 수정 필요",
+    "fixedAt": 1766058703689,
+    "fixedCount": 0
+  },
+  {
+    "id": "AI-console-1766058364114",
+    "type": "console",
+    "source": "AI",
+    "analysisId": "api-test-1766058364099",
+    "count": 15,
+    "workspace": "test",
+    "timestamp": 1766058364114,
+    "status": "fixed",
+    "description": "console.log/warn/error 문 15개 발견 - 제거 또는 주석 처리 권장",
+    "fixedAt": 1766058704738,
+    "fixedCount": 50
+  },
+  {
+    "id": "AI-todo-1766058364114",
+    "type": "todo",
+    "source": "AI",
+    "analysisId": "api-test-1766058364099",
+    "count": 10,
+    "workspace": "test",
+    "timestamp": 1766058364114,
+    "status": "fixed",
+    "description": "TODO 주석 10개 발견 - 처리 필요",
+    "fixedAt": 1766058705761,
+    "fixedCount": 0
+  },
+  {
+    "id": "AI-fixme-1766058364114",
+    "type": "fixme",
+    "source": "AI",
+    "analysisId": "api-test-1766058364099",
+    "count": 5,
+    "workspace": "test",
+    "timestamp": 1766058364114,
+    "status": "fixed",
+    "description": "FIXME 주석 5개 발견 - 긴급 수정 필요",
+    "fixedAt": 1766058706764,
+    "fixedCount": 0
+  },
+  {
+    "id": "100-agent-todo-1766058364532",
+    "type": "todo",
+    "source": "100-agent",
+    "analysisId": "fix-test-1766058364528",
+    "count": 5,
+    "workspace": "test",
+    "timestamp": 1766058364532,
+    "status": "fixed",
+    "description": "TODO 주석 5개 발견 - 처리 필요",
+    "fixedAt": 1766058707773,
+    "fixedCount": 0
+  },
+  {
+    "id": "100-agent-console-1766058365947",
+    "type": "console",
+    "source": "100-agent",
+    "analysisId": "fix-all-api-test-1766058365943",
+    "count": 15,
+    "workspace": "default",
+    "timestamp": 1766058365947,
+    "status": "fixed",
+    "description": "console.log/warn/error 문 15개 발견 - 제거 또는 주석 처리 권장",
+    "fixedAt": 1766058708847,
+    "fixedCount": 50
+  },
+  {
+    "id": "100-agent-todo-1766058365947",
+    "type": "todo",
+    "source": "100-agent",
+    "analysisId": "fix-all-api-test-1766058365943",
+    "count": 10,
+    "workspace": "default",
+    "timestamp": 1766058365947,
+    "status": "fixed",
+    "description": "TODO 주석 10개 발견 - 처리 필요",
+    "fixedAt": 1766058709871,
+    "fixedCount": 0
+  },
+  {
+    "id": "100-agent-fixme-1766058365947",
+    "type": "fixme",
+    "source": "100-agent",
+    "analysisId": "fix-all-api-test-1766058365943",
+    "count": 5,
+    "workspace": "default",
+    "timestamp": 1766058365947,
+    "status": "fixed",
+    "description": "FIXME 주석 5개 발견 - 긴급 수정 필요",
+    "fixedAt": 1766058710893,
+    "fixedCount": 0
+  },
+  {
+    "id": "100-agent-console-1766058366365",
+    "type": "console",
+    "source": "100-agent",
+    "analysisId": "e2e-display-test-1766058366359",
+    "count": 10,
+    "workspace": "default",
+    "timestamp": 1766058366365,
+    "status": "fixed",
+    "description": "console.log/warn/error 문 10개 발견 - 제거 또는 주석 처리 권장",
+    "fixedAt": 1766058711961,
+    "fixedCount": 50
+  },
+  {
+    "id": "100-agent-todo-1766058366365",
+    "type": "todo",
+    "source": "100-agent",
+    "analysisId": "e2e-display-test-1766058366359",
+    "count": 5,
+    "workspace": "default",
+    "timestamp": 1766058366365,
+    "status": "fixed",
+    "description": "TODO 주석 5개 발견 - 처리 필요",
+    "fixedAt": 1766058714314,
+    "fixedCount": 0
+  },
+  {
+    "id": "100-agent-console-1766058791274",
+    "type": "console",
+    "source": "100-agent",
+    "analysisId": "analysis-1766058782823",
+    "count": 841,
+    "workspace": "/mnt/d/NCO-Dashboard",
+    "timestamp": 1766058791274,
+    "status": "fixed",
+    "description": "console.log/warn/error 문 841개 발견 - 제거 또는 주석 처리 권장",
+    "fixedAt": 1766058804154,
+    "fixedCount": 50
+  },
+  {
+    "id": "100-agent-magic-number-1766058791274",
+    "type": "magic-number",
+    "source": "100-agent",
+    "analysisId": "analysis-1766058782823",
+    "count": 188,
+    "workspace": "/mnt/d/NCO-Dashboard",
+    "timestamp": 1766058791274,
+    "status": "fixed",
+    "description": "매직 넘버 188개 발견 - 상수로 추출 권장",
+    "fixedAt": 1766058805161,
+    "fixedCount": 0
+  },
+  {
+    "id": "100-agent-todo-1766058791274",
+    "type": "todo",
+    "source": "100-agent",
+    "analysisId": "analysis-1766058782823",
+    "count": 19,
+    "workspace": "/mnt/d/NCO-Dashboard",
+    "timestamp": 1766058791274,
+    "status": "fixed",
+    "description": "TODO 주석 19개 발견 - 처리 필요",
+    "fixedAt": 1766058806160,
+    "fixedCount": 0
+  },
+  {
+    "id": "100-agent-fixme-1766058791274",
+    "type": "fixme",
+    "source": "100-agent",
+    "analysisId": "analysis-1766058782823",
+    "count": 3,
+    "workspace": "/mnt/d/NCO-Dashboard",
+    "timestamp": 1766058791274,
+    "status": "fixed",
+    "description": "FIXME 주석 3개 발견 - 긴급 수정 필요",
+    "fixedAt": 1766058808492,
+    "fixedCount": 0
+  },
+  {
+    "id": "100-agent-files-1766058791274",
+    "type": "high-issue-files",
+    "source": "100-agent",
+    "analysisId": "analysis-1766058782823",
+    "count": 268,
+    "workspace": "/mnt/d/NCO-Dashboard",
+    "timestamp": 1766058791274,
+    "status": "fixed",
+    "description": "이슈가 많은 파일 268개 발견",
+    "files": [
+      {
+        "file": "/mnt/d/NCO-Dashboard/src/components/analyzer/WorkspaceDiagramViewer.tsx",
+        "count": 10
+      },
+      {
+        "file": "/mnt/d/NCO-Dashboard/src/pages/unified/tabs/TaskMasterTab.tsx",
+        "count": 10
+      },
+      {
+        "file": "/mnt/d/NCO-Dashboard/src/components/chat/modes/ParallelChat.tsx",
+        "count": 10
+      },
+      {
+        "file": "/mnt/d/NCO-Dashboard/src/lib/diagram/dependency-analyzer.ts",
+        "count": 10
+      },
+      {
+        "file": "/mnt/d/NCO-Dashboard/src/components/chat/ChatSidebarV2.tsx",
+        "count": 10
+      },
+      {
+        "file": "/mnt/d/NCO-Dashboard/src/hooks/useTerminalConnection.ts",
+        "count": 10
+      },
+      {
+        "file": "/mnt/d/NCO-Dashboard/src/pages/WorkspaceTest.tsx",
+        "count": 10
+      },
+      {
+        "file": "/mnt/d/NCO-Dashboard/src/lib/governance/graceful-degradation.ts",
+        "count": 10
+      },
+      {
+        "file": "/mnt/d/NCO-Dashboard/src/lib/debug-utils.ts",
+        "count": 10
+      },
+      {
+        "file": "/mnt/d/NCO-Dashboard/src/lib/security/vulnerability-search.ts",
+        "count": 10
+      },
+      {
+        "file": "/mnt/d/NCO-Dashboard/src/lib/terminal/fix-executor.ts",
+        "count": 10
+      },
+      {
+        "file": "/mnt/d/NCO-Dashboard/src/lib/smart-failover.ts",
+        "count": 10
+      },
+      {
+        "file": "/mnt/d/NCO-Dashboard/src/lib/security/batch-fix-engine.ts",
+        "count": 10
+      },
+      {
+        "file": "/mnt/d/NCO-Dashboard/src/lib/tool-auto-trigger.ts",
+        "count": 10
+      },
+      {
+        "file": "/mnt/d/NCO-Dashboard/src/components/diagram/UMLDiagramView.tsx",
+        "count": 10
+      },
+      {
+        "file": "/mnt/d/NCO-Dashboard/src/lib/performance/performance-summary.ts",
+        "count": 10
+      },
+      {
+        "file": "/mnt/d/NCO-Dashboard/src/lib/mode-chat-storage.ts",
+        "count": 10
+      },
+      {
+        "file": "/mnt/d/NCO-Dashboard/src/hooks/useSmartFailover.ts",
+        "count": 10
+      },
+      {
+        "file": "/mnt/d/NCO-Dashboard/src/lib/security/security-service.ts",
+        "count": 10
+      },
+      {
+        "file": "/mnt/d/NCO-Dashboard/src/service-worker.ts",
+        "count": 10
+      }
+    ],
+    "fixedAt": 1766058809489,
+    "fixedCount": 0
+  }
+]

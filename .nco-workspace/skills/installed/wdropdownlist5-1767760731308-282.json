@@ -1,0 +1,14 @@
+{
+  "id": "wdropdownlist5-1767760731308-282",
+  "name": "WDropdownList5",
+  "type": "component",
+  "category": "UI Component",
+  "html": "<nav class=\"faq-answer-active w-dropdown-list\" id=\"w-dropdown-list-5\" aria-labelledby=\"w-dropdown-toggle-5\" style=\"height: 0px;\"><div class=\"faq-body-cont\"><p>Our mission is to empower students with the knowledge, skills, and values needed to lead and inspire positive change. Through world-class teaching, cutting-edge research, and inclusive opportunities, we prepare our learners to make a meaningful impact in their chosen fields.</p></div></nav>",
+  "css": "#w-dropdown-list-5 { height: 0px; }",
+  "source": "https://oxbridge-template.webflow.io",
+  "sourceFile": "home-v2/index.html",
+  "taskId": "dl-1767760355011-0kunbb2",
+  "reusabilityScore": 90,
+  "extractedAt": "2026-01-07T04:38:51.308Z",
+  "version": "1.0.0"
+}

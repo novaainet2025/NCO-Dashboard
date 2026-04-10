@@ -1,0 +1,14 @@
+{
+  "id": "heroslideimage-1767760733386-170",
+  "name": "HeroSlideImage",
+  "type": "section",
+  "category": "Layout",
+  "html": "<div class=\"hero-slide-image\"><img data-w-id=\"8b94f086-aa0a-8db6-c080-95d95a9c151b\" sizes=\"(max-width: 1432px) 100vw, 1432px\" alt=\"Product Image\" src=\"images/6900bcd72e27006d89ca4a5b_Product_Starlight.webp\" loading=\"eager\" srcset=\"images/6900bcd72e27006d89ca4a5b_Product_Starlight-p-500.webp 500w, images/6900bcd72e27006d89ca4a5b_Product_Starlight-p-800.webp 800w, images/6900bcd72e27006d89ca4a5b_Product_Starlight-p-1080.webp 1080w, images/6900bcd72e27006d89ca4a5b_Product_Starlight.webp 1432w\" style=\"transform: translate3d(0px, 0px, 0px) scale3d(1.1, 1.1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d;\"></div>",
+  "css": "img { transform: translate3d(0px, 0px, 0px) scale3d(1.1, 1.1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d; }",
+  "source": "https://vrtxs.webflow.io",
+  "sourceFile": "index.html",
+  "taskId": "dl-1767760355079-nl3wmx9",
+  "reusabilityScore": 70,
+  "extractedAt": "2026-01-07T04:38:53.386Z",
+  "version": "1.0.0"
+}

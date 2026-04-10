@@ -1,0 +1,14 @@
+{
+  "id": "modaltextwrap-1767760733187-94",
+  "name": "ModalTextWrap",
+  "type": "component",
+  "category": "UI Component",
+  "html": "<div class=\"modal-text-wrap\"><div class=\"modal-sub-heading\">Built to Last</div><h4 class=\"modal-body-title\">IPX-Rated Durability</h4><p class=\"heading-06 regular\">Designed for movement, these headphones are built to withstand sweat and light splashes, making them the perfect partner for your workouts, outdoor adventures, and daily commutes. With durable water-resistant protection, you can push your limits without worrying about damage from moisture.</p></div>",
+  "css": "",
+  "source": "https://vrtxs.webflow.io",
+  "sourceFile": "index.html",
+  "taskId": "dl-1767760355079-nl3wmx9",
+  "reusabilityScore": 85,
+  "extractedAt": "2026-01-07T04:38:53.187Z",
+  "version": "1.0.0"
+}

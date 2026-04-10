@@ -1,0 +1,14 @@
+{
+  "id": "primarybutton-1767760734338-0",
+  "name": "PrimaryButton",
+  "type": "component",
+  "category": "UI Component",
+  "html": "<a data-w-id=\"00e24b40-7015-235f-ca7d-b18ee54ecc84\" href=\"#\" class=\"primary-button w-inline-block\"><div class=\"primary-button-div-flex main\"><div class=\"primary-button-div\"></div><div class=\"primary-button-text hover\">Hire Me</div></div><div class=\"primary-button-div-flex hover\"><div class=\"primary-button-div\"></div><div class=\"primary-button-text hover\">Hire Me</div></div></a>",
+  "css": "",
+  "source": "https://vistraa.webflow.io",
+  "sourceFile": "home-pages/home-01/index.html",
+  "taskId": "dl-1767760355238-31uvkwa",
+  "reusabilityScore": 100,
+  "extractedAt": "2026-01-07T04:38:54.338Z",
+  "version": "1.0.0"
+}

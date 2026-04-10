@@ -1,0 +1,14 @@
+{
+  "id": "framerforminput-1767761136077-34",
+  "name": "FramerFormInput",
+  "type": "utility",
+  "category": "Utility",
+  "html": "<select name=\"Where did you hear about us?\" required=\"\" class=\"framer-form-input\"><option value=\"\" selected=\"\">Choose Answer</option><option value=\"Google Search\">Google Search</option><option value=\"A friend or colleague\">A friend or colleague</option><option value=\"Coach referral\">Coach referral</option><option value=\"Other\">Other</option></select>",
+  "css": "",
+  "source": "https://fitflow-template.framer.website",
+  "sourceFile": "registration/index.html",
+  "taskId": "dl-1767760823249-z0nccbl",
+  "reusabilityScore": 90,
+  "extractedAt": "2026-01-07T04:45:36.077Z",
+  "version": "1.0.0"
+}

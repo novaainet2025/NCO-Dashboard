@@ -1,0 +1,25 @@
+{
+  "id": "skill-bfd0e973f5c3-1768313805506",
+  "name": "ButtonTextWrapp",
+  "type": "skill",
+  "category": "button",
+  "tags": [
+    "component",
+    "interactive"
+  ],
+  "html": "<div class=\"button-text-wrapp\"><div style=\"transform: translate3d(0px, 100%, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d;\" class=\"button-text absolute\">Submit</div><div class=\"button-text show\">Submit</div></div>",
+  "css": ".button-text-wrapp {\n  z-index:2;flex-flow:column;display:flex;position:relative;overflow:hidden\n}\n\n.button-text {\n  line-height:130%\n}\n\ndiv.button-text.absolute { transform: translate3d(0px, 100%, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d; }",
+  "reusabilityScore": 95,
+  "sourceUrl": "https://kitpro-audrey.webflow.io/",
+  "fingerprint": {
+    "contentHash": "d63a33b0202446f4",
+    "structureHash": "39a621ac1d1eae70",
+    "combined": "6332583a2d87c155e9183764"
+  },
+  "metadata": {
+    "extractedAt": "2026-01-13T14:16:45.506Z",
+    "extractorType": "skill",
+    "version": "1.0.0",
+    "registeredAt": "2026-01-13T14:16:45.630Z"
+  }
+}

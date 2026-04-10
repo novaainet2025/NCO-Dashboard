@@ -1,0 +1,55 @@
+{
+  "issues": [
+    {
+      "id": "issue-1765294679848-sadmvotyj",
+      "title": "Test: DB Storage Verification",
+      "description": "Testing that issues are properly saved to SQLite database",
+      "category": "general",
+      "severity": "medium",
+      "status": "Resolved",
+      "reporter": "Visual-Test",
+      "timestamp": "2025-12-09T15:37:59.848Z",
+      "resolution": "## AI 자동 수정 완료\n- 분석: gemini\n- 수정: claude-code\n- 검증: codex\n- 처리 시간: 200ms\n\n*2025. 12. 10. 오전 12:38:03*",
+      "resolved_at": "2025-12-09T15:38:03.067Z",
+      "resolved_by": "gemini, claude-code, codex"
+    },
+    {
+      "id": "welcome-1",
+      "title": "🎉 NCO 대시보드 이슈 로그 시스템 활성화",
+      "description": "NCO v2.0 이슈 로그 시스템이 정상적으로 활성화되었습니다.\n\n이 시스템은 다음 이벤트를 자동으로 기록합니다:\n• 데몬 장애 및 복구\n• 태스크 실패\n• Rate Limit 발생\n• 시스템 오류\n\n수동으로 이슈를 등록하려면 POST /api/issue-log 엔드포인트를 사용하세요.",
+      "category": "system",
+      "severity": "P3",
+      "status": "Resolved",
+      "reporter": "NCO-Dashboard",
+      "timestamp": "2025-12-09T15:36:57.259Z"
+    },
+    {
+      "id": "welcome-2",
+      "title": "📊 실시간 모니터링 시작됨",
+      "description": "현재 NCO Gateway (localhost:6200)에 연결되어 있습니다.\n\n모니터링 중인 AI 프로바이더:\n• Gemini\n• Codex\n• Ollama\n• Claude Code\n• Copilot\n• Cursor Agent\n\n시스템 상태가 변경되면 자동으로 이슈가 생성됩니다.",
+      "category": "monitoring",
+      "severity": "P3",
+      "status": "Resolved",
+      "reporter": "event-monitor",
+      "timestamp": "2025-12-09T15:37:57.259Z",
+      "resolution": "## AI 자동 수정 완료\n- 분석: gemini\n- 수정: claude-code\n- 검증: codex\n- 처리 시간: 200ms\n\n*2025. 12. 10. 오전 12:38:03*",
+      "resolved_at": "2025-12-09T15:38:03.267Z",
+      "resolved_by": "gemini, claude-code, codex"
+    }
+  ],
+  "stats": {
+    "total": 3,
+    "resolved": 3,
+    "open": 0,
+    "bySeverity": {
+      "medium": 1,
+      "P3": 2
+    },
+    "byCategory": {
+      "general": 1,
+      "system": 1,
+      "monitoring": 1
+    }
+  },
+  "lastUpdated": "2025-12-09T15:38:03.268Z"
+}

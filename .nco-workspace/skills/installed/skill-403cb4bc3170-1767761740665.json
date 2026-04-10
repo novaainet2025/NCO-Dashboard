@@ -1,0 +1,24 @@
+{
+  "id": "skill-403cb4bc3170-1767761740665",
+  "name": "InstructionsCardText",
+  "type": "skill",
+  "category": "navigation",
+  "tags": [
+    "component"
+  ],
+  "html": "<p class=\"instructions-card-text\">To adjust the font family, navigate to the Variables panel, then choose the font family you wish to modify.</p>",
+  "css": ".instructions-card-text {\n  color: var(--_colors-plates---gray);\n}",
+  "reusabilityScore": 85,
+  "sourceUrl": "https://ritovex.webflow.io/utility-pages/instructions/index.html",
+  "fingerprint": {
+    "contentHash": "76f19cd6f06c8d6b",
+    "structureHash": "e6d42bfd2b49a9a0",
+    "combined": "92604c550c361a0853e02028"
+  },
+  "metadata": {
+    "extractedAt": "2026-01-07T04:55:40.665Z",
+    "extractorType": "skill",
+    "version": "1.0.0",
+    "registeredAt": "2026-01-07T04:55:45.211Z"
+  }
+}

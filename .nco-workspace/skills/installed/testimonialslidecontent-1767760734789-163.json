@@ -1,0 +1,14 @@
+{
+  "id": "testimonialslidecontent-1767760734789-163",
+  "name": "TestimonialSlideContent",
+  "type": "component",
+  "category": "UI Component",
+  "html": "<h5 class=\"testimonial-slide-content\" aria-hidden=\"true\">“Working with Emma Taylor was one of the best decisions we made for our brand. The entire process was smooth, collaborative.”</h5>",
+  "css": "",
+  "source": "https://vistraa.webflow.io",
+  "sourceFile": "home-pages/home-02/index.html",
+  "taskId": "dl-1767760355238-31uvkwa",
+  "reusabilityScore": 75,
+  "extractedAt": "2026-01-07T04:38:54.789Z",
+  "version": "1.0.0"
+}

@@ -1,0 +1,24 @@
+{
+  "id": "skill-f135b9d0a9b8-1767761740665",
+  "name": "LicensesCard",
+  "type": "skill",
+  "category": "card",
+  "tags": [
+    "component"
+  ],
+  "html": "<div class=\"licenses-card\"><div class=\"licenses-card-title-wrapper\"><h3 class=\"licenses-card-title\">Fonts:</h3></div><div class=\"fonts-wrapper\"><h2 class=\"fonts-title\">Satoshi</h2><div class=\"fonts-text\">Source: <a href=\"https://www.fontshare.com/fonts/satoshi\" target=\"_blank\" class=\"fonts-text-link\">https://fonts.google.com/</a></div></div></div>",
+  "css": ".licenses-card {\n  background-color: #eee;\n    border-radius: 20px;\n    padding: 20px 30px;\n  border-radius: 12px;\n      padding: 16px;\n  border-radius: 10px;\n}\n\n.licenses-card-title-wrapper {\n  border-bottom: 1px solid #0000001a;\n    margin-bottom: 22px;\n    padding-bottom: 22px;\n  margin-bottom: 20px;\n      padding-bottom: 20px;\n  margin-bottom: 16px;\n      padding-bottom: 16px;\n}\n\n.licenses-card-title {\n  color: var(--_colors-plates---primary);\n    font-size: var(--_typography---titles--h4);\n    letter-spacing: -.56px;\n    font-weight: 700;\n    line-height: 150%;\n}\n\n.fonts-title {\n  color: var(--_colors-plates---gray);\n    margin-bottom: 10px;\n}\n\n.fonts-text {\n  color: var(--_colors-plates---gray);\n    font-size: var(--_typography---paragraphs--md-body);\n}\n\n.fonts-text-link {\n  color: var(--_colors-plates---gray);\n    text-decoration: none;\n}",
+  "reusabilityScore": 90,
+  "sourceUrl": "https://ritovex.webflow.io/utility-pages/license/index.html",
+  "fingerprint": {
+    "contentHash": "0a8e39b35dcf5fee",
+    "structureHash": "b746ff37ef22bffc",
+    "combined": "35beca613a71a6d729b26600"
+  },
+  "metadata": {
+    "extractedAt": "2026-01-07T04:55:40.665Z",
+    "extractorType": "skill",
+    "version": "1.0.0",
+    "registeredAt": "2026-01-07T04:55:45.073Z"
+  }
+}

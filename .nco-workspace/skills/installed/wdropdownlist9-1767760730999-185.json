@@ -1,0 +1,14 @@
+{
+  "id": "wdropdownlist9-1767760730999-185",
+  "name": "WDropdownList9",
+  "type": "component",
+  "category": "UI Component",
+  "html": "<nav class=\"faq-answer-inactive w-dropdown-list\" id=\"w-dropdown-list-9\" aria-labelledby=\"w-dropdown-toggle-9\" style=\"height: 0px;\"><div class=\"faq-body-cont\"><p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Phasellus ac libero non augue vestibulum finibus at vitae ex. Donec euismod non tellus sed lobortis. Praesent diam lacus, congue vel enim vitae, dictum porta nulla. </p></div></nav>",
+  "css": "#w-dropdown-list-9 { height: 0px; }",
+  "source": "https://oxbridge-template.webflow.io",
+  "sourceFile": "about-v3/index.html",
+  "taskId": "dl-1767760355011-0kunbb2",
+  "reusabilityScore": 90,
+  "extractedAt": "2026-01-07T04:38:50.999Z",
+  "version": "1.0.0"
+}

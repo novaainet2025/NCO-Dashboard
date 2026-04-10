@@ -1,0 +1,14 @@
+{
+  "id": "frameremrip-1767761135454-18",
+  "name": "FramerEmrip",
+  "type": "component",
+  "category": "UI Component",
+  "html": "<button type=\"submit\" class=\"framer-eMrIP framer-4QNY8 framer-b3dzv8 framer-v-b3dzv8\" data-framer-name=\"Default\" data-reset=\"button\" style=\"background-color:var(--token-cfd9c4d0-b28d-461b-9e29-c8d966d1a1a4, rgb(255, 255, 255));border-bottom-left-radius:10px;border-bottom-right-radius:10px;border-top-left-radius:10px;border-top-right-radius:10px;width:100%;opacity:1\" tabindex=\"0\"><div class=\"framer-1u3pzcv\" style=\"outline: none; display: flex; flex-direction: column; justify-content: flex-start; flex-shrink: 0; --framer-link-text-color: rgb(0, 153, 255); --framer-link-text-decoration: underline; transform: none; opacity: 1;\" data-framer-component-type=\"RichTextContainer\"><p class=\"framer-text framer-styles-preset-1d60juo\" data-styles-preset=\"MY6MeXuAi\">Submit</p></div></button>",
+  "css": "button.framer-eMrIP.framer-4QNY8 { background-color:var(--token-cfd9c4d0-b28d-461b-9e29-c8d966d1a1a4, rgb(255, 255, 255));border-bottom-left-radius:10px;border-bottom-right-radius:10px;border-top-left-radius:10px;border-top-right-radius:10px;width:100%;opacity:1 }\n\ndiv.framer-1u3pzcv { outline: none; display: flex; flex-direction: column; justify-content: flex-start; flex-shrink: 0; --framer-link-text-color: rgb(0, 153, 255); --framer-link-text-decoration: underline; transform: none; opacity: 1; }",
+  "source": "https://wallettemplate.framer.website",
+  "sourceFile": "support/index.html",
+  "taskId": "dl-1767760822983-sl5gerl",
+  "reusabilityScore": 99,
+  "extractedAt": "2026-01-07T04:45:35.454Z",
+  "version": "1.0.0"
+}

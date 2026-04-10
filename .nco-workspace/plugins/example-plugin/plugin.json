@@ -1,0 +1,12 @@
+{
+  "name": "example-plugin",
+  "version": "1.0.0",
+  "description": "Example plugin demonstrating the NCO Dashboard plugin system",
+  "author": "claude",
+  "entry": "index.ts",
+  "dependencies": [],
+  "tags": ["example", "demo", "tutorial"],
+  "enabled": false,
+  "createdAt": "2025-11-26T13:40:00Z",
+  "updatedAt": "2025-11-26T13:40:00Z"
+}

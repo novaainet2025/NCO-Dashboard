@@ -1,0 +1,14 @@
+{
+  "id": "wnodea8d68a0a48ca9465584036ca0fad80f6fc8c1483-1767760736278-281",
+  "name": "WNodeA8d68a0a48ca9465584036ca0fad80f6Fc8c1483",
+  "type": "component",
+  "category": "UI Component",
+  "html": "<div id=\"w-node-a8d68a0a-48ca-9465-5840-36ca0fad80f6-fc8c1483\" class=\"testimonial-item\" aria-hidden=\"true\"><div class=\"max-width-large\" aria-hidden=\"true\"><p class=\"testimonial-text\" aria-hidden=\"true\">From concept to launch, they were with us every step of the way. Their professionalism and attention to detail made the entire process seamless.</p></div></div>",
+  "css": "",
+  "source": "https://unusually.webflow.io",
+  "sourceFile": "index.html",
+  "taskId": "dl-1767760355312-xv1atzk",
+  "reusabilityScore": 75,
+  "extractedAt": "2026-01-07T04:38:56.278Z",
+  "version": "1.0.0"
+}

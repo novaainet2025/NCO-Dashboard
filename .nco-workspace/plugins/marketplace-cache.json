@@ -1,0 +1,2669 @@
+{
+  "plugins": [
+    {
+      "id": "example-full-featured",
+      "name": "Example Full Featured",
+      "package": "./plugins/example-full-featured",
+      "version": "1.0.0",
+      "description": "Full-featured productivity plugin with Git workflow automation, code review agents, test generation, validation hooks, and example MCP server",
+      "author": "ando",
+      "authorEmail": "ando@kivilaid.ee",
+      "repository": "https://github.com/kivilaid/plugin-marketplace",
+      "homepage": "https://github.com/kivilaid/plugin-marketplace",
+      "license": "MIT",
+      "category": "productivity",
+      "keywords": [
+        "git",
+        "workflow",
+        "automation",
+        "code-review",
+        "testing",
+        "productivity"
+      ],
+      "components": {
+        "skills": 0,
+        "commands": 0,
+        "agents": 0,
+        "hooks": 0,
+        "mcpServers": 0
+      },
+      "skillsList": [],
+      "tags": [
+        "git",
+        "productivity",
+        "automation",
+        "workflow"
+      ],
+      "downloads": 7293,
+      "stars": 0,
+      "rating": 4.160461999994091
+    },
+    {
+      "id": "document-skills",
+      "name": "Document Skills",
+      "package": "./",
+      "version": "1.0.0",
+      "description": "Collection of document processing suite including Excel, Word, PowerPoint, and PDF capabilities",
+      "author": "Claude Marketplaces (Community)",
+      "authorEmail": "",
+      "repository": "https://github.com/kivilaid/plugin-marketplace/tree/main/",
+      "homepage": "https://claudemarketplaces.com",
+      "license": "MIT",
+      "category": "general",
+      "keywords": [],
+      "components": {
+        "skills": 4,
+        "commands": 0,
+        "agents": 0,
+        "hooks": 0,
+        "mcpServers": 0
+      },
+      "skillsList": [
+        "./plugins/document-skills/xlsx",
+        "./plugins/document-skills/docx",
+        "./plugins/document-skills/pptx",
+        "./plugins/document-skills/pdf"
+      ],
+      "tags": [
+        "general"
+      ],
+      "downloads": 3394,
+      "stars": 0,
+      "rating": 4.769673075661003
+    },
+    {
+      "id": "example-skills",
+      "name": "Example Skills",
+      "package": "./",
+      "version": "1.0.0",
+      "description": "Collection of example skills demonstrating various capabilities including skill creation, MCP building, visual design, algorithmic art, internal communications, web testing, artifact building, Slack GIFs, and theme styling",
+      "author": "Claude Marketplaces (Community)",
+      "authorEmail": "",
+      "repository": "https://github.com/kivilaid/plugin-marketplace/tree/main/",
+      "homepage": "https://claudemarketplaces.com",
+      "license": "MIT",
+      "category": "general",
+      "keywords": [],
+      "components": {
+        "skills": 10,
+        "commands": 0,
+        "agents": 0,
+        "hooks": 0,
+        "mcpServers": 0
+      },
+      "skillsList": [
+        "./plugins/skill-creator",
+        "./plugins/mcp-builder",
+        "./plugins/canvas-design",
+        "./plugins/algorithmic-art",
+        "./plugins/internal-comms",
+        "./plugins/webapp-testing",
+        "./plugins/artifacts-builder",
+        "./plugins/slack-gif-creator",
+        "./plugins/theme-factory",
+        "./plugins/brand-guidelines"
+      ],
+      "tags": [
+        "general"
+      ],
+      "downloads": 7487,
+      "stars": 0,
+      "rating": 4.106542633526827
+    },
+    {
+      "id": "agent-sdk-dev",
+      "name": "Agent Sdk Dev",
+      "package": "./plugins/agent-sdk-dev",
+      "version": "1.0.0",
+      "description": "Development kit for working with the Claude Agent SDK",
+      "author": "Anthropic",
+      "authorEmail": "support@anthropic.com",
+      "repository": "https://github.com/kivilaid/plugin-marketplace/tree/main/plugins/agent-sdk-dev",
+      "homepage": "https://claudemarketplaces.com",
+      "license": "MIT",
+      "category": "development",
+      "keywords": [],
+      "components": {
+        "skills": 0,
+        "commands": 0,
+        "agents": 0,
+        "hooks": 0,
+        "mcpServers": 0
+      },
+      "skillsList": [],
+      "tags": [
+        "development"
+      ],
+      "downloads": 251,
+      "stars": 0,
+      "rating": 4.5752781088878205
+    },
+    {
+      "id": "pr-review-toolkit",
+      "name": "Pr Review Toolkit",
+      "package": "./plugins/pr-review-toolkit",
+      "version": "1.0.0",
+      "description": "Comprehensive PR review agents specializing in comments, tests, error handling, type design, code quality, and code simplification",
+      "author": "Anthropic",
+      "authorEmail": "support@anthropic.com",
+      "repository": "https://github.com/kivilaid/plugin-marketplace/tree/main/plugins/pr-review-toolkit",
+      "homepage": "https://claudemarketplaces.com",
+      "license": "MIT",
+      "category": "productivity",
+      "keywords": [],
+      "components": {
+        "skills": 0,
+        "commands": 0,
+        "agents": 0,
+        "hooks": 0,
+        "mcpServers": 0
+      },
+      "skillsList": [],
+      "tags": [
+        "productivity"
+      ],
+      "downloads": 1038,
+      "stars": 0,
+      "rating": 4.011493866188749
+    },
+    {
+      "id": "commit-commands",
+      "name": "Commit Commands",
+      "package": "./plugins/commit-commands",
+      "version": "1.0.0",
+      "description": "Commands for git commit workflows including commit, push, and PR creation",
+      "author": "Anthropic",
+      "authorEmail": "support@anthropic.com",
+      "repository": "https://github.com/kivilaid/plugin-marketplace/tree/main/plugins/commit-commands",
+      "homepage": "https://claudemarketplaces.com",
+      "license": "MIT",
+      "category": "productivity",
+      "keywords": [],
+      "components": {
+        "skills": 0,
+        "commands": 0,
+        "agents": 0,
+        "hooks": 0,
+        "mcpServers": 0
+      },
+      "skillsList": [],
+      "tags": [
+        "productivity"
+      ],
+      "downloads": 2881,
+      "stars": 0,
+      "rating": 4.710749261170511
+    },
+    {
+      "id": "feature-dev",
+      "name": "Feature Dev",
+      "package": "./plugins/feature-dev",
+      "version": "1.0.0",
+      "description": "Comprehensive feature development workflow with specialized agents for codebase exploration, architecture design, and quality review",
+      "author": "Siddharth Bidasaria",
+      "authorEmail": "sbidasaria@anthropic.com",
+      "repository": "https://github.com/kivilaid/plugin-marketplace/tree/main/plugins/feature-dev",
+      "homepage": "https://claudemarketplaces.com",
+      "license": "MIT",
+      "category": "development",
+      "keywords": [],
+      "components": {
+        "skills": 0,
+        "commands": 0,
+        "agents": 0,
+        "hooks": 0,
+        "mcpServers": 0
+      },
+      "skillsList": [],
+      "tags": [
+        "development"
+      ],
+      "downloads": 442,
+      "stars": 0,
+      "rating": 4.788141543491409
+    },
+    {
+      "id": "security-guidance",
+      "name": "Security Guidance",
+      "package": "./plugins/security-guidance",
+      "version": "1.0.0",
+      "description": "Security reminder hook that warns about potential security issues when editing files, including command injection, XSS, and unsafe code patterns",
+      "author": "David Dworken",
+      "authorEmail": "dworken@anthropic.com",
+      "repository": "https://github.com/kivilaid/plugin-marketplace/tree/main/plugins/security-guidance",
+      "homepage": "https://claudemarketplaces.com",
+      "license": "MIT",
+      "category": "security",
+      "keywords": [],
+      "components": {
+        "skills": 0,
+        "commands": 0,
+        "agents": 0,
+        "hooks": 0,
+        "mcpServers": 0
+      },
+      "skillsList": [],
+      "tags": [
+        "security"
+      ],
+      "downloads": 128,
+      "stars": 0,
+      "rating": 4.547425421588453
+    },
+    {
+      "id": "development-workflow-skills",
+      "name": "Development Workflow Skills",
+      "package": "./",
+      "version": "1.0.0",
+      "description": "Professional development workflow skills from obra/superpowers including TDD, git workflows, debugging, brainstorming, and root cause analysis",
+      "author": "Claude Marketplaces (Community)",
+      "authorEmail": "",
+      "repository": "https://github.com/kivilaid/plugin-marketplace/tree/main/",
+      "homepage": "https://claudemarketplaces.com",
+      "license": "MIT",
+      "category": "general",
+      "keywords": [],
+      "components": {
+        "skills": 6,
+        "commands": 0,
+        "agents": 0,
+        "hooks": 0,
+        "mcpServers": 0
+      },
+      "skillsList": [
+        "./plugins/test-driven-development",
+        "./plugins/using-git-worktrees",
+        "./plugins/finishing-a-development-branch",
+        "./plugins/root-cause-tracing",
+        "./plugins/brainstorming",
+        "./plugins/systematic-debugging"
+      ],
+      "tags": [
+        "general"
+      ],
+      "downloads": 529,
+      "stars": 0,
+      "rating": 4.275307268540982
+    },
+    {
+      "id": "content-productivity-skills",
+      "name": "Content Productivity Skills",
+      "package": "./",
+      "version": "1.0.0",
+      "description": "Content creation and productivity skills including article extraction, YouTube transcripts, research writing, and workflow optimization",
+      "author": "Claude Marketplaces (Community)",
+      "authorEmail": "",
+      "repository": "https://github.com/kivilaid/plugin-marketplace/tree/main/",
+      "homepage": "https://claudemarketplaces.com",
+      "license": "MIT",
+      "category": "general",
+      "keywords": [],
+      "components": {
+        "skills": 5,
+        "commands": 0,
+        "agents": 0,
+        "hooks": 0,
+        "mcpServers": 0
+      },
+      "skillsList": [
+        "./plugins/article-extractor",
+        "./plugins/youtube-transcript",
+        "./plugins/content-research-writer",
+        "./plugins/tapestry",
+        "./plugins/ship-learn-next"
+      ],
+      "tags": [
+        "general"
+      ],
+      "downloads": 1331,
+      "stars": 0,
+      "rating": 4.943673212273243
+    },
+    {
+      "id": "media-data-tools",
+      "name": "Media Data Tools",
+      "package": "./",
+      "version": "1.0.0",
+      "description": "Media processing and data analysis tools including video download, image enhancement, CSV analysis, and meeting insights",
+      "author": "Claude Marketplaces (Community)",
+      "authorEmail": "",
+      "repository": "https://github.com/kivilaid/plugin-marketplace/tree/main/",
+      "homepage": "https://claudemarketplaces.com",
+      "license": "MIT",
+      "category": "general",
+      "keywords": [],
+      "components": {
+        "skills": 4,
+        "commands": 0,
+        "agents": 0,
+        "hooks": 0,
+        "mcpServers": 0
+      },
+      "skillsList": [
+        "./plugins/video-downloader",
+        "./plugins/image-enhancer",
+        "./plugins/csv-data-summarizer",
+        "./plugins/meeting-insights-analyzer"
+      ],
+      "tags": [
+        "general"
+      ],
+      "downloads": 5242,
+      "stars": 0,
+      "rating": 4.010338478062765
+    },
+    {
+      "id": "organization-tools",
+      "name": "Organization Tools",
+      "package": "./",
+      "version": "1.0.0",
+      "description": "Organization and automation tools for file management, invoice processing, and document organization",
+      "author": "Claude Marketplaces (Community)",
+      "authorEmail": "",
+      "repository": "https://github.com/kivilaid/plugin-marketplace/tree/main/",
+      "homepage": "https://claudemarketplaces.com",
+      "license": "MIT",
+      "category": "general",
+      "keywords": [],
+      "components": {
+        "skills": 2,
+        "commands": 0,
+        "agents": 0,
+        "hooks": 0,
+        "mcpServers": 0
+      },
+      "skillsList": [
+        "./plugins/file-organizer",
+        "./plugins/invoice-organizer"
+      ],
+      "tags": [
+        "general"
+      ],
+      "downloads": 1110,
+      "stars": 0,
+      "rating": 4.60943836322475
+    },
+    {
+      "id": "engineering-workflow-tools",
+      "name": "Engineering Workflow Tools",
+      "package": "./",
+      "version": "1.0.0",
+      "description": "Engineering workflow automation tools for git operations, code review implementation, and test fixing",
+      "author": "Claude Marketplaces (Community)",
+      "authorEmail": "",
+      "repository": "https://github.com/kivilaid/plugin-marketplace/tree/main/",
+      "homepage": "https://claudemarketplaces.com",
+      "license": "MIT",
+      "category": "general",
+      "keywords": [],
+      "components": {
+        "skills": 3,
+        "commands": 0,
+        "agents": 0,
+        "hooks": 0,
+        "mcpServers": 0
+      },
+      "skillsList": [
+        "./plugins/git-pushing",
+        "./plugins/review-implementing",
+        "./plugins/test-fixing"
+      ],
+      "tags": [
+        "general"
+      ],
+      "downloads": 5092,
+      "stars": 0,
+      "rating": 4.059766045081253
+    },
+    {
+      "id": "code-documentation",
+      "name": "Code Documentation",
+      "package": "./plugins/code-documentation",
+      "version": "1.2.0",
+      "description": "Documentation generation, code explanation, and technical writing with automated doc generation and tutorial creation",
+      "author": "Seth Hobson",
+      "authorEmail": "",
+      "repository": "https://github.com/wshobson/agents",
+      "homepage": "https://github.com/wshobson/agents",
+      "license": "MIT",
+      "category": "documentation",
+      "keywords": [
+        "documentation",
+        "code-explanation",
+        "technical-writing",
+        "tutorials"
+      ],
+      "components": {
+        "skills": 0,
+        "commands": 2,
+        "agents": 3,
+        "hooks": 0,
+        "mcpServers": 0
+      },
+      "skillsList": [],
+      "tags": [
+        "documentation"
+      ],
+      "downloads": 2869,
+      "stars": 0,
+      "rating": 4.4055556275294885
+    },
+    {
+      "id": "debugging-toolkit",
+      "name": "Debugging Toolkit",
+      "package": "./plugins/debugging-toolkit",
+      "version": "1.2.0",
+      "description": "Interactive debugging, developer experience optimization, and smart debugging workflows",
+      "author": "Seth Hobson",
+      "authorEmail": "",
+      "repository": "https://github.com/wshobson/agents",
+      "homepage": "https://github.com/wshobson/agents",
+      "license": "MIT",
+      "category": "development",
+      "keywords": [
+        "debugging",
+        "developer-experience",
+        "troubleshooting",
+        "essential"
+      ],
+      "components": {
+        "skills": 0,
+        "commands": 1,
+        "agents": 2,
+        "hooks": 0,
+        "mcpServers": 0
+      },
+      "skillsList": [],
+      "tags": [
+        "development"
+      ],
+      "downloads": 4200,
+      "stars": 0,
+      "rating": 4.276692901733595
+    },
+    {
+      "id": "git-pr-workflows",
+      "name": "Git Pr Workflows",
+      "package": "./plugins/git-pr-workflows",
+      "version": "1.2.1",
+      "description": "Git workflow automation, pull request enhancement, and team onboarding processes",
+      "author": "Seth Hobson",
+      "authorEmail": "",
+      "repository": "https://github.com/wshobson/agents",
+      "homepage": "https://github.com/wshobson/agents",
+      "license": "MIT",
+      "category": "workflows",
+      "keywords": [
+        "git",
+        "pull-request",
+        "workflow",
+        "onboarding",
+        "essential"
+      ],
+      "components": {
+        "skills": 0,
+        "commands": 3,
+        "agents": 1,
+        "hooks": 0,
+        "mcpServers": 0
+      },
+      "skillsList": [],
+      "tags": [
+        "workflows"
+      ],
+      "downloads": 1060,
+      "stars": 0,
+      "rating": 4.009204788174965
+    },
+    {
+      "id": "backend-development",
+      "name": "Backend Development",
+      "package": "./plugins/backend-development",
+      "version": "1.2.2",
+      "description": "Backend API design, GraphQL architecture, and test-driven backend development",
+      "author": "Seth Hobson",
+      "authorEmail": "",
+      "repository": "https://github.com/wshobson/agents",
+      "homepage": "https://github.com/wshobson/agents",
+      "license": "MIT",
+      "category": "development",
+      "keywords": [
+        "backend",
+        "api-design",
+        "graphql",
+        "tdd",
+        "architecture"
+      ],
+      "components": {
+        "skills": 3,
+        "commands": 1,
+        "agents": 3,
+        "hooks": 0,
+        "mcpServers": 0
+      },
+      "skillsList": [
+        "./plugins/backend-development/skills/api-design-principles",
+        "./plugins/backend-development/skills/architecture-patterns",
+        "./plugins/backend-development/skills/microservices-patterns"
+      ],
+      "tags": [
+        "development"
+      ],
+      "downloads": 6837,
+      "stars": 0,
+      "rating": 4.30470906203852
+    },
+    {
+      "id": "frontend-mobile-development",
+      "name": "Frontend Mobile Development",
+      "package": "./plugins/frontend-mobile-development",
+      "version": "1.2.0",
+      "description": "Frontend UI development and mobile application implementation across platforms",
+      "author": "Seth Hobson",
+      "authorEmail": "",
+      "repository": "https://github.com/wshobson/agents",
+      "homepage": "https://github.com/wshobson/agents",
+      "license": "MIT",
+      "category": "development",
+      "keywords": [
+        "frontend",
+        "mobile",
+        "react",
+        "ui",
+        "cross-platform"
+      ],
+      "components": {
+        "skills": 0,
+        "commands": 1,
+        "agents": 2,
+        "hooks": 0,
+        "mcpServers": 0
+      },
+      "skillsList": [],
+      "tags": [
+        "development"
+      ],
+      "downloads": 1485,
+      "stars": 0,
+      "rating": 4.69422767905659
+    },
+    {
+      "id": "full-stack-orchestration",
+      "name": "Full Stack Orchestration",
+      "package": "./plugins/full-stack-orchestration",
+      "version": "1.2.1",
+      "description": "End-to-end feature orchestration with testing, security, performance, and deployment",
+      "author": "Seth Hobson",
+      "authorEmail": "",
+      "repository": "https://github.com/wshobson/agents",
+      "homepage": "https://github.com/wshobson/agents",
+      "license": "MIT",
+      "category": "workflows",
+      "keywords": [
+        "full-stack",
+        "orchestration",
+        "deployment",
+        "security",
+        "testing"
+      ],
+      "components": {
+        "skills": 0,
+        "commands": 1,
+        "agents": 4,
+        "hooks": 0,
+        "mcpServers": 0
+      },
+      "skillsList": [],
+      "tags": [
+        "workflows"
+      ],
+      "downloads": 1841,
+      "stars": 0,
+      "rating": 4.4265888855233
+    },
+    {
+      "id": "unit-testing",
+      "name": "Unit Testing",
+      "package": "./plugins/unit-testing",
+      "version": "1.2.0",
+      "description": "Unit and integration test automation for Python and JavaScript with debugging support",
+      "author": "Seth Hobson",
+      "authorEmail": "",
+      "repository": "https://github.com/wshobson/agents",
+      "homepage": "https://github.com/wshobson/agents",
+      "license": "MIT",
+      "category": "testing",
+      "keywords": [
+        "testing",
+        "unit-tests",
+        "python",
+        "javascript",
+        "automation"
+      ],
+      "components": {
+        "skills": 0,
+        "commands": 1,
+        "agents": 2,
+        "hooks": 0,
+        "mcpServers": 0
+      },
+      "skillsList": [],
+      "tags": [
+        "testing"
+      ],
+      "downloads": 3585,
+      "stars": 0,
+      "rating": 4.80000567099515
+    },
+    {
+      "id": "tdd-workflows",
+      "name": "Tdd Workflows",
+      "package": "./plugins/tdd-workflows",
+      "version": "1.2.1",
+      "description": "Test-driven development methodology with red-green-refactor cycles and code review",
+      "author": "Seth Hobson",
+      "authorEmail": "",
+      "repository": "https://github.com/wshobson/agents",
+      "homepage": "https://github.com/wshobson/agents",
+      "license": "MIT",
+      "category": "workflows",
+      "keywords": [
+        "tdd",
+        "test-driven",
+        "workflow",
+        "red-green-refactor"
+      ],
+      "components": {
+        "skills": 0,
+        "commands": 4,
+        "agents": 2,
+        "hooks": 0,
+        "mcpServers": 0
+      },
+      "skillsList": [],
+      "tags": [
+        "workflows"
+      ],
+      "downloads": 9545,
+      "stars": 0,
+      "rating": 4.130229486289137
+    },
+    {
+      "id": "code-review-ai",
+      "name": "Code Review Ai",
+      "package": "./plugins/code-review-ai",
+      "version": "1.2.0",
+      "description": "AI-powered architectural review and code quality analysis",
+      "author": "Seth Hobson",
+      "authorEmail": "",
+      "repository": "https://github.com/wshobson/agents",
+      "homepage": "https://github.com/wshobson/agents",
+      "license": "MIT",
+      "category": "quality",
+      "keywords": [
+        "code-review",
+        "architecture",
+        "ai-analysis",
+        "quality"
+      ],
+      "components": {
+        "skills": 0,
+        "commands": 1,
+        "agents": 1,
+        "hooks": 0,
+        "mcpServers": 0
+      },
+      "skillsList": [],
+      "tags": [
+        "quality"
+      ],
+      "downloads": 2710,
+      "stars": 0,
+      "rating": 4.291305561125573
+    },
+    {
+      "id": "code-refactoring",
+      "name": "Code Refactoring",
+      "package": "./plugins/code-refactoring",
+      "version": "1.2.0",
+      "description": "Code cleanup, refactoring automation, and technical debt management with context restoration",
+      "author": "Seth Hobson",
+      "authorEmail": "",
+      "repository": "https://github.com/wshobson/agents",
+      "homepage": "https://github.com/wshobson/agents",
+      "license": "MIT",
+      "category": "utilities",
+      "keywords": [
+        "refactoring",
+        "code-quality",
+        "technical-debt",
+        "cleanup"
+      ],
+      "components": {
+        "skills": 0,
+        "commands": 3,
+        "agents": 2,
+        "hooks": 0,
+        "mcpServers": 0
+      },
+      "skillsList": [],
+      "tags": [
+        "utilities"
+      ],
+      "downloads": 6719,
+      "stars": 0,
+      "rating": 4.149911376435108
+    },
+    {
+      "id": "dependency-management",
+      "name": "Dependency Management",
+      "package": "./plugins/dependency-management",
+      "version": "1.2.0",
+      "description": "Dependency auditing, version management, and security vulnerability scanning",
+      "author": "Seth Hobson",
+      "authorEmail": "",
+      "repository": "https://github.com/wshobson/agents",
+      "homepage": "https://github.com/wshobson/agents",
+      "license": "MIT",
+      "category": "utilities",
+      "keywords": [
+        "dependencies",
+        "npm",
+        "security",
+        "auditing",
+        "upgrades"
+      ],
+      "components": {
+        "skills": 0,
+        "commands": 1,
+        "agents": 1,
+        "hooks": 0,
+        "mcpServers": 0
+      },
+      "skillsList": [],
+      "tags": [
+        "utilities"
+      ],
+      "downloads": 4414,
+      "stars": 0,
+      "rating": 4.236905271510144
+    },
+    {
+      "id": "error-debugging",
+      "name": "Error Debugging",
+      "package": "./plugins/error-debugging",
+      "version": "1.2.0",
+      "description": "Error analysis, trace debugging, and multi-agent problem diagnosis",
+      "author": "Seth Hobson",
+      "authorEmail": "",
+      "repository": "https://github.com/wshobson/agents",
+      "homepage": "https://github.com/wshobson/agents",
+      "license": "MIT",
+      "category": "utilities",
+      "keywords": [
+        "error-handling",
+        "debugging",
+        "diagnostics",
+        "troubleshooting"
+      ],
+      "components": {
+        "skills": 0,
+        "commands": 3,
+        "agents": 2,
+        "hooks": 0,
+        "mcpServers": 0
+      },
+      "skillsList": [],
+      "tags": [
+        "utilities"
+      ],
+      "downloads": 7937,
+      "stars": 0,
+      "rating": 4.53155404146569
+    },
+    {
+      "id": "team-collaboration",
+      "name": "Team Collaboration",
+      "package": "./plugins/team-collaboration",
+      "version": "1.2.0",
+      "description": "Team workflows, issue management, standup automation, and developer experience optimization",
+      "author": "Seth Hobson",
+      "authorEmail": "",
+      "repository": "https://github.com/wshobson/agents",
+      "homepage": "https://github.com/wshobson/agents",
+      "license": "MIT",
+      "category": "utilities",
+      "keywords": [
+        "collaboration",
+        "team",
+        "standup",
+        "issue-management"
+      ],
+      "components": {
+        "skills": 0,
+        "commands": 2,
+        "agents": 1,
+        "hooks": 0,
+        "mcpServers": 0
+      },
+      "skillsList": [],
+      "tags": [
+        "utilities"
+      ],
+      "downloads": 8435,
+      "stars": 0,
+      "rating": 4.886682361154031
+    },
+    {
+      "id": "llm-application-dev",
+      "name": "Llm Application Dev",
+      "package": "./plugins/llm-application-dev",
+      "version": "1.2.1",
+      "description": "LLM application development, prompt engineering, and AI assistant optimization",
+      "author": "Seth Hobson",
+      "authorEmail": "",
+      "repository": "https://github.com/wshobson/agents",
+      "homepage": "https://github.com/wshobson/agents",
+      "license": "MIT",
+      "category": "ai-ml",
+      "keywords": [
+        "llm",
+        "ai",
+        "prompt-engineering",
+        "langchain",
+        "gpt",
+        "claude"
+      ],
+      "components": {
+        "skills": 4,
+        "commands": 3,
+        "agents": 2,
+        "hooks": 0,
+        "mcpServers": 0
+      },
+      "skillsList": [
+        "./plugins/llm-application-dev/skills/langchain-architecture",
+        "./plugins/llm-application-dev/skills/llm-evaluation",
+        "./plugins/llm-application-dev/skills/prompt-engineering-patterns",
+        "./plugins/llm-application-dev/skills/rag-implementation"
+      ],
+      "tags": [
+        "ai-ml"
+      ],
+      "downloads": 1025,
+      "stars": 0,
+      "rating": 4.811400321730047
+    },
+    {
+      "id": "agent-orchestration",
+      "name": "Agent Orchestration",
+      "package": "./plugins/agent-orchestration",
+      "version": "1.2.0",
+      "description": "Multi-agent system optimization, agent improvement workflows, and context management",
+      "author": "Seth Hobson",
+      "authorEmail": "",
+      "repository": "https://github.com/wshobson/agents",
+      "homepage": "https://github.com/wshobson/agents",
+      "license": "MIT",
+      "category": "ai-ml",
+      "keywords": [
+        "multi-agent",
+        "orchestration",
+        "ai-agents",
+        "optimization"
+      ],
+      "components": {
+        "skills": 0,
+        "commands": 2,
+        "agents": 1,
+        "hooks": 0,
+        "mcpServers": 0
+      },
+      "skillsList": [],
+      "tags": [
+        "ai-ml"
+      ],
+      "downloads": 4556,
+      "stars": 0,
+      "rating": 4.071529589535933
+    },
+    {
+      "id": "context-management",
+      "name": "Context Management",
+      "package": "./plugins/context-management",
+      "version": "1.2.0",
+      "description": "Context persistence, restoration, and long-running conversation management",
+      "author": "Seth Hobson",
+      "authorEmail": "",
+      "repository": "https://github.com/wshobson/agents",
+      "homepage": "https://github.com/wshobson/agents",
+      "license": "MIT",
+      "category": "ai-ml",
+      "keywords": [
+        "context",
+        "persistence",
+        "conversation",
+        "memory"
+      ],
+      "components": {
+        "skills": 0,
+        "commands": 2,
+        "agents": 1,
+        "hooks": 0,
+        "mcpServers": 0
+      },
+      "skillsList": [],
+      "tags": [
+        "ai-ml"
+      ],
+      "downloads": 1602,
+      "stars": 0,
+      "rating": 4.090260998875248
+    },
+    {
+      "id": "machine-learning-ops",
+      "name": "Machine Learning Ops",
+      "package": "./plugins/machine-learning-ops",
+      "version": "1.2.1",
+      "description": "ML model training pipelines, hyperparameter tuning, model deployment automation, experiment tracking, and MLOps workflows",
+      "author": "Seth Hobson",
+      "authorEmail": "",
+      "repository": "https://github.com/wshobson/agents",
+      "homepage": "https://github.com/wshobson/agents",
+      "license": "MIT",
+      "category": "ai-ml",
+      "keywords": [
+        "machine-learning",
+        "mlops",
+        "model-training",
+        "tensorflow",
+        "pytorch",
+        "mlflow"
+      ],
+      "components": {
+        "skills": 1,
+        "commands": 1,
+        "agents": 3,
+        "hooks": 0,
+        "mcpServers": 0
+      },
+      "skillsList": [
+        "./plugins/machine-learning-ops/skills/ml-pipeline-workflow"
+      ],
+      "tags": [
+        "ai-ml"
+      ],
+      "downloads": 9423,
+      "stars": 0,
+      "rating": 4.21012329717304
+    },
+    {
+      "id": "data-engineering",
+      "name": "Data Engineering",
+      "package": "./plugins/data-engineering",
+      "version": "1.2.1",
+      "description": "ETL pipeline construction, data warehouse design, batch processing workflows, and data-driven feature development",
+      "author": "Seth Hobson",
+      "authorEmail": "",
+      "repository": "https://github.com/wshobson/agents",
+      "homepage": "https://github.com/wshobson/agents",
+      "license": "MIT",
+      "category": "data",
+      "keywords": [
+        "data-engineering",
+        "etl",
+        "data-pipeline",
+        "data-warehouse",
+        "batch-processing"
+      ],
+      "components": {
+        "skills": 0,
+        "commands": 2,
+        "agents": 2,
+        "hooks": 0,
+        "mcpServers": 0
+      },
+      "skillsList": [],
+      "tags": [
+        "data"
+      ],
+      "downloads": 337,
+      "stars": 0,
+      "rating": 4.7400400110854175
+    },
+    {
+      "id": "incident-response",
+      "name": "Incident Response",
+      "package": "./plugins/incident-response",
+      "version": "1.2.1",
+      "description": "Production incident management, triage workflows, and automated incident resolution",
+      "author": "Seth Hobson",
+      "authorEmail": "",
+      "repository": "https://github.com/wshobson/agents",
+      "homepage": "https://github.com/wshobson/agents",
+      "license": "MIT",
+      "category": "operations",
+      "keywords": [
+        "incident-response",
+        "production",
+        "sre",
+        "troubleshooting"
+      ],
+      "components": {
+        "skills": 0,
+        "commands": 2,
+        "agents": 2,
+        "hooks": 0,
+        "mcpServers": 0
+      },
+      "skillsList": [],
+      "tags": [
+        "operations"
+      ],
+      "downloads": 5251,
+      "stars": 0,
+      "rating": 4.191995151128012
+    },
+    {
+      "id": "error-diagnostics",
+      "name": "Error Diagnostics",
+      "package": "./plugins/error-diagnostics",
+      "version": "1.2.0",
+      "description": "Error tracing, root cause analysis, and smart debugging for production systems",
+      "author": "Seth Hobson",
+      "authorEmail": "",
+      "repository": "https://github.com/wshobson/agents",
+      "homepage": "https://github.com/wshobson/agents",
+      "license": "MIT",
+      "category": "operations",
+      "keywords": [
+        "diagnostics",
+        "error-tracing",
+        "root-cause",
+        "debugging"
+      ],
+      "components": {
+        "skills": 0,
+        "commands": 3,
+        "agents": 2,
+        "hooks": 0,
+        "mcpServers": 0
+      },
+      "skillsList": [],
+      "tags": [
+        "operations"
+      ],
+      "downloads": 7625,
+      "stars": 0,
+      "rating": 4.50542562496205
+    },
+    {
+      "id": "distributed-debugging",
+      "name": "Distributed Debugging",
+      "package": "./plugins/distributed-debugging",
+      "version": "1.2.0",
+      "description": "Distributed system tracing and debugging across microservices",
+      "author": "Seth Hobson",
+      "authorEmail": "",
+      "repository": "https://github.com/wshobson/agents",
+      "homepage": "https://github.com/wshobson/agents",
+      "license": "MIT",
+      "category": "operations",
+      "keywords": [
+        "distributed-tracing",
+        "microservices",
+        "debugging",
+        "observability"
+      ],
+      "components": {
+        "skills": 0,
+        "commands": 1,
+        "agents": 2,
+        "hooks": 0,
+        "mcpServers": 0
+      },
+      "skillsList": [],
+      "tags": [
+        "operations"
+      ],
+      "downloads": 3927,
+      "stars": 0,
+      "rating": 4.02441500447352
+    },
+    {
+      "id": "observability-monitoring",
+      "name": "Observability Monitoring",
+      "package": "./plugins/observability-monitoring",
+      "version": "1.2.1",
+      "description": "Metrics collection, logging infrastructure, distributed tracing, SLO implementation, and monitoring dashboards",
+      "author": "Seth Hobson",
+      "authorEmail": "",
+      "repository": "https://github.com/wshobson/agents",
+      "homepage": "https://github.com/wshobson/agents",
+      "license": "MIT",
+      "category": "operations",
+      "keywords": [
+        "observability",
+        "monitoring",
+        "metrics",
+        "logging",
+        "tracing",
+        "slo",
+        "prometheus",
+        "grafana"
+      ],
+      "components": {
+        "skills": 4,
+        "commands": 2,
+        "agents": 4,
+        "hooks": 0,
+        "mcpServers": 0
+      },
+      "skillsList": [
+        "./plugins/observability-monitoring/skills/distributed-tracing",
+        "./plugins/observability-monitoring/skills/grafana-dashboards",
+        "./plugins/observability-monitoring/skills/prometheus-configuration",
+        "./plugins/observability-monitoring/skills/slo-implementation"
+      ],
+      "tags": [
+        "operations"
+      ],
+      "downloads": 1836,
+      "stars": 0,
+      "rating": 4.014913697673635
+    },
+    {
+      "id": "deployment-strategies",
+      "name": "Deployment Strategies",
+      "package": "./plugins/deployment-strategies",
+      "version": "1.2.0",
+      "description": "Deployment patterns, rollback automation, and infrastructure templates",
+      "author": "Seth Hobson",
+      "authorEmail": "",
+      "repository": "https://github.com/wshobson/agents",
+      "homepage": "https://github.com/wshobson/agents",
+      "license": "MIT",
+      "category": "infrastructure",
+      "keywords": [
+        "deployment",
+        "rollout",
+        "rollback",
+        "canary",
+        "blue-green"
+      ],
+      "components": {
+        "skills": 0,
+        "commands": 0,
+        "agents": 2,
+        "hooks": 0,
+        "mcpServers": 0
+      },
+      "skillsList": [],
+      "tags": [
+        "infrastructure"
+      ],
+      "downloads": 3241,
+      "stars": 0,
+      "rating": 4.653995985557774
+    },
+    {
+      "id": "deployment-validation",
+      "name": "Deployment Validation",
+      "package": "./plugins/deployment-validation",
+      "version": "1.2.0",
+      "description": "Pre-deployment checks, configuration validation, and deployment readiness assessment",
+      "author": "Seth Hobson",
+      "authorEmail": "",
+      "repository": "https://github.com/wshobson/agents",
+      "homepage": "https://github.com/wshobson/agents",
+      "license": "MIT",
+      "category": "infrastructure",
+      "keywords": [
+        "validation",
+        "pre-flight",
+        "configuration",
+        "deployment-safety"
+      ],
+      "components": {
+        "skills": 0,
+        "commands": 1,
+        "agents": 1,
+        "hooks": 0,
+        "mcpServers": 0
+      },
+      "skillsList": [],
+      "tags": [
+        "infrastructure"
+      ],
+      "downloads": 9776,
+      "stars": 0,
+      "rating": 4.349268798576742
+    },
+    {
+      "id": "kubernetes-operations",
+      "name": "Kubernetes Operations",
+      "package": "./plugins/kubernetes-operations",
+      "version": "1.2.1",
+      "description": "Kubernetes manifest generation, networking configuration, security policies, observability setup, GitOps workflows, and auto-scaling",
+      "author": "Seth Hobson",
+      "authorEmail": "",
+      "repository": "https://github.com/wshobson/agents",
+      "homepage": "https://github.com/wshobson/agents",
+      "license": "MIT",
+      "category": "infrastructure",
+      "keywords": [
+        "kubernetes",
+        "k8s",
+        "containers",
+        "helm",
+        "argocd",
+        "gitops"
+      ],
+      "components": {
+        "skills": 4,
+        "commands": 0,
+        "agents": 1,
+        "hooks": 0,
+        "mcpServers": 0
+      },
+      "skillsList": [
+        "./plugins/kubernetes-operations/skills/gitops-workflow",
+        "./plugins/kubernetes-operations/skills/helm-chart-scaffolding",
+        "./plugins/kubernetes-operations/skills/k8s-manifest-generator",
+        "./plugins/kubernetes-operations/skills/k8s-security-policies"
+      ],
+      "tags": [
+        "infrastructure"
+      ],
+      "downloads": 516,
+      "stars": 0,
+      "rating": 4.589591714174583
+    },
+    {
+      "id": "cloud-infrastructure",
+      "name": "Cloud Infrastructure",
+      "package": "./plugins/cloud-infrastructure",
+      "version": "1.2.1",
+      "description": "Cloud architecture design for AWS/Azure/GCP, Kubernetes cluster configuration, Terraform infrastructure-as-code, hybrid cloud networking, and multi-cloud cost optimization",
+      "author": "Seth Hobson",
+      "authorEmail": "",
+      "repository": "https://github.com/wshobson/agents",
+      "homepage": "https://github.com/wshobson/agents",
+      "license": "MIT",
+      "category": "infrastructure",
+      "keywords": [
+        "cloud",
+        "aws",
+        "azure",
+        "gcp",
+        "kubernetes",
+        "terraform",
+        "infrastructure"
+      ],
+      "components": {
+        "skills": 4,
+        "commands": 0,
+        "agents": 6,
+        "hooks": 0,
+        "mcpServers": 0
+      },
+      "skillsList": [
+        "./plugins/cloud-infrastructure/skills/cost-optimization",
+        "./plugins/cloud-infrastructure/skills/hybrid-cloud-networking",
+        "./plugins/cloud-infrastructure/skills/multi-cloud-architecture",
+        "./plugins/cloud-infrastructure/skills/terraform-module-library"
+      ],
+      "tags": [
+        "infrastructure"
+      ],
+      "downloads": 2981,
+      "stars": 0,
+      "rating": 4.674166971696005
+    },
+    {
+      "id": "cicd-automation",
+      "name": "Cicd Automation",
+      "package": "./plugins/cicd-automation",
+      "version": "1.2.1",
+      "description": "CI/CD pipeline configuration, GitHub Actions/GitLab CI workflow setup, and automated deployment pipeline orchestration",
+      "author": "Seth Hobson",
+      "authorEmail": "",
+      "repository": "https://github.com/wshobson/agents",
+      "homepage": "https://github.com/wshobson/agents",
+      "license": "MIT",
+      "category": "infrastructure",
+      "keywords": [
+        "ci-cd",
+        "automation",
+        "pipeline",
+        "github-actions",
+        "gitlab-ci"
+      ],
+      "components": {
+        "skills": 4,
+        "commands": 1,
+        "agents": 5,
+        "hooks": 0,
+        "mcpServers": 0
+      },
+      "skillsList": [
+        "./plugins/cicd-automation/skills/deployment-pipeline-design",
+        "./plugins/cicd-automation/skills/github-actions-templates",
+        "./plugins/cicd-automation/skills/gitlab-ci-patterns",
+        "./plugins/cicd-automation/skills/secrets-management"
+      ],
+      "tags": [
+        "infrastructure"
+      ],
+      "downloads": 5889,
+      "stars": 0,
+      "rating": 4.462137497465341
+    },
+    {
+      "id": "application-performance",
+      "name": "Application Performance",
+      "package": "./plugins/application-performance",
+      "version": "1.2.1",
+      "description": "Application profiling, performance optimization, and observability for frontend and backend systems",
+      "author": "Seth Hobson",
+      "authorEmail": "",
+      "repository": "https://github.com/wshobson/agents",
+      "homepage": "https://github.com/wshobson/agents",
+      "license": "MIT",
+      "category": "performance",
+      "keywords": [
+        "performance",
+        "profiling",
+        "optimization",
+        "core-web-vitals"
+      ],
+      "components": {
+        "skills": 0,
+        "commands": 1,
+        "agents": 3,
+        "hooks": 0,
+        "mcpServers": 0
+      },
+      "skillsList": [],
+      "tags": [
+        "performance"
+      ],
+      "downloads": 1462,
+      "stars": 0,
+      "rating": 4.440720217535109
+    },
+    {
+      "id": "database-cloud-optimization",
+      "name": "Database Cloud Optimization",
+      "package": "./plugins/database-cloud-optimization",
+      "version": "1.2.0",
+      "description": "Database query optimization, cloud cost optimization, and scalability improvements",
+      "author": "Seth Hobson",
+      "authorEmail": "",
+      "repository": "https://github.com/wshobson/agents",
+      "homepage": "https://github.com/wshobson/agents",
+      "license": "MIT",
+      "category": "performance",
+      "keywords": [
+        "database-optimization",
+        "cloud-cost",
+        "query-tuning",
+        "scalability"
+      ],
+      "components": {
+        "skills": 0,
+        "commands": 1,
+        "agents": 4,
+        "hooks": 0,
+        "mcpServers": 0
+      },
+      "skillsList": [],
+      "tags": [
+        "performance"
+      ],
+      "downloads": 8291,
+      "stars": 0,
+      "rating": 4.891870530881556
+    },
+    {
+      "id": "comprehensive-review",
+      "name": "Comprehensive Review",
+      "package": "./plugins/comprehensive-review",
+      "version": "1.2.1",
+      "description": "Multi-perspective code analysis covering architecture, security, and best practices",
+      "author": "Seth Hobson",
+      "authorEmail": "",
+      "repository": "https://github.com/wshobson/agents",
+      "homepage": "https://github.com/wshobson/agents",
+      "license": "MIT",
+      "category": "quality",
+      "keywords": [
+        "code-review",
+        "quality",
+        "architecture",
+        "security",
+        "best-practices"
+      ],
+      "components": {
+        "skills": 0,
+        "commands": 2,
+        "agents": 3,
+        "hooks": 0,
+        "mcpServers": 0
+      },
+      "skillsList": [],
+      "tags": [
+        "quality"
+      ],
+      "downloads": 3547,
+      "stars": 0,
+      "rating": 4.38150690391106
+    },
+    {
+      "id": "performance-testing-review",
+      "name": "Performance Testing Review",
+      "package": "./plugins/performance-testing-review",
+      "version": "1.2.0",
+      "description": "Performance analysis, test coverage review, and AI-powered code quality assessment",
+      "author": "Seth Hobson",
+      "authorEmail": "",
+      "repository": "https://github.com/wshobson/agents",
+      "homepage": "https://github.com/wshobson/agents",
+      "license": "MIT",
+      "category": "quality",
+      "keywords": [
+        "performance-review",
+        "test-coverage",
+        "quality-analysis"
+      ],
+      "components": {
+        "skills": 0,
+        "commands": 2,
+        "agents": 2,
+        "hooks": 0,
+        "mcpServers": 0
+      },
+      "skillsList": [],
+      "tags": [
+        "quality"
+      ],
+      "downloads": 8714,
+      "stars": 0,
+      "rating": 4.762853919714474
+    },
+    {
+      "id": "framework-migration",
+      "name": "Framework Migration",
+      "package": "./plugins/framework-migration",
+      "version": "1.2.2",
+      "description": "Framework updates, migration planning, and architectural transformation workflows",
+      "author": "Seth Hobson",
+      "authorEmail": "",
+      "repository": "https://github.com/wshobson/agents",
+      "homepage": "https://github.com/wshobson/agents",
+      "license": "MIT",
+      "category": "modernization",
+      "keywords": [
+        "migration",
+        "framework-upgrade",
+        "modernization",
+        "angular",
+        "react"
+      ],
+      "components": {
+        "skills": 4,
+        "commands": 3,
+        "agents": 2,
+        "hooks": 0,
+        "mcpServers": 0
+      },
+      "skillsList": [
+        "./plugins/framework-migration/skills/angular-migration",
+        "./plugins/framework-migration/skills/database-migration",
+        "./plugins/framework-migration/skills/dependency-upgrade",
+        "./plugins/framework-migration/skills/react-modernization"
+      ],
+      "tags": [
+        "modernization"
+      ],
+      "downloads": 500,
+      "stars": 0,
+      "rating": 4.094293811052166
+    },
+    {
+      "id": "codebase-cleanup",
+      "name": "Codebase Cleanup",
+      "package": "./plugins/codebase-cleanup",
+      "version": "1.2.0",
+      "description": "Technical debt reduction, dependency updates, and code refactoring automation",
+      "author": "Seth Hobson",
+      "authorEmail": "",
+      "repository": "https://github.com/wshobson/agents",
+      "homepage": "https://github.com/wshobson/agents",
+      "license": "MIT",
+      "category": "modernization",
+      "keywords": [
+        "technical-debt",
+        "cleanup",
+        "refactoring",
+        "dependencies"
+      ],
+      "components": {
+        "skills": 0,
+        "commands": 3,
+        "agents": 2,
+        "hooks": 0,
+        "mcpServers": 0
+      },
+      "skillsList": [],
+      "tags": [
+        "modernization"
+      ],
+      "downloads": 8627,
+      "stars": 0,
+      "rating": 4.30541414598065
+    },
+    {
+      "id": "database-design",
+      "name": "Database Design",
+      "package": "./plugins/database-design",
+      "version": "1.2.0",
+      "description": "Database architecture, schema design, and SQL optimization for production systems",
+      "author": "Seth Hobson",
+      "authorEmail": "",
+      "repository": "https://github.com/wshobson/agents",
+      "homepage": "https://github.com/wshobson/agents",
+      "license": "MIT",
+      "category": "database",
+      "keywords": [
+        "database-design",
+        "schema",
+        "sql",
+        "data-modeling"
+      ],
+      "components": {
+        "skills": 0,
+        "commands": 0,
+        "agents": 2,
+        "hooks": 0,
+        "mcpServers": 0
+      },
+      "skillsList": [],
+      "tags": [
+        "database"
+      ],
+      "downloads": 1668,
+      "stars": 0,
+      "rating": 4.8822363055396805
+    },
+    {
+      "id": "database-migrations",
+      "name": "Database Migrations",
+      "package": "./plugins/database-migrations",
+      "version": "1.2.0",
+      "description": "Database migration automation, observability, and cross-database migration strategies",
+      "author": "Seth Hobson",
+      "authorEmail": "",
+      "repository": "https://github.com/wshobson/agents",
+      "homepage": "https://github.com/wshobson/agents",
+      "license": "MIT",
+      "category": "database",
+      "keywords": [
+        "migrations",
+        "database-operations",
+        "postgres",
+        "mysql",
+        "mongodb"
+      ],
+      "components": {
+        "skills": 0,
+        "commands": 2,
+        "agents": 2,
+        "hooks": 0,
+        "mcpServers": 0
+      },
+      "skillsList": [],
+      "tags": [
+        "database"
+      ],
+      "downloads": 6019,
+      "stars": 0,
+      "rating": 4.368745703351812
+    },
+    {
+      "id": "security-scanning",
+      "name": "Security Scanning",
+      "package": "./plugins/security-scanning",
+      "version": "1.2.2",
+      "description": "SAST analysis, dependency vulnerability scanning, OWASP Top 10 compliance, container security scanning, and automated security hardening",
+      "author": "Seth Hobson",
+      "authorEmail": "",
+      "repository": "https://github.com/wshobson/agents",
+      "homepage": "https://github.com/wshobson/agents",
+      "license": "MIT",
+      "category": "security",
+      "keywords": [
+        "security",
+        "sast",
+        "vulnerability-scanning",
+        "owasp",
+        "devsecops"
+      ],
+      "components": {
+        "skills": 1,
+        "commands": 3,
+        "agents": 1,
+        "hooks": 0,
+        "mcpServers": 0
+      },
+      "skillsList": [
+        "./plugins/security-scanning/skills/sast-configuration"
+      ],
+      "tags": [
+        "security"
+      ],
+      "downloads": 8880,
+      "stars": 0,
+      "rating": 4.820735624394585
+    },
+    {
+      "id": "security-compliance",
+      "name": "Security Compliance",
+      "package": "./plugins/security-compliance",
+      "version": "1.2.0",
+      "description": "SOC2, HIPAA, and GDPR compliance validation, secrets scanning, compliance checklists, and regulatory documentation",
+      "author": "Seth Hobson",
+      "authorEmail": "",
+      "repository": "https://github.com/wshobson/agents",
+      "homepage": "https://github.com/wshobson/agents",
+      "license": "MIT",
+      "category": "security",
+      "keywords": [
+        "compliance",
+        "soc2",
+        "hipaa",
+        "gdpr",
+        "secrets",
+        "regulatory"
+      ],
+      "components": {
+        "skills": 0,
+        "commands": 1,
+        "agents": 1,
+        "hooks": 0,
+        "mcpServers": 0
+      },
+      "skillsList": [],
+      "tags": [
+        "security"
+      ],
+      "downloads": 4412,
+      "stars": 0,
+      "rating": 4.879013343469815
+    },
+    {
+      "id": "backend-api-security",
+      "name": "Backend Api Security",
+      "package": "./plugins/backend-api-security",
+      "version": "1.2.0",
+      "description": "API security hardening, authentication implementation, authorization patterns, rate limiting, and input validation",
+      "author": "Seth Hobson",
+      "authorEmail": "",
+      "repository": "https://github.com/wshobson/agents",
+      "homepage": "https://github.com/wshobson/agents",
+      "license": "MIT",
+      "category": "security",
+      "keywords": [
+        "api-security",
+        "authentication",
+        "authorization",
+        "jwt",
+        "oauth"
+      ],
+      "components": {
+        "skills": 0,
+        "commands": 0,
+        "agents": 2,
+        "hooks": 0,
+        "mcpServers": 0
+      },
+      "skillsList": [],
+      "tags": [
+        "security"
+      ],
+      "downloads": 5817,
+      "stars": 0,
+      "rating": 4.01499324324277
+    },
+    {
+      "id": "frontend-mobile-security",
+      "name": "Frontend Mobile Security",
+      "package": "./plugins/frontend-mobile-security",
+      "version": "1.2.0",
+      "description": "XSS prevention, CSRF protection, content security policies, mobile app security, and secure storage patterns",
+      "author": "Seth Hobson",
+      "authorEmail": "",
+      "repository": "https://github.com/wshobson/agents",
+      "homepage": "https://github.com/wshobson/agents",
+      "license": "MIT",
+      "category": "security",
+      "keywords": [
+        "frontend-security",
+        "mobile-security",
+        "xss",
+        "csrf",
+        "csp"
+      ],
+      "components": {
+        "skills": 0,
+        "commands": 1,
+        "agents": 3,
+        "hooks": 0,
+        "mcpServers": 0
+      },
+      "skillsList": [],
+      "tags": [
+        "security"
+      ],
+      "downloads": 1429,
+      "stars": 0,
+      "rating": 4.4838520707813085
+    },
+    {
+      "id": "data-validation-suite",
+      "name": "Data Validation Suite",
+      "package": "./plugins/data-validation-suite",
+      "version": "1.2.0",
+      "description": "Schema validation, data quality monitoring, streaming validation pipelines, and input validation for backend APIs",
+      "author": "Seth Hobson",
+      "authorEmail": "",
+      "repository": "https://github.com/wshobson/agents",
+      "homepage": "https://github.com/wshobson/agents",
+      "license": "MIT",
+      "category": "data",
+      "keywords": [
+        "validation",
+        "schema",
+        "data-quality",
+        "pydantic",
+        "jsonschema"
+      ],
+      "components": {
+        "skills": 0,
+        "commands": 0,
+        "agents": 1,
+        "hooks": 0,
+        "mcpServers": 0
+      },
+      "skillsList": [],
+      "tags": [
+        "data"
+      ],
+      "downloads": 2584,
+      "stars": 0,
+      "rating": 4.945260847796158
+    },
+    {
+      "id": "api-scaffolding",
+      "name": "Api Scaffolding",
+      "package": "./plugins/api-scaffolding",
+      "version": "1.2.1",
+      "description": "REST and GraphQL API scaffolding, framework selection, backend architecture, and API generation",
+      "author": "Seth Hobson",
+      "authorEmail": "",
+      "repository": "https://github.com/wshobson/agents",
+      "homepage": "https://github.com/wshobson/agents",
+      "license": "MIT",
+      "category": "api",
+      "keywords": [
+        "api",
+        "rest",
+        "graphql",
+        "fastapi",
+        "django",
+        "express"
+      ],
+      "components": {
+        "skills": 1,
+        "commands": 0,
+        "agents": 4,
+        "hooks": 0,
+        "mcpServers": 0
+      },
+      "skillsList": [
+        "./plugins/api-scaffolding/skills/fastapi-templates"
+      ],
+      "tags": [
+        "api"
+      ],
+      "downloads": 2663,
+      "stars": 0,
+      "rating": 4.620104334731736
+    },
+    {
+      "id": "api-testing-observability",
+      "name": "Api Testing Observability",
+      "package": "./plugins/api-testing-observability",
+      "version": "1.2.0",
+      "description": "API testing automation, request mocking, OpenAPI documentation generation, observability setup, and monitoring",
+      "author": "Seth Hobson",
+      "authorEmail": "",
+      "repository": "https://github.com/wshobson/agents",
+      "homepage": "https://github.com/wshobson/agents",
+      "license": "MIT",
+      "category": "api",
+      "keywords": [
+        "api-testing",
+        "mocking",
+        "openapi",
+        "swagger",
+        "observability"
+      ],
+      "components": {
+        "skills": 0,
+        "commands": 1,
+        "agents": 1,
+        "hooks": 0,
+        "mcpServers": 0
+      },
+      "skillsList": [],
+      "tags": [
+        "api"
+      ],
+      "downloads": 7251,
+      "stars": 0,
+      "rating": 4.21511210441942
+    },
+    {
+      "id": "seo-content-creation",
+      "name": "Seo Content Creation",
+      "package": "./plugins/seo-content-creation",
+      "version": "1.2.0",
+      "description": "SEO content writing, planning, and quality auditing with E-E-A-T optimization",
+      "author": "Seth Hobson",
+      "authorEmail": "",
+      "repository": "https://github.com/wshobson/agents",
+      "homepage": "https://github.com/wshobson/agents",
+      "license": "MIT",
+      "category": "marketing",
+      "keywords": [
+        "seo",
+        "content-writing",
+        "content-planning",
+        "content-audit"
+      ],
+      "components": {
+        "skills": 0,
+        "commands": 0,
+        "agents": 3,
+        "hooks": 0,
+        "mcpServers": 0
+      },
+      "skillsList": [],
+      "tags": [
+        "marketing"
+      ],
+      "downloads": 9347,
+      "stars": 0,
+      "rating": 4.7664212135579
+    },
+    {
+      "id": "seo-technical-optimization",
+      "name": "Seo Technical Optimization",
+      "package": "./plugins/seo-technical-optimization",
+      "version": "1.2.0",
+      "description": "Technical SEO optimization including meta tags, keywords, structure, and featured snippets",
+      "author": "Seth Hobson",
+      "authorEmail": "",
+      "repository": "https://github.com/wshobson/agents",
+      "homepage": "https://github.com/wshobson/agents",
+      "license": "MIT",
+      "category": "marketing",
+      "keywords": [
+        "seo",
+        "meta-optimization",
+        "keywords",
+        "schema-markup",
+        "snippets"
+      ],
+      "components": {
+        "skills": 0,
+        "commands": 0,
+        "agents": 4,
+        "hooks": 0,
+        "mcpServers": 0
+      },
+      "skillsList": [],
+      "tags": [
+        "marketing"
+      ],
+      "downloads": 4932,
+      "stars": 0,
+      "rating": 4.853968786596251
+    },
+    {
+      "id": "seo-analysis-monitoring",
+      "name": "Seo Analysis Monitoring",
+      "package": "./plugins/seo-analysis-monitoring",
+      "version": "1.2.0",
+      "description": "Content freshness analysis, cannibalization detection, and authority building for SEO",
+      "author": "Seth Hobson",
+      "authorEmail": "",
+      "repository": "https://github.com/wshobson/agents",
+      "homepage": "https://github.com/wshobson/agents",
+      "license": "MIT",
+      "category": "marketing",
+      "keywords": [
+        "seo",
+        "content-analysis",
+        "e-e-a-t",
+        "authority",
+        "monitoring"
+      ],
+      "components": {
+        "skills": 0,
+        "commands": 0,
+        "agents": 3,
+        "hooks": 0,
+        "mcpServers": 0
+      },
+      "skillsList": [],
+      "tags": [
+        "marketing"
+      ],
+      "downloads": 8028,
+      "stars": 0,
+      "rating": 4.611025398612107
+    },
+    {
+      "id": "documentation-generation",
+      "name": "Documentation Generation",
+      "package": "./plugins/documentation-generation",
+      "version": "1.2.0",
+      "description": "OpenAPI specification generation, Mermaid diagram creation, tutorial writing, API reference documentation",
+      "author": "Seth Hobson",
+      "authorEmail": "",
+      "repository": "https://github.com/wshobson/agents",
+      "homepage": "https://github.com/wshobson/agents",
+      "license": "MIT",
+      "category": "documentation",
+      "keywords": [
+        "documentation",
+        "api-docs",
+        "diagrams",
+        "openapi",
+        "swagger",
+        "mermaid"
+      ],
+      "components": {
+        "skills": 0,
+        "commands": 1,
+        "agents": 5,
+        "hooks": 0,
+        "mcpServers": 0
+      },
+      "skillsList": [],
+      "tags": [
+        "documentation"
+      ],
+      "downloads": 3531,
+      "stars": 0,
+      "rating": 4.286125839940494
+    },
+    {
+      "id": "multi-platform-apps",
+      "name": "Multi Platform Apps",
+      "package": "./plugins/multi-platform-apps",
+      "version": "1.2.1",
+      "description": "Cross-platform application development coordinating web, iOS, Android, and desktop implementations",
+      "author": "Seth Hobson",
+      "authorEmail": "",
+      "repository": "https://github.com/wshobson/agents",
+      "homepage": "https://github.com/wshobson/agents",
+      "license": "MIT",
+      "category": "development",
+      "keywords": [
+        "cross-platform",
+        "mobile",
+        "web",
+        "desktop",
+        "react-native",
+        "flutter"
+      ],
+      "components": {
+        "skills": 0,
+        "commands": 1,
+        "agents": 6,
+        "hooks": 0,
+        "mcpServers": 0
+      },
+      "skillsList": [],
+      "tags": [
+        "development"
+      ],
+      "downloads": 9641,
+      "stars": 0,
+      "rating": 4.0363317375058845
+    },
+    {
+      "id": "business-analytics",
+      "name": "Business Analytics",
+      "package": "./plugins/business-analytics",
+      "version": "1.2.0",
+      "description": "Business metrics analysis, KPI tracking, financial reporting, and data-driven decision making",
+      "author": "Seth Hobson",
+      "authorEmail": "",
+      "repository": "https://github.com/wshobson/agents",
+      "homepage": "https://github.com/wshobson/agents",
+      "license": "MIT",
+      "category": "business",
+      "keywords": [
+        "business",
+        "analytics",
+        "metrics",
+        "kpi",
+        "reporting",
+        "bi"
+      ],
+      "components": {
+        "skills": 0,
+        "commands": 0,
+        "agents": 1,
+        "hooks": 0,
+        "mcpServers": 0
+      },
+      "skillsList": [],
+      "tags": [
+        "business"
+      ],
+      "downloads": 649,
+      "stars": 0,
+      "rating": 4.756538960592512
+    },
+    {
+      "id": "hr-legal-compliance",
+      "name": "Hr Legal Compliance",
+      "package": "./plugins/hr-legal-compliance",
+      "version": "1.2.0",
+      "description": "HR policy documentation, legal compliance templates (GDPR/SOC2/HIPAA), employment contracts, and regulatory documentation",
+      "author": "Seth Hobson",
+      "authorEmail": "",
+      "repository": "https://github.com/wshobson/agents",
+      "homepage": "https://github.com/wshobson/agents",
+      "license": "MIT",
+      "category": "business",
+      "keywords": [
+        "hr",
+        "legal",
+        "compliance",
+        "gdpr",
+        "soc2",
+        "hipaa",
+        "policies"
+      ],
+      "components": {
+        "skills": 0,
+        "commands": 0,
+        "agents": 2,
+        "hooks": 0,
+        "mcpServers": 0
+      },
+      "skillsList": [],
+      "tags": [
+        "business"
+      ],
+      "downloads": 2527,
+      "stars": 0,
+      "rating": 4.224074773399155
+    },
+    {
+      "id": "customer-sales-automation",
+      "name": "Customer Sales Automation",
+      "package": "./plugins/customer-sales-automation",
+      "version": "1.2.0",
+      "description": "Customer support workflow automation, sales pipeline management, email campaigns, and CRM integration",
+      "author": "Seth Hobson",
+      "authorEmail": "",
+      "repository": "https://github.com/wshobson/agents",
+      "homepage": "https://github.com/wshobson/agents",
+      "license": "MIT",
+      "category": "business",
+      "keywords": [
+        "customer-support",
+        "sales",
+        "crm",
+        "email-campaigns",
+        "automation"
+      ],
+      "components": {
+        "skills": 0,
+        "commands": 0,
+        "agents": 2,
+        "hooks": 0,
+        "mcpServers": 0
+      },
+      "skillsList": [],
+      "tags": [
+        "business"
+      ],
+      "downloads": 395,
+      "stars": 0,
+      "rating": 4.315118006651654
+    },
+    {
+      "id": "content-marketing",
+      "name": "Content Marketing",
+      "package": "./plugins/content-marketing",
+      "version": "1.2.0",
+      "description": "Content marketing strategy, web research, and information synthesis for marketing operations",
+      "author": "Seth Hobson",
+      "authorEmail": "",
+      "repository": "https://github.com/wshobson/agents",
+      "homepage": "https://github.com/wshobson/agents",
+      "license": "MIT",
+      "category": "marketing",
+      "keywords": [
+        "content-marketing",
+        "research",
+        "marketing-strategy",
+        "social-media"
+      ],
+      "components": {
+        "skills": 0,
+        "commands": 0,
+        "agents": 2,
+        "hooks": 0,
+        "mcpServers": 0
+      },
+      "skillsList": [],
+      "tags": [
+        "marketing"
+      ],
+      "downloads": 2753,
+      "stars": 0,
+      "rating": 4.519510816655827
+    },
+    {
+      "id": "blockchain-web3",
+      "name": "Blockchain Web3",
+      "package": "./plugins/blockchain-web3",
+      "version": "1.2.1",
+      "description": "Smart contract development with Solidity, DeFi protocol implementation, NFT platforms, and Web3 application architecture",
+      "author": "Seth Hobson",
+      "authorEmail": "",
+      "repository": "https://github.com/wshobson/agents",
+      "homepage": "https://github.com/wshobson/agents",
+      "license": "MIT",
+      "category": "blockchain",
+      "keywords": [
+        "blockchain",
+        "web3",
+        "solidity",
+        "ethereum",
+        "defi",
+        "nft",
+        "smart-contracts"
+      ],
+      "components": {
+        "skills": 4,
+        "commands": 0,
+        "agents": 1,
+        "hooks": 0,
+        "mcpServers": 0
+      },
+      "skillsList": [
+        "./plugins/blockchain-web3/skills/defi-protocol-templates",
+        "./plugins/blockchain-web3/skills/nft-standards",
+        "./plugins/blockchain-web3/skills/solidity-security",
+        "./plugins/blockchain-web3/skills/web3-testing"
+      ],
+      "tags": [
+        "blockchain"
+      ],
+      "downloads": 4188,
+      "stars": 0,
+      "rating": 4.301297620611955
+    },
+    {
+      "id": "quantitative-trading",
+      "name": "Quantitative Trading",
+      "package": "./plugins/quantitative-trading",
+      "version": "1.2.0",
+      "description": "Quantitative analysis, algorithmic trading strategies, financial modeling, portfolio risk management, and backtesting",
+      "author": "Seth Hobson",
+      "authorEmail": "",
+      "repository": "https://github.com/wshobson/agents",
+      "homepage": "https://github.com/wshobson/agents",
+      "license": "MIT",
+      "category": "finance",
+      "keywords": [
+        "fintech",
+        "quant",
+        "trading",
+        "algorithmic-trading",
+        "risk-management"
+      ],
+      "components": {
+        "skills": 0,
+        "commands": 0,
+        "agents": 2,
+        "hooks": 0,
+        "mcpServers": 0
+      },
+      "skillsList": [],
+      "tags": [
+        "finance"
+      ],
+      "downloads": 3678,
+      "stars": 0,
+      "rating": 4.177226332896058
+    },
+    {
+      "id": "payment-processing",
+      "name": "Payment Processing",
+      "package": "./plugins/payment-processing",
+      "version": "1.2.1",
+      "description": "Payment gateway integration with Stripe, PayPal, checkout flow implementation, subscription billing, and PCI compliance",
+      "author": "Seth Hobson",
+      "authorEmail": "",
+      "repository": "https://github.com/wshobson/agents",
+      "homepage": "https://github.com/wshobson/agents",
+      "license": "MIT",
+      "category": "payments",
+      "keywords": [
+        "payments",
+        "stripe",
+        "paypal",
+        "checkout",
+        "billing",
+        "subscriptions",
+        "pci"
+      ],
+      "components": {
+        "skills": 4,
+        "commands": 0,
+        "agents": 1,
+        "hooks": 0,
+        "mcpServers": 0
+      },
+      "skillsList": [
+        "./plugins/payment-processing/skills/billing-automation",
+        "./plugins/payment-processing/skills/paypal-integration",
+        "./plugins/payment-processing/skills/pci-compliance",
+        "./plugins/payment-processing/skills/stripe-integration"
+      ],
+      "tags": [
+        "payments"
+      ],
+      "downloads": 6718,
+      "stars": 0,
+      "rating": 4.900235579467216
+    },
+    {
+      "id": "game-development",
+      "name": "Game Development",
+      "package": "./plugins/game-development",
+      "version": "1.2.0",
+      "description": "Unity game development with C# scripting, Minecraft server plugin development with Bukkit/Spigot APIs",
+      "author": "Seth Hobson",
+      "authorEmail": "",
+      "repository": "https://github.com/wshobson/agents",
+      "homepage": "https://github.com/wshobson/agents",
+      "license": "MIT",
+      "category": "gaming",
+      "keywords": [
+        "gaming",
+        "unity",
+        "minecraft",
+        "game-dev",
+        "bukkit",
+        "spigot"
+      ],
+      "components": {
+        "skills": 0,
+        "commands": 0,
+        "agents": 2,
+        "hooks": 0,
+        "mcpServers": 0
+      },
+      "skillsList": [],
+      "tags": [
+        "gaming"
+      ],
+      "downloads": 3807,
+      "stars": 0,
+      "rating": 4.060164894907571
+    },
+    {
+      "id": "accessibility-compliance",
+      "name": "Accessibility Compliance",
+      "package": "./plugins/accessibility-compliance",
+      "version": "1.2.0",
+      "description": "WCAG accessibility auditing, compliance validation, UI testing for screen readers, keyboard navigation, and inclusive design",
+      "author": "Seth Hobson",
+      "authorEmail": "",
+      "repository": "https://github.com/wshobson/agents",
+      "homepage": "https://github.com/wshobson/agents",
+      "license": "MIT",
+      "category": "accessibility",
+      "keywords": [
+        "accessibility",
+        "wcag",
+        "a11y",
+        "compliance",
+        "inclusive-design"
+      ],
+      "components": {
+        "skills": 0,
+        "commands": 1,
+        "agents": 1,
+        "hooks": 0,
+        "mcpServers": 0
+      },
+      "skillsList": [],
+      "tags": [
+        "accessibility"
+      ],
+      "downloads": 1685,
+      "stars": 0,
+      "rating": 4.121777680175556
+    },
+    {
+      "id": "python-development",
+      "name": "Python Development",
+      "package": "./plugins/python-development",
+      "version": "1.2.1",
+      "description": "Modern Python development with Python 3.12+, Django, FastAPI, async patterns, and production best practices",
+      "author": "Seth Hobson",
+      "authorEmail": "",
+      "repository": "https://github.com/wshobson/agents",
+      "homepage": "https://github.com/wshobson/agents",
+      "license": "MIT",
+      "category": "languages",
+      "keywords": [
+        "python",
+        "django",
+        "fastapi",
+        "async",
+        "backend"
+      ],
+      "components": {
+        "skills": 5,
+        "commands": 1,
+        "agents": 3,
+        "hooks": 0,
+        "mcpServers": 0
+      },
+      "skillsList": [
+        "./plugins/python-development/skills/async-python-patterns",
+        "./plugins/python-development/skills/python-testing-patterns",
+        "./plugins/python-development/skills/python-packaging",
+        "./plugins/python-development/skills/python-performance-optimization",
+        "./plugins/python-development/skills/uv-package-manager"
+      ],
+      "tags": [
+        "languages"
+      ],
+      "downloads": 612,
+      "stars": 0,
+      "rating": 4.895753737242635
+    },
+    {
+      "id": "javascript-typescript",
+      "name": "Javascript Typescript",
+      "package": "./plugins/javascript-typescript",
+      "version": "1.2.1",
+      "description": "JavaScript and TypeScript development with ES6+, Node.js, React, and modern web frameworks",
+      "author": "Seth Hobson",
+      "authorEmail": "",
+      "repository": "https://github.com/wshobson/agents",
+      "homepage": "https://github.com/wshobson/agents",
+      "license": "MIT",
+      "category": "languages",
+      "keywords": [
+        "javascript",
+        "typescript",
+        "es6",
+        "nodejs",
+        "react"
+      ],
+      "components": {
+        "skills": 4,
+        "commands": 1,
+        "agents": 2,
+        "hooks": 0,
+        "mcpServers": 0
+      },
+      "skillsList": [
+        "./plugins/javascript-typescript/skills/typescript-advanced-types",
+        "./plugins/javascript-typescript/skills/nodejs-backend-patterns",
+        "./plugins/javascript-typescript/skills/javascript-testing-patterns",
+        "./plugins/javascript-typescript/skills/modern-javascript-patterns"
+      ],
+      "tags": [
+        "languages"
+      ],
+      "downloads": 3662,
+      "stars": 0,
+      "rating": 4.934532203420453
+    },
+    {
+      "id": "systems-programming",
+      "name": "Systems Programming",
+      "package": "./plugins/systems-programming",
+      "version": "1.2.0",
+      "description": "Systems programming with Rust, Go, C, and C++ for performance-critical and low-level development",
+      "author": "Seth Hobson",
+      "authorEmail": "",
+      "repository": "https://github.com/wshobson/agents",
+      "homepage": "https://github.com/wshobson/agents",
+      "license": "MIT",
+      "category": "languages",
+      "keywords": [
+        "rust",
+        "golang",
+        "c",
+        "cpp",
+        "systems-programming",
+        "performance"
+      ],
+      "components": {
+        "skills": 0,
+        "commands": 1,
+        "agents": 4,
+        "hooks": 0,
+        "mcpServers": 0
+      },
+      "skillsList": [],
+      "tags": [
+        "languages"
+      ],
+      "downloads": 7402,
+      "stars": 0,
+      "rating": 4.744669904668638
+    },
+    {
+      "id": "jvm-languages",
+      "name": "Jvm Languages",
+      "package": "./plugins/jvm-languages",
+      "version": "1.2.0",
+      "description": "JVM language development including Java, Scala, and C# with enterprise patterns and frameworks",
+      "author": "Seth Hobson",
+      "authorEmail": "",
+      "repository": "https://github.com/wshobson/agents",
+      "homepage": "https://github.com/wshobson/agents",
+      "license": "MIT",
+      "category": "languages",
+      "keywords": [
+        "java",
+        "scala",
+        "csharp",
+        "jvm",
+        "enterprise",
+        "dotnet"
+      ],
+      "components": {
+        "skills": 0,
+        "commands": 0,
+        "agents": 3,
+        "hooks": 0,
+        "mcpServers": 0
+      },
+      "skillsList": [],
+      "tags": [
+        "languages"
+      ],
+      "downloads": 5350,
+      "stars": 0,
+      "rating": 4.517646996424161
+    },
+    {
+      "id": "web-scripting",
+      "name": "Web Scripting",
+      "package": "./plugins/web-scripting",
+      "version": "1.2.0",
+      "description": "Web scripting with PHP and Ruby for web applications, CMS development, and backend services",
+      "author": "Seth Hobson",
+      "authorEmail": "",
+      "repository": "https://github.com/wshobson/agents",
+      "homepage": "https://github.com/wshobson/agents",
+      "license": "MIT",
+      "category": "languages",
+      "keywords": [
+        "php",
+        "ruby",
+        "rails",
+        "wordpress",
+        "web-scripting"
+      ],
+      "components": {
+        "skills": 0,
+        "commands": 0,
+        "agents": 2,
+        "hooks": 0,
+        "mcpServers": 0
+      },
+      "skillsList": [],
+      "tags": [
+        "languages"
+      ],
+      "downloads": 7458,
+      "stars": 0,
+      "rating": 4.322468807147121
+    },
+    {
+      "id": "functional-programming",
+      "name": "Functional Programming",
+      "package": "./plugins/functional-programming",
+      "version": "1.2.0",
+      "description": "Functional programming with Elixir, OTP patterns, Phoenix framework, and distributed systems",
+      "author": "Seth Hobson",
+      "authorEmail": "",
+      "repository": "https://github.com/wshobson/agents",
+      "homepage": "https://github.com/wshobson/agents",
+      "license": "MIT",
+      "category": "languages",
+      "keywords": [
+        "elixir",
+        "functional",
+        "phoenix",
+        "otp",
+        "distributed"
+      ],
+      "components": {
+        "skills": 0,
+        "commands": 0,
+        "agents": 1,
+        "hooks": 0,
+        "mcpServers": 0
+      },
+      "skillsList": [],
+      "tags": [
+        "languages"
+      ],
+      "downloads": 3933,
+      "stars": 0,
+      "rating": 4.439157873742907
+    },
+    {
+      "id": "arm-cortex-microcontrollers",
+      "name": "Arm Cortex Microcontrollers",
+      "package": "./plugins/arm-cortex-microcontrollers",
+      "version": "1.2.0",
+      "description": "ARM Cortex-M firmware development for Teensy, STM32, nRF52, and SAMD with peripheral drivers and memory safety patterns",
+      "author": "Ryan Snodgrass",
+      "authorEmail": "",
+      "repository": "https://github.com/wshobson/agents",
+      "homepage": "https://github.com/wshobson/agents",
+      "license": "MIT",
+      "category": "languages",
+      "keywords": [
+        "embedded",
+        "arm",
+        "cortex-m",
+        "firmware",
+        "microcontroller",
+        "teensy",
+        "stm32"
+      ],
+      "components": {
+        "skills": 0,
+        "commands": 0,
+        "agents": 1,
+        "hooks": 0,
+        "mcpServers": 0
+      },
+      "skillsList": [],
+      "tags": [
+        "languages"
+      ],
+      "downloads": 1147,
+      "stars": 0,
+      "rating": 4.15612903859262
+    },
+    {
+      "id": "shell-scripting",
+      "name": "Shell Scripting",
+      "package": "./plugins/shell-scripting",
+      "version": "1.2.1",
+      "description": "Production-grade Bash scripting with defensive programming, POSIX compliance, and comprehensive testing",
+      "author": "Ryan Snodgrass",
+      "authorEmail": "",
+      "repository": "https://github.com/wshobson/agents",
+      "homepage": "https://github.com/wshobson/agents",
+      "license": "MIT",
+      "category": "languages",
+      "keywords": [
+        "bash",
+        "shell",
+        "scripting",
+        "automation",
+        "posix",
+        "shellcheck",
+        "testing"
+      ],
+      "components": {
+        "skills": 3,
+        "commands": 0,
+        "agents": 2,
+        "hooks": 0,
+        "mcpServers": 0
+      },
+      "skillsList": [
+        "./plugins/shell-scripting/skills/bash-defensive-patterns/SKILL.md",
+        "./plugins/shell-scripting/skills/shellcheck-configuration/SKILL.md",
+        "./plugins/shell-scripting/skills/bats-testing-patterns/SKILL.md"
+      ],
+      "tags": [
+        "languages"
+      ],
+      "downloads": 8801,
+      "stars": 0,
+      "rating": 4.132344585307466
+    }
+  ],
+  "fetchedAt": 1769940040325,
+  "sources": [
+    "Claude Marketplaces (Community)"
+  ]
+}

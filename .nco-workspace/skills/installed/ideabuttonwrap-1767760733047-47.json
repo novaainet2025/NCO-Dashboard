@@ -1,0 +1,14 @@
+{
+  "id": "ideabuttonwrap-1767760733047-47",
+  "name": "IdeaButtonWrap",
+  "type": "component",
+  "category": "UI Component",
+  "html": "<div data-w-id=\"ab6b9376-e5c4-bc42-21ae-6b3d8789e2fc\" style=\"opacity: 1; filter: blur(0px); transform: translate3d(0px, 0px, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d;\" class=\"idea-button-wrap\"><div class=\"idea-button-block\"><p class=\"heading-05\">$449</p><a aria-label=\"Order Link\" href=\"#Product\" class=\"price-button w-button\">Buy Now</a></div></div>",
+  "css": "div.idea-button-wrap { opacity: 1; filter: blur(0px); transform: translate3d(0px, 0px, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d; }",
+  "source": "https://vrtxs.webflow.io",
+  "sourceFile": "index.html",
+  "taskId": "dl-1767760355079-nl3wmx9",
+  "reusabilityScore": 92,
+  "extractedAt": "2026-01-07T04:38:53.047Z",
+  "version": "1.0.0"
+}

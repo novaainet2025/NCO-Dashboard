@@ -1,0 +1,25 @@
+{
+  "id": "skill-7c80993516cd-1768313795992",
+  "name": "WDropdownToggle0",
+  "type": "skill",
+  "category": "navigation",
+  "tags": [
+    "component",
+    "interactive"
+  ],
+  "html": "<div class=\"accordion-toggle w-dropdown-toggle\" id=\"w-dropdown-toggle-0\" aria-controls=\"w-dropdown-list-0\" aria-haspopup=\"menu\" aria-expanded=\"false\" role=\"button\" tabindex=\"0\"><div class=\"accordian-icon w-icon-dropdown-toggle\" style=\"transform: translate3d(0px, 0px, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d;\" aria-hidden=\"true\"></div><div class=\"text-block-30\">What services does Awake Agency offer?</div></div>",
+  "css": ".accordion-toggle {\n  justify-content: flex-start;\n    align-items: center;\n    min-height: 80px;\n    padding-left: 24px;\n    padding-right: 24px;\n    line-height: 20px;\n    display: flex;\n}\n\n.w-dropdown-toggle {\n  vertical-align: top;\n    color: #222;\n    text-align: left;\n    white-space: nowrap;\n    margin-left: auto;\n    margin-right: auto;\n    padding: 20px;\n    text-decoration: none;\n    position: relative;\n  -webkit-user-select: none;\n    user-select: none;\n    cursor: pointer;\n    padding-right: 40px;\n    display: inline-block;\n}\n\n.w-icon-dropdown-toggle {\n  width: 1em;\n    height: 1em;\n    margin: auto 20px auto auto;\n    position: absolute;\n    top: 0;\n    bottom: 0;\n    right: 0;\n}\n\n.text-block-30 {\n  color: var(--black-100);\n    text-overflow: ellipsis;\n    white-space: normal;\n    overflow-wrap: normal;\n    font-size: 24px;\n    font-weight: 500;\n    line-height: 120%;\n  font-size: 22px;\n      line-height: 120%;\n  white-space: normal;\n      font-size: 20px;\n      line-height: 120%;\n}\n\ndiv.accordian-icon.w-icon-dropdown-toggle { transform: translate3d(0px, 0px, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d; }",
+  "reusabilityScore": 90,
+  "sourceUrl": "/mnt/d/NCO-Dashboard/downloads/dl-1767760355150-b8l3s2n/contact/index.html",
+  "fingerprint": {
+    "contentHash": "045e28babdb7ec47",
+    "structureHash": "f69bc17ee78caefa",
+    "combined": "84e60a59a92ec792222650e1"
+  },
+  "metadata": {
+    "extractedAt": "2026-01-13T14:16:35.992Z",
+    "extractorType": "skill",
+    "version": "1.0.0",
+    "registeredAt": "2026-01-13T14:16:36.148Z"
+  }
+}

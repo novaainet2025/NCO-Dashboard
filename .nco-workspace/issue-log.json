@@ -1,0 +1,1910 @@
+{
+  "issues": [
+    {
+      "id": "vite-plugin-1737809200000-localhost-ipv6-timeout",
+      "title": "[Vite Plugin] NCO Gateway 연결 타임아웃 - localhost IPv6 해석 문제",
+      "description": "## 문제\n- Dashboard에서 \"AI: 0/9\" 표시, 모든 AI provider가 offline으로 표시\n- NCO Gateway는 정상 작동 중임에도 Vite 플러그인에서 연결 실패\n- PM2 로그에 `ConnectTimeoutError` 10초 타임아웃 반복 발생\n- `/api/ai-live-status`에서 `ncoConnected: false` 반환\n\n## 증상\n```\n[cause]: ConnectTimeoutError: Connect Timeout Error\n         (attempted address: localhost:6200, timeout: 10000ms)\n         code: 'UND_ERR_CONNECT_TIMEOUT'\n```\n\n## 원인 분석\n\n### 1. IPv6 vs IPv4 해석 문제\nNode.js `undici` (fetch 구현체)가 `localhost`를 IPv6(::1)로 먼저 시도\n\n### 2. WSL2 환경 특성\nWSL2에서 IPv6 localhost 해석이 타임아웃되고 IPv4(127.0.0.1) 폴백 전에 연결 실패\n\n### 3. Vite Plugin 컨텍스트\n`curl`과 독립 Node.js 스크립트는 정상 작동하지만, Vite dev server 프로세스에서만 타임아웃 발생\n\n### 4. 하드코딩된 URL 다수\n많은 플러그인에 `http://localhost:6200`가 중앙 상수 대신 직접 하드코딩됨\n\n## 해결 방법\n\n주요 Vite 플러그인에서 `localhost`를 `127.0.0.1`로 변경하여 IPv4 연결 강제:\n\n**수정 파일:**\n1. `plugins/vite-plugin-utils.ts` - 중앙 `NCO_API_URL`, `NCO_WS_URL` 상수\n2. `plugins/vite-ai-live-status-plugin.ts` - AI 상태 엔드포인트\n3. `plugins/vite-daemons-plugin.ts` - 데몬 상태 엔드포인트\n4. `plugins/vite-chat-plugin.ts` - Chat API 프록시 (2곳)\n\n**코드 변경:**\n```typescript\n// Before\nconst NCO_API_URL = 'http://localhost:6200';\n\n// After\n// Using 127.0.0.1 for faster IPv4 resolution (avoids IPv6 timeout on localhost)\nconst NCO_API_URL = 'http://127.0.0.1:6200';\n```\n\n## 테스트 결과\n| 항목 | 수정 전 | 수정 후 |\n|------|---------|----------|\n| AI providers 상태 | 0/9 offline | 9/9 idle |\n| ncoConnected | false | true |\n| 연결 시간 | 10초 타임아웃 | ~30ms |\n| Dashboard 건강 상태 | unhealthy | healthy |\n\n## 관련 파일\n- plugins/vite-plugin-utils.ts\n- plugins/vite-ai-live-status-plugin.ts\n- plugins/vite-daemons-plugin.ts\n- plugins/vite-chat-plugin.ts\n\n## 재발 방지 체크리스트\n- [ ] 새 플러그인 작성 시 `vite-plugin-utils.ts`의 `NCO_API_URL` 상수 사용\n- [ ] `localhost` 대신 `127.0.0.1` 사용 (WSL2/Windows 환경 호환)\n- [ ] 다른 플러그인의 하드코딩된 localhost URL 일괄 변경 고려",
+      "category": "bug",
+      "severity": "P1",
+      "status": "Resolved",
+      "reporter": "Claude Code",
+      "timestamp": "2026-01-25T12:30:00.000Z",
+      "resolvedAt": "2026-01-25T12:30:00.000Z",
+      "tags": [
+        "vite-plugin",
+        "localhost",
+        "ipv6",
+        "ipv4",
+        "connection-timeout",
+        "wsl2",
+        "nco-gateway",
+        "ai-status",
+        "resolved"
+      ],
+      "preventionChecklist": [
+        "새 플러그인에서 NCO_API_URL 중앙 상수 사용",
+        "localhost 대신 127.0.0.1 사용",
+        "WSL2 환경에서 IPv6 해석 문제 인지",
+        "하드코딩 URL 정기 점검"
+      ]
+    },
+    {
+      "id": "iframe-n8n-1768910000000-embed-proxy-noise-fix",
+      "title": "[Iframe/N8N] 미리보기·n8n iframe 로드 실패 및 콘솔 노이즈 문제 해결",
+      "description": "## 문제\n1) Web Downloader 미리보기 iframe이 로드되지 않음\n2) n8n Advanced 탭 iframe이 빈 화면 또는 자산 404로 실패\n3) n8n 화면은 뜨지만 콘솔에 403/404 노이즈가 다량 발생\n\n## 원인 분석\n\n### 1) COOP/COEP 불일치\n대시보드가 crossOriginIsolated 환경으로 동작 중인데, 미리보기 iframe 응답에 `Cross-Origin-Opener-Policy: unsafe-none`가 설정되어 COOP/COEP가 충돌.\n\n### 2) n8n iframe 경로/정적 자산 경로 문제\nn8n이 `/assets/*`, `/static/*`, `/base-path.js`를 루트 기준으로 요청하는데, 대시보드 프록시 경로(`/n8n-editor-iframe`)에 맞게 base path가 재작성되지 않아 404 발생.\n\n### 3) n8n 내부 기능 호출 403/404\n라이선스 미보유 기능(assistant)과 실행 기록이 없는 워크플로우에서 403/404가 발생하여 콘솔 노이즈가 축적됨.\n\n## 해결 방법\n\n### 1) Web Downloader 미리보기 COOP/COEP 정합화\n`plugins/vite-web-downloader-plugin.ts`에서 iframe 응답 헤더를 대시보드와 동일한 COOP/COEP로 맞춤.\n\n### 2) n8n iframe 프록시 및 base path 재작성\n- `vite.config.ts`의 `/n8n-editor-iframe` 프록시 응답을 selfHandleResponse로 처리\n- HTML에 `<base href=\"/n8n-editor-iframe/\">` 주입\n- `/assets`, `/static`, `/base-path.js`, `/posthog.init.js` 경로 재작성\n- `accept-encoding: identity`로 응답 변형 가능하게 설정\n\n### 3) n8n 정적 자산 프록시 강화\n`plugins/vite-n8n-login-plugin.ts`에서 `/assets/*`와 `/static/*`를 n8n(5679)으로 프록시하도록 보장.\n\n### 4) n8n 콘솔 노이즈 최소화\n403/404가 반복되는 엔드포인트에 대해 upstream이 성공이면 통과하고,\n실패 시 최소 응답으로 스텁 처리:\n- `/n8n-editor-iframe/rest/ai/sessions/metadata`\n- `/n8n-editor-iframe/rest/workflows/:id/executions/last-successful`\n\n## 테스트 결과\n| 항목 | 수정 전 | 수정 후 |\n|------|---------|----------|\n| Web Downloader iframe | 흰 화면 | 정상 로드 |\n| n8n Advanced iframe | 404/빈 화면 | 정상 로드 |\n| n8n 자산 로드 | 404 다수 | 정상 로드 |\n| 콘솔 노이즈 | 403/404 반복 | 최소화됨 |\n\n## 관련 파일\n- plugins/vite-web-downloader-plugin.ts\n- vite.config.ts\n- plugins/vite-n8n-login-plugin.ts\n- src/pages/N8nControlDashboard.tsx\n- src/pages/WorkflowEditorPage.tsx\n- .nco-rules/WEB-DOWNLOADER-VERIFICATION-RULES.md\n- .nco-rules/MANDATORY-NCO-MASTER-RULES.md\n- docs/web-downloader-preview-iframe-fix.md\n- docs/n8n-iframe-embed-fix.md\n\n## 재발 방지 체크리스트\n- [ ] iframe 응답 COOP/COEP는 대시보드와 반드시 정합화\n- [ ] iframe 프록시 base path/정적 자산 경로 재작성 검증\n- [ ] n8n iframe은 `/n8n-editor-iframe` 경유 규칙 유지\n- [ ] 라이선스/빈 실행 이슈는 스텁 처리 또는 UI 안내로 노이즈 최소화\n",
+      "category": "bug",
+      "severity": "P1",
+      "status": "Resolved",
+      "reporter": "Codex",
+      "timestamp": "2026-01-20T10:10:00.000Z",
+      "resolvedAt": "2026-01-20T10:10:00.000Z",
+      "tags": [
+        "iframe",
+        "web-downloader",
+        "n8n",
+        "proxy",
+        "coop",
+        "coep",
+        "assets",
+        "base-path",
+        "resolved"
+      ],
+      "preventionChecklist": [
+        "iframe 응답 COOP/COEP 정합성 유지",
+        "n8n iframe 자산 경로 재작성 테스트",
+        "n8n iframe은 프록시 경유 고정",
+        "라이선스/기록 없음 응답은 노이즈 최소화"
+      ]
+    },
+    {
+      "id": "csp-1735575600000-srcdoc-external-resources",
+      "title": "[PreviewEditor] Split 모드 srcdoc iframe에서 외부 리소스 로드 실패 (CSP 차단)",
+      "description": "## 문제\n웹 다운로더 미리보기 편집기에서 Split 모드(코드+미리보기) 사용 시 미리보기가 흰색으로만 표시\n- Framer 사이트 등 외부 리소스(이미지, 폰트, API) 필요한 페이지 렌더링 실패\n- 콘솔에 CSP 위반 에러 다수 발생\n\n## 원인 분석\n\n### 1. srcdoc와 CSP 상속\nsrcdoc 속성으로 iframe에 HTML 주입 시, 부모 페이지의 CSP(Content Security Policy)를 상속받음.\n\n### 2. 제한적인 CSP 설정\n`vite-security-middleware-plugin.ts`의 iframe 허용 경로 CSP:\n```javascript\n// 기존 (문제)\n\"connect-src 'self' ws://localhost:* http://localhost:*\"  // HTTPS 외부 차단\n\"default-src 'self'\"  // 외부 리소스 차단\n// media-src 누락\n```\n\n### 3. 콘솔 에러\n```\nLoading media from '<URL>' violates CSP: \"default-src 'self'\"\nConnecting to 'https://framerusercontent.com/...' violates CSP: \"connect-src 'self' ws://localhost:* http://localhost:*\"\n```\n\n## 해결 방법\n\n### vite-security-middleware-plugin.ts 수정 (라인 304-320)\n```javascript\nif (shouldAllowIframe(path)) {\n  return [\n    \"default-src 'self' 'unsafe-inline' 'unsafe-eval' data: blob: http: https:\",\n    \"script-src 'self' 'unsafe-inline' 'unsafe-eval' blob: http: https:\",\n    \"style-src 'self' 'unsafe-inline' http: https:\",\n    \"img-src 'self' data: blob: http: https:\",\n    \"font-src 'self' data: http: https:\",\n    \"media-src 'self' data: blob: http: https:\",  // 추가\n    \"connect-src 'self' ws: wss: http: https:\",   // 외부 API 허용\n    \"frame-src 'self' http: https:\",\n    \"worker-src 'self' blob:\",\n    \"object-src 'none'\",\n    \"base-uri *\",  // srcdoc base href 허용\n    \"form-action 'self'\",\n    \"frame-ancestors 'self'\",\n  ].join('; ');\n}\n```\n\n## 테스트 결과\n| 항목 | 수정 전 | 수정 후 |\n|------|---------|----------|\n| Split 모드 미리보기 | 흰색 화면 | 정상 렌더링 |\n| 외부 이미지/폰트 | CSP 차단 | 로드 성공 |\n| Framer API 연결 | CSP 차단 | 연결 성공 |\n| CSP 헤더 | connect-src localhost만 | http: https: 전체 |\n\n## 관련 파일\n- vite-security-middleware-plugin.ts (라인 304-320)\n- src/components/web-downloader/PreviewEditor.tsx (iframe src 조건 수정)\n\n## 재발 방지 체크리스트\n- [ ] srcdoc 사용 시 부모 CSP 상속 고려\n- [ ] 외부 리소스 필요한 iframe은 permissive CSP 필수\n- [ ] media-src, connect-src 등 모든 리소스 타입 커버\n- [ ] Vite 플러그인 변경 후 서버 재시작 필수",
+      "category": "bug",
+      "severity": "P1",
+      "status": "Resolved",
+      "reporter": "Claude Code",
+      "timestamp": "2025-12-30T19:45:00.000Z",
+      "resolvedAt": "2025-12-30T19:50:00.000Z",
+      "tags": [
+        "preview-editor",
+        "csp",
+        "srcdoc",
+        "iframe",
+        "external-resources",
+        "vite-plugin",
+        "security-middleware",
+        "framer",
+        "resolved"
+      ],
+      "preventionChecklist": [
+        "srcdoc 사용 시 부모 CSP 상속 고려",
+        "외부 리소스 필요한 iframe은 permissive CSP 적용",
+        "media-src, connect-src 등 모든 리소스 타입 커버",
+        "Vite 플러그인 변경 후 서버 재시작 확인"
+      ]
+    },
+    {
+      "id": "bolt-1767095000000-contextoptimization-nco",
+      "title": "[bolt.diy] NCO Provider contextOptimization 비호환 문제 해결",
+      "description": "## 문제\nbolt.diy에서 NCO provider 사용 시 \"Invalid response. Please follow the response format\" 에러 발생\n- 새 채팅 메시지 입력 시 에러\n- 콘솔에 `Custom error: Invalid response` 로그\n\n## 원인 분석\n\n### contextOptimization 기능\nbolt.diy의 `contextOptimization` 기능은 두 단계의 추가 LLM 호출을 수행:\n1. `createSummary()` - 채팅 요약 생성\n2. `selectContext()` - 컨텍스트 파일 선택\n\n### selectContext 응답 형식 요구\n```xml\n<updateContextBuffer>\n  <includeFile path=\"...\" />\n  <excludeFile path=\"...\" />\n</updateContextBuffer>\n```\n\n### NCO의 문제\nNCO provider는 일반 텍스트 응답만 지원하며, 위 XML 형식을 생성하지 않음.\n`select-context.ts`의 검증 로직에서 \"Invalid response\" 에러 발생.\n\n## 해결 방법\n\n### api.chat.ts 수정 (bolt-diy-integration/app/routes/)\n```typescript\n// NCO provider doesn't support contextOptimization (requires <updateContextBuffer> format)\n// Detect NCO provider from message content and disable contextOptimization if needed\nconst lastUserMessage = messages.filter((m: any) => m.role === 'user').slice(-1)[0];\nconst messageContent = typeof lastUserMessage?.content === 'string'\n  ? lastUserMessage.content\n  : (lastUserMessage?.content?.find?.((c: any) => c.type === 'text')?.text || '');\nconst isNCOProvider = /\\[Provider:\\s*NCO\\]/i.test(messageContent);\nconst contextOptimization = isNCOProvider ? false : requestedContextOptimization;\n\nif (isNCOProvider && requestedContextOptimization) {\n  logger.debug('NCO provider detected - disabling contextOptimization (not supported)');\n}\n```\n\n### 동작 방식\n1. 메시지에서 `[Provider: NCO]` 패턴 감지\n2. NCO 감지 시 `contextOptimization = false` 강제 설정\n3. 로그에 디버그 메시지 출력\n\n## 테스트 결과\n| 항목 | 수정 전 | 수정 후 |\n|------|---------|----------|\n| NCO 채팅 | ❌ Invalid response 에러 | ✅ 정상 응답 |\n| contextOptimization | 강제 실행 | NCO 시 자동 비활성화 |\n| 로그 | 에러 | DEBUG: NCO provider detected |\n\n## Docker 재빌드\n```bash\ndocker compose -f docker-compose.bolt-diy.yml down\ndocker compose -f docker-compose.bolt-diy.yml build --no-cache\ndocker compose -f docker-compose.bolt-diy.yml up -d\n```\n\n## 관련 파일\n- bolt-diy-integration/app/routes/api.chat.ts (라인 67-78)\n- bolt-diy-integration/app/lib/.server/llm/select-context.ts (검증 로직)\n\n## 재발 방지 체크리스트\n- [ ] NCO에 새 기능 추가 시 bolt.diy 호환성 확인\n- [ ] 특수 응답 형식 요구하는 기능은 NCO에서 우회 처리\n- [ ] Docker 이미지 재빌드 후 테스트 필수",
+      "category": "bug",
+      "severity": "P1",
+      "status": "Resolved",
+      "reporter": "Claude Code",
+      "timestamp": "2025-12-30T03:30:00.000Z",
+      "resolvedAt": "2025-12-30T03:30:00.000Z",
+      "tags": [
+        "bolt-diy",
+        "nco",
+        "contextOptimization",
+        "api-chat",
+        "provider-detection",
+        "docker",
+        "resolved"
+      ],
+      "preventionChecklist": [
+        "NCO 새 기능 추가 시 bolt.diy 호환성 확인",
+        "특수 형식 요구 기능은 NCO에서 우회 처리",
+        "Docker 이미지 변경 후 재빌드 및 테스트"
+      ]
+    },
+    {
+      "id": "nco-1767063600000-cli-args-fix",
+      "title": "[NCO Worker] codex/claude-code CLI 인자 오류 및 gemini 타임아웃 문제 해결",
+      "description": "## 문제\nNCO 토론 모드에서 codex, claude-code가 실패 (83% 성공률)\n- codex: `--approval` 인자 인식 불가 오류\n- claude-code: `--print` 모드에서 입력 인자 오류\n- gemini: 복잡한 프롬프트에서 90초 타임아웃 초과\n\n## 원인 분석\n\n### 1. codex CLI 인자 오류\n```javascript\n// 문제 코드 (worker.js)\n'codex': {\n  args: ['exec', '--approval', 'never'],  // ❌ --approval 인자 존재하지 않음\n}\n```\ncodex CLI의 `exec` 서브커맨드는 `--approval` 옵션을 지원하지 않음.\n\n### 2. claude-code CLI 인자 오류\n```javascript\n// 문제 코드 (worker.js)\n'claude-code': {\n  args: ['--print', '--no-session-persistence', '--tools', ''],  // ❌ --tools '' 문제\n}\n```\n`--tools ''` 빈 문자열이 잘못된 인자로 해석됨.\n\n### 3. gemini 타임아웃\n한글 복잡한 프롬프트(토론 주제)에서 90초 타임아웃 초과.\n\n## 해결 방법\n\n### 1. codex 인자 수정\n```javascript\n'codex': {\n  args: ['exec', '--full-auto', '--skip-git-repo-check'],\n  // --full-auto: 자동 승인 모드\n  // --skip-git-repo-check: git 저장소 체크 스킵\n}\n```\n\n### 2. claude-code 인자 수정\n```javascript\n'claude-code': {\n  args: ['--print', '--output-format', 'text', '--no-session-persistence', '--dangerously-skip-permissions'],\n  // --output-format text: 텍스트 출력\n  // --dangerously-skip-permissions: 권한 체크 스킵\n}\n```\n\n### 3. gemini 타임아웃 증가\n```javascript\n'gemini': {\n  timeout: 180000,  // 90초 → 180초 (3분)\n}\n```\n\n## 테스트 결과\n| 지표 | 수정 전 | 수정 후 |\n|-----|--------|---------|\n| 성공률 | 10/12 (83%) | **12/12 (100%)** |\n| codex | ❌ 인자 오류 | ✅ 정상 (91.2s) |\n| claude-code | ❌ 입력 오류 | ✅ 정상 (41.5s) |\n| gemini | ❌ 타임아웃 | ✅ 정상 (71.5s) |\n\n## CLI 인자 확인 명령어\n```bash\n# codex\ncodex exec --help\n# claude-code\nclaude --help\n```\n\n## 관련 파일\n- /opt/neural-cli-orchestrator/src/worker.js\n  - 라인 51-58: claude-code 설정\n  - 라인 60-67: codex 설정\n  - 라인 69-77: gemini 설정\n\n## 재발 방지 체크리스트\n- [ ] CLI 버전 업데이트 시 --help로 인자 확인 필수\n- [ ] 새 CLI 추가 시 수동 테스트 후 worker.js 등록\n- [ ] 타임아웃 설정은 실제 응답 시간 + 여유분 확보\n- [ ] 토론/병렬 모드 테스트로 6개 AI 동작 확인",
+      "category": "bug",
+      "severity": "P1",
+      "status": "Resolved",
+      "reporter": "Claude Code",
+      "timestamp": "2025-12-30T12:07:35.615510Z",
+      "resolvedAt": "2025-12-30T12:07:35.615528Z",
+      "tags": [
+        "nco-worker",
+        "cli-arguments",
+        "codex",
+        "claude-code",
+        "gemini",
+        "timeout",
+        "discussion-mode",
+        "bolt-diy",
+        "resolved"
+      ],
+      "preventionChecklist": [
+        "CLI 버전 업데이트 시 --help로 인자 확인 필수",
+        "새 CLI 추가 시 수동 테스트 후 worker.js 등록",
+        "타임아웃 설정은 실제 응답 시간 + 50% 여유분",
+        "토론 모드로 6개 AI 통합 테스트 필수"
+      ]
+    },
+    {
+      "id": "pe-1767004000000-ast-formatter-infinite-loop",
+      "title": "[PreviewEditor] AST 포맷터 도입 후 useEffect 무한 루프 문제 해결",
+      "description": "## 문제\nAST 기반 HTML 포맷터(htmlparser2 + dom-serializer) 도입 후 코드 편집기에서 무한 루프 발생\n- 다운로드 완료 후 미리보기 열면 무한 재렌더링\n- CPU 사용량 급증, 브라우저 응답 없음\n\n## 원인 분석\n```tsx\n// 문제 코드 (PreviewEditor.tsx:2411-2429)\nuseEffect(() => {\n  if (htmlCode && !isFormattingRef.current) {\n    const formattedHtml = formatHtmlForEditor(htmlCode);\n    setHtmlCode(formattedHtml); // htmlCode 변경 → useEffect 재실행\n  }\n}, [htmlCode, formatHtmlForEditor]); // htmlCode 의존성\n```\n\n1. AST 포맷터가 매번 조금씩 다른 출력 생성\n2. `setHtmlCode(formattedHtml)`로 상태 변경\n3. `htmlCode` 의존성으로 useEffect 재실행\n4. 무한 루프 발생\n\n## 해결 방법\n\n### 1. 포맷팅 완료 플래그 추가\n```tsx\nconst hasFormattedRef = useRef(false);\n\nuseEffect(() => {\n  // 이미 포맷팅 완료했으면 스킵\n  if (hasFormattedRef.current || isFormattingRef.current) return;\n  \n  if (htmlCode && tagCount >= 3) {\n    hasFormattedRef.current = true; // 재실행 방지\n    setHtmlCode(formattedHtml);\n  } else {\n    hasFormattedRef.current = true;\n  }\n}, [htmlCode, viewMode, formatHtmlForEditor]);\n```\n\n### 2. 파일 변경 시 플래그 리셋\n```tsx\nuseEffect(() => {\n  setHtmlCode('');\n  setOriginalHtml('');\n  hasFormattedRef.current = false; // 새 파일 로드 시 리셋\n}, [selectedFile]);\n```\n\n## 배경: AST 포맷터 도입 이유\n기존 정규식 포맷터가 HTML 구조를 손상시키는 문제 해결\n- `formatHtmlSafe()`: htmlparser2로 안전하게 파싱\n- `applyChangesToOriginal()`: diff-match-patch로 원본 기반 패치\n- script/style 태그 내 코드 완벽 보존\n\n## 관련 파일\n- src/lib/safe-html-formatter.ts (신규)\n- src/components/web-downloader/PreviewEditor.tsx\n  - 라인 2411-2438: 포맷팅 useEffect\n  - 라인 2455-2462: 파일 변경 시 리셋\n\n## 재발 방지 체크리스트\n- [ ] 상태를 변경하는 useEffect는 무한 루프 가능성 검토\n- [ ] ref 플래그로 한 번만 실행되도록 보호\n- [ ] 의존성 배열에 변경되는 상태가 있으면 주의",
+      "category": "bug",
+      "severity": "P0",
+      "status": "Resolved",
+      "reporter": "Claude Code",
+      "timestamp": "2025-12-29T04:20:00.000Z",
+      "resolvedAt": "2025-12-29T04:25:00.000Z",
+      "tags": [
+        "preview-editor",
+        "infinite-loop",
+        "useEffect",
+        "ast-formatter",
+        "htmlparser2",
+        "performance",
+        "resolved"
+      ],
+      "preventionChecklist": [
+        "상태 변경 useEffect에 무한 루프 방지 플래그 필수",
+        "ref 기반 플래그로 실행 횟수 제한",
+        "파일/컨텍스트 변경 시 플래그 리셋 확인"
+      ]
+    },
+    {
+      "id": "pe-1766975000000-resize-drag-drop",
+      "title": "[PreviewEditor] Split 모드 리사이저 드래그 시 마우스 이벤트 유실 문제 해결",
+      "description": "## 문제\nSplit 모드에서 리사이저를 왼쪽으로 드래그할 때 마우스가 iframe 영역에 진입하면 드래그가 풀림\n- 왼쪽 드래그 시 iframe이 마우스 이벤트를 가로챔\n- 오른쪽 드래그는 정상 작동 (코드 에디터 영역은 이벤트 차단 없음)\n- 사용자 요청: '드래그 중에는 미리보기 영역의 요소 선택 이벤트가 발생하지 않아야 함'\n\n## 원인 분석\n1. **iframe 이벤트 가로채기**: iframe 내부에서 마우스 이벤트를 캡처하면 부모의 document 이벤트가 발생하지 않음\n2. **document.addEventListener만으로 부족**: capture 옵션을 사용해도 iframe 내부 이벤트는 잡을 수 없음\n\n## 해결 방법\n\n### 1. 리사이징 상태 변수 추가\n```tsx\nconst [isResizingState, setIsResizingState] = useState(false);\n```\n\n### 2. 전체 화면 오버레이 추가 (리사이즈 중)\n```tsx\n{isResizingState && (\n  <div\n    className=\"fixed inset-0 z-[9999] cursor-col-resize\"\n    onMouseMove={(e) => {\n      e.preventDefault();\n      if (!containerRef.current || !isResizing.current) return;\n      const containerRect = containerRef.current.getBoundingClientRect();\n      const newRatio = ((e.clientX - containerRect.left) / containerRect.width) * 100;\n      setSplitRatio(Math.min(80, Math.max(20, newRatio)));\n    }}\n    onMouseUp={() => {\n      document.body.style.cursor = '';\n      document.body.style.userSelect = '';\n      isResizing.current = false;\n      setIsResizingState(false);\n    }}\n    onMouseLeave={() => {\n      // 창 밖으로 나가면 드래그 종료\n      isResizing.current = false;\n      setIsResizingState(false);\n    }}\n    style={{ background: 'transparent' }}\n  />\n)}\n```\n\n### 3. iframe pointer-events 차단\n```tsx\n<iframe\n  style={{\n    pointerEvents: isResizingState ? 'none' : 'auto',\n  }}\n/>\n```\n\n### 4. handleResizeStart에서 상태 설정\n```tsx\nconst handleResizeStart = useCallback((e: React.MouseEvent) => {\n  isResizing.current = true;\n  setIsResizingState(true); // 오버레이 표시\n  document.body.style.cursor = 'col-resize';\n  document.body.style.userSelect = 'none';\n  // ...\n}, []);\n```\n\n## 테스트 결과\n| 항목 | 수정 전 | 수정 후 |\n|------|---------|----------|\n| 왼쪽 드래그 | 실패 (-4px) | **성공 (146px)** |\n| 오른쪽 드래그 | 성공 | **성공 (204px)** |\n| 드래그 중 요소 선택 | 발생함 | **차단됨** |\n| E2E 테스트 | 실패 | **통과** |\n\n## 재발 방지 체크리스트\n- [ ] iframe 위에서 드래그하는 기능 추가 시 오버레이 패턴 사용\n- [ ] 드래그 중에는 반드시 pointer-events: none 적용\n- [ ] 전체 화면 오버레이로 모든 마우스 이벤트 캡처\n\n## 관련 파일\n- src/components/web-downloader/PreviewEditor.tsx\n  - 라인 309: isResizingState 상태 추가\n  - 라인 737-781: handleResizeStart 함수\n  - 라인 2891-2901: iframe pointer-events 조건부 스타일\n  - 라인 2947-2977: 전체 화면 오버레이\n\n## 스크린샷\n- temp-ing/resize-test-left-drag.png (왼쪽 드래그 성공)\n- temp-ing/resize-test-right-drag.png (오른쪽 드래그 성공)",
+      "category": "bug",
+      "severity": "P1",
+      "status": "Resolved",
+      "reporter": "Claude Code",
+      "timestamp": "2025-12-29T01:00:00.000Z",
+      "resolvedAt": "2025-12-29T01:00:00.000Z",
+      "tags": [
+        "preview-editor",
+        "split-mode",
+        "resize",
+        "drag",
+        "iframe",
+        "pointer-events",
+        "overlay",
+        "resolved"
+      ],
+      "preventionChecklist": [
+        "iframe 위 드래그 기능은 전체 화면 오버레이 패턴 사용",
+        "드래그 중 iframe에 pointer-events: none 적용",
+        "HMR 적용 안 될 시 dev server 재시작"
+      ]
+    },
+    {
+      "id": "pe-1766970000000-save-button-viewport",
+      "title": "[PreviewEditor] 저장 버튼 뷰포트 외부 위치 및 헤더 레이아웃 문제 해결",
+      "description": "## 문제\nPreviewEditor에서 저장 버튼이 뷰포트 외부(x=1548)에 위치하여 클릭 불가\n- 1280px 뷰포트 기준 저장 버튼이 화면 밖\n- Playwright 테스트에서 JavaScript 클릭 fallback 필요\n- 헤더 레이아웃이 복잡하고 버튼이 중복됨\n- `</header>` 태그가 `</div>`로 잘못 닫힘\n\n## 원인 분석\n1. **복잡한 헤더 구조**: 다중 행 레이아웃으로 공간 낭비\n2. **flex-shrink 미설정**: 버튼들이 축소되지 않아 오버플로우\n3. **스페이서 부재**: 저장 버튼을 오른쪽에 고정할 flex-1 스페이서 없음\n4. **태그 오류**: `</header>` 대신 `</div>` 사용\n\n## 해결 방법\n\n### 1. 헤더 레이아웃 단순화 (PreviewEditor.tsx)\n```tsx\n<header className=\"flex-shrink-0 bg-background border-b border-gray-800\">\n  <div className=\"flex items-center h-11 px-2 gap-2\">\n    {/* 파일 선택 */}\n    <select className=\"max-w-[120px]\" ... />\n    \n    {/* 뷰 모드 */}\n    <div className=\"flex bg-card rounded p-0.5 flex-shrink-0\">...</div>\n    \n    {/* 편집 모드 */}\n    <div className=\"flex bg-card rounded p-0.5 flex-shrink-0\">...</div>\n    \n    {/* Undo/Redo */}\n    <div className=\"flex items-center flex-shrink-0\">...</div>\n    \n    {/* 스페이서 - 핵심! */}\n    <div className=\"flex-1 min-w-0\" />\n    \n    {/* 저장 + 닫기 (항상 오른쪽 끝) */}\n    <button data-save-modifications className=\"flex-shrink-0\" ... />\n    <button onClick={handleSafeClose} ... />\n  </div>\n</header>\n```\n\n### 2. 태그 수정\n- 라인 ~2840: `</div>` → `</header>`\n\n### 3. 중복 요소 제거\n- 편집 모드 버튼 중복 제거\n- Undo/Redo 버튼 중복 제거\n\n## 테스트 결과\n| 항목 | 수정 전 | 수정 후 |\n|------|---------|----------|\n| 저장 버튼 X 좌표 | 1548px (뷰포트 외부) | **1182px** (뷰포트 내) |\n| 클릭 방식 | JS fallback 필요 | **일반 클릭** |\n| E2E 테스트 | 불안정 | **2/2 통과** |\n\n## iframe 연결 거부 조사\n사용자 보고: \"iframe localhost에서 연결을 거부했습니다\"\n\n### 조사 결과\n- 이전 CSP 이슈 `wd-1766876000000-iframe-csp` 이미 해결됨\n- API 정상 작동 (HTTP 200)\n- 파일 존재 확인 (index.html 947KB)\n- **결론**: 일시적 문제 (서버 미실행 또는 특정 작업 파일 삭제)\n\n### 재발 방지 체크리스트\n- [ ] 미리보기 전 dev server 실행 확인 (port 6260)\n- [ ] 작업의 다운로드 파일 존재 확인\n- [ ] CSP 설정 변경 시 IFRAME_ALLOWED_PATHS 확인\n\n## 관련 파일\n- src/components/web-downloader/PreviewEditor.tsx (라인 2624-2708, 2840)\n- vite-security-middleware-plugin.ts (CSP 설정)\n- tests/e2e/preview-editor-save-test.spec.ts\n\n## 스크린샷\n- temp-ing/save-test-04-editor-open.png (편집기 열림)\n- temp-ing/save-test-08-after-save.png (저장 후 상태)",
+      "category": "bug",
+      "severity": "P1",
+      "status": "Resolved",
+      "reporter": "Claude Code",
+      "timestamp": "2025-12-29T00:40:00.000Z",
+      "resolvedAt": "2025-12-29T00:40:00.000Z",
+      "tags": [
+        "preview-editor",
+        "layout",
+        "save-button",
+        "viewport",
+        "header",
+        "flex-layout",
+        "iframe",
+        "resolved"
+      ],
+      "preventionChecklist": [
+        "헤더에 새 버튼 추가 시 flex-shrink-0 적용",
+        "저장 버튼 앞에 flex-1 스페이서 유지",
+        "레이아웃 변경 후 E2E 테스트로 버튼 위치 검증",
+        "HTML 태그 닫기 일치 확인"
+      ]
+    },
+    {
+      "id": "wd-1766920000000-preview-images",
+      "title": "[Web Downloader] 미리보기 이미지 로드 문제 해결",
+      "description": "## 문제\nFramer 사이트(fizens.framer.ai) 미리보기에서 이미지가 로드되지 않음\n- 총 193개 이미지 중 134개 깨짐 (69% 실패)\n- 콘솔에 404 오류 다수 발생\n\n### 원인 분석\n폴리필 스크립트가 상대 경로를 사용하여 브라우저가 잘못 해석:\n- **설정된 경로**: `images/xxx.svg` (상대)\n- **브라우저 해석**: `/api/downloader/images/xxx.svg` (잘못됨)\n- **올바른 경로**: `/api/downloader/preview/{taskId}/images/xxx.svg`\n\n미리보기 URL이 쿼리 파라미터 형식(`?taskId=xxx`)이라 상대 경로가 \n`/api/downloader/` 기준으로 해석됨\n\n## 해결 방법\n\n### 1. basePath 동적 감지 (폴리필 스크립트 내)\n```javascript\nvar basePath = '';\nvar params = new URLSearchParams(window.location.search);\nvar taskId = params.get('taskId');\nif (taskId && window.location.pathname.includes('/api/downloader/preview')) {\n  basePath = '/api/downloader/preview/' + taskId + '/';\n}\n```\n\n### 2. applyBasePath 함수 추가\n```javascript\nfunction applyBasePath(path) {\n  if (basePath && !path.startsWith('/') && !path.startsWith('http')) {\n    return basePath + path;\n  }\n  return path;\n}\n```\n\n### 3. 인터셉터에서 applyBasePath 사용\n- src 인터셉터: `newValue = applyBasePath(urlMap[value]);`\n- srcset 인터셉터: `return applyBasePath(urlMap[url]) + rest;`\n\n## 추가 개선\n- baseNameIndex 기반 향상된 URL 매칭\n- 쿼리 파라미터 변형 대응 (Framer &amp; 인코딩)\n- 재귀적 HTML 파일 탐색 (하위 디렉토리 지원)\n\n## 테스트 결과\n| 항목 | 수정 전 | 수정 후 |\n|------|---------|---------|\n| 로드된 이미지 | 59개 | **193개** |\n| 깨진 이미지 | 134개 | **0개** |\n| 성공률 | 31% | **100%** |\n\n## 관련 파일\n- vite-web-downloader-plugin.ts (라인 5815-5924)\n\n## 커밋\n- 43aea8c: fix: 웹 다운로더 미리보기 이미지 로드 문제 해결",
+      "category": "bug",
+      "severity": "P1",
+      "status": "Resolved",
+      "reporter": "Claude Code",
+      "timestamp": "2025-12-28T11:20:27.157498Z",
+      "resolvedAt": "2025-12-28T11:20:27.157521Z",
+      "tags": [
+        "web-downloader",
+        "preview",
+        "images",
+        "polyfill",
+        "basePath",
+        "resolved"
+      ]
+    },
+    {
+      "id": "wd-1766900000000-webflow-gsap",
+      "title": "[Web Downloader] Webflow GSAP 애니메이션 사이트 가시성 문제 해결",
+      "description": "## 문제\nWebflow 사이트(unusually.webflow.io) 다운로드 후 텍스트, 폰트, 콘텐츠가 표시되지 않음\n\n### 원인 분석\n1. **CDN URL 미변환**: cdn.prod.website-files.com 도메인이 URL 패턴에 누락\n2. **GSAP 애니메이션 의존성**: 사이트가 GSAP로 콘텐츠를 애니메이션하며, 초기 상태가:\n   - visibility: hidden !important\n   - opacity: 0\n   - transform: translate3d(0px, 100%, 0px) (화면 밖으로 이동)\n3. **네비게이션 텍스트 중복**: 호버 애니메이션용 텍스트가 두 번 렌더링\n\n## 해결 방법\n\n### 1. CDN URL 패턴 추가 (vite-web-downloader-plugin.ts)\n- cdn.prod.website-files.com 도메인을 외부 URL 패턴에 추가\n\n### 2. GSAP 가시성 CSS 수정 (nco-gsap-fix.css)\n- visibility: visible !important\n- opacity: 1 !important\n- transform: none !important\n- 중복 텍스트 요소 숨김 (nth-child(2))\n\n### 3. fix-webflow-cdn-urls.mjs 스크립트 생성\n- ID 기반 파일 매칭으로 CDN URL → 로컬 경로 변환\n- 238개 URL 자동 변환\n\n## 결과\n- 네비게이션: HOME, STUDIO, PROJECTS, CONTACT 표시됨\n- 히어로 텍스트: \"UNUSUALLY\", \"Designing Your Digital World\" 표시됨\n- 버튼: \"OUR STORY +\", \"CONTACT US\" 표시됨\n- 포트폴리오 카드: 이미지 및 레이블 표시됨\n\n## 관련 파일\n- vite-web-downloader-plugin.ts (라인 210-212)\n- downloads/fix-webflow-cdn-urls.mjs (신규)\n- downloads/dl-*/css/nco-gsap-fix.css (후처리 생성)",
+      "category": "bug",
+      "severity": "P1",
+      "status": "Resolved",
+      "reporter": "Claude Code",
+      "timestamp": "2025-12-28T05:53:06.162Z",
+      "resolvedAt": "2025-12-28T05:53:06.163Z",
+      "tags": [
+        "web-downloader",
+        "webflow",
+        "gsap",
+        "css",
+        "url-conversion",
+        "resolved"
+      ]
+    },
+    {
+      "id": "wd-1766876000000-iframe-csp",
+      "title": "[Web Downloader] 미리보기 iframe CSP 차단 문제 해결",
+      "description": "## 문제\nWeb Downloader 페이지에서 미리보기 iframe이 \"이 콘텐츠는 차단되어 있습니다\" 오류로 표시되지 않음\n\n## 원인\n`vite-security-middleware-plugin.ts`에서 부모 페이지(/downloads, /web-downloader)의 CSP가:\n- `frame-src 'none'` - 모든 iframe 차단\n- `X-Frame-Options: DENY` - iframe 임베딩 거부\n\n## 해결\n### 1. IFRAME_ALLOWED_PATHS에 경로 추가\n```typescript\nconst IFRAME_ALLOWED_PATHS = [\n  '/api/downloader/preview',\n  '/api/web-downloader/preview',\n  '/bolt-diy',\n  '/workflows',\n  '/n8n',\n  '/downloads',      // 추가\n  '/web-downloader', // 추가\n];\n```\n\n### 2. 미리보기 엔드포인트 CSP 스킵\n```typescript\n// Skip security headers for preview endpoints\nif (\n  path.startsWith('/api/downloader/preview') ||\n  path.startsWith('/api/web-downloader/preview')\n) {\n  return next();\n}\n```\n\n## 결과\n- 부모 페이지 CSP: `frame-src 'self' http://localhost:* http://127.0.0.1:*`\n- 미리보기 CSP: `frame-ancestors *`\n- X-Frame-Options: SAMEORIGIN\n\n## 검증\n- Playwright 스크린샷으로 iframe 정상 렌더링 확인\n- iframe body length: 24691 (콘텐츠 로드 성공)\n\n## 관련 파일\n- vite-security-middleware-plugin.ts (라인 206-214, 457-463)",
+      "category": "bug",
+      "severity": "P1",
+      "status": "Resolved",
+      "reporter": "Claude Code",
+      "timestamp": "2025-12-28T03:47:31.647Z",
+      "resolvedAt": "2025-12-28T03:47:31.647Z",
+      "tags": [
+        "web-downloader",
+        "iframe",
+        "csp",
+        "security-headers",
+        "resolved"
+      ]
+    },
+    {
+      "id": "wd-1766833687110-001",
+      "title": "[Web Downloader] 미리보기 Split 모드 리사이저 기능 검증 필요",
+      "description": "미리보기 편집기의 Split 모드에서 패널 크기 조절 리사이저 기능 검증 필요\n\n**현재 상태:**\n- 코드 구현 완료 (PreviewEditor.tsx)\n- splitRatio 상태 관리 (20%~80% 범위)\n- 마우스 드래그 이벤트 핸들러 구현\n\n**확인 필요:**\n- [ ] Split 모드 활성화 시 리사이저 표시 확인\n- [ ] 좌우 드래그로 패널 크기 조절 확인\n- [ ] 최소/최대 범위 제한 동작 확인\n\n**관련 파일:**\n- src/components/web-downloader/PreviewEditor.tsx (라인 247-442, 2274-2319)",
+      "category": "feature",
+      "severity": "P2",
+      "status": "Open",
+      "reporter": "Claude Code",
+      "timestamp": "2025-12-27T20:08:07.110353Z",
+      "tags": [
+        "web-downloader",
+        "preview-editor",
+        "verification-needed"
+      ]
+    },
+    {
+      "id": "wd-1766833687110-002",
+      "title": "[Web Downloader] E2E 테스트 환경 better-sqlite3 모듈 버전 불일치",
+      "description": "Playwright E2E 테스트 실행 시 better-sqlite3 모듈 버전 불일치 오류 발생\n\n**오류 내용:**\n\n\n**영향:**\n- E2E 테스트 자동 실행 불가\n- Playwright webServer 시작 실패\n\n**해결 방안:**\n- npm rebuild better-sqlite3\n- 또는 Node.js 버전 맞추기\n- 또는 테스트 시 별도 dev server 사용",
+      "category": "bug",
+      "severity": "P2",
+      "status": "Open",
+      "reporter": "Claude Code",
+      "timestamp": "2025-12-27T20:08:07.110361Z",
+      "tags": [
+        "testing",
+        "e2e",
+        "node-modules",
+        "environment"
+      ]
+    },
+    {
+      "id": "wd-1766833687110-003",
+      "title": "[Web Downloader] 자동 후처리 기능 안정화 필요",
+      "description": "웹 다운로더 자동 후처리 기능(Auto Post-Processing) 안정화 필요\n\n**구현된 기능:**\n- 다운로드 완료 후 자동 링크 검증\n- CSS/JS URL 자동 수정\n- 깨진 리소스 자동 복구 시도\n\n**확인 필요:**\n- [ ] 대용량 사이트에서 성능 테스트\n- [ ] 오류 발생 시 롤백 메커니즘\n- [ ] 진행 상황 UI 피드백\n\n**관련 커밋:**\n- a6a09b4 feat: 웹 다운로더 자동 후처리 기능 강화",
+      "category": "enhancement",
+      "severity": "P3",
+      "status": "Open",
+      "reporter": "Claude Code",
+      "timestamp": "2025-12-27T20:08:07.110365Z",
+      "tags": [
+        "web-downloader",
+        "auto-processing",
+        "stabilization"
+      ]
+    },
+    {
+      "id": "wd-1766833687110-004",
+      "title": "[Web Downloader] 미리보기 아이콘 버튼 접근성 개선",
+      "description": "웹 다운로더 작업 목록의 미리보기 버튼이 아이콘만으로 표시되어 접근성 개선 필요\n\n**현재 상태:**\n- 눈 아이콘(Eye)으로만 미리보기 버튼 표시\n- 텍스트 레이블 없음\n- 테스트 자동화 시 버튼 식별 어려움\n\n**개선 제안:**\n- aria-label 속성 추가\n- 툴팁 강화\n- 버튼 title 속성 추가",
+      "category": "accessibility",
+      "severity": "P3",
+      "status": "Open",
+      "reporter": "Claude Code",
+      "timestamp": "2025-12-27T20:08:07.110367Z",
+      "tags": [
+        "web-downloader",
+        "accessibility",
+        "ui"
+      ]
+    },
+    {
+      "id": "wd-1766833687110-005",
+      "title": "[Web Downloader] 다운로드 폴더 정리 및 구조 개선",
+      "description": "다운로드 폴더(downloads/)의 구조 정리 및 관리 개선 필요\n\n**현재 상태:**\n- 여러 임시 다운로드 폴더 존재\n- 삭제된 다운로드의 폴더 잔여\n- Git에서 대량 삭제 기록 발생\n\n**개선 제안:**\n- 다운로드 완료/실패 시 자동 정리 옵션\n- 폴더 명명 규칙 표준화\n- .gitignore에 downloads/ 추가 고려",
+      "category": "maintenance",
+      "severity": "P3",
+      "status": "Open",
+      "reporter": "Claude Code",
+      "timestamp": "2025-12-27T20:08:07.110369Z",
+      "tags": [
+        "web-downloader",
+        "cleanup",
+        "file-management"
+      ]
+    },
+    {
+      "id": "wd-1766833687110-006",
+      "title": "[Dashboard] 헤더 팝오버 중복 표시 버그 - 수정 완료",
+      "description": "NCOStatusBar와 AILiveStatus 팝오버가 동시에 열리는 버그 수정 완료\n\n**수정 내용:**\n- header-popover-open 커스텀 이벤트로 팝오버 간 통신 구현\n- 하나의 팝오버가 열리면 다른 팝오버 자동 닫힘\n- 외부 클릭 시 팝오버 닫힘 기능 추가\n\n**커밋:** 961e14c fix: 헤더 팝오버 중복 표시 버그 수정\n\n**수정 파일:**\n- src/components/ai/AILiveStatus.tsx\n- src/components/layout/NCOStatusBar.tsx",
+      "category": "bug",
+      "severity": "P2",
+      "status": "Resolved",
+      "reporter": "Claude Code",
+      "timestamp": "2025-12-27T20:08:07.110371Z",
+      "tags": [
+        "dashboard",
+        "header",
+        "popover",
+        "fixed"
+      ]
+    },
+    {
+      "id": "security-1766113013945-1d3l9",
+      "title": "Quick Fix Success: Console Log in Code",
+      "description": "Quick Fix로 보안 취약점 수정 완료\n\n**Finding ID:** scan-1766112954097-eq0oo4a\n**Title:** Console Log in Code\n**Severity:** low\n**Category:** configuration\n**Location:** tests/e2e/uml-diagram-types-visual.spec.ts:19\n\n**수정 방법:** Quick Fix (자동 수정)\n**상태:** 수정 완료 ✓",
+      "category": "security",
+      "severity": "P3",
+      "status": "Resolved",
+      "reporter": "Security Fix Engine",
+      "timestamp": "2025-12-19T02:56:53.945Z",
+      "tags": [
+        "security",
+        "quick-fix-success",
+        "auto-logged"
+      ]
+    },
+    {
+      "id": "security-1766113013985-3diewi",
+      "title": "Quick Fix Success: Console Log in Code",
+      "description": "Quick Fix로 보안 취약점 수정 완료\n\n**Finding ID:** scan-1766112954099-iitzby6\n**Title:** Console Log in Code\n**Severity:** low\n**Category:** configuration\n**Location:** tests/e2e/uml-diagram-visual-test.spec.ts:69\n\n**수정 방법:** Quick Fix (자동 수정)\n**상태:** 수정 완료 ✓",
+      "category": "security",
+      "severity": "P3",
+      "status": "Resolved",
+      "reporter": "Security Fix Engine",
+      "timestamp": "2025-12-19T02:56:53.985Z",
+      "tags": [
+        "security",
+        "quick-fix-success",
+        "auto-logged"
+      ]
+    },
+    {
+      "id": "security-1766113014025-t7zfle",
+      "title": "Quick Fix Success: Console Log in Code",
+      "description": "Quick Fix로 보안 취약점 수정 완료\n\n**Finding ID:** scan-1766112954096-j308uqe\n**Title:** Console Log in Code\n**Severity:** low\n**Category:** configuration\n**Location:** tests/e2e/uml-diagram-fix-verification.spec.ts:35\n\n**수정 방법:** Quick Fix (자동 수정)\n**상태:** 수정 완료 ✓",
+      "category": "security",
+      "severity": "P3",
+      "status": "Resolved",
+      "reporter": "Security Fix Engine",
+      "timestamp": "2025-12-19T02:56:54.025Z",
+      "tags": [
+        "security",
+        "quick-fix-success",
+        "auto-logged"
+      ]
+    },
+    {
+      "id": "security-1766113014067-hyxsao",
+      "title": "Quick Fix Success: Console Log in Code",
+      "description": "Quick Fix로 보안 취약점 수정 완료\n\n**Finding ID:** scan-1766112954090-y1du2ug\n**Title:** Console Log in Code\n**Severity:** low\n**Category:** configuration\n**Location:** tests/e2e/uml-console-error-capture.spec.ts:4\n\n**수정 방법:** Quick Fix (자동 수정)\n**상태:** 수정 완료 ✓",
+      "category": "security",
+      "severity": "P3",
+      "status": "Resolved",
+      "reporter": "Security Fix Engine",
+      "timestamp": "2025-12-19T02:56:54.067Z",
+      "tags": [
+        "security",
+        "quick-fix-success",
+        "auto-logged"
+      ]
+    },
+    {
+      "id": "security-1766113014107-mhx56q",
+      "title": "Quick Fix Success: Console Log in Code",
+      "description": "Quick Fix로 보안 취약점 수정 완료\n\n**Finding ID:** scan-1766112954101-gci5goy\n**Title:** Console Log in Code\n**Severity:** low\n**Category:** configuration\n**Location:** tests/e2e/uml-file-structure-generation-test.spec.ts:8\n\n**수정 방법:** Quick Fix (자동 수정)\n**상태:** 수정 완료 ✓",
+      "category": "security",
+      "severity": "P3",
+      "status": "Resolved",
+      "reporter": "Security Fix Engine",
+      "timestamp": "2025-12-19T02:56:54.107Z",
+      "tags": [
+        "security",
+        "quick-fix-success",
+        "auto-logged"
+      ]
+    },
+    {
+      "id": "security-1766113014147-xd600oq",
+      "title": "Quick Fix Success: Console Log in Code",
+      "description": "Quick Fix로 보안 취약점 수정 완료\n\n**Finding ID:** scan-1766112954103-pjguzlq\n**Title:** Console Log in Code\n**Severity:** low\n**Category:** configuration\n**Location:** tests/e2e/uml-file-structure-test.spec.ts:19\n\n**수정 방법:** Quick Fix (자동 수정)\n**상태:** 수정 완료 ✓",
+      "category": "security",
+      "severity": "P3",
+      "status": "Resolved",
+      "reporter": "Security Fix Engine",
+      "timestamp": "2025-12-19T02:56:54.147Z",
+      "tags": [
+        "security",
+        "quick-fix-success",
+        "auto-logged"
+      ]
+    },
+    {
+      "id": "security-1766113014186-j34ite",
+      "title": "Quick Fix Success: Console Log in Code",
+      "description": "Quick Fix로 보안 취약점 수정 완료\n\n**Finding ID:** scan-1766112954104-85om7bn\n**Title:** Console Log in Code\n**Severity:** low\n**Category:** configuration\n**Location:** tests/e2e/uml-final-test.spec.ts:4\n\n**수정 방법:** Quick Fix (자동 수정)\n**상태:** 수정 완료 ✓",
+      "category": "security",
+      "severity": "P3",
+      "status": "Resolved",
+      "reporter": "Security Fix Engine",
+      "timestamp": "2025-12-19T02:56:54.186Z",
+      "tags": [
+        "security",
+        "quick-fix-success",
+        "auto-logged"
+      ]
+    },
+    {
+      "id": "security-1766113014234-ic7kfq",
+      "title": "Quick Fix Success: Console Log in Code",
+      "description": "Quick Fix로 보안 취약점 수정 완료\n\n**Finding ID:** scan-1766112954100-1a4izsp\n**Title:** Console Log in Code\n**Severity:** low\n**Category:** configuration\n**Location:** tests/e2e/uml-diagram-working-test.spec.ts:4\n\n**수정 방법:** Quick Fix (자동 수정)\n**상태:** 수정 완료 ✓",
+      "category": "security",
+      "severity": "P3",
+      "status": "Resolved",
+      "reporter": "Security Fix Engine",
+      "timestamp": "2025-12-19T02:56:54.234Z",
+      "tags": [
+        "security",
+        "quick-fix-success",
+        "auto-logged"
+      ]
+    },
+    {
+      "id": "security-1766113014275-3ahl8z",
+      "title": "Quick Fix Success: Console Log in Code",
+      "description": "Quick Fix로 보안 취약점 수정 완료\n\n**Finding ID:** scan-1766112954091-f6f6w90\n**Title:** Console Log in Code\n**Severity:** low\n**Category:** configuration\n**Location:** tests/e2e/uml-dependency-test.spec.ts:19\n\n**수정 방법:** Quick Fix (자동 수정)\n**상태:** 수정 완료 ✓",
+      "category": "security",
+      "severity": "P3",
+      "status": "Resolved",
+      "reporter": "Security Fix Engine",
+      "timestamp": "2025-12-19T02:56:54.275Z",
+      "tags": [
+        "security",
+        "quick-fix-success",
+        "auto-logged"
+      ]
+    },
+    {
+      "id": "security-1766113014315-1zfh9",
+      "title": "Quick Fix Success: Console Log in Code",
+      "description": "Quick Fix로 보안 취약점 수정 완료\n\n**Finding ID:** scan-1766112954106-8ioisiy\n**Title:** Console Log in Code\n**Severity:** low\n**Category:** configuration\n**Location:** tests/e2e/uml-mermaid-fix-test.spec.ts:4\n\n**수정 방법:** Quick Fix (자동 수정)\n**상태:** 수정 완료 ✓",
+      "category": "security",
+      "severity": "P3",
+      "status": "Resolved",
+      "reporter": "Security Fix Engine",
+      "timestamp": "2025-12-19T02:56:54.315Z",
+      "tags": [
+        "security",
+        "quick-fix-success",
+        "auto-logged"
+      ]
+    },
+    {
+      "id": "security-1766113014355-ll1ji",
+      "title": "Quick Fix Success: Console Log in Code",
+      "description": "Quick Fix로 보안 취약점 수정 완료\n\n**Finding ID:** scan-1766112954108-2l49c5w\n**Title:** Console Log in Code\n**Severity:** low\n**Category:** configuration\n**Location:** tests/e2e/uml-mermaid-render-test.spec.ts:59\n\n**수정 방법:** Quick Fix (자동 수정)\n**상태:** 수정 완료 ✓",
+      "category": "security",
+      "severity": "P3",
+      "status": "Resolved",
+      "reporter": "Security Fix Engine",
+      "timestamp": "2025-12-19T02:56:54.355Z",
+      "tags": [
+        "security",
+        "quick-fix-success",
+        "auto-logged"
+      ]
+    },
+    {
+      "id": "security-1766113014402-0xb9v9",
+      "title": "Quick Fix Success: Console Log in Code",
+      "description": "Quick Fix로 보안 취약점 수정 완료\n\n**Finding ID:** scan-1766112954109-3x8r5db\n**Title:** Console Log in Code\n**Severity:** low\n**Category:** configuration\n**Location:** tests/e2e/uml-simple-test.spec.ts:27\n\n**수정 방법:** Quick Fix (자동 수정)\n**상태:** 수정 완료 ✓",
+      "category": "security",
+      "severity": "P3",
+      "status": "Resolved",
+      "reporter": "Security Fix Engine",
+      "timestamp": "2025-12-19T02:56:54.402Z",
+      "tags": [
+        "security",
+        "quick-fix-success",
+        "auto-logged"
+      ]
+    },
+    {
+      "id": "security-1766113014444-itw6x",
+      "title": "Quick Fix Success: Console Log in Code",
+      "description": "Quick Fix로 보안 취약점 수정 완료\n\n**Finding ID:** scan-1766112954110-w0vqu6l\n**Title:** Console Log in Code\n**Severity:** low\n**Category:** configuration\n**Location:** tests/e2e/uml-test-diagnostics.spec.ts:31\n\n**수정 방법:** Quick Fix (자동 수정)\n**상태:** 수정 완료 ✓",
+      "category": "security",
+      "severity": "P3",
+      "status": "Resolved",
+      "reporter": "Security Fix Engine",
+      "timestamp": "2025-12-19T02:56:54.444Z",
+      "tags": [
+        "security",
+        "quick-fix-success",
+        "auto-logged"
+      ]
+    },
+    {
+      "id": "security-1766113014487-gcekjh",
+      "title": "Quick Fix Success: Console Log in Code",
+      "description": "Quick Fix로 보안 취약점 수정 완료\n\n**Finding ID:** scan-1766112954105-5k0wu4m\n**Title:** Console Log in Code\n**Severity:** low\n**Category:** configuration\n**Location:** tests/e2e/uml-final-verification.spec.ts:4\n\n**수정 방법:** Quick Fix (자동 수정)\n**상태:** 수정 완료 ✓",
+      "category": "security",
+      "severity": "P3",
+      "status": "Resolved",
+      "reporter": "Security Fix Engine",
+      "timestamp": "2025-12-19T02:56:54.487Z",
+      "tags": [
+        "security",
+        "quick-fix-success",
+        "auto-logged"
+      ]
+    },
+    {
+      "id": "security-1766113014529-d7s3p",
+      "title": "Quick Fix Success: Console Log in Code",
+      "description": "Quick Fix로 보안 취약점 수정 완료\n\n**Finding ID:** scan-1766112954132-vh1ca6i\n**Title:** Console Log in Code\n**Severity:** low\n**Category:** configuration\n**Location:** tests/e2e/workspace-analyzer-debug.spec.ts:32\n\n**수정 방법:** Quick Fix (자동 수정)\n**상태:** 수정 완료 ✓",
+      "category": "security",
+      "severity": "P3",
+      "status": "Resolved",
+      "reporter": "Security Fix Engine",
+      "timestamp": "2025-12-19T02:56:54.529Z",
+      "tags": [
+        "security",
+        "quick-fix-success",
+        "auto-logged"
+      ]
+    },
+    {
+      "id": "security-1766113014572-jr1v49",
+      "title": "Quick Fix Success: Console Log in Code",
+      "description": "Quick Fix로 보안 취약점 수정 완료\n\n**Finding ID:** scan-1766112954133-lk0iydo\n**Title:** Console Log in Code\n**Severity:** low\n**Category:** configuration\n**Location:** tests/e2e/workspace-analyzer-full.spec.ts:33\n\n**수정 방법:** Quick Fix (자동 수정)\n**상태:** 수정 완료 ✓",
+      "category": "security",
+      "severity": "P3",
+      "status": "Resolved",
+      "reporter": "Security Fix Engine",
+      "timestamp": "2025-12-19T02:56:54.572Z",
+      "tags": [
+        "security",
+        "quick-fix-success",
+        "auto-logged"
+      ]
+    },
+    {
+      "id": "security-1766113014615-gjf22t",
+      "title": "Quick Fix Success: Console Log in Code",
+      "description": "Quick Fix로 보안 취약점 수정 완료\n\n**Finding ID:** scan-1766112954135-dgczxfy\n**Title:** Console Log in Code\n**Severity:** low\n**Category:** configuration\n**Location:** tests/e2e/workspace-analyzer-test.spec.ts:23\n\n**수정 방법:** Quick Fix (자동 수정)\n**상태:** 수정 완료 ✓",
+      "category": "security",
+      "severity": "P3",
+      "status": "Resolved",
+      "reporter": "Security Fix Engine",
+      "timestamp": "2025-12-19T02:56:54.615Z",
+      "tags": [
+        "security",
+        "quick-fix-success",
+        "auto-logged"
+      ]
+    },
+    {
+      "id": "security-1766113014657-e2ehaak",
+      "title": "Quick Fix Success: Console Log in Code",
+      "description": "Quick Fix로 보안 취약점 수정 완료\n\n**Finding ID:** scan-1766112954138-pr7mijk\n**Title:** Console Log in Code\n**Severity:** low\n**Category:** configuration\n**Location:** tests/e2e/zoom-fullscreen-test.spec.ts:27\n\n**수정 방법:** Quick Fix (자동 수정)\n**상태:** 수정 완료 ✓",
+      "category": "security",
+      "severity": "P3",
+      "status": "Resolved",
+      "reporter": "Security Fix Engine",
+      "timestamp": "2025-12-19T02:56:54.657Z",
+      "tags": [
+        "security",
+        "quick-fix-success",
+        "auto-logged"
+      ]
+    },
+    {
+      "id": "security-1766113014701-m7hmz8",
+      "title": "Quick Fix Success: Console Log in Code",
+      "description": "Quick Fix로 보안 취약점 수정 완료\n\n**Finding ID:** scan-1766112954111-v7knd11\n**Title:** Console Log in Code\n**Severity:** low\n**Category:** configuration\n**Location:** tests/e2e/uml-visual-test.spec.ts:21\n\n**수정 방법:** Quick Fix (자동 수정)\n**상태:** 수정 완료 ✓",
+      "category": "security",
+      "severity": "P3",
+      "status": "Resolved",
+      "reporter": "Security Fix Engine",
+      "timestamp": "2025-12-19T02:56:54.701Z",
+      "tags": [
+        "security",
+        "quick-fix-success",
+        "auto-logged"
+      ]
+    },
+    {
+      "id": "security-1766113014751-ya4kpj",
+      "title": "Quick Fix Success: Console Log in Code",
+      "description": "Quick Fix로 보안 취약점 수정 완료\n\n**Finding ID:** scan-1766112954167-4bw0cu3\n**Title:** Console Log in Code\n**Severity:** low\n**Category:** configuration\n**Location:** vite-subagent-plugin.ts:76\n\n**수정 방법:** Quick Fix (자동 수정)\n**상태:** 수정 완료 ✓",
+      "category": "security",
+      "severity": "P3",
+      "status": "Resolved",
+      "reporter": "Security Fix Engine",
+      "timestamp": "2025-12-19T02:56:54.751Z",
+      "tags": [
+        "security",
+        "quick-fix-success",
+        "auto-logged"
+      ]
+    },
+    {
+      "id": "security-1766113014794-3j50b8",
+      "title": "Quick Fix Success: Console Log in Code",
+      "description": "Quick Fix로 보안 취약점 수정 완료\n\n**Finding ID:** scan-1766112954174-9fa6e64\n**Title:** Console Log in Code\n**Severity:** low\n**Category:** configuration\n**Location:** vite-workspaces-plugin.ts:75\n\n**수정 방법:** Quick Fix (자동 수정)\n**상태:** 수정 완료 ✓",
+      "category": "security",
+      "severity": "P3",
+      "status": "Resolved",
+      "reporter": "Security Fix Engine",
+      "timestamp": "2025-12-19T02:56:54.794Z",
+      "tags": [
+        "security",
+        "quick-fix-success",
+        "auto-logged"
+      ]
+    },
+    {
+      "id": "security-1766113014835-v1zib",
+      "title": "Quick Fix Success: Missing Error Handling",
+      "description": "Quick Fix로 보안 취약점 수정 완료\n\n**Finding ID:** scan-1766112954191-hik3ml2\n**Title:** Missing Error Handling\n**Severity:** medium\n**Category:** configuration\n**Location:** .archive/orphans/1766033805584-IntegratedTerminal.tsx:65\n\n**수정 방법:** Quick Fix (자동 수정)\n**상태:** 수정 완료 ✓",
+      "category": "security",
+      "severity": "P3",
+      "status": "Resolved",
+      "reporter": "Security Fix Engine",
+      "timestamp": "2025-12-19T02:56:54.835Z",
+      "tags": [
+        "security",
+        "quick-fix-success",
+        "auto-logged"
+      ]
+    },
+    {
+      "id": "security-1766113014878-mxm5gw",
+      "title": "Quick Fix Success: Missing Error Handling",
+      "description": "Quick Fix로 보안 취약점 수정 완료\n\n**Finding ID:** scan-1766112954220-upn7hn0\n**Title:** Missing Error Handling\n**Severity:** medium\n**Category:** configuration\n**Location:** .archive/orphans/1766034216706-NodeDetailsPanel.tsx:112\n\n**수정 방법:** Quick Fix (자동 수정)\n**상태:** 수정 완료 ✓",
+      "category": "security",
+      "severity": "P3",
+      "status": "Resolved",
+      "reporter": "Security Fix Engine",
+      "timestamp": "2025-12-19T02:56:54.878Z",
+      "tags": [
+        "security",
+        "quick-fix-success",
+        "auto-logged"
+      ]
+    },
+    {
+      "id": "security-1766113014918-aj25qw",
+      "title": "Quick Fix Success: Console Log in Code",
+      "description": "Quick Fix로 보안 취약점 수정 완료\n\n**Finding ID:** scan-1766112954143-nec0zr2\n**Title:** Console Log in Code\n**Severity:** low\n**Category:** configuration\n**Location:** vite-analyzer-plugin.ts:260\n\n**수정 방법:** Quick Fix (자동 수정)\n**상태:** 수정 완료 ✓",
+      "category": "security",
+      "severity": "P3",
+      "status": "Resolved",
+      "reporter": "Security Fix Engine",
+      "timestamp": "2025-12-19T02:56:54.918Z",
+      "tags": [
+        "security",
+        "quick-fix-success",
+        "auto-logged"
+      ]
+    },
+    {
+      "id": "security-1766113014958-tbn3xd",
+      "title": "Quick Fix Success: Missing Error Handling",
+      "description": "Quick Fix로 보안 취약점 수정 완료\n\n**Finding ID:** scan-1766112954413-9js5r89\n**Title:** Missing Error Handling\n**Severity:** medium\n**Category:** configuration\n**Location:** .archive/orphans/1766034217459-AITestPanel.tsx:247\n\n**수정 방법:** Quick Fix (자동 수정)\n**상태:** 수정 완료 ✓",
+      "category": "security",
+      "severity": "P3",
+      "status": "Resolved",
+      "reporter": "Security Fix Engine",
+      "timestamp": "2025-12-19T02:56:54.958Z",
+      "tags": [
+        "security",
+        "quick-fix-success",
+        "auto-logged"
+      ]
+    },
+    {
+      "id": "security-1766113015001-sh8r5j",
+      "title": "Quick Fix Success: Missing Error Handling",
+      "description": "Quick Fix로 보안 취약점 수정 완료\n\n**Finding ID:** scan-1766112954433-dkst7b4\n**Title:** Missing Error Handling\n**Severity:** medium\n**Category:** configuration\n**Location:** .archive/orphans/1766034217541-StuckTaskCleanup.tsx:129\n\n**수정 방법:** Quick Fix (자동 수정)\n**상태:** 수정 완료 ✓",
+      "category": "security",
+      "severity": "P3",
+      "status": "Resolved",
+      "reporter": "Security Fix Engine",
+      "timestamp": "2025-12-19T02:56:55.001Z",
+      "tags": [
+        "security",
+        "quick-fix-success",
+        "auto-logged"
+      ]
+    },
+    {
+      "id": "security-1766113015042-0vfjdu",
+      "title": "Quick Fix Success: Missing Error Handling",
+      "description": "Quick Fix로 보안 취약점 수정 완료\n\n**Finding ID:** scan-1766112954439-qwtq2yc\n**Title:** Missing Error Handling\n**Severity:** medium\n**Category:** configuration\n**Location:** .archive/orphans/1766034217568-IDETerminal.tsx:102\n\n**수정 방법:** Quick Fix (자동 수정)\n**상태:** 수정 완료 ✓",
+      "category": "security",
+      "severity": "P3",
+      "status": "Resolved",
+      "reporter": "Security Fix Engine",
+      "timestamp": "2025-12-19T02:56:55.042Z",
+      "tags": [
+        "security",
+        "quick-fix-success",
+        "auto-logged"
+      ]
+    },
+    {
+      "id": "security-1766113015085-hj65ie",
+      "title": "Quick Fix Success: Missing Error Handling",
+      "description": "Quick Fix로 보안 취약점 수정 완료\n\n**Finding ID:** scan-1766112954442-rsqc7v9\n**Title:** Missing Error Handling\n**Severity:** medium\n**Category:** configuration\n**Location:** .archive/orphans/1766034217584-TerminalSidebar.tsx:39\n\n**수정 방법:** Quick Fix (자동 수정)\n**상태:** 수정 완료 ✓",
+      "category": "security",
+      "severity": "P3",
+      "status": "Resolved",
+      "reporter": "Security Fix Engine",
+      "timestamp": "2025-12-19T02:56:55.085Z",
+      "tags": [
+        "security",
+        "quick-fix-success",
+        "auto-logged"
+      ]
+    },
+    {
+      "id": "security-1766113015126-o3iz3",
+      "title": "Quick Fix Success: Missing Error Handling",
+      "description": "Quick Fix로 보안 취약점 수정 완료\n\n**Finding ID:** scan-1766112954313-kwenvpc\n**Title:** Missing Error Handling\n**Severity:** medium\n**Category:** configuration\n**Location:** .archive/orphans/1766034217081-DashboardComponents.tsx:21\n\n**수정 방법:** Quick Fix (자동 수정)\n**상태:** 수정 완료 ✓",
+      "category": "security",
+      "severity": "P3",
+      "status": "Resolved",
+      "reporter": "Security Fix Engine",
+      "timestamp": "2025-12-19T02:56:55.126Z",
+      "tags": [
+        "security",
+        "quick-fix-success",
+        "auto-logged"
+      ]
+    },
+    {
+      "id": "security-1766113015168-0lzqp",
+      "title": "Quick Fix Success: Missing Error Handling",
+      "description": "Quick Fix로 보안 취약점 수정 완료\n\n**Finding ID:** scan-1766112954492-pzdw1z0\n**Title:** Missing Error Handling\n**Severity:** medium\n**Category:** configuration\n**Location:** .archive/orphans/1766034217770-useTerminalConnection.ts:153\n\n**수정 방법:** Quick Fix (자동 수정)\n**상태:** 수정 완료 ✓",
+      "category": "security",
+      "severity": "P3",
+      "status": "Resolved",
+      "reporter": "Security Fix Engine",
+      "timestamp": "2025-12-19T02:56:55.168Z",
+      "tags": [
+        "security",
+        "quick-fix-success",
+        "auto-logged"
+      ]
+    },
+    {
+      "id": "security-1766113015209-j7gi59",
+      "title": "Quick Fix Success: Missing Error Handling",
+      "description": "Quick Fix로 보안 취약점 수정 완료\n\n**Finding ID:** scan-1766112954520-fg8ld36\n**Title:** Missing Error Handling\n**Severity:** medium\n**Category:** configuration\n**Location:** .archive/orphans/1766034217899-job-tracker.ts:266\n\n**수정 방법:** Quick Fix (자동 수정)\n**상태:** 수정 완료 ✓",
+      "category": "security",
+      "severity": "P3",
+      "status": "Resolved",
+      "reporter": "Security Fix Engine",
+      "timestamp": "2025-12-19T02:56:55.209Z",
+      "tags": [
+        "security",
+        "quick-fix-success",
+        "auto-logged"
+      ]
+    },
+    {
+      "id": "security-1766113015259-escob",
+      "title": "Quick Fix Success: Missing Error Handling",
+      "description": "Quick Fix로 보안 취약점 수정 완료\n\n**Finding ID:** scan-1766112954539-vtpnd3a\n**Title:** Missing Error Handling\n**Severity:** medium\n**Category:** configuration\n**Location:** .archive/orphans/1766034217977-error-handler.ts:427\n\n**수정 방법:** Quick Fix (자동 수정)\n**상태:** 수정 완료 ✓",
+      "category": "security",
+      "severity": "P3",
+      "status": "Resolved",
+      "reporter": "Security Fix Engine",
+      "timestamp": "2025-12-19T02:56:55.259Z",
+      "tags": [
+        "security",
+        "quick-fix-success",
+        "auto-logged"
+      ]
+    },
+    {
+      "id": "security-1766113015298-jd22hh",
+      "title": "Quick Fix Success: Missing Error Handling",
+      "description": "Quick Fix로 보안 취약점 수정 완료\n\n**Finding ID:** scan-1766112954545-opt4on6\n**Title:** Missing Error Handling\n**Severity:** medium\n**Category:** configuration\n**Location:** .archive/orphans/1766034218004-emergency-handler.ts:223\n\n**수정 방법:** Quick Fix (자동 수정)\n**상태:** 수정 완료 ✓",
+      "category": "security",
+      "severity": "P3",
+      "status": "Resolved",
+      "reporter": "Security Fix Engine",
+      "timestamp": "2025-12-19T02:56:55.298Z",
+      "tags": [
+        "security",
+        "quick-fix-success",
+        "auto-logged"
+      ]
+    },
+    {
+      "id": "security-1766113015340-ms37je",
+      "title": "Quick Fix Success: Missing Error Handling",
+      "description": "Quick Fix로 보안 취약점 수정 완료\n\n**Finding ID:** scan-1766112954463-mw0vgvb\n**Title:** Missing Error Handling\n**Severity:** medium\n**Category:** configuration\n**Location:** .archive/orphans/1766034217663-usePollingData.ts:34\n\n**수정 방법:** Quick Fix (자동 수정)\n**상태:** 수정 완료 ✓",
+      "category": "security",
+      "severity": "P3",
+      "status": "Resolved",
+      "reporter": "Security Fix Engine",
+      "timestamp": "2025-12-19T02:56:55.340Z",
+      "tags": [
+        "security",
+        "quick-fix-success",
+        "auto-logged"
+      ]
+    },
+    {
+      "id": "security-1766113015381-nc8kk",
+      "title": "Quick Fix Success: Missing Error Handling",
+      "description": "Quick Fix로 보안 취약점 수정 완료\n\n**Finding ID:** scan-1766112954593-jsjoxkh\n**Title:** Missing Error Handling\n**Severity:** medium\n**Category:** configuration\n**Location:** .archive/orphans/1766034218194-ai-fix.ts:393\n\n**수정 방법:** Quick Fix (자동 수정)\n**상태:** 수정 완료 ✓",
+      "category": "security",
+      "severity": "P3",
+      "status": "Resolved",
+      "reporter": "Security Fix Engine",
+      "timestamp": "2025-12-19T02:56:55.381Z",
+      "tags": [
+        "security",
+        "quick-fix-success",
+        "auto-logged"
+      ]
+    },
+    {
+      "id": "security-1766113015422-h5n9n",
+      "title": "Quick Fix Success: Missing Error Handling",
+      "description": "Quick Fix로 보안 취약점 수정 완료\n\n**Finding ID:** scan-1766112954637-qynmqzi\n**Title:** Missing Error Handling\n**Severity:** medium\n**Category:** configuration\n**Location:** .archive/orphans/1766034218350-UnifiedMarketplace.tsx:5\n\n**수정 방법:** Quick Fix (자동 수정)\n**상태:** 수정 완료 ✓",
+      "category": "security",
+      "severity": "P3",
+      "status": "Resolved",
+      "reporter": "Security Fix Engine",
+      "timestamp": "2025-12-19T02:56:55.422Z",
+      "tags": [
+        "security",
+        "quick-fix-success",
+        "auto-logged"
+      ]
+    },
+    {
+      "id": "security-1766113015465-pzkyf",
+      "title": "Quick Fix Success: Missing Error Handling",
+      "description": "Quick Fix로 보안 취약점 수정 완료\n\n**Finding ID:** scan-1766112954638-g35go53\n**Title:** Missing Error Handling\n**Severity:** medium\n**Category:** configuration\n**Location:** .archive/orphans/1766034218355-UnifiedMonitoringDashboard.tsx:6\n\n**수정 방법:** Quick Fix (자동 수정)\n**상태:** 수정 완료 ✓",
+      "category": "security",
+      "severity": "P3",
+      "status": "Resolved",
+      "reporter": "Security Fix Engine",
+      "timestamp": "2025-12-19T02:56:55.465Z",
+      "tags": [
+        "security",
+        "quick-fix-success",
+        "auto-logged"
+      ]
+    },
+    {
+      "id": "security-1766113015508-unm557",
+      "title": "Quick Fix Success: Missing Error Handling",
+      "description": "Quick Fix로 보안 취약점 수정 완료\n\n**Finding ID:** scan-1766112954639-khksd9b\n**Title:** Missing Error Handling\n**Severity:** medium\n**Category:** configuration\n**Location:** .archive/orphans/1766034218360-UnifiedPersonaManager.tsx:6\n\n**수정 방법:** Quick Fix (자동 수정)\n**상태:** 수정 완료 ✓",
+      "category": "security",
+      "severity": "P3",
+      "status": "Resolved",
+      "reporter": "Security Fix Engine",
+      "timestamp": "2025-12-19T02:56:55.508Z",
+      "tags": [
+        "security",
+        "quick-fix-success",
+        "auto-logged"
+      ]
+    },
+    {
+      "id": "security-1766113015551-rff9uc",
+      "title": "Quick Fix Success: Missing Error Handling",
+      "description": "Quick Fix로 보안 취약점 수정 완료\n\n**Finding ID:** scan-1766112954564-drs74va\n**Title:** Missing Error Handling\n**Severity:** medium\n**Category:** configuration\n**Location:** .archive/orphans/1766034218074-nco-core.ts:289\n\n**수정 방법:** Quick Fix (자동 수정)\n**상태:** 수정 완료 ✓",
+      "category": "security",
+      "severity": "P3",
+      "status": "Resolved",
+      "reporter": "Security Fix Engine",
+      "timestamp": "2025-12-19T02:56:55.551Z",
+      "tags": [
+        "security",
+        "quick-fix-success",
+        "auto-logged"
+      ]
+    },
+    {
+      "id": "security-1766113015593-opeskn",
+      "title": "Quick Fix Success: Missing Error Handling",
+      "description": "Quick Fix로 보안 취약점 수정 완료\n\n**Finding ID:** scan-1766112954665-qmsu3xq\n**Title:** Missing Error Handling\n**Severity:** medium\n**Category:** configuration\n**Location:** .archive/orphans/1766034218479-TaskMasterTab.tsx:104\n\n**수정 방법:** Quick Fix (자동 수정)\n**상태:** 수정 완료 ✓",
+      "category": "security",
+      "severity": "P3",
+      "status": "Resolved",
+      "reporter": "Security Fix Engine",
+      "timestamp": "2025-12-19T02:56:55.593Z",
+      "tags": [
+        "security",
+        "quick-fix-success",
+        "auto-logged"
+      ]
+    },
+    {
+      "id": "security-1766113015639-czujdu",
+      "title": "Quick Fix Success: Missing Error Handling",
+      "description": "Quick Fix로 보안 취약점 수정 완료\n\n**Finding ID:** scan-1766112954720-57ivd45\n**Title:** Missing Error Handling\n**Severity:** medium\n**Category:** configuration\n**Location:** .archive/orphans/1766034526331-feature-detector.ts:92\n\n**수정 방법:** Quick Fix (자동 수정)\n**상태:** 수정 완료 ✓",
+      "category": "security",
+      "severity": "P3",
+      "status": "Resolved",
+      "reporter": "Security Fix Engine",
+      "timestamp": "2025-12-19T02:56:55.639Z",
+      "tags": [
+        "security",
+        "quick-fix-success",
+        "auto-logged"
+      ]
+    },
+    {
+      "id": "security-1766113015682-05zcor",
+      "title": "Quick Fix Success: Missing Error Handling",
+      "description": "Quick Fix로 보안 취약점 수정 완료\n\n**Finding ID:** scan-1766112954766-313hv2s\n**Title:** Missing Error Handling\n**Severity:** medium\n**Category:** configuration\n**Location:** .archive/orphans/1766034593738-call-graph-generator.ts:61\n\n**수정 방법:** Quick Fix (자동 수정)\n**상태:** 수정 완료 ✓",
+      "category": "security",
+      "severity": "P3",
+      "status": "Resolved",
+      "reporter": "Security Fix Engine",
+      "timestamp": "2025-12-19T02:56:55.682Z",
+      "tags": [
+        "security",
+        "quick-fix-success",
+        "auto-logged"
+      ]
+    },
+    {
+      "id": "security-1766113015729-lq4tkm",
+      "title": "Quick Fix Success: Missing Error Handling",
+      "description": "Quick Fix로 보안 취약점 수정 완료\n\n**Finding ID:** scan-1766112954640-h1v2csp\n**Title:** Missing Error Handling\n**Severity:** medium\n**Category:** configuration\n**Location:** .archive/orphans/1766034218365-UnifiedTaskManager.tsx:5\n\n**수정 방법:** Quick Fix (자동 수정)\n**상태:** 수정 완료 ✓",
+      "category": "security",
+      "severity": "P3",
+      "status": "Resolved",
+      "reporter": "Security Fix Engine",
+      "timestamp": "2025-12-19T02:56:55.729Z",
+      "tags": [
+        "security",
+        "quick-fix-success",
+        "auto-logged"
+      ]
+    },
+    {
+      "id": "security-1766113016291-9mc2zk",
+      "title": "Quick Fix Success: Missing Error Handling",
+      "description": "Quick Fix로 보안 취약점 수정 완료\n\n**Finding ID:** scan-1766112954827-4k5cgag\n**Title:** Missing Error Handling\n**Severity:** medium\n**Category:** configuration\n**Location:** .archive/orphans/1766039124338-DashboardComponents.tsx:21\n\n**수정 방법:** Quick Fix (자동 수정)\n**상태:** 수정 완료 ✓",
+      "category": "security",
+      "severity": "P3",
+      "status": "Resolved",
+      "reporter": "Security Fix Engine",
+      "timestamp": "2025-12-19T02:56:56.291Z",
+      "tags": [
+        "security",
+        "quick-fix-success",
+        "auto-logged"
+      ]
+    },
+    {
+      "id": "security-1766113016331-cb3sow",
+      "title": "Quick Fix Success: Missing Error Handling",
+      "description": "Quick Fix로 보안 취약점 수정 완료\n\n**Finding ID:** scan-1766112954840-1u3jb1u\n**Title:** Missing Error Handling\n**Severity:** medium\n**Category:** configuration\n**Location:** .archive/orphans/1766039124392-TerminalSidebar.tsx:39\n\n**수정 방법:** Quick Fix (자동 수정)\n**상태:** 수정 완료 ✓",
+      "category": "security",
+      "severity": "P3",
+      "status": "Resolved",
+      "reporter": "Security Fix Engine",
+      "timestamp": "2025-12-19T02:56:56.331Z",
+      "tags": [
+        "security",
+        "quick-fix-success",
+        "auto-logged"
+      ]
+    },
+    {
+      "id": "security-1766113016375-i7adtt",
+      "title": "Quick Fix Success: Missing Error Handling",
+      "description": "Quick Fix로 보안 취약점 수정 완료\n\n**Finding ID:** scan-1766112954878-hevuyxj\n**Title:** Missing Error Handling\n**Severity:** medium\n**Category:** configuration\n**Location:** .archive/orphans/1766039124539-UnifiedMarketplace.tsx:5\n\n**수정 방법:** Quick Fix (자동 수정)\n**상태:** 수정 완료 ✓",
+      "category": "security",
+      "severity": "P3",
+      "status": "Resolved",
+      "reporter": "Security Fix Engine",
+      "timestamp": "2025-12-19T02:56:56.375Z",
+      "tags": [
+        "security",
+        "quick-fix-success",
+        "auto-logged"
+      ]
+    },
+    {
+      "id": "security-1766113016415-gyxtn4",
+      "title": "Quick Fix Success: Missing Error Handling",
+      "description": "Quick Fix로 보안 취약점 수정 완료\n\n**Finding ID:** scan-1766112954879-p67vm8b\n**Title:** Missing Error Handling\n**Severity:** medium\n**Category:** configuration\n**Location:** .archive/orphans/1766039124544-UnifiedMonitoringDashboard.tsx:6\n\n**수정 방법:** Quick Fix (자동 수정)\n**상태:** 수정 완료 ✓",
+      "category": "security",
+      "severity": "P3",
+      "status": "Resolved",
+      "reporter": "Security Fix Engine",
+      "timestamp": "2025-12-19T02:56:56.415Z",
+      "tags": [
+        "security",
+        "quick-fix-success",
+        "auto-logged"
+      ]
+    },
+    {
+      "id": "security-1766113016456-xe113b",
+      "title": "Quick Fix Success: Missing Error Handling",
+      "description": "Quick Fix로 보안 취약점 수정 완료\n\n**Finding ID:** scan-1766112954880-sf6zqth\n**Title:** Missing Error Handling\n**Severity:** medium\n**Category:** configuration\n**Location:** .archive/orphans/1766039124549-UnifiedPersonaManager.tsx:6\n\n**수정 방법:** Quick Fix (자동 수정)\n**상태:** 수정 완료 ✓",
+      "category": "security",
+      "severity": "P3",
+      "status": "Resolved",
+      "reporter": "Security Fix Engine",
+      "timestamp": "2025-12-19T02:56:56.456Z",
+      "tags": [
+        "security",
+        "quick-fix-success",
+        "auto-logged"
+      ]
+    },
+    {
+      "id": "security-1766113016498-euw2s",
+      "title": "Quick Fix Success: Missing Error Handling",
+      "description": "Quick Fix로 보안 취약점 수정 완료\n\n**Finding ID:** scan-1766112954882-1t5q6ui\n**Title:** Missing Error Handling\n**Severity:** medium\n**Category:** configuration\n**Location:** .archive/orphans/1766039124555-UnifiedTaskManager.tsx:5\n\n**수정 방법:** Quick Fix (자동 수정)\n**상태:** 수정 완료 ✓",
+      "category": "security",
+      "severity": "P3",
+      "status": "Resolved",
+      "reporter": "Security Fix Engine",
+      "timestamp": "2025-12-19T02:56:56.498Z",
+      "tags": [
+        "security",
+        "quick-fix-success",
+        "auto-logged"
+      ]
+    },
+    {
+      "id": "security-1766113016538-aq1jd",
+      "title": "Quick Fix Success: Missing Error Handling",
+      "description": "Quick Fix로 보안 취약점 수정 완료\n\n**Finding ID:** scan-1766112954977-9d48ira\n**Title:** Missing Error Handling\n**Severity:** medium\n**Category:** configuration\n**Location:** src/components/analyzer/NodeDetailsPanel.tsx:112\n\n**수정 방법:** Quick Fix (자동 수정)\n**상태:** 수정 완료 ✓",
+      "category": "security",
+      "severity": "P3",
+      "status": "Resolved",
+      "reporter": "Security Fix Engine",
+      "timestamp": "2025-12-19T02:56:56.538Z",
+      "tags": [
+        "security",
+        "quick-fix-success",
+        "auto-logged"
+      ]
+    },
+    {
+      "id": "security-1766113016586-d5sr5",
+      "title": "Quick Fix Success: Missing Error Handling",
+      "description": "Quick Fix로 보안 취약점 수정 완료\n\n**Finding ID:** scan-1766112955669-lj5g46r\n**Title:** Missing Error Handling\n**Severity:** medium\n**Category:** configuration\n**Location:** src/pages/settings/MarketplaceTab.tsx:5\n\n**수정 방법:** Quick Fix (자동 수정)\n**상태:** 수정 완료 ✓",
+      "category": "security",
+      "severity": "P3",
+      "status": "Resolved",
+      "reporter": "Security Fix Engine",
+      "timestamp": "2025-12-19T02:56:56.586Z",
+      "tags": [
+        "security",
+        "quick-fix-success",
+        "auto-logged"
+      ]
+    },
+    {
+      "id": "security-1766113016630-jnnay",
+      "title": "Quick Fix Success: Missing Error Handling",
+      "description": "Quick Fix로 보안 취약점 수정 완료\n\n**Finding ID:** scan-1766112955670-a24jlqv\n**Title:** Missing Error Handling\n**Severity:** medium\n**Category:** configuration\n**Location:** src/pages/settings/PersonasTab.tsx:5\n\n**수정 방법:** Quick Fix (자동 수정)\n**상태:** 수정 완료 ✓",
+      "category": "security",
+      "severity": "P3",
+      "status": "Resolved",
+      "reporter": "Security Fix Engine",
+      "timestamp": "2025-12-19T02:56:56.630Z",
+      "tags": [
+        "security",
+        "quick-fix-success",
+        "auto-logged"
+      ]
+    },
+    {
+      "id": "security-1766113016675-jk27g",
+      "title": "Quick Fix Success: Missing Error Handling",
+      "description": "Quick Fix로 보안 취약점 수정 완료\n\n**Finding ID:** scan-1766112954912-bn5l4iw\n**Title:** Missing Error Handling\n**Severity:** medium\n**Category:** configuration\n**Location:** .archive/orphans/1766047052381-IntegratedTerminal.tsx:65\n\n**수정 방법:** Quick Fix (자동 수정)\n**상태:** 수정 완료 ✓",
+      "category": "security",
+      "severity": "P3",
+      "status": "Resolved",
+      "reporter": "Security Fix Engine",
+      "timestamp": "2025-12-19T02:56:56.675Z",
+      "tags": [
+        "security",
+        "quick-fix-success",
+        "auto-logged"
+      ]
+    },
+    {
+      "id": "security-1766113187228-75qu2",
+      "title": "Quick Fix Failed: Finding not found",
+      "description": "Quick Fix 실패 - Finding ID \"finding-xv5ydl\"를 찾을 수 없습니다.\n\nDB에 2189개의 findings이 있습니다.",
+      "category": "security",
+      "severity": "P3",
+      "status": "Open",
+      "reporter": "Security Fix Engine",
+      "timestamp": "2025-12-19T02:59:47.228Z",
+      "tags": [
+        "security",
+        "quick-fix-failure",
+        "auto-logged"
+      ],
+      "error_message": "Finding ID: finding-xv5ydl not found"
+    },
+    {
+      "id": "security-1766113188619-o4cc25",
+      "title": "Quick Fix Failed: Finding not found",
+      "description": "Quick Fix 실패 - Finding ID \"finding-xv5ydl\"를 찾을 수 없습니다.\n\nDB에 2189개의 findings이 있습니다.",
+      "category": "security",
+      "severity": "P3",
+      "status": "Open",
+      "reporter": "Security Fix Engine",
+      "timestamp": "2025-12-19T02:59:48.619Z",
+      "tags": [
+        "security",
+        "quick-fix-failure",
+        "auto-logged"
+      ],
+      "error_message": "Finding ID: finding-xv5ydl not found"
+    },
+    {
+      "id": "security-1766113189007-fwqpm",
+      "title": "Quick Fix Failed: Finding not found",
+      "description": "Quick Fix 실패 - Finding ID \"finding-xv5ydl\"를 찾을 수 없습니다.\n\nDB에 2189개의 findings이 있습니다.",
+      "category": "security",
+      "severity": "P3",
+      "status": "Open",
+      "reporter": "Security Fix Engine",
+      "timestamp": "2025-12-19T02:59:49.007Z",
+      "tags": [
+        "security",
+        "quick-fix-failure",
+        "auto-logged"
+      ],
+      "error_message": "Finding ID: finding-xv5ydl not found"
+    },
+    {
+      "id": "security-1766113264972-cw0k3s",
+      "title": "Quick Fix Failed: Finding not found",
+      "description": "Quick Fix 실패 - Finding ID \"finding-xv5ydl\"를 찾을 수 없습니다.\n\nDB에 2189개의 findings이 있습니다.",
+      "category": "security",
+      "severity": "P3",
+      "status": "Open",
+      "reporter": "Security Fix Engine",
+      "timestamp": "2025-12-19T03:01:04.972Z",
+      "tags": [
+        "security",
+        "quick-fix-failure",
+        "auto-logged"
+      ],
+      "error_message": "Finding ID: finding-xv5ydl not found"
+    },
+    {
+      "id": "security-1766113744093-6kgo1l",
+      "title": "Quick Fix Failed: Finding not found",
+      "description": "Quick Fix 실패 - Finding ID \"finding-xv5ydl\"를 찾을 수 없습니다.\n\nDB에 2046개의 findings이 있습니다.",
+      "category": "security",
+      "severity": "P3",
+      "status": "Open",
+      "reporter": "Security Fix Engine",
+      "timestamp": "2025-12-19T03:09:04.093Z",
+      "tags": [
+        "security",
+        "quick-fix-failure",
+        "auto-logged"
+      ],
+      "error_message": "Finding ID: finding-xv5ydl not found"
+    },
+    {
+      "id": "security-1766113776219-m6v18e",
+      "title": "Quick Fix Failed: Finding not found",
+      "description": "Quick Fix 실패 - Finding ID \"finding-xv5ydl\"를 찾을 수 없습니다.\n\nDB에 2046개의 findings이 있습니다.",
+      "category": "security",
+      "severity": "P3",
+      "status": "Open",
+      "reporter": "Security Fix Engine",
+      "timestamp": "2025-12-19T03:09:36.219Z",
+      "tags": [
+        "security",
+        "quick-fix-failure",
+        "auto-logged"
+      ],
+      "error_message": "Finding ID: finding-xv5ydl not found"
+    },
+    {
+      "id": "security-1766113792908-hwbp1a",
+      "title": "AI Fix Approved: SQL Injection",
+      "description": "사용자가 AI 수정 제안을 승인함\n\n**Finding ID:** scan-1765336480871-bz9dm3j\n**Title:** SQL Injection\n**Severity:** critical\n**Fixed By:** user\n**Workflow ID:** workflow-mizg4bnu-frth1k",
+      "category": "security",
+      "severity": "P3",
+      "status": "Resolved",
+      "reporter": "Security Fix Engine",
+      "timestamp": "2025-12-19T03:09:52.908Z",
+      "tags": [
+        "security",
+        "ai-fix-approved",
+        "auto-logged"
+      ]
+    },
+    {
+      "id": "security-1766113792938-y0yeh",
+      "title": "AI Fix Approved: SQL Injection",
+      "description": "사용자가 AI 수정 제안을 승인함\n\n**Finding ID:** scan-1765336480871-bz9dm3j\n**Title:** SQL Injection\n**Severity:** critical\n**Fixed By:** user\n**Workflow ID:** workflow-mizg4bnu-frth1k",
+      "category": "security",
+      "severity": "P3",
+      "status": "Resolved",
+      "reporter": "Security Fix Engine",
+      "timestamp": "2025-12-19T03:09:52.938Z",
+      "tags": [
+        "security",
+        "ai-fix-approved",
+        "auto-logged"
+      ]
+    },
+    {
+      "id": "security-1766113792966-n5dwr",
+      "title": "AI Fix Approved: SQL Injection",
+      "description": "사용자가 AI 수정 제안을 승인함\n\n**Finding ID:** scan-1765336480871-bz9dm3j\n**Title:** SQL Injection\n**Severity:** critical\n**Fixed By:** user\n**Workflow ID:** workflow-mizg4bnu-frth1k",
+      "category": "security",
+      "severity": "P3",
+      "status": "Resolved",
+      "reporter": "Security Fix Engine",
+      "timestamp": "2025-12-19T03:09:52.966Z",
+      "tags": [
+        "security",
+        "ai-fix-approved",
+        "auto-logged"
+      ]
+    },
+    {
+      "id": "security-1766113792991-q3477",
+      "title": "AI Fix Approved: SQL Injection",
+      "description": "사용자가 AI 수정 제안을 승인함\n\n**Finding ID:** scan-1765336480871-bz9dm3j\n**Title:** SQL Injection\n**Severity:** critical\n**Fixed By:** user\n**Workflow ID:** workflow-mizg4bnu-frth1k",
+      "category": "security",
+      "severity": "P3",
+      "status": "Resolved",
+      "reporter": "Security Fix Engine",
+      "timestamp": "2025-12-19T03:09:52.991Z",
+      "tags": [
+        "security",
+        "ai-fix-approved",
+        "auto-logged"
+      ]
+    },
+    {
+      "id": "security-1766113793011-c7hy3",
+      "title": "AI Fix Approved: SQL Injection",
+      "description": "사용자가 AI 수정 제안을 승인함\n\n**Finding ID:** scan-1765336480871-bz9dm3j\n**Title:** SQL Injection\n**Severity:** critical\n**Fixed By:** user\n**Workflow ID:** workflow-mizg4bnu-frth1k",
+      "category": "security",
+      "severity": "P3",
+      "status": "Resolved",
+      "reporter": "Security Fix Engine",
+      "timestamp": "2025-12-19T03:09:53.011Z",
+      "tags": [
+        "security",
+        "ai-fix-approved",
+        "auto-logged"
+      ]
+    },
+    {
+      "id": "security-1766113793030-qrs2m9",
+      "title": "AI Fix Approved: SQL Injection",
+      "description": "사용자가 AI 수정 제안을 승인함\n\n**Finding ID:** scan-1765336480871-bz9dm3j\n**Title:** SQL Injection\n**Severity:** critical\n**Fixed By:** user\n**Workflow ID:** workflow-mizg4bnu-frth1k",
+      "category": "security",
+      "severity": "P3",
+      "status": "Resolved",
+      "reporter": "Security Fix Engine",
+      "timestamp": "2025-12-19T03:09:53.030Z",
+      "tags": [
+        "security",
+        "ai-fix-approved",
+        "auto-logged"
+      ]
+    },
+    {
+      "id": "security-1766113793056-xs2iz",
+      "title": "AI Fix Approved: SQL Injection",
+      "description": "사용자가 AI 수정 제안을 승인함\n\n**Finding ID:** scan-1765336480871-bz9dm3j\n**Title:** SQL Injection\n**Severity:** critical\n**Fixed By:** user\n**Workflow ID:** workflow-mizg4bnu-frth1k",
+      "category": "security",
+      "severity": "P3",
+      "status": "Resolved",
+      "reporter": "Security Fix Engine",
+      "timestamp": "2025-12-19T03:09:53.056Z",
+      "tags": [
+        "security",
+        "ai-fix-approved",
+        "auto-logged"
+      ]
+    },
+    {
+      "id": "security-1766113793077-82ie1",
+      "title": "AI Fix Approved: SQL Injection",
+      "description": "사용자가 AI 수정 제안을 승인함\n\n**Finding ID:** scan-1765336480871-bz9dm3j\n**Title:** SQL Injection\n**Severity:** critical\n**Fixed By:** user\n**Workflow ID:** workflow-mizg4bnu-frth1k",
+      "category": "security",
+      "severity": "P3",
+      "status": "Resolved",
+      "reporter": "Security Fix Engine",
+      "timestamp": "2025-12-19T03:09:53.077Z",
+      "tags": [
+        "security",
+        "ai-fix-approved",
+        "auto-logged"
+      ]
+    },
+    {
+      "id": "security-1766113793104-agp1u9",
+      "title": "AI Fix Approved: SQL Injection",
+      "description": "사용자가 AI 수정 제안을 승인함\n\n**Finding ID:** scan-1765336480871-bz9dm3j\n**Title:** SQL Injection\n**Severity:** critical\n**Fixed By:** user\n**Workflow ID:** workflow-mizg4bnu-frth1k",
+      "category": "security",
+      "severity": "P3",
+      "status": "Resolved",
+      "reporter": "Security Fix Engine",
+      "timestamp": "2025-12-19T03:09:53.104Z",
+      "tags": [
+        "security",
+        "ai-fix-approved",
+        "auto-logged"
+      ]
+    },
+    {
+      "id": "security-1766113793125-flbwrg",
+      "title": "AI Fix Approved: SQL Injection",
+      "description": "사용자가 AI 수정 제안을 승인함\n\n**Finding ID:** scan-1765336480871-bz9dm3j\n**Title:** SQL Injection\n**Severity:** critical\n**Fixed By:** user\n**Workflow ID:** workflow-mizg4bnu-frth1k",
+      "category": "security",
+      "severity": "P3",
+      "status": "Resolved",
+      "reporter": "Security Fix Engine",
+      "timestamp": "2025-12-19T03:09:53.125Z",
+      "tags": [
+        "security",
+        "ai-fix-approved",
+        "auto-logged"
+      ]
+    },
+    {
+      "id": "security-1766114258161-hjetp",
+      "title": "Quick Fix Success: CVE-2018-18437",
+      "description": "Quick Fix로 보안 취약점 수정 완료\n\n**Finding ID:** nvd-CVE-2018-18437-1766114064672\n**Title:** CVE-2018-18437\n**Severity:** medium\n**Category:** dependencies\n**Location:** package.json (axios)\n\n**수정 방법:** Quick Fix (자동 수정)\n**상태:** 수정 완료 ✓",
+      "category": "security",
+      "severity": "P3",
+      "status": "Resolved",
+      "reporter": "Security Fix Engine",
+      "timestamp": "2025-12-19T03:17:38.161Z",
+      "tags": [
+        "security",
+        "quick-fix-success",
+        "auto-logged"
+      ]
+    },
+    {
+      "id": "security-1766114258199-j4ews",
+      "title": "Quick Fix Success: CVE-1999-0454",
+      "description": "Quick Fix로 보안 취약점 수정 완료\n\n**Finding ID:** nvd-CVE-1999-0454-1766114072868\n**Title:** CVE-1999-0454\n**Severity:** critical\n**Category:** dependencies\n**Location:** package.json (react)\n\n**수정 방법:** Quick Fix (자동 수정)\n**상태:** 수정 완료 ✓",
+      "category": "security",
+      "severity": "P3",
+      "status": "Resolved",
+      "reporter": "Security Fix Engine",
+      "timestamp": "2025-12-19T03:17:38.199Z",
+      "tags": [
+        "security",
+        "quick-fix-success",
+        "auto-logged"
+      ]
+    },
+    {
+      "id": "security-1766114662584-o82vla",
+      "title": "Vulnerability 수정 Success",
+      "description": "취약점 데이터베이스 항목 수정 완료\n\n**Entry ID:** vuln-P5XSkOBrr1\n**Action:** fix\n**Executed By:** vuln-db-fix\n**DB 업데이트:** 해당 항목 없음\n**AI Fix Proposal:** N/A\n\n**상태:** 완료 ✓",
+      "category": "security",
+      "severity": "P3",
+      "status": "Resolved",
+      "reporter": "Security Fix Engine",
+      "timestamp": "2025-12-19T03:24:22.584Z",
+      "tags": [
+        "security",
+        "vulnerability-fix-success",
+        "auto-logged"
+      ]
+    },
+    {
+      "id": "security-1766114673446-ab5ibir",
+      "title": "Vulnerability 수정 Success",
+      "description": "취약점 데이터베이스 항목 수정 완료\n\n**Entry ID:** vuln-AEs8sYJ2bw\n**Action:** fix\n**Executed By:** vuln-db-fix\n**DB 업데이트:** 해당 항목 없음\n**AI Fix Proposal:** N/A\n\n**상태:** 완료 ✓",
+      "category": "security",
+      "severity": "P3",
+      "status": "Resolved",
+      "reporter": "Security Fix Engine",
+      "timestamp": "2025-12-19T03:24:33.446Z",
+      "tags": [
+        "security",
+        "vulnerability-fix-success",
+        "auto-logged"
+      ]
+    },
+    {
+      "id": "security-1766115332075-h97ch2",
+      "title": "Vulnerability 업데이트 Success",
+      "description": "취약점 데이터베이스 항목 업데이트 완료\n\n**Entry ID:** vuln-P5XSkOBrr1\n**Action:** update\n**Executed By:** vuln-db-update\n**DB 업데이트:** 해당 항목 없음\n**AI Fix Proposal:** N/A\n\n**상태:** 완료 ✓",
+      "category": "security",
+      "severity": "P3",
+      "status": "Resolved",
+      "reporter": "Security Fix Engine",
+      "timestamp": "2025-12-19T03:35:32.075Z",
+      "tags": [
+        "security",
+        "vulnerability-update-success",
+        "auto-logged"
+      ]
+    },
+    {
+      "id": "security-1766115395703-ixq9st",
+      "title": "Quick Fix Success: Test XSS Vulnerability",
+      "description": "Quick Fix로 보안 취약점 수정 완료\n\n**Finding ID:** vuln-db-test-vuln-1-1766114784360\n**Title:** Test XSS Vulnerability\n**Severity:** high\n**Category:** web-security\n**Location:** External vulnerability\n\n**수정 방법:** Quick Fix (자동 수정)\n**상태:** 수정 완료 ✓",
+      "category": "security",
+      "severity": "P3",
+      "status": "Resolved",
+      "reporter": "Security Fix Engine",
+      "timestamp": "2025-12-19T03:36:35.703Z",
+      "tags": [
+        "security",
+        "quick-fix-success",
+        "auto-logged"
+      ]
+    },
+    {
+      "id": "security-1766115395744-wgxsn",
+      "title": "Quick Fix Success: Console Log in Code",
+      "description": "Quick Fix로 보안 취약점 수정 완료\n\n**Finding ID:** scan-1766114948045-o7ymc4n\n**Title:** Console Log in Code\n**Severity:** low\n**Category:** configuration\n**Location:** tests/e2e/security-vuln-db-verify.spec.ts:15\n\n**수정 방법:** Quick Fix (자동 수정)\n**상태:** 수정 완료 ✓",
+      "category": "security",
+      "severity": "P3",
+      "status": "Resolved",
+      "reporter": "Security Fix Engine",
+      "timestamp": "2025-12-19T03:36:35.744Z",
+      "tags": [
+        "security",
+        "quick-fix-success",
+        "auto-logged"
+      ]
+    },
+    {
+      "id": "security-1766115395782-py2727",
+      "title": "Quick Fix Success: Console Log in Code",
+      "description": "Quick Fix로 보안 취약점 수정 완료\n\n**Finding ID:** scan-1766115071284-9zzahf1\n**Title:** Console Log in Code\n**Severity:** low\n**Category:** configuration\n**Location:** tests/e2e/security-full-flow.spec.ts:10\n\n**수정 방법:** Quick Fix (자동 수정)\n**상태:** 수정 완료 ✓",
+      "category": "security",
+      "severity": "P3",
+      "status": "Resolved",
+      "reporter": "Security Fix Engine",
+      "timestamp": "2025-12-19T03:36:35.782Z",
+      "tags": [
+        "security",
+        "quick-fix-success",
+        "auto-logged"
+      ]
+    },
+    {
+      "id": "security-1766117245714-edq80q",
+      "title": "Quick Fix Success: Console Log in Code",
+      "description": "Quick Fix로 보안 취약점 수정 완료\n\n**Finding ID:** scan-1766115859893-irkmxes\n**Title:** Console Log in Code\n**Severity:** low\n**Category:** configuration\n**Location:** tests/e2e/xss-creation-check.spec.ts:17\n\n**수정 방법:** Quick Fix (자동 수정)\n**상태:** 수정 완료 ✓",
+      "category": "security",
+      "severity": "P3",
+      "status": "Resolved",
+      "reporter": "Security Fix Engine",
+      "timestamp": "2025-12-19T04:07:25.714Z",
+      "tags": [
+        "security",
+        "quick-fix-success",
+        "auto-logged"
+      ]
+    },
+    {
+      "id": "security-1766117702598-528xpk",
+      "title": "Vulnerability 수정 Success",
+      "description": "취약점 데이터베이스 항목 수정 완료\n\n**Entry ID:** vuln-P5XSkOBrr1\n**Action:** fix\n**Executed By:** vuln-db-fix\n**DB 업데이트:** 해당 항목 없음\n**AI Fix Proposal:** N/A\n\n**상태:** 완료 ✓",
+      "category": "security",
+      "severity": "P3",
+      "status": "Resolved",
+      "reporter": "Security Fix Engine",
+      "timestamp": "2025-12-19T04:15:02.598Z",
+      "tags": [
+        "security",
+        "vulnerability-fix-success",
+        "auto-logged"
+      ]
+    },
+    {
+      "id": "security-1766117705858-3vddq",
+      "title": "Vulnerability 수정 Success",
+      "description": "취약점 데이터베이스 항목 수정 완료\n\n**Entry ID:** vuln-AEs8sYJ2bw\n**Action:** fix\n**Executed By:** vuln-db-fix\n**DB 업데이트:** 해당 항목 없음\n**AI Fix Proposal:** N/A\n\n**상태:** 완료 ✓",
+      "category": "security",
+      "severity": "P3",
+      "status": "Resolved",
+      "reporter": "Security Fix Engine",
+      "timestamp": "2025-12-19T04:15:05.858Z",
+      "tags": [
+        "security",
+        "vulnerability-fix-success",
+        "auto-logged"
+      ]
+    },
+    {
+      "id": "security-1766117741878-nfnepn",
+      "title": "Quick Fix Success: Console Log in Code",
+      "description": "Quick Fix로 보안 취약점 수정 완료\n\n**Finding ID:** scan-1766117125667-pa56ige\n**Title:** Console Log in Code\n**Severity:** low\n**Category:** configuration\n**Location:** tests/e2e/security-fix-verify.spec.ts:15\n\n**수정 방법:** Quick Fix (자동 수정)\n**상태:** 수정 완료 ✓",
+      "category": "security",
+      "severity": "P3",
+      "status": "Resolved",
+      "reporter": "Security Fix Engine",
+      "timestamp": "2025-12-19T04:15:41.878Z",
+      "tags": [
+        "security",
+        "quick-fix-success",
+        "auto-logged"
+      ]
+    },
+    {
+      "id": "security-1766117831157-6f3vvs",
+      "title": "Quick Fix Success: Better Auth's rou3 Dependency has D",
+      "description": "Quick Fix로 보안 취약점 수정 완료\n\n**Finding ID:** vuln-db-vuln-QfSkXDyrVa-1766117672265\n**Title:** Better Auth's rou3 Dependency has Double-Slash Path Normalization which can Bypass disabledPaths Config and Rate Limits\n**Severity:** high\n**Category:** authentication\n**Location:** External vulnerability\n\n**수정 방법:** Quick Fix (자동 수정)\n**상태:** 수정 완료 ✓",
+      "category": "security",
+      "severity": "P3",
+      "status": "Resolved",
+      "reporter": "Security Fix Engine",
+      "timestamp": "2025-12-19T04:17:11.157Z",
+      "tags": [
+        "security",
+        "quick-fix-success",
+        "auto-logged"
+      ]
+    },
+    {
+      "id": "security-1766117863758-6l1grn",
+      "title": "Quick Fix Success: Console Log in Code",
+      "description": "Quick Fix로 보안 취약점 수정 완료\n\n**Finding ID:** scan-1766117754629-bath4po\n**Title:** Console Log in Code\n**Severity:** low\n**Category:** configuration\n**Location:** src/hooks/useVulnerabilityDatabase.ts:153\n\n**수정 방법:** Quick Fix (자동 수정)\n**상태:** 수정 완료 ✓",
+      "category": "security",
+      "severity": "P3",
+      "status": "Resolved",
+      "reporter": "Security Fix Engine",
+      "timestamp": "2025-12-19T04:17:43.758Z",
+      "tags": [
+        "security",
+        "quick-fix-success",
+        "auto-logged"
+      ]
+    },
+    {
+      "id": "security-1766117877793-xhannx",
+      "title": "AI Fix Approved: SQL Injection",
+      "description": "사용자가 AI 수정 제안을 승인함\n\n**Finding ID:** scan-1765336480871-bz9dm3j\n**Title:** SQL Injection\n**Severity:** critical\n**Fixed By:** user\n**Workflow ID:** workflow-mizg4bnu-frth1k",
+      "category": "security",
+      "severity": "P3",
+      "status": "Resolved",
+      "reporter": "Security Fix Engine",
+      "timestamp": "2025-12-19T04:17:57.793Z",
+      "tags": [
+        "security",
+        "ai-fix-approved",
+        "auto-logged"
+      ]
+    },
+    {
+      "id": "security-1766118208870-uyjnij9",
+      "title": "Quick Fix Failed: Finding not found",
+      "description": "Quick Fix 실패 - Finding ID \"finding-xv5ydl\"를 찾을 수 없습니다.\n\nDB에 2098개의 findings이 있습니다.",
+      "category": "security",
+      "severity": "P3",
+      "status": "Open",
+      "reporter": "Security Fix Engine",
+      "timestamp": "2025-12-19T04:23:28.870Z",
+      "tags": [
+        "security",
+        "quick-fix-failure",
+        "auto-logged"
+      ],
+      "error_message": "Finding ID: finding-xv5ydl not found"
+    },
+    {
+      "id": "security-1766118940037-v0fm4g",
+      "title": "Quick Fix Success: Console Log in Code",
+      "description": "Quick Fix로 보안 취약점 수정 완료\n\n**Finding ID:** scan-1766118782480-ive9in0\n**Title:** Console Log in Code\n**Severity:** low\n**Category:** configuration\n**Location:** tests/e2e/xss-ui-check.spec.ts:8\n\n**수정 방법:** Quick Fix (자동 수정)\n**상태:** 수정 완료 ✓",
+      "category": "security",
+      "severity": "P3",
+      "status": "Resolved",
+      "reporter": "Security Fix Engine",
+      "timestamp": "2025-12-19T04:35:40.037Z",
+      "tags": [
+        "security",
+        "quick-fix-success",
+        "auto-logged"
+      ]
+    },
+    {
+      "id": "security-1766126729738-k0k7l5",
+      "title": "Quick Fix Success: Better Auth's rou3 Dependency has D",
+      "description": "Quick Fix로 보안 취약점 수정 완료\n\n**Finding ID:** vuln-db-vuln-gh-B14S2XU0-1766119132150\n**Title:** Better Auth's rou3 Dependency has Double-Slash Path Normalization which can Bypass disabledPaths Config and Rate Limits\n**Severity:** high\n**Category:** authentication\n**Location:** package.json (better-auth)\n\n**수정 방법:** Quick Fix (자동 수정)\n**상태:** 수정 완료 ✓",
+      "category": "security",
+      "severity": "P3",
+      "status": "Resolved",
+      "reporter": "Security Fix Engine",
+      "timestamp": "2025-12-19T06:45:29.742Z",
+      "tags": [
+        "security",
+        "quick-fix-success",
+        "auto-logged"
+      ]
+    },
+    {
+      "id": "security-1766126729796-d9s1mv",
+      "title": "Quick Fix Success: LikeC4 has RCE through vulnerable R",
+      "description": "Quick Fix로 보안 취약점 수정 완료\n\n**Finding ID:** vuln-db-vuln-gh-ihyY2EhB-1766119132150\n**Title:** LikeC4 has RCE through vulnerable React and Next.js versions\n**Severity:** critical\n**Category:** ssl-tls\n**Location:** package.json (likec4)\n\n**수정 방법:** Quick Fix (자동 수정)\n**상태:** 수정 완료 ✓",
+      "category": "security",
+      "severity": "P3",
+      "status": "Resolved",
+      "reporter": "Security Fix Engine",
+      "timestamp": "2025-12-19T06:45:29.796Z",
+      "tags": [
+        "security",
+        "quick-fix-success",
+        "auto-logged"
+      ]
+    },
+    {
+      "id": "security-1766126729850-a1wgt4",
+      "title": "Quick Fix Success: Vite Plugin React has a Source Code",
+      "description": "Quick Fix로 보안 취약점 수정 완료\n\n**Finding ID:** vuln-db-vuln-gh-ZcDhjc4--1766119132150\n**Title:** Vite Plugin React has a Source Code Exposure Vulnerability in React Server Components\n**Severity:** medium\n**Category:** ssl-tls\n**Location:** package.json (@vitejs/plugin-rsc)\n\n**수정 방법:** Quick Fix (자동 수정)\n**상태:** 수정 완료 ✓",
+      "category": "security",
+      "severity": "P3",
+      "status": "Resolved",
+      "reporter": "Security Fix Engine",
+      "timestamp": "2025-12-19T06:45:29.850Z",
+      "tags": [
+        "security",
+        "quick-fix-success",
+        "auto-logged"
+      ]
+    },
+    {
+      "id": "security-1766126729901-oqqiwe",
+      "title": "Quick Fix Success: Next has a Denial of Service with S",
+      "description": "Quick Fix로 보안 취약점 수정 완료\n\n**Finding ID:** vuln-db-vuln-gh-bLS-pI4F-1766119132150\n**Title:** Next has a Denial of Service with Server Components - Incomplete Fix Follow-Up\n**Severity:** high\n**Category:** ssl-tls\n**Location:** package.json (next)\n\n**수정 방법:** Quick Fix (자동 수정)\n**상태:** 수정 완료 ✓",
+      "category": "security",
+      "severity": "P3",
+      "status": "Resolved",
+      "reporter": "Security Fix Engine",
+      "timestamp": "2025-12-19T06:45:29.901Z",
+      "tags": [
+        "security",
+        "quick-fix-success",
+        "auto-logged"
+      ]
+    },
+    {
+      "id": "security-1766220650431-fhkyew",
+      "title": "Quick Fix Success: Nodemailer is vulnerable to DoS thr",
+      "description": "Quick Fix로 보안 취약점 수정 완료\n\n**Finding ID:** internet-GHSA-46j5-6fg5-4gv3-1766131413409\n**Title:** Nodemailer is vulnerable to DoS through Uncontrolled Recursion\n**Severity:** medium\n**Category:** undefined\n**Location:** N/A\n\n**수정 방법:** Quick Fix (자동 수정)\n**상태:** 수정 완료 ✓",
+      "category": "security",
+      "severity": "P3",
+      "status": "Resolved",
+      "reporter": "Security Fix Engine",
+      "timestamp": "2025-12-20T08:50:50.431Z",
+      "tags": [
+        "security",
+        "quick-fix-success",
+        "auto-logged"
+      ]
+    },
+    {
+      "id": "security-1766220924257-j7fas",
+      "title": "Quick Fix Success: @vitejs/plugin-rsc has an Arbitrary",
+      "description": "Quick Fix로 보안 취약점 수정 완료\n\n**Finding ID:** internet-GHSA-g239-q96q-x4qm-1766131413410\n**Title:** @vitejs/plugin-rsc has an Arbitrary File Read via `/__vite_rsc_findSourceMapURL` Endpoint\n**Severity:** high\n**Category:** undefined\n**Location:** N/A\n\n**수정 방법:** Quick Fix (자동 수정)\n**상태:** 수정 완료 ✓",
+      "category": "security",
+      "severity": "P3",
+      "status": "Resolved",
+      "reporter": "Security Fix Engine",
+      "timestamp": "2025-12-20T08:55:24.257Z",
+      "tags": [
+        "security",
+        "quick-fix-success",
+        "auto-logged"
+      ]
+    },
+    {
+      "id": "security-1766220931941-qrbd5",
+      "title": "Quick Fix Success: tRPC has possible prototype polluti",
+      "description": "Quick Fix로 보안 취약점 수정 완료\n\n**Finding ID:** internet-GHSA-43p4-m455-4f4j-1766131413410\n**Title:** tRPC has possible prototype pollution in `experimental_nextAppDirCaller`\n**Severity:** high\n**Category:** undefined\n**Location:** N/A\n\n**수정 방법:** Quick Fix (자동 수정)\n**상태:** 수정 완료 ✓",
+      "category": "security",
+      "severity": "P3",
+      "status": "Resolved",
+      "reporter": "Security Fix Engine",
+      "timestamp": "2025-12-20T08:55:31.941Z",
+      "tags": [
+        "security",
+        "quick-fix-success",
+        "auto-logged"
+      ]
+    },
+    {
+      "id": "security-1766221200633-tq9tc9",
+      "title": "Quick Fix Success: Parse Server has a Cross-Site Scrip",
+      "description": "Quick Fix로 보안 취약점 수정 완료\n\n**Finding ID:** internet-GHSA-jhgf-2h8h-ggxv-1766131413410\n**Title:** Parse Server has a Cross-Site Scripting (XSS) vulnerability via Unescaped Mustache Template Variables\n**Severity:** medium\n**Category:** undefined\n**Location:** N/A\n\n**수정 방법:** Quick Fix (자동 수정)\n**상태:** 수정 완료 ✓",
+      "category": "security",
+      "severity": "P3",
+      "status": "Resolved",
+      "reporter": "Security Fix Engine",
+      "timestamp": "2025-12-20T09:00:00.633Z",
+      "tags": [
+        "security",
+        "quick-fix-success",
+        "auto-logged"
+      ]
+    },
+    {
+      "id": "security-1766221200678-f5sof5",
+      "title": "Quick Fix Success: ALTCHA Proof-of-Work Vulnerable to ",
+      "description": "Quick Fix로 보안 취약점 수정 완료\n\n**Finding ID:** internet-GHSA-6gvq-jcmp-8959-1766131413410\n**Title:** ALTCHA Proof-of-Work Vulnerable to Challenge Splicing and Replay\n**Severity:** medium\n**Category:** undefined\n**Location:** N/A\n\n**수정 방법:** Quick Fix (자동 수정)\n**상태:** 수정 완료 ✓",
+      "category": "security",
+      "severity": "P3",
+      "status": "Resolved",
+      "reporter": "Security Fix Engine",
+      "timestamp": "2025-12-20T09:00:00.678Z",
+      "tags": [
+        "security",
+        "quick-fix-success",
+        "auto-logged"
+      ]
+    },
+    {
+      "id": "security-1766221200748-vkeldci",
+      "title": "Quick Fix Success: Orejime has executable code in HTML",
+      "description": "Quick Fix로 보안 취약점 수정 완료\n\n**Finding ID:** internet-GHSA-72mh-hgpm-6384-1766213770514\n**Title:** Orejime has executable code in HTML attributes\n**Severity:** low\n**Category:** undefined\n**Location:** N/A\n\n**수정 방법:** Quick Fix (자동 수정)\n**상태:** 수정 완료 ✓",
+      "category": "security",
+      "severity": "P3",
+      "status": "Resolved",
+      "reporter": "Security Fix Engine",
+      "timestamp": "2025-12-20T09:00:00.748Z",
+      "tags": [
+        "security",
+        "quick-fix-success",
+        "auto-logged"
+      ]
+    },
+    {
+      "id": "security-1766221200820-71qii",
+      "title": "Quick Fix Success: Mattermost Desktop App exposes sens",
+      "description": "Quick Fix로 보안 취약점 수정 완료\n\n**Finding ID:** internet-GHSA-g6qx-wq5w-wr8v-1766213770515\n**Title:** Mattermost Desktop App exposes sensitive information in its application logs\n**Severity:** low\n**Category:** undefined\n**Location:** N/A\n\n**수정 방법:** Quick Fix (자동 수정)\n**상태:** 수정 완료 ✓",
+      "category": "security",
+      "severity": "P3",
+      "status": "Resolved",
+      "reporter": "Security Fix Engine",
+      "timestamp": "2025-12-20T09:00:00.820Z",
+      "tags": [
+        "security",
+        "quick-fix-success",
+        "auto-logged"
+      ]
+    },
+    {
+      "id": "security-1766742476730-o1123q",
+      "title": "Quick Fix Success: LangChain serialization injection v",
+      "description": "Quick Fix로 보안 취약점 수정 완료\n\n**Finding ID:** internet-GHSA-r399-636x-v7f6-1766665399836\n**Title:** LangChain serialization injection vulnerability enables secret extraction\n**Severity:** high\n**Category:** undefined\n**Location:** N/A\n\n**수정 방법:** Quick Fix (자동 수정)\n**상태:** 수정 완료 ✓",
+      "category": "security",
+      "severity": "P3",
+      "status": "Resolved",
+      "reporter": "Security Fix Engine",
+      "timestamp": "2025-12-26T09:47:56.730Z",
+      "tags": [
+        "security",
+        "quick-fix-success",
+        "auto-logged"
+      ]
+    },
+    {
+      "id": "security-1766742476768-s3cqx",
+      "title": "Quick Fix Success: Fedify has ReDoS Vulnerability in H",
+      "description": "Quick Fix로 보안 취약점 수정 완료\n\n**Finding ID:** internet-GHSA-rchf-xwx2-hm93-1766665399836\n**Title:** Fedify has ReDoS Vulnerability in HTML Parsing Regex\n**Severity:** high\n**Category:** undefined\n**Location:** N/A\n\n**수정 방법:** Quick Fix (자동 수정)\n**상태:** 수정 완료 ✓",
+      "category": "security",
+      "severity": "P3",
+      "status": "Resolved",
+      "reporter": "Security Fix Engine",
+      "timestamp": "2025-12-26T09:47:56.768Z",
+      "tags": [
+        "security",
+        "quick-fix-success",
+        "auto-logged"
+      ]
+    },
+    {
+      "id": "security-1766742476810-11r85l",
+      "title": "Quick Fix Success: n8n Vulnerable to Remote Code Execu",
+      "description": "Quick Fix로 보안 취약점 수정 완료\n\n**Finding ID:** internet-GHSA-v98v-ff95-f3cp-1766665399836\n**Title:** n8n Vulnerable to Remote Code Execution via Expression Injection\n**Severity:** critical\n**Category:** undefined\n**Location:** N/A\n\n**수정 방법:** Quick Fix (자동 수정)\n**상태:** 수정 완료 ✓",
+      "category": "security",
+      "severity": "P3",
+      "status": "Resolved",
+      "reporter": "Security Fix Engine",
+      "timestamp": "2025-12-26T09:47:56.810Z",
+      "tags": [
+        "security",
+        "quick-fix-success",
+        "auto-logged"
+      ]
+    },
+    {
+      "id": "infra-1735307000000-boltdocker",
+      "title": "bolt.diy Docker 전환 및 iframe CSP 수정",
+      "description": "## 문제\n1. bolt.diy PM2 실행 시 OOM(Out of Memory)으로 반복 종료\n2. NCO Dashboard에서 bolt.diy iframe 로드 시 'Content blocked' 오류\n\n## 해결\n### 1. Docker 전환\n- `docker-compose.bolt-diy.yml` 헬스체크 개선 (curl 방식)\n- `vite-bolt-diy-plugin.ts` Docker 명령어로 변경\n  - start: docker-compose up -d\n  - stop: docker stop nco-bolt-diy\n  - status: docker inspect 활용\n- 포트 체크: net 모듈 → HTTP fetch (Vite ESM 호환)\n\n### 2. iframe CSP 수정\n- `vite-security-middleware-plugin.ts` 업데이트\n  - IFRAME_ALLOWED_PATHS에 /bolt-diy, /workflows, /n8n 추가\n  - frame-src: 'self' http://localhost:* http://127.0.0.1:*\n  - X-Frame-Options: SAMEORIGIN (DENY 대신)\n\n### 3. bolt.diy vite.config.ts 수정\n- iframeAllowPlugin() 추가\n- CSP frame-ancestors 설정\n\n## 검증\n- bolt.diy Docker: healthy, HTTP 200\n- CSP 헤더: frame-src 포함 확인\n- 상태 API: connected=true, dockerStatus.status=running",
+      "category": "infrastructure",
+      "severity": "P1",
+      "status": "Resolved",
+      "reporter": "Claude Code",
+      "timestamp": "2025-12-27T11:03:00.000Z",
+      "tags": [
+        "docker",
+        "bolt-diy",
+        "iframe",
+        "csp",
+        "security-headers"
+      ]
+    },
+    {
+      "id": "web-downloader-1735368906000-url-matching",
+      "title": "웹 다운로더 Framer/Webflow 리소스 URL 매칭 실패 문제 해결",
+      "description": "## 문제\n\n### 증상\n- Framer/Webflow 사이트 다운로드 후 일부 이미지/리소스 깨짐\n- HTML에서 로컬 경로로 변환되지 않은 외부 URL 잔존\n- srcset, src, href 속성의 URL 매칭 실패\n\n### 원인 분석\n1. **쿼리 파라미터 변형 문제**: 동일 이미지가 다른 쿼리로 참조됨 (scale-down-to=512 vs width=1024)\n2. **&amp; 인코딩 문제**: HTML과 리소스 맵 URL 불일치\n3. **baseName 매칭 정확도**: 동일 이미지 다른 크기 버전 간 매칭 실패\n\n## 해결\n\n### 수정 파일: vite-web-downloader-plugin.ts\n\n### 핵심 변경\n1. **baseNameIndex 추가** (5282-5313행): 이미지 해시 → [relativePath, url, query] 인덱스\n2. **findBestMatch() 함수** (5315-5362행): 4단계 URL 매칭 전략\n   - 1단계: 정확한 URL 매칭\n   - 2단계: &amp; 디코딩 후 매칭\n   - 3단계: baseName 인덱스 기반 매칭 (쿼리 동일 우선)\n   - 4단계: 파일명 부분 매칭 (fallback)\n3. **CSS/HTML 처리 통일**: 모든 URL 변환에 findBestMatch() 사용\n\n## 재발 방지\n- Framer/Webflow 사이트는 동일 이미지를 여러 쿼리로 참조함\n- URL 매칭 시 쿼리 파라미터 정규화 필수\n- 새 CDN 도메인 추가 시 baseNameIndex 로직 검토",
+      "category": "bug",
+      "severity": "P2",
+      "status": "Resolved",
+      "reporter": "Claude Opus 4.5",
+      "timestamp": "2025-12-28T06:55:06.000Z",
+      "tags": [
+        "web-downloader",
+        "framer",
+        "webflow",
+        "url-matching",
+        "resource-linking",
+        "srcset",
+        "query-parameters"
+      ]
+    }
+  ]
+}

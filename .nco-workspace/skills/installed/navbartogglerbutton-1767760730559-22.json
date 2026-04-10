@@ -1,0 +1,14 @@
+{
+  "id": "navbartogglerbutton-1767760730559-22",
+  "name": "NavbarTogglerButton",
+  "type": "component",
+  "category": "UI Component",
+  "html": "<div class=\"navbar_toggler-button w-nav-button\" style=\"-webkit-user-select: text;\" aria-label=\"menu\" role=\"button\" tabindex=\"0\" aria-controls=\"w-nav-overlay-0\" aria-haspopup=\"menu\" aria-expanded=\"false\"><div class=\"navbar_toggle_icon\"><div class=\"navbar_toggler-bar_top\"></div><div class=\"navbar_toggler-bar-middle\"><div class=\"navbar_toggler-bar-middle_inner\"></div></div><div class=\"navbar_toggler-bar-bottom\"></div></div></div>",
+  "css": "div.navbar_toggler-button.w-nav-button { -webkit-user-select: text; }",
+  "source": "https://oxbridge-template.webflow.io",
+  "sourceFile": "about-v1/index.html",
+  "taskId": "dl-1767760355011-0kunbb2",
+  "reusabilityScore": 95,
+  "extractedAt": "2026-01-07T04:38:50.559Z",
+  "version": "1.0.0"
+}

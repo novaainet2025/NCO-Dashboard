@@ -1,0 +1,1043 @@
+
+> nco-dashboard@2.0.0 lint
+> eslint .
+
+(node:86577) ESLintIgnoreWarning: The ".eslintignore" file is no longer supported. Switch to using the "ignores" property in "eslint.config.js": https://eslint.org/docs/latest/use/configure/migration-guide#ignoring-files
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+/mnt/d/NCO-Dashboard/.nco-workspace/docs/reports/nco-input-sanitizer.ts
+  145:12  warning  'error' is defined but never used. Allowed unused caught errors must match /^_/u  @typescript-eslint/no-unused-vars
+  284:39  warning  Unexpected any. Specify a different type                                          @typescript-eslint/no-explicit-any
+
+/mnt/d/NCO-Dashboard/scripts/analyze-bundle.ts
+  53:12  warning  'error' is defined but never used. Allowed unused caught errors must match /^_/u       @typescript-eslint/no-unused-vars
+  91:9   warning  'assetsPath' is assigned a value but never used. Allowed unused vars must match /^_/u  @typescript-eslint/no-unused-vars
+
+/mnt/d/NCO-Dashboard/src/App.tsx
+   44:107  warning  Unexpected any. Specify a different type                                                                              @typescript-eslint/no-explicit-any
+   47:111  warning  Unexpected any. Specify a different type                                                                              @typescript-eslint/no-explicit-any
+   48:135  warning  Unexpected any. Specify a different type                                                                              @typescript-eslint/no-explicit-any
+   49:111  warning  Unexpected any. Specify a different type                                                                              @typescript-eslint/no-explicit-any
+   50:125  warning  Unexpected any. Specify a different type                                                                              @typescript-eslint/no-explicit-any
+   51:135  warning  Unexpected any. Specify a different type                                                                              @typescript-eslint/no-explicit-any
+   52:141  warning  Unexpected any. Specify a different type                                                                              @typescript-eslint/no-explicit-any
+   55:107  warning  Unexpected any. Specify a different type                                                                              @typescript-eslint/no-explicit-any
+   56:119  warning  Unexpected any. Specify a different type                                                                              @typescript-eslint/no-explicit-any
+   57:113  warning  Unexpected any. Specify a different type                                                                              @typescript-eslint/no-explicit-any
+  113:10   warning  'refreshTrigger' is assigned a value but never used. Allowed unused elements of array destructuring must match /^_/u  @typescript-eslint/no-unused-vars
+  124:11   warning  'searchParams' is assigned a value but never used. Allowed unused vars must match /^_/u                               @typescript-eslint/no-unused-vars
+
+/mnt/d/NCO-Dashboard/src/components/AIAssistantChat.tsx
+   30:8   warning  'CompressionResult' is defined but never used. Allowed unused vars must match /^_/u                                                                                                                                                                                                       @typescript-eslint/no-unused-vars
+   91:20  warning  'isConnected' is assigned a value but never used. Allowed unused vars must match /^_/u                                                                                                                                                                                                    @typescript-eslint/no-unused-vars
+   94:41  warning  'availableProviders' is assigned a value but never used. Allowed unused vars must match /^_/u                                                                                                                                                                                             @typescript-eslint/no-unused-vars
+  182:6   warning  React Hook useEffect has missing dependencies: 'currentSession', 'currentSessionId', 'selectedAI', and 'sessions'. Either include them or remove the dependency array. You can also do a functional update 'setSessions(s => ...)' if you only need 'sessions' in the 'setSessions' call  react-hooks/exhaustive-deps
+  189:6   warning  React Hook useEffect has missing dependencies: 'createNewSession' and 'sessions.length'. Either include them or remove the dependency array                                                                                                                                               react-hooks/exhaustive-deps
+  722:11  warning  'workspace' is assigned a value but never used. Allowed unused vars must match /^_/u                                                                                                                                                                                                      @typescript-eslint/no-unused-vars
+  802:9   warning  'simulateTaskProgress' is assigned a value but never used. Allowed unused vars must match /^_/u                                                                                                                                                                                           @typescript-eslint/no-unused-vars
+  802:52  warning  'taskId' is defined but never used. Allowed unused args must match /^_/u                                                                                                                                                                                                                  @typescript-eslint/no-unused-vars
+  967:9   warning  'isSelectedAIOnline' is assigned a value but never used. Allowed unused vars must match /^_/u                                                                                                                                                                                             @typescript-eslint/no-unused-vars
+
+/mnt/d/NCO-Dashboard/src/components/CopyableAlert.tsx
+  18:13  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+/mnt/d/NCO-Dashboard/src/components/DebugPanel.tsx
+  102:9  warning  'handleDownloadScreenshot' is assigned a value but never used. Allowed unused vars must match /^_/u  @typescript-eslint/no-unused-vars
+
+/mnt/d/NCO-Dashboard/src/components/DiffViewer.tsx
+   22:28  warning  Unexpected any. Specify a different type                                                                             @typescript-eslint/no-explicit-any
+   36:6   warning  React Hook useEffect has a missing dependency: 'fetchFileChanges'. Either include it or remove the dependency array  react-hooks/exhaustive-deps
+   43:6   warning  React Hook useEffect has a missing dependency: 'fetchFileDiff'. Either include it or remove the dependency array     react-hooks/exhaustive-deps
+  205:9   warning  'getChangeColor' is assigned a value but never used. Allowed unused vars must match /^_/u                            @typescript-eslint/no-unused-vars
+
+/mnt/d/NCO-Dashboard/src/components/ErrorBoundary.tsx
+  66:53  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  68:20  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+/mnt/d/NCO-Dashboard/src/components/IntegratedTerminal.tsx
+  34:21  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  35:25  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  36:19  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+/mnt/d/NCO-Dashboard/src/components/NCOIntegratedChat.tsx
+  39:5   warning  'response' is assigned a value but never used. Allowed unused vars must match /^_/u  @typescript-eslint/no-unused-vars
+  52:39  warning  Unexpected any. Specify a different type                                             @typescript-eslint/no-explicit-any
+
+/mnt/d/NCO-Dashboard/src/components/OutputPanel.tsx
+   26:3   warning  'X' is defined but never used. Allowed unused vars must match /^_/u                                         @typescript-eslint/no-unused-vars
+   30:3   warning  'Maximize2' is defined but never used. Allowed unused vars must match /^_/u                                 @typescript-eslint/no-unused-vars
+   31:3   warning  'Minimize2' is defined but never used. Allowed unused vars must match /^_/u                                 @typescript-eslint/no-unused-vars
+   32:3   warning  'Settings' is defined but never used. Allowed unused vars must match /^_/u                                  @typescript-eslint/no-unused-vars
+   35:34  warning  'ListImperativeAPI' is defined but never used. Allowed unused vars must match /^_/u                         @typescript-eslint/no-unused-vars
+   45:29  warning  Unexpected any. Specify a different type                                                                    @typescript-eslint/no-explicit-any
+  260:6   warning  React Hook useEffect has a missing dependency: 'listRef'. Either include it or remove the dependency array  react-hooks/exhaustive-deps
+  274:13  warning  'rect' is assigned a value but never used. Allowed unused vars must match /^_/u                             @typescript-eslint/no-unused-vars
+
+/mnt/d/NCO-Dashboard/src/components/TaskDetailModal.tsx
+  2:35  warning  'Trash2' is defined but never used. Allowed unused vars must match /^_/u  @typescript-eslint/no-unused-vars
+
+/mnt/d/NCO-Dashboard/src/components/TerminalView.tsx
+   99:18  warning  'e' is defined but never used. Allowed unused caught errors must match /^_/u                                            @typescript-eslint/no-unused-vars
+  161:6   warning  React Hook useCallback has a missing dependency: 'findAndModifyPane'. Either include it or remove the dependency array  react-hooks/exhaustive-deps
+  180:6   warning  React Hook useCallback has a missing dependency: 'findAndModifyPane'. Either include it or remove the dependency array  react-hooks/exhaustive-deps
+
+/mnt/d/NCO-Dashboard/src/components/audit/AuditLogViewer.tsx
+  122:6  warning  React Hook useEffect has a missing dependency: 'loadLogs'. Either include it or remove the dependency array  react-hooks/exhaustive-deps
+  130:6  warning  React Hook useEffect has a missing dependency: 'loadLogs'. Either include it or remove the dependency array  react-hooks/exhaustive-deps
+  133:9  warning  'uniqueUsers' is assigned a value but never used. Allowed unused vars must match /^_/u                       @typescript-eslint/no-unused-vars
+
+/mnt/d/NCO-Dashboard/src/components/chat/ChatSessionList.tsx
+  17:28  warning  Unexpected any. Specify a different type                                                                         @typescript-eslint/no-explicit-any
+  57:6   warning  React Hook useEffect has a missing dependency: 'loadSessions'. Either include it or remove the dependency array  react-hooks/exhaustive-deps
+
+/mnt/d/NCO-Dashboard/src/components/chat/ChatSidebar.tsx
+  278:6   warning  React Hook useCallback has a missing dependency: 'defaultWorkspaces'. Either include it or remove the dependency array  react-hooks/exhaustive-deps
+  589:6   warning  React Hook useEffect has a missing dependency: 'loadAIs'. Either include it or remove the dependency array              react-hooks/exhaustive-deps
+  983:82  warning  Unexpected any. Specify a different type                                                                                @typescript-eslint/no-explicit-any
+
+/mnt/d/NCO-Dashboard/src/components/chat/ChatSidebarV2.tsx
+    9:15  warning  'ChatMessage' is defined but never used. Allowed unused vars must match /^_/u                               @typescript-eslint/no-unused-vars
+  224:6   warning  React Hook useEffect has a missing dependency: 'loadAIs'. Either include it or remove the dependency array  react-hooks/exhaustive-deps
+
+/mnt/d/NCO-Dashboard/src/components/chat/CommandAutocomplete.tsx
+    7:19  warning  'HelpCircle' is defined but never used. Allowed unused vars must match /^_/u   @typescript-eslint/no-unused-vars
+   24:64  warning  'workspaceId' is defined but never used. Allowed unused args must match /^_/u  @typescript-eslint/no-unused-vars
+  128:51  warning  'index' is defined but never used. Allowed unused args must match /^_/u        @typescript-eslint/no-unused-vars
+
+/mnt/d/NCO-Dashboard/src/components/chat/ContextMeter.tsx
+  15:15  warning  'TokenCountResult' is defined but never used. Allowed unused vars must match /^_/u  @typescript-eslint/no-unused-vars
+
+/mnt/d/NCO-Dashboard/src/components/chat/MessageList.tsx
+   34:9   warning  'scrollToBottom' is assigned a value but never used. Allowed unused vars must match /^_/u  @typescript-eslint/no-unused-vars
+  114:11  warning  'currentText' is assigned a value but never used. Allowed unused vars must match /^_/u     @typescript-eslint/no-unused-vars
+  275:38  warning  'messageId' is defined but never used. Allowed unused args must match /^_/u                @typescript-eslint/no-unused-vars
+
+/mnt/d/NCO-Dashboard/src/components/chat/SymbolAutocomplete.tsx
+    9:10  warning  'getSupportedSymbols' is defined but never used. Allowed unused vars must match /^_/u                                                                                                                                                               @typescript-eslint/no-unused-vars
+   41:10  warning  'currentSymbol' is assigned a value but never used. Allowed unused elements of array destructuring must match /^_/u                                                                                                                                 @typescript-eslint/no-unused-vars
+  201:6   warning  React Hook useEffect has missing dependencies: 'handleSelect' and 'onClose'. Either include them or remove the dependency array. If 'onClose' changes too often, find the parent component that defines it and wrap that definition in useCallback  react-hooks/exhaustive-deps
+
+/mnt/d/NCO-Dashboard/src/components/chat/modes/ConsensusChat.tsx
+   71:6   warning  React Hook useEffect has a missing dependency: 'runningAIs'. Either include it or remove the dependency array  react-hooks/exhaustive-deps
+  122:41  warning  Unexpected any. Specify a different type                                                                       @typescript-eslint/no-explicit-any
+  164:43  warning  Unexpected any. Specify a different type                                                                       @typescript-eslint/no-explicit-any
+
+/mnt/d/NCO-Dashboard/src/components/chat/modes/DelegationChat.tsx
+    8:46  warning  'useCallback' is defined but never used. Allowed unused vars must match /^_/u               @typescript-eslint/no-unused-vars
+    9:10  warning  'Send' is defined but never used. Allowed unused vars must match /^_/u                      @typescript-eslint/no-unused-vars
+   31:7   warning  'AI_CAPABILITIES' is assigned a value but never used. Allowed unused vars must match /^_/u  @typescript-eslint/no-unused-vars
+  197:39  warning  Unexpected any. Specify a different type                                                    @typescript-eslint/no-explicit-any
+
+/mnt/d/NCO-Dashboard/src/components/chat/modes/DiscussionChat.tsx
+    9:10  warning  'Send' is defined but never used. Allowed unused vars must match /^_/u                                         @typescript-eslint/no-unused-vars
+   76:6   warning  React Hook useEffect has a missing dependency: 'runningAIs'. Either include it or remove the dependency array  react-hooks/exhaustive-deps
+  166:45  warning  Unexpected any. Specify a different type                                                                       @typescript-eslint/no-explicit-any
+
+/mnt/d/NCO-Dashboard/src/components/chat/modes/IndividualChat.tsx
+   8:46  warning  'useCallback' is defined but never used. Allowed unused vars must match /^_/u                                               @typescript-eslint/no-unused-vars
+  59:39  warning  Unexpected any. Specify a different type                                                                                    @typescript-eslint/no-explicit-any
+  92:6   warning  React Hook useEffect has a missing dependency: 'availableForChat.length'. Either include it or remove the dependency array  react-hooks/exhaustive-deps
+  99:6   warning  React Hook useEffect has a missing dependency: 'availableForChat.length'. Either include it or remove the dependency array  react-hooks/exhaustive-deps
+
+/mnt/d/NCO-Dashboard/src/components/chat/modes/ParallelChat.tsx
+   12:27  warning  'TaskResult' is defined but never used. Allowed unused vars must match /^_/u                                   @typescript-eslint/no-unused-vars
+   15:10  warning  'getRateLimitManager' is defined but never used. Allowed unused vars must match /^_/u                          @typescript-eslint/no-unused-vars
+   16:29  warning  'RateLimitAIProvider' is defined but never used. Allowed unused vars must match /^_/u                          @typescript-eslint/no-unused-vars
+   89:6   warning  React Hook useEffect has a missing dependency: 'runningAIs'. Either include it or remove the dependency array  react-hooks/exhaustive-deps
+  167:45  warning  Unexpected any. Specify a different type                                                                       @typescript-eslint/no-explicit-any
+  234:16  warning  Unexpected any. Specify a different type                                                                       @typescript-eslint/no-explicit-any
+  343:41  warning  Unexpected any. Specify a different type                                                                       @typescript-eslint/no-explicit-any
+  347:41  warning  Unexpected any. Specify a different type                                                                       @typescript-eslint/no-explicit-any
+  397:18  warning  Unexpected any. Specify a different type                                                                       @typescript-eslint/no-explicit-any
+
+/mnt/d/NCO-Dashboard/src/components/chat/shared/VotingPanel.tsx
+  33:3  warning  'onVote' is defined but never used. Allowed unused args must match /^_/u  @typescript-eslint/no-unused-vars
+
+/mnt/d/NCO-Dashboard/src/components/collaboration/AIMessagePanel.tsx
+  42:6  warning  React Hook useEffect has a missing dependency: 'fetchMessages'. Either include it or remove the dependency array  react-hooks/exhaustive-deps
+
+/mnt/d/NCO-Dashboard/src/components/collaboration/CollaborationSessionList.tsx
+  36:6  warning  React Hook useEffect has a missing dependency: 'fetchSessions'. Either include it or remove the dependency array  react-hooks/exhaustive-deps
+
+/mnt/d/NCO-Dashboard/src/components/collaboration/CollaborationTimeline.tsx
+  30:6  warning  React Hook useEffect has a missing dependency: 'fetchSession'. Either include it or remove the dependency array  react-hooks/exhaustive-deps
+
+/mnt/d/NCO-Dashboard/src/components/collaboration/RealtimeStatusOverview.tsx
+  37:6  warning  React Hook useEffect has a missing dependency: 'fetchStatus'. Either include it or remove the dependency array  react-hooks/exhaustive-deps
+
+/mnt/d/NCO-Dashboard/src/components/collaboration/TaskDelegationPanel.tsx
+   45:6   warning  React Hook useEffect has a missing dependency: 'fetchDelegations'. Either include it or remove the dependency array  react-hooks/exhaustive-deps
+  331:40  warning  Unexpected any. Specify a different type                                                                             @typescript-eslint/no-explicit-any
+  335:45  warning  Unexpected any. Specify a different type                                                                             @typescript-eslint/no-explicit-any
+  336:62  warning  Unexpected any. Specify a different type                                                                             @typescript-eslint/no-explicit-any
+  336:95  warning  Unexpected any. Specify a different type                                                                             @typescript-eslint/no-explicit-any
+
+/mnt/d/NCO-Dashboard/src/components/collaboration/UnsolvedTasksPanel.tsx
+   44:6   warning  React Hook useEffect has a missing dependency: 'fetchUnsolvedTasks'. Either include it or remove the dependency array  react-hooks/exhaustive-deps
+  222:31  warning  Unexpected any. Specify a different type                                                                               @typescript-eslint/no-explicit-any
+  226:51  warning  Unexpected any. Specify a different type                                                                               @typescript-eslint/no-explicit-any
+  226:78  warning  Unexpected any. Specify a different type                                                                               @typescript-eslint/no-explicit-any
+
+/mnt/d/NCO-Dashboard/src/components/common/CommandPalette.tsx
+   74:6  warning  React Hook useEffect has a missing dependency: 'filteredCommands'. Either include it or remove the dependency array                                                                                                          react-hooks/exhaustive-deps
+  168:9  warning  The 'allCommands' array makes the dependencies of useMemo Hook (at line 179) change on every render. Move it inside the useMemo callback. Alternatively, wrap the initialization of 'allCommands' in its own useMemo() Hook  react-hooks/exhaustive-deps
+
+/mnt/d/NCO-Dashboard/src/components/composer/ComposerInput.tsx
+  18:10  warning  'mentions' is assigned a value but never used. Allowed unused elements of array destructuring must match /^_/u  @typescript-eslint/no-unused-vars
+
+/mnt/d/NCO-Dashboard/src/components/composer/ComposerPanel.tsx
+  28:10  warning  'prompt' is assigned a value but never used. Allowed unused elements of array destructuring must match /^_/u  @typescript-eslint/no-unused-vars
+
+/mnt/d/NCO-Dashboard/src/components/composer/api-interface.ts
+  251:5  warning  'mentions' is assigned a value but never used. Allowed unused args must match /^_/u  @typescript-eslint/no-unused-vars
+
+/mnt/d/NCO-Dashboard/src/components/dashboard/DaemonStatusPanel.tsx
+   30:31  warning  'isAvailable' is assigned a value but never used. Allowed unused vars must match /^_/u                                   @typescript-eslint/no-unused-vars
+   38:32  warning  Unexpected any. Specify a different type                                                                                 @typescript-eslint/no-explicit-any
+   39:35  warning  Unexpected any. Specify a different type                                                                                 @typescript-eslint/no-explicit-any
+   40:40  warning  Unexpected any. Specify a different type                                                                                 @typescript-eslint/no-explicit-any
+   50:44  warning  Unexpected any. Specify a different type                                                                                 @typescript-eslint/no-explicit-any
+   51:46  warning  Unexpected any. Specify a different type                                                                                 @typescript-eslint/no-explicit-any
+   52:45  warning  Unexpected any. Specify a different type                                                                                 @typescript-eslint/no-explicit-any
+   93:52  warning  Unexpected any. Specify a different type                                                                                 @typescript-eslint/no-explicit-any
+  136:45  warning  Unexpected any. Specify a different type                                                                                 @typescript-eslint/no-explicit-any
+  174:6   warning  React Hook useEffect has a missing dependency: 'handleRateLimitCheck'. Either include it or remove the dependency array  react-hooks/exhaustive-deps
+  309:37  warning  Unexpected any. Specify a different type                                                                                 @typescript-eslint/no-explicit-any
+  364:24  warning  Unexpected any. Specify a different type                                                                                 @typescript-eslint/no-explicit-any
+  382:24  warning  Unexpected any. Specify a different type                                                                                 @typescript-eslint/no-explicit-any
+  399:20  warning  Unexpected any. Specify a different type                                                                                 @typescript-eslint/no-explicit-any
+  636:47  warning  Unexpected any. Specify a different type                                                                                 @typescript-eslint/no-explicit-any
+  737:35  warning  Unexpected any. Specify a different type                                                                                 @typescript-eslint/no-explicit-any
+  737:62  warning  Unexpected any. Specify a different type                                                                                 @typescript-eslint/no-explicit-any
+  741:42  warning  Unexpected any. Specify a different type                                                                                 @typescript-eslint/no-explicit-any
+  741:74  warning  Unexpected any. Specify a different type                                                                                 @typescript-eslint/no-explicit-any
+  742:41  warning  Unexpected any. Specify a different type                                                                                 @typescript-eslint/no-explicit-any
+  773:35  warning  Unexpected any. Specify a different type                                                                                 @typescript-eslint/no-explicit-any
+  774:53  warning  Unexpected any. Specify a different type                                                                                 @typescript-eslint/no-explicit-any
+  790:43  warning  Unexpected any. Specify a different type                                                                                 @typescript-eslint/no-explicit-any
+  796:35  warning  Unexpected any. Specify a different type                                                                                 @typescript-eslint/no-explicit-any
+  796:70  warning  Unexpected any. Specify a different type                                                                                 @typescript-eslint/no-explicit-any
+  800:58  warning  Unexpected any. Specify a different type                                                                                 @typescript-eslint/no-explicit-any
+
+/mnt/d/NCO-Dashboard/src/components/dashboard/PerformanceCharts.tsx
+   23:52  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+   31:28  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  132:29  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  135:17  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  135:25  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  137:19  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  179:30  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  221:53  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  226:42  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  278:55  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  283:44  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+/mnt/d/NCO-Dashboard/src/components/dashboard/StatsCards.tsx
+  2:63  warning  'Trash2' is defined but never used. Allowed unused vars must match /^_/u  @typescript-eslint/no-unused-vars
+  2:71  warning  'Eye' is defined but never used. Allowed unused vars must match /^_/u     @typescript-eslint/no-unused-vars
+
+/mnt/d/NCO-Dashboard/src/components/dashboard/TaskDetailModal.tsx
+  154:28  warning  'e' is defined but never used. Allowed unused caught errors must match /^_/u  @typescript-eslint/no-unused-vars
+  169:30  warning  'e' is defined but never used. Allowed unused caught errors must match /^_/u  @typescript-eslint/no-unused-vars
+
+/mnt/d/NCO-Dashboard/src/components/dashboard/TaskDetailsModal.tsx
+   37:14  warning  'error' is defined but never used. Allowed unused caught errors must match /^_/u  @typescript-eslint/no-unused-vars
+  185:60  warning  Unexpected any. Specify a different type                                          @typescript-eslint/no-explicit-any
+  193:90  warning  Unexpected any. Specify a different type                                          @typescript-eslint/no-explicit-any
+
+/mnt/d/NCO-Dashboard/src/components/dashboard/TaskList.tsx
+   71:20  warning  'dateError' is defined but never used. Allowed unused caught errors must match /^_/u  @typescript-eslint/no-unused-vars
+  309:36  warning  'e' is defined but never used. Allowed unused caught errors must match /^_/u          @typescript-eslint/no-unused-vars
+
+/mnt/d/NCO-Dashboard/src/components/dashboard/TaskMasterIntegration.tsx
+    2:65  warning  'Tag' is defined but never used. Allowed unused vars must match /^_/u                                                                        @typescript-eslint/no-unused-vars
+    2:70  warning  'Link2' is defined but never used. Allowed unused vars must match /^_/u                                                                      @typescript-eslint/no-unused-vars
+    2:77  warning  'Trash2' is defined but never used. Allowed unused vars must match /^_/u                                                                     @typescript-eslint/no-unused-vars
+    2:85  warning  'Edit2' is defined but never used. Allowed unused vars must match /^_/u                                                                      @typescript-eslint/no-unused-vars
+    2:92  warning  'Check' is defined but never used. Allowed unused vars must match /^_/u                                                                      @typescript-eslint/no-unused-vars
+    2:99  warning  'X' is defined but never used. Allowed unused vars must match /^_/u                                                                          @typescript-eslint/no-unused-vars
+   99:14  warning  'err' is defined but never used. Allowed unused caught errors must match /^_/u                                                               @typescript-eslint/no-unused-vars
+  127:14  warning  'err' is defined but never used. Allowed unused caught errors must match /^_/u                                                               @typescript-eslint/no-unused-vars
+  135:9   warning  'handleDelegate' is assigned a value but never used. Allowed unused vars must match /^_/u                                                    @typescript-eslint/no-unused-vars
+  149:14  warning  'err' is defined but never used. Allowed unused caught errors must match /^_/u                                                               @typescript-eslint/no-unused-vars
+  155:9   warning  'handleStatusChange' is assigned a value but never used. Allowed unused vars must match /^_/u                                                @typescript-eslint/no-unused-vars
+  169:14  warning  'err' is defined but never used. Allowed unused caught errors must match /^_/u                                                               @typescript-eslint/no-unused-vars
+  190:14  warning  'err' is defined but never used. Allowed unused caught errors must match /^_/u                                                               @typescript-eslint/no-unused-vars
+  190:19  warning  Unexpected any. Specify a different type                                                                                                     @typescript-eslint/no-explicit-any
+  210:14  warning  'err' is defined but never used. Allowed unused caught errors must match /^_/u                                                               @typescript-eslint/no-unused-vars
+  210:19  warning  Unexpected any. Specify a different type                                                                                                     @typescript-eslint/no-explicit-any
+  220:6   warning  React Hook useEffect has missing dependencies: 'selectedStatus' and 'selectedWorkspace'. Either include them or remove the dependency array  react-hooks/exhaustive-deps
+  241:6   warning  React Hook useEffect has a missing dependency: 'searchKeyword'. Either include it or remove the dependency array                             react-hooks/exhaustive-deps
+
+/mnt/d/NCO-Dashboard/src/components/dashboard/WorkspaceStats.tsx
+  24:9  warning  The 'workspaces' logical expression could make the dependencies of useMemo Hook (at line 70) change on every render. Move it inside the useMemo callback. Alternatively, wrap the initialization of 'workspaces' in its own useMemo() Hook  react-hooks/exhaustive-deps
+  25:9  warning  The 'tasks' logical expression could make the dependencies of useMemo Hook (at line 70) change on every render. Move it inside the useMemo callback. Alternatively, wrap the initialization of 'tasks' in its own useMemo() Hook            react-hooks/exhaustive-deps
+
+/mnt/d/NCO-Dashboard/src/components/debug/RedisInspector.tsx
+  17:44  warning  Unexpected any. Specify a different type                                                                      @typescript-eslint/no-explicit-any
+  61:6   warning  React Hook useEffect has a missing dependency: 'fetchKeys'. Either include it or remove the dependency array  react-hooks/exhaustive-deps
+
+/mnt/d/NCO-Dashboard/src/components/editor/DiffView.tsx
+  120:3  warning  'language' is assigned a value but never used. Allowed unused args must match /^_/u  @typescript-eslint/no-unused-vars
+
+/mnt/d/NCO-Dashboard/src/components/filetree/FileTree.tsx
+   7:29  warning  'ChevronRight' is defined but never used. Allowed unused vars must match /^_/u                                    @typescript-eslint/no-unused-vars
+   7:43  warning  'ChevronDown' is defined but never used. Allowed unused vars must match /^_/u                                     @typescript-eslint/no-unused-vars
+  53:6   warning  React Hook useEffect has a missing dependency: 'loadDirectory'. Either include it or remove the dependency array  react-hooks/exhaustive-deps
+
+/mnt/d/NCO-Dashboard/src/components/filetree/TreeNode.tsx
+  7:10  warning  'ChevronRight' is defined but never used. Allowed unused vars must match /^_/u  @typescript-eslint/no-unused-vars
+
+/mnt/d/NCO-Dashboard/src/components/governance/ResourceMonitor.tsx
+  14:33  warning  'CircuitState' is defined but never used. Allowed unused vars must match /^_/u  @typescript-eslint/no-unused-vars
+
+/mnt/d/NCO-Dashboard/src/components/health/HealthDashboard.tsx
+   19:3   warning  'TrendingDown' is defined but never used. Allowed unused vars must match /^_/u            @typescript-eslint/no-unused-vars
+   26:3   warning  'Zap' is defined but never used. Allowed unused vars must match /^_/u                     @typescript-eslint/no-unused-vars
+  199:9   warning  'formatTimeAgo' is assigned a value but never used. Allowed unused vars must match /^_/u  @typescript-eslint/no-unused-vars
+  427:29  warning  Unexpected any. Specify a different type                                                  @typescript-eslint/no-explicit-any
+
+/mnt/d/NCO-Dashboard/src/components/issues/CreateIssueModal.tsx
+  160:87  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  174:87  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+/mnt/d/NCO-Dashboard/src/components/layout/Header.tsx
+  23:39  warning  'currentPage' is defined but never used. Allowed unused args must match /^_/u        @typescript-eslint/no-unused-vars
+  23:52  warning  'onNavigate' is defined but never used. Allowed unused args must match /^_/u         @typescript-eslint/no-unused-vars
+  48:9   warning  'navItems' is assigned a value but never used. Allowed unused vars must match /^_/u  @typescript-eslint/no-unused-vars
+
+/mnt/d/NCO-Dashboard/src/components/layout/Sidebar.tsx
+   2:66  warning  'Activity' is defined but never used. Allowed unused vars must match /^_/u  @typescript-eslint/no-unused-vars
+  19:9   warning  Unexpected any. Specify a different type                                    @typescript-eslint/no-explicit-any
+
+/mnt/d/NCO-Dashboard/src/components/matrix/TaskListModal.tsx
+  52:48  warning  Unexpected any. Specify a different type                                                                       @typescript-eslint/no-explicit-any
+  55:28  warning  Unexpected any. Specify a different type                                                                       @typescript-eslint/no-explicit-any
+  78:19  warning  Unexpected any. Specify a different type                                                                       @typescript-eslint/no-explicit-any
+  87:6   warning  React Hook useEffect has a missing dependency: 'fetchTasks'. Either include it or remove the dependency array  react-hooks/exhaustive-deps
+
+/mnt/d/NCO-Dashboard/src/components/mcp/MCPCard.tsx
+  27:14  warning  'error' is defined but never used. Allowed unused caught errors must match /^_/u  @typescript-eslint/no-unused-vars
+  40:14  warning  'error' is defined but never used. Allowed unused caught errors must match /^_/u  @typescript-eslint/no-unused-vars
+
+/mnt/d/NCO-Dashboard/src/components/mcp/MCPForm.tsx
+  56:14  warning  'error' is defined but never used. Allowed unused caught errors must match /^_/u  @typescript-eslint/no-unused-vars
+
+/mnt/d/NCO-Dashboard/src/components/monitoring/EventDetailModal.tsx
+  22:9  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+/mnt/d/NCO-Dashboard/src/components/routing/RoutingStats.tsx
+  51:6  warning  React Hook useEffect has a missing dependency: 'fetchStats'. Either include it or remove the dependency array  react-hooks/exhaustive-deps
+
+/mnt/d/NCO-Dashboard/src/components/safety/RollbackPreview.tsx
+  35:6  warning  React Hook useEffect has missing dependencies: 'checkSafety' and 'loadPreview'. Either include them or remove the dependency array  react-hooks/exhaustive-deps
+
+/mnt/d/NCO-Dashboard/src/components/security/DestructiveConfirm.tsx
+  36:29  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+/mnt/d/NCO-Dashboard/src/components/shared/DataTable.tsx
+   7:36  warning  Unexpected any. Specify a different type                                                                       @typescript-eslint/no-explicit-any
+   9:20  warning  Unexpected any. Specify a different type                                                                       @typescript-eslint/no-explicit-any
+  41:52  warning  Unexpected any. Specify a different type                                                                       @typescript-eslint/no-explicit-any
+  59:66  warning  Unexpected any. Specify a different type                                                                       @typescript-eslint/no-explicit-any
+  59:73  warning  Unexpected any. Specify a different type                                                                       @typescript-eslint/no-explicit-any
+  83:6   warning  React Hook useMemo has a missing dependency: 'getCellValue'. Either include it or remove the dependency array  react-hooks/exhaustive-deps
+
+/mnt/d/NCO-Dashboard/src/components/shared/RealTimeEventSubscriber.tsx
+    6:9  warning  Unexpected any. Specify a different type                                                               @typescript-eslint/no-explicit-any
+  127:6  warning  React Hook useEffect has a missing dependency: 'ws'. Either include it or remove the dependency array  react-hooks/exhaustive-deps
+
+/mnt/d/NCO-Dashboard/src/components/skills/SkillCard.tsx
+  27:14  warning  'error' is defined but never used. Allowed unused caught errors must match /^_/u  @typescript-eslint/no-unused-vars
+  40:14  warning  'error' is defined but never used. Allowed unused caught errors must match /^_/u  @typescript-eslint/no-unused-vars
+
+/mnt/d/NCO-Dashboard/src/components/skills/SkillForm.tsx
+  53:14  warning  'error' is defined but never used. Allowed unused caught errors must match /^_/u  @typescript-eslint/no-unused-vars
+
+/mnt/d/NCO-Dashboard/src/components/taskmaster/AITestPanel.tsx
+   47:83  warning  Unexpected any. Specify a different type                                                                             @typescript-eslint/no-explicit-any
+  121:6   warning  React Hook useEffect has a missing dependency: 'pollTaskStatuses'. Either include it or remove the dependency array  react-hooks/exhaustive-deps
+  167:19  warning  Unexpected any. Specify a different type                                                                             @typescript-eslint/no-explicit-any
+  210:19  warning  Unexpected any. Specify a different type                                                                             @typescript-eslint/no-explicit-any
+  252:50  warning  Unexpected any. Specify a different type                                                                             @typescript-eslint/no-explicit-any
+  261:19  warning  Unexpected any. Specify a different type                                                                             @typescript-eslint/no-explicit-any
+  313:19  warning  Unexpected any. Specify a different type                                                                             @typescript-eslint/no-explicit-any
+
+/mnt/d/NCO-Dashboard/src/components/taskmaster/CreateTaskModal.tsx
+  80:19  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+/mnt/d/NCO-Dashboard/src/components/taskmaster/ExpandTaskButton.tsx
+  97:65  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+/mnt/d/NCO-Dashboard/src/components/taskmaster/TaskCard.tsx
+  2:98  warning  'MoreVertical' is defined but never used. Allowed unused vars must match /^_/u  @typescript-eslint/no-unused-vars
+
+/mnt/d/NCO-Dashboard/src/components/taskmaster/TaskDetailModal.tsx
+    5:9   warning  Unexpected any. Specify a different type                                        @typescript-eslint/no-explicit-any
+   43:14  warning  'err' is defined but never used. Allowed unused caught errors must match /^_/u  @typescript-eslint/no-unused-vars
+   66:14  warning  'err' is defined but never used. Allowed unused caught errors must match /^_/u  @typescript-eslint/no-unused-vars
+   99:14  warning  'err' is defined but never used. Allowed unused caught errors must match /^_/u  @typescript-eslint/no-unused-vars
+  273:58  warning  Unexpected any. Specify a different type                                        @typescript-eslint/no-explicit-any
+
+/mnt/d/NCO-Dashboard/src/components/taskmaster/TaskDetailModalV2.tsx
+   13:9   warning  Unexpected any. Specify a different type                                                                                  @typescript-eslint/no-explicit-any
+   61:6   warning  React Hook useEffect has a missing dependency: 'fetchFileChangesCount'. Either include it or remove the dependency array  react-hooks/exhaustive-deps
+  505:9   warning  Unexpected any. Specify a different type                                                                                  @typescript-eslint/no-explicit-any
+  509:48  warning  Unexpected any. Specify a different type                                                                                  @typescript-eslint/no-explicit-any
+  515:6   warning  React Hook useEffect has a missing dependency: 'fetchAITransparency'. Either include it or remove the dependency array    react-hooks/exhaustive-deps
+  527:14  warning  'err' is defined but never used. Allowed unused caught errors must match /^_/u                                            @typescript-eslint/no-unused-vars
+
+/mnt/d/NCO-Dashboard/src/components/taskmaster/TaskMasterStats.tsx
+  2:24  warning  'Clock' is defined but never used. Allowed unused vars must match /^_/u        @typescript-eslint/no-unused-vars
+  2:49  warning  'AlertCircle' is defined but never used. Allowed unused vars must match /^_/u  @typescript-eslint/no-unused-vars
+
+/mnt/d/NCO-Dashboard/src/components/terminal/ErrorNotification.tsx
+   69:6   warning  React Hook useEffect has a missing dependency: 'handleDismiss'. Either include it or remove the dependency array  react-hooks/exhaustive-deps
+  370:17  warning  'context' is assigned a value but never used. Allowed unused vars must match /^_/u                                @typescript-eslint/no-unused-vars
+  446:7   warning  'styles' is assigned a value but never used. Allowed unused vars must match /^_/u                                 @typescript-eslint/no-unused-vars
+
+/mnt/d/NCO-Dashboard/src/components/terminal/FixPreview.tsx
+  189:37  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+/mnt/d/NCO-Dashboard/src/components/terminal/IDETerminal.tsx
+  170:6  warning  React Hook useEffect has missing dependencies: 'cursorBlink', 'cursorStyle', 'fontFamily', 'fontSize', 'initialCwd', 'onCommand', 'onReady', 'onResize', and 'theme'. Either include them or remove the dependency array. If 'onReady' changes too often, find the parent component that defines it and wrap that definition in useCallback  react-hooks/exhaustive-deps
+  249:9  warning  'clear' is assigned a value but never used. Allowed unused vars must match /^_/u                                                                                                                                                                                                                                                             @typescript-eslint/no-unused-vars
+  255:9  warning  'reset' is assigned a value but never used. Allowed unused vars must match /^_/u                                                                                                                                                                                                                                                             @typescript-eslint/no-unused-vars
+  261:9  warning  'write' is assigned a value but never used. Allowed unused vars must match /^_/u                                                                                                                                                                                                                                                             @typescript-eslint/no-unused-vars
+  267:9  warning  'writeln' is assigned a value but never used. Allowed unused vars must match /^_/u                                                                                                                                                                                                                                                           @typescript-eslint/no-unused-vars
+  273:9  warning  'focus' is assigned a value but never used. Allowed unused vars must match /^_/u                                                                                                                                                                                                                                                             @typescript-eslint/no-unused-vars
+  279:9  warning  'fit' is assigned a value but never used. Allowed unused vars must match /^_/u                                                                                                                                                                                                                                                               @typescript-eslint/no-unused-vars
+  293:9  warning  'selectAll' is assigned a value but never used. Allowed unused vars must match /^_/u                                                                                                                                                                                                                                                         @typescript-eslint/no-unused-vars
+  299:9  warning  'getTerminal' is assigned a value but never used. Allowed unused vars must match /^_/u                                                                                                                                                                                                                                                       @typescript-eslint/no-unused-vars
+
+/mnt/d/NCO-Dashboard/src/components/terminal/TerminalExample.tsx
+  10:10  warning  'isOpen' is assigned a value but never used. Allowed unused elements of array destructuring must match /^_/u  @typescript-eslint/no-unused-vars
+
+/mnt/d/NCO-Dashboard/src/components/terminal/TerminalSidebar.tsx
+  103:18  warning  'e' is defined but never used. Allowed unused caught errors must match /^_/u  @typescript-eslint/no-unused-vars
+  131:20  warning  'e' is defined but never used. Allowed unused caught errors must match /^_/u  @typescript-eslint/no-unused-vars
+
+/mnt/d/NCO-Dashboard/src/components/terminal/TerminalTabs.tsx
+    3:28  warning  'IDETerminalRef' is defined but never used. Allowed unused vars must match /^_/u                                                                                                                                                                                           @typescript-eslint/no-unused-vars
+  160:9   warning  'renameTab' is assigned a value but never used. Allowed unused vars must match /^_/u                                                                                                                                                                                       @typescript-eslint/no-unused-vars
+  195:35  warning  Unexpected any. Specify a different type                                                                                                                                                                                                                                   @typescript-eslint/no-explicit-any
+  200:41  warning  Unexpected any. Specify a different type                                                                                                                                                                                                                                   @typescript-eslint/no-explicit-any
+  242:21  warning  The ref value 'ptyClientsRef.current' will likely have changed by the time this effect cleanup function runs. If this ref points to a node rendered by React, copy 'ptyClientsRef.current' to a variable inside the effect, and use that variable in the cleanup function  react-hooks/exhaustive-deps
+  243:20  warning  The ref value 'terminalRefs.current' will likely have changed by the time this effect cleanup function runs. If this ref points to a node rendered by React, copy 'terminalRefs.current' to a variable inside the effect, and use that variable in the cleanup function    react-hooks/exhaustive-deps
+
+/mnt/d/NCO-Dashboard/src/core/fixed/plugin-loader.ts
+  42:51  warning  Unexpected any. Specify a different type                                      @typescript-eslint/no-explicit-any
+  43:36  warning  Unexpected any. Specify a different type                                      @typescript-eslint/no-explicit-any
+  43:46  warning  Unexpected any. Specify a different type                                      @typescript-eslint/no-explicit-any
+  44:36  warning  Unexpected any. Specify a different type                                      @typescript-eslint/no-explicit-any
+  44:46  warning  Unexpected any. Specify a different type                                      @typescript-eslint/no-explicit-any
+  80:40  warning  'pluginPath' is defined but never used. Allowed unused args must match /^_/u  @typescript-eslint/no-unused-vars
+
+/mnt/d/NCO-Dashboard/src/hooks/shared/example-usage.tsx
+   64:48  warning  Unexpected any. Specify a different type                                                @typescript-eslint/no-explicit-any
+   66:22  warning  'lastMessage' is assigned a value but never used. Allowed unused vars must match /^_/u  @typescript-eslint/no-unused-vars
+  244:35  warning  'getStatus' is assigned a value but never used. Allowed unused vars must match /^_/u    @typescript-eslint/no-unused-vars
+
+/mnt/d/NCO-Dashboard/src/hooks/shared/useFilteredData.ts
+   10:35  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+   12:10  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+   13:32  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+   23:35  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+   28:30  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+   57:58  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+   69:54  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+   69:88  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  123:36  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+/mnt/d/NCO-Dashboard/src/hooks/shared/usePollingData.ts
+  13:22  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+/mnt/d/NCO-Dashboard/src/hooks/shared/useSSEStream.ts
+   9:15  warning  'SSEEvent' is defined but never used. Allowed unused vars must match /^_/u  @typescript-eslint/no-unused-vars
+  12:22  warning  Unexpected any. Specify a different type                                    @typescript-eslint/no-explicit-any
+  21:16  warning  Unexpected any. Specify a different type                                    @typescript-eslint/no-explicit-any
+  59:50  warning  Unexpected any. Specify a different type                                    @typescript-eslint/no-explicit-any
+
+/mnt/d/NCO-Dashboard/src/hooks/useDaemonStatus.ts
+   45:9   warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  327:25  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  328:22  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+/mnt/d/NCO-Dashboard/src/hooks/useDependencies.ts
+  28:6  warning  React Hook useEffect has a missing dependency: 'fetchDependencies'. Either include it or remove the dependency array  react-hooks/exhaustive-deps
+
+/mnt/d/NCO-Dashboard/src/hooks/useNCOTask.ts
+   90:49  warning  Unexpected any. Specify a different type                                                                    @typescript-eslint/no-explicit-any
+  115:6   warning  React Hook useEffect has a missing dependency: 'options'. Either include it or remove the dependency array  react-hooks/exhaustive-deps
+  177:49  warning  Unexpected any. Specify a different type                                                                    @typescript-eslint/no-explicit-any
+
+/mnt/d/NCO-Dashboard/src/hooks/useSubtasks.ts
+  27:6  warning  React Hook useEffect has a missing dependency: 'fetchSubtasks'. Either include it or remove the dependency array  react-hooks/exhaustive-deps
+
+/mnt/d/NCO-Dashboard/src/hooks/useTags.ts
+  54:6  warning  React Hook useEffect has a missing dependency: 'fetchTaskTags'. Either include it or remove the dependency array  react-hooks/exhaustive-deps
+
+/mnt/d/NCO-Dashboard/src/lib/ai/agent-selector.ts
+  385:24  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+/mnt/d/NCO-Dashboard/src/lib/ai/context-builder.ts
+  327:14  warning  'error' is defined but never used. Allowed unused caught errors must match /^_/u         @typescript-eslint/no-unused-vars
+  359:13  warning  'partial' is assigned a value but never used. Allowed unused vars must match /^_/u       @typescript-eslint/no-unused-vars
+  436:13  warning  'selectedText' is assigned a value but never used. Allowed unused vars must match /^_/u  @typescript-eslint/no-unused-vars
+
+/mnt/d/NCO-Dashboard/src/lib/ai/context-pruner.ts
+  17:29  warning  'TokenCountResult' is defined but never used. Allowed unused vars must match /^_/u  @typescript-eslint/no-unused-vars
+  18:33  warning  'RelatedFile' is defined but never used. Allowed unused vars must match /^_/u       @typescript-eslint/no-unused-vars
+
+/mnt/d/NCO-Dashboard/src/lib/ai/nco-ide-client.ts
+   14:30  warning  'AgentMention' is defined but never used. Allowed unused vars must match /^_/u  @typescript-eslint/no-unused-vars
+   48:29  warning  Unexpected any. Specify a different type                                        @typescript-eslint/no-explicit-any
+  410:48  warning  Unexpected any. Specify a different type                                        @typescript-eslint/no-explicit-any
+
+/mnt/d/NCO-Dashboard/src/lib/ai/response-cache.ts
+   13:33  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  154:17  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  190:17  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  342:31  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+/mnt/d/NCO-Dashboard/src/lib/ai/stream-handler.ts
+   15:19  warning  Unexpected any. Specify a different type                                          @typescript-eslint/no-explicit-any
+   17:25  warning  Unexpected any. Specify a different type                                          @typescript-eslint/no-explicit-any
+   33:17  warning  Unexpected any. Specify a different type                                          @typescript-eslint/no-explicit-any
+   38:10  warning  Unexpected any. Specify a different type                                          @typescript-eslint/no-explicit-any
+  191:61  warning  Unexpected any. Specify a different type                                          @typescript-eslint/no-explicit-any
+  244:46  warning  Unexpected any. Specify a different type                                          @typescript-eslint/no-explicit-any
+  248:14  warning  'error' is defined but never used. Allowed unused caught errors must match /^_/u  @typescript-eslint/no-unused-vars
+  355:41  warning  Unexpected any. Specify a different type                                          @typescript-eslint/no-explicit-any
+  371:45  warning  Unexpected any. Specify a different type                                          @typescript-eslint/no-explicit-any
+  387:77  warning  Unexpected any. Specify a different type                                          @typescript-eslint/no-explicit-any
+
+/mnt/d/NCO-Dashboard/src/lib/ai/token-counter.ts
+  240:11  warning  'config' is assigned a value but never used. Allowed unused vars must match /^_/u  @typescript-eslint/no-unused-vars
+  281:11  warning  'config' is assigned a value but never used. Allowed unused vars must match /^_/u  @typescript-eslint/no-unused-vars
+
+/mnt/d/NCO-Dashboard/src/lib/api.ts
+  123:37  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  170:44  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  188:44  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  417:59  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  426:78  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+/mnt/d/NCO-Dashboard/src/lib/audit/audit-logger.ts
+  478:26  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  478:32  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+/mnt/d/NCO-Dashboard/src/lib/audit/log-exporter.ts
+  219:86  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  221:24  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  233:25  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  321:31  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  321:51  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  338:31  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  338:57  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+/mnt/d/NCO-Dashboard/src/lib/composer/dependency-analyzer.ts
+  432:18  warning  A `require()` style import is forbidden  @typescript-eslint/no-require-imports
+
+/mnt/d/NCO-Dashboard/src/lib/composer/file-planner.ts
+  333:52  warning  'fileType' is defined but never used. Allowed unused args must match /^_/u  @typescript-eslint/no-unused-vars
+  368:50  warning  'request' is defined but never used. Allowed unused args must match /^_/u   @typescript-eslint/no-unused-vars
+  518:50  warning  'files' is defined but never used. Allowed unused args must match /^_/u     @typescript-eslint/no-unused-vars
+
+/mnt/d/NCO-Dashboard/src/lib/composer/import-resolver.ts
+  303:11  warning  'existingImports' is assigned a value but never used. Allowed unused vars must match /^_/u  @typescript-eslint/no-unused-vars
+
+/mnt/d/NCO-Dashboard/src/lib/composer/job-consumer.ts
+   23:10  warning  'Result' is defined but never used. Allowed unused vars must match /^_/u  @typescript-eslint/no-unused-vars
+   31:12  warning  Unexpected any. Specify a different type                                  @typescript-eslint/no-explicit-any
+  167:67  warning  Unexpected any. Specify a different type                                  @typescript-eslint/no-explicit-any
+  200:74  warning  Unexpected any. Specify a different type                                  @typescript-eslint/no-explicit-any
+  253:74  warning  Unexpected any. Specify a different type                                  @typescript-eslint/no-explicit-any
+  295:74  warning  Unexpected any. Specify a different type                                  @typescript-eslint/no-explicit-any
+  314:75  warning  Unexpected any. Specify a different type                                  @typescript-eslint/no-explicit-any
+  345:76  warning  Unexpected any. Specify a different type                                  @typescript-eslint/no-explicit-any
+  377:76  warning  Unexpected any. Specify a different type                                  @typescript-eslint/no-explicit-any
+  408:72  warning  Unexpected any. Specify a different type                                  @typescript-eslint/no-explicit-any
+  443:17  warning  Unexpected any. Specify a different type                                  @typescript-eslint/no-explicit-any
+
+/mnt/d/NCO-Dashboard/src/lib/composer/job-producer.ts
+  35:29  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  40:25  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  61:35  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+/mnt/d/NCO-Dashboard/src/lib/composer/job-tracker.ts
+   39:48   warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  553:40   warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  554:38   warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  699:49   warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  721:77   warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  722:81   warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  723:83   warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  723:99   warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  723:120  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  724:85   warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  724:101  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  725:79   warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  725:95   warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+/mnt/d/NCO-Dashboard/src/lib/composer/queue-config.ts
+  127:12  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  131:29  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  141:28  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  160:25  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+/mnt/d/NCO-Dashboard/src/lib/composer/race-condition-handler.ts
+  342:17  warning  'filePath' is assigned a value but never used. Allowed unused elements of array destructuring must match /^_/u  @typescript-eslint/no-unused-vars
+
+/mnt/d/NCO-Dashboard/src/lib/composer/request-analyzer.ts
+  399:11  warning  'length' is assigned a value but never used. Allowed unused vars must match /^_/u  @typescript-eslint/no-unused-vars
+
+/mnt/d/NCO-Dashboard/src/lib/debounce.ts
+  6:46  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  6:56  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+/mnt/d/NCO-Dashboard/src/lib/debug-utils.ts
+   18:13  warning  Unexpected any. Specify a different type         @typescript-eslint/no-explicit-any
+   19:14  warning  Unexpected any. Specify a different type         @typescript-eslint/no-explicit-any
+   27:13  warning  Unexpected any. Specify a different type         @typescript-eslint/no-explicit-any
+   28:68  warning  Unexpected any. Specify a different type         @typescript-eslint/no-explicit-any
+   59:63  warning  Unexpected any. Specify a different type         @typescript-eslint/no-explicit-any
+  164:43  warning  Unexpected any. Specify a different type         @typescript-eslint/no-explicit-any
+  261:14  warning  Unexpected any. Specify a different type         @typescript-eslint/no-explicit-any
+  262:14  warning  Unexpected any. Specify a different type         @typescript-eslint/no-explicit-any
+  263:14  warning  Unexpected any. Specify a different type         @typescript-eslint/no-explicit-any
+  276:50  warning  Unexpected any. Specify a different type         @typescript-eslint/no-explicit-any
+  278:14  warning  Unexpected any. Specify a different type         @typescript-eslint/no-explicit-any
+  328:50  warning  Unexpected any. Specify a different type         @typescript-eslint/no-explicit-any
+  331:14  warning  Unexpected any. Specify a different type         @typescript-eslint/no-explicit-any
+  340:14  warning  Unexpected any. Specify a different type         @typescript-eslint/no-explicit-any
+  341:14  warning  Unexpected any. Specify a different type         @typescript-eslint/no-explicit-any
+  342:14  warning  Unexpected any. Specify a different type         @typescript-eslint/no-explicit-any
+  348:11  warning  Unexpected aliasing of 'this' to local variable  @typescript-eslint/no-this-alias
+  349:28  warning  Unexpected any. Specify a different type         @typescript-eslint/no-explicit-any
+  350:25  warning  Unexpected any. Specify a different type         @typescript-eslint/no-explicit-any
+  351:31  warning  Unexpected any. Specify a different type         @typescript-eslint/no-explicit-any
+  388:47  warning  Unexpected any. Specify a different type         @typescript-eslint/no-explicit-any
+
+/mnt/d/NCO-Dashboard/src/lib/editor/intellisense.ts
+   36:48  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+   52:43  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+   96:49  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  181:40  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  293:49  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  303:11  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  322:19  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  330:23  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  391:52  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+/mnt/d/NCO-Dashboard/src/lib/editor/monaco-config.ts
+  304:53  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+/mnt/d/NCO-Dashboard/src/lib/editor/selection-context.ts
+  254:3  warning  'monaco' is defined but never used. Allowed unused args must match /^_/u  @typescript-eslint/no-unused-vars
+
+/mnt/d/NCO-Dashboard/src/lib/editor/themes.ts
+  236:36  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  263:19  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  280:16  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+/mnt/d/NCO-Dashboard/src/lib/element-picker.ts
+  374:25  warning  Unexpected any. Specify a different type                                      @typescript-eslint/no-explicit-any
+  379:14  warning  'e' is defined but never used. Allowed unused caught errors must match /^_/u  @typescript-eslint/no-unused-vars
+  596:14  warning  Unexpected any. Specify a different type                                      @typescript-eslint/no-explicit-any
+
+/mnt/d/NCO-Dashboard/src/lib/file-icons.ts
+  10:3  warning  'FileType' is defined but never used. Allowed unused vars must match /^_/u            @typescript-eslint/no-unused-vars
+  68:9  warning  'lowerName' is assigned a value but never used. Allowed unused vars must match /^_/u  @typescript-eslint/no-unused-vars
+
+/mnt/d/NCO-Dashboard/src/lib/governance/auto-throttle.ts
+   22:36  warning  Unexpected any. Specify a different type                                       @typescript-eslint/no-explicit-any
+   22:54  warning  Unexpected any. Specify a different type                                       @typescript-eslint/no-explicit-any
+   26:21  warning  Unexpected any. Specify a different type                                       @typescript-eslint/no-explicit-any
+   29:20  warning  Unexpected any. Specify a different type                                       @typescript-eslint/no-explicit-any
+   30:19  warning  Unexpected any. Specify a different type                                       @typescript-eslint/no-explicit-any
+   65:5   warning  'operationId' is defined but never used. Allowed unused args must match /^_/u  @typescript-eslint/no-unused-vars
+  201:52  warning  Unexpected any. Specify a different type                                       @typescript-eslint/no-explicit-any
+  202:35  warning  Unexpected any. Specify a different type                                       @typescript-eslint/no-explicit-any
+  269:29  warning  Unexpected any. Specify a different type                                       @typescript-eslint/no-explicit-any
+
+/mnt/d/NCO-Dashboard/src/lib/governance/circuit-breaker.ts
+  264:28  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  264:46  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  270:23  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  444:56  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  444:74  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+/mnt/d/NCO-Dashboard/src/lib/governance/emergency-handler.ts
+  110:52  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  111:35  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  131:36  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  311:27  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  312:18  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+/mnt/d/NCO-Dashboard/src/lib/governance/graceful-degradation.ts
+  245:52  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  246:35  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+/mnt/d/NCO-Dashboard/src/lib/governance/memory-watchdog.ts
+   85:52  warning  Unexpected any. Specify a different type                                      @typescript-eslint/no-explicit-any
+   86:35  warning  Unexpected any. Specify a different type                                      @typescript-eslint/no-explicit-any
+  132:14  warning  'e' is defined but never used. Allowed unused caught errors must match /^_/u  @typescript-eslint/no-unused-vars
+  212:27  warning  Unexpected any. Specify a different type                                      @typescript-eslint/no-explicit-any
+  214:18  warning  Unexpected any. Specify a different type                                      @typescript-eslint/no-explicit-any
+
+/mnt/d/NCO-Dashboard/src/lib/governance/task-prioritizer.ts
+  25:26  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+/mnt/d/NCO-Dashboard/src/lib/health/alert-system.ts
+   9:15  warning  'ComponentStatus' is defined but never used. Allowed unused vars must match /^_/u   @typescript-eslint/no-unused-vars
+   9:32  warning  'AggregatedHealth' is defined but never used. Allowed unused vars must match /^_/u  @typescript-eslint/no-unused-vars
+  23:29  warning  Unexpected any. Specify a different type                                            @typescript-eslint/no-explicit-any
+
+/mnt/d/NCO-Dashboard/src/lib/health/health-checker.ts
+   9:27  warning  'HealthCheckResponse' is defined but never used. Allowed unused vars must match /^_/u  @typescript-eslint/no-unused-vars
+  19:29  warning  Unexpected any. Specify a different type                                               @typescript-eslint/no-explicit-any
+  72:11  warning  'startTime' is assigned a value but never used. Allowed unused vars must match /^_/u   @typescript-eslint/no-unused-vars
+
+/mnt/d/NCO-Dashboard/src/lib/health/status-tracker.ts
+    9:50  warning  'ComponentHealth' is defined but never used. Allowed unused vars must match /^_/u  @typescript-eslint/no-unused-vars
+  363:31  warning  'component' is defined but never used. Allowed unused args must match /^_/u        @typescript-eslint/no-unused-vars
+
+/mnt/d/NCO-Dashboard/src/lib/hooks.ts
+   69:48  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+   75:50  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+   81:47  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+   87:48  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+   89:62  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+   93:41  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  103:53  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  106:62  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  108:54  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  172:44  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  178:46  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  184:43  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  190:44  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  192:65  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  196:37  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  198:44  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  207:48  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  210:65  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  214:37  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  215:59  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  300:73  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  304:43  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  342:73  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  344:56  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+/mnt/d/NCO-Dashboard/src/lib/indexer/ast-parser.ts
+  511:13  warning  'type' is assigned a value but never used. Allowed unused vars must match /^_/u  @typescript-eslint/no-unused-vars
+
+/mnt/d/NCO-Dashboard/src/lib/indexer/collection-manager.ts
+   12:24  warning  'ChromaCollection' is defined but never used. Allowed unused vars must match /^_/u         @typescript-eslint/no-unused-vars
+  219:11  warning  'newMetadata' is assigned a value but never used. Allowed unused vars must match /^_/u     @typescript-eslint/no-unused-vars
+  271:7   warning  'minAccessCount' is assigned a value but never used. Allowed unused vars must match /^_/u  @typescript-eslint/no-unused-vars
+  286:46  warning  Unexpected any. Specify a different type                                                   @typescript-eslint/no-explicit-any
+
+/mnt/d/NCO-Dashboard/src/lib/indexer/incremental-index.ts
+  10:15  warning  'CodeChunk' is defined but never used. Allowed unused vars must match /^_/u  @typescript-eslint/no-unused-vars
+
+/mnt/d/NCO-Dashboard/src/lib/indexer/result-ranker.ts
+  12:24  warning  'SearchResultMetadata' is defined but never used. Allowed unused vars must match /^_/u  @typescript-eslint/no-unused-vars
+
+/mnt/d/NCO-Dashboard/src/lib/issue-logger.ts
+  20:3  warning  'IssueStatus' is defined but never used. Allowed unused vars must match /^_/u  @typescript-eslint/no-unused-vars
+
+/mnt/d/NCO-Dashboard/src/lib/nco-client.ts
+  33:29  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+/mnt/d/NCO-Dashboard/src/lib/nco-websocket.ts
+  185:31  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  213:25  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+/mnt/d/NCO-Dashboard/src/lib/performance/metrics.ts
+   82:60  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+   97:52  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  113:52  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  351:26  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  361:45  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+/mnt/d/NCO-Dashboard/src/lib/safety/auto-fix.ts
+  7:15  warning  'SyntaxError' is defined but never used. Allowed unused vars must match /^_/u  @typescript-eslint/no-unused-vars
+
+/mnt/d/NCO-Dashboard/src/lib/safety/rollback-executor.ts
+  207:16  warning  'error' is defined but never used. Allowed unused caught errors must match /^_/u  @typescript-eslint/no-unused-vars
+  396:14  warning  'error' is defined but never used. Allowed unused caught errors must match /^_/u  @typescript-eslint/no-unused-vars
+  437:18  warning  'filePath' is defined but never used. Allowed unused args must match /^_/u        @typescript-eslint/no-unused-vars
+  442:19  warning  'filePath' is defined but never used. Allowed unused args must match /^_/u        @typescript-eslint/no-unused-vars
+  442:37  warning  'content' is defined but never used. Allowed unused args must match /^_/u         @typescript-eslint/no-unused-vars
+
+/mnt/d/NCO-Dashboard/src/lib/safety/syntax-validator.ts
+  166:25  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+/mnt/d/NCO-Dashboard/src/lib/security/USAGE_EXAMPLES.ts
+  347:3  warning  'projectRoot' is defined but never used. Allowed unused args must match /^_/u  @typescript-eslint/no-unused-vars
+  409:3  warning  'projectRoot' is defined but never used. Allowed unused args must match /^_/u  @typescript-eslint/no-unused-vars
+
+/mnt/d/NCO-Dashboard/src/lib/security/command-audit.ts
+   54:29  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  152:33  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  192:31  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  207:31  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  218:31  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  229:31  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  466:56  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  549:45  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+/mnt/d/NCO-Dashboard/src/lib/security/destructive-patterns.ts
+  557:65  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  558:56  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+/mnt/d/NCO-Dashboard/src/lib/security/sandbox.ts
+  397:14  warning  'error' is defined but never used. Allowed unused caught errors must match /^_/u  @typescript-eslint/no-unused-vars
+
+/mnt/d/NCO-Dashboard/src/lib/sse.ts
+   45:35  warning  'error' is defined but never used. Allowed unused args must match /^_/u  @typescript-eslint/no-unused-vars
+   76:29  warning  Unexpected any. Specify a different type                                 @typescript-eslint/no-explicit-any
+  213:55  warning  Unexpected any. Specify a different type                                 @typescript-eslint/no-explicit-any
+  220:48  warning  Unexpected any. Specify a different type                                 @typescript-eslint/no-explicit-any
+
+/mnt/d/NCO-Dashboard/src/lib/symbols/handlers/docs-handler.ts
+  195:37  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  209:56  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  228:41  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+/mnt/d/NCO-Dashboard/src/lib/symbols/handlers/git-handler.ts
+   18:9   warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  291:21  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+/mnt/d/NCO-Dashboard/src/lib/symbols/handlers/web-handler.ts
+  112:37  warning  Unexpected any. Specify a different type                                                                   @typescript-eslint/no-explicit-any
+  214:17  warning  'key' is assigned a value but never used. Allowed unused elements of array destructuring must match /^_/u  @typescript-eslint/no-unused-vars
+
+/mnt/d/NCO-Dashboard/src/lib/symbols/index.ts
+  87:57  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+/mnt/d/NCO-Dashboard/src/lib/symbols/symbol-parser.ts
+   59:11  warning  'isAgentSymbol' is assigned a value but never used. Allowed unused vars must match /^_/u  @typescript-eslint/no-unused-vars
+  151:84  warning  Unexpected any. Specify a different type                                                  @typescript-eslint/no-explicit-any
+
+/mnt/d/NCO-Dashboard/src/lib/terminal/ai-fix.ts
+  194:11  warning  Unexpected any. Specify a different type                                           @typescript-eslint/no-explicit-any
+  281:28  warning  Unexpected any. Specify a different type                                           @typescript-eslint/no-explicit-any
+  289:57  warning  Unexpected any. Specify a different type                                           @typescript-eslint/no-explicit-any
+  309:41  warning  Unexpected any. Specify a different type                                           @typescript-eslint/no-explicit-any
+  358:9   warning  'prompt' is assigned a value but never used. Allowed unused vars must match /^_/u  @typescript-eslint/no-unused-vars
+
+/mnt/d/NCO-Dashboard/src/lib/terminal/command-suggester.ts
+  7:33  warning  'PackageScript' is defined but never used. Allowed unused vars must match /^_/u  @typescript-eslint/no-unused-vars
+
+/mnt/d/NCO-Dashboard/src/lib/terminal/error-context.ts
+  311:14  warning  'plugin' is assigned a value but never used. Allowed unused elements of array destructuring must match /^_/u  @typescript-eslint/no-unused-vars
+
+/mnt/d/NCO-Dashboard/src/lib/terminal/fix-executor.ts
+  274:3  warning  'createBackup' is defined but never used. Allowed unused args must match /^_/u  @typescript-eslint/no-unused-vars
+
+/mnt/d/NCO-Dashboard/src/lib/terminal/fix-generator.ts
+   70:24  warning  'context' is defined but never used. Allowed unused args must match /^_/u  @typescript-eslint/no-unused-vars
+   93:24  warning  'context' is defined but never used. Allowed unused args must match /^_/u  @typescript-eslint/no-unused-vars
+  138:24  warning  'context' is defined but never used. Allowed unused args must match /^_/u  @typescript-eslint/no-unused-vars
+  161:24  warning  'context' is defined but never used. Allowed unused args must match /^_/u  @typescript-eslint/no-unused-vars
+  186:24  warning  'context' is defined but never used. Allowed unused args must match /^_/u  @typescript-eslint/no-unused-vars
+  210:24  warning  'context' is defined but never used. Allowed unused args must match /^_/u  @typescript-eslint/no-unused-vars
+  234:24  warning  'context' is defined but never used. Allowed unused args must match /^_/u  @typescript-eslint/no-unused-vars
+  259:17  warning  'match' is defined but never used. Allowed unused args must match /^_/u    @typescript-eslint/no-unused-vars
+  259:24  warning  'context' is defined but never used. Allowed unused args must match /^_/u  @typescript-eslint/no-unused-vars
+  436:33  warning  'context' is defined but never used. Allowed unused args must match /^_/u  @typescript-eslint/no-unused-vars
+
+/mnt/d/NCO-Dashboard/src/lib/terminal/pty-client.ts
+   38:45  warning  Unexpected any. Specify a different type                                          @typescript-eslint/no-explicit-any
+  285:14  warning  'error' is defined but never used. Allowed unused caught errors must match /^_/u  @typescript-eslint/no-unused-vars
+  294:50  warning  Unexpected any. Specify a different type                                          @typescript-eslint/no-explicit-any
+
+/mnt/d/NCO-Dashboard/src/lib/useEnvironment.ts
+  27:17  warning  'setError' is assigned a value but never used. Allowed unused elements of array destructuring must match /^_/u  @typescript-eslint/no-unused-vars
+  46:16  warning  'err' is defined but never used. Allowed unused caught errors must match /^_/u                                  @typescript-eslint/no-unused-vars
+
+/mnt/d/NCO-Dashboard/src/lib/useTaskNotifications.ts
+  20:46  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  30:43  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  41:44  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+/mnt/d/NCO-Dashboard/src/lib/utils.ts
+  35:12  warning  'error' is defined but never used. Allowed unused caught errors must match /^_/u  @typescript-eslint/no-unused-vars
+
+/mnt/d/NCO-Dashboard/src/pages/AIPersonasDashboard.tsx
+  57:17  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+/mnt/d/NCO-Dashboard/src/pages/DaemonTasksPage.tsx
+  12:18  warning  Unexpected any. Specify a different type                                                                           @typescript-eslint/no-explicit-any
+  68:6   warning  React Hook useEffect has a missing dependency: 'selectedStatus'. Either include it or remove the dependency array  react-hooks/exhaustive-deps
+
+/mnt/d/NCO-Dashboard/src/pages/DashboardPage.tsx
+    1:40  warning  'useEffect' is defined but never used. Allowed unused vars must match /^_/u  @typescript-eslint/no-unused-vars
+  113:22  warning  Unexpected any. Specify a different type                                     @typescript-eslint/no-explicit-any
+  123:40  warning  Unexpected any. Specify a different type                                     @typescript-eslint/no-explicit-any
+  139:34  warning  Unexpected any. Specify a different type                                     @typescript-eslint/no-explicit-any
+
+/mnt/d/NCO-Dashboard/src/pages/EventMonitoringPage.tsx
+  62:6  warning  React Hook useCallback has unnecessary dependencies: 'daemonFilter', 'eventTypeFilter', and 'timeRangeFilter'. Either exclude them or remove the dependency array  react-hooks/exhaustive-deps
+
+/mnt/d/NCO-Dashboard/src/pages/FileTreePage.tsx
+   13:3   warning  'Send' is defined but never used. Allowed unused vars must match /^_/u                                                                                                       @typescript-eslint/no-unused-vars
+   16:3   warning  'ArrowRight' is defined but never used. Allowed unused vars must match /^_/u                                                                                                 @typescript-eslint/no-unused-vars
+   22:3   warning  'MessageSquarePlus' is defined but never used. Allowed unused vars must match /^_/u                                                                                          @typescript-eslint/no-unused-vars
+   23:3   warning  'ChevronDown' is defined but never used. Allowed unused vars must match /^_/u                                                                                                @typescript-eslint/no-unused-vars
+   24:3   warning  'ChevronUp' is defined but never used. Allowed unused vars must match /^_/u                                                                                                  @typescript-eslint/no-unused-vars
+   25:3   warning  'Loader2' is defined but never used. Allowed unused vars must match /^_/u                                                                                                    @typescript-eslint/no-unused-vars
+   26:3   warning  'CheckCircle2' is defined but never used. Allowed unused vars must match /^_/u                                                                                               @typescript-eslint/no-unused-vars
+   27:3   warning  'XCircle' is defined but never used. Allowed unused vars must match /^_/u                                                                                                    @typescript-eslint/no-unused-vars
+   43:13  warning  Unexpected any. Specify a different type                                                                                                                                     @typescript-eslint/no-explicit-any
+   44:14  warning  Unexpected any. Specify a different type                                                                                                                                     @typescript-eslint/no-explicit-any
+   97:11  warning  'ChatSession' is defined but never used. Allowed unused vars must match /^_/u                                                                                                @typescript-eslint/no-unused-vars
+  125:10  warning  'aiLoading' is assigned a value but never used. Allowed unused elements of array destructuring must match /^_/u                                                              @typescript-eslint/no-unused-vars
+  134:26  warning  'setTerminalHeight' is assigned a value but never used. Allowed unused elements of array destructuring must match /^_/u                                                      @typescript-eslint/no-unused-vars
+  135:10  warning  'fileTreeWidth' is assigned a value but never used. Allowed unused elements of array destructuring must match /^_/u                                                          @typescript-eslint/no-unused-vars
+  135:25  warning  'setFileTreeWidth' is assigned a value but never used. Allowed unused elements of array destructuring must match /^_/u                                                       @typescript-eslint/no-unused-vars
+  136:10  warning  'aiSidebarWidth' is assigned a value but never used. Allowed unused elements of array destructuring must match /^_/u                                                         @typescript-eslint/no-unused-vars
+  136:26  warning  'setAiSidebarWidth' is assigned a value but never used. Allowed unused elements of array destructuring must match /^_/u                                                      @typescript-eslint/no-unused-vars
+  145:31  warning  Unexpected any. Specify a different type                                                                                                                                     @typescript-eslint/no-explicit-any
+  263:6   warning  React Hook useEffect has missing dependencies: 'createNewTerminal', 'isTerminalOpen', and 'terminalTabs.length'. Either include them or remove the dependency array          react-hooks/exhaustive-deps
+  276:6   warning  React Hook useEffect has a missing dependency: 'terminalTabs'. Either include it or remove the dependency array                                                              react-hooks/exhaustive-deps
+  389:6   warning  React Hook useEffect has a missing dependency: 'fetchWorkspaces'. Either include it or remove the dependency array                                                           react-hooks/exhaustive-deps
+  445:6   warning  React Hook useEffect has missing dependencies: 'copyAbsolutePath', 'deleteFile', 'handleNewFile', and 'handleNewFolder'. Either include them or remove the dependency array  react-hooks/exhaustive-deps
+  482:51  warning  'path' is assigned a value but never used. Allowed unused args must match /^_/u                                                                                              @typescript-eslint/no-unused-vars
+  783:9   warning  'sendToAI' is assigned a value but never used. Allowed unused vars must match /^_/u                                                                                          @typescript-eslint/no-unused-vars
+
+/mnt/d/NCO-Dashboard/src/pages/HistoryLearningPage.tsx
+  116:6  warning  React Hook useEffect has a missing dependency: 'fetchData'. Either include it or remove the dependency array  react-hooks/exhaustive-deps
+
+/mnt/d/NCO-Dashboard/src/pages/MCPManagement.tsx
+  154:29  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+/mnt/d/NCO-Dashboard/src/pages/PersonaManagementPage.tsx
+   42:17  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  110:17  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  127:17  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+/mnt/d/NCO-Dashboard/src/pages/RecoveryDashboard.tsx
+  186:6  warning  React Hook useEffect has a missing dependency: 'fetchData'. Either include it or remove the dependency array  react-hooks/exhaustive-deps
+
+/mnt/d/NCO-Dashboard/src/pages/SelfEvolvingPage.tsx
+  8:9  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+/mnt/d/NCO-Dashboard/src/pages/SkillsMarketplace.tsx
+  210:6   warning  React Hook useEffect has a missing dependency: 'fetchLocalSkills'. Either include it or remove the dependency array  react-hooks/exhaustive-deps
+  218:6   warning  React Hook useEffect has a missing dependency: 'fetchLocalSkills'. Either include it or remove the dependency array  react-hooks/exhaustive-deps
+  223:6   warning  React Hook useEffect has a missing dependency: 'sortSkills'. Either include it or remove the dependency array        react-hooks/exhaustive-deps
+  560:49  warning  Unexpected any. Specify a different type                                                                             @typescript-eslint/no-explicit-any
+
+/mnt/d/NCO-Dashboard/src/pages/SmartRouterPage.tsx
+  50:6  warning  React Hook useEffect has a missing dependency: 'registry'. Either include it or remove the dependency array  react-hooks/exhaustive-deps
+
+/mnt/d/NCO-Dashboard/src/pages/StreamingMarketplacePage.tsx
+  2:28  warning  'Star' is defined but never used. Allowed unused vars must match /^_/u     @typescript-eslint/no-unused-vars
+  2:34  warning  'GitFork' is defined but never used. Allowed unused vars must match /^_/u  @typescript-eslint/no-unused-vars
+  2:72  warning  'Users' is defined but never used. Allowed unused vars must match /^_/u    @typescript-eslint/no-unused-vars
+
+/mnt/d/NCO-Dashboard/src/pages/TaskMasterPage.tsx
+    5:8   warning  'TaskCard' is defined but never used. Allowed unused vars must match /^_/u                                                                                  @typescript-eslint/no-unused-vars
+    6:10  warning  'TaskDetailModal' is defined but never used. Allowed unused vars must match /^_/u                                                                           @typescript-eslint/no-unused-vars
+   94:32  warning  Unexpected any. Specify a different type                                                                                                                    @typescript-eslint/no-explicit-any
+  134:14  warning  'err' is defined but never used. Allowed unused caught errors must match /^_/u                                                                              @typescript-eslint/no-unused-vars
+  167:14  warning  'err' is defined but never used. Allowed unused caught errors must match /^_/u                                                                              @typescript-eslint/no-unused-vars
+  189:14  warning  'err' is defined but never used. Allowed unused caught errors must match /^_/u                                                                              @typescript-eslint/no-unused-vars
+  209:14  warning  'err' is defined but never used. Allowed unused caught errors must match /^_/u                                                                              @typescript-eslint/no-unused-vars
+  231:19  warning  Unexpected any. Specify a different type                                                                                                                    @typescript-eslint/no-explicit-any
+  259:19  warning  Unexpected any. Specify a different type                                                                                                                    @typescript-eslint/no-explicit-any
+  279:19  warning  Unexpected any. Specify a different type                                                                                                                    @typescript-eslint/no-explicit-any
+  289:6   warning  React Hook useEffect has missing dependencies: 'fetchTasks', 'selectedStatus', and 'selectedWorkspace'. Either include them or remove the dependency array  react-hooks/exhaustive-deps
+  303:6   warning  React Hook useEffect has a missing dependency: 'fetchTasks'. Either include it or remove the dependency array                                               react-hooks/exhaustive-deps
+  310:6   warning  React Hook useEffect has missing dependencies: 'fetchTasks', 'searchKeyword', and 'selectedWorkspace'. Either include them or remove the dependency array   react-hooks/exhaustive-deps
+  317:6   warning  React Hook useEffect has missing dependencies: 'fetchTasks', 'searchKeyword', and 'selectedStatus'. Either include them or remove the dependency array      react-hooks/exhaustive-deps
+
+/mnt/d/NCO-Dashboard/src/pages/WorkspaceTest.tsx
+   56:6   warning  React Hook useEffect has a missing dependency: 'loadTasks'. Either include it or remove the dependency array    react-hooks/exhaustive-deps
+   60:6   warning  React Hook useEffect has a missing dependency: 'syncAITasks'. Either include it or remove the dependency array  react-hooks/exhaustive-deps
+   76:59  warning  Unexpected any. Specify a different type                                                                        @typescript-eslint/no-explicit-any
+  332:89  warning  Unexpected any. Specify a different type                                                                        @typescript-eslint/no-explicit-any
+
+/mnt/d/NCO-Dashboard/src/pages/unified/HealthAndRecoveryDashboard.tsx
+    1:44  warning  'useMemo' is defined but never used. Allowed unused vars must match /^_/u                                                                                 @typescript-eslint/no-unused-vars
+  230:6   warning  React Hook useCallback has missing dependencies: 'parseReliabilityResponse' and 'parseStatsResponse'. Either include them or remove the dependency array  react-hooks/exhaustive-deps
+
+/mnt/d/NCO-Dashboard/src/pages/unified/LearningAndEvolutionDashboard.tsx
+   57:9  warning  Unexpected any. Specify a different type                                                                                               @typescript-eslint/no-explicit-any
+  183:6  warning  React Hook useEffect has missing dependencies: 'fetchData' and 'fetchHistoryData'. Either include them or remove the dependency array  react-hooks/exhaustive-deps
+
+/mnt/d/NCO-Dashboard/src/pages/unified/UnifiedMarketplace.tsx
+  2:41  warning  'ExternalLink' is defined but never used. Allowed unused vars must match /^_/u  @typescript-eslint/no-unused-vars
+
+/mnt/d/NCO-Dashboard/src/pages/unified/UnifiedPersonaManager.tsx
+   81:17  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+   95:17  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  196:17  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  213:17  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+/mnt/d/NCO-Dashboard/src/pages/unified/tabs/ActiveTasksTab.tsx
+   76:33  warning  Unexpected any. Specify a different type                                                                                                                    @typescript-eslint/no-explicit-any
+  118:32  warning  Unexpected any. Specify a different type                                                                                                                    @typescript-eslint/no-explicit-any
+  149:45  warning  'workspace' is assigned a value but never used. Allowed unused args must match /^_/u                                                                        @typescript-eslint/no-unused-vars
+  217:14  warning  'err' is defined but never used. Allowed unused caught errors must match /^_/u                                                                              @typescript-eslint/no-unused-vars
+  239:14  warning  'err' is defined but never used. Allowed unused caught errors must match /^_/u                                                                              @typescript-eslint/no-unused-vars
+  259:14  warning  'err' is defined but never used. Allowed unused caught errors must match /^_/u                                                                              @typescript-eslint/no-unused-vars
+  281:19  warning  Unexpected any. Specify a different type                                                                                                                    @typescript-eslint/no-explicit-any
+  308:19  warning  Unexpected any. Specify a different type                                                                                                                    @typescript-eslint/no-explicit-any
+  328:19  warning  Unexpected any. Specify a different type                                                                                                                    @typescript-eslint/no-explicit-any
+  338:6   warning  React Hook useEffect has missing dependencies: 'fetchTasks', 'selectedStatus', and 'selectedWorkspace'. Either include them or remove the dependency array  react-hooks/exhaustive-deps
+  345:6   warning  React Hook useEffect has missing dependencies: 'fetchTasks' and 'searchKeyword'. Either include them or remove the dependency array                         react-hooks/exhaustive-deps
+
+/mnt/d/NCO-Dashboard/src/pages/unified/tabs/AnalyticsTab.tsx
+  42:63  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  74:17  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+/mnt/d/NCO-Dashboard/src/pages/unified/tabs/BrowseTab.tsx
+   69:6   warning  React Hook useCallback has unnecessary dependencies: 'searchQuery' and 'sortSkills'. Either exclude them or remove the dependency array  react-hooks/exhaustive-deps
+  169:6   warning  React Hook useEffect has a missing dependency: 'fetchLocalSkills'. Either include it or remove the dependency array                      react-hooks/exhaustive-deps
+  177:6   warning  React Hook useEffect has a missing dependency: 'fetchLocalSkills'. Either include it or remove the dependency array                      react-hooks/exhaustive-deps
+  468:47  warning  Unexpected any. Specify a different type                                                                                                 @typescript-eslint/no-explicit-any
+
+/mnt/d/NCO-Dashboard/src/pages/unified/tabs/DaemonQueueTab.tsx
+  12:18  warning  Unexpected any. Specify a different type                                                                           @typescript-eslint/no-explicit-any
+  67:6   warning  React Hook useEffect has a missing dependency: 'selectedStatus'. Either include it or remove the dependency array  react-hooks/exhaustive-deps
+
+/mnt/d/NCO-Dashboard/src/pages/unified/tabs/EventsTab.tsx
+  60:6  warning  React Hook useCallback has unnecessary dependencies: 'daemonFilter', 'eventTypeFilter', and 'timeRangeFilter'. Either exclude them or remove the dependency array  react-hooks/exhaustive-deps
+
+/mnt/d/NCO-Dashboard/src/pages/unified/tabs/EvolutionTab.tsx
+  8:9  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+/mnt/d/NCO-Dashboard/src/pages/unified/tabs/HealthStatusTab.tsx
+  2:10  warning  'Activity' is defined but never used. Allowed unused vars must match /^_/u  @typescript-eslint/no-unused-vars
+
+/mnt/d/NCO-Dashboard/src/stores/chat-store.ts
+  7:28  warning  'AIInfo' is defined but never used. Allowed unused vars must match /^_/u  @typescript-eslint/no-unused-vars
+
+/mnt/d/NCO-Dashboard/src/types/api.ts
+  67:21  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+/mnt/d/NCO-Dashboard/src/types/chat.ts
+  12:29  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+/mnt/d/NCO-Dashboard/src/types/collaboration.ts
+  28:29  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  94:29  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+/mnt/d/NCO-Dashboard/src/types/sse.ts
+  13:9  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+/mnt/d/NCO-Dashboard/vite-file-api-plugin.ts
+  201:25  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  236:27  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  276:25  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  323:25  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  360:25  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  399:25  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  441:23  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+✖ 660 problems (0 errors, 660 warnings)
+

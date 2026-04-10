@@ -1,0 +1,14 @@
+{
+  "id": "accordioncontentwrap-1767760735815-130",
+  "name": "AccordionContentWrap",
+  "type": "component",
+  "category": "UI Component",
+  "html": "<div class=\"accordion-content-wrap\" style=\"width: 100%; height: 0px;\"><div class=\"accordion-content-block-2\"><p class=\"accordion-answer\">We provide a complete range of branding and design services — from strategy and identity creation to web design and digital experience development.</p></div></div>",
+  "css": "div.accordion-content-wrap { width: 100%; height: 0px; }",
+  "source": "https://unusually.webflow.io",
+  "sourceFile": "contact/index.html",
+  "taskId": "dl-1767760355312-xv1atzk",
+  "reusabilityScore": 80,
+  "extractedAt": "2026-01-07T04:38:55.815Z",
+  "version": "1.0.0"
+}

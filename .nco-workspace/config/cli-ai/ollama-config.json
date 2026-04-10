@@ -1,0 +1,59 @@
+{
+  "cli": "ollama",
+  "providerId": "ollama",
+  "version": "1.0.0",
+  "executable": {
+    "path": "/mnt/c/Users/lovecat/AppData/Local/Programs/Ollama/ollama.exe",
+    "type": "windows-exe",
+    "requiresTTY": false
+  },
+  "defaultOptions": {
+    "model": "llama2"
+  },
+  "ncoIntegration": {
+    "workerScript": "/mnt/c/Users/lovecat/AppData/Local/Programs/Ollama/ollama.exe run",
+    "outputFormat": "text"
+  },
+  "fileAccess": {
+    "native": false,
+    "ncoFileApi": {
+      "enabled": true,
+      "baseUrl": "http://localhost:6260/api/file-tree",
+      "endpoints": {
+        "listWorkspaces": "GET /workspaces",
+        "getTree": "GET /tree?workspace={workspace}",
+        "readFile": "GET /file?workspace={workspace}&path={path}",
+        "writeFile": "POST /file",
+        "createFile": "POST /new-file",
+        "createFolder": "POST /new-folder",
+        "deleteFile": "DELETE /file",
+        "rename": "PUT /rename"
+      },
+      "defaultWorkspace": "NCO-Dashboard"
+    },
+    "subagentDelegation": {
+      "enabled": true,
+      "description": "Use Claude subagent for complex file operations",
+      "triggerPatterns": ["파일 읽기", "파일 쓰기", "read file", "write file", "edit file"]
+    }
+  },
+  "skillTriggers": {
+    "claude-subagent-orchestration": {
+      "enabled": true,
+      "autoLoad": true,
+      "triggerPatterns": [
+        "subagent", "서브에이전트", "spawn agent", "create agent",
+        "delegate task", "작업 위임", "병렬 에이전트", "parallel agents",
+        "claude agent", "explore codebase", "코드베이스 분석", "멀티에이전트"
+      ],
+      "api": {
+        "spawn": "http://localhost:6260/api/subagent/spawn",
+        "status": "http://localhost:6260/api/subagent/status",
+        "list": "http://localhost:6260/api/subagent/list",
+        "stop": "http://localhost:6260/api/subagent/stop"
+      },
+      "cli": "./scripts/nco-subagent.sh",
+      "documentation": ".nco-workspace/docs/cli-ai/SUBAGENT-SKILL-GUIDE.md"
+    }
+  }
+}

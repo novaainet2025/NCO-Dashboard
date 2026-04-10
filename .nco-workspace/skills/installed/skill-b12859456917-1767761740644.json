@@ -1,0 +1,24 @@
+{
+  "id": "skill-b12859456917-1767761740644",
+  "name": "PricingDetailsAboutRichContent",
+  "type": "skill",
+  "category": "pricing",
+  "tags": [
+    "section"
+  ],
+  "html": "<div class=\"pricing-details-about-rich-content w-richtext\"><h3>About This Price</h3><p>Explaining different pricing levels for various features or quantities. Highlighting any applied discounts, their conditions, or how long they're valid. Details about installment plans, financing options, or accepted payment methods. Briefly mentioning how this price compares to market averages or competitors. Explaining why the price is what it is, emphasizing the quality, features, or benefits included.</p></div>",
+  "css": "",
+  "reusabilityScore": 80,
+  "sourceUrl": "https://ritovex.webflow.io/product/basic-plan/index.html",
+  "fingerprint": {
+    "contentHash": "b24663b6bf05c223",
+    "structureHash": "8e8f3d310dd7e680",
+    "combined": "ced30aba147aaa72d81cecbc"
+  },
+  "metadata": {
+    "extractedAt": "2026-01-07T04:55:40.644Z",
+    "extractorType": "skill",
+    "version": "1.0.0",
+    "registeredAt": "2026-01-07T04:55:45.307Z"
+  }
+}

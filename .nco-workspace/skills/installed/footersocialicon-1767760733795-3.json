@@ -1,0 +1,14 @@
+{
+  "id": "footersocialicon-1767760733795-3",
+  "name": "FooterSocialIcon",
+  "type": "utility",
+  "category": "Utility",
+  "html": "<a href=\"https://x.com/wrappixel\" class=\"footer-social-icon w-inline-block\"><img src=\"../images/67b02255b31413b811c048ab_si-twitter.svg\" loading=\"lazy\" alt=\"\"></a>",
+  "css": "",
+  "source": "https://awakeagency.webflow.io",
+  "sourceFile": "404/index.html",
+  "taskId": "dl-1767760355150-b8l3s2n",
+  "reusabilityScore": 70,
+  "extractedAt": "2026-01-07T04:38:53.795Z",
+  "version": "1.0.0"
+}

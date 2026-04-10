@@ -1,0 +1,371 @@
+[
+  {
+    "id": "session-mk7akjjk-qdbruvcsi",
+    "title": "병렬 처리: 안녕 다들 인사해....",
+    "description": "병렬 처리 모드로 시작된 AI 협업 세션",
+    "status": "completed",
+    "participants": [
+      "gemini",
+      "gemini-api",
+      "codex",
+      "ollama"
+    ],
+    "initiator": "gemini",
+    "workspace_id": "NCO-Dashboard",
+    "created_at": "2026-01-09T19:51:14.672Z",
+    "updated_at": "2026-01-09T19:52:18.671Z",
+    "metadata": {
+      "task_count": 1,
+      "message_count": 4,
+      "progress": 100,
+      "mode": "discussion",
+      "source": "api"
+    }
+  },
+  {
+    "id": "session-mk4115my-w96gkqq1t",
+    "title": "Gemini가 시작한 협업 테스트",
+    "description": "v2.0 - 모든 AI가 협업 시작 가능 테스트",
+    "status": "active",
+    "participants": [
+      "gemini",
+      "claude-code",
+      "aider"
+    ],
+    "workspace_id": "NCO-Dashboard",
+    "created_at": "2026-01-07T13:00:55.114Z",
+    "updated_at": "2026-01-07T13:00:55.114Z",
+    "metadata": {
+      "task_count": 0,
+      "message_count": 0,
+      "progress": 0
+    }
+  },
+  {
+    "id": "session-mjvrysm3-agz8e4yi8",
+    "title": "API 테스트 세션 3",
+    "description": "Playwright API 테스트로 생성된 세션 #3",
+    "status": "active",
+    "participants": [
+      "gemini",
+      "codex",
+      "claude-code"
+    ],
+    "workspace_id": "NCO-Dashboard",
+    "created_at": "2026-01-01T18:24:58.971Z",
+    "updated_at": "2026-01-01T18:24:58.971Z",
+    "metadata": {
+      "task_count": 0,
+      "message_count": 0,
+      "progress": 0
+    }
+  },
+  {
+    "id": "session-mjvryslo-419340f7c",
+    "title": "API 테스트 세션 2",
+    "description": "Playwright API 테스트로 생성된 세션 #2",
+    "status": "active",
+    "participants": [
+      "gemini",
+      "codex",
+      "claude-code"
+    ],
+    "workspace_id": "NCO-Dashboard",
+    "created_at": "2026-01-01T18:24:58.956Z",
+    "updated_at": "2026-01-01T18:24:58.956Z",
+    "metadata": {
+      "task_count": 0,
+      "message_count": 0,
+      "progress": 0
+    }
+  },
+  {
+    "id": "session-mjvrysl0-ku05vl5y1",
+    "title": "API 테스트 세션 1",
+    "description": "Playwright API 테스트로 생성된 세션 #1",
+    "status": "active",
+    "participants": [
+      "gemini",
+      "codex",
+      "claude-code"
+    ],
+    "workspace_id": "NCO-Dashboard",
+    "created_at": "2026-01-01T18:24:58.932Z",
+    "updated_at": "2026-01-01T18:24:58.932Z",
+    "metadata": {
+      "task_count": 0,
+      "message_count": 0,
+      "progress": 0
+    }
+  },
+  {
+    "id": "session-mjvrys5g-7o4g3bsd0",
+    "title": "API 테스트 세션 3",
+    "description": "Playwright API 테스트로 생성된 세션 #3",
+    "status": "active",
+    "participants": [
+      "gemini",
+      "codex",
+      "claude-code"
+    ],
+    "workspace_id": "NCO-Dashboard",
+    "created_at": "2026-01-01T18:24:58.372Z",
+    "updated_at": "2026-01-01T18:24:58.372Z",
+    "metadata": {
+      "task_count": 0,
+      "message_count": 0,
+      "progress": 0
+    }
+  },
+  {
+    "id": "session-mjvrys4p-6gl3iijzp",
+    "title": "API 테스트 세션 2",
+    "description": "Playwright API 테스트로 생성된 세션 #2",
+    "status": "active",
+    "participants": [
+      "gemini",
+      "codex",
+      "claude-code"
+    ],
+    "workspace_id": "NCO-Dashboard",
+    "created_at": "2026-01-01T18:24:58.345Z",
+    "updated_at": "2026-01-01T18:24:58.345Z",
+    "metadata": {
+      "task_count": 0,
+      "message_count": 0,
+      "progress": 0
+    }
+  },
+  {
+    "id": "session-mjvrypoy-kyencec5h",
+    "title": "API 테스트 세션 1",
+    "description": "Playwright API 테스트로 생성된 세션 #1",
+    "status": "active",
+    "participants": [
+      "gemini",
+      "codex",
+      "claude-code"
+    ],
+    "workspace_id": "NCO-Dashboard",
+    "created_at": "2026-01-01T18:24:55.186Z",
+    "updated_at": "2026-01-01T18:24:55.186Z",
+    "metadata": {
+      "task_count": 0,
+      "message_count": 0,
+      "progress": 0
+    }
+  },
+  {
+    "id": "session-mjvqaush-6a9q8ifdm",
+    "title": "API 테스트 세션 1",
+    "description": "Playwright API 테스트로 생성된 세션 #1",
+    "status": "active",
+    "participants": [
+      "gemini",
+      "codex",
+      "claude-code"
+    ],
+    "workspace_id": "NCO-Dashboard",
+    "created_at": "2026-01-01T17:38:22.433Z",
+    "updated_at": "2026-01-01T17:38:22.433Z",
+    "metadata": {
+      "task_count": 0,
+      "message_count": 0,
+      "progress": 0
+    }
+  },
+  {
+    "id": "session-mjhyl991-3eo7g34bi",
+    "title": "합의 도출: 프로젝트에서 TypeScript를 사용해야 할까요?...",
+    "description": "합의 도출 모드로 시작된 AI 협업 세션",
+    "status": "active",
+    "participants": [
+      "gemini",
+      "codex",
+      "ollama"
+    ],
+    "workspace_id": "NCO-Dashboard",
+    "created_at": "2025-12-23T02:21:38.197Z",
+    "updated_at": "2025-12-23T02:21:38.197Z",
+    "metadata": {
+      "task_count": 0,
+      "message_count": 0,
+      "progress": 0
+    }
+  },
+  {
+    "id": "session-mjhyl67d-kotpps3nh",
+    "title": "AI 토론: AI가 인간의 일자리를 대체할까요?...",
+    "description": "AI 토론 모드로 시작된 AI 협업 세션",
+    "status": "active",
+    "participants": [
+      "gemini",
+      "codex",
+      "ollama",
+      "claude-code"
+    ],
+    "workspace_id": "NCO-Dashboard",
+    "created_at": "2025-12-23T02:21:34.249Z",
+    "updated_at": "2025-12-23T02:21:34.249Z",
+    "metadata": {
+      "task_count": 0,
+      "message_count": 0,
+      "progress": 0
+    }
+  },
+  {
+    "id": "session-mjh040ht-j29ryriqb",
+    "title": "Test Collaboration Session",
+    "description": "Testing collaboration API",
+    "status": "completed",
+    "participants": [
+      "gemini",
+      "ollama"
+    ],
+    "workspace_id": "NCO-Dashboard",
+    "created_at": "2025-12-22T10:16:26.753Z",
+    "updated_at": "2025-12-22T10:16:26.895Z",
+    "metadata": {
+      "task_count": 1,
+      "message_count": 1,
+      "progress": 100
+    }
+  },
+  {
+    "id": "session-mjgudpyh-ms9imfrsj",
+    "title": "합의 도출: 프로젝트에서 TypeScript를 사용해야 할까요?...",
+    "description": "합의 도출 모드로 시작된 AI 협업 세션",
+    "status": "active",
+    "participants": [
+      "gemini",
+      "codex",
+      "ollama"
+    ],
+    "workspace_id": "NCO-Dashboard",
+    "created_at": "2025-12-22T07:36:01.961Z",
+    "updated_at": "2025-12-22T07:36:01.961Z",
+    "metadata": {
+      "task_count": 0,
+      "message_count": 0,
+      "progress": 0
+    }
+  },
+  {
+    "id": "session-mjgudp7s-cm9xsnt7h",
+    "title": "AI 토론: AI가 인간의 일자리를 대체할까요?...",
+    "description": "AI 토론 모드로 시작된 AI 협업 세션",
+    "status": "active",
+    "participants": [
+      "gemini",
+      "codex",
+      "ollama",
+      "claude-code"
+    ],
+    "workspace_id": "NCO-Dashboard",
+    "created_at": "2025-12-22T07:36:01.000Z",
+    "updated_at": "2025-12-22T07:36:01.000Z",
+    "metadata": {
+      "task_count": 0,
+      "message_count": 0,
+      "progress": 0
+    }
+  },
+  {
+    "id": "session-mjfzhr0r-009oxtjni",
+    "title": "합의 도출: 프로젝트에서 TypeScript를 사용해야 할까요?...",
+    "description": "합의 도출 모드로 시작된 AI 협업 세션",
+    "status": "active",
+    "participants": [
+      "gemini",
+      "codex",
+      "ollama"
+    ],
+    "workspace_id": "NCO-Dashboard",
+    "created_at": "2025-12-21T17:11:21.867Z",
+    "updated_at": "2025-12-21T17:11:21.867Z",
+    "metadata": {
+      "task_count": 0,
+      "message_count": 0,
+      "progress": 0
+    }
+  },
+  {
+    "id": "session-mjfzhp9s-rupo0v3a3",
+    "title": "AI 토론: AI가 인간의 일자리를 대체할까요?...",
+    "description": "AI 토론 모드로 시작된 AI 협업 세션",
+    "status": "active",
+    "participants": [
+      "gemini",
+      "codex",
+      "ollama",
+      "claude-code"
+    ],
+    "workspace_id": "NCO-Dashboard",
+    "created_at": "2025-12-21T17:11:19.600Z",
+    "updated_at": "2025-12-21T17:11:19.600Z",
+    "metadata": {
+      "task_count": 0,
+      "message_count": 0,
+      "progress": 0
+    }
+  },
+  {
+    "id": "session-mje5elox-gc47kf1yy",
+    "title": "AI 토론: http://localhost:6260/checkpoints 를 워크스페이스별로 체크할 수...",
+    "description": "AI 토론 모드로 시작된 AI 협업 세션",
+    "status": "active",
+    "participants": [
+      "gemini",
+      "codex",
+      "ollama",
+      "claude-code",
+      "copilot",
+      "cursor-agent"
+    ],
+    "workspace_id": "NCO-Dashboard",
+    "created_at": "2025-12-20T10:21:20.337Z",
+    "updated_at": "2025-12-20T10:26:20.102Z",
+    "metadata": {
+      "task_count": 0,
+      "message_count": 3,
+      "progress": 0
+    }
+  },
+  {
+    "id": "session-mje3kcpq-2lve3jcsb",
+    "title": "통합 테스트 세션",
+    "description": "메시지와 완료 테스트",
+    "status": "completed",
+    "participants": [
+      "gemini",
+      "codex"
+    ],
+    "workspace_id": "NCO-Dashboard",
+    "created_at": "2025-12-20T09:29:49.406Z",
+    "updated_at": "2025-12-20T09:29:49.806Z",
+    "metadata": {
+      "task_count": 1,
+      "message_count": 3,
+      "progress": 100
+    }
+  },
+  {
+    "id": "session-sample-001",
+    "title": "NCO 대시보드 마이그레이션 (샘플)",
+    "description": "IPC-Redis에서 NCO Gateway로의 전체 마이그레이션 작업",
+    "status": "completed",
+    "participants": [
+      "claude-code",
+      "gemini",
+      "codex"
+    ],
+    "workspace_id": "NCO-Dashboard",
+    "created_at": "2025-01-28T09:00:00Z",
+    "updated_at": "2025-01-28T15:30:00Z",
+    "metadata": {
+      "task_count": 15,
+      "message_count": 47,
+      "progress": 100
+    }
+  }
+]

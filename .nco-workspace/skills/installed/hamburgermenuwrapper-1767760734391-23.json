@@ -1,0 +1,14 @@
+{
+  "id": "hamburgermenuwrapper-1767760734391-23",
+  "name": "HamburgerMenuWrapper",
+  "type": "component",
+  "category": "UI Component",
+  "html": "<div class=\"hamburger-menu-wrapper preview w-nav-button\" style=\"-webkit-user-select: text;\" aria-label=\"menu\" role=\"button\" tabindex=\"0\" aria-controls=\"w-nav-overlay-0\" aria-haspopup=\"menu\" aria-expanded=\"false\"><div data-is-ix2-target=\"1\" class=\"hamburger-menu-icon\" data-w-id=\"172aa78c-2466-1efe-6376-64a512a52677\" data-animation-type=\"lottie\" data-src=\"../../other/6623da9af971285a23d620c5_Hamburger-White.json\" data-loop=\"0\" data-direction=\"1\" data-autoplay=\"0\" data-renderer=\"svg\" data-default-duration=\"4.083333333333333\" data-duration=\"0\" data-ix2-initial-state=\"0\"><svg xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" viewBox=\"0 0 50 50\" width=\"50\" height=\"50\" preserveAspectRatio=\"xMidYMid meet\" style=\"width: 100%; height: 100%; transform: translate3d(0px, 0px, 0px); content-visibility: visible;\"><defs><clipPath id=\"__lottie_element_2\"><rect width=\"50\" height=\"50\" x=\"0\" y=\"0\"></rect></clipPath></defs><g clip-path=\"url(#__lottie_element_2)\"><g transform=\"matrix(0.06669999659061432,0,0,0.06669999659061432,9.141942024230957,32.7390022277832)\" opacity=\"1\" style=\"display: block;\"><g opacity=\"1\" transform=\"matrix(1,0,0,1,0,0)\"><path stroke-linecap=\"round\" stroke-linejoin=\"round\" fill-opacity=\"0\" stroke=\"rgb(255,255,255)\" stroke-opacity=\"1\" stroke-width=\"60\" d=\" M30,30 C30,30 445.5039978027344,30 445.5039978027344,30\"></path></g></g><g transform=\"matrix(0.06669999659061432,0,0,0.06669999659061432,9.141942024230957,22.999000549316406)\" opacity=\"1\" style=\"display: block;\"><g opacity=\"1\" transform=\"matrix(1,0,0,1,0,0)\"><path stroke-linecap=\"round\" stroke-linejoin=\"round\" fill-opacity=\"0\" stroke=\"rgb(255,255,255)\" stroke-opacity=\"1\" stroke-width=\"60\" d=\" M30,30 C30,30 445.5039978027344,30 445.5039978027344,30\"></path></g></g><g transform=\"matrix(0.06669999659061432,0,0,0.06669999659061432,9.141942024230957,13.259000778198242)\" opacity=\"1\" style=\"display: block;\"><g opacity=\"1\" transform=\"matrix(1,0,0,1,0,0)\"><path stroke-linecap=\"round\" stroke-linejoin=\"round\" fill-opacity=\"0\" stroke=\"rgb(255,255,255)\" stroke-opacity=\"1\" stroke-width=\"60\" d=\" M30,30 C30,30 445.5039978027344,30 445.5039978027344,30\"></path></g></g></g></svg></div></div>",
+  "css": "div.hamburger-menu-wrapper.preview { -webkit-user-select: text; }\n\nsvg { width: 100%; height: 100%; transform: translate3d(0px, 0px, 0px); content-visibility: visible; }\n\ng { display: block; }",
+  "source": "https://vistraa.webflow.io",
+  "sourceFile": "home-pages/home-01/index.html",
+  "taskId": "dl-1767760355238-31uvkwa",
+  "reusabilityScore": 95,
+  "extractedAt": "2026-01-07T04:38:54.391Z",
+  "version": "1.0.0"
+}

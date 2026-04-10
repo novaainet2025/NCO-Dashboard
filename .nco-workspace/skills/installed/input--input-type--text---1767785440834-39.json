@@ -1,0 +1,27 @@
+{
+  "id": "input--input-type--text---1767785440834-39",
+  "name": "Input: input[type=\"text\"]",
+  "type": "component",
+  "category": "input",
+  "html": "<input type=\"text\" name=\"website\" tabindex=\"-1\" autocomplete=\"one-time-code\" aria-hidden=\"true\" style=\"position: absolute; transform: scale(0);\" data-1p-ignore=\"true\" data-lpignore=\"true\" data-form-type=\"other\" data-bwignore=\"true\" value=\"\">",
+  "css": "",
+  "js": "",
+  "tags": [
+    "input",
+    "form",
+    "ui"
+  ],
+  "metadata": {
+    "complexity": 3,
+    "usageCount": 0,
+    "dependencies": []
+  },
+  "variants": [],
+  "sourceSelector": "input[type=\"text\"]",
+  "source": "https://viral-sma.framer.website",
+  "sourceFile": "book-a-call/index.html",
+  "taskId": "dl-1767760824163-97x43xz",
+  "reusabilityScore": 30,
+  "extractedAt": "2026-01-07T11:30:40.834Z",
+  "version": "1.0.0"
+}

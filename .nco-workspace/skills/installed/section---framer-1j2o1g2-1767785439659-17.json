@@ -1,0 +1,26 @@
+{
+  "id": "section---framer-1j2o1g2-1767785439659-17",
+  "name": "Section: .framer-1j2o1g2",
+  "type": "layout",
+  "category": "section",
+  "css": ".framer-1j2o1g2 {\n}",
+  "js": "",
+  "tags": [
+    "section",
+    "layout",
+    "structure"
+  ],
+  "metadata": {
+    "complexity": 3,
+    "usageCount": 0,
+    "dependencies": []
+  },
+  "variants": [],
+  "sourceSelector": ".framer-1j2o1g2",
+  "source": "https://viral-sma.framer.website",
+  "sourceFile": "about/index.html",
+  "taskId": "dl-1767760824163-97x43xz",
+  "reusabilityScore": 30,
+  "extractedAt": "2026-01-07T11:30:39.659Z",
+  "version": "1.0.0"
+}

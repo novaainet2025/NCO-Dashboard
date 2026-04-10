@@ -1,0 +1,14 @@
+{
+  "id": "featureslidecard-1767760733073-56",
+  "name": "FeatureSlideCard",
+  "type": "component",
+  "category": "UI Component",
+  "html": "<div class=\"feature-slide-card\"><img sizes=\"(max-width: 519px) 100vw, 519px\" srcset=\"images/68f13c501d214d1b324d944c_Frame_48-p-500.webp 500w, images/68f13c501d214d1b324d944c_Frame_48.webp 519w\" alt=\"Featue Image\" src=\"images/68f13c501d214d1b324d944c_Frame_48.webp\" loading=\"lazy\"><div class=\"feature-card-info\"><div class=\"text-md\">Immersive sound</div><div class=\"feature-card-title\"><div class=\"heading-06\">PREMIUM ACOUSTIC TECHNOLOGY</div></div></div></div>",
+  "css": "",
+  "source": "https://vrtxs.webflow.io",
+  "sourceFile": "index.html",
+  "taskId": "dl-1767760355079-nl3wmx9",
+  "reusabilityScore": 90,
+  "extractedAt": "2026-01-07T04:38:53.073Z",
+  "version": "1.0.0"
+}

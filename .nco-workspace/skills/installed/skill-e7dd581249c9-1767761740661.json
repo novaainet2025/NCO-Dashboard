@@ -1,0 +1,25 @@
+{
+  "id": "skill-e7dd581249c9-1767761740661",
+  "name": "CmsTechnologyBottomCard",
+  "type": "skill",
+  "category": "card",
+  "tags": [
+    "component",
+    "interactive"
+  ],
+  "html": "<div class=\"cms-technology-bottom-card\"><div class=\"cms-technology-top-card-single\"><img src=\"../../images/68c31df2d41dabfc2b106002_Tech-Hover-Logo-5.svg\" loading=\"lazy\" alt=\"Tech Logo\" class=\"cms-technology-logo hover\" style=\"opacity: 0;\"><img src=\"../../images/68af513d78b8a9fee152810a_CMS_Technology_Logo5.svg\" loading=\"lazy\" alt=\"Tech Logo\" class=\"cms-technology-logo\" style=\"opacity: 1;\"><div class=\"cms-technology-hover-bg\" style=\"transform: translate3d(0px, 0px, 0px) scale3d(0, 0, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d;\"></div></div><div class=\"cms-technology-top-card-single\"><img src=\"../../images/68c31df2630851a6b14b16cb_Tech-Hover-Logo-6.svg\" loading=\"lazy\" alt=\"Tech Logo\" class=\"cms-technology-logo hover\" style=\"opacity: 0;\"><img src=\"../../images/68af513de56eee75a3acf1d0_CMS_Technology_Logo6.svg\" loading=\"lazy\" alt=\"Tech Logo\" class=\"cms-technology-logo\" style=\"opacity: 1;\"><div class=\"cms-technology-hover-bg\" style=\"transform: translate3d(0px, 0px, 0px) scale3d(0, 0, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d;\"></div></div><div class=\"cms-technology-top-card-single\"><img src=\"../../images/68c31df27bbf7d2042d5a94b_Tech-Hover-Logo-7.svg\" loading=\"lazy\" alt=\"Tech Logo\" class=\"cms-technology-logo hover\" style=\"opacity: 0;\"><img src=\"../../images/68af513d23a241191ad59629_CMS_Technology_Logo7.svg\" loading=\"lazy\" alt=\"Tech Logo\" class=\"cms-technology-logo\" style=\"opacity: 1;\"><div class=\"cms-technology-hover-bg\" style=\"transform: translate3d(0px, 0px, 0px) scale3d(0, 0, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d;\"></div></div></div>",
+  "css": ".cms-technology-bottom-card {\n  justify-content: space-between;\n    align-items: center;\n    width: 100%;\n    max-width: 640px;\n    display: flex;\n  grid-column-gap: 10px;\n      flex-flow: wrap;\n      justify-content: center;\n  grid-column-gap: 8px;\n}\n\n.cms-technology-top-card-single {\n  z-index: 1;\n    background-color: var(--_colors-plates---light-gray);\n    border: 1px solid #0000001a;\n    border-radius: 100%;\n    flex-flow: column;\n    justify-content: center;\n    align-items: center;\n    width: 100%;\n    max-width: 200px;\n    height: 200px;\n    display: flex;\n    position: relative;\n    overflow: hidden;\n  max-width: 170px;\n      height: 170px;\n  max-width: 100px;\n      height: 100px;\n  max-width: 70px;\n      height: 70px;\n}\n\n.cms-technology-logo {\n  width: 100%;\n      max-width: 86px;\n      margin-left: auto;\n      margin-right: auto;\n  max-width: 60px;\n  max-width: 45px;\n}\n\n.cms-technology-hover-bg {\n  z-index: -2;\n    background-color: var(--_colors-plates---primary);\n    border-radius: 50%;\n    width: 100%;\n    height: 100%;\n    position: absolute;\n    inset: 0%;\n    transform: scale(0);\n}\n\nimg.cms-technology-logo.hover { opacity: 0; }\n\nimg.cms-technology-logo { opacity: 1; }\n\ndiv.cms-technology-hover-bg { transform: translate3d(0px, 0px, 0px) scale3d(0, 0, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d; }",
+  "reusabilityScore": 90,
+  "sourceUrl": "https://ritovex.webflow.io/template-pages/services/index.html",
+  "fingerprint": {
+    "contentHash": "114279cf96317138",
+    "structureHash": "93cafc1dde18eebd",
+    "combined": "18e6f65bf2b68e0b23b2c433"
+  },
+  "metadata": {
+    "extractedAt": "2026-01-07T04:55:40.661Z",
+    "extractorType": "skill",
+    "version": "1.0.0",
+    "registeredAt": "2026-01-07T04:55:44.991Z"
+  }
+}

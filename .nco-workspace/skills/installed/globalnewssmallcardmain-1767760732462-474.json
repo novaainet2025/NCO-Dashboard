@@ -1,0 +1,14 @@
+{
+  "id": "globalnewssmallcardmain-1767760732462-474",
+  "name": "GlobalNewsSmallCardMain",
+  "type": "component",
+  "category": "UI Component",
+  "html": "<div role=\"list\" class=\"global-news-small-card-main is_footer w-dyn-items\"><div role=\"listitem\" class=\"w-dyn-item\"><div class=\"new-small-item is_footer\"><div class=\"small-news-image-wrap is_footer-event\"><img src=\"images/68c294bf20615696c957d1dd_event_(4).avif\" loading=\"lazy\" alt=\"\" sizes=\"100vw\" srcset=\"images/68c294bf20615696c957d1dd_event_(4)-p-500.avif 500w, images/68c294bf20615696c957d1dd_event_(4).avif 728w\"></div><div class=\"new-small-content-wrap is_footer\"><div class=\"font-width-600\">September 11, 2025</div><div>Unlocking the Secrets of Sustainable, Tips for Eco-Friendly Homeowners</div></div></div></div><div role=\"listitem\" class=\"w-dyn-item\"><div class=\"new-small-item is_footer\"><div class=\"small-news-image-wrap is_footer-event\"><img src=\"images/68c2af778560c740b7746039_news_(6).avif\" loading=\"lazy\" alt=\"\"></div><div class=\"new-small-content-wrap is_footer\"><div class=\"font-width-600\">September 11, 2025</div><div>Alumni Success Stories Graduates Making an Impact Around the World</div></div></div></div></div>",
+  "css": "",
+  "source": "https://oxbridge-template.webflow.io",
+  "sourceFile": "index.html",
+  "taskId": "dl-1767760355011-0kunbb2",
+  "reusabilityScore": 95,
+  "extractedAt": "2026-01-07T04:38:52.462Z",
+  "version": "1.0.0"
+}

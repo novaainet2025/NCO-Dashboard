@@ -1,0 +1,24 @@
+{
+  "id": "skill-b7289502d26a-1767761740663",
+  "name": "TeamMemberTypography",
+  "type": "skill",
+  "category": "other",
+  "tags": [
+    "section"
+  ],
+  "html": "<div class=\"team-member-typography\"><a href=\"../../team-members/sarah-johnson/index.html\" class=\"team-member-name\">Sarah Johnson</a><div class=\"team-member-bio\">Front End Developer</div></div>",
+  "css": ".team-member-typography {\n  grid-row-gap: 2px;\n    flex-flow: column;\n    justify-content: flex-start;\n    align-items: flex-start;\n    padding: 16px;\n    display: flex;\n  padding: 10px;\n  padding-bottom: 0;\n      padding-left: 0;\n      padding-right: 0;\n}\n\n.team-member-name {\n  color: var(--_colors-plates---primary);\n    font-size: var(--_typography---titles--h5);\n    letter-spacing: -.48px;\n    font-weight: 700;\n    text-decoration: none;\n}\n\n.team-member-bio {\n  color: var(--_colors-plates---gray);\n}",
+  "reusabilityScore": 70,
+  "sourceUrl": "https://ritovex.webflow.io/template-pages/team-members/index.html",
+  "fingerprint": {
+    "contentHash": "31c95001d1dfc99d",
+    "structureHash": "aba4638856a0d0ed",
+    "combined": "ffd94fb97466ee02eb0a9293"
+  },
+  "metadata": {
+    "extractedAt": "2026-01-07T04:55:40.663Z",
+    "extractorType": "skill",
+    "version": "1.0.0",
+    "registeredAt": "2026-01-07T04:55:45.544Z"
+  }
+}

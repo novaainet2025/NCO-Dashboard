@@ -1,0 +1,27 @@
+{
+  "id": "skill-f4590b50b070-1767760973041",
+  "name": "Button",
+  "type": "skill",
+  "category": "card",
+  "tags": [
+    "component",
+    "interactive",
+    "modern-layout"
+  ],
+  "html": "<button style=\"position:absolute;top:50%;width:56px;height:56px;border-radius:50%;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;z-index:1000;left:85%;transform:translate(-50%, -50%);background:rgb(166, 173, 191)\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 20 20\" fill=\"none\"><path d=\"M8 4L14 10L8 16\" stroke=\"rgb(255, 255, 255)\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg></button>",
+  "css": "button { position:absolute;top:50%;width:56px;height:56px;border-radius:50%;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;z-index:1000;left:85%;transform:translate(-50%, -50%);background:rgb(166, 173, 191) }",
+  "reusabilityScore": 90,
+  "sourceUrl": "https://fitflow-template.framer.website/",
+  "fingerprint": {
+    "contentHash": "35789a56cd39870c",
+    "structureHash": "2e7416c089842be2",
+    "combined": "c09652ebfe15bb4900306c48"
+  },
+  "metadata": {
+    "extractedAt": "2026-01-07T04:42:53.041Z",
+    "extractorType": "skill",
+    "version": "1.0.0",
+    "registeredAt": "2026-01-07T04:42:53.080Z"
+  },
+  "aiAnalysis": []
+}

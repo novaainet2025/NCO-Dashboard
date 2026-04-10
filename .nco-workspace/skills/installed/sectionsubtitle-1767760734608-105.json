@@ -1,0 +1,14 @@
+{
+  "id": "sectionsubtitle-1767760734608-105",
+  "name": "SectionSubTitle",
+  "type": "component",
+  "category": "UI Component",
+  "html": "<div class=\"section-sub-title testimonial\"><span class=\"sub-title-color\">//</span> My Testimonial</div>",
+  "css": "",
+  "source": "https://vistraa.webflow.io",
+  "sourceFile": "home-pages/home-01/index.html",
+  "taskId": "dl-1767760355238-31uvkwa",
+  "reusabilityScore": 60,
+  "extractedAt": "2026-01-07T04:38:54.608Z",
+  "version": "1.0.0"
+}

@@ -1,0 +1,26 @@
+{
+  "id": "section---framer-5grxw-1767790156329-8",
+  "name": "Section: .framer-5grXw",
+  "type": "layout",
+  "category": "section",
+  "css": ".framer-5grXw {\n  display: flex;\n  flex-direction: row;\n  padding: 48px;\n  max-width: 100%;\n  width: 1184px;\n  background: rgba(0, 0, 0, 0) none repeat scroll 0% 0% / auto padding-box border-box;\n}",
+  "js": "",
+  "tags": [
+    "section",
+    "layout",
+    "structure"
+  ],
+  "metadata": {
+    "complexity": 3,
+    "usageCount": 0,
+    "dependencies": []
+  },
+  "variants": [],
+  "sourceSelector": ".framer-5grXw",
+  "source": "https://cryptix.framer.website",
+  "sourceFile": "404/index.html",
+  "taskId": "dl-1767760823551-8f3v9nn",
+  "reusabilityScore": 30,
+  "extractedAt": "2026-01-07T12:49:16.329Z",
+  "version": "1.0.0"
+}

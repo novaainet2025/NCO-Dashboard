@@ -1,0 +1,25 @@
+{
+  "id": "skill-f80b6a91bf5f-1767761740663",
+  "name": "TeamMemberWrapper",
+  "type": "skill",
+  "category": "form",
+  "tags": [
+    "section",
+    "interactive"
+  ],
+  "html": "<div class=\"team-member-wrapper\"><div class=\"team-member-image-wrapper\"><img src=\"../../images/68aa12ecc435e679477237ef_Team_Member_Image5.jpg\" loading=\"lazy\" alt=\"\" class=\"team-member-image\"><div class=\"team-member-social-media-wrapper\" style=\"opacity: 0; transform: translate3d(0px, 100%, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d;\"><a href=\"https://www.facebook.com/\" target=\"_blank\" class=\"team-member-social-media-link-block w-inline-block\"><div class=\"team-member-social-media-icon\"></div></a><a href=\"https://www.instagram.com/\" target=\"_blank\" class=\"team-member-social-media-link-block w-inline-block\"><div class=\"team-member-social-media-icon\"></div></a><a href=\"https://x.com/\" target=\"_blank\" class=\"team-member-social-media-link-block w-inline-block\"><div class=\"team-member-social-media-icon\"></div></a><a href=\"http://linkedin.com/\" target=\"_blank\" class=\"team-member-social-media-link-block w-inline-block\"><div class=\"team-member-social-media-icon\"></div></a></div></div><div class=\"team-member-typography\"><a href=\"../../team-members/sarah-johnson/index.html\" class=\"team-member-name\">Sarah Johnson</a><div class=\"team-member-bio\">Front End Developer</div></div></div>",
+  "css": ".team-member-image-wrapper {\n  border-radius: 20px;\n    display: block;\n    position: relative;\n    overflow: hidden;\n  border-radius: 12px;\n}\n\n.team-member-image {\n  width: 100%;\n}\n\n.team-member-social-media-wrapper {\n  grid-column-gap: 8px;\n    background-color: #0000004d;\n    flex-flow: row;\n    justify-content: center;\n    align-items: center;\n    display: flex;\n    position: absolute;\n    inset: 0%;\n}\n\n.team-member-social-media-link-block {\n  border: 1px solid var(--_colors-plates---light-gray);\n    color: var(--_colors-plates---white);\n    border-radius: 12px;\n    flex-flow: column;\n    justify-content: center;\n    align-items: center;\n    width: 100%;\n    max-width: 48px;\n    height: 48px;\n    font-family: \"Fa Brands 400\", Arial, sans-serif;\n    font-size: 20px;\n    text-decoration: none;\n    display: flex;\n  border-radius: 8px;\n      max-width: 40px;\n      height: 40px;\n      font-size: 18px;\n}\n\n.w-inline-block {\n  max-width: 100%;\n    display: inline-block;\n}\n\n.team-member-typography {\n  grid-row-gap: 2px;\n    flex-flow: column;\n    justify-content: flex-start;\n    align-items: flex-start;\n    padding: 16px;\n    display: flex;\n  padding: 10px;\n  padding-bottom: 0;\n      padding-left: 0;\n      padding-right: 0;\n}\n\n.team-member-name {\n  color: var(--_colors-plates---primary);\n    font-size: var(--_typography---titles--h5);\n    letter-spacing: -.48px;\n    font-weight: 700;\n    text-decoration: none;\n}\n\n.team-member-bio {\n  color: var(--_colors-plates---gray);\n}\n\ndiv.team-member-social-media-wrapper { opacity: 0; transform: translate3d(0px, 100%, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d; }",
+  "reusabilityScore": 70,
+  "sourceUrl": "https://ritovex.webflow.io/template-pages/team-members/index.html",
+  "fingerprint": {
+    "contentHash": "cb7937ecd14fd9db",
+    "structureHash": "8ad7438303a8a0e3",
+    "combined": "7f2b9ce89c8c7cf8254c4b8e"
+  },
+  "metadata": {
+    "extractedAt": "2026-01-07T04:55:40.663Z",
+    "extractorType": "skill",
+    "version": "1.0.0",
+    "registeredAt": "2026-01-07T04:55:45.538Z"
+  }
+}

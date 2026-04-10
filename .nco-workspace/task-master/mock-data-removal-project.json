@@ -1,0 +1,96 @@
+{
+  "id": "mock-data-removal",
+  "name": "Mock 데이터 및 하드코딩 제거 프로젝트",
+  "description": "NCO Dashboard의 모든 mock 데이터, 임시 데이터, 하드코딩된 기능을 실제 데이터로 변환",
+  "status": "in_progress",
+  "createdAt": "2025-01-15T00:00:00Z",
+  "updatedAt": "2025-01-15T00:00:00Z",
+  "tasks": [
+    {
+      "id": "task-1-audit",
+      "name": "Mock 데이터 전체 감사",
+      "description": "모든 vite 플러그인과 src 파일에서 mock/fake/hardcoded 데이터 찾기",
+      "status": "in_progress",
+      "priority": 10,
+      "assignedAI": ["claude-code", "cursor-agent"],
+      "category": "code-review",
+      "dependencies": []
+    },
+    {
+      "id": "task-2-daemons-plugin",
+      "name": "vite-daemons-plugin.ts 변환",
+      "description": "generateMockDaemons()를 실제 NCO API 호출로 변환",
+      "status": "pending",
+      "priority": 9,
+      "assignedAI": ["claude-code"],
+      "category": "optimization",
+      "dependencies": ["task-1-audit"]
+    },
+    {
+      "id": "task-3-health-plugin",
+      "name": "vite-health-plugin.ts 하드코딩 제거",
+      "description": "Math.random() 하드코딩 제거, 실제 rate limit 데이터로 변환",
+      "status": "pending",
+      "priority": 9,
+      "assignedAI": ["claude-code"],
+      "category": "optimization",
+      "dependencies": ["task-1-audit"]
+    },
+    {
+      "id": "task-4-ai-providers",
+      "name": "vite-ai-providers-plugin.ts 변환",
+      "description": "DEFAULT_PROVIDERS를 실제 DB/API에서 로드하도록 변경",
+      "status": "pending",
+      "priority": 8,
+      "assignedAI": ["claude-code"],
+      "category": "optimization",
+      "dependencies": ["task-1-audit"]
+    },
+    {
+      "id": "task-5-vulnerability-search",
+      "name": "vulnerability-search.ts mock 제거",
+      "description": "processMockData() 제거, 실제 CVE DB 연동",
+      "status": "pending",
+      "priority": 7,
+      "assignedAI": ["claude-code"],
+      "category": "optimization",
+      "dependencies": ["task-1-audit"]
+    },
+    {
+      "id": "task-6-other-components",
+      "name": "기타 컴포넌트 mock 데이터 제거",
+      "description": "각 파일별로 체계적으로 mock 데이터 제거",
+      "status": "pending",
+      "priority": 6,
+      "assignedAI": ["claude-code", "cursor-agent"],
+      "category": "optimization",
+      "dependencies": ["task-2-daemons-plugin", "task-3-health-plugin", "task-4-ai-providers", "task-5-vulnerability-search"]
+    },
+    {
+      "id": "task-7-visual-verification",
+      "name": "시각적 확인 및 테스트",
+      "description": "각 단계마다 시각적 확인 및 테스트 통과 확인",
+      "status": "pending",
+      "priority": 5,
+      "assignedAI": ["gemini", "copilot"],
+      "category": "e2e-test",
+      "dependencies": ["task-6-other-components"]
+    },
+    {
+      "id": "task-8-final-test",
+      "name": "전체 통합 테스트",
+      "description": "전체 통합 테스트 및 최종 검증",
+      "status": "pending",
+      "priority": 4,
+      "assignedAI": ["claude-code", "cursor-agent", "copilot"],
+      "category": "integration",
+      "dependencies": ["task-7-visual-verification"]
+    }
+  ],
+  "metadata": {
+    "collaborationMode": "parallel",
+    "autoProgress": true,
+    "stopOnError": false,
+    "maxConcurrent": 4
+  }
+}

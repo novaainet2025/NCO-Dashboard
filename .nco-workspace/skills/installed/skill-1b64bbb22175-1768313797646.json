@@ -1,0 +1,24 @@
+{
+  "id": "skill-1b64bbb22175-1768313797646",
+  "name": "WDropdownList6",
+  "type": "skill",
+  "category": "navigation",
+  "tags": [
+    "component"
+  ],
+  "html": "<nav class=\"faq-accordion-ans-wrap w-dropdown-list\" id=\"w-dropdown-list-6\" aria-labelledby=\"w-dropdown-toggle-6\" style=\"opacity: 0; width: 100%; height: 0px; display: none;\"><div class=\"faq-accordion-content-wrap\"><p class=\"faq-accordion-ans\">I specialize in web design, UI/UX design, and branding — helping<br>individuals and businesses build strong, professional digital presences.<br>I also offer custom Webflow development for portfolio.</p></div></nav>",
+  "css": "#w-dropdown-list-6 { opacity: 0; width: 100%; height: 0px; display: none; }\n\n.faq-accordion-ans-wrap {\n  background-color: #0000;\n    display: block;\n    position: static;\n    overflow: hidden;\n}\n\n.w-dropdown-list {\n  background: #ddd;\n    min-width: 100%;\n    display: none;\n    position: absolute;\n}\n\n.faq-accordion-content-wrap {\n  max-width: 522px;\n    padding-bottom: 22px;\n    padding-left: 0;\n    padding-right: 0;\n  padding-bottom: 20px;\n      padding-left: 0;\n      padding-right: 20px;\n  padding-bottom: 15px;\n      padding-left: 0;\n      padding-right: 15px;\n}\n\n.faq-accordion-ans {\n  color: #646a69;\n    max-width: 522px;\n    margin-bottom: 0;\n    font-size: 16px;\n    font-weight: 500;\n    line-height: 26px;\n  font-size: 15px;\n  max-width: 100%;\n      font-size: 11px;\n      line-height: 150%;\n  max-width: 100%;\n      font-size: 13px;\n      line-height: 140%;\n}",
+  "reusabilityScore": 90,
+  "sourceUrl": "/mnt/d/NCO-Dashboard/downloads/dl-1767760355238-31uvkwa/inner-pages/about-us/index.html",
+  "fingerprint": {
+    "contentHash": "4af50d25f0f7ec32",
+    "structureHash": "4b8b7f96a846abc0",
+    "combined": "e676314366d5ec0d7ab398bc"
+  },
+  "metadata": {
+    "extractedAt": "2026-01-13T14:16:37.646Z",
+    "extractorType": "skill",
+    "version": "1.0.0",
+    "registeredAt": "2026-01-13T14:16:38.087Z"
+  }
+}

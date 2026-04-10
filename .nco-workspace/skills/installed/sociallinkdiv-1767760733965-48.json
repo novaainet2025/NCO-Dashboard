@@ -1,0 +1,14 @@
+{
+  "id": "sociallinkdiv-1767760733965-48",
+  "name": "SocialLinkDiv",
+  "type": "utility",
+  "category": "Utility",
+  "html": "<div class=\"social-link-div\"><a href=\"https://x.com/wrappixel\" class=\"twitter-link w-inline-block\"><img width=\"20\" height=\"20\" alt=\"twitter-icon\" src=\"images/67addc1083998f646851a971_twitter.png\" loading=\"lazy\"></a><a href=\"https://www.linkedin.com/company/wrappixel/\" class=\"w-inline-block\"><img width=\"20\" height=\"20\" alt=\"linkedin-icon\" src=\"images/67addc10396a59bde77d300f_linkedin.png\" loading=\"lazy\" class=\"linkedin-link\"></a></div>",
+  "css": "",
+  "source": "https://awakeagency.webflow.io",
+  "sourceFile": "index.html",
+  "taskId": "dl-1767760355150-b8l3s2n",
+  "reusabilityScore": 90,
+  "extractedAt": "2026-01-07T04:38:53.965Z",
+  "version": "1.0.0"
+}

@@ -1,0 +1,27 @@
+{
+  "id": "skill-735ed98a58b1-1767760943496",
+  "name": "Framer1xylp37",
+  "type": "skill",
+  "category": "navigation",
+  "tags": [
+    "component",
+    "interactive",
+    "modern-layout"
+  ],
+  "html": "<nav class=\"framer-1xylp37\" data-framer-name=\"Navigation\" style=\"opacity: 1;\"><!--$--><div class=\"framer-1s1nblq-container\" style=\"opacity: 1;\"><!--$--><a class=\"framer-yzE2X framer-efHbl framer-mbWKf framer-4z8jf4 framer-v-4z8jf4 framer-1ia77ko\" data-framer-name=\"Active\" style=\"background-color: rgba(255, 255, 255, 0); opacity: 1;\" href=\"../\"><div class=\"framer-1kxah8y\" data-framer-name=\"Label\" style=\"outline: none; display: flex; flex-direction: column; justify-content: flex-start; flex-shrink: 0; --framer-paragraph-spacing: 0px; transform: none; opacity: 1;\" data-framer-component-type=\"RichTextContainer\"><p class=\"framer-text framer-styles-preset-qgga28\" data-styles-preset=\"hSEcecg2j\">Home</p></div></a><!--/$--></div><!--/$--><!--$--><div class=\"framer-163md9c-container\" style=\"opacity: 1;\"><!--$--><a class=\"framer-yzE2X framer-efHbl framer-mbWKf framer-4z8jf4 framer-v-4z8jf4 framer-1ia77ko\" data-framer-name=\"Active\" style=\"background-color: rgba(255, 255, 255, 0); opacity: 1;\" href=\"../../blog/blog/index.html\"><div class=\"framer-1kxah8y\" data-framer-name=\"Label\" style=\"outline: none; display: flex; flex-direction: column; justify-content: flex-start; flex-shrink: 0; --framer-paragraph-spacing: 0px; transform: none; opacity: 1;\" data-framer-component-type=\"RichTextContainer\"><p class=\"framer-text framer-styles-preset-qgga28\" data-styles-preset=\"hSEcecg2j\">Guides</p></div></a><!--/$--></div><!--/$--><!--$--><div class=\"framer-1smahva-container\" style=\"opacity: 1;\"><!--$--><a class=\"framer-yzE2X framer-efHbl framer-mbWKf framer-4z8jf4 framer-v-4z8jf4 framer-1ia77ko\" data-framer-name=\"Active\" style=\"background-color: rgba(255, 255, 255, 0); opacity: 1;\" href=\"../../blog/support/index.html\"><div class=\"framer-1kxah8y\" data-framer-name=\"Label\" style=\"outline: none; display: flex; flex-direction: column; justify-content: flex-start; flex-shrink: 0; --framer-paragraph-spacing: 0px; transform: none; opacity: 1;\" data-framer-component-type=\"RichTextContainer\"><p class=\"framer-text framer-styles-preset-qgga28\" data-styles-preset=\"hSEcecg2j\">Support</p></div></a><!--/$--></div><!--/$--><div class=\"framer-11okh64-container\" style=\"opacity: 1;\"><!--$--><a class=\"framer-yzE2X framer-efHbl framer-mbWKf framer-4z8jf4 framer-v-4z8jf4 framer-1ia77ko\" data-framer-name=\"Active\" style=\"background-color: rgba(255, 255, 255, 0); opacity: 1;\" href=\"../../blog/404/index.html\"><div class=\"framer-1kxah8y\" data-framer-name=\"Label\" style=\"outline: none; display: flex; flex-direction: column; justify-content: flex-start; flex-shrink: 0; --framer-paragraph-spacing: 0px; transform: none; opacity: 1;\" data-framer-component-type=\"RichTextContainer\"><p class=\"framer-text framer-styles-preset-qgga28\" data-styles-preset=\"hSEcecg2j\">404</p></div></a><!--/$--></div></nav>",
+  "css": "nav.framer-1xylp37 { opacity: 1; }\n\ndiv.framer-1s1nblq-container { opacity: 1; }\n\na.framer-yzE2X.framer-efHbl { background-color: rgba(255, 255, 255, 0); opacity: 1; }\n\ndiv.framer-1kxah8y { outline: none; display: flex; flex-direction: column; justify-content: flex-start; flex-shrink: 0; --framer-paragraph-spacing: 0px; transform: none; opacity: 1; }\n\ndiv.framer-163md9c-container { opacity: 1; }\n\ndiv.framer-1smahva-container { opacity: 1; }\n\ndiv.framer-11okh64-container { opacity: 1; }",
+  "reusabilityScore": 92,
+  "sourceUrl": "https://wallettemplate.framer.website/blog/a-beginner-s-guide-to-bitcoin-mining/index.html",
+  "fingerprint": {
+    "contentHash": "e927b9c16fe48b94",
+    "structureHash": "6ba7ef9ee65d4530",
+    "combined": "b69d263f489e0657c2be1e10"
+  },
+  "metadata": {
+    "extractedAt": "2026-01-07T04:42:23.496Z",
+    "extractorType": "skill",
+    "version": "1.0.0",
+    "registeredAt": "2026-01-07T04:42:24.175Z"
+  },
+  "aiAnalysis": []
+}

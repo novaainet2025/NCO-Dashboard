@@ -1,0 +1,26 @@
+{
+  "id": "section--section-1767790156628-19",
+  "name": "Section: section",
+  "type": "layout",
+  "category": "section",
+  "css": "section {\n}",
+  "js": "",
+  "tags": [
+    "section",
+    "layout",
+    "structure"
+  ],
+  "metadata": {
+    "complexity": 3,
+    "usageCount": 0,
+    "dependencies": []
+  },
+  "variants": [],
+  "sourceSelector": "section",
+  "source": "https://cryptix.framer.website",
+  "sourceFile": "index.html",
+  "taskId": "dl-1767760823551-8f3v9nn",
+  "reusabilityScore": 30,
+  "extractedAt": "2026-01-07T12:49:16.628Z",
+  "version": "1.0.0"
+}

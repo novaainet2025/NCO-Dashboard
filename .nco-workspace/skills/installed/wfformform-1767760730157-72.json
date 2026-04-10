@@ -1,0 +1,14 @@
+{
+  "id": "wfformform-1767760730157-72",
+  "name": "WfFormForm",
+  "type": "component",
+  "category": "UI Component",
+  "html": "<form id=\"wf-form-Form\" name=\"wf-form-Form\" data-name=\"Form\" method=\"get\" class=\"form_form\" data-wf-page-id=\"690a78da5b6e494cd289b991\" data-wf-element-id=\"c4c0747c-8b57-c681-55c3-99897ab859fe\" aria-label=\"Form\"><div class=\"form_par\"><div class=\"form_field-wrapper\"><label for=\"full-name\" class=\"text-sm text-color-secondary\">your full Name</label><input class=\"form_input w-input\" maxlength=\"256\" name=\"full-name\" data-name=\"full name\" placeholder=\"\" type=\"text\" id=\"full-name\" style=\"\"></div><div class=\"form_field-wrapper\"><label for=\"email-address\" class=\"text-sm text-color-secondary\">Your email address</label><input class=\"form_input w-input\" maxlength=\"256\" name=\"email-address\" data-name=\"email address\" placeholder=\"\" type=\"email\" id=\"email-address\" style=\"\"></div></div><div class=\"form_field-wrapper\"><label for=\"Message-3\" class=\"text-sm text-color-secondary\">Type your message...</label><textarea id=\"Message-3\" name=\"Message\" maxlength=\"5000\" data-name=\"Message\" placeholder=\"\" class=\"form_input is-text-area w-input\" style=\"\"></textarea></div><input type=\"submit\" data-wait=\"Please wait...\" class=\"button is-form-submit w-button\" value=\"Submit\" style=\"\"></form>",
+  "css": "",
+  "source": "https://congra-temlis.webflow.io",
+  "sourceFile": "speakers/alex-carter/index.html",
+  "taskId": "dl-1767760339146-z1mdbal",
+  "reusabilityScore": 81,
+  "extractedAt": "2026-01-07T04:38:50.157Z",
+  "version": "1.0.0"
+}

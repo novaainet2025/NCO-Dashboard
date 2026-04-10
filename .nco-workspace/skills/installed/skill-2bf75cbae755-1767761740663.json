@@ -1,0 +1,24 @@
+{
+  "id": "skill-2bf75cbae755-1767761740663",
+  "name": "ChangelogCard",
+  "type": "skill",
+  "category": "card",
+  "tags": [
+    "component"
+  ],
+  "html": "<div class=\"changelog-card\"><div class=\"changelog-card-title-wrap\"><h3 class=\"changelog-heading\">Version 1.0:</h3></div><div class=\"changelog-card-details\"><h3 class=\"changelog-card-details-date\">June 18, 2025</h3><div class=\"changelog-card-details-text\">First Releise</div></div></div>",
+  "css": ".changelog-card {\n  background-color: #eee;\n    border-radius: 20px;\n    padding: 20px 30px;\n  border-radius: 16px;\n      padding: 20px;\n  border-radius: 12px;\n  padding: 16px;\n}\n\n.changelog-card-title-wrap {\n  border-bottom: 1px solid #0000001a;\n    margin-bottom: 22px;\n    padding-bottom: 22px;\n  margin-bottom: 20px;\n      padding-bottom: 16px;\n}\n\n.changelog-heading {\n  color: var(--_colors-plates---primary);\n    font-size: var(--_typography---titles--h4);\n    letter-spacing: -.56px;\n    font-weight: 700;\n    line-height: 150%;\n}\n\n.changelog-card-details-date {\n  margin-bottom: 10px;\n}\n\n.changelog-card-details-text {\n  color: var(--_colors-plates---gray);\n    font-size: var(--_typography---paragraphs--md-body);\n    font-weight: 400;\n}",
+  "reusabilityScore": 90,
+  "sourceUrl": "https://ritovex.webflow.io/utility-pages/changelog/index.html",
+  "fingerprint": {
+    "contentHash": "d1d5b8e0690e7eb5",
+    "structureHash": "6ade97fc6b7206f6",
+    "combined": "db86115e1690d2b21682edb8"
+  },
+  "metadata": {
+    "extractedAt": "2026-01-07T04:55:40.663Z",
+    "extractorType": "skill",
+    "version": "1.0.0",
+    "registeredAt": "2026-01-07T04:55:45.018Z"
+  }
+}

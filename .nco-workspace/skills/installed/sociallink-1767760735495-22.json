@@ -1,0 +1,14 @@
+{
+  "id": "sociallink-1767760735495-22",
+  "name": "SocialLink",
+  "type": "utility",
+  "category": "Utility",
+  "html": "<a aria-label=\"X Link\" data-w-id=\"f3056b83-2789-ec82-06f0-2d9abd7c37be\" href=\"https://www.x.com/\" target=\"_blank\" class=\"social-link is-alternate w-inline-block\"><div class=\"social-icon-wrap\"><div style=\"transform: translate3d(0px, 0%, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d;\" class=\"social-icon w-embed\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"currentColor\"><path d=\"M8 2H1L9.26086 13.0145L1.44995 21.9999H4.09998L10.4883 14.651L16 22H23L14.3917 10.5223L21.8001 2H19.1501L13.1643 8.88578L8 2ZM17 20L5 4H7L19 20H17Z\"></path></svg></div><div style=\"transform: translate3d(0px, 0%, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d;\" class=\"social-icon w-embed\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"currentColor\"><path d=\"M8 2H1L9.26086 13.0145L1.44995 21.9999H4.09998L10.4883 14.651L16 22H23L14.3917 10.5223L21.8001 2H19.1501L13.1643 8.88578L8 2ZM17 20L5 4H7L19 20H17Z\"></path></svg></div></div></a>",
+  "css": "div.social-icon.w-embed { transform: translate3d(0px, 0%, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d; }",
+  "source": "https://unusually.webflow.io",
+  "sourceFile": "about/index.html",
+  "taskId": "dl-1767760355312-xv1atzk",
+  "reusabilityScore": 92,
+  "extractedAt": "2026-01-07T04:38:55.495Z",
+  "version": "1.0.0"
+}

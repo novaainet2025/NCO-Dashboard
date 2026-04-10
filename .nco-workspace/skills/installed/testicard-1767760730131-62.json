@@ -1,0 +1,14 @@
+{
+  "id": "testicard-1767760730131-62",
+  "name": "TestiCard",
+  "type": "component",
+  "category": "UI Component",
+  "html": "<div class=\"testi_card swiper-slide\"><div class=\"testi_left\"><div class=\"text-xl\">audience</div><div class=\"testi_profile\"><div class=\"testi_img\"><img src=\"../../images/690cc49f4d2b25d0ad05dd6e_Author_Image-2.avif\" loading=\"lazy\" alt=\"\" class=\"img\"></div><div class=\"testi_details\"><div class=\"text-xl\">Sarah T.</div><div class=\"text-color-secondary\">DeepTechCo</div></div></div></div><div class=\"testi_testi\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"100%\" viewBox=\"0 0 64 64\" fill=\"none\" class=\"testi_icon\"><path d=\"M6.66669 13.3335H29.3334V33.7335L17.3814 50.6668H10.12L17.2294 34.6668H6.66669V13.3335ZM34.6667 13.3335H57.3334V33.7335L45.3814 50.6668H38.12L45.2294 34.6668H34.6667V13.3335Z\" fill=\"#2562FE\"></path></svg><div class=\"testi_text\">“Attending tech nexus 2024 was one of the best decisions I’ve made this year. The event was well-organized, the content was relevant, and the speakers were truly experts in their fields. I not only gained valuable insights into upcoming trends but also built connections with peers and leaders that have already turned into meaningful business opportunities. .”</div></div></div>",
+  "css": "",
+  "source": "https://congra-temlis.webflow.io",
+  "sourceFile": "speakers/alex-carter/index.html",
+  "taskId": "dl-1767760339146-z1mdbal",
+  "reusabilityScore": 95,
+  "extractedAt": "2026-01-07T04:38:50.131Z",
+  "version": "1.0.0"
+}

@@ -1,0 +1,27 @@
+{
+  "id": "footer---framer-5grxw-1767790156635-22",
+  "name": "Footer: .framer-5grXw",
+  "type": "component",
+  "category": "footer",
+  "html": "<footer class=\"framer-5grXw framer-PBwPv framer-MNF3p framer-PZeBs framer-TN3Xf framer-9ruh9l framer-v-9ruh9l\" data-border=\"true\" data-framer-name=\"Desktop\" style=\"--border-bottom-width: 0px; --border-color: var(--token-0aa53fec-fefb-40a3-a229-e26994a82701, rgba(255, 255, 255, 0.3)); --border-left-width: 1px; --border-right-width: 1px; --border-style: solid; --border-top-width: 0px; max-width: 100%; width: 100%; opacity: 1;\"><div class=\"framer-xxxoqb\" data-framer-name=\"LeftContent\" style=\"opacity: 1;\"><div class=\"framer-ea35qj\" data-framer-name=\"Top\" style=\"opacity: 1;\"><div class=\"framer-a8bwhf\" style=\"opacity: 1;\"><div style=\"position:absolute;border-radius:inherit;corner-shape:inherit;top:0;right:0;bottom:0;left:0\" data-framer-background-image-wrapper=\"true\"><img decoding=\"auto\" loading=\"lazy\" width=\"118\" height=\"40\" src=\"./images/4ApMrTB8uizXZ8qPNGF601tK8.svg\" alt=\"\" style=\"display:block;width:100%;height:100%;border-radius:inherit;corner-shape:inherit;object-position:center;object-fit:cover\"></div></div><div class=\"framer-i7mcvg\" data-framer-name=\"Text\" data-framer-component-type=\"RichTextContainer\" style=\"justify-content: center; --framer-paragraph-spacing: 0px; transform: none; opacity: 1;\"><p class=\"framer-text framer-styles-preset-21bipq\" data-styles-preset=\"cBrvg8Oyy\">Secure, fast, and seamless crypto trading. Cryptix makes digital assets effortless.</p></div></div><div class=\"framer-13auwtt\" style=\"opacity: 1;\"><div class=\"framer-9pj65o\" data-framer-name=\"Created By\" data-framer-component-type=\"RichTextContainer\" style=\"justify-content: center; --framer-paragraph-spacing: 0px; transform: none; opacity: 1;\"><p class=\"framer-text framer-styles-preset-21bipq\" data-styles-preset=\"cBrvg8Oyy\">Created by</p></div><div class=\"framer-13rfk2z\" data-framer-name=\"Arthur\" style=\"opacity: 1;\"><div class=\"framer-1gqwxhq\" data-framer-name=\"Pic\" style=\"border-radius: 50px; opacity: 1;\"><div style=\"position:absolute;border-radius:inherit;corner-shape:inherit;top:0;right:0;",
+  "css": ".framer-5grXw {\n  display: flex;\n  position: relative;\n  width: 1184px;\n  height: 327px;\n  max-width: 100%;\n  padding: 48px;\n  padding-top: 48px;\n  padding-right: 48px;\n  padding-bottom: 48px;\n  padding-left: 48px;\n  flex: 0 1 auto;\n  flex-direction: row;\n  flex-wrap: nowrap;\n  justify-content: space-between;\n  align-items: flex-start;\n  grid: none / none / none / row / auto / auto;\n  background: rgba(0, 0, 0, 0) none repeat scroll 0% 0% / auto padding-box border-box;\n  background-position: 0% 0%;\n  color: rgb(0, 0, 0);\n  font-family: sans-serif;\n  font-size: 12px;\n  font-weight: 400;\n  text-align: start;\n  border: 0px none rgb(0, 0, 0);\n  opacity: 1;\n  overflow: visible;\n  transition: all;\n  animation: none 0s ease 0s 1 normal none running;\n}",
+  "js": "",
+  "tags": [
+    "footer",
+    "layout",
+    "navigation"
+  ],
+  "metadata": {
+    "complexity": 4,
+    "usageCount": 0,
+    "dependencies": []
+  },
+  "variants": [],
+  "sourceSelector": ".framer-5grXw",
+  "source": "https://cryptix.framer.website",
+  "sourceFile": "index.html",
+  "taskId": "dl-1767760823551-8f3v9nn",
+  "reusabilityScore": 40,
+  "extractedAt": "2026-01-07T12:49:16.635Z",
+  "version": "1.0.0"
+}

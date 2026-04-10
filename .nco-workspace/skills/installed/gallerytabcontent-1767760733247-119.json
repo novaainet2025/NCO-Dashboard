@@ -1,0 +1,14 @@
+{
+  "id": "gallerytabcontent-1767760733247-119",
+  "name": "GalleryTabContent",
+  "type": "component",
+  "category": "UI Component",
+  "html": "<div class=\"gallery-tab-content\"><div class=\"gallery-image-wrap\"><img src=\"images/68f6755f29d61b2fc4f95972_4.webp\" loading=\"lazy\" alt=\"\" class=\"gallery-tab-image\"></div><div class=\"gallery-tab-text-block\"><div class=\"gallery-sub-title\">Perfectly Tuned</div><div class=\"gallery-tab-text-wrap\"><div class=\"text-white\"><h3 class=\"heading-05\">Personalized sound crafted your way</h3></div><p>The Audio Is Yours to Command. Use the dedicated companion app to effortlessly access the advanced Equalizer (EQ). Precisely fine-tune the treble, bass, and mid-range. Choose an expert preset or create your own custom sound profile—the audio is always perfectly tailored to your ears.</p></div></div></div>",
+  "css": "",
+  "source": "https://vrtxs.webflow.io",
+  "sourceFile": "index.html",
+  "taskId": "dl-1767760355079-nl3wmx9",
+  "reusabilityScore": 85,
+  "extractedAt": "2026-01-07T04:38:53.247Z",
+  "version": "1.0.0"
+}

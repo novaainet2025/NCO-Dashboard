@@ -1,0 +1,14 @@
+{
+  "id": "button-1767761135785-10",
+  "name": "Button",
+  "type": "component",
+  "category": "UI Component",
+  "html": "<button style=\"width:56px;height:56px;border-radius:50%;backdrop-filter:blur(10px);border:none;cursor:pointer;position:absolute;top:50%;transform:translateY(-50%);display:flex;justify-content:center;align-items:center;z-index:1;transition:background-color 0.2s ease;right:32px;background-color:rgba(0, 0, 0, 0.2)\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"20\" height=\"20\" fill=\"white\" viewBox=\"0 0 256 256\"><rect width=\"256\" height=\"256\" fill=\"none\"></rect><polyline points=\"96 48 176 128 96 208\" fill=\"none\" stroke=\"white\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"24\"></polyline></svg></button>",
+  "css": "button { width:56px;height:56px;border-radius:50%;backdrop-filter:blur(10px);border:none;cursor:pointer;position:absolute;top:50%;transform:translateY(-50%);display:flex;justify-content:center;align-items:center;z-index:1;transition:background-color 0.2s ease;right:32px;background-color:rgba(0, 0, 0, 0.2) }",
+  "source": "https://fitflow-template.framer.website",
+  "sourceFile": "blog/fuel-your-gains/index.html",
+  "taskId": "dl-1767760823249-z0nccbl",
+  "reusabilityScore": 90,
+  "extractedAt": "2026-01-07T04:45:35.785Z",
+  "version": "1.0.0"
+}

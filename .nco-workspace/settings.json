@@ -1,0 +1,43 @@
+{
+  "$schema": "./settings.schema.json",
+  "hooks": {
+    "hooksFile": ".nco-workspace/hooks.json"
+  },
+  "permissions": {
+    "permissionsFile": ".nco-workspace/permissions.json"
+  },
+  "aiProviders": {
+    "enabled": ["claude-code", "opencode", "gemini", "codex", "copilot"],
+    "defaultProvider": "claude-code",
+    "fallbackProvider": "opencode"
+  },
+  "discussion": {
+    "defaultTimeSlice": 30000,
+    "defaultTokenBudget": 4000,
+    "autoStart": true,
+    "roundRobin": true,
+    "preemptionEnabled": true
+  },
+  "tasks": {
+    "maxConcurrentTasks": 10,
+    "defaultTimeout": 60000,
+    "enableTaskIsolation": true,
+    "taskWorkspaceBase": "/tmp/nco-tasks"
+  },
+  "cache": {
+    "enabled": true,
+    "ttl": 3600000
+  },
+  "websocket": {
+    "enabled": true,
+    "port": 6201,
+    "tokenStreaming": true
+  },
+  "http": {
+    "port": 6200,
+    "cors": {
+      "enabled": true,
+      "origins": ["http://localhost:6260"]
+    }
+  }
+}

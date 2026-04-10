@@ -1,0 +1,14 @@
+{
+  "id": "cardhero-1767760736996-17",
+  "name": "CardHero",
+  "type": "component",
+  "category": "UI Component",
+  "html": "<div class=\"card-hero one\" data-base-x=\"0\" data-base-y=\"0\" style=\"touch-action: none; cursor: grab; user-select: none; translate: none; rotate: none; scale: none; opacity: 1; transform: translate(0%, 3.9052%) translate3d(0px, 0px, 0px);\"><img src=\"/api/downloader/file?path=%2Fmnt%2Fd%2FNCO-Dashboard%2Fdownloads%2Fdl-1767760355323-po9gab6%2Fimages%2F68c3c671e2d58e50e65d393c_steve_johnson_rpyuwecsirg_unsplash.webp\" loading=\"lazy\" sizes=\"(max-width: 767px) 100vw, (max-width: 947px) 95vw, 900px\" srcset=\"/api/downloader/file?path=%2Fmnt%2Fd%2FNCO-Dashboard%2Fdownloads%2Fdl-1767760355323-po9gab6%2Fimages%2F68c3c671e2d58e50e65d393c_steve_johnson_rpyuwecsirg_unsplash-p-500.webp 500w, /api/downloader/file?path=%2Fmnt%2Fd%2FNCO-Dashboard%2Fdownloads%2Fdl-1767760355323-po9gab6%2Fimages%2F68c3c671e2d58e50e65d393c_steve_johnson_rpyuwecsirg_unsplash-p-800.webp 800w, /api/downloader/file?path=%2Fmnt%2Fd%2FNCO-Dashboard%2Fdownloads%2Fdl-1767760355323-po9gab6%2Fimages%2F68c3c671e2d58e50e65d393c_steve_johnson_rpyuwecsirg_unsplash.webp 900w\" alt=\"3D crystal rods stacked diagonally with light reflections.\" class=\"cover-image-hero\" style=\"touch-action: none;\"></div>",
+  "css": "div.card-hero.one { touch-action: none; cursor: grab; user-select: none; translate: none; rotate: none; scale: none; opacity: 1; transform: translate(0%, 3.9052%) translate3d(0px, 0px, 0px); }\n\nimg.cover-image-hero { touch-action: none; }",
+  "source": "https://kitpro-audrey.webflow.io",
+  "sourceFile": "index.html",
+  "taskId": "dl-1767760355323-po9gab6",
+  "reusabilityScore": 94,
+  "extractedAt": "2026-01-07T04:38:56.996Z",
+  "version": "1.0.0"
+}

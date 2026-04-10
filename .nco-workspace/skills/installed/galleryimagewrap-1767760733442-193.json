@@ -1,0 +1,14 @@
+{
+  "id": "galleryimagewrap-1767760733442-193",
+  "name": "GalleryImageWrap",
+  "type": "widget",
+  "category": "Widget",
+  "html": "<div class=\"gallery-image-wrap\"><img src=\"images/68f6754b628737499983ea18_3.webp\" loading=\"lazy\" alt=\"\" class=\"gallery-tab-image\"></div>",
+  "css": "",
+  "source": "https://vrtxs.webflow.io",
+  "sourceFile": "index.html",
+  "taskId": "dl-1767760355079-nl3wmx9",
+  "reusabilityScore": 50,
+  "extractedAt": "2026-01-07T04:38:53.442Z",
+  "version": "1.0.0"
+}

@@ -1,0 +1,14 @@
+{
+  "id": "homev1contentwrap-1767760732559-506",
+  "name": "HomeV1ContentWrap",
+  "type": "component",
+  "category": "UI Component",
+  "html": "<div class=\"home-v1-content-wrap testimonial\"><div class=\"margin-bottom margin-16\"><blockquote class=\"heading-custom-h5\">\"Studying at Oxbridge was a life-changing experience. The faculty, the resources, and the community helped me become the best version of myself.\"</blockquote></div><div><span class=\"color-secondary\">Andy Smith</span>, San Francisco Campus</div></div>",
+  "css": "",
+  "source": "https://oxbridge-template.webflow.io",
+  "sourceFile": "index.html",
+  "taskId": "dl-1767760355011-0kunbb2",
+  "reusabilityScore": 85,
+  "extractedAt": "2026-01-07T04:38:52.559Z",
+  "version": "1.0.0"
+}

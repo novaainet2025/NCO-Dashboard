@@ -1,0 +1,122 @@
+{
+  "id": "nco-centralization-p0",
+  "name": "NCO 중앙화 개선 P0",
+  "description": "NCO Dashboard 코드 중앙화 개선 - 우선순위 P0 작업 (1주 이내)",
+  "status": "completed",
+  "priority": "critical",
+  "createdAt": "2025-12-13T09:15:00.000Z",
+  "completedAt": "2025-12-13T11:30:00.000Z",
+  "metadata": {
+    "auditScore": "47/100",
+    "targetScore": "70/100",
+    "currentScore": "65/100",
+    "deadline": "2025-12-20"
+  },
+  "tasks": [
+    {
+      "id": "p0-1-ratelimit-schema",
+      "name": "RateLimitHistory 테이블 스키마 정의",
+      "description": "SQLite에 RateLimitHistory 테이블 CREATE TABLE 쿼리 정의 및 마이그레이션",
+      "status": "completed",
+      "completedAt": "2025-12-13T11:25:00.000Z",
+      "priority": "critical",
+      "assignedAI": "gemini",
+      "files": [
+        "db/migrations/001_create_rate_limit_history.sql",
+        "db/migrations/002_add_rate_limit_history_columns.sql",
+        "db/init-db.cjs",
+        "vite-rate-limit-plugin.ts"
+      ],
+      "acceptance": [
+        "✓ CREATE TABLE RateLimitHistory 쿼리 작성",
+        "✓ 마이그레이션 스크립트 생성 (001, 002)",
+        "✓ vite-rate-limit-plugin.ts에서 ensureRateLimitHistoryTable() 추가",
+        "✓ npm scripts 추가 (db:migrate, db:schema)"
+      ],
+      "changes": {
+        "filesCreated": [
+          "db/migrations/001_create_rate_limit_history.sql",
+          "db/migrations/002_add_rate_limit_history_columns.sql",
+          "db/init-db.cjs",
+          "db/migrations/README.md",
+          "db/README.md"
+        ],
+        "filesModified": [
+          "vite-rate-limit-plugin.ts",
+          "package.json"
+        ]
+      }
+    },
+    {
+      "id": "p0-2-chat-ratelimit-integration",
+      "name": "vite-chat-plugin localRateLimits 통합",
+      "description": "vite-chat-plugin.ts의 격리된 localRateLimits Map을 중앙화된 JSON 상태 파일로 통합",
+      "status": "completed",
+      "completedAt": "2025-12-13T11:10:00.000Z",
+      "priority": "critical",
+      "assignedAI": "codex",
+      "files": [
+        "vite-chat-plugin.ts",
+        ".nco-workspace/rate-limits/state.json"
+      ],
+      "acceptance": [
+        "✓ localRateLimits Map 제거",
+        "✓ 중앙화된 JSON 상태 파일 (.nco-workspace/rate-limits/state.json) 사용",
+        "✓ loadRateLimitState() / saveRateLimitState() 함수 추가"
+      ],
+      "changes": {
+        "filesModified": ["vite-chat-plugin.ts"],
+        "filesCreated": [".nco-workspace/rate-limits/state.json"]
+      }
+    },
+    {
+      "id": "p0-3-aiassistant-ncoclient",
+      "name": "AIAssistantChat.tsx ncoClient 변경",
+      "description": "AIAssistantChat.tsx의 모든 직접 fetch 호출을 ncoClient 메서드로 변경",
+      "status": "completed",
+      "completedAt": "2025-12-13T11:28:00.000Z",
+      "priority": "critical",
+      "assignedAI": "ollama",
+      "files": [
+        "src/components/AIAssistantChat.tsx",
+        "src/lib/nco-client.ts"
+      ],
+      "acceptance": [
+        "✓ Broadcast 모드 fetch → ncoClient.submitTask()",
+        "✓ Discussion 모드 fetch → ncoClient.submitTask()",
+        "✓ Single AI 모드 fetch → ncoClient.submitTask()",
+        "✓ 상태 조회 fetch → ncoClient.getTaskResult()"
+      ],
+      "changes": {
+        "filesModified": ["src/components/AIAssistantChat.tsx"],
+        "summary": "6 fetch() calls replaced with ncoClient methods"
+      }
+    },
+    {
+      "id": "p0-4-daemon-store-subscription",
+      "name": "AIStatusBar/AISwitchModal daemon-store 구독",
+      "description": "AIStatusBar.tsx와 AISwitchModal.tsx의 직접 API 호출을 daemon-store 구독으로 변경",
+      "status": "completed",
+      "completedAt": "2025-12-13T11:20:00.000Z",
+      "priority": "critical",
+      "assignedAI": "copilot",
+      "files": [
+        "src/components/ai/AIStatusBar.tsx",
+        "src/components/ai/AISwitchModal.tsx",
+        "src/stores/daemon-store.ts"
+      ],
+      "acceptance": [
+        "✓ daemonStore.subscribe() 사용",
+        "✓ 직접 fetch('/api/daemons/stats') 제거",
+        "✓ useEffect에서 구독/해제 처리"
+      ],
+      "changes": {
+        "filesModified": [
+          "src/components/ai/AIStatusBar.tsx",
+          "src/components/ai/AISwitchModal.tsx"
+        ],
+        "summary": "Both components now use daemonStore.subscribe() instead of direct API calls"
+      }
+    }
+  ]
+}

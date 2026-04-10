@@ -1,0 +1,14 @@
+{
+  "id": "buttontextwrap-1767760730665-69",
+  "name": "ButtonTextWrap",
+  "type": "component",
+  "category": "UI Component",
+  "html": "<div class=\"button-text-wrap\"><div data-button=\"is-default\" class=\"button-texts is_default is_white\">Pages</div></div>",
+  "css": "",
+  "source": "https://oxbridge-template.webflow.io",
+  "sourceFile": "about-v1/index.html",
+  "taskId": "dl-1767760355011-0kunbb2",
+  "reusabilityScore": 70,
+  "extractedAt": "2026-01-07T04:38:50.665Z",
+  "version": "1.0.0"
+}

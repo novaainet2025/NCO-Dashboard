@@ -1,0 +1,25 @@
+{
+  "id": "transition--all-1767781225279-15",
+  "name": "Transition: all",
+  "type": "animation",
+  "category": "transition",
+  "css": ".transition-all {\n  transition-property: all;\n  transition-duration: 0.3s;\n  transition-timing-function: ease;\n}",
+  "js": "",
+  "tags": [
+    "transition",
+    "other",
+    "all"
+  ],
+  "metadata": {
+    "complexity": 2,
+    "usageCount": 0,
+    "dependencies": []
+  },
+  "variants": [],
+  "source": "https://pearl.framer.website",
+  "sourceFile": "about/index.html",
+  "taskId": "dl-1767760824466-qxh2y0c",
+  "reusabilityScore": 20,
+  "extractedAt": "2026-01-07T10:20:25.279Z",
+  "version": "1.0.0"
+}

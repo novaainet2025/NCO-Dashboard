@@ -1,0 +1,14 @@
+{
+  "id": "wtabs0datawtab3-1767760734475-57",
+  "name": "WTabs0DataWTab3",
+  "type": "component",
+  "category": "UI Component",
+  "html": "<a data-w-tab=\"Tab 4\" class=\"testimonial-tabs-link w-inline-block w-tab-link\" tabindex=\"-1\" id=\"w-tabs-0-data-w-tab-3\" href=\"#w-tabs-0-data-w-pane-3\" role=\"tab\" aria-controls=\"w-tabs-0-data-w-pane-3\" aria-selected=\"false\"><img loading=\"lazy\" src=\"../../images/68b2e26b410550cb3c553f07_CSYJf0b5ohphHEaJUEy9GPuM.png.png\" alt=\"\" class=\"testimonial-img\"></a>",
+  "css": "",
+  "source": "https://vistraa.webflow.io",
+  "sourceFile": "home-pages/home-01/index.html",
+  "taskId": "dl-1767760355238-31uvkwa",
+  "reusabilityScore": 87,
+  "extractedAt": "2026-01-07T04:38:54.475Z",
+  "version": "1.0.0"
+}

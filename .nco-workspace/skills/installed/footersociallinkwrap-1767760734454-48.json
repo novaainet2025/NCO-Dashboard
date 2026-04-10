@@ -1,0 +1,14 @@
+{
+  "id": "footersociallinkwrap-1767760734454-48",
+  "name": "FooterSocialLinkWrap",
+  "type": "utility",
+  "category": "Utility",
+  "html": "<div class=\"footer-social-link-wrap\"><a href=\"https://x.com/\" target=\"_blank\" class=\"footer-bottom-social-link _1 w-inline-block\" style=\"opacity: 1; transform: translate3d(0px, 0px, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(-21.64deg) skew(0deg, 0deg); transform-style: preserve-3d;\"><div>Twitter</div></a><a href=\"https://dribbble.com/\" target=\"_blank\" class=\"footer-bottom-social-link _2 w-inline-block\" style=\"opacity: 1; transform: translate3d(0px, 0px, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d;\"><div>Dribble</div></a><a href=\"https://www.instagram.com/\" target=\"_blank\" class=\"footer-bottom-social-link _3 w-inline-block\" style=\"opacity: 1; transform: translate3d(0px, 0px, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(-20.37deg) skew(0deg, 0deg); transform-style: preserve-3d;\"><div>Instagram</div></a><a href=\"https://www.facebook.com/\" target=\"_blank\" class=\"footer-bottom-social-link _4 w-inline-block\" style=\"opacity: 1; transform: translate3d(0px, 0px, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(11.75deg) skew(0deg, 0deg); transform-style: preserve-3d;\"><div>Facebook</div></a><a href=\"#\" target=\"_blank\" class=\"footer-bottom-social-link _5 w-inline-block\" style=\"opacity: 1; transform: translate3d(0px, 0px, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d;\"><div>Behance</div></a></div>",
+  "css": "a.footer-bottom-social-link._1 { opacity: 1; transform: translate3d(0px, 0px, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(-21.64deg) skew(0deg, 0deg); transform-style: preserve-3d; }\n\na.footer-bottom-social-link._2 { opacity: 1; transform: translate3d(0px, 0px, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d; }\n\na.footer-bottom-social-link._3 { opacity: 1; transform: translate3d(0px, 0px, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(-20.37deg) skew(0deg, 0deg); transform-style: preserve-3d; }\n\na.footer-bottom-social-link._4 { opacity: 1; transform: translate3d(0px, 0px, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(11.75deg) skew(0deg, 0deg); transform-style: preserve-3d; }\n\na.footer-bottom-social-link._5 { opacity: 1; transform: translate3d(0px, 0px, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d; }",
+  "source": "https://vistraa.webflow.io",
+  "sourceFile": "home-pages/home-01/index.html",
+  "taskId": "dl-1767760355238-31uvkwa",
+  "reusabilityScore": 90,
+  "extractedAt": "2026-01-07T04:38:54.454Z",
+  "version": "1.0.0"
+}

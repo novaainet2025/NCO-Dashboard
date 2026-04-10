@@ -1,0 +1,278 @@
+{
+  "id": "proj-uml-world-class",
+  "name": "World-Class UML Diagram System",
+  "description": "세계 최고의 UML 다이어그램 시스템 - 모든 기능, 변수, 함수, 의존성 연결, 송수신 표현",
+  "version": "1.0.0",
+  "createdAt": "2025-12-14T01:40:00.000Z",
+  "status": "active",
+  "collaborationMode": "consensus",
+  "phases": [
+    {
+      "id": "phase-1",
+      "name": "Core Analysis Engine",
+      "description": "핵심 분석 엔진 - AST 파싱, 의존성 추출",
+      "tasks": [
+        {
+          "id": "task-1-1",
+          "name": "TypeScript AST Parser Enhancement",
+          "description": "TypeScript AST 파서 강화 - 모든 함수, 변수, 클래스, 인터페이스 추출",
+          "assignedAIs": ["claude-code", "gemini", "codex"],
+          "parallelMode": "discussion",
+          "priority": "critical",
+          "dependencies": [],
+          "expectedOutput": "src/lib/diagram/ast-parser.ts",
+          "tests": [
+            "파일 존재 확인: src/lib/diagram/ast-parser.ts",
+            "TypeScript 컴파일 성공"
+          ],
+          "acceptance": [
+            "함수 추출 기능",
+            "변수 추출 기능",
+            "클래스/인터페이스 추출",
+            "import/export 분석"
+          ]
+        },
+        {
+          "id": "task-1-2",
+          "name": "Deep Dependency Analyzer",
+          "description": "심층 의존성 분석기 - 파일 간, 모듈 간, 함수 간 의존성 매핑",
+          "assignedAIs": ["gemini", "codex", "ollama"],
+          "parallelMode": "parallel",
+          "priority": "critical",
+          "dependencies": ["task-1-1"],
+          "expectedOutput": "src/lib/diagram/deep-dependency-analyzer.ts",
+          "tests": [
+            "파일 존재 확인: src/lib/diagram/deep-dependency-analyzer.ts"
+          ],
+          "acceptance": [
+            "파일 간 의존성 분석",
+            "함수 호출 그래프",
+            "순환 의존성 감지"
+          ]
+        },
+        {
+          "id": "task-1-3",
+          "name": "Call Graph Generator",
+          "description": "함수 호출 그래프 생성기 - 송신/수신 연결 추적",
+          "assignedAIs": ["claude-code", "copilot", "cursor-agent"],
+          "parallelMode": "discussion",
+          "priority": "high",
+          "dependencies": ["task-1-1"],
+          "expectedOutput": "src/lib/diagram/call-graph-generator.ts",
+          "tests": [
+            "파일 존재 확인: src/lib/diagram/call-graph-generator.ts"
+          ],
+          "acceptance": [
+            "함수 호출 추적",
+            "이벤트 송수신 매핑",
+            "비동기 호출 분석"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "phase-2",
+      "name": "Visualization Engine",
+      "description": "시각화 엔진 - 인터랙티브 UML 렌더링",
+      "tasks": [
+        {
+          "id": "task-2-1",
+          "name": "Enhanced Class Diagram Renderer",
+          "description": "향상된 클래스 다이어그램 렌더러 - 메서드, 속성, 관계 시각화",
+          "assignedAIs": ["gemini", "claude-code", "codex"],
+          "parallelMode": "consensus",
+          "priority": "critical",
+          "dependencies": ["task-1-1", "task-1-2"],
+          "expectedOutput": "src/components/diagram/ClassDiagramRenderer.tsx",
+          "tests": [
+            "파일 존재 확인: src/components/diagram/ClassDiagramRenderer.tsx",
+            "TypeScript 컴파일 성공"
+          ],
+          "acceptance": [
+            "클래스 박스 렌더링",
+            "메서드/속성 표시",
+            "상속/구현 관계 화살표",
+            "의존성 연결선"
+          ]
+        },
+        {
+          "id": "task-2-2",
+          "name": "Sequence Diagram Generator",
+          "description": "시퀀스 다이어그램 생성기 - 함수 호출 순서 시각화",
+          "assignedAIs": ["codex", "copilot", "ollama"],
+          "parallelMode": "parallel",
+          "priority": "high",
+          "dependencies": ["task-1-3"],
+          "expectedOutput": "src/components/diagram/SequenceDiagramRenderer.tsx",
+          "tests": [
+            "파일 존재 확인: src/components/diagram/SequenceDiagramRenderer.tsx"
+          ],
+          "acceptance": [
+            "객체 라이프라인",
+            "메시지 화살표",
+            "비동기 호출 표시",
+            "반환값 표시"
+          ]
+        },
+        {
+          "id": "task-2-3",
+          "name": "Interactive Tooltip System",
+          "description": "인터랙티브 툴팁 시스템 - 호버 시 상세 정보 표시",
+          "assignedAIs": ["claude-code", "cursor-agent", "gemini"],
+          "parallelMode": "discussion",
+          "priority": "medium",
+          "dependencies": ["task-2-1"],
+          "expectedOutput": "src/components/diagram/DiagramTooltip.tsx",
+          "tests": [
+            "파일 존재 확인: src/components/diagram/DiagramTooltip.tsx"
+          ],
+          "acceptance": [
+            "함수 시그니처 표시",
+            "파라미터 타입 설명",
+            "반환 타입 정보",
+            "사용처 링크"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "phase-3",
+      "name": "AI-Powered Features",
+      "description": "AI 기반 기능 - 자동 분석, 제안, 문서화",
+      "tasks": [
+        {
+          "id": "task-3-1",
+          "name": "AI Code Explanation Engine",
+          "description": "AI 코드 설명 엔진 - 각 요소의 의미와 기능 자동 설명",
+          "assignedAIs": ["claude-code", "gemini", "codex", "ollama"],
+          "parallelMode": "consensus",
+          "priority": "critical",
+          "dependencies": ["task-1-1", "task-2-1"],
+          "expectedOutput": "src/lib/diagram/ai-explainer.ts",
+          "tests": [
+            "파일 존재 확인: src/lib/diagram/ai-explainer.ts"
+          ],
+          "acceptance": [
+            "함수 목적 설명",
+            "파라미터 의미 설명",
+            "의존성 이유 분석",
+            "개선 제안"
+          ]
+        },
+        {
+          "id": "task-3-2",
+          "name": "Architecture Pattern Detector",
+          "description": "아키텍처 패턴 감지기 - 디자인 패턴 자동 인식",
+          "assignedAIs": ["gemini", "claude-code", "copilot"],
+          "parallelMode": "discussion",
+          "priority": "high",
+          "dependencies": ["task-1-2"],
+          "expectedOutput": "src/lib/diagram/pattern-detector.ts",
+          "tests": [
+            "파일 존재 확인: src/lib/diagram/pattern-detector.ts"
+          ],
+          "acceptance": [
+            "Singleton 패턴 감지",
+            "Factory 패턴 감지",
+            "Observer 패턴 감지",
+            "MVC/MVVM 구조 분석"
+          ]
+        },
+        {
+          "id": "task-3-3",
+          "name": "Auto Documentation Generator",
+          "description": "자동 문서화 생성기 - UML에서 마크다운 문서 자동 생성",
+          "assignedAIs": ["codex", "ollama", "cursor-agent"],
+          "parallelMode": "parallel",
+          "priority": "medium",
+          "dependencies": ["task-3-1"],
+          "expectedOutput": "src/lib/diagram/doc-generator.ts",
+          "tests": [
+            "파일 존재 확인: src/lib/diagram/doc-generator.ts"
+          ],
+          "acceptance": [
+            "API 문서 생성",
+            "클래스 문서 생성",
+            "의존성 문서 생성",
+            "다이어그램 내보내기"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "phase-4",
+      "name": "Advanced Features",
+      "description": "고급 기능 - 실시간 업데이트, 협업, 버전 비교",
+      "tasks": [
+        {
+          "id": "task-4-1",
+          "name": "Real-time Diagram Updates",
+          "description": "실시간 다이어그램 업데이트 - 파일 변경 시 자동 갱신",
+          "assignedAIs": ["claude-code", "gemini", "codex"],
+          "parallelMode": "consensus",
+          "priority": "high",
+          "dependencies": ["task-2-1", "task-2-2"],
+          "expectedOutput": "src/lib/diagram/realtime-updater.ts",
+          "tests": [
+            "파일 존재 확인: src/lib/diagram/realtime-updater.ts"
+          ],
+          "acceptance": [
+            "파일 감시",
+            "증분 업데이트",
+            "애니메이션 트랜지션"
+          ]
+        },
+        {
+          "id": "task-4-2",
+          "name": "Version Comparison View",
+          "description": "버전 비교 뷰 - Git 커밋 간 다이어그램 비교",
+          "assignedAIs": ["copilot", "cursor-agent", "ollama"],
+          "parallelMode": "parallel",
+          "priority": "medium",
+          "dependencies": ["task-2-1"],
+          "expectedOutput": "src/components/diagram/VersionCompare.tsx",
+          "tests": [
+            "파일 존재 확인: src/components/diagram/VersionCompare.tsx"
+          ],
+          "acceptance": [
+            "Git 히스토리 연동",
+            "변경점 하이라이트",
+            "추가/삭제 표시"
+          ]
+        },
+        {
+          "id": "task-4-3",
+          "name": "Export & Share System",
+          "description": "내보내기 및 공유 시스템 - PNG, SVG, PDF, Mermaid 내보내기",
+          "assignedAIs": ["gemini", "codex", "claude-code"],
+          "parallelMode": "discussion",
+          "priority": "medium",
+          "dependencies": ["task-2-1", "task-2-2"],
+          "expectedOutput": "src/lib/diagram/export-system.ts",
+          "tests": [
+            "파일 존재 확인: src/lib/diagram/export-system.ts"
+          ],
+          "acceptance": [
+            "PNG 내보내기",
+            "SVG 내보내기",
+            "Mermaid 코드 생성",
+            "공유 URL 생성"
+          ]
+        }
+      ]
+    }
+  ],
+  "aiCollaboration": {
+    "mode": "consensus",
+    "discussionRounds": 2,
+    "votingThreshold": 0.6,
+    "supervisorAI": "claude-code",
+    "synthesisAI": "gemini"
+  },
+  "automation": {
+    "autoProgress": true,
+    "testBeforeProgress": true,
+    "maxRetries": 3,
+    "retryDelay": 5000
+  }
+}

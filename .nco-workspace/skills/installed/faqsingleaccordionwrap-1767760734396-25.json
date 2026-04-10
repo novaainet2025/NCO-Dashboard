@@ -1,0 +1,14 @@
+{
+  "id": "faqsingleaccordionwrap-1767760734396-25",
+  "name": "FaqSingleAccordionWrap",
+  "type": "component",
+  "category": "UI Component",
+  "html": "<div data-delay=\"500\" data-hover=\"false\" class=\"faq-single-accordion-wrap w-dropdown\" style=\"opacity: 1; transform: translate3d(0px, 0px, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d;\"><div class=\"faq-accordion-link w-dropdown-toggle\" id=\"w-dropdown-toggle-3\" aria-controls=\"w-dropdown-list-3\" aria-haspopup=\"menu\" aria-expanded=\"false\" role=\"button\" tabindex=\"0\"><div class=\"faq-accordion-title-wrap\"><div class=\"faq-accordion-title\">2. Are you available for freelance or work?</div><div class=\"faq-icon-flex\"><img loading=\"lazy\" src=\"../../images/68b33f40868544284acdd5ae_Group_1597884066.png\" alt=\"\" class=\"faq-plus\" style=\"opacity: 1;\"><img loading=\"lazy\" src=\"../../images/68b33f812cc1a875c6a27e07_Group_1597884067.png\" alt=\"\" class=\"faq-minuses\" style=\"opacity: 0;\"></div></div></div><nav class=\"faq-accordion-ans-wrap w-dropdown-list\" style=\"opacity: 0; width: 100%; height: 0px; display: none;\" id=\"w-dropdown-list-3\" aria-labelledby=\"w-dropdown-toggle-3\"><div class=\"faq-accordion-content-wrap\"><p class=\"faq-accordion-ans\">I specialize in web design, UI/UX design, and branding — helping<br>individuals and businesses build strong, professional digital presences.<br>I also offer custom Webflow development for portfolio.</p></div></nav></div>",
+  "css": "div.faq-single-accordion-wrap.w-dropdown { opacity: 1; transform: translate3d(0px, 0px, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d; }\n\nimg.faq-plus { opacity: 1; }\n\nimg.faq-minuses { opacity: 0; }\n\n#w-dropdown-list-3 { opacity: 0; width: 100%; height: 0px; display: none; }",
+  "source": "https://vistraa.webflow.io",
+  "sourceFile": "home-pages/home-01/index.html",
+  "taskId": "dl-1767760355238-31uvkwa",
+  "reusabilityScore": 94,
+  "extractedAt": "2026-01-07T04:38:54.396Z",
+  "version": "1.0.0"
+}

@@ -1,0 +1,26 @@
+{
+  "id": "section---framer-1fprb7k-1767785439882-24",
+  "name": "Section: .framer-1fprb7k",
+  "type": "layout",
+  "category": "section",
+  "css": ".framer-1fprb7k {\n  display: flex;\n  flex-direction: column;\n  width: 1920px;\n  background: rgba(0, 0, 0, 0) none repeat scroll 0% 0% / auto padding-box border-box;\n}",
+  "js": "",
+  "tags": [
+    "section",
+    "layout",
+    "structure"
+  ],
+  "metadata": {
+    "complexity": 3,
+    "usageCount": 0,
+    "dependencies": []
+  },
+  "variants": [],
+  "sourceSelector": ".framer-1fprb7k",
+  "source": "https://viral-sma.framer.website",
+  "sourceFile": "blog/how-to-create-content-that-actually-converts/index.html",
+  "taskId": "dl-1767760824163-97x43xz",
+  "reusabilityScore": 30,
+  "extractedAt": "2026-01-07T11:30:39.882Z",
+  "version": "1.0.0"
+}

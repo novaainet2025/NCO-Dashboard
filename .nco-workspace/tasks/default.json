@@ -1,0 +1,44 @@
+{
+  "task_mk58mqa9_zoxxtc6n": {
+    "id": "task_mk58mqa9_zoxxtc6n",
+    "title": "KP-1: Kanban 병렬 실행 테스트",
+    "description": "병렬 실행 버튼 기능 검증",
+    "status": "pending",
+    "priority": "high",
+    "created_at": "2026-01-08T09:21:25.137Z",
+    "updated_at": "2026-01-08T09:21:25.137Z",
+    "progress": 0,
+    "notes": [],
+    "tags": [],
+    "subtasks": [],
+    "source": "manual"
+  },
+  "task_mk58mqak_fy2o7544": {
+    "id": "task_mk58mqak_fy2o7544",
+    "title": "KP-2: Plan-Kanban 동기화 검증",
+    "description": "Plan과 Kanban 양방향 동기화 테스트",
+    "status": "pending",
+    "priority": "high",
+    "created_at": "2026-01-08T09:21:25.148Z",
+    "updated_at": "2026-01-08T09:21:25.148Z",
+    "progress": 0,
+    "notes": [],
+    "tags": [],
+    "subtasks": [],
+    "source": "manual"
+  },
+  "task_mk58mqau_8lhycazk": {
+    "id": "task_mk58mqau_8lhycazk",
+    "title": "KP-3: Run All To Do 버튼 검증",
+    "description": "일괄 순차 실행 기능 테스트",
+    "status": "pending",
+    "priority": "medium",
+    "created_at": "2026-01-08T09:21:25.158Z",
+    "updated_at": "2026-01-08T09:21:25.158Z",
+    "progress": 0,
+    "notes": [],
+    "tags": [],
+    "subtasks": [],
+    "source": "manual"
+  }
+}

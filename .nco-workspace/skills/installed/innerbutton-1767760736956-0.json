@@ -1,0 +1,14 @@
+{
+  "id": "innerbutton-1767760736956-0",
+  "name": "InnerButton",
+  "type": "component",
+  "category": "UI Component",
+  "html": "<a data-w-id=\"fecfd7f4-c545-7c55-b322-bfecf39a1aca\" style=\"opacity: 1;\" href=\"https://webflow.com/templates/designers/kitpro-studio\" target=\"_blank\" class=\"inner-button w-inline-block\"><div class=\"text-button\"><div class=\"inner-text-button\">Get started</div><div data-w-id=\"ec6e2fd4-9920-ba02-0bbf-50f8505ff0fa\" class=\"inner-text-button absolute\" style=\"transform: translate3d(0px, 100%, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d;\">Get started</div></div><div class=\"wrapper-icon-hero\"><div data-w-id=\"c630357f-369c-2136-6e1d-96f40351ec99\" class=\"icon-hero first\" style=\"transform: translate3d(0vw, 0vw, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d;\">arrow_outward</div><div data-w-id=\"3c3c050a-5236-43d5-0fdf-d476397c5029\" class=\"icon-hero second\" style=\"transform: translate3d(-2vw, 2vw, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d;\">arrow_outward</div></div></a>",
+  "css": "a.inner-button.w-inline-block { opacity: 1; }\n\ndiv.inner-text-button.absolute { transform: translate3d(0px, 100%, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d; }\n\ndiv.icon-hero.first { transform: translate3d(0vw, 0vw, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d; }\n\ndiv.icon-hero.second { transform: translate3d(-2vw, 2vw, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d; }",
+  "source": "https://kitpro-audrey.webflow.io",
+  "sourceFile": "index.html",
+  "taskId": "dl-1767760355323-po9gab6",
+  "reusabilityScore": 100,
+  "extractedAt": "2026-01-07T04:38:56.956Z",
+  "version": "1.0.0"
+}

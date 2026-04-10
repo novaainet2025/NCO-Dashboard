@@ -1,0 +1,25 @@
+{
+  "id": "skill-c0fbf8c98dad-1767761740661",
+  "name": "CmsTechnologyTopCard",
+  "type": "skill",
+  "category": "card",
+  "tags": [
+    "component",
+    "interactive"
+  ],
+  "html": "<div class=\"cms-technology-top-card\"><div class=\"cms-technology-top-card-single\"><img src=\"../../images/68c31df2295edf1335729c8d_Tech-Hover-Logo-1.svg\" loading=\"lazy\" alt=\"Tech Logo\" class=\"cms-technology-logo hover\" style=\"opacity: 0;\"><img src=\"../../images/68af513d7a49a116be044b27_CMS_Technology_Logo1.svg\" loading=\"lazy\" alt=\"Tech Logo\" class=\"cms-technology-logo\" style=\"opacity: 1;\"><div class=\"cms-technology-hover-bg\" style=\"transform: translate3d(0px, 0px, 0px) scale3d(0, 0, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d;\"></div></div><div class=\"cms-technology-top-card-single\"><img src=\"../../images/68c31df2fd669c5f666db9bc_Tech-Hover-Logo-2.svg\" loading=\"lazy\" alt=\"Tech Logo\" class=\"cms-technology-logo hover\" style=\"opacity: 0;\"><img src=\"../../images/68af513df1cc704eefdb0e77_CMS_Technology_Logo2.svg\" loading=\"lazy\" alt=\"Tech Logo\" class=\"cms-technology-logo\" style=\"opacity: 1;\"><div class=\"cms-technology-hover-bg\" style=\"transform: translate3d(0px, 0px, 0px) scale3d(0, 0, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d;\"></div></div><div class=\"cms-technology-top-card-single\"><img src=\"../../images/68c31df2be3833b58b42a0ba_Tech-Hover-Logo-3.svg\" loading=\"lazy\" alt=\"Tech Logo\" class=\"cms-technology-logo hover\" style=\"opacity: 0;\"><img src=\"../../images/68af513d2191ab69d45384fc_CMS_Technology_Logo3.svg\" loading=\"lazy\" alt=\"Tech Logo\" class=\"cms-technology-logo\" style=\"opacity: 1;\"><div class=\"cms-technology-hover-bg\" style=\"transform: translate3d(0px, 0px, 0px) scale3d(0, 0, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d;\"></div></div><div class=\"cms-technology-top-card-single\"><img src=\"../../images/68c31df2189f9ca4911961e1_Tech-Hover-Logo-4.svg\" loading=\"lazy\" alt=\"Tech Logo\" class=\"cms-technology-logo hover\" style=\"opacity: 0;\"><img src=\"../../images/68af513dc95092f5927835b3_CMS_Technology_Logo4.svg\" loading=\"lazy\" alt=\"Tech Logo\" class=\"cms-technology-logo\" style=\"opacity: 1;\"><div class=\"cms-technology-hover-bg\" style=\"transform: translate3d(0px, 0px, 0px) scale3d(0, 0, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d;\"></div></div></div>",
+  "css": ".cms-technology-top-card {\n  grid-column-gap: 10px;\n    justify-content: space-between;\n    align-items: center;\n    width: 100%;\n    max-width: 860px;\n    display: flex;\n  grid-row-gap: 20px;\n      flex-flow: wrap;\n      justify-content: center;\n  grid-column-gap: 8px;\n  grid-column-gap: 6px;\n}\n\n.cms-technology-top-card-single {\n  z-index: 1;\n    background-color: var(--_colors-plates---light-gray);\n    border: 1px solid #0000001a;\n    border-radius: 100%;\n    flex-flow: column;\n    justify-content: center;\n    align-items: center;\n    width: 100%;\n    max-width: 200px;\n    height: 200px;\n    display: flex;\n    position: relative;\n    overflow: hidden;\n  max-width: 170px;\n      height: 170px;\n  max-width: 100px;\n      height: 100px;\n  max-width: 70px;\n      height: 70px;\n}\n\n.cms-technology-logo {\n  width: 100%;\n      max-width: 86px;\n      margin-left: auto;\n      margin-right: auto;\n  max-width: 60px;\n  max-width: 45px;\n}\n\n.cms-technology-hover-bg {\n  z-index: -2;\n    background-color: var(--_colors-plates---primary);\n    border-radius: 50%;\n    width: 100%;\n    height: 100%;\n    position: absolute;\n    inset: 0%;\n    transform: scale(0);\n}\n\nimg.cms-technology-logo.hover { opacity: 0; }\n\nimg.cms-technology-logo { opacity: 1; }\n\ndiv.cms-technology-hover-bg { transform: translate3d(0px, 0px, 0px) scale3d(0, 0, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d; }",
+  "reusabilityScore": 90,
+  "sourceUrl": "https://ritovex.webflow.io/template-pages/services/index.html",
+  "fingerprint": {
+    "contentHash": "48996a722902fc08",
+    "structureHash": "cca01948c16872e8",
+    "combined": "27ab02cea19d04ee651cd1ec"
+  },
+  "metadata": {
+    "extractedAt": "2026-01-07T04:55:40.661Z",
+    "extractorType": "skill",
+    "version": "1.0.0",
+    "registeredAt": "2026-01-07T04:55:44.977Z"
+  }
+}

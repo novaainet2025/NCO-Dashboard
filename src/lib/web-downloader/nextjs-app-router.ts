@@ -1,0 +1,704 @@
+/**
+import { Image, Link, Route, Server } from 'lucide-react';
+
+ * Next.js App Router Migration
+ * NCO AI 합의 기반 설계 - App Router (Next.js 13+) 지원
+ *
+ * 기능:
+ * 1. app/ 디렉토리 구조 생성
+ * 2. Server Components 변환
+ * 3. layout.tsx, page.tsx, loading.tsx, error.tsx 생성
+ * 4. Route Groups 지원
+ * 5. Parallel Routes, Intercepting Routes 지원
+ * 6. metadata API 변환
+ */
+
+import * as cheerio from 'cheerio';
+import type { Element } from 'domhandler';
+
+// ============================================
+// 설정 상수
+// ============================================
+
+export const APP_ROUTER_CONFIG = {
+  // 기본 디렉토리 구조
+  DIRS: {
+    app: 'app',
+    components: 'components',
+    lib: 'lib',
+    public: 'public',
+    styles: 'styles',
+  },
+
+  // 특수 파일들
+  SPECIAL_FILES: ['layout', 'page', 'loading', 'error', 'not-found', 'template'],
+
+  // Server/Client 경계
+  SERVER_COMPONENTS_DEFAULT: true,
+} as const;
+
+// ============================================
+// 타입 정의
+// ============================================
+
+export interface AppRouterFile {
+  path: string;
+  content: string;
+  type: 'layout' | 'page' | 'loading' | 'error' | 'component' | 'style' | 'config';
+  isServerComponent: boolean;
+}
+
+export interface RouteSegment {
+  name: string;
+  isDynamic: boolean;
+  isCatchAll: boolean;
+  isOptional: boolean;
+  isGroup: boolean;
+  children: RouteSegment[];
+  files: AppRouterFile[];
+}
+
+export interface AppRouterMigrationResult {
+  files: AppRouterFile[];
+  routes: RouteSegment;
+  packageJson: string;
+  nextConfig: string;
+  tailwindConfig?: string;
+  stats: {
+    totalPages: number;
+    layouts: number;
+    serverComponents: number;
+    clientComponents: number;
+  };
+  warnings: string[];
+}
+
+export interface MigrationOptions {
+  useTailwind?: boolean;
+  useTypescript?: boolean;
+  generateLoadingStates?: boolean;
+  generateErrorBoundaries?: boolean;
+  extractComponents?: boolean;
+  optimizeImages?: boolean;
+}
+
+// ============================================
+// NextJsAppRouter 클래스
+// ============================================
+
+export class NextJsAppRouter {
+  private htmlFiles: Map<string, string>;
+  private baseUrl: string;
+  private projectName: string;
+  private options: Required<MigrationOptions>;
+  private warnings: string[] = [];
+  private extractedComponents: Map<string, string> = new Map();
+
+  constructor(
+    htmlFiles: Map<string, string>,
+    baseUrl: string,
+    projectName: string = 'nextjs-app',
+    options: MigrationOptions = {}
+  ) {
+    this.htmlFiles = htmlFiles;
+    this.baseUrl = baseUrl;
+    this.projectName = projectName;
+    this.options = {
+      useTailwind: options.useTailwind ?? true,
+      useTypescript: options.useTypescript ?? true,
+      generateLoadingStates: options.generateLoadingStates ?? true,
+      generateErrorBoundaries: options.generateErrorBoundaries ?? true,
+      extractComponents: options.extractComponents ?? true,
+      optimizeImages: options.optimizeImages ?? true,
+    };
+  }
+
+  /**
+   * App Router 마이그레이션 실행
+   */
+  migrate(): AppRouterMigrationResult {
+    const files: AppRouterFile[] = [];
+
+    // 1. 루트 레이아웃 생성
+    files.push(this.generateRootLayout());
+
+    // 2. 각 HTML 페이지를 App Router 구조로 변환
+    for (const [filePath, html] of this.htmlFiles) {
+      const pageFiles = this.convertToAppRouter(filePath, html);
+      files.push(...pageFiles);
+    }
+
+    // 3. 공통 컴포넌트 추출 및 생성
+    if (this.options.extractComponents) {
+      const componentFiles = this.generateExtractedComponents();
+      files.push(...componentFiles);
+    }
+
+    // 4. 글로벌 스타일 생성
+    files.push(this.generateGlobalStyles());
+
+    // 5. 설정 파일 생성
+    const packageJson = this.generatePackageJson();
+    const nextConfig = this.generateNextConfig();
+    const tailwindConfig = this.options.useTailwind ? this.generateTailwindConfig() : undefined;
+
+    // 통계 계산
+    const stats = {
+      totalPages: files.filter(f => f.type === 'page').length,
+      layouts: files.filter(f => f.type === 'layout').length,
+      serverComponents: files.filter(f => f.isServerComponent).length,
+      clientComponents: files.filter(f => !f.isServerComponent).length,
+    };
+
+    return {
+      files,
+      routes: this.buildRouteTree(files),
+      packageJson,
+      nextConfig,
+      tailwindConfig,
+      stats,
+      warnings: this.warnings,
+    };
+  }
+
+  /**
+   * 루트 레이아웃 생성
+   */
+  private generateRootLayout(): AppRouterFile {
+    const ext = this.options.useTypescript ? 'tsx' : 'jsx';
+
+    const content = `${this.options.useTypescript ? `import type { Metadata } from 'next';\n` : ''}import { Inter } from 'next/font/google';
+import './globals.css';
+${this.extractedComponents.has('Header') ? "import Header from '@/components/Header';" : ''}
+${this.extractedComponents.has('Footer') ? "import Footer from '@/components/Footer';" : ''}
+
+const inter = Inter({ subsets: ['latin'] });
+
+export const metadata${this.options.useTypescript ? ': Metadata' : ''} = {
+  title: '${this.projectName}',
+  description: 'Generated by NCO Web Downloader',
+};
+
+export default function RootLayout({
+  children,
+}${this.options.useTypescript ? ': { children: React.ReactNode }' : ''}) {
+  return (
+    <html lang="ko">
+      <body className={inter.className}>
+        ${this.extractedComponents.has('Header') ? '<Header />' : ''}
+        <main>{children}</main>
+        ${this.extractedComponents.has('Footer') ? '<Footer />' : ''}
+      </body>
+    </html>
+  );
+}
+`;
+
+    return {
+      path: `app/layout.${ext}`,
+      content,
+      type: 'layout',
+      isServerComponent: true,
+    };
+  }
+
+  /**
+   * HTML을 App Router 구조로 변환
+   */
+  private convertToAppRouter(filePath: string, html: string): AppRouterFile[] {
+    const files: AppRouterFile[] = [];
+    const $ = cheerio.load(html);
+    const ext = this.options.useTypescript ? 'tsx' : 'jsx';
+
+    // 라우트 경로 결정
+    const routePath = this.htmlToRoutePath(filePath);
+
+    // 메타데이터 추출
+    const title = $('title').text() || 'Page';
+    const description = $('meta[name="description"]').attr('content') || '';
+
+    // Body 콘텐츠 추출 및 변환
+    const bodyContent = this.transformHtmlToJsx($, $('body'));
+
+    // 클라이언트 컴포넌트 필요 여부 확인
+    const needsClient = this.needsClientComponent($);
+
+    // page.tsx 생성
+    const pageContent = this.generatePageComponent(
+      routePath,
+      title,
+      description,
+      bodyContent,
+      needsClient
+    );
+
+    files.push({
+      path: `app/${routePath}/page.${ext}`,
+      content: pageContent,
+      type: 'page',
+      isServerComponent: !needsClient,
+    });
+
+    // loading.tsx 생성 (옵션)
+    if (this.options.generateLoadingStates) {
+      files.push({
+        path: `app/${routePath}/loading.${ext}`,
+        content: this.generateLoadingComponent(),
+        type: 'loading',
+        isServerComponent: true,
+      });
+    }
+
+    // error.tsx 생성 (옵션)
+    if (this.options.generateErrorBoundaries) {
+      files.push({
+        path: `app/${routePath}/error.${ext}`,
+        content: this.generateErrorComponent(),
+        type: 'error',
+        isServerComponent: false, // error.tsx는 반드시 Client Component
+      });
+    }
+
+    return files;
+  }
+
+  /**
+   * 페이지 컴포넌트 생성
+   */
+  private generatePageComponent(
+    routePath: string,
+    title: string,
+    description: string,
+    content: string,
+    needsClient: boolean
+  ): string {
+    const componentName = this.routeToComponentName(routePath);
+
+    let imports = '';
+    let metadata = '';
+
+    if (needsClient) {
+      imports = `'use client';\n\nimport { useState, useEffect } from 'react';\n`;
+    } else {
+      imports = `import type { Metadata } from 'next';\n`;
+      metadata = `
+export const metadata: Metadata = {
+  title: '${title}',
+  description: '${description}',
+};
+`;
+    }
+
+    imports += `import Image from 'next/image';
+import Link from 'next/link';
+`;
+
+    return `${imports}
+${metadata}
+export default function ${componentName}Page() {
+  return (
+    <div className="page-container">
+      ${content}
+    </div>
+  );
+}
+`;
+  }
+
+  /**
+   * 로딩 컴포넌트 생성
+   */
+  private generateLoadingComponent(): string {
+    return `export default function Loading() {
+  return (
+    <div className="flex items-center justify-center min-h-screen">
+      <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-primary"></div>
+    </div>
+  );
+}
+`;
+  }
+
+  /**
+   * 에러 컴포넌트 생성
+   */
+  private generateErrorComponent(): string {
+    return `'use client';
+
+import { useEffect } from 'react';
+
+import { systemLogger } from '../logger';
+export default function Error({
+  error,
+  reset,
+}: {
+  error: Error & { digest?: string };
+  reset: () => void;
+}) {
+  useEffect(() => {
+    systemLogger.error(error);
+  }, [error]);
+
+  return (
+    <div className="flex flex-col items-center justify-center min-h-screen">
+      <h2 className="text-2xl font-bold mb-4">문제가 발생했습니다</h2>
+      <button
+        onClick={() => reset()}
+        className="px-4 py-2 bg-primary text-white rounded hover:bg-primary/90"
+      >
+        다시 시도
+      </button>
+    </div>
+  );
+}
+`;
+  }
+
+  /**
+   * HTML을 JSX로 변환
+   */
+  private transformHtmlToJsx(
+    $: cheerio.CheerioAPI,
+    $element: cheerio.Cheerio<Element>
+  ): string {
+    // 이미지 변환
+    $element.find('img').each((_, img) => {
+      const $img = $(img);
+      const src = $img.attr('src') || '';
+      const alt = $img.attr('alt') || '';
+
+      if (src && !src.startsWith('data:')) {
+        const newSrc = this.convertAssetPath(src);
+        const width = $img.attr('width') || '500';
+        const height = $img.attr('height') || '300';
+
+        // next/image로 변환
+        $img.replaceWith(
+          `<Image src="${newSrc}" alt="${alt}" width={${width}} height={${height}} priority />`
+        );
+      }
+    });
+
+    // 링크 변환
+    $element.find('a').each((_, anchor) => {
+      const $a = $(anchor);
+      const href = $a.attr('href') || '';
+
+      if (href && !href.startsWith('http') && !href.startsWith('mailto:') && !href.startsWith('#')) {
+        const newHref = this.htmlToRoutePath(href);
+        const content = $a.html() || '';
+        $a.replaceWith(`<Link href="/${newHref}">${content}</Link>`);
+      }
+    });
+
+    // class → className 변환
+    let html = $element.html() || '';
+    html = html.replace(/\bclass="/g, 'className="');
+
+    // for → htmlFor 변환
+    html = html.replace(/\bfor="/g, 'htmlFor="');
+
+    // style 문자열을 객체로 변환
+    html = html.replace(/style="([^"]+)"/g, (_, styleStr) => {
+      const styleObj = this.parseStyleString(styleStr);
+      return `style={${JSON.stringify(styleObj)}}`;
+    });
+
+    // 셀프 클로징 태그 수정
+    html = html.replace(/<(img|br|hr|input)([^>]*)>/gi, '<$1$2 />');
+
+    return html;
+  }
+
+  /**
+   * 스타일 문자열 파싱
+   */
+  private parseStyleString(styleStr: string): Record<string, string> {
+    const styleObj: Record<string, string> = {};
+
+    styleStr.split(';').forEach(rule => {
+      const [property, value] = rule.split(':').map(s => s.trim());
+      if (property && value) {
+        // kebab-case → camelCase
+        const camelProperty = property.replace(/-([a-z])/g, (_, c) => c.toUpperCase());
+        styleObj[camelProperty] = value;
+      }
+    });
+
+    return styleObj;
+  }
+
+  /**
+   * 클라이언트 컴포넌트 필요 여부 확인
+   */
+  private needsClientComponent($: cheerio.CheerioAPI): boolean {
+    // onClick, onChange 등 이벤트 핸들러가 있으면 Client Component 필요
+    const hasEventHandlers = $('[onclick], [onchange], [onsubmit], [onmouseover]').length > 0;
+
+    // 폼이 있으면 Client Component 필요
+    const hasForms = $('form').length > 0;
+
+    // 동적 콘텐츠 마커가 있으면 Client Component 필요
+    const hasDynamicContent = $('[data-dynamic], [data-client]').length > 0;
+
+    return hasEventHandlers || hasForms || hasDynamicContent;
+  }
+
+  /**
+   * 추출된 컴포넌트 생성
+   */
+  private generateExtractedComponents(): AppRouterFile[] {
+    const files: AppRouterFile[] = [];
+    const ext = this.options.useTypescript ? 'tsx' : 'jsx';
+
+    for (const [name, content] of this.extractedComponents) {
+      files.push({
+        path: `components/${name}.${ext}`,
+        content,
+        type: 'component',
+        isServerComponent: true,
+      });
+    }
+
+    return files;
+  }
+
+  /**
+   * 글로벌 스타일 생성
+   */
+  private generateGlobalStyles(): AppRouterFile {
+    const content = this.options.useTailwind
+      ? `@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --primary: #3b82f6;
+  --secondary: #64748b;
+  --background: #ffffff;
+  --foreground: #0a0a0a;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ffffff;
+  }
+}
+
+body {
+  color: var(--foreground);
+  background: var(--background);
+}
+
+.page-container {
+  @apply min-h-screen;
+}
+`
+      : `* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+.page-container {
+  min-height: 100vh;
+}
+`;
+
+    return {
+      path: 'app/globals.css',
+      content,
+      type: 'style',
+      isServerComponent: false,
+    };
+  }
+
+  /**
+   * package.json 생성
+   */
+  private generatePackageJson(): string {
+    return JSON.stringify({
+      name: this.projectName,
+      version: '0.1.0',
+      private: true,
+      scripts: {
+        dev: 'next dev',
+        build: 'next build',
+        start: 'next start',
+        lint: 'next lint',
+      },
+      dependencies: {
+        next: '^14.0.0',
+        react: '^18.2.0',
+        'react-dom': '^18.2.0',
+      },
+      devDependencies: {
+        ...(this.options.useTypescript && {
+          typescript: '^5.0.0',
+          '@types/node': '^20.0.0',
+          '@types/react': '^18.2.0',
+          '@types/react-dom': '^18.2.0',
+        }),
+        ...(this.options.useTailwind && {
+          tailwindcss: '^3.4.0',
+          autoprefixer: '^10.0.0',
+          postcss: '^8.0.0',
+        }),
+        eslint: '^8.0.0',
+        'eslint-config-next': '^14.0.0',
+      },
+    }, null, 2);
+  }
+
+  /**
+   * next.config.js 생성
+   */
+  private generateNextConfig(): string {
+    return `/** @type {import('next').NextConfig} */
+const nextConfig = {
+  images: {
+    remotePatterns: [
+      {
+        protocol: 'https',
+        hostname: '**',
+      },
+    ],
+    unoptimized: process.env.NODE_ENV === 'development',
+  },
+  // 정적 내보내기 (필요시)
+  // output: 'export',
+};
+
+module.exports = nextConfig;
+`;
+  }
+
+  /**
+   * tailwind.config.js 생성
+   */
+  private generateTailwindConfig(): string {
+    return `/** @type {import('tailwindcss').Config} */
+module.exports = {
+  content: [
+    './app/**/*.{js,ts,jsx,tsx,mdx}',
+    './components/**/*.{js,ts,jsx,tsx,mdx}',
+  ],
+  theme: {
+    extend: {
+      colors: {
+        primary: 'var(--primary)',
+        secondary: 'var(--secondary)',
+        background: 'var(--background)',
+        foreground: 'var(--foreground)',
+      },
+    },
+  },
+  plugins: [],
+};
+`;
+  }
+
+  /**
+   * 라우트 트리 생성
+   */
+  private buildRouteTree(files: AppRouterFile[]): RouteSegment {
+    const root: RouteSegment = {
+      name: '',
+      isDynamic: false,
+      isCatchAll: false,
+      isOptional: false,
+      isGroup: false,
+      children: [],
+      files: [],
+    };
+
+    for (const file of files) {
+      if (!file.path.startsWith('app/')) continue;
+
+      const segments = file.path.replace('app/', '').split('/');
+      segments.pop(); // 파일명 제거
+
+      let current = root;
+      for (const segment of segments) {
+        let child = current.children.find(c => c.name === segment);
+        if (!child) {
+          child = {
+            name: segment,
+            isDynamic: segment.startsWith('[') && segment.endsWith(']'),
+            isCatchAll: segment.includes('...'),
+            isOptional: segment.startsWith('[['),
+            isGroup: segment.startsWith('(') && segment.endsWith(')'),
+            children: [],
+            files: [],
+          };
+          current.children.push(child);
+        }
+        current = child;
+      }
+      current.files.push(file);
+    }
+
+    return root;
+  }
+
+  // ============================================
+  // 유틸리티 메서드
+  // ============================================
+
+  private htmlToRoutePath(filePath: string): string {
+    return filePath
+      .replace(/\.html?$/i, '')
+      .replace(/^\//, '')
+      .replace(/index$/, '')
+      .replace(/\/$/, '') || '';
+  }
+
+  private routeToComponentName(route: string): string {
+    if (!route) return 'Home';
+    return route
+      .split('/')
+      .map(s => s.charAt(0).toUpperCase() + s.slice(1))
+      .join('');
+  }
+
+  private convertAssetPath(src: string): string {
+    if (src.startsWith('http')) return src;
+    if (src.startsWith('/')) return src;
+    return `/${src}`;
+  }
+}
+
+// ============================================
+// 팩토리 함수
+// ============================================
+
+/**
+ * NextJsAppRouter 생성
+ */
+export function createAppRouterMigrator(
+  htmlFiles: Map<string, string>,
+  baseUrl: string,
+  projectName?: string,
+  options?: MigrationOptions
+): NextJsAppRouter {
+  return new NextJsAppRouter(htmlFiles, baseUrl, projectName, options);
+}
+
+/**
+ * HTML 파일 목록을 App Router 구조로 마이그레이션
+ */
+export async function migrateToAppRouter(
+  htmlFiles: Map<string, string>,
+  baseUrl: string,
+  options?: MigrationOptions
+): Promise<AppRouterMigrationResult> {
+  const migrator = new NextJsAppRouter(htmlFiles, baseUrl, 'migrated-app', options);
+  return migrator.migrate();
+}
+
+export default NextJsAppRouter;

@@ -1,0 +1,42 @@
+{
+  "broadcasts": [
+    {
+      "id": "broadcast-20251228202122",
+      "type": "bug-fix-notification",
+      "timestamp": "2025-12-28T20:21:22.738010Z",
+      "sender": "claude-code",
+      "recipients": [
+        "gemini",
+        "codex",
+        "ollama",
+        "copilot",
+        "cursor-agent"
+      ],
+      "priority": "high",
+      "title": "[버그 수정 공유] Web Downloader 미리보기 이미지 로드 문제 해결",
+      "content": {
+        "commit": "43aea8c",
+        "issue_id": "wd-1766920000000-preview-images",
+        "problem": {
+          "description": "Framer 사이트 미리보기에서 이미지 134/193개 깨짐 (69% 실패)",
+          "root_cause": "폴리필의 상대 경로가 잘못된 URL로 해석됨"
+        },
+        "solution": {
+          "file": "vite-web-downloader-plugin.ts",
+          "changes": [
+            "미리보기 모드 감지 (URL에서 taskId 추출)",
+            "applyBasePath() 함수로 절대 경로 생성",
+            "src/srcset 인터셉터에서 applyBasePath 적용"
+          ]
+        },
+        "result": {
+          "images_loaded": "193/193 (100%)",
+          "external_urls": 0,
+          "status": "완전 해결"
+        },
+        "applies_to": "모든 Framer/Webflow 사이트 미리보기"
+      },
+      "status": "delivered"
+    }
+  ]
+}

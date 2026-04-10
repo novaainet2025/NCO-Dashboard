@@ -1,0 +1,25 @@
+{
+  "id": "typography-system-1767781225240-1",
+  "name": "Typography System",
+  "type": "style",
+  "category": "typography",
+  "css": ":root {\n  --font-family-1: \"var(--font-family)\";\n  --font-family-2: \"var(--framer-blockquote-font-family\", var(--framer-font-family, Inter, Inter Placeholder, sans-serif));\n  --font-family-3: \"var(--framer-blockquote-font-family-bold\", var(--framer-font-family-bold));\n  --font-family-4: \"var(--framer-blockquote-font-family-italic\", var(--framer-font-family-italic));\n  --font-family-5: \"var(--framer-blockquote-font-family-bold-italic\", var(--framer-font-family-bold-italic));\n  --font-family-6: \"var(--framer-code-font-family\", var(--framer-font-family, Inter, Inter Placeholder, sans-serif));\n  --font-family-7: \"var(--framer-link-hover-font-family\", var(--framer-blockquote-font-family, var(--framer-link-font-family, var(--framer-font-family, Inter, Inter Placeholder, sans-serif))));\n  --font-family-8: \"var(--framer-link-current-font-family\", var(--framer-link-font-family, var(--framer-font-family, Inter, Inter Placeholder, sans-serif)));\n  --font-family-9: \"var(--framer-font-family\", Inter, Inter Placeholder, sans-serif);\n  --font-family-10: \"var(--framer-link-font-family\", var(--framer-font-family, Inter, Inter Placeholder, sans-serif));\n  --font-family-11: \"Inter\", Inter-Regular, system-ui, Arial, sans-serif;\n  --font-family-12: \"sans-serif\";\n  --font-family-13: \"Manrope\", Manrope Placeholder, sans-serif;\n  --font-family-14: \"var(var(--framer-code-font-family\", var(--framer-font-family, Inter, Inter Placeholder, sans-serif)));\n  --font-size-xs: 12px;\n  --font-size-sm: 16px;\n  --font-size-base: 18px;\n  --font-size-lg: 24px;\n  --font-size-xl: 32px;\n  --font-size-2xl: 64px;\n  --font-weight-400: 400;\n  --font-weight-500: 500;\n}",
+  "js": "",
+  "tags": [
+    "typography",
+    "fonts",
+    "design-system"
+  ],
+  "metadata": {
+    "complexity": 4,
+    "usageCount": 0,
+    "dependencies": []
+  },
+  "variants": [],
+  "source": "https://pearl.framer.website",
+  "sourceFile": "about/index.html",
+  "taskId": "dl-1767760824466-qxh2y0c",
+  "reusabilityScore": 40,
+  "extractedAt": "2026-01-07T10:20:25.240Z",
+  "version": "1.0.0"
+}

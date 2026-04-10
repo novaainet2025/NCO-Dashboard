@@ -1,0 +1,25 @@
+{
+  "id": "skill-3af66848c08c-1768480591564",
+  "name": "CtaVideoWrap",
+  "type": "skill",
+  "category": "button",
+  "tags": [
+    "component",
+    "video"
+  ],
+  "html": "<div class=\"cta-video-wrap\"><div data-poster-url=\"../images/68f23d0b14d2158ab1fa8dea_14471915_3840_2160_30fps_(1)-poster-00001.jpg\" data-video-urls=\"../media/68f23d0b14d2158ab1fa8dea_14471915_3840_2160_30fps_(1)-transcode.mp4,../media/68f23d0b14d2158ab1fa8dea_14471915_3840_2160_30fps_(1)-transcode.webm\" data-autoplay=\"true\" data-loop=\"true\" data-wf-ignore=\"true\" class=\"background-video w-background-video w-background-video-atom\"><video id=\"80d35003-1e2a-41ba-2a76-4551850c9ef3-video\" autoplay=\"\" loop=\"\" style=\"background-image:url(&quot;../images/68f23d0b14d2158ab1fa8dea_14471915_3840_2160_30fps_(1)-poster-00001.jpg&quot;)\" muted=\"\" playsinline=\"\" data-wf-ignore=\"true\" data-object-fit=\"cover\"><source src=\"../media/68f23d0b14d2158ab1fa8dea_14471915_3840_2160_30fps_(1)-transcode.mp4\" data-wf-ignore=\"true\"><source src=\"../media/68f23d0b14d2158ab1fa8dea_14471915_3840_2160_30fps_(1)-transcode.webm\" data-wf-ignore=\"true\"></video></div><div class=\"video-overlay\"></div></div>",
+  "css": ".cta-video-wrap {\n  height: 100%;\n    position: absolute;\n    inset: 0%;\n}\n\n.background-video {\n  width: 100%;\n    height: 100%;\n}\n\n.w-background-video {\n  color: #fff;\n    height: 500px;\n    position: relative;\n    overflow: hidden;\n}\n\n.video-overlay {\n  z-index: 1;\n    background-color: #0009;\n    position: absolute;\n    inset: 0%;\n}\n\n#80d35003-1e2a-41ba-2a76-4551850c9ef3-video { background-image:url(\"../images/68f23d0b14d2158ab1fa8dea_14471915_3840_2160_30fps_(1)-poster-00001.jpg\") }",
+  "reusabilityScore": 90,
+  "sourceUrl": "/mnt/d/NCO-Dashboard/downloads/dl-1767760355312-xv1atzk/projects/index.html",
+  "fingerprint": {
+    "contentHash": "5b97df942b688232",
+    "structureHash": "352e2e55a6b7af36",
+    "combined": "0bd09209c81c571dc15f7362"
+  },
+  "metadata": {
+    "extractedAt": "2026-01-15T12:36:31.564Z",
+    "extractorType": "skill",
+    "version": "1.0.0",
+    "registeredAt": "2026-01-15T12:36:40.754Z"
+  }
+}

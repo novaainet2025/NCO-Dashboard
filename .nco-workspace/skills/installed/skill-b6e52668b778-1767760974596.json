@@ -1,0 +1,26 @@
+{
+  "id": "skill-b6e52668b778-1767760974596",
+  "name": "FramerFormTextInput",
+  "type": "skill",
+  "category": "form",
+  "tags": [
+    "utility",
+    "interactive"
+  ],
+  "html": "<div class=\"framer-form-text-input framer-form-input-wrapper framer-wffmii\"><input type=\"email\" required=\"\" name=\"Email\" placeholder=\"Email *\" class=\"framer-form-input framer-form-input-empty\" value=\"\" style=\"\"></div>",
+  "css": "",
+  "reusabilityScore": 90,
+  "sourceUrl": "https://viral-sma.framer.website/book-a-call/index.html",
+  "fingerprint": {
+    "contentHash": "2498491dc32081f5",
+    "structureHash": "71408e99baf0c437",
+    "combined": "1e81b31c3f00aaa8a9b73a92"
+  },
+  "metadata": {
+    "extractedAt": "2026-01-07T04:42:54.596Z",
+    "extractorType": "skill",
+    "version": "1.0.0",
+    "registeredAt": "2026-01-07T04:42:54.749Z"
+  },
+  "aiAnalysis": []
+}

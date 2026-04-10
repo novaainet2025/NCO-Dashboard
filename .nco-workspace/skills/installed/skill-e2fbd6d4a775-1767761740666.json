@@ -1,0 +1,24 @@
+{
+  "id": "skill-e2fbd6d4a775-1767761740666",
+  "name": "LicensesImageCardSingle",
+  "type": "skill",
+  "category": "card",
+  "tags": [
+    "component"
+  ],
+  "html": "<div class=\"licenses-image-card-single\"><h5 class=\"licenses-image-card-title\">SVG Repo</h5><div class=\"licenses-icons-card-text\">Source: <a href=\"https://www.svgrepo.com/\" target=\"_blank\" class=\"licenses-icons-card-text-link\">https://www.svgrepo.com/</a></div></div>",
+  "css": ".licenses-image-card-title {\n  color: var(--_colors-plates---gray);\n    margin-bottom: 10px;\n  margin-bottom: 5px;\n}\n\n.licenses-icons-card-text {\n  color: var(--_colors-plates---gray);\n    font-size: var(--_typography---paragraphs--md-body);\n}\n\n.licenses-icons-card-text-link {\n  color: var(--_colors-plates---gray);\n    text-decoration: none;\n}",
+  "reusabilityScore": 90,
+  "sourceUrl": "https://ritovex.webflow.io/utility-pages/license/index.html",
+  "fingerprint": {
+    "contentHash": "f5d6d5b5f2548c93",
+    "structureHash": "a5b7b4a776e29b6e",
+    "combined": "8785a58d30dcd6af40019af7"
+  },
+  "metadata": {
+    "extractedAt": "2026-01-07T04:55:40.666Z",
+    "extractorType": "skill",
+    "version": "1.0.0",
+    "registeredAt": "2026-01-07T04:55:45.099Z"
+  }
+}

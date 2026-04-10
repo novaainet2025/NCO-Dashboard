@@ -1,0 +1,14 @@
+{
+  "id": "menubutton-1767760732907-2",
+  "name": "MenuButton",
+  "type": "component",
+  "category": "UI Component",
+  "html": "<div class=\"menu-button w-nav-button\" style=\"-webkit-user-select: text;\" aria-label=\"menu\" role=\"button\" tabindex=\"0\" aria-controls=\"w-nav-overlay-0\" aria-haspopup=\"menu\" aria-expanded=\"false\"><div class=\"hamburger\"><div class=\"hamburger-line-top\"></div><div class=\"hamburger-line-middle\"></div><div class=\"hamburger-line-bottom\"></div></div></div>",
+  "css": "div.menu-button.w-nav-button { -webkit-user-select: text; }",
+  "source": "https://vrtxs.webflow.io",
+  "sourceFile": "404/index.html",
+  "taskId": "dl-1767760355079-nl3wmx9",
+  "reusabilityScore": 95,
+  "extractedAt": "2026-01-07T04:38:52.907Z",
+  "version": "1.0.0"
+}

@@ -1,0 +1,14 @@
+{
+  "id": "featureslidecard-1767760733077-58",
+  "name": "FeatureSlideCard",
+  "type": "component",
+  "category": "UI Component",
+  "html": "<div class=\"feature-slide-card\"><img sizes=\"(max-width: 519px) 100vw, 519px\" srcset=\"images/68f14a8940d4cd05d7ba8f7a_Frame_42_(1)-p-500.webp 500w, images/68f14a8940d4cd05d7ba8f7a_Frame_42_(1).webp 519w\" alt=\"Featue Image\" src=\"images/68f14a8940d4cd05d7ba8f7a_Frame_42_(1).webp\" loading=\"lazy\"><div class=\"feature-card-info\"><div class=\"text-md\">Aesthetics</div><div class=\"feature-card-title\"><div class=\"heading-06\">BOLD COLOR, MODERN DESIGN</div></div></div></div>",
+  "css": "",
+  "source": "https://vrtxs.webflow.io",
+  "sourceFile": "index.html",
+  "taskId": "dl-1767760355079-nl3wmx9",
+  "reusabilityScore": 90,
+  "extractedAt": "2026-01-07T04:38:53.077Z",
+  "version": "1.0.0"
+}

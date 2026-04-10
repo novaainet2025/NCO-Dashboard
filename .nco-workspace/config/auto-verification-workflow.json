@@ -1,0 +1,227 @@
+{
+  "$schema": "./schemas/auto-verification-workflow.schema.json",
+  "version": "1.0.0",
+  "description": "NCO Auto Parallel Verification Workflow Configuration",
+  "lastUpdated": "2026-01-08",
+
+  "workflow": {
+    "enabled": true,
+    "name": "auto-parallel-verification",
+    "description": "Automatic parallel verification after any AI work completion",
+
+    "triggers": {
+      "onFileModified": true,
+      "onTaskComplete": true,
+      "onCommitReady": true,
+      "onCodeGenerated": true,
+      "minFilesChanged": 1,
+      "minLinesChanged": 10
+    },
+
+    "stages": {
+      "immediate": {
+        "description": "Synchronous checks that must pass before parallel stage",
+        "parallel": false,
+        "required": true,
+        "tasks": [
+          {
+            "id": "type-check",
+            "name": "TypeScript Check",
+            "command": "tsc --noEmit",
+            "timeout": 120000,
+            "failureAction": "block"
+          },
+          {
+            "id": "lint-check",
+            "name": "ESLint Check",
+            "command": "npm run lint",
+            "timeout": 60000,
+            "failureAction": "warn"
+          }
+        ]
+      },
+
+      "parallel": {
+        "description": "Parallel verification tasks run simultaneously",
+        "parallel": true,
+        "required": true,
+        "tasks": [
+          {
+            "id": "ai-code-review",
+            "name": "AI Code Review",
+            "type": "nco-task",
+            "assignTo": "auto-select",
+            "excludeOriginalAI": true,
+            "prompt": "Review the following code changes for:\n1. Logic errors\n2. Security vulnerabilities\n3. Performance issues\n4. Code style violations\n5. Missing error handling\n\nProvide specific feedback with line numbers.",
+            "timeout": 300000,
+            "failureAction": "block"
+          },
+          {
+            "id": "test-execution",
+            "name": "Test Execution",
+            "type": "command",
+            "command": "npm run test -- --passWithNoTests",
+            "timeout": 300000,
+            "failureAction": "block"
+          },
+          {
+            "id": "cross-validation",
+            "name": "Cross Validation",
+            "type": "nco-task",
+            "assignTo": "auto-select",
+            "excludeOriginalAI": true,
+            "excludeReviewerAI": true,
+            "prompt": "Validate the code review from another AI. Check if:\n1. The review is accurate\n2. Any issues were missed\n3. The suggestions are appropriate\n\nProvide your assessment.",
+            "timeout": 180000,
+            "failureAction": "warn"
+          }
+        ]
+      },
+
+      "final": {
+        "description": "Final consensus and reporting",
+        "parallel": false,
+        "required": true,
+        "tasks": [
+          {
+            "id": "consensus-check",
+            "name": "Verification Consensus",
+            "type": "consensus",
+            "threshold": 100,
+            "participants": ["reviewer", "cross-validator"],
+            "timeout": 60000
+          },
+          {
+            "id": "report-generation",
+            "name": "Generate Report",
+            "type": "internal",
+            "action": "generateVerificationReport",
+            "storeIn": ".nco-workspace/reports/verification/"
+          }
+        ]
+      }
+    }
+  },
+
+  "crossValidation": {
+    "enabled": true,
+    "description": "The AI that did the work CANNOT validate its own work",
+    "rules": {
+      "requireDifferentAI": true,
+      "minValidators": 1,
+      "preferredValidatorOrder": [
+        "claude-code",
+        "gemini",
+        "codex",
+        "cursor-agent",
+        "copilot",
+        "aider",
+        "ollama"
+      ]
+    },
+    "mapping": {
+      "claude-code": ["gemini", "codex", "cursor-agent"],
+      "gemini": ["claude-code", "codex", "copilot"],
+      "codex": ["claude-code", "gemini", "aider"],
+      "cursor-agent": ["claude-code", "gemini", "copilot"],
+      "copilot": ["claude-code", "gemini", "cursor-agent"],
+      "aider": ["claude-code", "codex", "gemini"],
+      "ollama": ["claude-code", "gemini", "codex"]
+    }
+  },
+
+  "aiAssignment": {
+    "strategy": "round-robin-weighted",
+    "weights": {
+      "claude-code": 95,
+      "gemini": 85,
+      "codex": 83,
+      "cursor-agent": 78,
+      "copilot": 75,
+      "aider": 82,
+      "ollama": 70
+    },
+    "availabilityCheck": {
+      "endpoint": "/api/ai-providers/status",
+      "rateLimitCheck": true,
+      "healthCheck": true
+    }
+  },
+
+  "failureHandling": {
+    "onImmediateFailure": {
+      "action": "block",
+      "notify": ["original-ai", "all-active"],
+      "createTask": true,
+      "taskPriority": "high"
+    },
+    "onParallelFailure": {
+      "action": "block",
+      "notify": ["original-ai", "reviewer-ai"],
+      "createTask": true,
+      "retryCount": 2
+    },
+    "onCrossValidationDispute": {
+      "action": "escalate",
+      "escalateTo": "/nco-discussion",
+      "participants": ["original-ai", "reviewer-ai", "cross-validator-ai"],
+      "requireResolution": true
+    }
+  },
+
+  "reporting": {
+    "enabled": true,
+    "format": "json",
+    "includeDetails": true,
+    "storePath": ".nco-workspace/reports/verification/",
+    "retentionDays": 30,
+    "template": {
+      "workId": "",
+      "originalAI": "",
+      "verifierAIs": [],
+      "startTime": "",
+      "endTime": "",
+      "duration": 0,
+      "checks": {
+        "typeCheck": { "status": "", "output": "" },
+        "lint": { "status": "", "output": "" },
+        "tests": { "status": "", "output": "", "passed": 0, "failed": 0 },
+        "codeReview": { "status": "", "reviewer": "", "feedback": "" },
+        "crossValidation": { "status": "", "validator": "", "assessment": "" }
+      },
+      "finalVerdict": "",
+      "learningNotes": []
+    }
+  },
+
+  "learningIntegration": {
+    "enabled": true,
+    "trackPatterns": true,
+    "autoCreateRules": true,
+    "feedbackLoop": true,
+    "endpoints": {
+      "recordSuccess": "/api/learning/task-records",
+      "recordFailure": "/api/learning/error-patterns",
+      "getPatterns": "/api/learning/patterns"
+    }
+  },
+
+  "notifications": {
+    "enabled": true,
+    "channels": {
+      "websocket": {
+        "enabled": true,
+        "url": "ws://localhost:6201",
+        "events": ["verification-start", "verification-complete", "verification-failed"]
+      },
+      "rest": {
+        "enabled": true,
+        "endpoint": "/api/collaboration/notifications"
+      },
+      "redis": {
+        "enabled": true,
+        "channel": "nco:verification:events"
+      }
+    }
+  }
+}

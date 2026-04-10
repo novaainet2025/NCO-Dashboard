@@ -1,0 +1,14 @@
+{
+  "id": "wnode555d084448b34229fe52cbdb4d30d2895f68a69d-1767760733841-15",
+  "name": "WNode555d084448b34229Fe52Cbdb4d30d2895f68a69d",
+  "type": "component",
+  "category": "UI Component",
+  "html": "<div id=\"w-node-_555d0844-48b3-4229-fe52-cbdb4d30d289-5f68a69d\" class=\"submit-button-wrapper\"><div data-w-id=\"670a64ea-e1e1-d167-d47f-b60a99e3463b\" class=\"contact-submit-btn\"><input type=\"submit\" data-wait=\"Please wait...\" class=\"submit-button w-button\" value=\"Send Message\" disabled=\"\"><div class=\"btn-icon\"><img src=\"https://cdn.prod.website-files.com/67a5fb8bc33c7f25ab4e52d9/67a9e2599fa438b2b5ca91b6_arrow-top-right.png\" loading=\"lazy\" width=\"8\" height=\"8\" alt=\"arrow-img\"></div></div></div>",
+  "css": "",
+  "source": "https://awakeagency.webflow.io",
+  "sourceFile": "contact/index.html",
+  "taskId": "dl-1767760355150-b8l3s2n",
+  "reusabilityScore": 90,
+  "extractedAt": "2026-01-07T04:38:53.841Z",
+  "version": "1.0.0"
+}

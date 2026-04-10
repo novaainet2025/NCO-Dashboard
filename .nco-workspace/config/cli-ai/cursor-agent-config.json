@@ -1,0 +1,105 @@
+{
+  "cli": "cursor-agent",
+  "providerId": "cursor-agent",
+  "version": "2025.11.25",
+  "description": "Cursor Agent NCO 통합 설정",
+  "executable": {
+    "path": "/home/nova/.local/bin/cursor-agent",
+    "type": "cli",
+    "requiresTTY": false,
+    "supportsNonInteractive": true
+  },
+  "defaultOptions": {
+    "print": true,
+    "outputFormat": "json",
+    "force": true,
+    "noColor": true
+  },
+  "ncoIntegration": {
+    "workerScript": "cursor-agent --print --output-format json --force --no-color",
+    "outputFormat": "json",
+    "errorHandling": {
+      "parseJson": true,
+      "checkExitCode": true,
+      "timeout": 120000
+    }
+  },
+  "security": {
+    "authRequired": true,
+    "authMethod": "api-key",
+    "authEnvVar": "CURSOR_API_KEY",
+    "recommendations": [
+      "API 키는 환경 변수로 설정",
+      "--force 옵션은 신뢰할 수 있는 환경에서만 사용",
+      "민감한 작업은 수동 승인 권장"
+    ]
+  },
+  "models": [
+    "gpt-5",
+    "sonnet-4",
+    "sonnet-4-thinking"
+  ],
+  "examples": {
+    "basic": "cursor-agent --print --output-format json --api-key \"$CURSOR_API_KEY\" --force \"$PROMPT\"",
+    "streaming": "cursor-agent --print --output-format stream-json --stream-partial-output --api-key \"$CURSOR_API_KEY\" \"$PROMPT\"",
+    "withModel": "cursor-agent --print --output-format json --api-key \"$CURSOR_API_KEY\" --model gpt-5 --force \"$PROMPT\""
+  },
+  "fileAccess": {
+    "native": false,
+    "note": "Cursor CLI is IDE-based; file operations require NCO File API or Claude subagent",
+    "ncoFileApi": {
+      "enabled": true,
+      "baseUrl": "http://localhost:6260/api/file-tree",
+      "endpoints": {
+        "listWorkspaces": "GET /workspaces",
+        "getTree": "GET /tree?workspace={workspace}",
+        "readFile": "GET /file?workspace={workspace}&path={path}",
+        "writeFile": "POST /file",
+        "createFile": "POST /new-file",
+        "createFolder": "POST /new-folder",
+        "deleteFile": "DELETE /file",
+        "rename": "PUT /rename"
+      },
+      "defaultWorkspace": "NCO-Dashboard"
+    },
+    "subagentDelegation": {
+      "enabled": true,
+      "description": "Use Claude subagent for complex file operations",
+      "triggerPatterns": ["파일 읽기", "파일 쓰기", "read file", "write file", "edit file"]
+    }
+  },
+  "slashCommands": {
+    "source": ".claude/commands",
+    "sourceAbsolute": "/mnt/d/NCO-Dashboard/.claude/commands",
+    "cursorTarget": "~/.cursor/commands",
+    "syncScript": "/mnt/d/NCO-Dashboard/scripts/sync-nco-commands.sh",
+    "commandReference": ".nco-workspace/docs/cli-ai/NCO-SLASH-COMMANDS-FOR-CURSOR-AGENT.md",
+    "list": [
+      "nco-commander", "nco-conductor", "nco-discussion", "nco-parallel", "nco-consensus", "nco-hive", "nco-task", "nco-broadcast", "nco-realtime",
+      "nco-start", "nco-stop", "nco-status", "nco-dashboard", "nco-daemons", "nco-providers", "nco-logs",
+      "nco-tier1", "nco-tier2", "nco-tier3", "nco-verify", "nco-verify-claim", "nco-ai-roles", "nco-trust-score", "nco-report",
+      "nco-init", "nco-workspace", "nco-plan-sync", "nco-skills", "nco-optimize", "nco-help", "nco-test-api", "nco-comm-methods", "nco-comm-compare", "nco-issue",
+      "nco-agent", "nco-agent-status", "nco-debug", "nco-debug-browser", "nco-debug-console", "nco-debug-network", "nco-hmr", "nco-tools",
+      "nco", "rate-limits", "opencode-help", "opencode-models", "opencode-agents", "opencode-run", "ultrawork", "example-plugin"
+    ]
+  },
+  "skillTriggers": {
+    "claude-subagent-orchestration": {
+      "enabled": true,
+      "autoLoad": true,
+      "triggerPatterns": [
+        "subagent", "서브에이전트", "spawn agent", "create agent",
+        "delegate task", "작업 위임", "병렬 에이전트", "parallel agents",
+        "claude agent", "explore codebase", "코드베이스 분석", "멀티에이전트"
+      ],
+      "api": {
+        "spawn": "http://localhost:6260/api/subagent/spawn",
+        "status": "http://localhost:6260/api/subagent/status",
+        "list": "http://localhost:6260/api/subagent/list",
+        "stop": "http://localhost:6260/api/subagent/stop"
+      },
+      "cli": "./scripts/nco-subagent.sh",
+      "documentation": ".nco-workspace/docs/cli-ai/SUBAGENT-SKILL-GUIDE.md"
+    }
+  }
+}

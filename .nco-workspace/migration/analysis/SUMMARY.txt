@@ -1,0 +1,192 @@
+FRONTEND PAGES ANALYSIS - EXECUTIVE SUMMARY
+============================================
+
+Generated: 2025-11-27
+Total Pages Analyzed: 23
+Report Location: /mnt/d/NCO-Dashboard/.nco-workspace/migration/analysis/FRONTEND-PAGES-ANALYSIS.md
+
+KEY FINDINGS
+============
+
+1. API ENDPOINTS: 40+ unique REST paths
+   - Task Management: 13 endpoints
+   - Monitoring & Recovery: 12 endpoints
+   - Skills & Tools: 10 endpoints
+   - System & File: 8 endpoints
+   - Personnel & Personas: 6 endpoints
+
+2. REAL-TIME SUPPORT: 3 channels
+   - EventSource (MessageMonitorPage, StreamingMarketplacePage)
+   - WebSocket (FileTreePage terminal)
+   - HTTP Polling (20+ pages, 5-10s intervals)
+
+3. AI PROVIDERS: 6 fully integrated
+   - Gemini (blue)
+   - Codex (green)
+   - Ollama (purple)
+   - Claude Code (orange)
+   - Cursor Agent (yellow)
+   - Copilot (indigo)
+
+4. IPC-REDIS INTEGRATION: Direct references
+   - /api/task-master/tasks/{id}/ipc-status
+   - /api/task-master/tasks/{id}/copy-ipc-result
+   - /api/workspace/tasks/sync-ai-tasks
+
+5. CHAT/COLLABORATION: 3 pages
+   - CollaborationPage (primary, 5-tab interface)
+   - FileTreePage (embedded chat + terminal)
+   - TaskMasterPage (task-focused delegation)
+
+6. MARKETPLACE: 6 pages
+   - SkillsManagement, SkillsMarketplace (local + real-time search)
+   - StreamingMarketplacePage (EventSource streaming)
+   - MCPManagement (MCP servers)
+   - ToolUsagePage (analytics)
+   - PersonaManagementPage (AI personas)
+
+PAGE GROUPINGS
+==============
+
+Dashboard & Overview (3): DashboardPage, MatrixViewPage, SmartRouterPage
+Task Management (4): TaskMasterPage, DaemonTasksPage, WorkspaceTest, TaskManagerPage
+Monitoring & Health (6): EventMonitoringPage, MessageMonitorPage, RecoveryDashboard, HealthMonitoringPage, IssueLogPage, SelfEvolvingPage
+Learning & History (2): HistoryLearningPage, (SelfEvolvingPage covers)
+Collaboration (3): CollaborationPage, FileTreePage, AIPersonasDashboard
+Marketplace & Integration (6): SkillsManagement, SkillsMarketplace, StreamingMarketplacePage, MCPManagement, ToolUsagePage, PersonaManagementPage
+
+API LAYER STRUCTURE
+===================
+
+/api/task-master/*        → Task CRUD and delegation
+/api/workspace/tasks*     → Workspace task management
+/api/monitoring/*         → Real-time event monitoring
+/api/recovery/*           → Failure recovery and reliability
+/api/health/*             → AI health and throttling
+/api/monitor/*            → Activity streaming (EventSource)
+/api/skills/*             → Marketplace skill operations
+/api/tools/*              → Tool usage analytics
+/api/personas/*           → AI persona management
+/api/file-tree/*          → File system operations
+/api/chat/send            → Chat integration
+/api/mcps                 → MCP server management
+/api/history/*            → Task history and learning
+/api/self-evolving/*      → Self-improvement metrics
+/api/stats                → System statistics
+/api/daemons/*            → Daemon control
+
+REAL-TIME COMMUNICATION
+=======================
+
+EventSource Endpoints:
+  - /api/monitor/stream (MessageMonitorPage)
+  - /api/skills/marketplace/stream (StreamingMarketplacePage)
+  
+WebSocket:
+  - ws://[host] (FileTreePage terminal)
+
+Standard HTTP Polling:
+  - 5-10 second intervals
+  - setInterval(fetch, 5000) pattern
+  - Used in 20+ pages
+
+COLLABORATION ARCHITECTURE
+==========================
+
+CollaborationPage (Primary Interface):
+  ├── RealtimeStatusOverview (live AI activity)
+  ├── CollaborationSessionList (session drill-down)
+  ├── CollaborationTimeline (deep session detail)
+  ├── AIMessagePanel (inter-AI messaging)
+  ├── TaskDelegationPanel (work distribution)
+  └── UnsolvedTasksPanel (issue tracking)
+
+FileTreePage (Secondary):
+  ├── File tree navigator
+  ├── Terminal emulation (WebSocket)
+  └── Chat input (REST /api/chat/send)
+
+TaskMasterPage (Task-focused):
+  ├── Task delegation
+  ├── IPC status monitoring
+  └── Result retrieval
+
+DEPENDENCIES & LIBRARIES
+========================
+
+Core:
+  - React, React DOM
+  - TypeScript
+  - Vite (build tool)
+
+UI:
+  - Tailwind CSS (styling)
+  - lucide-react (icons, ~200+ uses)
+  - xterm.js (terminal emulation)
+
+State:
+  - React Context (theme, filters)
+  - TanStack Query (via hooks)
+  - Custom fetch patterns (no Redux)
+
+HTTP:
+  - native fetch() API (main)
+  - axios (IssueLogPage only)
+
+OBSERVATIONS
+============
+
+1. Stateless Design: No persistent client-side state
+2. Backend-Driven: All logic on server
+3. Polling-Heavy: 20+ pages refresh every 5-10 seconds
+4. No Caching: Each refresh = fresh fetch
+5. Error Handling: Minimal (basic try-catch)
+6. Validation: Client-side minimal
+7. Testing: No test files in pages/ folder
+8. Accessibility: No aria-labels observed
+9. Performance: No lazy loading or code splitting
+10. Security: No visible auth tokens, all sensitive ops on backend
+
+RECOMMENDATIONS
+===============
+
+1. Add API request caching (React Query)
+2. Implement error boundaries per page
+3. Add OpenAPI/Swagger documentation
+4. Adopt API versioning (/api/v1/)
+5. Add E2E tests for critical flows
+6. Implement request rate limiting
+7. Add analytics/monitoring
+8. Audit WCAG 2.1 AA compliance
+9. Consider SPA state management (if complexity grows)
+10. Add loading/error states everywhere
+
+FILE STRUCTURE
+==============
+
+/src/pages/
+├── DashboardPage.tsx (dashboard overview)
+├── TaskMasterPage.tsx (task management)
+├── DaemonTasksPage.tsx (daemon stats)
+├── FileTreePage.tsx (file + chat)
+├── SelfEvolvingPage.tsx (self-improvement)
+├── MessageMonitorPage.tsx (real-time activity, EventSource)
+├── EventMonitoringPage.tsx (event filtering)
+├── RecoveryDashboard.tsx (failure recovery)
+├── HistoryLearningPage.tsx (pattern learning)
+├── HealthMonitoringPage.tsx (AI health)
+├── CollaborationPage.tsx (multi-AI teamwork)
+├── SmartRouterPage.tsx (routing logic)
+├── ToolUsagePage.tsx (tool analytics)
+├── MCPManagement.tsx (MCP servers)
+├── SkillsManagement.tsx (skill management)
+├── SkillsMarketplace.tsx (skill discovery)
+├── StreamingMarketplacePage.tsx (real-time search, EventSource)
+├── AIPersonasDashboard.tsx (persona profiles)
+├── PersonaManagementPage.tsx (persona CRUD)
+├── WorkspaceTest.tsx (workspace tasks + sync)
+├── IssueLogPage.tsx (issue tracking)
+├── MatrixViewPage.tsx (task matrix view)
+└── TaskManagerPage.tsx (task manager)
+
+END OF SUMMARY

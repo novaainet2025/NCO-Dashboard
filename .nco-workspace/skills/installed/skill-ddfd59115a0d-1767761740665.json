@@ -1,0 +1,24 @@
+{
+  "id": "skill-ddfd59115a0d-1767761740665",
+  "name": "LicensesImageCard",
+  "type": "skill",
+  "category": "card",
+  "tags": [
+    "component"
+  ],
+  "html": "<div class=\"licenses-image-card\"><div class=\"licenses-image-card-single\"><h4 class=\"licenses-image-card-title\">Freepik</h4><div class=\"licenses-image-card-text\">Source: <a href=\"https://www.freepik.com/\" target=\"_blank\" class=\"licenses-image-card-text-link\">https://www.freepik.com/</a></div></div><div class=\"licenses-image-card-single\"><h4 class=\"licenses-image-card-title\">Lummi</h4><div class=\"licenses-image-card-text\">Source: <a href=\"https://www.lummi.ai/\" target=\"_blank\" class=\"licenses-image-card-text-link\">https://www.lummi.ai/</a></div></div></div>",
+  "css": ".licenses-image-card {\n  grid-row-gap: 22px;\n    flex-flow: column;\n    display: flex;\n  grid-row-gap: 16px;\n}\n\n.licenses-image-card-title {\n  color: var(--_colors-plates---gray);\n    margin-bottom: 10px;\n  margin-bottom: 5px;\n}\n\n.licenses-image-card-text {\n  color: var(--_colors-plates---gray);\n    font-size: var(--_typography---paragraphs--md-body);\n}\n\n.licenses-image-card-text-link {\n  color: var(--_colors-plates---gray);\n    text-decoration: none;\n}",
+  "reusabilityScore": 90,
+  "sourceUrl": "https://ritovex.webflow.io/utility-pages/license/index.html",
+  "fingerprint": {
+    "contentHash": "e3341ff17bff4546",
+    "structureHash": "5f4bcf722e963f05",
+    "combined": "6d016e4c423888f116123834"
+  },
+  "metadata": {
+    "extractedAt": "2026-01-07T04:55:40.665Z",
+    "extractorType": "skill",
+    "version": "1.0.0",
+    "registeredAt": "2026-01-07T04:55:45.083Z"
+  }
+}

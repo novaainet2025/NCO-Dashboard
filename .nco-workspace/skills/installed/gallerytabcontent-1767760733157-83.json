@@ -1,0 +1,14 @@
+{
+  "id": "gallerytabcontent-1767760733157-83",
+  "name": "GalleryTabContent",
+  "type": "component",
+  "category": "UI Component",
+  "html": "<div class=\"gallery-tab-content _06\" style=\"will-change: opacity; opacity: 0;\"><div class=\"gallery-image-wrap\"><img src=\"images/68f6757a7cfa511125eccbea_5.webp\" loading=\"lazy\" alt=\"\" class=\"gallery-tab-image\"></div><div class=\"gallery-tab-text-block\"><div class=\"gallery-sub-title\">Stay in Sync</div><div class=\"gallery-tab-text-wrap\"><div class=\"text-white\"><h3 class=\"heading-05\">Faster pairing with seamless control</h3></div><p>Powered by the latest Bluetooth 5.3, enjoy rock-solid stability and instant multi-point pairing across all your smart devices. Effortless, intelligent switching between your laptop and phone keeps you always in sync.</p></div></div></div>",
+  "css": "div.gallery-tab-content._06 { will-change: opacity; opacity: 0; }",
+  "source": "https://vrtxs.webflow.io",
+  "sourceFile": "index.html",
+  "taskId": "dl-1767760355079-nl3wmx9",
+  "reusabilityScore": 90,
+  "extractedAt": "2026-01-07T04:38:53.157Z",
+  "version": "1.0.0"
+}

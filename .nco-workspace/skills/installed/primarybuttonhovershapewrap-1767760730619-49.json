@@ -1,0 +1,14 @@
+{
+  "id": "primarybuttonhovershapewrap-1767760730619-49",
+  "name": "PrimaryButtonHoverShapeWrap",
+  "type": "component",
+  "category": "UI Component",
+  "html": "<div class=\"primary_button-hover-shape_wrap\"><div class=\"primary_button-hover_shape\" style=\"transform: translate3d(0px, 100%, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d;\"></div></div>",
+  "css": "div.primary_button-hover_shape { transform: translate3d(0px, 100%, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d; }",
+  "source": "https://oxbridge-template.webflow.io",
+  "sourceFile": "about-v1/index.html",
+  "taskId": "dl-1767760355011-0kunbb2",
+  "reusabilityScore": 90,
+  "extractedAt": "2026-01-07T04:38:50.619Z",
+  "version": "1.0.0"
+}

@@ -1,0 +1,14 @@
+{
+  "id": "accordioncontainer-1767760735783-117",
+  "name": "AccordionContainer",
+  "type": "component",
+  "category": "UI Component",
+  "html": "<div data-w-id=\"6756664c-cb42-7ff1-881d-9bbd503ae96e\" class=\"accordion-container\"><div class=\"accordion-top-content\"><div class=\"accordion-title-block\" style=\"transform: translate3d(0rem, 0px, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d;\"><h2 class=\"accordion-title\" style=\"transform: translate3d(0rem, 0px, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d;\"><span class=\"faq-number\">(04)</span> / Can you customize my package?</h2></div><div class=\"accordion-icon-wrap\" style=\"transform: translate3d(0rem, 0px, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d;\"><div class=\"accordion-plus-line\"></div><div class=\"accordion-plus-line vertical\" style=\"transform: translate3d(0px, 0px, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(90deg) skew(0deg, 0deg); transform-style: preserve-3d;\"></div></div></div><div class=\"accordion-content-wrap\" style=\"width: 100%; height: 0px;\"><div class=\"accordion-content-block-2\"><p class=\"accordion-answer\">Absolutely. Every brand is different, so we tailor our package and process to fit your specific goals and needs.</p></div></div></div>",
+  "css": "div.accordion-title-block { transform: translate3d(0rem, 0px, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d; }\n\nh2.accordion-title { transform: translate3d(0rem, 0px, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d; }\n\ndiv.accordion-icon-wrap { transform: translate3d(0rem, 0px, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d; }\n\ndiv.accordion-plus-line.vertical { transform: translate3d(0px, 0px, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(90deg) skew(0deg, 0deg); transform-style: preserve-3d; }\n\ndiv.accordion-content-wrap { width: 100%; height: 0px; }",
+  "source": "https://unusually.webflow.io",
+  "sourceFile": "contact/index.html",
+  "taskId": "dl-1767760355312-xv1atzk",
+  "reusabilityScore": 87,
+  "extractedAt": "2026-01-07T04:38:55.783Z",
+  "version": "1.0.0"
+}

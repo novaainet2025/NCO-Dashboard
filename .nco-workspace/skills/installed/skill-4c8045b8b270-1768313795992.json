@@ -1,0 +1,24 @@
+{
+  "id": "skill-4c8045b8b270-1768313795992",
+  "name": "WDropdownList3",
+  "type": "skill",
+  "category": "navigation",
+  "tags": [
+    "component"
+  ],
+  "html": "<nav class=\"dropdown-list w-dropdown-list\" id=\"w-dropdown-list-3\" aria-labelledby=\"w-dropdown-toggle-3\"><div class=\"text-block-37\">Yes, we provide post-launch support to ensure smooth implementation and offer ongoing maintenance packages for clients needing regular updates <br>or technical assistance.</div></nav>",
+  "css": ".dropdown-list {\n  background-color: #0000;\n    padding-bottom: 32px;\n    padding-left: 24px;\n    padding-right: 24px;\n    display: none;\n    position: static;\n}\n\n.w-dropdown-list {\n  background: #ddd;\n    min-width: 100%;\n    display: none;\n    position: absolute;\n}\n\n.text-block-37 {\n  color: #1b1d1e99;\n    font-size: 16px;\n}",
+  "reusabilityScore": 90,
+  "sourceUrl": "/mnt/d/NCO-Dashboard/downloads/dl-1767760355150-b8l3s2n/contact/index.html",
+  "fingerprint": {
+    "contentHash": "f877176d94588f26",
+    "structureHash": "f7880edfe5777959",
+    "combined": "9603325aed59a4f06ecd780c"
+  },
+  "metadata": {
+    "extractedAt": "2026-01-13T14:16:35.992Z",
+    "extractorType": "skill",
+    "version": "1.0.0",
+    "registeredAt": "2026-01-13T14:16:36.132Z"
+  }
+}

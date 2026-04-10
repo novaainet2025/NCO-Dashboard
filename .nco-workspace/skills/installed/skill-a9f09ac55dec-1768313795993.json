@@ -1,0 +1,25 @@
+{
+  "id": "skill-a9f09ac55dec-1768313795993",
+  "name": "AboutCard3",
+  "type": "skill",
+  "category": "card",
+  "tags": [
+    "component",
+    "interactive"
+  ],
+  "html": "<div data-w-id=\"11e564bd-7a9f-0c4f-98be-f25e923e08b8\" style=\"opacity: 1; transform: translate3d(0px, 0px, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d;\" class=\"about-card-3\"><div class=\"text-block-19\">Customer Stories</div><p class=\"heading-14\">Their creativity and attention to detail transformed our brand completely!</p><img src=\"images/68e6406dcd9a5a5b917efa2d_image_5.png\" loading=\"lazy\" sizes=\"(max-width: 512px) 100vw, 512px\" srcset=\"images/68e6406dcd9a5a5b917efa2d_image_5-p-500.png 500w, images/68e6406dcd9a5a5b917efa2d_image_5.png 512w\" alt=\"testimonial-img\" class=\"image-2\"></div>",
+  "css": "div.about-card-3 { opacity: 1; transform: translate3d(0px, 0px, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d; }\n\n.about-card-3 {\n  grid-column-gap: 24px;\n    grid-row-gap: 24px;\n    background-color: var(--black-100);\n    border-radius: 16px;\n    flex-flow: column;\n    align-items: flex-start;\n    padding: 32px;\n    display: flex;\n  padding: 20px;\n}\n\n.text-block-19 {\n  color: var(--white-60);\n    font-size: var(--regular-small);\n    line-height: var(--regular-small);\n    letter-spacing: 1px;\n    text-transform: uppercase;\n    font-weight: 500;\n}\n\n.heading-14 {\n  color: var(--white-100);\n    font-size: var(--heading-h5-desktop);\n    margin-top: 24px;\n    margin-bottom: 24px;\n    font-weight: 500;\n    line-height: 120%;\n}\n\n.image-2 {\n  border-radius: 8px;\n    width: 100%;\n}",
+  "reusabilityScore": 92,
+  "sourceUrl": "/mnt/d/NCO-Dashboard/downloads/dl-1767760355150-b8l3s2n/index.html",
+  "fingerprint": {
+    "contentHash": "c1b0975511d11b33",
+    "structureHash": "3a2ed8e75e4dcfbd",
+    "combined": "37d6567e3c7e7a67ebb3ec86"
+  },
+  "metadata": {
+    "extractedAt": "2026-01-13T14:16:35.993Z",
+    "extractorType": "skill",
+    "version": "1.0.0",
+    "registeredAt": "2026-01-13T14:16:36.110Z"
+  }
+}

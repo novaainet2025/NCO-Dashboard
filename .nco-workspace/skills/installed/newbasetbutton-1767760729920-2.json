@@ -1,0 +1,14 @@
+{
+  "id": "newbasetbutton-1767760729920-2",
+  "name": "NewBaseTButton",
+  "type": "component",
+  "category": "UI Component",
+  "html": "<a href=\"https://www.temlis.com/?utm_source=organic&amp;utm_medium=widgetspreview\" target=\"_blank\" class=\"new-base--t-button w-variant-897e133c-80a0-c876-d9b9-e10f8a590858 w-inline-block\"><div>See all templates</div><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"100%\" viewBox=\"0 0 20 20\" fill=\"none\" class=\"new-base--t-icon\"><g clip-path=\"url(#clip0_3129_1165)\"><path d=\"M4.07408 15.237L5.45926 16.6222L13.7704 8.31111L15.1556 9.69629L16.5407 8.31111L15.1556 6.92592L16.5407 5.54074L15.1556 4.15555L13.7704 5.54074L12.3852 4.15555L11 5.54074L12.3852 6.92592L4.07408 15.237ZM8.22963 5.54074L9.61482 4.15555L11 5.54074L9.61482 6.92592L8.22963 5.54074ZM8.22963 5.54074L6.84445 6.92592L5.45926 5.54074L6.84445 4.15555L8.22963 5.54074ZM15.1556 12.4667L16.5407 11.0815L15.1556 9.69629L13.7704 11.0815L15.1556 12.4667ZM15.1556 12.4667L13.7704 13.8518L15.1556 15.237L16.5407 13.8518L15.1556 12.4667Z\" fill=\"currentColor\"></path></g></svg></a>",
+  "css": "",
+  "source": "https://congra-temlis.webflow.io",
+  "sourceFile": "index.html",
+  "taskId": "dl-1767760339146-z1mdbal",
+  "reusabilityScore": 100,
+  "extractedAt": "2026-01-07T04:38:49.920Z",
+  "version": "1.0.0"
+}

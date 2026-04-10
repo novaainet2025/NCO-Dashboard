@@ -1,0 +1,26 @@
+{
+  "id": "section---framer-b49js2-1767785441043-58",
+  "name": "Section: .framer-b49js2",
+  "type": "layout",
+  "category": "section",
+  "css": ".framer-b49js2 {\n}",
+  "js": "",
+  "tags": [
+    "section",
+    "layout",
+    "structure"
+  ],
+  "metadata": {
+    "complexity": 3,
+    "usageCount": 0,
+    "dependencies": []
+  },
+  "variants": [],
+  "sourceSelector": ".framer-b49js2",
+  "source": "https://viral-sma.framer.website",
+  "sourceFile": "case-studies/border/index.html",
+  "taskId": "dl-1767760824163-97x43xz",
+  "reusabilityScore": 30,
+  "extractedAt": "2026-01-07T11:30:41.043Z",
+  "version": "1.0.0"
+}

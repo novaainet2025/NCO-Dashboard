@@ -1,0 +1,14 @@
+{
+  "id": "aboutv3teamtitle-1767760731028-196",
+  "name": "AboutV3TeamTitle",
+  "type": "section",
+  "category": "Layout",
+  "html": "<div class=\"about-v3-team-title\"><h2 data-w-id=\"d4281125-24ff-3b15-2847-b5018a5fe7f1\" style=\"opacity: 1; transform: translate3d(0px, 0px, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d;\">Meet our talented staff</h2><div class=\"max-width _410\"><p data-w-id=\"d4281125-24ff-3b15-2847-b5018a5fe7f4\" style=\"opacity: 1; transform: translate3d(0px, 0px, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d;\">This user-friendly tool offers options to filter programs by field of study, degree level, and even learning formats like online or on-campus.</p></div></div>",
+  "css": "h2 { opacity: 1; transform: translate3d(0px, 0px, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d; }\n\np { opacity: 1; transform: translate3d(0px, 0px, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d; }",
+  "source": "https://oxbridge-template.webflow.io",
+  "sourceFile": "about-v3/index.html",
+  "taskId": "dl-1767760355011-0kunbb2",
+  "reusabilityScore": 70,
+  "extractedAt": "2026-01-07T04:38:51.028Z",
+  "version": "1.0.0"
+}

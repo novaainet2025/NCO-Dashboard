@@ -1,0 +1,140 @@
+{
+  "version": "1.0.0",
+  "name": "NCO Dashboard Task Master",
+  "description": "Comprehensive testing and optimization system for NCO Dashboard",
+
+  "aiRoles": {
+    "gemini": {
+      "name": "API Tester",
+      "specialty": ["REST API", "Queue Status", "Health Check"],
+      "priority": 1
+    },
+    "codex": {
+      "name": "Worker Analyst",
+      "specialty": ["Worker Process", "CLI Execution", "Code Analysis"],
+      "priority": 2
+    },
+    "ollama": {
+      "name": "Performance Expert",
+      "specialty": ["WebSocket", "Performance", "Load Testing"],
+      "priority": 3
+    },
+    "claude-code": {
+      "name": "Error Analyzer",
+      "specialty": ["Error Analysis", "Bug Detection", "Optimization"],
+      "priority": 4
+    },
+    "copilot": {
+      "name": "Integration Tester",
+      "specialty": ["E2E Testing", "Integration", "Flow Validation"],
+      "priority": 5
+    },
+    "cursor-agent": {
+      "name": "Pipeline Manager",
+      "specialty": ["Automation", "Pipeline", "Test Suite Management"],
+      "priority": 6
+    }
+  },
+
+  "pipeline": {
+    "stages": [
+      {
+        "id": 1,
+        "name": "System Health Check",
+        "type": "sequential",
+        "tests": ["health_api", "redis_connection", "websocket_connection", "pm2_status"]
+      },
+      {
+        "id": 2,
+        "name": "API Functionality",
+        "type": "parallel",
+        "tests": ["tasks_crud", "ai_providers", "queues_status", "rate_limits"]
+      },
+      {
+        "id": 3,
+        "name": "Worker Testing",
+        "type": "parallel",
+        "tests": ["gemini_worker", "codex_worker", "ollama_worker", "claude_worker", "copilot_worker", "cursor_worker"]
+      },
+      {
+        "id": 4,
+        "name": "WebSocket Testing",
+        "type": "sequential",
+        "tests": ["ws_connect", "ws_subscribe", "ws_streaming", "ws_heartbeat"]
+      },
+      {
+        "id": 5,
+        "name": "Integration Testing",
+        "type": "sequential",
+        "tests": ["task_flow_e2e", "parallel_chat", "error_recovery"]
+      },
+      {
+        "id": 6,
+        "name": "Performance Testing",
+        "type": "parallel",
+        "tests": ["concurrent_tasks", "response_latency", "memory_usage"]
+      },
+      {
+        "id": 7,
+        "name": "Analysis & Optimization",
+        "type": "sequential",
+        "tests": ["error_analysis", "bug_detection", "optimization_suggestions"]
+      }
+    ]
+  },
+
+  "testCases": {
+    "health_api": {
+      "name": "Health API Check",
+      "endpoint": "/health",
+      "method": "GET",
+      "expected": { "status": "healthy" },
+      "timeout": 5000
+    },
+    "tasks_crud": {
+      "name": "Tasks CRUD Operations",
+      "tests": [
+        { "endpoint": "/api/tasks", "method": "GET" },
+        { "endpoint": "/api/tasks", "method": "POST", "body": { "prompt": "test", "ai": "gemini" } }
+      ]
+    },
+    "ai_providers": {
+      "name": "AI Providers Status",
+      "endpoint": "/api/ai-providers",
+      "method": "GET",
+      "expected": { "count": 6 }
+    },
+    "queues_status": {
+      "name": "Queue Status Check",
+      "endpoints": [
+        "/api/queues/gemini/status",
+        "/api/queues/codex/status",
+        "/api/queues/ollama/status",
+        "/api/queues/claude/status",
+        "/api/queues/copilot/status",
+        "/api/queues/cursor/status"
+      ]
+    }
+  },
+
+  "visualization": {
+    "progressBar": true,
+    "stageTimeline": true,
+    "realTimeLogs": true,
+    "errorBadges": true,
+    "aiStatusIcons": true,
+    "performanceCharts": true
+  },
+
+  "autoFix": {
+    "enabled": true,
+    "maxRetries": 3,
+    "backoffMultiplier": 2,
+    "patterns": [
+      { "error": "ECONNREFUSED", "action": "retry_with_delay" },
+      { "error": "429", "action": "rate_limit_backoff" },
+      { "error": "timeout", "action": "increase_timeout" },
+      { "error": "ENOENT", "action": "check_cli_path" }
+    ]
+  }
+}

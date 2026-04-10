@@ -1,0 +1,14 @@
+{
+  "id": "wfformcontactform-1767760735860-149",
+  "name": "WfFormContactForm",
+  "type": "component",
+  "category": "UI Component",
+  "html": "<form id=\"wf-form-Contact-Form\" name=\"wf-form-Contact-Form\" data-name=\"Contact Form\" method=\"get\" class=\"form-content\" data-wf-page-id=\"68ee74b7102caefef6ce7885\" data-wf-element-id=\"111c0215-cfb8-cfc1-5e4b-11607fd9a1c8\" aria-label=\"Contact Form\"><label for=\"name\" class=\"form-label\">Name</label><input class=\"form-input w-input\" maxlength=\"256\" name=\"name\" data-name=\"Name\" placeholder=\"\" type=\"text\" id=\"name\" style=\"\"><div class=\"spacer-xsmall\"></div><label for=\"email\" class=\"form-label\">Email Address</label><input class=\"form-input w-input\" maxlength=\"256\" name=\"email\" data-name=\"Email\" placeholder=\"\" type=\"email\" id=\"email\" required=\"\" style=\"\"><div class=\"spacer-xsmall\"></div><label for=\"Subject\" class=\"form-label\">Subject</label><input class=\"form-input w-input\" maxlength=\"256\" name=\"Subject\" data-name=\"Subject\" placeholder=\"\" type=\"text\" id=\"Subject\" required=\"\" style=\"\"><div class=\"spacer-xsmall\"></div><label for=\"Message\" class=\"form-label\">Message</label><input class=\"form-input is-text-area w-input\" maxlength=\"256\" name=\"Message\" data-name=\"Message\" placeholder=\"\" type=\"text\" id=\"Message\" required=\"\" style=\"\"><div class=\"spacer-medium\"></div><input type=\"submit\" data-wait=\"Please wait...\" class=\"button is-form-submit w-button\" value=\"Send Message\" style=\"\"></form>",
+  "css": "",
+  "source": "https://unusually.webflow.io",
+  "sourceFile": "contact/index.html",
+  "taskId": "dl-1767760355312-xv1atzk",
+  "reusabilityScore": 76,
+  "extractedAt": "2026-01-07T04:38:55.860Z",
+  "version": "1.0.0"
+}

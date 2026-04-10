@@ -1,0 +1,25 @@
+{
+  "id": "skill-90441f9d4c99-1767760973043",
+  "name": "FramerFormInput",
+  "type": "skill",
+  "category": "form",
+  "tags": [
+    "utility",
+    "interactive"
+  ],
+  "html": "<select name=\"Number of sessions a week\" required=\"\" class=\"framer-form-input\"><option value=\"\" disabled=\"\" selected=\"\">How many sessions per week are you aiming for? *</option><option value=\"1-2 session a week\">1-2 session a week</option><option value=\"3-4 session a week\">3-4 session a week</option><option value=\"5+ session a week\">5+ session a week</option></select>",
+  "css": "",
+  "reusabilityScore": 90,
+  "sourceUrl": "https://fitflow-template.framer.website/registration/index.html",
+  "fingerprint": {
+    "contentHash": "66b702a57fa1c49e",
+    "structureHash": "f48233e74bfc75d9",
+    "combined": "47923ba4c3c019ec577c768a"
+  },
+  "metadata": {
+    "extractedAt": "2026-01-07T04:42:53.043Z",
+    "extractorType": "skill",
+    "version": "1.0.0",
+    "registeredAt": "2026-01-07T04:42:53.101Z"
+  }
+}

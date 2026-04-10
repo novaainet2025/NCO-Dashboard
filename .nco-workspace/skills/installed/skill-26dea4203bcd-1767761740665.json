@@ -1,0 +1,24 @@
+{
+  "id": "skill-26dea4203bcd-1767761740665",
+  "name": "InstructionsCardText",
+  "type": "skill",
+  "category": "card",
+  "tags": [
+    "component"
+  ],
+  "html": "<p class=\"instructions-card-text\">If you want to change fonts, you can always go to Site Settings &gt; &nbsp;Fonts. There, you will be able to upload custom fonts, use Google Fonts, or even connect your Adobe Fonts account.</p>",
+  "css": ".instructions-card-text {\n  color: var(--_colors-plates---gray);\n}",
+  "reusabilityScore": 85,
+  "sourceUrl": "https://ritovex.webflow.io/utility-pages/instructions/index.html",
+  "fingerprint": {
+    "contentHash": "686e5def72031115",
+    "structureHash": "62ce9b625d66362c",
+    "combined": "0ac577d6e4324013004c3385"
+  },
+  "metadata": {
+    "extractedAt": "2026-01-07T04:55:40.665Z",
+    "extractorType": "skill",
+    "version": "1.0.0",
+    "registeredAt": "2026-01-07T04:55:45.216Z"
+  }
+}

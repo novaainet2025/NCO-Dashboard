@@ -1,0 +1,27 @@
+{
+  "id": "navigation---framer-a3feu-1767785439889-26",
+  "name": "Navigation: .framer-a3FEu",
+  "type": "component",
+  "category": "navigation",
+  "html": "<nav name=\"Navigation\" class=\"framer-a3FEu framer-1v3qslp framer-v-1v3qslp\" data-framer-name=\"Default\" data-hide-scrollbars=\"true\" style=\"--border-bottom-width: 0px; --border-color: rgba(0, 0, 0, 0); --border-left-width: 0px; --border-right-width: 0px; --border-style: solid; --border-top-width: 0px; background-color: rgba(0, 0, 0, 0); max-width: 100%; width: 100%; opacity: 1;\"><div class=\"framer-nfq5ut\" data-framer-name=\"Progressive Blur\" style=\"backdrop-filter:blur(10px);mask:linear-gradient(180deg, rgb(0, 0, 0) 0%, rgba(0, 0, 0, 0) 100%) add;-webkit-backdrop-filter:blur(10px);-webkit-mask:linear-gradient(180deg, rgb(0, 0, 0) 0%, rgba(0, 0, 0, 0) 100%) add;opacity:1\"></div><div class=\"framer-1p7gfbj\" data-framer-name=\"Name\" style=\"opacity: 1;\"><!--$--><a class=\"framer-6s4gva framer-1vmarga\" data-framer-name=\"Logo\" href=\"../\" style=\"opacity: 1;\"><div class=\"framer-5ouyqx-container\" style=\"opacity: 1;\"><div class=\"framer-PhHj3 framer-1w5292w framer-v-1w5292w\" data-framer-name=\"Variant 1",
+  "css": ".framer-a3FEu {\n  display: flex;\n  position: relative;\n  width: 1200px;\n  height: 85px;\n  max-width: 100%;\n  padding: 24px 64px;\n  padding-top: 24px;\n  padding-right: 64px;\n  padding-bottom: 24px;\n  padding-left: 64px;\n  flex: 0 1 auto;\n  flex-direction: row;\n  flex-wrap: nowrap;\n  justify-content: flex-start;\n  align-items: center;\n  gap: 24px;\n  grid: none / none / none / row / auto / auto;\n  grid-gap: 24px;\n  background: rgba(0, 0, 0, 0) none repeat scroll 0% 0% / auto padding-box border-box;\n  background-position: 0% 0%;\n  color: rgb(0, 0, 0);\n  font-family: sans-serif;\n  font-size: 12px;\n  font-weight: 400;\n  text-align: start;\n  border: 0px none rgb(0, 0, 0);\n  opacity: 1;\n  overflow: visible;\n  transition: all;\n  animation: none 0s ease 0s 1 normal none running;\n}",
+  "js": "",
+  "tags": [
+    "navigation",
+    "header",
+    "layout"
+  ],
+  "metadata": {
+    "complexity": 5,
+    "usageCount": 0,
+    "dependencies": []
+  },
+  "variants": [],
+  "sourceSelector": ".framer-a3FEu",
+  "source": "https://viral-sma.framer.website",
+  "sourceFile": "blog/how-to-create-content-that-actually-converts/index.html",
+  "taskId": "dl-1767760824163-97x43xz",
+  "reusabilityScore": 50,
+  "extractedAt": "2026-01-07T11:30:39.889Z",
+  "version": "1.0.0"
+}

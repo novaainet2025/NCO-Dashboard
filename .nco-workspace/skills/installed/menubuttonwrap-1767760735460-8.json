@@ -1,0 +1,14 @@
+{
+  "id": "menubuttonwrap-1767760735460-8",
+  "name": "MenuButtonWrap",
+  "type": "component",
+  "category": "UI Component",
+  "html": "<div class=\"menu-button-wrap\"><div class=\"menu-line-item\"><div class=\"menu-line top\" style=\"transform: translate3d(0px, 0px, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d;\"></div></div><div class=\"menu-line-item\"><div class=\"menu-line bottom\" style=\"transform: translate3d(0px, 0px, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d;\"></div></div></div>",
+  "css": "div.menu-line.top { transform: translate3d(0px, 0px, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d; }\n\ndiv.menu-line.bottom { transform: translate3d(0px, 0px, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d; }",
+  "source": "https://unusually.webflow.io",
+  "sourceFile": "about/index.html",
+  "taskId": "dl-1767760355312-xv1atzk",
+  "reusabilityScore": 95,
+  "extractedAt": "2026-01-07T04:38:55.460Z",
+  "version": "1.0.0"
+}

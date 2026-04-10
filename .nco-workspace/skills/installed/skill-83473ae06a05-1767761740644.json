@@ -1,0 +1,24 @@
+{
+  "id": "skill-83473ae06a05-1767761740644",
+  "name": "PricingDetailsAboutRichContent",
+  "type": "skill",
+  "category": "pricing",
+  "tags": [
+    "section"
+  ],
+  "html": "<div class=\"pricing-details-about-rich-content w-richtext\"><h3>Why Choose This Plan</h3><p>How the plan directly solves the customer's specific problems or helps them achieve their objectives. What sets this plan apart from alternatives, emphasizing its distinctive features, advantages, or innovations. Focusing on the positive outcomes and results the customer will experience, rather than just listing technical specifications.</p></div>",
+  "css": "",
+  "reusabilityScore": 80,
+  "sourceUrl": "https://ritovex.webflow.io/product/basic-plan/index.html",
+  "fingerprint": {
+    "contentHash": "54ff04b4d0342b1a",
+    "structureHash": "9b79d9bc645e7f6b",
+    "combined": "d3dc3bb011495589992e2712"
+  },
+  "metadata": {
+    "extractedAt": "2026-01-07T04:55:40.644Z",
+    "extractorType": "skill",
+    "version": "1.0.0",
+    "registeredAt": "2026-01-07T04:55:45.309Z"
+  }
+}

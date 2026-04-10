@@ -1,0 +1,25 @@
+{
+  "id": "skill-3fb92750cd4b-1767760973043",
+  "name": "FramerFormInput",
+  "type": "skill",
+  "category": "form",
+  "tags": [
+    "utility",
+    "interactive"
+  ],
+  "html": "<select name=\"Where did you hear about us?\" required=\"\" class=\"framer-form-input\"><option value=\"\" selected=\"\">Choose Answer</option><option value=\"Google Search\">Google Search</option><option value=\"A friend or colleague\">A friend or colleague</option><option value=\"Coach referral\">Coach referral</option><option value=\"Other\">Other</option></select>",
+  "css": "",
+  "reusabilityScore": 90,
+  "sourceUrl": "https://fitflow-template.framer.website/registration/index.html",
+  "fingerprint": {
+    "contentHash": "7759970d374de0a8",
+    "structureHash": "cdaec2f1891e21f2",
+    "combined": "58e30ccb44d7342a3d568eed"
+  },
+  "metadata": {
+    "extractedAt": "2026-01-07T04:42:53.043Z",
+    "extractorType": "skill",
+    "version": "1.0.0",
+    "registeredAt": "2026-01-07T04:42:53.105Z"
+  }
+}

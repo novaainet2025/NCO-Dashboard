@@ -1,0 +1,25 @@
+{
+  "id": "hover-a-framer-text-data-framer-page-link-current--hover-span-framer-text-data-framer-page-link-current--hover-1767781238572-22",
+  "name": "Hover a framer text data framer page link current  hover span framer text data framer page link current  hover",
+  "type": "animation",
+  "category": "hover-effect",
+  "css": ".element {\n  transition: all 0.3s ease;\n}\n\n.element:hover {\n  text-decoration-color: var(--framer-link-hover-text-decoration-color, var(--framer-link-current-text-decoration-color, var(--framer-link-text-decoration-color, var(--framer-text-decoration-color, initial))));\n}",
+  "js": "",
+  "tags": [
+    "animation",
+    "hover",
+    "interactive"
+  ],
+  "metadata": {
+    "complexity": 3,
+    "usageCount": 0,
+    "dependencies": []
+  },
+  "variants": [],
+  "source": "https://pearl.framer.website",
+  "sourceFile": "work/index.html",
+  "taskId": "dl-1767760824466-qxh2y0c",
+  "reusabilityScore": 30,
+  "extractedAt": "2026-01-07T10:20:38.572Z",
+  "version": "1.0.0"
+}

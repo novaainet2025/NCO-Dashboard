@@ -1,0 +1,27 @@
+{
+  "id": "navigation---framer-bf06i-1767790156339-11",
+  "name": "Navigation: .framer-Bf06I",
+  "type": "component",
+  "category": "navigation",
+  "html": "<nav class=\"framer-Bf06I framer-PBwPv framer-PZeBs framer-hqYnS framer-1q8jo7l framer-v-1q8jo7l\" data-framer-name=\"Desktop\" style=\"width: 100%; opacity: 1;\"><div class=\"framer-wo6erx\" data-border=\"true\" data-framer-name=\"BG\" style=\"--border-bottom-width: 1px; --border-color: var(--token-0aa53fec-fefb-40a3-a229-e26994a82701, rgb(32, 32, 38)); --border-left-width: 0px; --border-right-width: 0px; --border-style: solid; --border-top-width: 0px; backdrop-filter: blur(10px); background-color: rgba(8, 7, 14, 0.8); will-change: transform; opacity: 0; transform: none;\"></div><div class=\"framer-z994gj\" style=\"opacity: 1;\"><div class=\"framer-1awdup3\" data-framer-name=\"Links\" style=\"opacity: 1;\"><!--$--><a class=\"framer-1a3auhl framer-1sx78kp\" data-framer-name=\"Logo\" href=\"./\" style=\"opacity: 1;\"><div data-framer-component-type=\"SVG\" data-framer-name=\"Icon\" parentsize=\"0\" _constraints=\"[object Object]\" rotation=\"0\" shadows=\"\" class=\"framer-1jjx34u\" aria-hidden=\"true\" style=\"image-rendering: pixela",
+  "css": ".framer-Bf06I {\n  display: flex;\n  position: relative;\n  width: 1920px;\n  height: 88px;\n  padding: 24px 0px;\n  padding-top: 24px;\n  padding-bottom: 24px;\n  flex: 0 1 auto;\n  flex-direction: column;\n  flex-wrap: nowrap;\n  justify-content: flex-start;\n  align-items: center;\n  gap: 24px;\n  grid: none / none / none / row / auto / auto;\n  grid-gap: 24px;\n  background: rgba(0, 0, 0, 0) none repeat scroll 0% 0% / auto padding-box border-box;\n  background-position: 0% 0%;\n  color: rgb(0, 0, 0);\n  font-family: sans-serif;\n  font-size: 12px;\n  font-weight: 400;\n  text-align: start;\n  border: 0px none rgb(0, 0, 0);\n  opacity: 1;\n  overflow: visible;\n  transition: all;\n  animation: none 0s ease 0s 1 normal none running;\n}",
+  "js": "",
+  "tags": [
+    "navigation",
+    "header",
+    "layout"
+  ],
+  "metadata": {
+    "complexity": 5,
+    "usageCount": 0,
+    "dependencies": []
+  },
+  "variants": [],
+  "sourceSelector": ".framer-Bf06I",
+  "source": "https://cryptix.framer.website",
+  "sourceFile": "404/index.html",
+  "taskId": "dl-1767760823551-8f3v9nn",
+  "reusabilityScore": 50,
+  "extractedAt": "2026-01-07T12:49:16.339Z",
+  "version": "1.0.0"
+}

@@ -1,0 +1,14 @@
+{
+  "id": "navbar-1767760732971-17",
+  "name": "Navbar",
+  "type": "component",
+  "category": "UI Component",
+  "html": "<div data-animation=\"default\" data-collapse=\"medium\" data-duration=\"400\" data-easing=\"ease\" data-easing2=\"ease\" role=\"banner\" class=\"navbar w-nav\"><div class=\"container\"><div class=\"nav-content-block\"><a href=\"./index.html\" aria-label=\"Brand Logo Link\" aria-current=\"page\" class=\"brand-logo-link w-inline-block w--current\"><img loading=\"lazy\" src=\"images/68ff76306bb91402eb6209ba_Brand_Logo.svg\" alt=\"Brand Logo\"></a><nav role=\"navigation\" class=\"nav-menu w-nav-menu\"><div class=\"nav-link-wrap\"><a href=\"#Features\" class=\"nav-link w-nav-link\">Features</a><a href=\"#Gallery\" class=\"nav-link w-nav-link\">Gallery</a><a href=\"#Specs\" class=\"nav-link w-nav-link\">Tech Specs</a><a href=\"#Product\" aria-label=\"Order Link\" class=\"button is-mobile w-inline-block\"><p class=\"heading-06\">Pre-order</p></a></div></nav><div class=\"nav-button-wrapper\"><div class=\"menu-button w-nav-button\" style=\"-webkit-user-select: text;\" aria-label=\"menu\" role=\"button\" tabindex=\"0\" aria-controls=\"w-nav-overlay-0\" aria-haspopup=\"menu\" aria-expanded=\"false\"><div class=\"hamburger\"><div class=\"hamburger-line-top\"></div><div class=\"hamburger-line-middle\"></div><div class=\"hamburger-line-bottom\"></div></div></div><div class=\"nav-right-block\"><div class=\"nav-button-wrap desktop-only\"><a href=\"#Product\" aria-label=\"Order Link\" class=\"button w-inline-block\"><p class=\"heading-06\">Pre-order</p></a></div></div></div></div></div><div class=\"w-nav-overlay\" data-wf-ignore=\"\" id=\"w-nav-overlay-0\"></div></div>",
+  "css": "div.menu-button.w-nav-button { -webkit-user-select: text; }",
+  "source": "https://vrtxs.webflow.io",
+  "sourceFile": "index.html",
+  "taskId": "dl-1767760355079-nl3wmx9",
+  "reusabilityScore": 100,
+  "extractedAt": "2026-01-07T04:38:52.971Z",
+  "version": "1.0.0"
+}

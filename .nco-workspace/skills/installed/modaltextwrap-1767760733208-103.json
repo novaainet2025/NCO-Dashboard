@@ -1,0 +1,14 @@
+{
+  "id": "modaltextwrap-1767760733208-103",
+  "name": "ModalTextWrap",
+  "type": "component",
+  "category": "UI Component",
+  "html": "<div class=\"modal-text-wrap\"><div class=\"modal-sub-heading\">Connection</div><h4 class=\"modal-body-title\">Instant, Seamless Connection</h4><p class=\"heading-06 regular\">Effortlessly switch between your devices with the latest Bluetooth technology. Whether it’s your phone, tablet, or laptop, enjoy a stable, instant connection that stays strong without dropouts. Multi-device pairing ensures your headphones are always ready, no matter where the sound comes from.</p></div>",
+  "css": "",
+  "source": "https://vrtxs.webflow.io",
+  "sourceFile": "index.html",
+  "taskId": "dl-1767760355079-nl3wmx9",
+  "reusabilityScore": 85,
+  "extractedAt": "2026-01-07T04:38:53.208Z",
+  "version": "1.0.0"
+}

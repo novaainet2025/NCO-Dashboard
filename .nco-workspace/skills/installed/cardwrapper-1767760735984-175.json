@@ -1,0 +1,14 @@
+{
+  "id": "cardwrapper-1767760735984-175",
+  "name": "CardWrapper",
+  "type": "component",
+  "category": "UI Component",
+  "html": "<div style=\"transform: translate3d(0px, 0px, 0px) scale3d(1, 1, 1) rotateX(360deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d;\" class=\"card-wrapper _04\"><div class=\"card-side\"><div class=\"front-logo\"><img loading=\"lazy\" src=\"images/68f2856e580254c185042167_logoipsum-358.svg\" alt=\"Partner Logo - Unusually Webflow Template\" class=\"partner-logo\"></div></div><div class=\"card-side is-back\"><div class=\"back-logo\"><img loading=\"lazy\" src=\"images/68f2856e580254c185042165_logoipsum-338.svg\" alt=\"Partner Logo - Unusually Webflow Template\" class=\"partner-logo back\"></div></div></div>",
+  "css": "div.card-wrapper._04 { transform: translate3d(0px, 0px, 0px) scale3d(1, 1, 1) rotateX(360deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d; }",
+  "source": "https://unusually.webflow.io",
+  "sourceFile": "index.html",
+  "taskId": "dl-1767760355312-xv1atzk",
+  "reusabilityScore": 95,
+  "extractedAt": "2026-01-07T04:38:55.984Z",
+  "version": "1.0.0"
+}

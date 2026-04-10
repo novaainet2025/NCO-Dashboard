@@ -1,0 +1,14 @@
+{
+  "id": "calltoaction-1767760733967-49",
+  "name": "CallToAction",
+  "type": "component",
+  "category": "UI Component",
+  "html": "<div data-w-id=\"515745fa-8925-8639-84db-e1751e217fc7\" style=\"opacity: 1; transform: translate3d(0px, 0px, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d;\" class=\"call-to-action\"><div class=\"collabrator-wrapper\"><div class=\"collabrator-txt\"><p class=\"title-1\">See Our Work in Action. </p><p class=\"title-2\">Start Your Creative Journey with Us!</p></div><div class=\"collabrator-btn-div\"><a data-w-id=\"fea7c85d-5095-e3c7-f855-32beb147eb20\" href=\"contact/index.html\" class=\"let-s-collaborate w-inline-block\"><div class=\"text-block-13\">Let’s Collaborate</div><div class=\"div-block-21\"><img src=\"images/67ad96109507c7c5269baed1_arrow-top-right-dark.svg\" loading=\"lazy\" width=\"10\" alt=\"arrow-icon\"></div></a><a data-w-id=\"ba61e6f9-ec92-0fde-16a2-618e7c8fb591\" href=\"contact/index.html\" class=\"back-to-home-btn w-inline-block\"><div data-w-id=\"9a859795-0b70-286e-8ac3-11632759e770\" class=\"view-portfolio-txt\">View Portfolio</div><div class=\"div-block-23\"><img src=\"images/67a9e2599fa438b2b5ca91b6_arrow-top-right.png\" loading=\"lazy\" alt=\"arrow-icon\"></div></a></div></div></div>",
+  "css": "div.call-to-action { opacity: 1; transform: translate3d(0px, 0px, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d; }",
+  "source": "https://awakeagency.webflow.io",
+  "sourceFile": "index.html",
+  "taskId": "dl-1767760355150-b8l3s2n",
+  "reusabilityScore": 87,
+  "extractedAt": "2026-01-07T04:38:53.967Z",
+  "version": "1.0.0"
+}

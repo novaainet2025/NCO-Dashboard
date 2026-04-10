@@ -1,0 +1,14 @@
+{
+  "id": "wrapperparagraphhero-1767760737124-69",
+  "name": "WrapperParagraphHero",
+  "type": "section",
+  "category": "Layout",
+  "html": "<div class=\"wrapper-paragraph-hero\"><p class=\"inner-paragraph\" aria-label=\"Elevating brands in a crowded digital landscape. We craft bold ideas and transform them into impactful.\"></p><div aria-hidden=\"true\" style=\"position: relative; display: block; text-align: start; translate: none; rotate: none; scale: none; opacity: 1; transform: translate(0px, 0px);\">Elevating brands in a crowded digital </div><div aria-hidden=\"true\" style=\"position: relative; display: block; text-align: start; translate: none; rotate: none; scale: none; opacity: 1; transform: translate(0px, 0px);\">landscape. We craft bold ideas and </div><div aria-hidden=\"true\" style=\"position: relative; display: block; text-align: start; translate: none; rotate: none; scale: none; opacity: 1; transform: translate(0px, 0px);\">transform them into impactful.</div><p></p></div>",
+  "css": "div { position: relative; display: block; text-align: start; translate: none; rotate: none; scale: none; opacity: 1; transform: translate(0px, 0px); }",
+  "source": "https://kitpro-audrey.webflow.io",
+  "sourceFile": "index.html",
+  "taskId": "dl-1767760355323-po9gab6",
+  "reusabilityScore": 75,
+  "extractedAt": "2026-01-07T04:38:57.124Z",
+  "version": "1.0.0"
+}

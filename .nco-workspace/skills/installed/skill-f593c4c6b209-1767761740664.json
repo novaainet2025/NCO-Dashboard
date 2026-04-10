@@ -1,0 +1,24 @@
+{
+  "id": "skill-f593c4c6b209-1767761740664",
+  "name": "InstructionsCardTypography",
+  "type": "skill",
+  "category": "card",
+  "tags": [
+    "component"
+  ],
+  "html": "<div class=\"instructions-card-typography\"><p class=\"instructions-card-text\">We'll be glad to help you out &nbsp;with your queries. Please contact us at the Webflow template support &nbsp;page and you shall hear back very soon.</p><p class=\"instructions-card-text\">Duplicate the Starter Page and start editing or adding sections from other pages.</p></div>",
+  "css": ".instructions-card-typography {\n  grid-row-gap: 22px;\n    flex-flow: column;\n    display: flex;\n  grid-row-gap: 16px;\n}\n\n.instructions-card-text {\n  color: var(--_colors-plates---gray);\n}",
+  "reusabilityScore": 90,
+  "sourceUrl": "https://ritovex.webflow.io/utility-pages/instructions/index.html",
+  "fingerprint": {
+    "contentHash": "6746c26c4cbf3c6a",
+    "structureHash": "151dfdbfd0e677d5",
+    "combined": "249e4ee6049bf373ceeea1b2"
+  },
+  "metadata": {
+    "extractedAt": "2026-01-07T04:55:40.664Z",
+    "extractorType": "skill",
+    "version": "1.0.0",
+    "registeredAt": "2026-01-07T04:55:45.052Z"
+  }
+}

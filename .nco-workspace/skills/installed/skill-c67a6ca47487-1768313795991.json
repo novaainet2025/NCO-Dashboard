@@ -1,0 +1,25 @@
+{
+  "id": "skill-c67a6ca47487-1768313795991",
+  "name": "C2aButton",
+  "type": "skill",
+  "category": "button",
+  "tags": [
+    "component"
+  ],
+  "html": "<a data-w-id=\"fd288f42-3e11-14d5-988f-4ecf39ac68a1\" href=\"../contact/index.html\" class=\"c2a-button w-inline-block\"><div class=\"text-block-5\">Let's Collaborate</div><div class=\"btn-icon\"><img src=\"../images/67a9e2599fa438b2b5ca91b6_arrow-top-right.png\" loading=\"lazy\" width=\"8\" height=\"8\" alt=\"\"></div></a>",
+  "css": ".c2a-button {\n  animation: none 0s ease 0s 1 normal none running;\n    animation-duration: 0s;\n    animation-timing-function: ease;\n    animation-delay: 0s;\n    animation-iteration-count: 1;\n    animation-direction: normal;\n    animation-play-state: running;\n    transition: all;\n    transition-property: all;\n    transition-duration: 0s;\n    transition-timing-function: ease;\n    transition-delay: 0s;\n    transform-origin: 95.7891px 24px;\n    opacity: 1;\n  box-sizing: border-box;\n    height: var(--medium-button-size);\n    grid-column-gap: 10px;\n    grid-row-gap: 10px;\n    border: 1px solid var(--black-100);\n    background-color: var(--black-100);\n    font-size: var(--regular-medium);\n    line-height: var(--medium-button-size);\n    text-align: center;\n    -webkit-text-fill-color: inherit;\n    background-clip: border-box;\n    border-radius: 25px;\n    flex-flow: row;\n    justify-content: center;\n    align-items: center;\n    margin-left: 0;\n    margin-right: 0;\n    padding: 8px 8px 8px 20px;\n    text-decoration: none;\n    display: flex;\n  display: none;\n  display: none;\n}\n\n.w-inline-block {\n  max-width: 100%;\n    display: inline-block;\n}\n\n.text-block-5 {\n  animation: none 0s ease 0s 1 normal none running;\n    animation-duration: 0s;\n    animation-timing-function: ease;\n    animation-delay: 0s;\n    animation-iteration-count: 1;\n    animation-direction: normal;\n    animation-play-state: running;\n    transition: all;\n    transition-property: all;\n    transition-duration: 0s;\n    transition-timing-function: ease;\n    transition-delay: 0s;\n    transform-origin: 59.7891px 24px;\n    opacity: 1;\n  color: var(--white-100);\n    text-decoration: none;\n}\n\n.btn-icon {\n  animation: none 0s ease 0s 1 normal none running;\n    animation-duration: 0s;\n    animation-timing-function: ease;\n    animation-delay: 0s;\n    animation-iteration-count: 1;\n    animation-direction: normal;\n    animation-play-state: running;\n    transition: all;\n    transition-property: all;\n    transition-duration: 0s;\n    transition-timing-function: ease;\n    transition-delay: 0s;\n    transform-origin: 16px 16px;\n    opacity: 1;\n  background-color: var(--white-100);\n    border-radius: 25px;\n    justify-content: center;\n    align-items: center;\n    width: 32px;\n    height: 32px;\n    display: flex;\n}",
+  "reusabilityScore": 100,
+  "sourceUrl": "/mnt/d/NCO-Dashboard/downloads/dl-1767760355150-b8l3s2n/404/index.html",
+  "fingerprint": {
+    "contentHash": "30aa0e83d5a20e78",
+    "structureHash": "3d66e92e4aa4db3a",
+    "combined": "41053f2e080d7d6f9f49f0b3"
+  },
+  "metadata": {
+    "extractedAt": "2026-01-13T14:16:35.991Z",
+    "extractorType": "skill",
+    "version": "1.0.0",
+    "registeredAt": "2026-01-13T14:16:36.017Z"
+  },
+  "aiAnalysis": []
+}

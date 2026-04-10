@@ -1,0 +1,14 @@
+{
+  "id": "testimonialslidecontent-1767760734809-171",
+  "name": "TestimonialSlideContent",
+  "type": "component",
+  "category": "UI Component",
+  "html": "<h5 class=\"testimonial-slide-content _2\" aria-hidden=\"true\">“From the very first call, I knew I was in good hands. The attention to detail, clean design.”</h5>",
+  "css": "",
+  "source": "https://vistraa.webflow.io",
+  "sourceFile": "home-pages/home-02/index.html",
+  "taskId": "dl-1767760355238-31uvkwa",
+  "reusabilityScore": 60,
+  "extractedAt": "2026-01-07T04:38:54.809Z",
+  "version": "1.0.0"
+}

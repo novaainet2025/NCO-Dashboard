@@ -1,0 +1,14 @@
+{
+  "id": "sectiondetails-1767760734610-106",
+  "name": "SectionDetails",
+  "type": "component",
+  "category": "UI Component",
+  "html": "<p class=\"section-details testimonial-details\">Throughout creative journey, I’ve been honored<br>to receive recognition from respected</p>",
+  "css": "",
+  "source": "https://vistraa.webflow.io",
+  "sourceFile": "home-pages/home-01/index.html",
+  "taskId": "dl-1767760355238-31uvkwa",
+  "reusabilityScore": 60,
+  "extractedAt": "2026-01-07T04:38:54.610Z",
+  "version": "1.0.0"
+}

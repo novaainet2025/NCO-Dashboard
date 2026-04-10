@@ -1,0 +1,14 @@
+{
+  "id": "wnodea9c3574208cb6dfad103e2fecedfc3c7fc8c1483-1767760736194-253",
+  "name": "WNodeA9c3574208cb6dfaD103E2fecedfc3c7Fc8c1483",
+  "type": "component",
+  "category": "UI Component",
+  "html": "<div id=\"w-node-a9c35742-08cb-6dfa-d103-e2fecedfc3c7-fc8c1483\" class=\"testimonial-item\"><img src=\"images/68f6421e9a54068a2916ed03_left-quote-icon.svg\" loading=\"lazy\" alt=\"Quote Icon - Unusually Webflow Template\" class=\"quote-icon\"><div class=\"testimonial-title\">Innovative<br>Solutions...</div></div>",
+  "css": "",
+  "source": "https://unusually.webflow.io",
+  "sourceFile": "index.html",
+  "taskId": "dl-1767760355312-xv1atzk",
+  "reusabilityScore": 80,
+  "extractedAt": "2026-01-07T04:38:56.194Z",
+  "version": "1.0.0"
+}

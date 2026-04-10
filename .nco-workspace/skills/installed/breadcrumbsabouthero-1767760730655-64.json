@@ -1,0 +1,14 @@
+{
+  "id": "breadcrumbsabouthero-1767760730655-64",
+  "name": "BreadcrumbsAboutHero",
+  "type": "section",
+  "category": "Layout",
+  "html": "<div data-w-id=\"62c872a4-d733-e127-709e-e776fcc1f8c1\" style=\"opacity: 1; transform: translate3d(0px, 0px, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d;\" class=\"breadcrumbs-about-hero\"><a data-wf--light-link--variant=\"base\" href=\"../index.html\" class=\"link-item w-inline-block\"><div class=\"link-default\" style=\"translate: none; rotate: none; scale: none; transform: translate(0px, 0%);\">Home</div><div class=\"link-absolute\" style=\"translate: none; rotate: none; scale: none; transform: translate(0px, 0%);\">Home</div></a><div>.</div><a data-wf--light-link--variant=\"is-black-with-active-line\" href=\"../about-v1/index.html\" aria-current=\"page\" class=\"link-item w-variant-d6c76a7f-813d-a10b-7fb3-082bbae95f29 w-inline-block w--current\"><div class=\"link-default\" style=\"translate: none; rotate: none; scale: none; transform: translate(0px, 0%);\">About</div><div class=\"link-absolute\" style=\"translate: none; rotate: none; scale: none; transform: translate(0px, 0%);\">About</div></a></div>",
+  "css": "div.breadcrumbs-about-hero { opacity: 1; transform: translate3d(0px, 0px, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d; }\n\ndiv.link-default { translate: none; rotate: none; scale: none; transform: translate(0px, 0%); }\n\ndiv.link-absolute { translate: none; rotate: none; scale: none; transform: translate(0px, 0%); }",
+  "source": "https://oxbridge-template.webflow.io",
+  "sourceFile": "about-v1/index.html",
+  "taskId": "dl-1767760355011-0kunbb2",
+  "reusabilityScore": 77,
+  "extractedAt": "2026-01-07T04:38:50.655Z",
+  "version": "1.0.0"
+}

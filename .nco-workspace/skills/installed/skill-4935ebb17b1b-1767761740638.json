@@ -1,0 +1,25 @@
+{
+  "id": "skill-4935ebb17b1b-1767761740638",
+  "name": "PortfolioInformationSingle",
+  "type": "skill",
+  "category": "form",
+  "tags": [
+    "widget",
+    "interactive"
+  ],
+  "html": "<div class=\"portfolio-information-single\"><div class=\"portfolio-information-title\">Website</div><div class=\"portfolio-information-text\">www.domain.com</div></div>",
+  "css": ".portfolio-information-single {\n  text-align: center;\n}\n\n.portfolio-information-title {\n  color: var(--_colors-plates---primary);\n    font-size: var(--_typography---titles--h5);\n    letter-spacing: -.48px;\n    margin-bottom: 10px;\n    font-weight: 700;\n    line-height: 150%;\n  font-size: 22px;\n  margin-bottom: 5px;\n  font-size: 20px;\n}\n\n.portfolio-information-text {\n  color: var(--_colors-plates---gray);\n    font-size: var(--_typography---titles--h6);\n    letter-spacing: -.4px;\n    font-weight: 700;\n    line-height: 150%;\n  font-size: 16px;\n  font-size: 15px;\n}",
+  "reusabilityScore": 75,
+  "sourceUrl": "https://ritovex.webflow.io/portfolio/eduplay-learning-portal/index.html",
+  "fingerprint": {
+    "contentHash": "d79c14e7fbd1774c",
+    "structureHash": "cc6b381c606562f5",
+    "combined": "606fe95c73777eef9fd15d38"
+  },
+  "metadata": {
+    "extractedAt": "2026-01-07T04:55:40.638Z",
+    "extractorType": "skill",
+    "version": "1.0.0",
+    "registeredAt": "2026-01-07T04:55:45.416Z"
+  }
+}

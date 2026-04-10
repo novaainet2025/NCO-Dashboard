@@ -1,0 +1,14 @@
+{
+  "id": "ctatitlewrap-1767760736072-209",
+  "name": "CtaTitleWrap",
+  "type": "component",
+  "category": "UI Component",
+  "html": "<div class=\"cta-title-wrap\"><h2 class=\"cta-title _01\" style=\"will-change: transform; transform: translate3d(0px, 92.6805%, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d;\">Let’s</h2><h2 class=\"cta-title _02\" style=\"will-change: transform; transform: translate3d(0px, 101.341%, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d;\"><span class=\"text-color-secondary _02\">Build</span></h2></div>",
+  "css": "h2.cta-title._01 { will-change: transform; transform: translate3d(0px, 92.6805%, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d; }\n\nh2.cta-title._02 { will-change: transform; transform: translate3d(0px, 101.341%, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d; }",
+  "source": "https://unusually.webflow.io",
+  "sourceFile": "index.html",
+  "taskId": "dl-1767760355312-xv1atzk",
+  "reusabilityScore": 90,
+  "extractedAt": "2026-01-07T04:38:56.072Z",
+  "version": "1.0.0"
+}

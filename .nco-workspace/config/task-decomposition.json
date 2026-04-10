@@ -1,0 +1,128 @@
+{
+  "$schema": "./task-decomposition.schema.json",
+  "version": "1.0.0",
+  "description": "Task Master 자동 분해 설정",
+
+  "complexity_thresholds": {
+    "simple": {
+      "max_estimated_seconds": 30,
+      "max_files": 1,
+      "max_lines": 50,
+      "decompose": false
+    },
+    "medium": {
+      "max_estimated_seconds": 120,
+      "max_files": 3,
+      "max_lines": 200,
+      "decompose": "recommended"
+    },
+    "complex": {
+      "max_estimated_seconds": 300,
+      "max_files": 10,
+      "max_lines": 500,
+      "decompose": "required"
+    }
+  },
+
+  "timeout_presets": {
+    "analysis": 60000,
+    "research": 90000,
+    "simple_edit": 30000,
+    "file_creation": 60000,
+    "refactoring": 120000,
+    "build": 180000,
+    "test": 120000,
+    "complex_default": 300000
+  },
+
+  "ai_timeouts": {
+    "gemini": {
+      "simple": 30000,
+      "medium": 60000,
+      "complex": 120000
+    },
+    "claude-code": {
+      "simple": 60000,
+      "medium": 120000,
+      "complex": 300000
+    },
+    "codex": {
+      "simple": 30000,
+      "medium": 60000,
+      "complex": 120000
+    },
+    "copilot": {
+      "simple": 30000,
+      "medium": 60000,
+      "complex": 90000
+    },
+    "ollama": {
+      "simple": 60000,
+      "medium": 120000,
+      "complex": 180000
+    },
+    "cursor-agent": {
+      "simple": 30000,
+      "medium": 60000,
+      "complex": 120000
+    }
+  },
+
+  "decomposition_phases": [
+    {
+      "name": "analysis",
+      "description": "기존 코드 분석 및 계획 수립",
+      "typical_duration": 60,
+      "ai_preference": ["claude-code", "gemini"]
+    },
+    {
+      "name": "foundation",
+      "description": "타입, 스키마, 유틸리티 정의",
+      "typical_duration": 120,
+      "ai_preference": ["claude-code", "codex"]
+    },
+    {
+      "name": "core",
+      "description": "핵심 로직 구현",
+      "typical_duration": 180,
+      "ai_preference": ["claude-code", "gemini"]
+    },
+    {
+      "name": "integration",
+      "description": "UI 및 통합 작업",
+      "typical_duration": 120,
+      "ai_preference": ["claude-code", "copilot"]
+    },
+    {
+      "name": "verification",
+      "description": "빌드, 테스트, 검증",
+      "typical_duration": 60,
+      "ai_preference": ["gemini", "codex"]
+    }
+  ],
+
+  "retry_strategy": {
+    "max_retries": 3,
+    "backoff_ms": [1000, 5000, 15000],
+    "on_timeout": "decompose",
+    "on_failure": "switch_ai",
+    "ai_fallback_order": ["claude-code", "gemini", "codex", "copilot", "ollama"]
+  },
+
+  "auto_decompose_triggers": [
+    "estimated_time > 120s",
+    "file_count > 3",
+    "line_count > 200",
+    "has_multiple_modules",
+    "requires_external_api",
+    "includes_tests"
+  ],
+
+  "safety_buffer": 1.5,
+
+  "progress_checkpoints": {
+    "enabled": true,
+    "interval_percent": 25,
+    "save_partial_results": true
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "id": "session-1767195175770",
+  "taskId": "test-task-id",
+  "file": "index.html",
+  "actions": [
+    {
+      "id": "action-1",
+      "type": "style-change",
+      "timestamp": 1767195175770,
+      "selector": ".button",
+      "description": "Change color",
+      "before": {
+        "styles": {
+          "color": "red"
+        }
+      },
+      "after": {
+        "styles": {
+          "color": "blue"
+        }
+      }
+    }
+  ],
+  "checkpoints": []
+}

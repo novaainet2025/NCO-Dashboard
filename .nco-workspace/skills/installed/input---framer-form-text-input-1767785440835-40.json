@@ -1,0 +1,27 @@
+{
+  "id": "input---framer-form-text-input-1767785440835-40",
+  "name": "Input: .framer-form-text-input",
+  "type": "component",
+  "category": "input",
+  "html": "<div class=\"framer-form-text-input framer-form-input-wrapper framer-1w2nc11\"><input type=\"text\" required=\"\" name=\"Name\" placeholder=\"Name *\" class=\"framer-form-input framer-form-input-empty\" value=\"\" style=\"\"></div>",
+  "css": ".framer-form-text-input {\n  box-shadow: var(--framer-input-box-shadow);\n  border-top-left-radius: var(--framer-input-border-radius-top-left);\n  border-top-right-radius: var(--framer-input-border-radius-top-right);\n  border-bottom-right-radius: var(--framer-input-border-radius-bottom-right);\n  border-bottom-left-radius: var(--framer-input-border-radius-bottom-left);\n  corner-shape: var(--framer-input-corner-shape);\n  background: var(--framer-input-background);\n  transition: var(--framer-input-focused-transition);\n  transition-property: background,box-shadow;\n  overflow: hidden;\n}",
+  "js": "",
+  "tags": [
+    "input",
+    "form",
+    "ui"
+  ],
+  "metadata": {
+    "complexity": 3,
+    "usageCount": 0,
+    "dependencies": []
+  },
+  "variants": [],
+  "sourceSelector": ".framer-form-text-input",
+  "source": "https://viral-sma.framer.website",
+  "sourceFile": "book-a-call/index.html",
+  "taskId": "dl-1767760824163-97x43xz",
+  "reusabilityScore": 30,
+  "extractedAt": "2026-01-07T11:30:40.835Z",
+  "version": "1.0.0"
+}

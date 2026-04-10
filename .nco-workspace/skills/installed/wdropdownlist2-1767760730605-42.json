@@ -1,0 +1,14 @@
+{
+  "id": "wdropdownlist2-1767760730605-42",
+  "name": "WDropdownList2",
+  "type": "component",
+  "category": "UI Component",
+  "html": "<nav class=\"nav-dropdown_list is-contact w-dropdown-list\" id=\"w-dropdown-list-2\" aria-labelledby=\"w-dropdown-toggle-2\" style=\"display: none; transform: translate3d(0px, 5px, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d; opacity: 0; width: 100%; height: 0px;\"><div class=\"nav-dropdown_menu-wrapper is-small-version\"><div class=\"page-link-wrapper is-center\"><a data-wf--light-link--variant=\"base\" href=\"../contact-v1/index.html\" class=\"link-item w-inline-block\" tabindex=\"0\"><div class=\"link-default\" style=\"translate: none; rotate: none; scale: none; transform: translate(0px, 0%);\">Contact V1</div><div class=\"link-absolute\" style=\"translate: none; rotate: none; scale: none; transform: translate(0px, 0%);\">Contact V1</div></a><a data-wf--light-link--variant=\"base\" href=\"../contact-v2/index.html\" class=\"link-item w-inline-block\" tabindex=\"0\"><div class=\"link-default\" style=\"translate: none; rotate: none; scale: none; transform: translate(0px, 0%);\">Contact V2</div><div class=\"link-absolute\" style=\"translate: none; rotate: none; scale: none; transform: translate(0px, 0%);\">Contact V2</div></a><a data-wf--light-link--variant=\"base\" href=\"../contact-v3/index.html\" class=\"link-item w-inline-block\" tabindex=\"0\"><div class=\"link-default\" style=\"translate: none; rotate: none; scale: none; transform: translate(0px, 0%);\">Contact V3</div><div class=\"link-absolute\" style=\"translate: none; rotate: none; scale: none; transform: translate(0px, 0%);\">Contact V3</div></a></div></div></nav>",
+  "css": "#w-dropdown-list-2 { display: none; transform: translate3d(0px, 5px, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d; opacity: 0; width: 100%; height: 0px; }\n\ndiv.link-default { translate: none; rotate: none; scale: none; transform: translate(0px, 0%); }\n\ndiv.link-absolute { translate: none; rotate: none; scale: none; transform: translate(0px, 0%); }",
+  "source": "https://oxbridge-template.webflow.io",
+  "sourceFile": "about-v1/index.html",
+  "taskId": "dl-1767760355011-0kunbb2",
+  "reusabilityScore": 90,
+  "extractedAt": "2026-01-07T04:38:50.605Z",
+  "version": "1.0.0"
+}

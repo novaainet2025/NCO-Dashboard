@@ -1,0 +1,14 @@
+{
+  "id": "header-1767760730011-26",
+  "name": "Header",
+  "type": "section",
+  "category": "Layout",
+  "html": "<div class=\"header\"><h2 class=\"slide-left\" style=\"opacity: 1; transform: translate3d(0px, 0px, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d;\">Meet Our Speakers</h2><div class=\"max-description is-40\"><div class=\"text-color-secondary slide-right\" style=\"opacity: 1; transform: translate3d(0px, 0px, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d;\">Gain insights from world-class leaders, innovators, and experts who are shaping the future of AI. Each speaker brings unique perspectives, real-world experience, and actionable knowledge you can apply right away.</div></div></div>",
+  "css": "h2.slide-left { opacity: 1; transform: translate3d(0px, 0px, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d; }\n\ndiv.text-color-secondary.slide-right { opacity: 1; transform: translate3d(0px, 0px, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d; }",
+  "source": "https://congra-temlis.webflow.io",
+  "sourceFile": "index.html",
+  "taskId": "dl-1767760339146-z1mdbal",
+  "reusabilityScore": 80,
+  "extractedAt": "2026-01-07T04:38:50.011Z",
+  "version": "1.0.0"
+}

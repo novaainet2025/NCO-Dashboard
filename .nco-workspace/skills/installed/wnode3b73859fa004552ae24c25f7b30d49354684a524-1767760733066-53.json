@@ -1,0 +1,14 @@
+{
+  "id": "wnode3b73859fa004552ae24c25f7b30d49354684a524-1767760733066-53",
+  "name": "WNode3b73859fA004552aE24c25f7b30d49354684a524",
+  "type": "component",
+  "category": "UI Component",
+  "html": "<div id=\"w-node-_3b73859f-a004-552a-e24c-25f7b30d4935-4684a524\" class=\"vivid-cards\" style=\"opacity: 1; filter: blur(0px); transform: translate3d(0px, 0px, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d;\"><div class=\"vivid-icon-wrap\"><img src=\"images/68efcbecd19954912656e05c_vivid-icon.svg\" loading=\"lazy\" alt=\"\" class=\"vivid-icon\"></div><p class=\"vivid-feature-heading\">Fast and Free Delivery</p><div class=\"vivid-feature-info\">Enjoy free two-day delivery on mostin-stock items</div></div>",
+  "css": "#w-node-_3b73859f-a004-552a-e24c-25f7b30d4935-4684a524 { opacity: 1; filter: blur(0px); transform: translate3d(0px, 0px, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d; }",
+  "source": "https://vrtxs.webflow.io",
+  "sourceFile": "index.html",
+  "taskId": "dl-1767760355079-nl3wmx9",
+  "reusabilityScore": 90,
+  "extractedAt": "2026-01-07T04:38:53.066Z",
+  "version": "1.0.0"
+}

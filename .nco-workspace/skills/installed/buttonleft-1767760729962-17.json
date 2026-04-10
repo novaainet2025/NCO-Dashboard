@@ -1,0 +1,14 @@
+{
+  "id": "buttonleft-1767760729962-17",
+  "name": "ButtonLeft",
+  "type": "component",
+  "category": "UI Component",
+  "html": "<div class=\"button_left\"><div class=\"clip_intro\"><div class=\"button_banner-text\" style=\"transform: translate3d(0px, 0%, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d;\"><div class=\"button_text\">Reserve Now</div></div><div class=\"button_banner-text is-bottom\" style=\"transform: translate3d(0px, 0%, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d;\"><div class=\"button_text text-color-primary\">Reserve Now</div></div></div><div class=\"button_cover\" style=\"display: none; transform: translate3d(-110%, 0px, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d;\"></div></div>",
+  "css": "div.button_banner-text { transform: translate3d(0px, 0%, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d; }\n\ndiv.button_banner-text.is-bottom { transform: translate3d(0px, 0%, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d; }\n\ndiv.button_cover { display: none; transform: translate3d(-110%, 0px, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d; }",
+  "source": "https://congra-temlis.webflow.io",
+  "sourceFile": "index.html",
+  "taskId": "dl-1767760339146-z1mdbal",
+  "reusabilityScore": 95,
+  "extractedAt": "2026-01-07T04:38:49.962Z",
+  "version": "1.0.0"
+}

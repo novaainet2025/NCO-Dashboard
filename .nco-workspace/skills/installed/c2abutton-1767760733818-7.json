@@ -1,0 +1,14 @@
+{
+  "id": "c2abutton-1767760733818-7",
+  "name": "C2aButton",
+  "type": "component",
+  "category": "UI Component",
+  "html": "<a data-w-id=\"fd288f42-3e11-14d5-988f-4ecf39ac68a1\" href=\"/contact\" aria-current=\"page\" class=\"c2a-button w-inline-block w--current\"><div class=\"text-block-5\">Let's Collaborate</div><div class=\"btn-icon\"><img src=\"https://cdn.prod.website-files.com/67a5fb8bc33c7f25ab4e52d9/67a9e2599fa438b2b5ca91b6_arrow-top-right.png\" loading=\"lazy\" width=\"8\" height=\"8\" alt=\"\"></div></a>",
+  "css": "",
+  "source": "https://awakeagency.webflow.io",
+  "sourceFile": "contact/index.html",
+  "taskId": "dl-1767760355150-b8l3s2n",
+  "reusabilityScore": 100,
+  "extractedAt": "2026-01-07T04:38:53.818Z",
+  "version": "1.0.0"
+}

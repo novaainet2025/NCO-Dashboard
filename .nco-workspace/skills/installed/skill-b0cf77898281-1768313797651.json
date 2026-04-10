@@ -1,0 +1,25 @@
+{
+  "id": "skill-b0cf77898281-1768313797651",
+  "name": "FaqAccordionTitleWrap",
+  "type": "skill",
+  "category": "features",
+  "tags": [
+    "component",
+    "modern-layout"
+  ],
+  "html": "<div class=\"faq-accordion-title-wrap\"><div class=\"faq-accordion-title\">1. What services do you offer?</div><div class=\"faq-icon-flex\"><img loading=\"lazy\" src=\"../../images/68b33f40868544284acdd5ae_Group_1597884066.png\" alt=\"\" class=\"faq-plus\" style=\"opacity: 1;\"><img loading=\"lazy\" src=\"../../images/68b33f812cc1a875c6a27e07_Group_1597884067.png\" alt=\"\" class=\"faq-minuses\" style=\"opacity: 0;\"></div></div>",
+  "css": ".faq-accordion-title-wrap {\n  grid-column-gap: 20px;\n    justify-content: space-between;\n    align-items: center;\n    display: flex;\n}\n\n.faq-accordion-title {\n  color: #202020;\n    white-space: normal;\n    font-size: 20px;\n    font-weight: 600;\n    line-height: 32px;\n  font-size: 20px;\n      line-height: 30px;\n  font-size: 16px;\n  font-size: 15px;\n      line-height: 24px;\n}\n\n.faq-icon-flex {\n  z-index: 1;\n    flex: none;\n    justify-content: center;\n    align-items: center;\n    display: flex;\n    position: relative;\n  width: 11px;\n}\n\n.faq-minuses {\n  opacity: 0;\n    position: absolute;\n}\n\nimg.faq-plus { opacity: 1; }\n\nimg.faq-minuses { opacity: 0; }",
+  "reusabilityScore": 85,
+  "sourceUrl": "/mnt/d/NCO-Dashboard/downloads/dl-1767760355238-31uvkwa/inner-pages/my-works/index.html",
+  "fingerprint": {
+    "contentHash": "f7a8aa9959ba2647",
+    "structureHash": "72635ac034a49e7b",
+    "combined": "adf6558a956b6c7f460d4024"
+  },
+  "metadata": {
+    "extractedAt": "2026-01-13T14:16:37.651Z",
+    "extractorType": "skill",
+    "version": "1.0.0",
+    "registeredAt": "2026-01-13T14:16:38.145Z"
+  }
+}

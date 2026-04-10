@@ -1,0 +1,14 @@
+{
+  "id": "accordiontopcontent-1767760735795-122",
+  "name": "AccordionTopContent",
+  "type": "component",
+  "category": "UI Component",
+  "html": "<div class=\"accordion-top-content\"><div class=\"accordion-title-block\" style=\"transform: translate3d(0rem, 0px, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d;\"><h2 class=\"accordion-title\" style=\"transform: translate3d(0rem, 0px, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d;\"><span class=\"faq-number\">(03)</span> / Do you work with all industries?</h2></div><div class=\"accordion-icon-wrap\" style=\"transform: translate3d(0rem, 0px, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d;\"><div class=\"accordion-plus-line\"></div><div class=\"accordion-plus-line vertical\" style=\"transform: translate3d(0px, 0px, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(90deg) skew(0deg, 0deg); transform-style: preserve-3d;\"></div></div></div>",
+  "css": "div.accordion-title-block { transform: translate3d(0rem, 0px, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d; }\n\nh2.accordion-title { transform: translate3d(0rem, 0px, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d; }\n\ndiv.accordion-icon-wrap { transform: translate3d(0rem, 0px, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d; }\n\ndiv.accordion-plus-line.vertical { transform: translate3d(0px, 0px, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(90deg) skew(0deg, 0deg); transform-style: preserve-3d; }",
+  "source": "https://unusually.webflow.io",
+  "sourceFile": "contact/index.html",
+  "taskId": "dl-1767760355312-xv1atzk",
+  "reusabilityScore": 85,
+  "extractedAt": "2026-01-07T04:38:55.795Z",
+  "version": "1.0.0"
+}

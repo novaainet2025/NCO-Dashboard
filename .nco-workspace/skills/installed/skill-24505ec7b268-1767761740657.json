@@ -1,0 +1,25 @@
+{
+  "id": "skill-24505ec7b268-1767761740657",
+  "name": "ContactUsFormSubmitButtonWrap",
+  "type": "skill",
+  "category": "button",
+  "tags": [
+    "component",
+    "interactive"
+  ],
+  "html": "<div class=\"contact-us-form-submit-button-wrap\"><input type=\"submit\" data-wait=\"Please wait...\" class=\"contact-us-form-submit-button w-button\" value=\"Send Message\" style=\"\"></div>",
+  "css": ".contact-us-form-submit-button {\n  background-color: var(--_colors-plates---primary);\n    color: var(--_colors-plates---white);\n    border-radius: 5px;\n    height: 55px;\n    padding-left: 24px;\n    padding-right: 24px;\n  height: 48px;\n      padding-left: 20px;\n      padding-right: 20px;\n  height: 46px;\n}\n\n.w-button {\n  color: #fff;\n    line-height: inherit;\n    cursor: pointer;\n    background-color: #3898ec;\n    border: 0;\n    border-radius: 0;\n    padding: 9px 15px;\n    text-decoration: none;\n    display: inline-block;\n}",
+  "reusabilityScore": 90,
+  "sourceUrl": "https://ritovex.webflow.io/template-pages/contact-us/index.html",
+  "fingerprint": {
+    "contentHash": "6726ea0de81067fb",
+    "structureHash": "71408e99baf0c437",
+    "combined": "476e10b7716bb0bacb40a040"
+  },
+  "metadata": {
+    "extractedAt": "2026-01-07T04:55:40.657Z",
+    "extractorType": "skill",
+    "version": "1.0.0",
+    "registeredAt": "2026-01-07T04:55:44.923Z"
+  }
+}

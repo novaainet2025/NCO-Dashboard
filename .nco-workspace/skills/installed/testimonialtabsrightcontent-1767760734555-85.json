@@ -1,0 +1,14 @@
+{
+  "id": "testimonialtabsrightcontent-1767760734555-85",
+  "name": "TestimonialTabsRightContent",
+  "type": "component",
+  "category": "UI Component",
+  "html": "<div class=\"testimonial-tabs-right-content\"><div class=\"testimonial-tab-pane-right-top-wrapper\"><img loading=\"lazy\" src=\"../../images/68b2df17057f180404767b47_Frame_1321318600.png\" alt=\"\" class=\"testimonial-tab-pane-logo\"><div class=\"testimonial-tabs-stock\"></div><img loading=\"lazy\" src=\"../../images/68b2df8e3213b1afa5730bec_Frame_1321318601.png\" alt=\"\" class=\"testimonial-tabs-star-img\"></div><div class=\"testimonial-tabs-content-pane-tabs\"><h5 class=\"testimonial-tabs-pane-name\">“Your Gateway to Digital Success.”</h5><p class=\"testimonial-tabs-details\">We believe in the power of digital transformation.<br>Dedicated team of experts is committed to propelling<br>your brand to new heights through cutting-edge<br>strategies &amp; unparalleled creativity. Whether you're<br>looking for a captivating website design.</p><div class=\"testimonial-tabs-author-wrap\"><h5 class=\"testimonial-author-name\">Ronald Richards</h5><div class=\"testimonial-author-job\">Laravel developer</div></div></div></div>",
+  "css": "",
+  "source": "https://vistraa.webflow.io",
+  "sourceFile": "home-pages/home-01/index.html",
+  "taskId": "dl-1767760355238-31uvkwa",
+  "reusabilityScore": 80,
+  "extractedAt": "2026-01-07T04:38:54.555Z",
+  "version": "1.0.0"
+}

@@ -1,0 +1,24 @@
+{
+  "id": "skill-3be9c1bd1187-1767761740663",
+  "name": "ChangelogCardDetails",
+  "type": "skill",
+  "category": "card",
+  "tags": [
+    "component"
+  ],
+  "html": "<div class=\"changelog-card-details\"><h3 class=\"changelog-card-details-date\">June 18, 2025</h3><div class=\"changelog-card-details-text\">First Releise</div></div>",
+  "css": ".changelog-card-details-date {\n  margin-bottom: 10px;\n}\n\n.changelog-card-details-text {\n  color: var(--_colors-plates---gray);\n    font-size: var(--_typography---paragraphs--md-body);\n    font-weight: 400;\n}",
+  "reusabilityScore": 90,
+  "sourceUrl": "https://ritovex.webflow.io/utility-pages/changelog/index.html",
+  "fingerprint": {
+    "contentHash": "4ea734ff6ba0c3c4",
+    "structureHash": "738fb118f09ef7b1",
+    "combined": "66a0daf2c29e8b7fee4af356"
+  },
+  "metadata": {
+    "extractedAt": "2026-01-07T04:55:40.663Z",
+    "extractorType": "skill",
+    "version": "1.0.0",
+    "registeredAt": "2026-01-07T04:55:45.020Z"
+  }
+}

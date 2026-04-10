@@ -1,0 +1,14 @@
+{
+  "id": "emailform-1767760730008-25",
+  "name": "EmailForm",
+  "type": "component",
+  "category": "UI Component",
+  "html": "<form id=\"email-form\" name=\"email-form\" data-name=\"Email Form\" method=\"get\" class=\"form_submit\" data-wf-page-id=\"6903947ed1941b4f6300f68f\" data-wf-element-id=\"1dc0977f-2afa-04e3-9e23-22888bf6451c\" aria-label=\"Email Form\"><input class=\"form_field w-input\" maxlength=\"256\" name=\"email\" data-name=\"email\" placeholder=\"Subscribe our newsletters\" type=\"email\" id=\"email\" required=\"\" style=\"\"><button type=\"submit\" class=\"submit_button\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"100%\" viewBox=\"0 0 12 24\" fill=\"none\" class=\"icon-1x1-medium\"><path d=\"M2.45199 6.58023L3.51299 5.52024L9.29199 11.2972C9.38514 11.3898 9.45907 11.4999 9.50952 11.6211C9.55997 11.7424 9.58594 11.8724 9.58594 12.0037C9.58594 12.1351 9.55997 12.2651 9.50952 12.3863C9.45907 12.5076 9.38514 12.6177 9.29199 12.7102L3.51299 18.4902L2.45299 17.4302L7.87699 12.0052L2.45199 6.58023Z\" fill=\"white\"></path></svg></button></form>",
+  "css": "",
+  "source": "https://congra-temlis.webflow.io",
+  "sourceFile": "index.html",
+  "taskId": "dl-1767760339146-z1mdbal",
+  "reusabilityScore": 81,
+  "extractedAt": "2026-01-07T04:38:50.008Z",
+  "version": "1.0.0"
+}

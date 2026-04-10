@@ -1,0 +1,389 @@
+================================================================================
+    PHASE 3.1: UNIFIED MONITORING DASHBOARD - VISUAL SUMMARY
+================================================================================
+
+Date: 2025-11-27
+Status: Design Complete - Ready for Implementation
+
+================================================================================
+1. CURRENT STATE (4 SEPARATE PAGES)
+================================================================================
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│                                                                             │
+│  /event-monitoring        /monitor         /healthMonitoring   /issue-log  │
+│  ┌──────────────────┐   ┌──────────────┐   ┌──────────────┐  ┌──────────┐ │
+│  │ EventMonitoring  │   │  Message     │   │   Health     │  │  Issue   │ │
+│  │      Page        │   │   Monitor    │   │  Monitoring  │  │   Log    │ │
+│  │                  │   │    Page      │   │     Page     │  │   Page   │ │
+│  │   459 lines      │   │  460 lines   │   │  526 lines   │  │476 lines │ │
+│  │                  │   │              │   │              │  │          │ │
+│  │  Auto-Recovery   │   │  Real-time   │   │  AI Health   │  │  Issue   │ │
+│  │  Queue Status    │   │  Messages    │   │  Failure     │  │  Tracking│ │
+│  │  Event Timeline  │   │  Task Groups │   │  Prediction  │  │  Filters │ │
+│  └──────────────────┘   └──────────────┘   └──────────────┘  └──────────┘ │
+│                                                                             │
+│  TOTAL: 1,921 lines of code                                                │
+│  DUPLICATION: 801 lines (42%)                                              │
+│  COMPONENTS: 26 unique components                                          │
+│  STATE VARS: 35 state variables                                            │
+│                                                                             │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+================================================================================
+2. TARGET STATE (UNIFIED DASHBOARD)
+================================================================================
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│                                                                             │
+│                     /unified-monitoring?tab=events                          │
+│  ┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓  │
+│  ┃            UNIFIED MONITORING DASHBOARD                             ┃  │
+│  ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛  │
+│                                                                             │
+│  ┌─────────┬──────────┬─────────┬─────────┐                               │
+│  │ Events  │ Messages │ Health  │ Issues  │  ← Tab Navigation             │
+│  └─────────┴──────────┴─────────┴─────────┘                               │
+│                                                                             │
+│  ┌───────────────────────────────────────────────────────────────────┐     │
+│  │                                                                   │     │
+│  │  ┌──────────────────────────────────────────────────────────┐   │     │
+│  │  │  Shared Components (Reusable across all tabs)            │   │     │
+│  │  │  - FilterBar        - StatusBadge      - DataTable       │   │     │
+│  │  │  - StatsCard        - RefreshControl                     │   │     │
+│  │  └──────────────────────────────────────────────────────────┘   │     │
+│  │                                                                   │     │
+│  │  ┌──────────────────────────────────────────────────────────┐   │     │
+│  │  │  Custom Hooks (Data fetching & real-time)               │   │     │
+│  │  │  - usePollingData   - useSSEStream   - useFilteredData  │   │     │
+│  │  └──────────────────────────────────────────────────────────┘   │     │
+│  │                                                                   │     │
+│  │  ┌──────────────────────────────────────────────────────────┐   │     │
+│  │  │  Tab Content (Lazy loaded)                              │   │     │
+│  │  │  EventsContent (125 lines)                              │   │     │
+│  │  │  OR MessagesContent (130 lines)                         │   │     │
+│  │  │  OR HealthContent (125 lines)                           │   │     │
+│  │  │  OR IssuesContent (120 lines)                           │   │     │
+│  │  └──────────────────────────────────────────────────────────┘   │     │
+│  │                                                                   │     │
+│  └───────────────────────────────────────────────────────────────────┘     │
+│                                                                             │
+│  TOTAL: ~1,200 lines of code (-37%)                                        │
+│  DUPLICATION: 0 lines (-100%)                                              │
+│  COMPONENTS: 14 shared components (-46%)                                   │
+│  STATE VARS: 18 state variables (-48%)                                     │
+│                                                                             │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+================================================================================
+3. COMPONENT ARCHITECTURE
+================================================================================
+
+UnifiedMonitoringDashboard (150 lines)
+│
+├── Tabs (shadcn/ui)
+│   │
+│   ├── Events Tab
+│   │   └── EventsContent (125 lines)
+│   │       ├── AutoRecoveryStatus
+│   │       ├── QueueStatusSummary (5 AI queues)
+│   │       ├── EventStatistics
+│   │       └── EventTimeline (DataTable)
+│   │
+│   ├── Messages Tab
+│   │   └── MessagesContent (130 lines)
+│   │       ├── QueueStatusGrid (8 AI queues)
+│   │       ├── WorkflowOverview
+│   │       └── MessageTimeline (TaskGroup + TimelineItem)
+│   │
+│   ├── Health Tab
+│   │   └── HealthContent (125 lines)
+│   │       ├── DaemonHeartbeatBanner
+│   │       ├── AIHealthCards (with gauges & actions)
+│   │       └── AlertTimeline
+│   │
+│   └── Issues Tab
+│       └── IssuesContent (120 lines)
+│           ├── IssueStatsDashboard (P0/P1/P2)
+│           ├── IssueList
+│           └── IssueViewer
+│
+├── Shared Components (400 lines)
+│   ├── FilterBar (80 lines)
+│   ├── StatusBadge (40 lines)
+│   ├── DataTable (120 lines)
+│   ├── StatsCard (60 lines)
+│   └── RefreshControl (100 lines)
+│
+└── Custom Hooks (150 lines)
+    ├── usePollingData (60 lines)
+    ├── useSSEStream (50 lines)
+    └── useFilteredData (40 lines)
+
+Total: ~1,200 lines
+
+================================================================================
+4. CODE REDUCTION BREAKDOWN
+================================================================================
+
+Category                  Current    Target    Saved     Reduction
+────────────────────────────────────────────────────────────────────
+Polling Logic             80 lines   30 lines  50 lines  -62%
+Filter UI                 150 lines  50 lines  100 lines -67%
+Status Color Mapping      120 lines  20 lines  100 lines -83%
+Error Handling            60 lines   20 lines  40 lines  -67%
+Loading States            40 lines   10 lines  30 lines  -75%
+Table Rendering           100 lines  40 lines  60 lines  -60%
+Timestamp Formatting      48 lines   15 lines  33 lines  -69%
+────────────────────────────────────────────────────────────────────
+TOTAL DUPLICATION         598 lines  185 lines 413 lines -69%
+
+Overall Code Reduction: 1,921 → 1,200 lines = -721 lines (-37%)
+
+================================================================================
+5. IMPLEMENTATION TIMELINE
+================================================================================
+
+Week 1: Foundation (40 hours)
+┌─────────────────────────────────────────────────────────────┐
+│ Days 1-3: Shared Components                                 │
+│ ├── FilterBar (8h)                                          │
+│ ├── StatusBadge (4h)                                        │
+│ ├── DataTable (10h)                                         │
+│ ├── StatsCard (4h)                                          │
+│ ├── RefreshControl (6h)                                     │
+│ └── Unit Tests (8h)                                         │
+│                                                              │
+│ Days 4-5: Custom Hooks                                      │
+│ ├── usePollingData (6h)                                     │
+│ ├── useSSEStream (4h)                                       │
+│ ├── useFilteredData (4h)                                    │
+│ └── Unit Tests (6h)                                         │
+└─────────────────────────────────────────────────────────────┘
+
+Week 2: Tab Content (40 hours)
+┌─────────────────────────────────────────────────────────────┐
+│ Days 1-2: Events & Messages                                 │
+│ ├── EventsContent (8h)                                      │
+│ ├── MessagesContent (8h)                                    │
+│ └── Integration Tests (4h)                                  │
+│                                                              │
+│ Days 3-4: Health & Issues                                   │
+│ ├── HealthContent (8h)                                      │
+│ ├── IssuesContent (6h)                                      │
+│ └── Integration Tests (4h)                                  │
+│                                                              │
+│ Day 5: Unified Dashboard                                    │
+│ ├── UnifiedMonitoringDashboard page (6h)                   │
+│ ├── Tab navigation (4h)                                     │
+│ └── Global state (2h)                                       │
+└─────────────────────────────────────────────────────────────┘
+
+Week 3: Integration & Rollout (40 hours)
+┌─────────────────────────────────────────────────────────────┐
+│ Days 1-2: Migration                                         │
+│ ├── Update routing (4h)                                     │
+│ ├── Add redirects (4h)                                      │
+│ ├── Update navigation (4h)                                  │
+│ ├── Deprecation notices (2h)                                │
+│ └── E2E Tests (6h)                                          │
+│                                                              │
+│ Days 3-4: Testing & Optimization                            │
+│ ├── Performance testing (6h)                                │
+│ ├── Accessibility audit (4h)                                │
+│ ├── Bug fixes (8h)                                          │
+│ └── Documentation (2h)                                      │
+│                                                              │
+│ Day 5: Rollout                                              │
+│ ├── Deploy to staging (2h)                                  │
+│ ├── Internal testing (4h)                                   │
+│ ├── Production deployment (2h)                              │
+│ └── Monitor & feedback (4h)                                 │
+└─────────────────────────────────────────────────────────────┘
+
+Total: 120 hours (3 weeks, 1 developer)
+
+================================================================================
+6. KEY METRICS COMPARISON
+================================================================================
+
+┌───────────────────────────────┬──────────┬──────────┬─────────────┐
+│ Metric                        │ Current  │ Target   │ Improvement │
+├───────────────────────────────┼──────────┼──────────┼─────────────┤
+│ Lines of Code                 │ 1,921    │ 1,200    │ -37%        │
+│ Duplicated Code               │ 801 (42%)│ 0 (0%)   │ -100%       │
+│ Components                    │ 26       │ 14       │ -46%        │
+│ State Variables               │ 35       │ 18       │ -48%        │
+│ Bundle Size (KB, gzipped)     │ ~185     │ ~150     │ -18%        │
+│ Test Coverage                 │ 0%       │ 90%+     │ +90%        │
+│ Navigation Steps (avg)        │ 6-8      │ 4-5      │ -35%        │
+│ Maintainability Index         │ 67 (Fair)│ 75+ (Exc)│ +12%        │
+└───────────────────────────────┴──────────┴──────────┴─────────────┘
+
+================================================================================
+7. ROUTING STRATEGY
+================================================================================
+
+BEFORE (4 Separate Routes):
+  /event-monitoring      → EventMonitoringPage
+  /monitor               → MessageMonitorPage
+  /healthMonitoring      → HealthMonitoringPage
+  /issue-log             → IssueLogPage
+
+AFTER (1 Unified Route + Tabs):
+  /unified-monitoring                 → Events tab (default)
+  /unified-monitoring?tab=events      → Events tab
+  /unified-monitoring?tab=messages    → Messages tab
+  /unified-monitoring?tab=health      → Health tab
+  /unified-monitoring?tab=issues      → Issues tab
+
+REDIRECTS (Backward Compatibility):
+  /event-monitoring   →  /unified-monitoring?tab=events
+  /monitor            →  /unified-monitoring?tab=messages
+  /healthMonitoring   →  /unified-monitoring?tab=health
+  /issue-log          →  /unified-monitoring?tab=issues
+
+KEYBOARD SHORTCUTS:
+  Cmd/Ctrl + 1  →  Events tab
+  Cmd/Ctrl + 2  →  Messages tab
+  Cmd/Ctrl + 3  →  Health tab
+  Cmd/Ctrl + 4  →  Issues tab
+  Cmd/Ctrl + R  →  Refresh
+  Cmd/Ctrl + F  →  Focus search
+
+================================================================================
+8. SUCCESS CRITERIA
+================================================================================
+
+Technical Metrics:
+  ✓ 37%+ code reduction achieved
+  ✓ 100% elimination of duplicated logic
+  ✓ 90%+ test coverage
+  ✓ All performance targets met
+  ✓ Zero critical bugs in production
+
+User Experience Metrics:
+  ✓ 35%+ reduction in navigation steps
+  ✓ < 1% error rate
+  ✓ User satisfaction > 4.5/5
+  ✓ Accessibility score > 95
+
+Business Metrics:
+  ✓ Reduced maintenance time
+  ✓ Faster feature development
+  ✓ Improved code quality
+
+================================================================================
+9. ROLLOUT PLAN
+================================================================================
+
+Week 1 (Days 1-7): Development
+  ┌──────────────────────────────────────────────┐
+  │ Shared Components + Hooks + Tests            │
+  └──────────────────────────────────────────────┘
+
+Week 2 (Days 8-14): Tab Content
+  ┌──────────────────────────────────────────────┐
+  │ Tab Content Components + Dashboard + Tests   │
+  └──────────────────────────────────────────────┘
+
+Week 3 (Days 15-21): Rollout
+  Day 15: Staging deployment
+  ┌──────────────────────────────────────────────┐
+  │ 100% staging users                           │
+  └──────────────────────────────────────────────┘
+
+  Day 16-17: Canary (10% production)
+  ┌────┬─────────────────────────────────────────┐
+  │10% │ 90% (old pages)                         │
+  └────┴─────────────────────────────────────────┘
+
+  Day 18: 25% production
+  ┌──────────┬───────────────────────────────────┐
+  │   25%    │ 75% (old pages)                   │
+  └──────────┴───────────────────────────────────┘
+
+  Day 19: 50% production
+  ┌────────────────────┬───────────────────────┐
+  │       50%          │ 50% (old pages)       │
+  └────────────────────┴───────────────────────┘
+
+  Day 20: 100% production
+  ┌──────────────────────────────────────────────┐
+  │ 100% unified monitoring                      │
+  └──────────────────────────────────────────────┘
+
+  Day 21: Add deprecation notices to old pages
+
+Week 4 (Days 22-28): Monitoring
+  Day 28: Remove old page files (if stable)
+
+================================================================================
+10. FILES TO CREATE
+================================================================================
+
+src/components/monitoring/shared/
+  ├── FilterBar.tsx           (80 lines)
+  ├── StatusBadge.tsx         (40 lines)
+  ├── DataTable.tsx           (120 lines)
+  ├── StatsCard.tsx           (60 lines)
+  └── RefreshControl.tsx      (100 lines)
+
+src/hooks/monitoring/
+  ├── usePollingData.ts       (60 lines)
+  ├── useSSEStream.ts         (50 lines)
+  └── useFilteredData.ts      (40 lines)
+
+src/components/monitoring/tabs/
+  ├── EventsContent.tsx       (125 lines)
+  ├── MessagesContent.tsx     (130 lines)
+  ├── HealthContent.tsx       (125 lines)
+  └── IssuesContent.tsx       (120 lines)
+
+src/lib/monitoring/
+  └── utils.ts                (50 lines)
+
+src/pages/
+  └── UnifiedMonitoringDashboard.tsx (150 lines)
+
+src/__tests__/monitoring/
+  ├── shared/                 (5 test files)
+  ├── hooks/                  (3 test files)
+  ├── tabs/                   (4 test files)
+  └── UnifiedMonitoringDashboard.test.tsx
+
+Total: ~25 new files, 4 files to remove later
+
+================================================================================
+11. NEXT STEPS
+================================================================================
+
+1. Review & Approval (2 days)
+   [ ] Engineering team review
+   [ ] Product team approval
+   [ ] Design documents approved
+
+2. Implementation (3 weeks)
+   [ ] Week 1: Foundation complete
+   [ ] Week 2: Tab content complete
+   [ ] Week 3: Testing & rollout complete
+
+3. Post-Launch (2 weeks)
+   [ ] Monitor metrics
+   [ ] Gather user feedback
+   [ ] Plan Phase 3.2 enhancements
+
+================================================================================
+                           READY FOR IMPLEMENTATION
+================================================================================
+
+Last Updated: 2025-11-27
+Document Version: 1.0
+Status: Design Complete
+
+For detailed specifications, see:
+  - UNIFIED-MONITORING-DESIGN.md (46KB)
+  - MONITORING-PAGES-COMPARISON.md (17KB)
+  - PHASE-3.1-SUMMARY.md (17KB)
+
+================================================================================

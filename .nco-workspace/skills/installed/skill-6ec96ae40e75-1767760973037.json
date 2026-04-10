@@ -1,0 +1,27 @@
+{
+  "id": "skill-6ec96ae40e75-1767760973037",
+  "name": "Button",
+  "type": "skill",
+  "category": "card",
+  "tags": [
+    "component",
+    "interactive",
+    "modern-layout"
+  ],
+  "html": "<button style=\"width:56px;height:56px;border-radius:50%;backdrop-filter:blur(10px);border:none;cursor:pointer;position:absolute;top:50%;transform:translateY(-50%);display:flex;justify-content:center;align-items:center;z-index:1;transition:background-color 0.2s ease;left:32px;background-color:rgba(0, 0, 0, 0.2)\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"20\" height=\"20\" fill=\"white\" viewBox=\"0 0 256 256\"><rect width=\"256\" height=\"256\" fill=\"none\"></rect><polyline points=\"160 208 80 128 160 48\" fill=\"none\" stroke=\"white\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"24\"></polyline></svg></button>",
+  "css": "button { width:56px;height:56px;border-radius:50%;backdrop-filter:blur(10px);border:none;cursor:pointer;position:absolute;top:50%;transform:translateY(-50%);display:flex;justify-content:center;align-items:center;z-index:1;transition:background-color 0.2s ease;left:32px;background-color:rgba(0, 0, 0, 0.2) }",
+  "reusabilityScore": 90,
+  "sourceUrl": "https://fitflow-template.framer.website/blog/fuel-your-gains/index.html",
+  "fingerprint": {
+    "contentHash": "156a0c05cb8b6e41",
+    "structureHash": "173157e0bbd46b77",
+    "combined": "52211189b1fed118b490d237"
+  },
+  "metadata": {
+    "extractedAt": "2026-01-07T04:42:53.037Z",
+    "extractorType": "skill",
+    "version": "1.0.0",
+    "registeredAt": "2026-01-07T04:42:53.072Z"
+  },
+  "aiAnalysis": []
+}

@@ -1,0 +1,14 @@
+{
+  "id": "testimonialcontenthomev3-1767760732337-442",
+  "name": "TestimonialContentHomeV3",
+  "type": "component",
+  "category": "UI Component",
+  "html": "<div class=\"testimonial-content-home_v3\"><div class=\"body-text-18px font-width-700\">Santo Ikbal</div><div>San Discuris Campus</div></div>",
+  "css": "",
+  "source": "https://oxbridge-template.webflow.io",
+  "sourceFile": "home-v3/index.html",
+  "taskId": "dl-1767760355011-0kunbb2",
+  "reusabilityScore": 60,
+  "extractedAt": "2026-01-07T04:38:52.337Z",
+  "version": "1.0.0"
+}

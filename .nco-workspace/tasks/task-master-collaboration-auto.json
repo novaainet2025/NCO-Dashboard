@@ -1,0 +1,115 @@
+{
+  "id": "collaboration-auto-registration",
+  "name": "Collaboration 자동 등록 시스템",
+  "description": "Chat 모드 및 CLI에서 AI 협업 시 Collaboration 세션 자동 생성 및 등록",
+  "createdAt": "2025-12-20T10:00:00.000Z",
+  "status": "active",
+  "tasks": [
+    {
+      "id": "task-1-service",
+      "name": "CollaborationService 생성",
+      "description": "협업 세션 자동 생성/업데이트를 위한 서비스 모듈",
+      "assignedTo": "claude-code",
+      "status": "pending",
+      "priority": "high",
+      "files": [
+        "src/lib/collaboration-service.ts"
+      ],
+      "requirements": [
+        "세션 생성: createSession(mode, participants)",
+        "메시지 추가: addMessage(sessionId, from, to, message)",
+        "세션 완료: completeSession(sessionId)",
+        "API 호출: POST /api/collaboration/sessions, /message, /complete"
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "task-2-chat-integration",
+      "name": "Chat Engine 통합",
+      "description": "Parallel, Discussion, Consensus 모드에서 협업 세션 자동 생성",
+      "assignedTo": "gemini",
+      "status": "pending",
+      "priority": "high",
+      "files": [
+        "src/lib/unified-chat-engine.ts",
+        "src/components/chat/modes/ParallelChat.tsx",
+        "src/components/chat/modes/DiscussionChat.tsx",
+        "src/components/chat/modes/ConsensusChat.tsx"
+      ],
+      "requirements": [
+        "협업 모드 시작 시 세션 자동 생성",
+        "각 AI 응답마다 메시지 기록",
+        "협업 완료 시 세션 종료",
+        "sessionId를 상태로 관리"
+      ],
+      "dependencies": ["task-1-service"]
+    },
+    {
+      "id": "task-3-cli-integration",
+      "name": "NCO CLI 통합",
+      "description": "CLI 협업 명령어 실행 시 Collaboration API 호출",
+      "assignedTo": "codex",
+      "status": "pending",
+      "priority": "high",
+      "files": [
+        "/opt/neural-cli-orchestrator/src/api-gateway.js"
+      ],
+      "requirements": [
+        "/nco-parallel 실행 시 세션 생성",
+        "/nco-discussion 실행 시 세션 생성",
+        "/nco-consensus 실행 시 세션 생성",
+        "작업 완료 시 세션 종료 및 결과 기록"
+      ],
+      "dependencies": ["task-1-service"]
+    },
+    {
+      "id": "task-4-persistence",
+      "name": "데이터 영속성 추가",
+      "description": "Collaboration 데이터를 파일에 저장하여 서버 재시작 후에도 유지",
+      "assignedTo": "copilot",
+      "status": "pending",
+      "priority": "medium",
+      "files": [
+        "vite-collaboration-plugin.ts"
+      ],
+      "requirements": [
+        ".nco-workspace/collaboration/ 디렉토리에 JSON 저장",
+        "서버 시작 시 기존 데이터 로드",
+        "세션/메시지 변경 시 자동 저장"
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "task-5-testing",
+      "name": "시각적 테스트 및 검증",
+      "description": "Playwright로 시각적 테스트 수행",
+      "assignedTo": "cursor-agent",
+      "status": "pending",
+      "priority": "high",
+      "files": [
+        "tests/e2e/collaboration-auto.spec.ts"
+      ],
+      "requirements": [
+        "Parallel 모드 협업 → 세션 생성 확인",
+        "Discussion 모드 협업 → 메시지 기록 확인",
+        "Collaboration 페이지에서 새 세션 표시 확인",
+        "스크린샷 캡처"
+      ],
+      "dependencies": ["task-2-chat-integration", "task-4-persistence"]
+    }
+  ],
+  "parallelGroups": [
+    {
+      "name": "Phase 1 - 기반 작업 (병렬)",
+      "tasks": ["task-1-service", "task-4-persistence"]
+    },
+    {
+      "name": "Phase 2 - 통합 (병렬)",
+      "tasks": ["task-2-chat-integration", "task-3-cli-integration"]
+    },
+    {
+      "name": "Phase 3 - 테스트",
+      "tasks": ["task-5-testing"]
+    }
+  ]
+}

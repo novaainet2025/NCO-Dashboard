@@ -1,0 +1,25 @@
+{
+  "id": "skill-c66170a74fb4-1767761740667",
+  "name": "StyleGuideCard",
+  "type": "skill",
+  "category": "card",
+  "tags": [
+    "component",
+    "modern-layout"
+  ],
+  "html": "<div class=\"style-guide-card\"><div class=\"style-guide-card-title-wrapper\"><h3 class=\"style-guide-card-title\">Color Palette:</h3></div><div class=\"style-guide-color-palette\"><div class=\"w-layout-grid style-guide-color-palette-grid\"><div class=\"style-guide-color-palette-single one\"><div class=\"style-guide-color-palette-code\">Primary</div></div><div class=\"style-guide-color-palette-single secondary\"><div class=\"style-guide-color-palette-code secondary\">Secondary</div></div><div class=\"style-guide-color-palette-single gray\"><div class=\"style-guide-color-palette-code gray\">Gray</div></div><div class=\"style-guide-color-palette-single white\"><div class=\"style-guide-color-palette-code white\">White</div></div><div class=\"style-guide-color-palette-single light-gray\"><div class=\"style-guide-color-palette-code light-gray\">Light Gray</div></div></div></div></div>",
+  "css": ".style-guide-card {\n  background-color: #f0f0f3;\n    border-radius: 20px;\n    padding: 20px 30px;\n  border-radius: 10px;\n      padding: 20px;\n  padding: 16px;\n}\n\n.style-guide-card-title-wrapper {\n  border-bottom: 1px solid #0000001a;\n    margin-bottom: 22px;\n    padding-bottom: 22px;\n}\n\n.style-guide-color-palette {\n  width: 100%;\n    max-width: 676px;\n}\n\n.w-layout-grid {\n  grid-row-gap: 16px;\n    grid-column-gap: 16px;\n    grid-template-rows: auto auto;\n    grid-template-columns: 1fr 1fr;\n    grid-auto-columns: 1fr;\n    display: grid;\n}\n\n.style-guide-color-palette-grid {\n  grid-column-gap: 8px;\n    grid-row-gap: 8px;\n    grid-template-rows: auto;\n    grid-template-columns: 1fr 1fr 1fr 1fr 1fr;\n  grid-template-columns: 1fr 1fr 1fr;\n}\n\n.style-guide-color-palette-single {\n  border-radius: 10px;\n    flex-flow: column;\n    justify-content: flex-end;\n    align-items: flex-start;\n    height: 165px;\n    padding-top: 16px;\n    padding-bottom: 16px;\n    padding-right: 16px;\n    display: flex;\n    position: relative;\n}\n\n.style-guide-color-palette-code {\n  color: var(--_colors-plates---white);\n    font-size: var(--_typography---paragraphs--sm-body);\n    font-weight: 500;\n    position: absolute;\n    inset: auto auto 30px 0;\n    transform: rotate(-90deg);\n}",
+  "reusabilityScore": 90,
+  "sourceUrl": "https://ritovex.webflow.io/utility-pages/style-guide/index.html",
+  "fingerprint": {
+    "contentHash": "54ba5bcbf650fa96",
+    "structureHash": "837f65d14190440b",
+    "combined": "b065bcbb0e6f806ebe9446bd"
+  },
+  "metadata": {
+    "extractedAt": "2026-01-07T04:55:40.667Z",
+    "extractorType": "skill",
+    "version": "1.0.0",
+    "registeredAt": "2026-01-07T04:55:45.112Z"
+  }
+}

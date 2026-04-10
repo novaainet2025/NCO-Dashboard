@@ -1,0 +1,25 @@
+{
+  "id": "skill-d1bb5997ef5e-1768313797645",
+  "name": "HamburgerMenuWrapper",
+  "type": "skill",
+  "category": "navigation",
+  "tags": [
+    "component",
+    "interactive"
+  ],
+  "html": "<div class=\"hamburger-menu-wrapper preview w-nav-button\" style=\"-webkit-user-select: text;\" aria-label=\"menu\" role=\"button\" tabindex=\"0\" aria-controls=\"w-nav-overlay-0\" aria-haspopup=\"menu\" aria-expanded=\"false\"><div data-is-ix2-target=\"1\" class=\"hamburger-menu-icon\" data-w-id=\"172aa78c-2466-1efe-6376-64a512a52677\" data-animation-type=\"lottie\" data-src=\"../../other/6623da9af971285a23d620c5_Hamburger-White.json\" data-loop=\"0\" data-direction=\"1\" data-autoplay=\"0\" data-renderer=\"svg\" data-default-duration=\"4.083333333333333\" data-duration=\"0\" data-ix2-initial-state=\"0\"><svg xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" viewBox=\"0 0 50 50\" width=\"50\" height=\"50\" preserveAspectRatio=\"xMidYMid meet\" style=\"width: 100%; height: 100%; transform: translate3d(0px, 0px, 0px); content-visibility: visible;\"><defs><clipPath id=\"__lottie_element_2\"><rect width=\"50\" height=\"50\" x=\"0\" y=\"0\"></rect></clipPath></defs><g clip-path=\"url(#__lottie_element_2)\"><g transform=\"matrix(0.06669999659061432,0,0,0.06669999659061432,9.141942024230957,32.7390022277832)\" opacity=\"1\" style=\"display: block;\"><g opacity=\"1\" transform=\"matrix(1,0,0,1,0,0)\"><path stroke-linecap=\"round\" stroke-linejoin=\"round\" fill-opacity=\"0\" stroke=\"rgb(255,255,255)\" stroke-opacity=\"1\" stroke-width=\"60\" d=\" M30,30 C30,30 445.5039978027344,30 445.5039978027344,30\"></path></g></g><g transform=\"matrix(0.06669999659061432,0,0,0.06669999659061432,9.141942024230957,22.999000549316406)\" opacity=\"1\" style=\"display: block;\"><g opacity=\"1\" transform=\"matrix(1,0,0,1,0,0)\"><path stroke-linecap=\"round\" stroke-linejoin=\"round\" fill-opacity=\"0\" stroke=\"rgb(255,255,255)\" stroke-opacity=\"1\" stroke-width=\"60\" d=\" M30,30 C30,30 445.5039978027344,30 445.5039978027344,30\"></path></g></g><g transform=\"matrix(0.06669999659061432,0,0,0.06669999659061432,9.141942024230957,13.259000778198242)\" opacity=\"1\" style=\"display: block;\"><g opacity=\"1\" transform=\"matrix(1,0,0,1,0,0)\"><path stroke-linecap=\"round\" stroke-linejoin=\"round\" fill-opacity=\"0\" stroke=\"rgb(255,255,255)\" stroke-opacity=\"1\" stroke-width=\"60\" d=\" M30,30 C30,30 445.5039978027344,30 445.5039978027344,30\"></path></g></g></g></svg></div></div>",
+  "css": "div.hamburger-menu-wrapper.preview { -webkit-user-select: text; }\n\n.hamburger-menu-wrapper {\n  animation: none 0s ease 0s 1 normal none running;\n    animation-duration: 0s;\n    animation-timing-function: ease;\n    animation-delay: 0s;\n    animation-iteration-count: 1;\n    animation-direction: normal;\n    animation-play-state: running;\n    transition: all;\n    transition-property: all;\n    transition-duration: 0s;\n    transition-timing-function: ease;\n    transition-delay: 0s;\n    transform-origin: 50% 50%;\n    opacity: 1;\n  z-index: 1;\n      background-color: #ec5b37;\n      border-radius: 50%;\n      flex-direction: column;\n      justify-content: center;\n      align-items: center;\n      width: 42px;\n      height: 42px;\n      padding: 5px;\n      display: flex;\n      position: relative;\n      overflow: hidden;\n  width: 35px;\n      height: 35px;\n      padding: 3px;\n}\n\n.w-nav-button {\n  float: right;\n    cursor: pointer;\n    -webkit-tap-highlight-color: #0000;\n    tap-highlight-color: #0000;\n    -webkit-user-select: none;\n    user-select: none;\n    padding: 18px;\n    font-size: 24px;\n    display: none;\n    position: relative;\n}\n\n.hamburger-menu-icon {\n  animation: none 0s ease 0s 1 normal none running;\n    animation-duration: 0s;\n    animation-timing-function: ease;\n    animation-delay: 0s;\n    animation-iteration-count: 1;\n    animation-direction: normal;\n    animation-play-state: running;\n    transition: all;\n    transition-property: all;\n    transition-duration: 0s;\n    transition-timing-function: ease;\n    transition-delay: 0s;\n    transform-origin: 50% 50%;\n    opacity: 1;\n}\n\nsvg { width: 100%; height: 100%; transform: translate3d(0px, 0px, 0px); content-visibility: visible; }\n\ng { display: block; }",
+  "reusabilityScore": 95,
+  "sourceUrl": "/mnt/d/NCO-Dashboard/downloads/dl-1767760355238-31uvkwa/inner-pages/about-us/index.html",
+  "fingerprint": {
+    "contentHash": "4853b5cfe41288ff",
+    "structureHash": "65f0222ebbf8e88f",
+    "combined": "8e2864d91455a9bdeffd04c5"
+  },
+  "metadata": {
+    "extractedAt": "2026-01-13T14:16:37.645Z",
+    "extractorType": "skill",
+    "version": "1.0.0",
+    "registeredAt": "2026-01-13T14:16:37.975Z"
+  }
+}

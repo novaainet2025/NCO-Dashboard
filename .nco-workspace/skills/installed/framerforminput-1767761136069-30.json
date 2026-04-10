@@ -1,0 +1,14 @@
+{
+  "id": "framerforminput-1767761136069-30",
+  "name": "FramerFormInput",
+  "type": "utility",
+  "category": "Utility",
+  "html": "<select name=\"Your Goal\" required=\"\" class=\"framer-form-input\"><option value=\"\" disabled=\"\" selected=\"\">What’s your primary goal? *</option><option value=\"Good Shape\">Good Shape</option><option value=\"Build Strength\">Build Strength</option><option value=\"Lose Weight\">Lose Weight</option></select>",
+  "css": "",
+  "source": "https://fitflow-template.framer.website",
+  "sourceFile": "registration/index.html",
+  "taskId": "dl-1767760823249-z0nccbl",
+  "reusabilityScore": 90,
+  "extractedAt": "2026-01-07T04:45:36.069Z",
+  "version": "1.0.0"
+}

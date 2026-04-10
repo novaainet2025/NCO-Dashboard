@@ -1,0 +1,14 @@
+{
+  "id": "gallerytitlewrap-1767760733434-190",
+  "name": "GalleryTitleWrap",
+  "type": "widget",
+  "category": "Widget",
+  "html": "<div class=\"gallery-title-wrap\"><h2 class=\"heading-02\">Engineering meets elegance a new standard in sound</h2></div>",
+  "css": "",
+  "source": "https://vrtxs.webflow.io",
+  "sourceFile": "index.html",
+  "taskId": "dl-1767760355079-nl3wmx9",
+  "reusabilityScore": 50,
+  "extractedAt": "2026-01-07T04:38:53.434Z",
+  "version": "1.0.0"
+}

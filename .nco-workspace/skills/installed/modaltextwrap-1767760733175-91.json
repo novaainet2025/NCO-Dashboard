@@ -1,0 +1,14 @@
+{
+  "id": "modaltextwrap-1767760733175-91",
+  "name": "ModalTextWrap",
+  "type": "component",
+  "category": "UI Component",
+  "html": "<div class=\"modal-text-wrap\"><div class=\"modal-sub-heading\">Voice Clarity</div><h4 class=\"modal-body-title\">Crystal-Clear Calls</h4><p class=\"heading-06 regular\">Stay connected with unmatched clarity. Our advanced microphone array filters out background noise, ensuring every call feels as natural as a face-to-face conversation. Whether you’re working, traveling, or relaxing at home, experience a crystal-clear, uninterrupted voice quality that keeps your conversations flowing seamlessly.</p></div>",
+  "css": "",
+  "source": "https://vrtxs.webflow.io",
+  "sourceFile": "index.html",
+  "taskId": "dl-1767760355079-nl3wmx9",
+  "reusabilityScore": 85,
+  "extractedAt": "2026-01-07T04:38:53.175Z",
+  "version": "1.0.0"
+}

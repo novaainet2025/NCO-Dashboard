@@ -1,0 +1,14 @@
+{
+  "id": "featurecardblock-1767760733024-39",
+  "name": "FeatureCardBlock",
+  "type": "component",
+  "category": "UI Component",
+  "html": "<div data-w-id=\"47b0c320-e4fd-3dbc-b667-a0b446441746\" style=\"opacity: 1; filter: blur(0px); transform: translate3d(0%, 0px, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d; will-change: transform;\" class=\"feature-card-block\"><div class=\"feature-slide-card\"><img sizes=\"(max-width: 519px) 100vw, 519px\" srcset=\"images/68f13c501d214d1b324d944c_Frame_48-p-500.webp 500w, images/68f13c501d214d1b324d944c_Frame_48.webp 519w\" alt=\"Featue Image\" src=\"images/68f13c501d214d1b324d944c_Frame_48.webp\" loading=\"lazy\"><div class=\"feature-card-info\"><div class=\"text-md\">Immersive sound</div><div class=\"feature-card-title\"><div class=\"heading-06\">PREMIUM ACOUSTIC TECHNOLOGY</div></div></div></div><div class=\"feature-slide-card\"><img sizes=\"(max-width: 519px) 100vw, 519px\" srcset=\"images/68f14a8940d4cd05d7ba8f7a_Frame_42_(1)-p-500.webp 500w, images/68f14a8940d4cd05d7ba8f7a_Frame_42_(1).webp 519w\" alt=\"Featue Image\" src=\"images/68f14a8940d4cd05d7ba8f7a_Frame_42_(1).webp\" loading=\"lazy\"><div class=\"feature-card-info\"><div class=\"text-md\">Aesthetics</div><div class=\"feature-card-title\"><div class=\"heading-06\">BOLD COLOR, MODERN DESIGN</div></div></div></div><div class=\"feature-slide-card\"><img loading=\"lazy\" src=\"images/68f14a9a827c479d4e3c7999_Frame_49.webp\" alt=\"Featue Image\"><div class=\"feature-card-info\"><div class=\"text-md\">Freedom</div><div class=\"feature-card-title\"><div class=\"heading-06\">All-Day Comfort, Wireless</div></div></div></div><div class=\"feature-slide-card\"><img sizes=\"(max-width: 519px) 100vw, 519px\" srcset=\"images/68f9fba0a961c5fd4713d090_Feature_Image-p-500.webp 500w, images/68f9fba0a961c5fd4713d090_Feature_Image.webp 519w\" alt=\"Featue Image\" src=\"images/68f9fba0a961c5fd4713d090_Feature_Image.webp\" loading=\"lazy\"><div class=\"feature-card-info\"><div class=\"text-md\">Lifestyle</div><div class=\"feature-card-title\"><div class=\"heading-06\">All-Day Comfort, Wireless</div></div></div></div></div>",
+  "css": "div.feature-card-block { opacity: 1; filter: blur(0px); transform: translate3d(0%, 0px, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d; will-change: transform; }",
+  "source": "https://vrtxs.webflow.io",
+  "sourceFile": "index.html",
+  "taskId": "dl-1767760355079-nl3wmx9",
+  "reusabilityScore": 92,
+  "extractedAt": "2026-01-07T04:38:53.024Z",
+  "version": "1.0.0"
+}

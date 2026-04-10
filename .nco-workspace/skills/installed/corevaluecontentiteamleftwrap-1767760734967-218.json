@@ -1,0 +1,14 @@
+{
+  "id": "corevaluecontentiteamleftwrap-1767760734967-218",
+  "name": "CoreValueContentIteamLeftWrap",
+  "type": "section",
+  "category": "Layout",
+  "html": "<div class=\"core-value-content-iteam-left-wrap\" style=\"background-color: rgb(255, 255, 255);\"><h5 class=\"core-value-title\" style=\"color: rgb(32, 32, 32);\">My Mission</h5><p class=\"core-value-details\" style=\"color: rgba(23, 23, 23, 0.52);\">My mission is to create meaningful, user-centered<br>experiences that not only look beautiful.</p></div>",
+  "css": "div.core-value-content-iteam-left-wrap { background-color: rgb(255, 255, 255); }\n\nh5.core-value-title { color: rgb(32, 32, 32); }\n\np.core-value-details { color: rgba(23, 23, 23, 0.52); }",
+  "source": "https://vistraa.webflow.io",
+  "sourceFile": "inner-pages/about-us/index.html",
+  "taskId": "dl-1767760355238-31uvkwa",
+  "reusabilityScore": 70,
+  "extractedAt": "2026-01-07T04:38:54.967Z",
+  "version": "1.0.0"
+}

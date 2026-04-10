@@ -1,0 +1,24 @@
+{
+  "id": "skill-7fe75a267718-1767761740628",
+  "name": "WCommerceCommercecartopenlink",
+  "type": "skill",
+  "category": "navigation",
+  "tags": [
+    "component"
+  ],
+  "html": "<a class=\"w-commerce-commercecartopenlink navbar-cart-button w-inline-block\" role=\"button\" aria-haspopup=\"dialog\" aria-label=\"Open empty cart\" data-node-type=\"commerce-cart-open-link\" href=\"#\"><div class=\"navbar-cart-icon-wrap\"><div class=\"navbar-cart-name\">Cart</div><div class=\"cart-quantity-wrap\"><div class=\"navbar-cart-name\">(</div><div data-wf-bindings=\"%5B%7B%22innerHTML%22%3A%7B%22type%22%3A%22Number%22%2C%22filter%22%3A%7B%22type%22%3A%22numberPrecision%22%2C%22params%22%3A%5B%220%22%2C%22numberPrecision%22%5D%7D%2C%22dataPath%22%3A%22database.commerceOrder.userItemsCount%22%7D%7D%5D\" class=\"w-commerce-commercecartopenlinkcount cart-quantity\">0</div><div class=\"navbar-cart-name\">)</div></div></div></a>",
+  "css": ".w-commerce-commercecartopenlink {\n  color: #fff;\n    cursor: pointer;\n    -webkit-appearance: none;\n    appearance: none;\n    background-color: #3898ec;\n    border-width: 0;\n    border-radius: 0;\n    align-items: center;\n    padding: 9px 15px;\n    text-decoration: none;\n    display: flex;\n}\n\n.navbar-cart-button {\n  background-color: #fff0;\n    justify-content: center;\n    align-items: center;\n    padding: 0;\n    position: relative;\n}\n\n.w-inline-block {\n  max-width: 100%;\n    display: inline-block;\n}\n\n.navbar-cart-icon-wrap {\n  grid-column-gap: 5px;\n    flex-flow: row;\n    justify-content: flex-start;\n    align-items: center;\n    display: flex;\n}\n\n.navbar-cart-name {\n  color: var(--_colors-plates---primary);\n    font-size: 16px;\n  font-size: 15px;\n}\n\n.cart-quantity-wrap {\n  grid-column-gap: 2px;\n    color: #fff;\n    justify-content: center;\n    align-items: center;\n    display: flex;\n}\n\n.w-commerce-commercecartopenlinkcount {\n  color: #3898ec;\n    text-align: center;\n    background-color: #fff;\n    border-radius: 9px;\n    min-width: 18px;\n    height: 18px;\n    margin-left: 8px;\n    padding-left: 6px;\n    padding-right: 6px;\n    font-size: 11px;\n    font-weight: 700;\n    line-height: 18px;\n    display: inline-block;\n}\n\n.cart-quantity {\n  color: var(--_colors-plates---primary);\n    background-color: #fff0;\n    border-radius: 0;\n    flex-flow: column;\n    justify-content: center;\n    align-items: center;\n    min-width: auto;\n    height: auto;\n    margin-left: 0;\n    padding-left: 0;\n    padding-right: 0;\n    font-size: 16px;\n    font-weight: 400;\n    line-height: 100%;\n  font-size: 14px;\n      top: 6px;\n      left: 13px;\n}",
+  "reusabilityScore": 97,
+  "sourceUrl": "https://ritovex.webflow.io/authentications-pages/login-now/index.html",
+  "fingerprint": {
+    "contentHash": "9b7202121c4fdf3a",
+    "structureHash": "3810f8be9d2b036c",
+    "combined": "eb9082a6abdedd274ea28836"
+  },
+  "metadata": {
+    "extractedAt": "2026-01-07T04:55:40.628Z",
+    "extractorType": "skill",
+    "version": "1.0.0",
+    "registeredAt": "2026-01-07T04:55:42.567Z"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "id": "accordionanswer-1767760735828-136",
+  "name": "AccordionAnswer",
+  "type": "component",
+  "category": "UI Component",
+  "html": "<p class=\"accordion-answer\">Project timelines vary depending on scope, but most branding projects are completed within 4–6 weeks from concept to delivery.</p>",
+  "css": "",
+  "source": "https://unusually.webflow.io",
+  "sourceFile": "contact/index.html",
+  "taskId": "dl-1767760355312-xv1atzk",
+  "reusabilityScore": 80,
+  "extractedAt": "2026-01-07T04:38:55.828Z",
+  "version": "1.0.0"
+}

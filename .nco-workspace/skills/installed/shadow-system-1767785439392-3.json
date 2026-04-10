@@ -1,0 +1,25 @@
+{
+  "id": "shadow-system-1767785439392-3",
+  "name": "Shadow System",
+  "type": "style",
+  "category": "shadow",
+  "css": ":root {\n  --shadow-sm: rgba(0, 0, 0, 0.1) 0px 2px 4px 0px, rgba(0, 0, 0, 0.05) 0px 1px 0px 0px, rgba(255, 255, 255, 0.15) 0px 0px 0px 1px;\n  --shadow-md: unset;\n  --shadow-lg: rgb(0, 0, 0) 0px 0px 0px 1px inset;\n  --shadow-xl: rgba(0, 0, 0, 0.17) 0px 0.602187px 1.56569px -1.5px, rgba(0, 0, 0, 0.14) 0px 2.28853px 5.95019px -3px, rgba(0, 0, 0, 0.02) 0px 10px 26px -4.5px;\n}",
+  "js": "",
+  "tags": [
+    "shadow",
+    "elevation",
+    "design-system"
+  ],
+  "metadata": {
+    "complexity": 2,
+    "usageCount": 0,
+    "dependencies": []
+  },
+  "variants": [],
+  "source": "https://viral-sma.framer.website",
+  "sourceFile": "404/index.html",
+  "taskId": "dl-1767760824163-97x43xz",
+  "reusabilityScore": 20,
+  "extractedAt": "2026-01-07T11:30:39.392Z",
+  "version": "1.0.0"
+}

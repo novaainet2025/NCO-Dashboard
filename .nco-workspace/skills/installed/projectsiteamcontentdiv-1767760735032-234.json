@@ -1,0 +1,14 @@
+{
+  "id": "projectsiteamcontentdiv-1767760735032-234",
+  "name": "ProjectsIteamContentDiv",
+  "type": "section",
+  "category": "Layout",
+  "html": "<div class=\"projects-iteam-content-div _100 w-dyn-list\"><div role=\"list\" class=\"w-dyn-items\"><div role=\"listitem\" class=\"w-dyn-item\"><div class=\"projects-single-content-wrap v2 _100 bg\"><a href=\"../../projects/portfolio-website/index.html\" class=\"projects-img-link _100 w-inline-block\"><img src=\"../../images/68b4cbe3d2ddbc8f1270ab23_Frame_11_(8).png\" loading=\"lazy\" alt=\"\" sizes=\"(max-width: 1279px) 100vw, 1272px\" srcset=\"../../images/68b4cbe3d2ddbc8f1270ab23_Frame_11_(8)-p-500.png 500w, ../../images/68b4cbe3d2ddbc8f1270ab23_Frame_11_(8)-p-800.png 800w, ../../images/68b4cbe3d2ddbc8f1270ab23_Frame_11_(8)-p-1080.png 1080w, ../../images/68b4cbe3d2ddbc8f1270ab23_Frame_11_(8).png 1272w\" class=\"projects-img _100\"></a><div class=\"projects-bottom-name-flex\"><div class=\"projects-bottom-name-left-wrap v2\"><a href=\"../../projects/portfolio-website/index.html\" class=\"projects-bottom-name-link w-inline-block\"><h4 class=\"projects-bottom-name\">Portfolio Website</h4></a><div class=\"projects-details\">UI/UX Design, Development</div></div><div class=\"projects-years-text\">2018</div></div></div></div></div></div>",
+  "css": "",
+  "source": "https://vistraa.webflow.io",
+  "sourceFile": "inner-pages/my-works/index.html",
+  "taskId": "dl-1767760355238-31uvkwa",
+  "reusabilityScore": 70,
+  "extractedAt": "2026-01-07T04:38:55.032Z",
+  "version": "1.0.0"
+}

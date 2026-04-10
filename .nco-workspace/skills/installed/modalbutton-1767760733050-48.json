@@ -1,0 +1,14 @@
+{
+  "id": "modalbutton-1767760733050-48",
+  "name": "ModalButton",
+  "type": "component",
+  "category": "UI Component",
+  "html": "<div data-w-id=\"1a4528cc-1b1a-8e01-618f-de92115625bb\" class=\"modal-button\"><img src=\"images/68efe53cd4cb3b56ff516f28_Frame_(4).svg\" loading=\"lazy\" alt=\"\" class=\"modal-button-icon\"></div>",
+  "css": "",
+  "source": "https://vrtxs.webflow.io",
+  "sourceFile": "index.html",
+  "taskId": "dl-1767760355079-nl3wmx9",
+  "reusabilityScore": 92,
+  "extractedAt": "2026-01-07T04:38:53.050Z",
+  "version": "1.0.0"
+}

@@ -1,0 +1,25 @@
+{
+  "id": "skill-89399f4d6fdf-1767761740656",
+  "name": "WDropdownList0",
+  "type": "skill",
+  "category": "navigation",
+  "tags": [
+    "component",
+    "interactive"
+  ],
+  "html": "<nav class=\"resource-dropdown-wrap w-dropdown-list\" id=\"w-dropdown-list-0\" aria-labelledby=\"w-dropdown-toggle-0\" style=\"display: none; height: 0px; opacity: 0; transform: translate3d(0px, 30px, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d;\"><div class=\"resource-dropdown-content-wrap\"><div class=\"dropdown-menu-wrapper\"><a href=\"../../template-pages/about-us/index.html\" class=\"dropdown-menu-text-link-text w-inline-block\" tabindex=\"0\"><div>About Us</div></a><a href=\"../../template-pages/team-members/index.html\" class=\"dropdown-menu-text-link-text w-inline-block\" tabindex=\"0\"><div>Teams</div></a><a href=\"../../template-pages/portfolio/index.html\" class=\"dropdown-menu-text-link-text w-inline-block\" tabindex=\"0\"><div>Portfolio</div></a><a href=\"../../template-pages/blog/index.html\" aria-current=\"page\" class=\"dropdown-menu-text-link-text w-inline-block w--current\" tabindex=\"0\"><div>Blogs</div></a><a href=\"../../template-pages/contact-us/index.html\" class=\"dropdown-menu-text-link-text mb0 w-inline-block\" tabindex=\"0\"><div>Contact Us</div></a></div></div></nav>",
+  "css": "#w-dropdown-list-0 { display: none; height: 0px; opacity: 0; transform: translate3d(0px, 30px, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d; }\n\n.resource-dropdown-wrap {\n  background-color: #0000;\n    width: 20rem;\n    padding-top: 1.25rem;\n    left: -4rem;\n    overflow: hidden;\n  width: 16rem;\n      padding-top: 1rem;\n      position: static;\n  width: 12rem;\n      padding-top: .75rem;\n}\n\n.w-dropdown-list {\n  background: #ddd;\n    min-width: 100%;\n    display: none;\n    position: absolute;\n}\n\n.resource-dropdown-content-wrap {\n  background-color: var(--_colors-plates---white);\n    border: 1px solid #0000001a;\n    border-radius: 1.25rem;\n    padding: 1.25rem;\n  border-radius: 1rem;\n      padding: 1rem;\n  border-radius: .75rem;\n  padding: .75rem;\n}\n\n.dropdown-menu-wrapper {\n  flex-flow: column;\n    justify-content: flex-start;\n    align-items: flex-start;\n    display: flex;\n}\n\n.dropdown-menu-text-link-text {\n  grid-column-gap: 10px;\n    border-bottom: 1px solid var(--_colors-plates---transparent);\n    color: var(--_colors-plates---primary);\n    font-size: var(--_typography---paragraphs--lg-body);\n    align-items: center;\n    margin-bottom: 10px;\n    line-height: 150%;\n    text-decoration: none;\n    transition: all .3s;\n    display: flex;\n  margin-bottom: 8px;\n  font-size: 15px;\n}\n\n.w-inline-block {\n  max-width: 100%;\n    display: inline-block;\n}",
+  "reusabilityScore": 90,
+  "sourceUrl": "https://ritovex.webflow.io/template-pages/blog/index.html",
+  "fingerprint": {
+    "contentHash": "a1b22b89509b1957",
+    "structureHash": "c6b8a5af08ea1f8a",
+    "combined": "90b8eaafc5998b4ba817abf4"
+  },
+  "metadata": {
+    "extractedAt": "2026-01-07T04:55:40.656Z",
+    "extractorType": "skill",
+    "version": "1.0.0",
+    "registeredAt": "2026-01-07T04:55:44.909Z"
+  }
+}

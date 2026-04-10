@@ -1,0 +1,14 @@
+{
+  "id": "accordioniconwrap-1767760735791-120",
+  "name": "AccordionIconWrap",
+  "type": "component",
+  "category": "UI Component",
+  "html": "<div class=\"accordion-icon-wrap\" style=\"transform: translate3d(0rem, 0px, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d;\"><div class=\"accordion-plus-line\"></div><div class=\"accordion-plus-line vertical\" style=\"transform: translate3d(0px, 0px, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(90deg) skew(0deg, 0deg); transform-style: preserve-3d;\"></div></div>",
+  "css": "div.accordion-icon-wrap { transform: translate3d(0rem, 0px, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d; }\n\ndiv.accordion-plus-line.vertical { transform: translate3d(0px, 0px, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(90deg) skew(0deg, 0deg); transform-style: preserve-3d; }",
+  "source": "https://unusually.webflow.io",
+  "sourceFile": "contact/index.html",
+  "taskId": "dl-1767760355312-xv1atzk",
+  "reusabilityScore": 85,
+  "extractedAt": "2026-01-07T04:38:55.791Z",
+  "version": "1.0.0"
+}

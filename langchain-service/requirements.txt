@@ -1,0 +1,32 @@
+# LangChain NCO Service Dependencies
+# Python 3.11+
+
+# Core
+fastapi>=0.109.0
+uvicorn[standard]>=0.27.0
+pydantic>=2.5.0
+pydantic-settings>=2.1.0
+
+# LangChain
+langchain>=0.1.0
+langchain-core>=0.1.0
+langchain-community>=0.0.20
+langchain-google-genai>=0.0.11
+
+# Vector Store (for RAG)
+chromadb>=0.4.22
+qdrant-client>=1.13.0
+langchain-qdrant>=0.2.0
+langchain-huggingface>=0.1.0
+
+# Redis (for session memory)
+redis>=5.0.0
+aioredis>=2.0.0
+
+# Utilities
+python-dotenv>=1.0.0
+httpx>=0.26.0
+tenacity>=8.2.0
+
+# Optional: Ollama support
+# langchain-ollama>=0.0.1

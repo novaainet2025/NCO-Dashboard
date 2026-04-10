@@ -1,0 +1,45 @@
+[
+  {
+    "id": "session-ml2d834s-jczdtwwt5",
+    "title": "새 협업 세션",
+    "description": "",
+    "status": "active",
+    "participants": [
+      "gemini",
+      "claude-code",
+      "opencode"
+    ],
+    "initiator": "gemini",
+    "workspace_id": "NCO-Dashboard",
+    "created_at": "2026-01-31T13:46:23.836Z",
+    "updated_at": "2026-01-31T13:46:23.836Z",
+    "metadata": {
+      "task_count": 0,
+      "message_count": 0,
+      "progress": 0,
+      "mode": "discussion",
+      "source": "api"
+    }
+  },
+  {
+    "id": "session-ml2c6pno-ax6t5u3is",
+    "title": "새 협업 세션",
+    "description": "",
+    "status": "active",
+    "participants": [
+      "gemini",
+      "ollama"
+    ],
+    "initiator": "gemini",
+    "workspace_id": "NCO-Dashboard",
+    "created_at": "2026-01-31T13:17:20.100Z",
+    "updated_at": "2026-01-31T13:17:20.100Z",
+    "metadata": {
+      "task_count": 0,
+      "message_count": 0,
+      "progress": 0,
+      "mode": "discussion",
+      "source": "api"
+    }
+  }
+]

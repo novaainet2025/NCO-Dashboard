@@ -1,0 +1,25 @@
+{
+  "id": "skill-ad104b01400f-1768313795993",
+  "name": "AboutCard2",
+  "type": "skill",
+  "category": "card",
+  "tags": [
+    "component",
+    "interactive"
+  ],
+  "html": "<div data-w-id=\"ceee1f72-6273-7a84-75d4-8e50d7167e60\" style=\"opacity: 1; translate: none; rotate: none; scale: none; transform: translate3d(0px, 0px, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d;\" class=\"about-card-2\"><div class=\"text-block-18\">Facts &amp; Numbers</div><div class=\"div-block-30\"><p class=\"heading-12\">91%</p><p class=\"heading-13\">clients recommend our design services.”</p></div></div>",
+  "css": "div.about-card-2 { opacity: 1; translate: none; rotate: none; scale: none; transform: translate3d(0px, 0px, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d; }\n\n.about-card-2 {\n  background-color: var(--yellow-100);\n    border-radius: 16px;\n    flex-flow: column;\n    justify-content: flex-start;\n    align-items: flex-start;\n    padding: 32px;\n    display: flex;\n  padding: 20px;\n}\n\n.text-block-18 {\n  color: var(--black-60);\n    font-size: var(--regular-small);\n    letter-spacing: 1px;\n    text-transform: uppercase;\n    font-weight: 500;\n}\n\n.div-block-30 {\n  margin-top: auto;\n}\n\n.heading-12 {\n  color: var(--black-100);\n    font-size: var(--heading-h3-desktop);\n    line-height: var(--heading-h2-desktop);\n    margin-top: 0;\n    margin-bottom: 0;\n    font-weight: 500;\n}\n\n.heading-13 {\n  color: var(--black-100);\n    font-size: var(--heading-h5-desktop);\n    font-weight: 500;\n    line-height: 120%;\n}",
+  "reusabilityScore": 92,
+  "sourceUrl": "/mnt/d/NCO-Dashboard/downloads/dl-1767760355150-b8l3s2n/index.html",
+  "fingerprint": {
+    "contentHash": "dc7caff1c5e418da",
+    "structureHash": "171b325e99e057f0",
+    "combined": "998c853949f6d19cbaceae5e"
+  },
+  "metadata": {
+    "extractedAt": "2026-01-13T14:16:35.993Z",
+    "extractorType": "skill",
+    "version": "1.0.0",
+    "registeredAt": "2026-01-13T14:16:36.106Z"
+  }
+}

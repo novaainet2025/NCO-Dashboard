@@ -1,0 +1,14 @@
+{
+  "id": "faqaccordionans-1767760734951-213",
+  "name": "FaqAccordionAns",
+  "type": "component",
+  "category": "UI Component",
+  "html": "<p class=\"faq-accordion-ans\">I specialize in web design, UI/UX design, and <br>individuals and businesses build strong, professional digital presences.<br>I also offer custom Webflow development for portfolio.</p>",
+  "css": "",
+  "source": "https://vistraa.webflow.io",
+  "sourceFile": "inner-pages/about-us/index.html",
+  "taskId": "dl-1767760355238-31uvkwa",
+  "reusabilityScore": 85,
+  "extractedAt": "2026-01-07T04:38:54.951Z",
+  "version": "1.0.0"
+}

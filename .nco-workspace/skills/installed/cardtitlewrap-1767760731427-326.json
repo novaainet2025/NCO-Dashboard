@@ -1,0 +1,14 @@
+{
+  "id": "cardtitlewrap-1767760731427-326",
+  "name": "CardTitleWrap",
+  "type": "component",
+  "category": "UI Component",
+  "html": "<div class=\"card-title-wrap\"><h3 class=\"heading-custom-h5\">Electrical Engineering</h3></div>",
+  "css": "",
+  "source": "https://oxbridge-template.webflow.io",
+  "sourceFile": "home-v2/index.html",
+  "taskId": "dl-1767760355011-0kunbb2",
+  "reusabilityScore": 65,
+  "extractedAt": "2026-01-07T04:38:51.427Z",
+  "version": "1.0.0"
+}

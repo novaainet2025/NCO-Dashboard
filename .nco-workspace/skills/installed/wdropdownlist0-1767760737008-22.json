@@ -1,0 +1,14 @@
+{
+  "id": "wdropdownlist0-1767760737008-22",
+  "name": "WDropdownList0",
+  "type": "component",
+  "category": "UI Component",
+  "html": "<nav class=\"paragraph-faq w-dropdown-list\" id=\"w-dropdown-list-0\" aria-labelledby=\"w-dropdown-toggle-0\"><div>We begin by discussing your goals and understanding your vision. From there, we move through research, design, development, and delivery.</div></nav>",
+  "css": "",
+  "source": "https://kitpro-audrey.webflow.io",
+  "sourceFile": "index.html",
+  "taskId": "dl-1767760355323-po9gab6",
+  "reusabilityScore": 90,
+  "extractedAt": "2026-01-07T04:38:57.008Z",
+  "version": "1.0.0"
+}

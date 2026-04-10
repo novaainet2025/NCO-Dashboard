@@ -1,0 +1,25 @@
+{
+  "id": "skill-2d74d40a6689-1768313805506",
+  "name": "ItemCard",
+  "type": "skill",
+  "category": "card",
+  "tags": [
+    "component",
+    "interactive"
+  ],
+  "html": "<div class=\"item-card\" aria-label=\"3D\"><div class=\"split-char\" aria-hidden=\"true\" style=\"position: relative; display: inline-block; translate: none; rotate: none; scale: none; filter: none; transform: translate(0px, 0px); opacity: 1;\">3</div><div class=\"split-char\" aria-hidden=\"true\" style=\"position: relative; display: inline-block; translate: none; rotate: none; scale: none; filter: none; transform: translate(0px, 0px); opacity: 1;\">D</div></div>",
+  "css": ".item-card {\n  color:var(--color-style--secondary-color-1);font-size:var(--text-size--small-medium-size);line-height:var(--text-height--small-medium-height)\n}\n\ndiv.split-char { position: relative; display: inline-block; translate: none; rotate: none; scale: none; filter: none; transform: translate(0px, 0px); opacity: 1; }",
+  "reusabilityScore": 90,
+  "sourceUrl": "https://kitpro-audrey.webflow.io/",
+  "fingerprint": {
+    "contentHash": "49357f65aa12a185",
+    "structureHash": "b0dfee9afae64ca7",
+    "combined": "d13ff2d78cf1bbf9ee8b6e13"
+  },
+  "metadata": {
+    "extractedAt": "2026-01-13T14:16:45.506Z",
+    "extractorType": "skill",
+    "version": "1.0.0",
+    "registeredAt": "2026-01-13T14:16:45.719Z"
+  }
+}

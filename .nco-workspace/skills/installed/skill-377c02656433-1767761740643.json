@@ -1,0 +1,25 @@
+{
+  "id": "skill-377c02656433-1767761740643",
+  "name": "WCommerceCommerceaddtocartform",
+  "type": "skill",
+  "category": "button",
+  "tags": [
+    "component",
+    "interactive"
+  ],
+  "html": "<form data-node-type=\"commerce-add-to-cart-form\" data-commerce-sku-id=\"68b1b418da8690e18435635f\" data-loading-text=\"Adding to cart...\" data-commerce-product-id=\"68b1b41838cba86de31c2c09\" class=\"w-commerce-commerceaddtocartform\"><div data-wf-sku-bindings=\"%5B%7B%22from%22%3A%22f_sku_values_3dr%22%2C%22to%22%3A%22optionValues%22%7D%5D\" data-commerce-product-sku-values=\"%7B%2284d2e92e8d8b35531e3382dbcc2bc964%22%3A%22beedd08c42f2a57692a8f2bca508ebac%22%7D\" data-node-type=\"commerce-add-to-cart-option-list\" data-commerce-product-id=\"68b1b41838cba86de31c2c09\" data-preselect-default-variant=\"false\" role=\"group\"><div role=\"group\"><div class=\"plan-add-to-cart-seleect-field-wrap\"><select id=\"option-set-84d2e92e8d8b35531e3382dbcc2bc964\" data-node-type=\"commerce-add-to-cart-option-select\" data-commerce-option-set-id=\"84d2e92e8d8b35531e3382dbcc2bc964\" class=\"plan-add-to-cart-seleect-field w-select\" required=\"\"><option value=\"\" selected=\"\">Select Plan Duration</option><option value=\"beedd08c42f2a57692a8f2bca508ebac\">Monthly</option><option value=\"097adea3fe7543f8068fa5dffd30967f\">Yearly</option></select></div></div></div><input type=\"submit\" data-node-type=\"commerce-add-to-cart-button\" data-loading-text=\"Adding to cart...\" aria-busy=\"false\" aria-haspopup=\"dialog\" class=\"w-commerce-commerceaddtocartbutton primary-button-inner add-to-cart-button\" value=\"Add to Cart\" style=\"\"><a data-node-type=\"commerce-buy-now-button\" data-default-text=\"Buy now\" data-subscription-text=\"Subscribe now\" aria-busy=\"false\" aria-haspopup=\"false\" style=\"display:none\" class=\"w-commerce-commercebuynowbutton w-dyn-hide\" href=\"../../checkout/index.html\">Buy now</a></form>",
+  "css": ".w-commerce-commerceaddtocartform {\n  margin: 0 0 15px;\n}\n\n.plan-add-to-cart-seleect-field-wrap {\n  background-color: var(--_colors-plates---white);\n    border-radius: 5px;\n    padding-left: 0;\n    padding-right: 12px;\n}\n\n.plan-add-to-cart-seleect-field {\n  color: var(--_colors-plates---gray);\n    font-size: var(--_typography---paragraphs--md-body);\n    background-color: #fff0;\n    border: 1px #000;\n    height: 55px;\n    margin-bottom: 0;\n    padding: 0 12px;\n  height: 45px;\n}\n\n.w-select {\n  color: #333;\n    vertical-align: middle;\n    background-color: #fff;\n    border: 1px solid #ccc;\n    width: 100%;\n    height: 38px;\n    margin-bottom: 10px;\n    padding: 8px 12px;\n    font-size: 14px;\n    line-height: 1.42857;\n    display: block;\n  background-color: #f3f3f3;\n}\n\n.w-commerce-commerceaddtocartbutton {\n  color: #fff;\n    cursor: pointer;\n    -webkit-appearance: none;\n    appearance: none;\n    background-color: #3898ec;\n    border-width: 0;\n    border-radius: 0;\n    align-items: center;\n    padding: 9px 15px;\n    text-decoration: none;\n    display: flex;\n}\n\n.primary-button-inner {\n  grid-column-gap: 8px;\n    background-color: var(--_colors-plates---primary);\n    color: var(--_colors-plates---white);\n    font-size: var(--_typography---paragraphs--buttons);\n    border-radius: 5px;\n    flex-flow: row;\n    justify-content: center;\n    align-items: center;\n    padding: 14px 24px;\n    line-height: 150%;\n    text-decoration: none;\n    display: flex;\n    position: relative;\n    overflow: hidden;\n  padding-top: 13px;\n      padding-bottom: 13px;\n      font-weight: 400;\n  padding-top: 10px;\n      padding-bottom: 10px;\n  grid-column-gap: 5px;\n      padding-left: 22px;\n      padding-right: 22px;\n      line-height: 140%;\n}\n\n.w-commerce-commercebuynowbutton {\n  color: #fff;\n    cursor: pointer;\n    -webkit-appearance: none;\n    appearance: none;\n    background-color: #3898ec;\n    border-width: 0;\n    border-radius: 0;\n    align-items: center;\n    margin-top: 10px;\n    padding: 9px 15px;\n    text-decoration: none;\n    display: inline-block;\n}\n\n.w-dyn-hide {\n  display: none !important;\n}\n\na.w-commerce-commercebuynowbutton.w-dyn-hide { display:none }",
+  "reusabilityScore": 83,
+  "sourceUrl": "https://ritovex.webflow.io/product/basic-plan/index.html",
+  "fingerprint": {
+    "contentHash": "fd3457bc1f94b31c",
+    "structureHash": "d65be7d008b141a7",
+    "combined": "d513109ed9584ab2ddeedb78"
+  },
+  "metadata": {
+    "extractedAt": "2026-01-07T04:55:40.643Z",
+    "extractorType": "skill",
+    "version": "1.0.0",
+    "registeredAt": "2026-01-07T04:55:45.263Z"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "id": "section---framer-l5ahlj-1767785440817-34",
+  "name": "Section: .framer-l5ahlj",
+  "type": "layout",
+  "category": "section",
+  "css": ".framer-l5ahlj {\n}",
+  "js": "",
+  "tags": [
+    "section",
+    "layout",
+    "structure"
+  ],
+  "metadata": {
+    "complexity": 3,
+    "usageCount": 0,
+    "dependencies": []
+  },
+  "variants": [],
+  "sourceSelector": ".framer-l5ahlj",
+  "source": "https://viral-sma.framer.website",
+  "sourceFile": "book-a-call/index.html",
+  "taskId": "dl-1767760824163-97x43xz",
+  "reusabilityScore": 30,
+  "extractedAt": "2026-01-07T11:30:40.817Z",
+  "version": "1.0.0"
+}

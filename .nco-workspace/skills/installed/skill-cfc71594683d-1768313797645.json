@@ -1,0 +1,25 @@
+{
+  "id": "skill-cfc71594683d-1768313797645",
+  "name": "WNode6565fc85D64a6e5c8700Fbdc7150b058D74cf408",
+  "type": "skill",
+  "category": "form",
+  "tags": [
+    "section",
+    "interactive"
+  ],
+  "html": "<div id=\"w-node-_6565fc85-d64a-6e5c-8700-fbdc7150b058-d74cf408\" class=\"_2-iteam\"><a data-w-id=\"6565fc85-d64a-6e5c-8700-fbdc7150b059\" href=\"utility-pages/license/index.html\" class=\"demo-link small-wight w-inline-block\"><div class=\"demo-link-img-wrap\"><img src=\"images/68b754763f34c5734839121f_Image_(25).png\" loading=\"lazy\" style=\"transform: translate3d(0px, 0px, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d;\" alt=\"\" class=\"demo-link-img\"></div><h5 style=\"color:rgb(23,23,23)\" class=\"demo-link-text\">Licenses</h5><div style=\"transform: translate3d(0px, -101%, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d;\" class=\"demo-overly\"></div></a><a data-w-id=\"6565fc85-d64a-6e5c-8700-fbdc7150b05f\" href=\"utility-pages/style-guide/index.html\" class=\"demo-link small-wight w-inline-block\"><div class=\"demo-link-img-wrap\"><img src=\"images/68b754756e83fcd115c98dfe_Image_(24).png\" loading=\"lazy\" style=\"transform: translate3d(0px, 0px, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d;\" alt=\"\" class=\"demo-link-img\"></div><h5 style=\"color:rgb(23,23,23)\" class=\"demo-link-text\">Style Guide</h5><div style=\"transform: translate3d(0px, -101%, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d;\" class=\"demo-overly\"></div></a></div>",
+  "css": "._2-iteam {\n  grid-column-gap: 24px;\n    grid-row-gap: 24px;\n    justify-content: center;\n    display: flex;\n  flex-flow: column;\n}\n\n.demo-link {\n  background-color: var(--_color---white);\n    border-radius: 20px;\n    flex-flow: column;\n    justify-content: flex-start;\n    align-items: center;\n    padding: 24px 16px;\n    text-decoration: none;\n    display: flex;\n    position: relative;\n    overflow: clip;\n  border-radius: 15px;\n      padding: 20px 15px;\n}\n\n.w-inline-block {\n  max-width: 100%;\n    display: inline-block;\n}\n\n.demo-link-img-wrap {\n  z-index: 1;\n    border: 1px solid #17171714;\n    border-radius: 12px;\n    margin-bottom: 25px;\n    position: relative;\n    overflow: clip;\n  width: 100%;\n  border-radius: 10px;\n      margin-bottom: 20px;\n}\n\n.demo-link-img {\n  width: 100%;\n}\n\n.demo-link-text {\n  z-index: 1;\n    color: #171717;\n    font-weight: 500;\n    position: relative;\n}\n\n.demo-overly {\n  background-color: var(--_color---primary-01);\n    position: absolute;\n    inset: 0%;\n}\n\nimg.demo-link-img { transform: translate3d(0px, 0px, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d; }\n\nh5.demo-link-text { color:rgb(23,23,23) }\n\ndiv.demo-overly { transform: translate3d(0px, -101%, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d; }",
+  "reusabilityScore": 70,
+  "sourceUrl": "/mnt/d/NCO-Dashboard/downloads/dl-1767760355238-31uvkwa/index.html",
+  "fingerprint": {
+    "contentHash": "e4e9d1baffc5d139",
+    "structureHash": "77334dd6b7eef3d8",
+    "combined": "964818f2fed41b67c2359daa"
+  },
+  "metadata": {
+    "extractedAt": "2026-01-13T14:16:37.645Z",
+    "extractorType": "skill",
+    "version": "1.0.0",
+    "registeredAt": "2026-01-13T14:16:38.190Z"
+  }
+}

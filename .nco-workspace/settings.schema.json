@@ -1,0 +1,162 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://nco-dashboard.dev/schemas/settings.json",
+  "title": "NCO Settings Configuration",
+  "description": "Hierarchical settings for Neural CLI Orchestrator",
+  "type": "object",
+  "properties": {
+    "hooks": {
+      "type": "object",
+      "properties": {
+        "hooksFile": {
+          "type": "string",
+          "description": "Path to hooks configuration file"
+        }
+      }
+    },
+    "permissions": {
+      "type": "object",
+      "properties": {
+        "permissionsFile": {
+          "type": "string",
+          "description": "Path to permissions configuration file"
+        }
+      }
+    },
+    "aiProviders": {
+      "type": "object",
+      "properties": {
+        "enabled": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "List of enabled AI providers"
+        },
+        "defaultProvider": {
+          "type": "string",
+          "description": "Default AI provider to use"
+        },
+        "fallbackProvider": {
+          "type": "string",
+          "description": "Fallback provider when default fails"
+        }
+      }
+    },
+    "discussion": {
+      "type": "object",
+      "properties": {
+        "defaultTimeSlice": {
+          "type": "number",
+          "description": "Default time slice in milliseconds",
+          "default": 30000
+        },
+        "defaultTokenBudget": {
+          "type": "number",
+          "description": "Default token budget per turn",
+          "default": 4000
+        },
+        "autoStart": {
+          "type": "boolean",
+          "description": "Auto-start discussions",
+          "default": true
+        },
+        "roundRobin": {
+          "type": "boolean",
+          "description": "Use round-robin turn management",
+          "default": true
+        },
+        "preemptionEnabled": {
+          "type": "boolean",
+          "description": "Allow preemption during discussions",
+          "default": true
+        }
+      }
+    },
+    "tasks": {
+      "type": "object",
+      "properties": {
+        "maxConcurrentTasks": {
+          "type": "number",
+          "description": "Maximum concurrent tasks",
+          "default": 10
+        },
+        "defaultTimeout": {
+          "type": "number",
+          "description": "Default task timeout in milliseconds",
+          "default": 60000
+        },
+        "enableTaskIsolation": {
+          "type": "boolean",
+          "description": "Enable task isolation",
+          "default": true
+        },
+        "taskWorkspaceBase": {
+          "type": "string",
+          "description": "Base directory for task workspaces",
+          "default": "/tmp/nco-tasks"
+        }
+      }
+    },
+    "cache": {
+      "type": "object",
+      "properties": {
+        "enabled": {
+          "type": "boolean",
+          "description": "Enable response caching",
+          "default": true
+        },
+        "ttl": {
+          "type": "number",
+          "description": "Cache TTL in milliseconds",
+          "default": 3600000
+        }
+      }
+    },
+    "websocket": {
+      "type": "object",
+      "properties": {
+        "enabled": {
+          "type": "boolean",
+          "description": "Enable WebSocket server",
+          "default": true
+        },
+        "port": {
+          "type": "number",
+          "description": "WebSocket server port",
+          "default": 6201
+        },
+        "tokenStreaming": {
+          "type": "boolean",
+          "description": "Enable token-by-token streaming",
+          "default": true
+        }
+      }
+    },
+    "http": {
+      "type": "object",
+      "properties": {
+        "port": {
+          "type": "number",
+          "description": "HTTP API port",
+          "default": 6200
+        },
+        "cors": {
+          "type": "object",
+          "properties": {
+            "enabled": {
+              "type": "boolean",
+              "default": true
+            },
+            "origins": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

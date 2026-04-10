@@ -1,0 +1,14 @@
+{
+  "id": "linkbtnhero-1767760737245-103",
+  "name": "LinkBtnHero",
+  "type": "section",
+  "category": "Layout",
+  "html": "<div class=\"link-btn-hero\"><div class=\"tittle-button\">This link button</div><div data-w-id=\"00c24221-f4a3-641f-7026-6434dd305686\" class=\"inner-button\"><div class=\"text-button\"><div class=\"inner-text-button\">Contact us</div><div data-w-id=\"00c24221-f4a3-641f-7026-6434dd30568a\" class=\"inner-text-button absolute\" style=\"transform: translate3d(0px, 100%, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d;\">Contact us</div></div><div class=\"wrapper-icon-hero\"><div data-w-id=\"00c24221-f4a3-641f-7026-6434dd30568d\" class=\"icon-hero first\" style=\"transform: translate3d(0vw, 0vw, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d;\">arrow_outward</div><div data-w-id=\"00c24221-f4a3-641f-7026-6434dd30568f\" class=\"icon-hero second\" style=\"transform: translate3d(-2vw, 2vw, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d;\">arrow_outward</div></div></div></div>",
+  "css": "div.inner-text-button.absolute { transform: translate3d(0px, 100%, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d; }\n\ndiv.icon-hero.first { transform: translate3d(0vw, 0vw, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d; }\n\ndiv.icon-hero.second { transform: translate3d(-2vw, 2vw, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d; }",
+  "source": "https://kitpro-audrey.webflow.io",
+  "sourceFile": "utilities/style-guide/index.html",
+  "taskId": "dl-1767760355323-po9gab6",
+  "reusabilityScore": 75,
+  "extractedAt": "2026-01-07T04:38:57.245Z",
+  "version": "1.0.0"
+}

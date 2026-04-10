@@ -1,0 +1,14 @@
+{
+  "id": "contactcardswrap-1767760731083-210",
+  "name": "ContactCardsWrap",
+  "type": "component",
+  "category": "UI Component",
+  "html": "<div data-w-id=\"d1649238-dc15-9271-f9dc-b59ea5c4673f\" style=\"opacity: 1; transform: translate3d(0px, 0px, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d;\" class=\"contact-cards-wrap\"><div class=\"box-card contact\"><img src=\"../images/68da2534ae4c3b1f891f1e15_contact_(1).svg\" loading=\"lazy\" alt=\"card icon\" class=\"box-icon is_contact\"><h2 class=\"heading-custom-h5\">Email Address</h2><a data-wf--light-link--variant=\"base\" href=\"mailto:oxbridge@example.com?subject=oxbridge%40example.com\" class=\"link-item w-inline-block\"><div class=\"link-default\" style=\"translate: none; rotate: none; scale: none; transform: translate(0px, 0%);\">oxbridge@example.com</div><div class=\"link-absolute\" style=\"translate: none; rotate: none; scale: none; transform: translate(0px, 0%);\">oxbridge@example.com</div></a></div><div class=\"box-card contact\"><img src=\"../images/68da253445c0bf4d2bc50d92_contact_(2).svg\" loading=\"lazy\" alt=\"card icon\" class=\"box-icon is_contact\"><h2 class=\"heading-custom-h5\">Phon Number</h2><a data-wf--light-link--variant=\"base\" href=\"tel:(+33)700555679\" class=\"link-item w-inline-block\"><div class=\"link-default\" style=\"translate: none; rotate: none; scale: none; transform: translate(0px, 0%);\">(+33)7 00 55 56 79</div><div class=\"link-absolute\" style=\"translate: none; rotate: none; scale: none; transform: translate(0px, 0%);\">(+33)7 00 55 56 79</div></a></div><div class=\"box-card contact\"><img src=\"../images/68da25341d421250bd40d471_contact_(3).svg\" loading=\"lazy\" alt=\"card icon\" class=\"box-icon is_contact\"><h2 class=\"heading-custom-h5\">Company Address</h2><a data-wf--light-link--variant=\"base\" href=\"https://www.google.com/maps\" target=\"_blank\" class=\"link-item w-inline-block\"><div class=\"link-default\" style=\"translate: none; rotate: none; scale: none; transform: translate(0px, 0%);\">6391 Elgin St. Celina, Delaware 10299</div><div class=\"link-absolute\" style=\"translate: none; rotate: none; scale: none; transform: translate(0px, 0%);\">6391 Elgin St. Celina, Delaware 10299</div></a></div></div>",
+  "css": "div.contact-cards-wrap { opacity: 1; transform: translate3d(0px, 0px, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d; }\n\ndiv.link-default { translate: none; rotate: none; scale: none; transform: translate(0px, 0%); }\n\ndiv.link-absolute { translate: none; rotate: none; scale: none; transform: translate(0px, 0%); }",
+  "source": "https://oxbridge-template.webflow.io",
+  "sourceFile": "contact-v1/index.html",
+  "taskId": "dl-1767760355011-0kunbb2",
+  "reusabilityScore": 92,
+  "extractedAt": "2026-01-07T04:38:51.083Z",
+  "version": "1.0.0"
+}

@@ -1,0 +1,14 @@
+{
+  "id": "errorbuttonwrap-1767760732941-16",
+  "name": "ErrorButtonWrap",
+  "type": "component",
+  "category": "UI Component",
+  "html": "<div class=\"error-button-wrap\"><a href=\"../index.html\" class=\"button w-inline-block\"><p class=\"heading-06\">Back To Home</p></a></div>",
+  "css": "",
+  "source": "https://vrtxs.webflow.io",
+  "sourceFile": "404/index.html",
+  "taskId": "dl-1767760355079-nl3wmx9",
+  "reusabilityScore": 70,
+  "extractedAt": "2026-01-07T04:38:52.941Z",
+  "version": "1.0.0"
+}

@@ -1,0 +1,77 @@
+{
+  "id": "flexbox--flex-column-1767785439399-6",
+  "name": "Flexbox: flex-column",
+  "type": "layout",
+  "category": "flexbox",
+  "css": "[data-framer-component-type=\"RichTextContainer\"] {\n  display: flex;\n  flex-direction: column;\n  justify-content: flex-start;\n}",
+  "js": "",
+  "tags": [
+    "flexbox",
+    "layout",
+    "flex-column"
+  ],
+  "metadata": {
+    "complexity": 3,
+    "usageCount": 0,
+    "dependencies": []
+  },
+  "variants": [
+    {
+      "id": "justify-flex-start",
+      "name": "Justify: flex-start",
+      "css": "[data-framer-component-type=\"RichTextContainer\"] { justify-content: flex-start; }"
+    },
+    {
+      "id": "justify-center",
+      "name": "Justify: center",
+      "css": "[data-framer-component-type=\"RichTextContainer\"] { justify-content: center; }"
+    },
+    {
+      "id": "justify-flex-end",
+      "name": "Justify: flex-end",
+      "css": "[data-framer-component-type=\"RichTextContainer\"] { justify-content: flex-end; }"
+    },
+    {
+      "id": "justify-space-between",
+      "name": "Justify: space-between",
+      "css": "[data-framer-component-type=\"RichTextContainer\"] { justify-content: space-between; }"
+    },
+    {
+      "id": "justify-space-around",
+      "name": "Justify: space-around",
+      "css": "[data-framer-component-type=\"RichTextContainer\"] { justify-content: space-around; }"
+    },
+    {
+      "id": "justify-space-evenly",
+      "name": "Justify: space-evenly",
+      "css": "[data-framer-component-type=\"RichTextContainer\"] { justify-content: space-evenly; }"
+    },
+    {
+      "id": "align-flex-start",
+      "name": "Align: flex-start",
+      "css": "[data-framer-component-type=\"RichTextContainer\"] { align-items: flex-start; }"
+    },
+    {
+      "id": "align-center",
+      "name": "Align: center",
+      "css": "[data-framer-component-type=\"RichTextContainer\"] { align-items: center; }"
+    },
+    {
+      "id": "align-flex-end",
+      "name": "Align: flex-end",
+      "css": "[data-framer-component-type=\"RichTextContainer\"] { align-items: flex-end; }"
+    },
+    {
+      "id": "align-stretch",
+      "name": "Align: stretch",
+      "css": "[data-framer-component-type=\"RichTextContainer\"] { align-items: stretch; }"
+    }
+  ],
+  "sourceSelector": "[data-framer-component-type=\"RichTextContainer\"]",
+  "source": "https://viral-sma.framer.website",
+  "sourceFile": "404/index.html",
+  "taskId": "dl-1767760824163-97x43xz",
+  "reusabilityScore": 30,
+  "extractedAt": "2026-01-07T11:30:39.399Z",
+  "version": "1.0.0"
+}

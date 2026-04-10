@@ -1,0 +1,25 @@
+{
+  "id": "skill-458b7f4774b8-1767761740627",
+  "name": "WfFormNewsletterForm",
+  "type": "skill",
+  "category": "footer",
+  "tags": [
+    "component",
+    "interactive"
+  ],
+  "html": "<form id=\"wf-form-Newsletter-Form\" name=\"wf-form-Newsletter-Form\" data-name=\"Newsletter Form\" method=\"get\" class=\"footer-form\" data-wf-page-id=\"6877e02f5387b6bdd6d3390a\" data-wf-element-id=\"25784bba-5a93-67ab-c98b-b4d3aa891732\" aria-label=\"Newsletter Form\"><div class=\"footer-form-single\"><input class=\"footer-form-input-filed w-input\" maxlength=\"256\" name=\"email\" data-name=\"Email\" placeholder=\"jhon@examlpe.com\" type=\"email\" id=\"email\" required=\"\" style=\"\"><input type=\"submit\" data-wait=\"\" class=\"footer-form-submit-button w-button\" value=\"Subcribe Now\" style=\"\"></div></form>",
+  "css": ".footer-form {\n  justify-content: flex-start;\n    align-items: center;\n    display: flex;\n}\n\n.footer-form-single {\n  justify-content: flex-start;\n    align-items: center;\n    width: 100%;\n    display: flex;\n    position: relative;\n}\n\n.footer-form-input-filed {\n  color: var(--_colors-plates---white);\n    font-size: var(--_typography---titles--h5);\n    letter-spacing: -.48px;\n    background-color: #fff0;\n    border: 1px #000;\n    border-bottom: 1px solid #fff3;\n    height: 68px;\n    margin-bottom: 0;\n    padding: 0;\n    font-weight: 700;\n  color: var(--_colors-plates---gray);\n  height: 52px;\n      font-size: 20px;\n      font-weight: 500;\n  height: 42px;\n      font-size: 18px;\n}\n\n.w-input {\n  color: #333;\n    vertical-align: middle;\n    background-color: #fff;\n    border: 1px solid #ccc;\n    width: 100%;\n    height: 38px;\n    margin-bottom: 10px;\n    padding: 8px 12px;\n    font-size: 14px;\n    line-height: 1.42857;\n    display: block;\n}\n\n.footer-form-submit-button {\n  background-color: #fff0;\n    background-image: url(\"https://cdn.prod.website-files.com/6877e02f5387b6bdd6d338ec/687d4f6ccafddaf511f14c55_Footer%20Form%20Submit%20Button%20Arrow.svg\");\n    background-position: 100%;\n    background-repeat: no-repeat;\n    background-size: auto;\n    padding: 0 30px 0 0;\n    transition: all .5s;\n    position: absolute;\n    inset: auto 0% auto auto;\n  padding-right: 24px;\n}\n\n.w-button {\n  color: #fff;\n    line-height: inherit;\n    cursor: pointer;\n    background-color: #3898ec;\n    border: 0;\n    border-radius: 0;\n    padding: 9px 15px;\n    text-decoration: none;\n    display: inline-block;\n}",
+  "reusabilityScore": 76,
+  "sourceUrl": "https://ritovex.webflow.io/401/index.html",
+  "fingerprint": {
+    "contentHash": "c9d74a3d65d9334d",
+    "structureHash": "1fa0a19f02f5e4ed",
+    "combined": "76399e6efc5e81cdbd0cd902"
+  },
+  "metadata": {
+    "extractedAt": "2026-01-07T04:55:40.627Z",
+    "extractorType": "skill",
+    "version": "1.0.0",
+    "registeredAt": "2026-01-07T04:55:45.347Z"
+  }
+}

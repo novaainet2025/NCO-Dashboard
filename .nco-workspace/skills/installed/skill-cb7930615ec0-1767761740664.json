@@ -1,0 +1,25 @@
+{
+  "id": "skill-cb7930615ec0-1767761740664",
+  "name": "InstructionsCardList",
+  "type": "skill",
+  "category": "card",
+  "tags": [
+    "component",
+    "interactive"
+  ],
+  "html": "<ul role=\"list\" class=\"instructions-card-list\"><li class=\"instructions-card-list-item\"><div class=\"instructions-card-list-item-text\">SVG: For the best visual experience, we recommend using SVG icons and &nbsp;logotypes. You can explore a wide selection of SVG icons on Icon Finder &nbsp;or download them from the Iconstica icons web app.</div></li><li class=\"instructions-card-list-item\"><div class=\"instructions-card-list-item-text\">Resize your Images: It is important to resize your images before adding them to your &nbsp;website, rather than simply downloading and placing them as they are. &nbsp;The size and resolution of an image can have a significant impact, and &nbsp;using an image size of 1200px x 800px for a content size of 300px x &nbsp;200px is unnecessary. Resize it to 300px x 200px.</div></li><li class=\"instructions-card-list-item\"><div class=\"instructions-card-list-item-text\">Image Formats: There are mainly 2 common file types that are used for web images which are JPEG and PNG. For images with a Flat Background use JPEG images, &nbsp;for images with a Transparent background use PNG images.</div></li><li class=\"instructions-card-list-item\"><div class=\"instructions-card-list-item-text\">Compress images: For a better loading site, compress existing image to AVIF or WebP files with the built-in Image conversion tool.</div></li><li class=\"instructions-card-list-item\"><div class=\"instructions-card-list-item-text\">Clean up: Clean up interactions and Clean up CSS styles before publishing your site.</div></li><li class=\"instructions-card-list-item\"><div class=\"instructions-card-list-item-text\">Audit panel: Before going live with your site, find and fix accessibility issues with Webflow's Audit panel.</div></li><li class=\"instructions-card-list-item\"><div class=\"instructions-card-list-item-text\">SEO: Before publishing your site, make sure to edit the Title Tag, Meta &nbsp;Description, etc. For more information on SEO and how to optimize your &nbsp;website, Visit Add SEO title and meta description and SEO and Webflow: &nbsp;the essential guide.</div></li></ul>",
+  "css": ".instructions-card-list {\n  grid-row-gap: 20px;\n    flex-flow: column;\n    margin-bottom: 0;\n    padding-left: 30px;\n    display: flex;\n  padding-left: 20px;\n}\n\n.instructions-card-list-item-text {\n  color: var(--_colors-plates---gray);\n    font-size: var(--_typography---paragraphs--lg-body);\n    line-height: 150%;\n}",
+  "reusabilityScore": 90,
+  "sourceUrl": "https://ritovex.webflow.io/utility-pages/instructions/index.html",
+  "fingerprint": {
+    "contentHash": "4ff712347038c70b",
+    "structureHash": "7f4dceb50c04ceb5",
+    "combined": "20e80f8bd04347f34baaed9d"
+  },
+  "metadata": {
+    "extractedAt": "2026-01-07T04:55:40.665Z",
+    "extractorType": "skill",
+    "version": "1.0.0",
+    "registeredAt": "2026-01-07T04:55:45.057Z"
+  }
+}

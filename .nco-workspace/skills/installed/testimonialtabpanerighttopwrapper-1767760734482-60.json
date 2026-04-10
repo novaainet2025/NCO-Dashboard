@@ -1,0 +1,14 @@
+{
+  "id": "testimonialtabpanerighttopwrapper-1767760734482-60",
+  "name": "TestimonialTabPaneRightTopWrapper",
+  "type": "component",
+  "category": "UI Component",
+  "html": "<div class=\"testimonial-tab-pane-right-top-wrapper\"><img loading=\"lazy\" src=\"../../images/68b2df17057f180404767b47_Frame_1321318600.png\" alt=\"\" class=\"testimonial-tab-pane-logo\"><div class=\"testimonial-tabs-stock\"></div><img loading=\"lazy\" src=\"../../images/68b2df8e3213b1afa5730bec_Frame_1321318601.png\" alt=\"\" class=\"testimonial-tabs-star-img\"></div>",
+  "css": "",
+  "source": "https://vistraa.webflow.io",
+  "sourceFile": "home-pages/home-01/index.html",
+  "taskId": "dl-1767760355238-31uvkwa",
+  "reusabilityScore": 85,
+  "extractedAt": "2026-01-07T04:38:54.482Z",
+  "version": "1.0.0"
+}

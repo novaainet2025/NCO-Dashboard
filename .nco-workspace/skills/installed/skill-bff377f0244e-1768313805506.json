@@ -1,0 +1,26 @@
+{
+  "id": "skill-bff377f0244e-1768313805506",
+  "name": "SubmitButton",
+  "type": "skill",
+  "category": "button",
+  "tags": [
+    "component",
+    "interactive"
+  ],
+  "html": "<div data-w-id=\"4694869a-23d6-293d-e800-8630a28fc12d\" class=\"submit-button\"><input type=\"submit\" data-wait=\"\" class=\"form-button-field w-button\" value=\"\" style=\"\"><div class=\"buttin-in-wrapp\"><div class=\"button-text-wrapp\"><div style=\"transform: translate3d(0px, 100%, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d;\" class=\"button-text absolute\">Submit</div><div class=\"button-text show\">Submit</div></div></div></div>",
+  "css": ".submit-button {\n  font-family:var(--base-value--primary-font);color:var(--color-style--secondary-color-6);font-weight:var(--base-value--normal-font-weight);text-align:center;background-color:#0000;border-radius:10vw;justify-content:center;align-items:center;text-decoration:none;transition:all 1s linear;display:inline-block;position:relative;overflow:hidden\n  margin-top:.6rem\n  margin-top:.5rem\n}\n\n.form-button-field {\n  z-index:3;font-family:var(--base-value--primary-font);color:var(--color-style--secondary-color-1);text-align:center;cursor:pointer;background-color:#0000;width:100%;height:100%;padding:20px;font-weight:700;position:absolute;inset:0% auto auto 0%\n}\n\n.w-button {\n  color:#fff;line-height:inherit;cursor:pointer;background-color:#3898ec;border:0;border-radius:0;padding:9px 15px;text-decoration:none;display:inline-block\n}\n\n.buttin-in-wrapp {\n  grid-column-gap:8px;grid-row-gap:8px;background-color:var(--color-style--secondary-color-6);color:var(--color-style--secondary-color-1);text-align:center;border-radius:8px;justify-content:center;align-items:center;padding:1vw 2vw;display:flex;position:relative\n  padding:.5rem 1.5rem\n  padding:.6rem 1rem\n}\n\n.button-text-wrapp {\n  z-index:2;flex-flow:column;display:flex;position:relative;overflow:hidden\n}\n\n.button-text {\n  line-height:130%\n}\n\ndiv.button-text.absolute { transform: translate3d(0px, 100%, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d; }",
+  "reusabilityScore": 97,
+  "sourceUrl": "https://kitpro-audrey.webflow.io/",
+  "fingerprint": {
+    "contentHash": "816ffc37dffe8678",
+    "structureHash": "b836798275d8251a",
+    "combined": "81bcfd74a24f09767fad7414"
+  },
+  "metadata": {
+    "extractedAt": "2026-01-13T14:16:45.506Z",
+    "extractorType": "skill",
+    "version": "1.0.0",
+    "registeredAt": "2026-01-13T14:16:45.587Z"
+  },
+  "aiAnalysis": []
+}

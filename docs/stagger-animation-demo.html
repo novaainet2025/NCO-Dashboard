@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NCO Stagger Animation Demo</title>
+  <style>
+    /* NCO Stagger Animation CSS (자동 생성됨) */
+    @keyframes nco-fade-in-up {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes nco-fade-in-left {
+      from { opacity: 0; transform: translateX(-20px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    @keyframes nco-fade-in-right {
+      from { opacity: 0; transform: translateX(20px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    @keyframes nco-fade-in-down {
+      from { opacity: 0; transform: translateY(-20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes nco-scale-in {
+      from { opacity: 0; transform: scale(0.9); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    /* Stagger Container */
+    .nco-stagger-container > *,
+    [data-stagger-container] > * {
+      animation: nco-fade-in-up 0.6s ease-out forwards;
+      opacity: 0;
+    }
+
+    /* nth-child delays */
+    .nco-stagger-container > *:nth-child(1), [data-stagger-container] > *:nth-child(1) { animation-delay: 0s; }
+    .nco-stagger-container > *:nth-child(2), [data-stagger-container] > *:nth-child(2) { animation-delay: 0.1s; }
+    .nco-stagger-container > *:nth-child(3), [data-stagger-container] > *:nth-child(3) { animation-delay: 0.2s; }
+    .nco-stagger-container > *:nth-child(4), [data-stagger-container] > *:nth-child(4) { animation-delay: 0.3s; }
+    .nco-stagger-container > *:nth-child(5), [data-stagger-container] > *:nth-child(5) { animation-delay: 0.4s; }
+    .nco-stagger-container > *:nth-child(6), [data-stagger-container] > *:nth-child(6) { animation-delay: 0.5s; }
+
+    /* Direction variants */
+    .nco-stagger-left > * { animation-name: nco-fade-in-left; }
+    .nco-stagger-right > * { animation-name: nco-fade-in-right; }
+    .nco-stagger-down > * { animation-name: nco-fade-in-down; }
+    .nco-stagger-scale > * { animation-name: nco-scale-in; }
+
+    /* Speed variants */
+    .nco-stagger-fast > * { animation-duration: 0.3s !important; }
+    .nco-stagger-slow > * { animation-duration: 1.2s !important; }
+
+    /* Custom delays */
+    [data-stagger-delay="0"] { animation-delay: 0s !important; }
+    [data-stagger-delay="0.1"] { animation-delay: 0.1s !important; }
+    [data-stagger-delay="0.2"] { animation-delay: 0.2s !important; }
+    [data-stagger-delay="0.5"] { animation-delay: 0.5s !important; }
+
+    /* Demo styles */
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 40px 20px;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+    }
+
+    h1 {
+      color: white;
+      text-align: center;
+      margin-bottom: 10px;
+    }
+
+    .subtitle {
+      color: rgba(255, 255, 255, 0.8);
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .demo-section {
+      background: white;
+      border-radius: 12px;
+      padding: 30px;
+      margin-bottom: 30px;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+    }
+
+    .demo-section h2 {
+      margin-top: 0;
+      color: #333;
+      border-bottom: 2px solid #667eea;
+      padding-bottom: 10px;
+    }
+
+    .card {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      padding: 20px;
+      border-radius: 8px;
+      margin: 10px 0;
+      box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+    }
+
+    .card h3 {
+      margin: 0 0 8px 0;
+    }
+
+    .card p {
+      margin: 0;
+      opacity: 0.9;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+    }
+
+    .list-item {
+      background: #f8f9fa;
+      padding: 15px 20px;
+      border-radius: 8px;
+      border-left: 4px solid #667eea;
+      margin: 10px 0;
+    }
+
+    .btn {
+      background: #667eea;
+      color: white;
+      border: none;
+      padding: 12px 24px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 16px;
+      margin: 5px;
+      transition: transform 0.2s;
+    }
+
+    .btn:hover {
+      transform: scale(1.05);
+    }
+
+    .reload-btn {
+      display: block;
+      margin: 40px auto;
+      background: white;
+      color: #667eea;
+      font-weight: bold;
+      font-size: 18px;
+      padding: 15px 40px;
+    }
+  </style>
+</head>
+<body>
+  <h1>🎬 NCO Stagger Animation</h1>
+  <p class="subtitle">Framer Motion의 staggerChildren을 CSS로 구현</p>
+
+  <!-- Demo 1: 기본 fade-up -->
+  <div class="demo-section">
+    <h2>1. 기본 Fade Up (0.1s 간격)</h2>
+    <div class="nco-stagger-container">
+      <div class="card">
+        <h3>Card 1</h3>
+        <p>첫 번째 카드 (0s delay)</p>
+      </div>
+      <div class="card">
+        <h3>Card 2</h3>
+        <p>두 번째 카드 (0.1s delay)</p>
+      </div>
+      <div class="card">
+        <h3>Card 3</h3>
+        <p>세 번째 카드 (0.2s delay)</p>
+      </div>
+      <div class="card">
+        <h3>Card 4</h3>
+        <p>네 번째 카드 (0.3s delay)</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Demo 2: Left direction -->
+  <div class="demo-section">
+    <h2>2. Fade In Left (왼쪽에서 오른쪽)</h2>
+    <div class="nco-stagger-container nco-stagger-left">
+      <div class="list-item">🚀 Item 1: Rocket Launch</div>
+      <div class="list-item">⭐ Item 2: Star Rating</div>
+      <div class="list-item">💎 Item 3: Diamond Feature</div>
+      <div class="list-item">🎯 Item 4: Target Goal</div>
+    </div>
+  </div>
+
+  <!-- Demo 3: Scale animation -->
+  <div class="demo-section">
+    <h2>3. Scale In (작게→크게)</h2>
+    <div class="grid nco-stagger-container nco-stagger-scale">
+      <div class="card">
+        <h3>📊 Analytics</h3>
+        <p>Real-time data insights</p>
+      </div>
+      <div class="card">
+        <h3>🔒 Security</h3>
+        <p>Enterprise-grade protection</p>
+      </div>
+      <div class="card">
+        <h3>⚡ Performance</h3>
+        <p>Lightning fast speed</p>
+      </div>
+      <div class="card">
+        <h3>🌐 Global</h3>
+        <p>Worldwide availability</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Demo 4: Fast animation -->
+  <div class="demo-section">
+    <h2>4. Fast Animation (0.3s duration)</h2>
+    <div class="nco-stagger-container nco-stagger-fast nco-stagger-right">
+      <button class="btn">Button 1</button>
+      <button class="btn">Button 2</button>
+      <button class="btn">Button 3</button>
+      <button class="btn">Button 4</button>
+      <button class="btn">Button 5</button>
+    </div>
+  </div>
+
+  <!-- Demo 5: Custom delays -->
+  <div class="demo-section">
+    <h2>5. Custom Delays (data-stagger-delay)</h2>
+    <div class="nco-stagger-container">
+      <div class="card" data-stagger-delay="0">
+        <h3>즉시 표시</h3>
+        <p>delay: 0s</p>
+      </div>
+      <div class="card" data-stagger-delay="0.2">
+        <h3>0.2초 후</h3>
+        <p>delay: 0.2s</p>
+      </div>
+      <div class="card" data-stagger-delay="0.5">
+        <h3>0.5초 후</h3>
+        <p>delay: 0.5s</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Demo 6: data-stagger-container -->
+  <div class="demo-section">
+    <h2>6. Data Attribute (data-stagger-container)</h2>
+    <div data-stagger-container class="nco-stagger-down">
+      <div class="list-item">✨ Feature A: Auto-detection</div>
+      <div class="list-item">🎨 Feature B: Custom styling</div>
+      <div class="list-item">🚀 Feature C: Performance</div>
+      <div class="list-item">🔧 Feature D: Easy setup</div>
+    </div>
+  </div>
+
+  <button class="reload-btn" onclick="location.reload()">🔄 애니메이션 다시 보기</button>
+
+  <script>
+    // 페이지 로드 시 스크롤 최상단
+    window.scrollTo(0, 0);
+
+    // 개발자 콘솔에 정보 출력
+    console.log('%c🎬 NCO Stagger Animation Demo', 'color: #667eea; font-size: 20px; font-weight: bold;');
+    console.log('이 페이지는 NCO Web Downloader의 stagger 애니메이션 기능을 시연합니다.');
+    console.log('Framer Motion의 staggerChildren을 순수 CSS로 구현했습니다.');
+  </script>
+</body>
+</html>

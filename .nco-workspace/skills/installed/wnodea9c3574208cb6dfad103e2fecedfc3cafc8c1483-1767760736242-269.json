@@ -1,0 +1,14 @@
+{
+  "id": "wnodea9c3574208cb6dfad103e2fecedfc3cafc8c1483-1767760736242-269",
+  "name": "WNodeA9c3574208cb6dfaD103E2fecedfc3caFc8c1483",
+  "type": "component",
+  "category": "UI Component",
+  "html": "<div id=\"w-node-a9c35742-08cb-6dfa-d103-e2fecedfc3ca-fc8c1483\" class=\"testimonial-item\"><div class=\"max-width-large\"><p class=\"testimonial-text\">They consistently deliver fresh ideas and innovative solutions that keep our brand ahead of the curve. A true asset to our business.</p></div></div>",
+  "css": "",
+  "source": "https://unusually.webflow.io",
+  "sourceFile": "index.html",
+  "taskId": "dl-1767760355312-xv1atzk",
+  "reusabilityScore": 75,
+  "extractedAt": "2026-01-07T04:38:56.242Z",
+  "version": "1.0.0"
+}

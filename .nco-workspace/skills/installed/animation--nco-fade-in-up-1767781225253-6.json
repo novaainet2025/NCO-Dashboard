@@ -1,0 +1,71 @@
+{
+  "id": "animation--nco-fade-in-up-1767781225253-6",
+  "name": "Animation: nco-fade-in-up",
+  "type": "animation",
+  "category": "entrance",
+  "css": "@keyframes nco-fade-in-up {\n  from {\n    opacity: 0;\n    transform: translateY(20px);\n  }\n  to {\n    opacity: 1;\n    transform: translateY(0);\n  }\n}\n\n.animate-nco-fade-in-up {\n  animation: nco-fade-in-up 0.6s ease-out forwards;\n}",
+  "js": "",
+  "tags": [
+    "animation",
+    "keyframes",
+    "fade"
+  ],
+  "metadata": {
+    "complexity": 5,
+    "usageCount": 0,
+    "dependencies": []
+  },
+  "variants": [
+    {
+      "id": "nco-fade-in-up-0.2s",
+      "name": "0.2s duration",
+      "css": ".animate-nco-fade-in-up-02s { animation: nco-fade-in-up 0.2s ease forwards; }"
+    },
+    {
+      "id": "nco-fade-in-up-0.3s",
+      "name": "0.3s duration",
+      "css": ".animate-nco-fade-in-up-03s { animation: nco-fade-in-up 0.3s ease forwards; }"
+    },
+    {
+      "id": "nco-fade-in-up-0.5s",
+      "name": "0.5s duration",
+      "css": ".animate-nco-fade-in-up-05s { animation: nco-fade-in-up 0.5s ease forwards; }"
+    },
+    {
+      "id": "nco-fade-in-up-0.8s",
+      "name": "0.8s duration",
+      "css": ".animate-nco-fade-in-up-08s { animation: nco-fade-in-up 0.8s ease forwards; }"
+    },
+    {
+      "id": "nco-fade-in-up-1s",
+      "name": "1s duration",
+      "css": ".animate-nco-fade-in-up-1s { animation: nco-fade-in-up 1s ease forwards; }"
+    },
+    {
+      "id": "nco-fade-in-up-ease-in",
+      "name": "ease-in",
+      "css": ".animate-nco-fade-in-up-ease-in { animation: nco-fade-in-up 0.5s ease-in forwards; }"
+    },
+    {
+      "id": "nco-fade-in-up-ease-out",
+      "name": "ease-out",
+      "css": ".animate-nco-fade-in-up-ease-out { animation: nco-fade-in-up 0.5s ease-out forwards; }"
+    },
+    {
+      "id": "nco-fade-in-up-ease-in-out",
+      "name": "ease-in-out",
+      "css": ".animate-nco-fade-in-up-ease-in-out { animation: nco-fade-in-up 0.5s ease-in-out forwards; }"
+    },
+    {
+      "id": "nco-fade-in-up-linear",
+      "name": "linear",
+      "css": ".animate-nco-fade-in-up-linear { animation: nco-fade-in-up 0.5s linear forwards; }"
+    }
+  ],
+  "source": "https://pearl.framer.website",
+  "sourceFile": "about/index.html",
+  "taskId": "dl-1767760824466-qxh2y0c",
+  "reusabilityScore": 50,
+  "extractedAt": "2026-01-07T10:20:25.253Z",
+  "version": "1.0.0"
+}

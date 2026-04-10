@@ -1,0 +1,24 @@
+{
+  "id": "skill-1c6b663cbd0a-1767761740665",
+  "name": "InstructionsCardListItemText",
+  "type": "skill",
+  "category": "card",
+  "tags": [
+    "component"
+  ],
+  "html": "<div class=\"instructions-card-list-item-text\">Resize your Images: It is important to resize your images before adding them to your &nbsp;website, rather than simply downloading and placing them as they are. &nbsp;The size and resolution of an image can have a significant impact, and &nbsp;using an image size of 1200px x 800px for a content size of 300px x &nbsp;200px is unnecessary. Resize it to 300px x 200px.</div>",
+  "css": ".instructions-card-list-item-text {\n  color: var(--_colors-plates---gray);\n    font-size: var(--_typography---paragraphs--lg-body);\n    line-height: 150%;\n}",
+  "reusabilityScore": 85,
+  "sourceUrl": "https://ritovex.webflow.io/utility-pages/instructions/index.html",
+  "fingerprint": {
+    "contentHash": "015e728604eb9b30",
+    "structureHash": "a94953934f02d45e",
+    "combined": "cd605c2fe2805d8893a0ab59"
+  },
+  "metadata": {
+    "extractedAt": "2026-01-07T04:55:40.665Z",
+    "extractorType": "skill",
+    "version": "1.0.0",
+    "registeredAt": "2026-01-07T04:55:45.236Z"
+  }
+}

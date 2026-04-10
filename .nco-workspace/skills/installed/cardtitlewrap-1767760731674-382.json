@@ -1,0 +1,14 @@
+{
+  "id": "cardtitlewrap-1767760731674-382",
+  "name": "CardTitleWrap",
+  "type": "component",
+  "category": "UI Component",
+  "html": "<div class=\"card-title-wrap\"><h3 class=\"heading-custom-h5 w-variant-1da71f96-219c-8ed0-0db9-7725220b4bd2\">Software Engineering</h3></div>",
+  "css": "",
+  "source": "https://oxbridge-template.webflow.io",
+  "sourceFile": "home-v3/index.html",
+  "taskId": "dl-1767760355011-0kunbb2",
+  "reusabilityScore": 85,
+  "extractedAt": "2026-01-07T04:38:51.674Z",
+  "version": "1.0.0"
+}

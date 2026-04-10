@@ -1,0 +1,25 @@
+{
+  "id": "skill-46048719792a-1768313805506",
+  "name": "TextButton",
+  "type": "skill",
+  "category": "button",
+  "tags": [
+    "component",
+    "interactive"
+  ],
+  "html": "<div class=\"text-button\"><div class=\"inner-text-button\">Contact us</div><div data-w-id=\"4694869a-23d6-293d-e800-8630a28fc144\" class=\"inner-text-button absolute\" style=\"transform: translate3d(0px, 100%, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d;\">Contact us</div></div>",
+  "css": ".text-button {\n  flex-flow:column;display:flex;position:relative;overflow:hidden\n}\n\n.inner-text-button {\n  color:var(--color-style--secondary-color-6);font-size:var(--text-size--small-text-size-button);line-height:var(--text-height--small-text-height-button);position:relative;overflow:hidden\n}\n\ndiv.inner-text-button.absolute { transform: translate3d(0px, 100%, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d; }",
+  "reusabilityScore": 95,
+  "sourceUrl": "https://kitpro-audrey.webflow.io/",
+  "fingerprint": {
+    "contentHash": "e0b49581f0f4347d",
+    "structureHash": "d8879bc504a0e888",
+    "combined": "40daf01a062233ff3d7ff177"
+  },
+  "metadata": {
+    "extractedAt": "2026-01-13T14:16:45.506Z",
+    "extractorType": "skill",
+    "version": "1.0.0",
+    "registeredAt": "2026-01-13T14:16:45.633Z"
+  }
+}

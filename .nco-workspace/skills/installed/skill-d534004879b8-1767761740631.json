@@ -1,0 +1,24 @@
+{
+  "id": "skill-d534004879b8-1767761740631",
+  "name": "BlogDetailsSocialMediaWrapper",
+  "type": "skill",
+  "category": "other",
+  "tags": [
+    "utility"
+  ],
+  "html": "<div class=\"blog-details-social-media-wrapper\"><div class=\"blog-details-social-media-title\">Share Post</div><div class=\"blog-details-social-media-single\"><a href=\"https://www.facebook.com/\" target=\"_blank\" class=\"blog-details-social-media-icon\"></a><a href=\"https://www.instagram.com/\" target=\"_blank\" class=\"blog-details-social-media-icon\"></a><a href=\"https://twitter.com/\" target=\"_blank\" class=\"blog-details-social-media-icon\"></a><a href=\"https://linkedin.com/\" target=\"_blank\" class=\"blog-details-social-media-icon\"></a><a href=\"https://www.pinterest.com/\" target=\"_blank\" class=\"blog-details-social-media-icon\"></a><a href=\"https://www.tiktok.com/\" target=\"_blank\" class=\"blog-details-social-media-icon\"></a></div></div>",
+  "css": ".blog-details-social-media-wrapper {\n  grid-column-gap: 16px;\n    border-top: 1px solid var(--_colors-plates---gray);\n    justify-content: flex-start;\n    align-items: center;\n    padding-top: 20px;\n    display: flex;\n}\n\n.blog-details-social-media-title {\n  color: var(--_colors-plates---primary);\n    font-size: var(--_typography---titles--h6);\n    letter-spacing: -.4px;\n    font-weight: 700;\n    line-height: 150%;\n}\n\n.blog-details-social-media-single {\n  grid-column-gap: 18px;\n    justify-content: flex-start;\n    align-items: center;\n    display: flex;\n  grid-column-gap: 10px;\n}\n\n.blog-details-social-media-icon {\n  color: var(--_colors-plates---gray);\n    font-family: \"Fa Brands 400\", Arial, sans-serif;\n    font-size: var(--_typography---paragraphs--lg-body);\n    text-decoration: none;\n}",
+  "reusabilityScore": 90,
+  "sourceUrl": "https://ritovex.webflow.io/blog/best-tools-for-app-development-today-world-vqrqo/index.html",
+  "fingerprint": {
+    "contentHash": "576579afb5c72fce",
+    "structureHash": "530fd946264bdfea",
+    "combined": "cde49283eec7f38e441bd8b7"
+  },
+  "metadata": {
+    "extractedAt": "2026-01-07T04:55:40.631Z",
+    "extractorType": "skill",
+    "version": "1.0.0",
+    "registeredAt": "2026-01-07T04:55:42.778Z"
+  }
+}

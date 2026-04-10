@@ -1,0 +1,49 @@
+{
+  "cli": "claude",
+  "providerId": "claude-code",
+  "version": "1.0.0",
+  "defaultOptions": {
+    "print": true,
+    "outputFormat": "json",
+    "noSessionPersistence": true,
+    "permissionMode": "dontAsk"
+  },
+  "ncoIntegration": {
+    "workerScript": "claude --print --output-format json --no-session-persistence --permission-mode dontAsk",
+    "outputFormat": "json"
+  },
+  "fileAccess": {
+    "native": true,
+    "tools": {
+      "read": "Read tool",
+      "write": "Edit tool",
+      "edit": "Edit tool",
+      "bash": "Bash tool"
+    },
+    "permissions": ["--tools", "--disallowed-tools", "--permission-mode"],
+    "ncoFileApi": {
+      "enabled": true,
+      "baseUrl": "http://localhost:6260/api/file-tree",
+      "note": "Alternative to native file access"
+    }
+  },
+  "skillTriggers": {
+    "claude-subagent-orchestration": {
+      "enabled": true,
+      "autoLoad": true,
+      "triggerPatterns": [
+        "subagent", "서브에이전트", "spawn agent", "create agent",
+        "delegate task", "작업 위임", "병렬 에이전트", "parallel agents",
+        "claude agent", "explore codebase", "코드베이스 분석", "멀티에이전트"
+      ],
+      "api": {
+        "spawn": "http://localhost:6260/api/subagent/spawn",
+        "status": "http://localhost:6260/api/subagent/status",
+        "list": "http://localhost:6260/api/subagent/list",
+        "stop": "http://localhost:6260/api/subagent/stop"
+      },
+      "cli": "./scripts/nco-subagent.sh",
+      "documentation": ".nco-workspace/docs/cli-ai/SUBAGENT-SKILL-GUIDE.md"
+    }
+  }
+}

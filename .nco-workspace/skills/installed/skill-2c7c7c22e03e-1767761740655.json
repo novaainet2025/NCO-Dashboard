@@ -1,0 +1,25 @@
+{
+  "id": "skill-2c7c7c22e03e-1767761740655",
+  "name": "AboutUsCard",
+  "type": "skill",
+  "category": "card",
+  "tags": [
+    "component",
+    "interactive"
+  ],
+  "html": "<div class=\"about-us-card\"><div class=\"about-us-card-icon-wrap\"><img src=\"../../images/68781451954bf1b86c600b25_About_Us_Card_Icon4.svg\" loading=\"lazy\" alt=\"About Icon\" class=\"about-us-card-icon\"></div><div class=\"about-us-card-typography\"><div class=\"about-us-card-counter-wrap\"><div class=\"summery-counter-wrap\"><div class=\"single-counter-wrap _1\" style=\"transform: translate3d(0px, -700%, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d;\"><h3 class=\"number-digit\">0</h3><h3 class=\"number-digit\">1</h3><h3 class=\"number-digit\">2</h3><h3 class=\"number-digit\">3</h3><h3 class=\"number-digit\">4</h3><h3 class=\"number-digit\">5</h3><h3 class=\"number-digit\">6</h3><h3 class=\"number-digit\">5</h3><h3 class=\"number-digit\">8</h3><h3 class=\"number-digit\">9</h3></div><h3 class=\"number-digit\">K</h3><h3 class=\"number-digit\">+</h3></div></div><p class=\"about-us-card-description\">We have happy Clients worldwide</p></div></div>",
+  "css": ".about-us-card {\n  grid-column-gap: 20px;\n    background-color: var(--_colors-plates---light-gray);\n    border-radius: 14px;\n    justify-content: flex-start;\n    align-items: flex-start;\n    padding: 20px;\n    display: flex;\n  grid-column-gap: 16px;\n  grid-row-gap: 16px;\n      border-radius: 10px;\n      flex-flow: column;\n      justify-content: flex-start;\n      align-items: flex-start;\n      padding: 16px;\n  padding: 10px;\n}\n\n.about-us-card-icon {\n  width: 100%;\n      max-width: 40px;\n  max-width: 30px;\n}\n\n.about-us-card-typography {\n  width: 100%;\n    max-width: 192px;\n  max-width: 100%;\n}\n\n.about-us-card-counter-wrap {\n  border-bottom: 1px dashed #1717171a;\n    margin-bottom: 10px;\n    padding-bottom: 15px;\n  padding-bottom: 10px;\n}\n\n.summery-counter-wrap {\n  height: 40px;\n    display: flex;\n    overflow: hidden;\n  height: 36px;\n  height: 28px;\n}\n\n.single-counter-wrap {\n  flex-direction: column;\n    align-items: center;\n    height: 100%;\n    margin-right: 0;\n    display: flex;\n  margin-right: 0;\n}\n\n.number-digit {\n  z-index: 1;\n    color: var(--_colors-plates---primary);\n    letter-spacing: -.8px;\n    font-size: 40px;\n    font-weight: 700;\n    line-height: 100%;\n    position: relative;\n  letter-spacing: -.2px;\n      font-size: 36px;\n  font-size: 28px;\n}\n\n.about-us-card-description {\n  width: 100%;\n      max-width: 160px;\n  max-width: 140px;\n      font-size: 14px;\n      line-height: 140%;\n}\n\ndiv.single-counter-wrap._1 { transform: translate3d(0px, -700%, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d; }",
+  "reusabilityScore": 90,
+  "sourceUrl": "https://ritovex.webflow.io/template-pages/about-us/index.html",
+  "fingerprint": {
+    "contentHash": "2299f2b8d83c16ec",
+    "structureHash": "d5ad545706cccc1b",
+    "combined": "ca4500cfb1b2deab1e1a01dc"
+  },
+  "metadata": {
+    "extractedAt": "2026-01-07T04:55:40.655Z",
+    "extractorType": "skill",
+    "version": "1.0.0",
+    "registeredAt": "2026-01-07T04:55:44.890Z"
+  }
+}

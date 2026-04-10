@@ -1,0 +1,25 @@
+{
+  "id": "skill-8d36b419b8a8-1768313805506",
+  "name": "CardText",
+  "type": "skill",
+  "category": "card",
+  "tags": [
+    "component",
+    "interactive"
+  ],
+  "html": "<div class=\"card-text two\"><div class=\"number-service\" style=\"translate: none; rotate: none; scale: none; transform: translate(0px, 0px); opacity: 1; filter: none;\">(02)</div><div class=\"wrapper-in-card\"><div class=\"item-card\" aria-label=\"Website\"><div class=\"split-char\" aria-hidden=\"true\" style=\"position: relative; display: inline-block; translate: none; rotate: none; scale: none; filter: none; transform: translate(0px, 0px); opacity: 1;\">W</div><div class=\"split-char\" aria-hidden=\"true\" style=\"position: relative; display: inline-block; translate: none; rotate: none; scale: none; filter: none; transform: translate(0px, 0px); opacity: 1;\">e</div><div class=\"split-char\" aria-hidden=\"true\" style=\"position: relative; display: inline-block; translate: none; rotate: none; scale: none; filter: none; transform: translate(0px, 0px); opacity: 1;\">b</div><div class=\"split-char\" aria-hidden=\"true\" style=\"position: relative; display: inline-block; translate: none; rotate: none; scale: none; filter: none; transform: translate(0px, 0px); opacity: 1;\">s</div><div class=\"split-char\" aria-hidden=\"true\" style=\"position: relative; display: inline-block; translate: none; rotate: none; scale: none; filter: none; transform: translate(0px, 0px); opacity: 1;\">i</div><div class=\"split-char\" aria-hidden=\"true\" style=\"position: relative; display: inline-block; translate: none; rotate: none; scale: none; filter: none; transform: translate(0px, 0px); opacity: 1;\">t</div><div class=\"split-char\" aria-hidden=\"true\" style=\"position: relative; display: inline-block; translate: none; rotate: none; scale: none; filter: none; transform: translate(0px, 0px); opacity: 1;\">e</div></div><p class=\"paragraph-card\" style=\"translate: none; rotate: none; scale: none; opacity: 1; transform: translate(0px, 0px);\">We design and build responsive, user-friendly websites that elevate your brand’s.</p></div></div>",
+  "css": ".card-text {\n  padding:var(--spacing--spacing-card-team-top-bot)var(--spacing--spacing-card-team-left);justify-content:flex-start;align-items:stretch;width:25vw;height:auto\n}\n\n.number-service {\n  color:var(--color-style--secondary-color-1);font-size:var(--text-size--small-medium-size);line-height:var(--text-height--small-medium-height);font-style:italic\n}\n\n.wrapper-in-card {\n  grid-column-gap:.7vw;grid-row-gap:.7vw;flex-flow:column;display:flex\n  grid-column-gap:1vw;grid-row-gap:1vw\n  grid-column-gap:.8rem;grid-row-gap:.8rem\n}\n\n.item-card {\n  color:var(--color-style--secondary-color-1);font-size:var(--text-size--small-medium-size);line-height:var(--text-height--small-medium-height)\n}\n\n.paragraph-card {\n  font-size:var(--text-size--small-size-service);line-height:var(--text-height--small-height-service);text-align:left\n}\n\ndiv.number-service { translate: none; rotate: none; scale: none; transform: translate(0px, 0px); opacity: 1; filter: none; }\n\ndiv.split-char { position: relative; display: inline-block; translate: none; rotate: none; scale: none; filter: none; transform: translate(0px, 0px); opacity: 1; }\n\np.paragraph-card { translate: none; rotate: none; scale: none; opacity: 1; transform: translate(0px, 0px); }",
+  "reusabilityScore": 95,
+  "sourceUrl": "https://kitpro-audrey.webflow.io/",
+  "fingerprint": {
+    "contentHash": "f8affc930750f5dc",
+    "structureHash": "6d9b9f87f515dc99",
+    "combined": "894b665230d1f73f13e557a5"
+  },
+  "metadata": {
+    "extractedAt": "2026-01-13T14:16:45.506Z",
+    "extractorType": "skill",
+    "version": "1.0.0",
+    "registeredAt": "2026-01-13T14:16:45.611Z"
+  }
+}

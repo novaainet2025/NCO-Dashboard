@@ -1,0 +1,14 @@
+{
+  "id": "accordioncontentblock2-1767760735844-143",
+  "name": "AccordionContentBlock2",
+  "type": "component",
+  "category": "UI Component",
+  "html": "<div class=\"accordion-content-block-2\"><p class=\"accordion-answer\">Absolutely. Every brand is different, so we tailor our package and process to fit your specific goals and needs.</p></div>",
+  "css": "",
+  "source": "https://unusually.webflow.io",
+  "sourceFile": "contact/index.html",
+  "taskId": "dl-1767760355312-xv1atzk",
+  "reusabilityScore": 80,
+  "extractedAt": "2026-01-07T04:38:55.844Z",
+  "version": "1.0.0"
+}

@@ -1,0 +1,14 @@
+{
+  "id": "contactusbuttonwrap-1767760734997-224",
+  "name": "ContactUsButtonWrap",
+  "type": "component",
+  "category": "UI Component",
+  "html": "<div class=\"contact-us-button-wrap\"><input type=\"submit\" data-wait=\"Please wait...\" class=\"form-button w-button\" value=\"Submit Now\" style=\"\"></div>",
+  "css": "",
+  "source": "https://vistraa.webflow.io",
+  "sourceFile": "inner-pages/contact-me/index.html",
+  "taskId": "dl-1767760355238-31uvkwa",
+  "reusabilityScore": 90,
+  "extractedAt": "2026-01-07T04:38:54.997Z",
+  "version": "1.0.0"
+}

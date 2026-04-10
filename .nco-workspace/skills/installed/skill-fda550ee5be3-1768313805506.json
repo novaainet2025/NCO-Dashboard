@@ -1,0 +1,24 @@
+{
+  "id": "skill-fda550ee5be3-1768313805506",
+  "name": "WDropdownList1",
+  "type": "skill",
+  "category": "navigation",
+  "tags": [
+    "component"
+  ],
+  "html": "<nav class=\"paragraph-faq w-dropdown-list\" id=\"w-dropdown-list-1\" aria-labelledby=\"w-dropdown-toggle-1\"><div>Yes, absolutely. Every project we take on is customized to fit your needs, style, and brand personality, ensuring the result is truly unique to you.</div></nav>",
+  "css": ".paragraph-faq {\n  color:var(--color-style--secondary-color-1);font-size:var(--paragraph-all-device--paragraph-size);line-height:var(--paragraph-all-device--paragraph-height);background-color:#0000;flex:none;margin-top:10px;display:block;position:static\n  margin-top:10px\n}\n\n.w-dropdown-list {\n  background:#ddd;min-width:100%;display:none;position:absolute\n}",
+  "reusabilityScore": 90,
+  "sourceUrl": "https://kitpro-audrey.webflow.io/",
+  "fingerprint": {
+    "contentHash": "e09de8d0f826c456",
+    "structureHash": "9044549d6028e7f3",
+    "combined": "1b1a1bd7bd49605851034d2d"
+  },
+  "metadata": {
+    "extractedAt": "2026-01-13T14:16:45.506Z",
+    "extractorType": "skill",
+    "version": "1.0.0",
+    "registeredAt": "2026-01-13T14:16:45.696Z"
+  }
+}

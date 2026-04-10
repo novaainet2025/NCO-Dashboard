@@ -1,0 +1,14 @@
+{
+  "id": "pricingitem-1767760730091-52",
+  "name": "PricingItem",
+  "type": "section",
+  "category": "Layout",
+  "html": "<div class=\"pricing_item\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"100%\" viewBox=\"0 0 24 24\" fill=\"none\" class=\"icon-1x1-medium\"><path d=\"M10.6 15.508L16.996 9.112L16.289 8.404L10.6 14.092L7.75 11.242L7.042 11.95L10.6 15.508ZM4 20V4H20V20H4Z\" fill=\"white\"></path></svg><div class=\"text-color-secondary\">Networking opportunities</div></div>",
+  "css": "",
+  "source": "https://congra-temlis.webflow.io",
+  "sourceFile": "index.html",
+  "taskId": "dl-1767760339146-z1mdbal",
+  "reusabilityScore": 75,
+  "extractedAt": "2026-01-07T04:38:50.091Z",
+  "version": "1.0.0"
+}

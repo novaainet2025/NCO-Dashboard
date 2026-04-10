@@ -1,0 +1,46 @@
+{
+  "$schema": "./permissions.schema.json",
+  "permissions": {
+    "allow": [
+      "Bash(git*)",
+      "Bash(npm run*)",
+      "Bash(npm run test)",
+      "Bash(npm run build)",
+      "Bash(docker ps)",
+      "Bash(docker logs*)",
+      "Read(~/.zshrc)",
+      "Read(~/.bashrc)",
+      "Read(.nco-workspace/**)",
+      "Write(.nco-workspace/**)"
+    ],
+    "deny": [
+      "Bash(rm -rf*)",
+      "Bash(curl*)",
+      "Bash(wget*)",
+      "Bash(ssh*)",
+      "Bash(sudo*)",
+      "Read(./.env)",
+      "Read(./.env.*)",
+      "Read(./secrets/**)",
+      "Read(**/id_rsa)",
+      "Read(**/.ssh/**)",
+      "Write(./.env)",
+      "Write(./.env.*)",
+      "Write(./secrets/**)",
+      "Delete(./.env)",
+      "Delete(./.env.*)",
+      "Delete(./secrets/**)"
+    ],
+    "requireConfirmation": [
+      "Bash(git push*)",
+      "Bash(git push --force*)",
+      "Bash(npm publish)",
+      "Bash(docker rm*)",
+      "Bash(docker rmi*)",
+      "Delete(**/*.ts)",
+      "Delete(**/*.js)",
+      "Delete(**/*.json)"
+    ]
+  },
+  "defaultPolicy": "prompt"
+}

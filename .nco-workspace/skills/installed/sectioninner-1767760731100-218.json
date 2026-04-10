@@ -1,0 +1,14 @@
+{
+  "id": "sectioninner-1767760731100-218",
+  "name": "SectionInner",
+  "type": "section",
+  "category": "Layout",
+  "html": "<div class=\"section-inner contact-v1-hero\"><div data-w-id=\"254865ee-9938-acfd-ff0b-9a18d33bd7b2\" style=\"opacity: 1; transform: translate3d(0px, 0px, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d;\" class=\"breadcrumbs-about-hero\"><a data-wf--light-link--variant=\"base\" href=\"../index.html\" class=\"link-item w-inline-block\"><div class=\"link-default\" style=\"translate: none; rotate: none; scale: none; transform: translate(0px, 0%);\">Home</div><div class=\"link-absolute\" style=\"translate: none; rotate: none; scale: none; transform: translate(0px, 0%);\">Home</div></a><div>.</div><a data-wf--light-link--variant=\"is-black-with-active-line\" href=\"../contact-v1/index.html\" aria-current=\"page\" class=\"link-item w-variant-d6c76a7f-813d-a10b-7fb3-082bbae95f29 w-inline-block w--current\"><div class=\"link-default\" style=\"translate: none; rotate: none; scale: none; transform: translate(0px, 0%);\">Contact v1</div><div class=\"link-absolute\" style=\"translate: none; rotate: none; scale: none; transform: translate(0px, 0%);\">Contact v1</div></a></div><div class=\"contact-v1-hero-title-wrap\"><h1 data-w-id=\"254865ee-9938-acfd-ff0b-9a18d33bd7bc\" style=\"opacity: 1; transform: translate3d(0px, 0px, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d;\">Contact Us</h1><p data-w-id=\"ba58ee1c-1e65-70c4-c276-fb117a7b0e20\" style=\"opacity: 1; transform: translate3d(0px, 0px, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d;\">We empower students with top-tier education, research, and an inclusive community.</p></div></div>",
+  "css": "div.breadcrumbs-about-hero { opacity: 1; transform: translate3d(0px, 0px, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d; }\n\ndiv.link-default { translate: none; rotate: none; scale: none; transform: translate(0px, 0%); }\n\ndiv.link-absolute { translate: none; rotate: none; scale: none; transform: translate(0px, 0%); }\n\nh1 { opacity: 1; transform: translate3d(0px, 0px, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d; }\n\np { opacity: 1; transform: translate3d(0px, 0px, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d; }",
+  "source": "https://oxbridge-template.webflow.io",
+  "sourceFile": "contact-v1/index.html",
+  "taskId": "dl-1767760355011-0kunbb2",
+  "reusabilityScore": 80,
+  "extractedAt": "2026-01-07T04:38:51.100Z",
+  "version": "1.0.0"
+}

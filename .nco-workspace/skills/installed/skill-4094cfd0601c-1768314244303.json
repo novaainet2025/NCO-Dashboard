@@ -1,0 +1,25 @@
+{
+  "id": "skill-4094cfd0601c-1768314244303",
+  "name": "EmailForm",
+  "type": "skill",
+  "category": "button",
+  "tags": [
+    "component",
+    "interactive"
+  ],
+  "html": "<form id=\"email-form\" name=\"email-form\" data-name=\"Email Form\" method=\"get\" class=\"form_submit\" data-wf-page-id=\"690a78da5b6e494cd289b991\" data-wf-element-id=\"1dc0977f-2afa-04e3-9e23-22888bf6451c\" aria-label=\"Email Form\"><input class=\"form_field w-input\" maxlength=\"256\" name=\"email\" data-name=\"email\" placeholder=\"Subscribe our newsletters\" type=\"email\" id=\"email\" required=\"\" style=\"\"><button type=\"submit\" class=\"submit_button\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"100%\" viewBox=\"0 0 12 24\" fill=\"none\" class=\"icon-1x1-medium\"><path d=\"M2.45199 6.58023L3.51299 5.52024L9.29199 11.2972C9.38514 11.3898 9.45907 11.4999 9.50952 11.6211C9.55997 11.7424 9.58594 11.8724 9.58594 12.0037C9.58594 12.1351 9.55997 12.2651 9.50952 12.3863C9.45907 12.5076 9.38514 12.6177 9.29199 12.7102L3.51299 18.4902L2.45299 17.4302L7.87699 12.0052L2.45199 6.58023Z\" fill=\"white\"></path></svg></button></form>",
+  "css": ".form_submit {\n  grid-column-gap:1rem;grid-row-gap:1rem;justify-content:flex-start;align-items:center;display:flex\n}\n\n.form_field {\n  font-family:var(--_typography---font-family--alternate);color:var(--text-color--text-secondary);font-size:var(--_sizes---fixed--0-875rem);letter-spacing:.1em;text-transform:uppercase;background-color:#0000;border:none;min-height:2.5rem;margin-bottom:0;padding:0\n}\n\n.w-input {\n  color:#333;vertical-align:middle;background-color:#fff;border:1px solid #ccc;width:100%;height:38px;margin-bottom:10px;padding:8px 12px;font-size:14px;line-height:1.42857;display:block\n}\n\n.submit_button {\n  animation: none 0s ease 0s 1 normal none running;\n    animation-duration: 0s;\n    animation-timing-function: ease;\n    animation-delay: 0s;\n    animation-iteration-count: 1;\n    animation-direction: normal;\n    animation-play-state: running;\n    transition: transform 0.2s;\n    transition-property: transform;\n    transition-duration: 0.2s;\n    transition-timing-function: ease;\n    transition-delay: 0s;\n    transform-origin: 20px 20px;\n    opacity: 1;\n  background-color:var(--bg-color--bg-primary);flex:none;justify-content:center;align-items:center;width:2.5rem;height:2.5rem;padding:0;transition:transform .2s;display:flex\n}\n\n.icon-1x1-medium {\n  width:var(--_sizes---fixed--1-5rem);height:var(--_sizes---fixed--1-5rem)\n}",
+  "reusabilityScore": 81,
+  "sourceUrl": "/mnt/d/NCO-Dashboard/downloads/dl-1767760339146-z1mdbal/speakers/alex-carter/index.html",
+  "fingerprint": {
+    "contentHash": "9a4e1adf6d0ecd7d",
+    "structureHash": "cd14b27c046a04bd",
+    "combined": "9fff0654f5ddf01e30d2df7a"
+  },
+  "metadata": {
+    "extractedAt": "2026-01-13T14:24:04.303Z",
+    "extractorType": "skill",
+    "version": "1.0.0",
+    "registeredAt": "2026-01-13T14:24:06.273Z"
+  }
+}

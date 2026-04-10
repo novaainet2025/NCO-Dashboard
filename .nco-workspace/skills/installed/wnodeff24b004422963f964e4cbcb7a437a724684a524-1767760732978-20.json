@@ -1,0 +1,14 @@
+{
+  "id": "wnodeff24b004422963f964e4cbcb7a437a724684a524-1767760732978-20",
+  "name": "WNodeFf24b004422963f964e4Cbcb7a437a724684a524",
+  "type": "component",
+  "category": "UI Component",
+  "html": "<div id=\"w-node-ff24b004-4229-63f9-64e4-cbcb7a437a72-4684a524\" data-w-id=\"ff24b004-4229-63f9-64e4-cbcb7a437a72\" class=\"color-card starlight\"><img src=\"images/68fa0f30ec1da763d62d827e_Starlight.svg\" loading=\"lazy\" alt=\"\" class=\"color-icon\"><p class=\"heading-06 regular\">Starlight</p></div>",
+  "css": "",
+  "source": "https://vrtxs.webflow.io",
+  "sourceFile": "index.html",
+  "taskId": "dl-1767760355079-nl3wmx9",
+  "reusabilityScore": 97,
+  "extractedAt": "2026-01-07T04:38:52.978Z",
+  "version": "1.0.0"
+}

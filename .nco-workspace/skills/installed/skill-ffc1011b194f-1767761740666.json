@@ -1,0 +1,24 @@
+{
+  "id": "skill-ffc1011b194f-1767761740666",
+  "name": "LicensesIconsCardText",
+  "type": "skill",
+  "category": "card",
+  "tags": [
+    "component"
+  ],
+  "html": "<div class=\"licenses-icons-card-text\">Source: <a href=\"https://lucide.dev/icons/\" target=\"_blank\" class=\"licenses-icons-card-text-link\">https://lucide.dev/icons/</a></div>",
+  "css": ".licenses-icons-card-text {\n  color: var(--_colors-plates---gray);\n    font-size: var(--_typography---paragraphs--md-body);\n}\n\n.licenses-icons-card-text-link {\n  color: var(--_colors-plates---gray);\n    text-decoration: none;\n}",
+  "reusabilityScore": 85,
+  "sourceUrl": "https://ritovex.webflow.io/utility-pages/license/index.html",
+  "fingerprint": {
+    "contentHash": "20a7d0c18e84dd78",
+    "structureHash": "0a0283acef2b1102",
+    "combined": "fcf35e829c93b713d033ab72"
+  },
+  "metadata": {
+    "extractedAt": "2026-01-07T04:55:40.666Z",
+    "extractorType": "skill",
+    "version": "1.0.0",
+    "registeredAt": "2026-01-07T04:55:45.252Z"
+  }
+}

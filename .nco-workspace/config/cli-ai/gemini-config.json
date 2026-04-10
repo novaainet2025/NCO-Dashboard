@@ -1,0 +1,142 @@
+{
+  "cli": "gemini",
+  "providerId": "gemini",
+  "type": "api",
+  "version": "1.0.0",
+  "displayName": "Google Gemini",
+  "description": "Gemini API NCO 통합 설정 (HTTP API 기반)",
+  "api": {
+    "provider": "google",
+    "baseUrl": "https://generativelanguage.googleapis.com/v1beta/models",
+    "endpoint": "https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
+    "auth": "api-key",
+    "authEnvVar": "GEMINI_API_KEY",
+    "authMethod": "query-parameter",
+    "authParamName": "key"
+  },
+  "ncoIntegration": {
+    "workerScript": "curl -s 'https://generativelanguage.googleapis.com/v1beta/models/gemini-pro:generateContent' -H 'Content-Type: application/json' -d '{\"contents\":[{\"parts\":[{\"text\":\"$PROMPT\"}]}]}' -G --data-urlencode \"key=$GEMINI_API_KEY\"",
+    "outputFormat": "json",
+    "errorHandling": {
+      "parseJson": true,
+      "checkStatusCode": true,
+      "timeout": 60000,
+      "retryable": true
+    },
+    "responseMapping": {
+      "successPath": "candidates[0].content.parts[0].text",
+      "errorPath": "error.message"
+    }
+  },
+  "models": [
+    {
+      "name": "gemini-pro",
+      "displayName": "Gemini Pro",
+      "maxTokens": 32768,
+      "description": "Most capable Gemini model for general-purpose tasks"
+    },
+    {
+      "name": "gemini-1.5-pro",
+      "displayName": "Gemini 1.5 Pro",
+      "maxTokens": 1000000,
+      "description": "Improved Gemini model with extended context window"
+    },
+    {
+      "name": "gemini-1.5-flash",
+      "displayName": "Gemini 1.5 Flash",
+      "maxTokens": 1000000,
+      "description": "Fast and efficient Gemini model for quick responses"
+    }
+  ],
+  "security": {
+    "authRequired": true,
+    "authMethod": "api-key",
+    "apiKeyRequired": true,
+    "rateLimit": {
+      "reference": ".nco-workspace/docs/cli-ai/GEMINI-RATE-LIMIT.md",
+      "policyReference": ".nco-workspace/docs/cli-ai/AI-RATE-LIMIT-POLICIES.md",
+      "patterns": {
+        "quotaExceeded": "quota_exceeded|resource_exhausted",
+        "rateLimitError": "429|too many requests|rate limit|exceeded",
+        "notFound": "404|not found"
+      },
+      "cooldownTimes": {
+        "quotaExceeded": 36000000,
+        "resourceExhausted": 60000,
+        "429": 60000,
+        "default": 300000
+      }
+    }
+  },
+  "requestFormat": {
+    "method": "POST",
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "body": {
+      "contents": [
+        {
+          "parts": [
+            {
+              "text": "$PROMPT"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "examples": {
+    "curlBasic": "curl -s 'https://generativelanguage.googleapis.com/v1beta/models/gemini-pro:generateContent?key=$GEMINI_API_KEY' -H 'Content-Type: application/json' -d '{\"contents\":[{\"parts\":[{\"text\":\"안녕하세요\"}]}]}'",
+    "nodeJs": "fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-pro:generateContent?key=' + process.env.GEMINI_API_KEY, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ contents: [{ parts: [{ text: 'prompt' }] }] }) })",
+    "python": "import requests\nresponse = requests.post('https://generativelanguage.googleapis.com/v1beta/models/gemini-pro:generateContent', params={'key': os.getenv('GEMINI_API_KEY')}, json={'contents': [{'parts': [{'text': 'prompt'}]}]})",
+    "ncoWorker": "const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-pro:generateContent?key=${process.env.GEMINI_API_KEY}`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] }) }); const data = await response.json(); return data.candidates[0].content.parts[0].text;"
+  },
+  "documentation": {
+    "officialDocs": "https://ai.google.dev/",
+    "pricingDocs": "https://ai.google.dev/pricing",
+    "apiReference": "https://ai.google.dev/docs",
+    "rateLimitDocs": "https://ai.google.dev/docs/quotas_limits"
+  },
+  "fileAccess": {
+    "native": false,
+    "ncoFileApi": {
+      "enabled": true,
+      "baseUrl": "http://localhost:6260/api/file-tree",
+      "endpoints": {
+        "listWorkspaces": "GET /workspaces",
+        "getTree": "GET /tree?workspace={workspace}",
+        "readFile": "GET /file?workspace={workspace}&path={path}",
+        "writeFile": "POST /file",
+        "createFile": "POST /new-file",
+        "createFolder": "POST /new-folder",
+        "deleteFile": "DELETE /file",
+        "rename": "PUT /rename"
+      },
+      "defaultWorkspace": "NCO-Dashboard"
+    },
+    "subagentDelegation": {
+      "enabled": true,
+      "description": "Use Claude subagent for complex file operations",
+      "triggerPatterns": ["파일 읽기", "파일 쓰기", "read file", "write file", "edit file"]
+    }
+  },
+  "skillTriggers": {
+    "claude-subagent-orchestration": {
+      "enabled": true,
+      "autoLoad": true,
+      "triggerPatterns": [
+        "subagent", "서브에이전트", "spawn agent", "create agent",
+        "delegate task", "작업 위임", "병렬 에이전트", "parallel agents",
+        "claude agent", "explore codebase", "코드베이스 분석", "멀티에이전트"
+      ],
+      "api": {
+        "spawn": "http://localhost:6260/api/subagent/spawn",
+        "status": "http://localhost:6260/api/subagent/status",
+        "list": "http://localhost:6260/api/subagent/list",
+        "stop": "http://localhost:6260/api/subagent/stop"
+      },
+      "cli": "./scripts/nco-subagent.sh",
+      "documentation": ".nco-workspace/docs/cli-ai/SUBAGENT-SKILL-GUIDE.md"
+    }
+  }
+}

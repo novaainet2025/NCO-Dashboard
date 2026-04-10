@@ -1,0 +1,25 @@
+{
+  "id": "skill-2b3ae04a8e6e-1768313793156",
+  "name": "ButtonTextClip",
+  "type": "skill",
+  "category": "button",
+  "tags": [
+    "component",
+    "interactive"
+  ],
+  "html": "<div class=\"button-text-clip\"><div class=\"button-light-text default\" style=\"transform: translate3d(0px, 0%, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d;\">read More</div><div class=\"button-light-text absolute\" style=\"transform: translate3d(0px, 0%, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d;\">read More</div></div>",
+  "css": ".button-text-clip {\n  position: relative;\n    overflow: clip;\n}\n\n.button-light-text {\n  flex: none;\n}\n\ndiv.button-light-text.default { transform: translate3d(0px, 0%, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d; }\n\ndiv.button-light-text.absolute { transform: translate3d(0px, 0%, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d; }",
+  "reusabilityScore": 95,
+  "sourceUrl": "/mnt/d/NCO-Dashboard/downloads/dl-1767760355011-0kunbb2/about-v1/index.html",
+  "fingerprint": {
+    "contentHash": "a9b0f99f137136bb",
+    "structureHash": "85d0959637d00f53",
+    "combined": "9dfd6ff22fcf2a94b5083086"
+  },
+  "metadata": {
+    "extractedAt": "2026-01-13T14:16:33.156Z",
+    "extractorType": "skill",
+    "version": "1.0.0",
+    "registeredAt": "2026-01-13T14:16:36.010Z"
+  }
+}

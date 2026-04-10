@@ -1,0 +1,14 @@
+{
+  "id": "emailform-1767760733873-26",
+  "name": "EmailForm",
+  "type": "component",
+  "category": "UI Component",
+  "html": "<form id=\"email-form\" name=\"email-form\" data-name=\"Email Form\" method=\"get\" class=\"contact_form-grid\" data-wf-page-id=\"68e7593f77fdbcd15f68a69d\" data-wf-element-id=\"555d0844-48b3-4229-fe52-cbdb4d30d27e\" data-turnstile-sitekey=\"0x4AAAAAAAQTptj2So4dx43e\" aria-label=\"Email Form\"><div class=\"contact_field-wrapper\"><input class=\"contact_field w-input\" maxlength=\"256\" name=\"First-Name\" data-name=\"First Name\" placeholder=\"First name\" type=\"text\" id=\"First-Name\" required=\"\"></div><div class=\"contact_field-wrapper\"><input class=\"contact_field w-input\" maxlength=\"256\" name=\"Last-name\" data-name=\"Last name\" placeholder=\"Last name\" type=\"text\" id=\"Last-name\" required=\"\"></div><div class=\"contact_field-wrapper\"><input class=\"contact_field w-input\" maxlength=\"256\" name=\"Phone-number\" data-name=\"Phone Number\" placeholder=\"Phone number\" type=\"tel\" id=\"Phone-number\" required=\"\"></div><div class=\"contact_field-wrapper\"><input class=\"contact_field w-input\" maxlength=\"256\" name=\"Email\" data-name=\"Email\" placeholder=\"Email address\" type=\"email\" id=\"Email-3\" required=\"\"></div><div id=\"w-node-_555d0844-48b3-4229-fe52-cbdb4d30d287-5f68a69d\" class=\"contact_field-wrapper\"><textarea id=\"Message\" name=\"Message\" maxlength=\"5000\" data-name=\"Message\" placeholder=\"Message\" class=\"contact_message-field w-input\"></textarea></div><div id=\"w-node-_555d0844-48b3-4229-fe52-cbdb4d30d289-5f68a69d\" class=\"submit-button-wrapper\"><div data-w-id=\"670a64ea-e1e1-d167-d47f-b60a99e3463b\" class=\"contact-submit-btn\"><input type=\"submit\" data-wait=\"Please wait...\" class=\"submit-button w-button\" value=\"Send Message\" disabled=\"\"><div class=\"btn-icon\"><img src=\"https://cdn.prod.website-files.com/67a5fb8bc33c7f25ab4e52d9/67a9e2599fa438b2b5ca91b6_arrow-top-right.png\" loading=\"lazy\" width=\"8\" height=\"8\" alt=\"arrow-img\"></div></div></div><div><div><input type=\"hidden\" name=\"cf-turnstile-response\" id=\"cf-chl-widget-oxksh_response\" value=\"\"></div></div></form>",
+  "css": "",
+  "source": "https://awakeagency.webflow.io",
+  "sourceFile": "contact/index.html",
+  "taskId": "dl-1767760355150-b8l3s2n",
+  "reusabilityScore": 83,
+  "extractedAt": "2026-01-07T04:38:53.873Z",
+  "version": "1.0.0"
+}

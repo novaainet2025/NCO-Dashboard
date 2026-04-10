@@ -1,0 +1,40 @@
+{
+  "compilerOptions": {
+    "tsBuildInfoFile": "./node_modules/.tmp/tsconfig.node.tsbuildinfo",
+    "target": "ES2023",
+    "lib": ["ES2023"],
+    "module": "ESNext",
+    "types": ["node"],
+    "skipLibCheck": true,
+
+    /* Bundler mode */
+    "moduleResolution": "bundler",
+    "allowImportingTsExtensions": true,
+    "verbatimModuleSyntax": true,
+    "moduleDetection": "force",
+    "noEmit": true,
+
+    /* Linting */
+    "strict": true,
+    "noUnusedLocals": false,
+    "noUnusedParameters": false,
+    "erasableSyntaxOnly": true,
+    "noFallthroughCasesInSwitch": true,
+    "noUncheckedSideEffectImports": true,
+
+    /* Path Mapping (needed for esbuild config bundling when plugins import src/ files) */
+    "baseUrl": ".",
+    "paths": {
+      "@/*": ["./src/*"]
+    }
+  },
+  "include": ["vite.config.ts", "plugins/**/*", "src/types/**/*"],
+  "exclude": [
+    "plugins/vite-ai-auto-select-plugin.ts",
+    "plugins/vite-commander-activity-plugin.ts",
+    "plugins/vite-cross-verification-plugin.ts",
+    "plugins/vite-debugging-server-plugin.ts",
+    "plugins/vite-gemini-api-plugin.ts",
+    "plugins/vite-realtime-ws-plugin.ts"
+  ]
+}

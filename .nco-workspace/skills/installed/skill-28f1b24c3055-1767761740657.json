@@ -1,0 +1,26 @@
+{
+  "id": "skill-28f1b24c3055-1767761740657",
+  "name": "WfFormContactForm",
+  "type": "skill",
+  "category": "button",
+  "tags": [
+    "component",
+    "interactive",
+    "modern-layout"
+  ],
+  "html": "<form id=\"wf-form-Contact-Form\" name=\"wf-form-Contact-Form\" data-name=\"Contact Form\" method=\"get\" class=\"contact-us-form\" data-wf-page-id=\"6877e02f5387b6bdd6d338f7\" data-wf-element-id=\"62bf5370-1f1c-50de-9efe-03b9a6862301\" aria-label=\"Contact Form\"><div class=\"contact-us-form-wrap-main\"><div class=\"contact-us-form-flex\"><div class=\"contact-us-form-single\"><label for=\"Name\" class=\"contact-us-form-text-field\">Name*</label><input class=\"contact-us-form-input-field w-input\" maxlength=\"256\" name=\"Name\" data-name=\"Name\" placeholder=\"Thomas Alison\" type=\"text\" id=\"Name\" required=\"\" style=\"\"></div><div class=\"contact-us-form-single\"><label for=\"Contact-Mail\" class=\"contact-us-form-text-field\">Email*</label><input class=\"contact-us-form-input-field w-input\" maxlength=\"256\" name=\"email\" data-name=\"Email\" placeholder=\"example@domain.com\" type=\"email\" id=\"Contact-Mail\" required=\"\" style=\"\"></div></div><div class=\"contact-us-form-flex\"><div class=\"contact-us-form-single\"><label for=\"Phone-Number\" class=\"contact-us-form-text-field\">Phone Number*</label><input class=\"contact-us-form-input-field w-input\" maxlength=\"256\" name=\"Phone-Number\" data-name=\"Phone Number\" placeholder=\"+91 123 456789\" type=\"tel\" id=\"Phone-Number\" required=\"\" style=\"\"></div><div class=\"contact-us-form-single\"><label for=\"Budget\" class=\"contact-us-form-text-field\">Budget*</label><input class=\"contact-us-form-input-field w-input\" maxlength=\"256\" name=\"Budget\" data-name=\"Budget\" placeholder=\"Type Your Budget\" type=\"text\" id=\"Budget\" required=\"\" style=\"\"></div></div><div class=\"contact-us-form-textarea-wrap\"><label for=\"Inquiry-Message\" class=\"contact-us-form-text-field\">Inquiry about</label><textarea id=\"Inquiry-Message\" name=\"Inquiry-Message\" maxlength=\"5000\" data-name=\"Inquiry Message\" placeholder=\"Write your message\" required=\"\" class=\"contact-us-form-textarea w-input\" style=\"\"></textarea></div><div class=\"contact-us-form-submit-button-wrap\"><input type=\"submit\" data-wait=\"Please wait...\" class=\"contact-us-form-submit-button w-button\" value=\"Send Message\" style=\"\"></div></div></form>",
+  "css": ".contact-us-form-wrap-main {\n  grid-row-gap: 22px;\n    flex-flow: column;\n    display: flex;\n  grid-row-gap: 16px;\n}\n\n.contact-us-form-flex {\n  grid-column-gap: 30px;\n    justify-content: space-between;\n    display: flex;\n  grid-column-gap: 16px;\n  grid-row-gap: 10px;\n      flex-flow: column;\n}\n\n.contact-us-form-single {\n  width: 100%;\n}\n\n.contact-us-form-text-field {\n  color: var(--_colors-plates---primary);\n    font-size: var(--_typography---paragraphs--sm-body);\n    margin-bottom: 10px;\n    font-weight: 500;\n    line-height: 150%;\n}\n\n.contact-us-form-input-field {\n  background-color: var(--_colors-plates---white);\n    color: #5b5e62;\n    font-size: var(--_typography---paragraphs--sm-body);\n    border: 1px solid #14141433;\n    border-radius: 12px;\n    height: 52px;\n    margin-bottom: 0;\n    padding: 18px;\n  height: 48px;\n      padding: 14px;\n  height: 46px;\n  border-radius: 10px;\n      height: 42px;\n}\n\n.w-input {\n  color: #333;\n    vertical-align: middle;\n    background-color: #fff;\n    border: 1px solid #ccc;\n    width: 100%;\n    height: 38px;\n    margin-bottom: 10px;\n    padding: 8px 12px;\n    font-size: 14px;\n    line-height: 1.42857;\n    display: block;\n}\n\n.contact-us-form-textarea {\n  background-color: var(--_colors-plates---white);\n    color: #5b5e62;\n    font-size: var(--_typography---paragraphs--sm-body);\n    border: 1px solid #14141433;\n    border-radius: 12px;\n    width: 100%;\n    min-width: 100%;\n    max-width: 100%;\n    min-height: 195px;\n    margin-bottom: 0;\n    padding: 16px;\n  min-height: 180px;\n  min-height: 140px;\n      padding: 12px;\n  border-radius: 10px;\n      min-height: 100px;\n}\n\n.contact-us-form-submit-button {\n  background-color: var(--_colors-plates---primary);\n    color: var(--_colors-plates---white);\n    border-radius: 5px;\n    height: 55px;\n    padding-left: 24px;\n    padding-right: 24px;\n  height: 48px;\n      padding-left: 20px;\n      padding-right: 20px;\n  height: 46px;\n}\n\n.w-button {\n  color: #fff;\n    line-height: inherit;\n    cursor: pointer;\n    background-color: #3898ec;\n    border: 0;\n    border-radius: 0;\n    padding: 9px 15px;\n    text-decoration: none;\n    display: inline-block;\n}",
+  "reusabilityScore": 76,
+  "sourceUrl": "https://ritovex.webflow.io/template-pages/contact-us/index.html",
+  "fingerprint": {
+    "contentHash": "4012efb6d57f6e6e",
+    "structureHash": "9c84c529597ffae0",
+    "combined": "5d811c8f3c4a1288d00d21c2"
+  },
+  "metadata": {
+    "extractedAt": "2026-01-07T04:55:40.657Z",
+    "extractorType": "skill",
+    "version": "1.0.0",
+    "registeredAt": "2026-01-07T04:55:45.385Z"
+  }
+}

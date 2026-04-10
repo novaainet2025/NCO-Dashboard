@@ -1,0 +1,24 @@
+{
+  "id": "skill-40f1e9d15c59-1768313805506",
+  "name": "WDropdownList0",
+  "type": "skill",
+  "category": "navigation",
+  "tags": [
+    "component"
+  ],
+  "html": "<nav class=\"paragraph-faq w-dropdown-list\" id=\"w-dropdown-list-0\" aria-labelledby=\"w-dropdown-toggle-0\"><div>We begin by discussing your goals and understanding your vision. From there, we move through research, design, development, and delivery.</div></nav>",
+  "css": ".paragraph-faq {\n  color:var(--color-style--secondary-color-1);font-size:var(--paragraph-all-device--paragraph-size);line-height:var(--paragraph-all-device--paragraph-height);background-color:#0000;flex:none;margin-top:10px;display:block;position:static\n  margin-top:10px\n}\n\n.w-dropdown-list {\n  background:#ddd;min-width:100%;display:none;position:absolute\n}",
+  "reusabilityScore": 90,
+  "sourceUrl": "https://kitpro-audrey.webflow.io/",
+  "fingerprint": {
+    "contentHash": "d5a60c5e08b1afab",
+    "structureHash": "273ef366e157e10a",
+    "combined": "a2d18b6f1521bb9e07cee23c"
+  },
+  "metadata": {
+    "extractedAt": "2026-01-13T14:16:45.506Z",
+    "extractorType": "skill",
+    "version": "1.0.0",
+    "registeredAt": "2026-01-13T14:16:45.692Z"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "id": "container-1767790156324-6",
+  "name": "Container",
+  "type": "layout",
+  "category": "container",
+  "css": ".nco-stagger-container > * {\n}",
+  "js": "",
+  "tags": [
+    "container",
+    "layout",
+    "responsive"
+  ],
+  "metadata": {
+    "complexity": 2,
+    "usageCount": 0,
+    "dependencies": []
+  },
+  "variants": [],
+  "sourceSelector": ".nco-stagger-container > *",
+  "source": "https://cryptix.framer.website",
+  "sourceFile": "404/index.html",
+  "taskId": "dl-1767760823551-8f3v9nn",
+  "reusabilityScore": 20,
+  "extractedAt": "2026-01-07T12:49:16.324Z",
+  "version": "1.0.0"
+}

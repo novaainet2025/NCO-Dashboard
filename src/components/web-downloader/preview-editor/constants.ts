@@ -1,0 +1,222 @@
+/**
+ * PreviewEditor Constants
+ * VIBE-1: PreviewEditor 컴포넌트 분리
+ */
+
+import type { AnimationPreset, ViewportSize } from './types';
+
+export const ANIMATION_PRESETS: AnimationPreset[] = [
+  // Entrance animations
+  {
+    id: 'fade-in',
+    name: 'Fade In',
+    description: '부드럽게 나타남',
+    css: 'opacity: 0; animation: fadeIn 0.5s ease forwards;',
+    keyframes: '@keyframes fadeIn { to { opacity: 1; } }',
+    duration: '0.5s',
+    timingFunction: 'ease',
+    category: 'entrance',
+  },
+  {
+    id: 'slide-up',
+    name: 'Slide Up',
+    description: '아래에서 올라옴',
+    css: 'transform: translateY(20px); opacity: 0; animation: slideUp 0.5s ease forwards;',
+    keyframes: '@keyframes slideUp { to { transform: translateY(0); opacity: 1; } }',
+    duration: '0.5s',
+    timingFunction: 'ease',
+    category: 'entrance',
+  },
+  {
+    id: 'slide-down',
+    name: 'Slide Down',
+    description: '위에서 내려옴',
+    css: 'transform: translateY(-20px); opacity: 0; animation: slideDown 0.5s ease forwards;',
+    keyframes: '@keyframes slideDown { to { transform: translateY(0); opacity: 1; } }',
+    duration: '0.5s',
+    timingFunction: 'ease',
+    category: 'entrance',
+  },
+  {
+    id: 'slide-left',
+    name: 'Slide Left',
+    description: '오른쪽에서 들어옴',
+    css: 'transform: translateX(20px); opacity: 0; animation: slideLeft 0.5s ease forwards;',
+    keyframes: '@keyframes slideLeft { to { transform: translateX(0); opacity: 1; } }',
+    duration: '0.5s',
+    timingFunction: 'ease',
+    category: 'entrance',
+  },
+  {
+    id: 'slide-right',
+    name: 'Slide Right',
+    description: '왼쪽에서 들어옴',
+    css: 'transform: translateX(-20px); opacity: 0; animation: slideRight 0.5s ease forwards;',
+    keyframes: '@keyframes slideRight { to { transform: translateX(0); opacity: 1; } }',
+    duration: '0.5s',
+    timingFunction: 'ease',
+    category: 'entrance',
+  },
+  {
+    id: 'zoom-in',
+    name: 'Zoom In',
+    description: '확대되며 나타남',
+    css: 'transform: scale(0.8); opacity: 0; animation: zoomIn 0.4s ease forwards;',
+    keyframes: '@keyframes zoomIn { to { transform: scale(1); opacity: 1; } }',
+    duration: '0.4s',
+    timingFunction: 'ease',
+    category: 'entrance',
+  },
+  {
+    id: 'bounce-in',
+    name: 'Bounce In',
+    description: '튀어오르며 나타남',
+    css: 'transform: scale(0); animation: bounceIn 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55) forwards;',
+    keyframes: '@keyframes bounceIn { 50% { transform: scale(1.1); } 100% { transform: scale(1); } }',
+    duration: '0.6s',
+    timingFunction: 'cubic-bezier(0.68, -0.55, 0.265, 1.55)',
+    category: 'entrance',
+  },
+  {
+    id: 'flip-in',
+    name: 'Flip In',
+    description: '뒤집히며 나타남',
+    css: 'transform: perspective(400px) rotateX(90deg); opacity: 0; animation: flipIn 0.5s ease forwards;',
+    keyframes: '@keyframes flipIn { to { transform: perspective(400px) rotateX(0); opacity: 1; } }',
+    duration: '0.5s',
+    timingFunction: 'ease',
+    category: 'entrance',
+  },
+
+  // Attention animations
+  {
+    id: 'pulse',
+    name: 'Pulse',
+    description: '맥박처럼 커졌다 작아짐',
+    css: 'animation: pulse 1s ease-in-out infinite;',
+    keyframes: '@keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.05); } }',
+    duration: '1s',
+    timingFunction: 'ease-in-out',
+    category: 'attention',
+  },
+  {
+    id: 'shake',
+    name: 'Shake',
+    description: '좌우로 흔들림',
+    css: 'animation: shake 0.5s ease-in-out;',
+    keyframes: '@keyframes shake { 0%, 100% { transform: translateX(0); } 20%, 60% { transform: translateX(-5px); } 40%, 80% { transform: translateX(5px); } }',
+    duration: '0.5s',
+    timingFunction: 'ease-in-out',
+    category: 'attention',
+  },
+  {
+    id: 'bounce',
+    name: 'Bounce',
+    description: '위아래로 튀어오름',
+    css: 'animation: bounce 1s ease infinite;',
+    keyframes: '@keyframes bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }',
+    duration: '1s',
+    timingFunction: 'ease',
+    category: 'attention',
+  },
+  {
+    id: 'swing',
+    name: 'Swing',
+    description: '좌우로 기울어짐',
+    css: 'transform-origin: top center; animation: swing 1s ease-in-out infinite;',
+    keyframes: '@keyframes swing { 20% { transform: rotate(15deg); } 40% { transform: rotate(-10deg); } 60% { transform: rotate(5deg); } 80% { transform: rotate(-5deg); } 100% { transform: rotate(0deg); } }',
+    duration: '1s',
+    timingFunction: 'ease-in-out',
+    category: 'attention',
+  },
+  {
+    id: 'glow',
+    name: 'Glow',
+    description: '빛나는 효과',
+    css: 'animation: glow 1.5s ease-in-out infinite;',
+    keyframes: '@keyframes glow { 0%, 100% { box-shadow: 0 0 5px rgba(59, 130, 246, 0.5); } 50% { box-shadow: 0 0 20px rgba(59, 130, 246, 0.8); } }',
+    duration: '1.5s',
+    timingFunction: 'ease-in-out',
+    category: 'attention',
+  },
+
+  // Hover animations
+  {
+    id: 'hover-scale',
+    name: 'Hover Scale',
+    description: '마우스 오버 시 확대',
+    css: 'transition: transform 0.3s ease; &:hover { transform: scale(1.1); }',
+    keyframes: '',
+    duration: '0.3s',
+    timingFunction: 'ease',
+    category: 'hover',
+  },
+  {
+    id: 'hover-lift',
+    name: 'Hover Lift',
+    description: '마우스 오버 시 떠오름',
+    css: 'transition: transform 0.3s ease, box-shadow 0.3s ease; &:hover { transform: translateY(-5px); box-shadow: 0 10px 20px rgba(0,0,0,0.2); }',
+    keyframes: '',
+    duration: '0.3s',
+    timingFunction: 'ease',
+    category: 'hover',
+  },
+  {
+    id: 'hover-glow',
+    name: 'Hover Glow',
+    description: '마우스 오버 시 빛남',
+    css: 'transition: box-shadow 0.3s ease; &:hover { box-shadow: 0 0 15px rgba(59, 130, 246, 0.6); }',
+    keyframes: '',
+    duration: '0.3s',
+    timingFunction: 'ease',
+    category: 'hover',
+  },
+
+  // Exit animations
+  {
+    id: 'fade-out',
+    name: 'Fade Out',
+    description: '부드럽게 사라짐',
+    css: 'animation: fadeOut 0.5s ease forwards;',
+    keyframes: '@keyframes fadeOut { to { opacity: 0; } }',
+    duration: '0.5s',
+    timingFunction: 'ease',
+    category: 'exit',
+  },
+  {
+    id: 'slide-out-up',
+    name: 'Slide Out Up',
+    description: '위로 올라가며 사라짐',
+    css: 'animation: slideOutUp 0.5s ease forwards;',
+    keyframes: '@keyframes slideOutUp { to { transform: translateY(-20px); opacity: 0; } }',
+    duration: '0.5s',
+    timingFunction: 'ease',
+    category: 'exit',
+  },
+  {
+    id: 'zoom-out',
+    name: 'Zoom Out',
+    description: '축소되며 사라짐',
+    css: 'animation: zoomOut 0.4s ease forwards;',
+    keyframes: '@keyframes zoomOut { to { transform: scale(0.8); opacity: 0; } }',
+    duration: '0.4s',
+    timingFunction: 'ease',
+    category: 'exit',
+  },
+];
+
+export const VIEWPORT_WIDTHS: Record<ViewportSize, number | string> = {
+  mobile: 375,
+  tablet: 768,
+  laptop: 1024,
+  desktop: '100%',
+};
+
+export const VIEWPORT_ICONS = {
+  mobile: 'Smartphone',
+  tablet: 'Tablet',
+  laptop: 'Laptop',
+  desktop: 'Monitor',
+} as const;
+
+export const DEFAULT_INDENT_SIZE = 2;

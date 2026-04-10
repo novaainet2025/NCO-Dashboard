@@ -1,0 +1,24 @@
+{
+  "id": "skill-c7311be18467-1767761740667",
+  "name": "StyleGuideCard",
+  "type": "skill",
+  "category": "card",
+  "tags": [
+    "component"
+  ],
+  "html": "<div class=\"style-guide-card\"><div class=\"style-guide-card-title-wrapper\"><h3 class=\"style-guide-card-title\">Typography:</h3></div><div class=\"style-guide-typography\"><div class=\"style-guide-typography-single\"><h1>Heading 1</h1><div class=\"style-guide-typography-text\">Font Size 48px | Line Height 150%</div></div><div class=\"style-guide-typography-single\"><h2>Heading 2</h2><div class=\"style-guide-typography-text\">Font Size 40px | Line Height 150%</div></div><div class=\"style-guide-typography-single\"><h3>Heading 3</h3><div class=\"style-guide-typography-text\">Font Size 33px | Line Height 130%</div></div><div class=\"style-guide-typography-single\"><h4>Heading 4</h4><div class=\"style-guide-typography-text\">Font Size 28px | Line Height 130%</div></div><div class=\"style-guide-typography-single\"><h5>Heading 5</h5><div class=\"style-guide-typography-text\">Font Size 23px | Line Height 130%</div></div><div class=\"style-guide-typography-single\"><h6>Heading 6</h6><div class=\"style-guide-typography-text\">Font Size 19px | Line Height 130%</div></div></div></div>",
+  "css": ".style-guide-card {\n  background-color: #f0f0f3;\n    border-radius: 20px;\n    padding: 20px 30px;\n  border-radius: 10px;\n      padding: 20px;\n  padding: 16px;\n}\n\n.style-guide-card-title-wrapper {\n  border-bottom: 1px solid #0000001a;\n    margin-bottom: 22px;\n    padding-bottom: 22px;\n}\n\n.style-guide-typography {\n  grid-row-gap: 22px;\n    flex-flow: column;\n    display: flex;\n  grid-row-gap: 10px;\n}\n\n.style-guide-typography-single {\n  grid-row-gap: 4px;\n    flex-flow: column;\n    display: flex;\n}\n\n.style-guide-typography-text {\n  color: var(--_colors-plates---gray);\n}",
+  "reusabilityScore": 90,
+  "sourceUrl": "https://ritovex.webflow.io/utility-pages/style-guide/index.html",
+  "fingerprint": {
+    "contentHash": "dfd48fce8fbfab98",
+    "structureHash": "189bbf2db0fa3fb3",
+    "combined": "e1e10014d7209cb6ca411fe2"
+  },
+  "metadata": {
+    "extractedAt": "2026-01-07T04:55:40.667Z",
+    "extractorType": "skill",
+    "version": "1.0.0",
+    "registeredAt": "2026-01-07T04:55:45.116Z"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "id": "sgbuttonwrap-1767760733497-204",
+  "name": "SgButtonWrap",
+  "type": "component",
+  "category": "UI Component",
+  "html": "<div class=\"sg-button-wrap\"><a href=\"#\" class=\"cta-button w-button\">Button</a></div>",
+  "css": "",
+  "source": "https://vrtxs.webflow.io",
+  "sourceFile": "utility-pages/style-guide/index.html",
+  "taskId": "dl-1767760355079-nl3wmx9",
+  "reusabilityScore": 70,
+  "extractedAt": "2026-01-07T04:38:53.497Z",
+  "version": "1.0.0"
+}

@@ -1,0 +1,14 @@
+{
+  "id": "wdropdownlist5-1767760733838-14",
+  "name": "WDropdownList5",
+  "type": "component",
+  "category": "UI Component",
+  "html": "<nav class=\"dropdown-list w-dropdown-list\" id=\"w-dropdown-list-5\" aria-labelledby=\"w-dropdown-toggle-5\"><div class=\"text-block-39\">Yes, we provide post-launch support to ensure smooth implementation and offer ongoing maintenance packages for clients needing regular updates <br>or technical assistance.</div></nav>",
+  "css": "",
+  "source": "https://awakeagency.webflow.io",
+  "sourceFile": "contact/index.html",
+  "taskId": "dl-1767760355150-b8l3s2n",
+  "reusabilityScore": 90,
+  "extractedAt": "2026-01-07T04:38:53.838Z",
+  "version": "1.0.0"
+}

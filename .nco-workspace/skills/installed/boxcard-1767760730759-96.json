@@ -1,0 +1,14 @@
+{
+  "id": "boxcard-1767760730759-96",
+  "name": "BoxCard",
+  "type": "component",
+  "category": "UI Component",
+  "html": "<div data-w-id=\"fc84773f-09b2-ad71-dcb7-a66d413ceffb\" style=\"opacity: 1; transform: translate3d(0px, 0px, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d;\" class=\"box-card is_core-value is_animated\"><img src=\"../images/68e755efb523ab8800fa0de0_icon_(3).svg\" loading=\"lazy\" alt=\"card icon\" class=\"box-icon\"><h3 class=\"heading-custom-h5 is_small\">Courage</h3><div class=\"max-width _230\"><p>Challenging norms and embracing bold ideas.</p></div></div>",
+  "css": "div.box-card.is_core-value { opacity: 1; transform: translate3d(0px, 0px, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d; }",
+  "source": "https://oxbridge-template.webflow.io",
+  "sourceFile": "about-v2/index.html",
+  "taskId": "dl-1767760355011-0kunbb2",
+  "reusabilityScore": 97,
+  "extractedAt": "2026-01-07T04:38:50.759Z",
+  "version": "1.0.0"
+}

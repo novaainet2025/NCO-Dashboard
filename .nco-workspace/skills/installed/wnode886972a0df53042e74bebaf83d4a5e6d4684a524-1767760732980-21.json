@@ -1,0 +1,14 @@
+{
+  "id": "wnode886972a0df53042e74bebaf83d4a5e6d4684a524-1767760732980-21",
+  "name": "WNode886972a0Df53042e74beBaf83d4a5e6d4684a524",
+  "type": "component",
+  "category": "UI Component",
+  "html": "<div id=\"w-node-_886972a0-df53-042e-74be-baf83d4a5e6d-4684a524\" data-w-id=\"886972a0-df53-042e-74be-baf83d4a5e6d\" class=\"color-card purple\"><img src=\"images/68fa0f248ef4d5b4462b381b_Purple.svg\" loading=\"lazy\" alt=\"\" class=\"color-icon\"><p class=\"heading-06 regular\">Purple</p></div>",
+  "css": "",
+  "source": "https://vrtxs.webflow.io",
+  "sourceFile": "index.html",
+  "taskId": "dl-1767760355079-nl3wmx9",
+  "reusabilityScore": 97,
+  "extractedAt": "2026-01-07T04:38:52.980Z",
+  "version": "1.0.0"
+}

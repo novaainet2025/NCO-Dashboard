@@ -1,0 +1,146 @@
+{
+  "version": "1.0.0",
+  "lastUpdated": "2025-11-26T14:00:00Z",
+  "projectCode": "Antigravity-NCO",
+  "agents": [
+    {
+      "id": "AG-01",
+      "name": "Monaco Architect",
+      "specialty": "코드 에디터 전문가",
+      "status": "ready",
+      "priority": "P0",
+      "parallelGroup": "A",
+      "dependencies": ["AG-08"],
+      "outputDir": "src/components/editor",
+      "testCommand": "npm run test:editor"
+    },
+    {
+      "id": "AG-02",
+      "name": "FileSystem Guardian",
+      "specialty": "파일 시스템 및 보안 전문가",
+      "status": "ready",
+      "priority": "P0",
+      "parallelGroup": "B",
+      "dependencies": ["AG-07"],
+      "outputDir": "src/lib/filesystem",
+      "testCommand": "npm run test:filesystem"
+    },
+    {
+      "id": "AG-03",
+      "name": "Terminal Pilot",
+      "specialty": "터미널 및 쉘 전문가",
+      "status": "ready",
+      "priority": "P0",
+      "parallelGroup": "A",
+      "dependencies": ["AG-04"],
+      "outputDir": "src/components/terminal",
+      "testCommand": "npm run test:terminal"
+    },
+    {
+      "id": "AG-04",
+      "name": "AI Connector",
+      "specialty": "AI API 및 통신 전문가",
+      "status": "ready",
+      "priority": "P0",
+      "parallelGroup": "C",
+      "dependencies": ["AG-05"],
+      "outputDir": "src/lib/ai",
+      "testCommand": "npm run test:api"
+    },
+    {
+      "id": "AG-05",
+      "name": "RAG Engineer",
+      "specialty": "벡터 검색 및 인덱싱 전문가",
+      "status": "ready",
+      "priority": "P1",
+      "parallelGroup": "C",
+      "dependencies": ["AG-02"],
+      "outputDir": "src/lib/indexer",
+      "testCommand": "npm run test:indexer"
+    },
+    {
+      "id": "AG-06",
+      "name": "Composer Orchestrator",
+      "specialty": "멀티파일 작업 전문가",
+      "status": "ready",
+      "priority": "P1",
+      "parallelGroup": "C",
+      "dependencies": ["AG-04", "AG-07"],
+      "outputDir": "src/lib/composer",
+      "testCommand": "npm run test:composer"
+    },
+    {
+      "id": "AG-07",
+      "name": "Safety Warden",
+      "specialty": "안전 및 복구 전문가",
+      "status": "ready",
+      "priority": "P0",
+      "parallelGroup": "B",
+      "dependencies": ["AG-02"],
+      "outputDir": "src/lib/safety",
+      "testCommand": "npm run test:safety"
+    },
+    {
+      "id": "AG-08",
+      "name": "UI/UX Builder",
+      "specialty": "React UI 전문가",
+      "status": "ready",
+      "priority": "P0",
+      "parallelGroup": "A",
+      "dependencies": [],
+      "outputDir": "src/components/layout",
+      "testCommand": "npm run test:ui"
+    },
+    {
+      "id": "AG-09",
+      "name": "Integration Tester",
+      "specialty": "테스트 자동화 전문가",
+      "status": "ready",
+      "priority": "P1",
+      "parallelGroup": "D",
+      "dependencies": ["AG-01", "AG-02", "AG-03", "AG-04", "AG-05", "AG-06", "AG-07", "AG-08"],
+      "outputDir": "tests",
+      "testCommand": "npm run test:all"
+    },
+    {
+      "id": "AG-10",
+      "name": "DevOps Engineer",
+      "specialty": "빌드/배포/모니터링 전문가",
+      "status": "ready",
+      "priority": "P2",
+      "parallelGroup": "D",
+      "dependencies": ["AG-09"],
+      "outputDir": "config",
+      "testCommand": "npm run build"
+    }
+  ],
+  "parallelGroups": {
+    "A": {
+      "name": "UI Foundation",
+      "agents": ["AG-08", "AG-01", "AG-03"],
+      "canRunParallel": true,
+      "phase": 1
+    },
+    "B": {
+      "name": "Core Systems",
+      "agents": ["AG-02", "AG-07"],
+      "canRunParallel": true,
+      "phase": 2,
+      "prerequisite": ["A"]
+    },
+    "C": {
+      "name": "AI Integration",
+      "agents": ["AG-04", "AG-05", "AG-06"],
+      "canRunParallel": false,
+      "phase": 3,
+      "prerequisite": ["B"]
+    },
+    "D": {
+      "name": "Quality & Deploy",
+      "agents": ["AG-09", "AG-10"],
+      "canRunParallel": false,
+      "phase": 4,
+      "prerequisite": ["A", "B", "C"]
+    }
+  }
+}

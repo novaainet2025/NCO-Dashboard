@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Route Test - NCO Dashboard</title>
+  <style>
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      max-width: 1200px;
+      margin: 40px auto;
+      padding: 20px;
+      background: #f5f5f5;
+    }
+    h1 {
+      color: #333;
+      border-bottom: 3px solid #007bff;
+      padding-bottom: 10px;
+    }
+    h2 {
+      color: #555;
+      margin-top: 30px;
+      padding: 10px;
+      background: #fff;
+      border-left: 4px solid #28a745;
+    }
+    .route-section {
+      background: white;
+      padding: 20px;
+      margin: 20px 0;
+      border-radius: 8px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+    .route-list {
+      list-style: none;
+      padding: 0;
+    }
+    .route-list li {
+      padding: 12px;
+      margin: 8px 0;
+      background: #f8f9fa;
+      border-radius: 6px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .route-list li:hover {
+      background: #e9ecef;
+    }
+    a {
+      color: #007bff;
+      text-decoration: none;
+      font-weight: 500;
+    }
+    a:hover {
+      text-decoration: underline;
+    }
+    .arrow {
+      color: #28a745;
+      font-weight: bold;
+    }
+    .badge {
+      background: #dc3545;
+      color: white;
+      padding: 4px 8px;
+      border-radius: 4px;
+      font-size: 12px;
+      font-weight: bold;
+    }
+    .badge.new {
+      background: #28a745;
+    }
+    .redirect {
+      color: #6c757d;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+  <h1>NCO Dashboard - Route Consolidation Test</h1>
+
+  <div class="route-section">
+    <h2>New Unified Routes <span class="badge new">NEW</span></h2>
+    <ul class="route-list">
+      <li>
+        <a href="/monitoring">/monitoring</a>
+        <span>Unified Monitoring Dashboard</span>
+      </li>
+      <li>
+        <a href="/tasks">/tasks</a>
+        <span>Unified Task Manager</span>
+      </li>
+      <li>
+        <a href="/marketplace">/marketplace</a>
+        <span>Unified Marketplace</span>
+      </li>
+      <li>
+        <a href="/personas">/personas</a>
+        <span>Unified Persona Manager</span>
+      </li>
+      <li>
+        <a href="/health">/health</a>
+        <span>Health & Recovery Dashboard</span>
+      </li>
+      <li>
+        <a href="/learning">/learning</a>
+        <span>Learning & Evolution Dashboard</span>
+      </li>
+    </ul>
+  </div>
+
+  <div class="route-section">
+    <h2>Legacy Routes with Redirects <span class="badge">REDIRECTS</span></h2>
+
+    <h3 style="color: #666; margin-top: 20px;">Monitoring Redirects</h3>
+    <ul class="route-list">
+      <li>
+        <div>
+          <a href="/event-monitoring">/event-monitoring</a>
+          <span class="redirect">→ /monitoring?tab=events</span>
+        </div>
+        <span class="arrow">✓</span>
+      </li>
+      <li>
+        <div>
+          <a href="/monitor">/monitor</a>
+          <span class="redirect">→ /monitoring?tab=messages</span>
+        </div>
+        <span class="arrow">✓</span>
+      </li>
+      <li>
+        <div>
+          <a href="/healthMonitoring">/healthMonitoring</a>
+          <span class="redirect">→ /monitoring?tab=health</span>
+        </div>
+        <span class="arrow">✓</span>
+      </li>
+      <li>
+        <div>
+          <a href="/issue-log">/issue-log</a>
+          <span class="redirect">→ /monitoring?tab=issues</span>
+        </div>
+        <span class="arrow">✓</span>
+      </li>
+    </ul>
+
+    <h3 style="color: #666; margin-top: 20px;">Task Redirects</h3>
+    <ul class="route-list">
+      <li>
+        <div>
+          <a href="/task-master">/task-master</a>
+          <span class="redirect">→ /tasks?tab=active</span>
+        </div>
+        <span class="arrow">✓</span>
+      </li>
+      <li>
+        <div>
+          <a href="/daemon-tasks">/daemon-tasks</a>
+          <span class="redirect">→ /tasks?tab=daemon</span>
+        </div>
+        <span class="arrow">✓</span>
+      </li>
+      <li>
+        <div>
+          <a href="/tool-usage">/tool-usage</a>
+          <span class="redirect">→ /tasks?tab=analytics</span>
+        </div>
+        <span class="arrow">✓</span>
+      </li>
+    </ul>
+
+    <h3 style="color: #666; margin-top: 20px;">Marketplace Redirects</h3>
+    <ul class="route-list">
+      <li>
+        <div>
+          <a href="/skills">/skills</a>
+          <span class="redirect">→ /marketplace?tab=installed</span>
+        </div>
+        <span class="arrow">✓</span>
+      </li>
+      <li>
+        <div>
+          <a href="/streaming-marketplace">/streaming-marketplace</a>
+          <span class="redirect">→ /marketplace?tab=streaming</span>
+        </div>
+        <span class="arrow">✓</span>
+      </li>
+    </ul>
+
+    <h3 style="color: #666; margin-top: 20px;">Persona Redirects</h3>
+    <ul class="route-list">
+      <li>
+        <div>
+          <a href="/ai-personas">/ai-personas</a>
+          <span class="redirect">→ /personas?tab=gallery</span>
+        </div>
+        <span class="arrow">✓</span>
+      </li>
+      <li>
+        <div>
+          <a href="/persona-management">/persona-management</a>
+          <span class="redirect">→ /personas?tab=editor</span>
+        </div>
+        <span class="arrow">✓</span>
+      </li>
+    </ul>
+
+    <h3 style="color: #666; margin-top: 20px;">Health & Learning Redirects</h3>
+    <ul class="route-list">
+      <li>
+        <div>
+          <a href="/recovery">/recovery</a>
+          <span class="redirect">→ /health?tab=recovery</span>
+        </div>
+        <span class="arrow">✓</span>
+      </li>
+      <li>
+        <div>
+          <a href="/history">/history</a>
+          <span class="redirect">→ /learning?tab=history</span>
+        </div>
+        <span class="arrow">✓</span>
+      </li>
+      <li>
+        <div>
+          <a href="/self-evolving">/self-evolving</a>
+          <span class="redirect">→ /learning?tab=evolution</span>
+        </div>
+        <span class="arrow">✓</span>
+      </li>
+    </ul>
+  </div>
+
+  <div class="route-section">
+    <h2>Core Routes (Unchanged)</h2>
+    <ul class="route-list">
+      <li>
+        <a href="/dashboard">/dashboard</a>
+        <span>Main Dashboard</span>
+      </li>
+      <li>
+        <a href="/terminal">/terminal</a>
+        <span>Terminal</span>
+      </li>
+      <li>
+        <a href="/file-tree">/file-tree</a>
+        <span>File Tree</span>
+      </li>
+    </ul>
+  </div>
+
+  <div class="route-section">
+    <h2>Integration Routes (Unchanged)</h2>
+    <ul class="route-list">
+      <li>
+        <a href="/mcp">/mcp</a>
+        <span>MCP Servers</span>
+      </li>
+      <li>
+        <a href="/collaboration">/collaboration</a>
+        <span>Collaboration</span>
+      </li>
+      <li>
+        <a href="/smart-router">/smart-router</a>
+        <span>Smart Router</span>
+      </li>
+    </ul>
+  </div>
+
+  <script>
+    // Add click event tracking
+    document.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', (e) => {
+        const url = link.getAttribute('href');
+        console.log(`Testing route: ${url}`);
+      });
+    });
+  </script>
+</body>
+</html>

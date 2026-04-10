@@ -1,0 +1,14 @@
+{
+  "id": "sectionblogheader-1767760735724-103",
+  "name": "SectionBlogHeader",
+  "type": "section",
+  "category": "Layout",
+  "html": "<header class=\"section-blog-header\"><div class=\"padding-global\"><div class=\"container-large\"><div class=\"padding-top-header\"><div class=\"subtitle-component\"><img loading=\"lazy\" src=\"../images/68f7ca5b06eb018b17750d6c_star-icon.svg\" alt=\"Asterisk - Unusually Webflow Template\" class=\"asterisk\"><div class=\"subtitle-block\"><div style=\"transform: translate3d(-37.42%, 0px, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d; will-change: transform;\" class=\"subtitle-row\"><div class=\"subtitle\">Our Blog — </div><div class=\"subtitle\">Our Blog — </div><div class=\"subtitle\">Our Blog — </div><div class=\"subtitle\">Our Blog — </div></div><div style=\"transform: translate3d(-37.42%, 0px, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d; will-change: transform;\" class=\"subtitle-row\"><div class=\"subtitle\">Our Blog — </div><div class=\"subtitle\">Our Blog — </div><div class=\"subtitle\">Our Blog — </div><div class=\"subtitle\">Our Blog — </div></div></div></div><h1 class=\"heading-style-h1\">Our <span class=\"text-color-secondary\">Blog</span></h1></div></div></div></header>",
+  "css": "div.subtitle-row { transform: translate3d(-37.42%, 0px, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d; will-change: transform; }",
+  "source": "https://unusually.webflow.io",
+  "sourceFile": "blog/index.html",
+  "taskId": "dl-1767760355312-xv1atzk",
+  "reusabilityScore": 80,
+  "extractedAt": "2026-01-07T04:38:55.724Z",
+  "version": "1.0.0"
+}

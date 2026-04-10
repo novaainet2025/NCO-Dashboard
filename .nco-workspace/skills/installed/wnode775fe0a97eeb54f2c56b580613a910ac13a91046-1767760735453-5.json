@@ -1,0 +1,14 @@
+{
+  "id": "wnode775fe0a97eeb54f2c56b580613a910ac13a91046-1767760735453-5",
+  "name": "WNode775fe0a97eeb54f2C56b580613a910ac13a91046",
+  "type": "component",
+  "category": "UI Component",
+  "html": "<div id=\"w-node-_775fe0a9-7eeb-54f2-c56b-580613a910ac-13a91046\" data-w-id=\"775fe0a9-7eeb-54f2-c56b-580613a910ac\" class=\"menu-button w-nav-button\" style=\"-webkit-user-select: text;\" aria-label=\"menu\" role=\"button\" tabindex=\"0\" aria-controls=\"w-nav-overlay-0\" aria-haspopup=\"menu\" aria-expanded=\"false\"><div class=\"menu-button-container\"><div class=\"menu-button-block\"><div class=\"menu-button-wrap\"><div class=\"menu-line-item\"><div class=\"menu-line top\" style=\"transform: translate3d(0px, 0px, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d;\"></div></div><div class=\"menu-line-item\"><div class=\"menu-line bottom\" style=\"transform: translate3d(0px, 0px, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d;\"></div></div></div></div></div></div>",
+  "css": "#w-node-_775fe0a9-7eeb-54f2-c56b-580613a910ac-13a91046 { -webkit-user-select: text; }\n\ndiv.menu-line.top { transform: translate3d(0px, 0px, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d; }\n\ndiv.menu-line.bottom { transform: translate3d(0px, 0px, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d; }",
+  "source": "https://unusually.webflow.io",
+  "sourceFile": "about/index.html",
+  "taskId": "dl-1767760355312-xv1atzk",
+  "reusabilityScore": 97,
+  "extractedAt": "2026-01-07T04:38:55.453Z",
+  "version": "1.0.0"
+}

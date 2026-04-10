@@ -1,0 +1,169 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://nco-dashboard.dev/schemas/hooks.json",
+  "title": "NCO Hooks Configuration",
+  "description": "Configuration for event-driven automation in Neural CLI Orchestrator",
+  "type": "object",
+  "properties": {
+    "hooks": {
+      "type": "object",
+      "description": "Hook definitions organized by event type",
+      "properties": {
+        "PreTaskExecution": {
+          "$ref": "#/definitions/hookList"
+        },
+        "PostTaskExecution": {
+          "$ref": "#/definitions/hookList"
+        },
+        "PreDiscussion": {
+          "$ref": "#/definitions/hookList"
+        },
+        "PostDiscussion": {
+          "$ref": "#/definitions/hookList"
+        },
+        "OnConsensus": {
+          "$ref": "#/definitions/hookList"
+        },
+        "PreToolUse": {
+          "$ref": "#/definitions/hookList"
+        },
+        "PostToolUse": {
+          "$ref": "#/definitions/hookList"
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "required": ["hooks"],
+  "definitions": {
+    "hookList": {
+      "type": "array",
+      "description": "List of hook definitions for this event",
+      "items": {
+        "$ref": "#/definitions/hookDefinition"
+      }
+    },
+    "hookDefinition": {
+      "type": "object",
+      "description": "A hook definition with optional matcher and list of actions",
+      "properties": {
+        "matcher": {
+          "type": "string",
+          "description": "Glob pattern to match against AI provider, command, tool, or session ID. Examples: 'claude-code', 'gemini-*', '*'",
+          "default": "*"
+        },
+        "hooks": {
+          "type": "array",
+          "description": "List of hook actions to execute",
+          "items": {
+            "oneOf": [
+              {
+                "$ref": "#/definitions/commandHook"
+              },
+              {
+                "$ref": "#/definitions/scriptHook"
+              },
+              {
+                "$ref": "#/definitions/webhookHook"
+              }
+            ]
+          }
+        }
+      },
+      "required": ["hooks"]
+    },
+    "commandHook": {
+      "type": "object",
+      "description": "Execute a shell command",
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "command"
+        },
+        "command": {
+          "type": "string",
+          "description": "Command to execute. Supports variables: $TASK_ID, $AI, $FILE"
+        },
+        "cwd": {
+          "type": "string",
+          "description": "Working directory for command execution",
+          "default": "."
+        },
+        "env": {
+          "type": "object",
+          "description": "Additional environment variables",
+          "additionalProperties": {
+            "type": "string"
+          }
+        }
+      },
+      "required": ["type", "command"],
+      "additionalProperties": false
+    },
+    "scriptHook": {
+      "type": "object",
+      "description": "Execute a script file",
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "script"
+        },
+        "script": {
+          "type": "string",
+          "description": "Path to script file"
+        },
+        "args": {
+          "type": "array",
+          "description": "Script arguments",
+          "items": {
+            "type": "string"
+          }
+        },
+        "cwd": {
+          "type": "string",
+          "description": "Working directory for script execution",
+          "default": "."
+        },
+        "env": {
+          "type": "object",
+          "description": "Additional environment variables. Built-in: NCO_TASK_ID, NCO_AI, NCO_COMMAND",
+          "additionalProperties": {
+            "type": "string"
+          }
+        }
+      },
+      "required": ["type", "script"],
+      "additionalProperties": false
+    },
+    "webhookHook": {
+      "type": "object",
+      "description": "Call a webhook URL",
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "webhook"
+        },
+        "url": {
+          "type": "string",
+          "description": "Webhook URL",
+          "format": "uri"
+        },
+        "method": {
+          "type": "string",
+          "description": "HTTP method",
+          "enum": ["GET", "POST", "PUT", "PATCH", "DELETE"],
+          "default": "POST"
+        },
+        "headers": {
+          "type": "object",
+          "description": "HTTP headers",
+          "additionalProperties": {
+            "type": "string"
+          }
+        }
+      },
+      "required": ["type", "url"],
+      "additionalProperties": false
+    }
+  }
+}

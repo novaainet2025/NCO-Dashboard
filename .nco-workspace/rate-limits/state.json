@@ -1,0 +1,127 @@
+{
+  "providers": {
+    "gemini": {
+      "provider": "gemini",
+      "status": "limited",
+      "isAvailable": false,
+      "limitedAt": 1769945334901,
+      "retryAfter": 3600,
+      "remainingCooldown": 3600000,
+      "recentRequestCount": 0,
+      "lastError": "Empty response",
+      "lastCheckedAt": 1769945334901,
+      "consecutiveFailures": 1
+    },
+    "gemini-api": {
+      "provider": "gemini-api",
+      "status": "available",
+      "isAvailable": true,
+      "limitedAt": null,
+      "retryAfter": null,
+      "remainingCooldown": 0,
+      "recentRequestCount": 0,
+      "lastError": null,
+      "lastCheckedAt": 1769945334906,
+      "consecutiveFailures": 0
+    },
+    "codex": {
+      "provider": "codex",
+      "status": "available",
+      "isAvailable": true,
+      "limitedAt": null,
+      "retryAfter": null,
+      "remainingCooldown": 0,
+      "recentRequestCount": 0,
+      "lastError": null,
+      "lastCheckedAt": 1769945334906,
+      "consecutiveFailures": 0
+    },
+    "ollama": {
+      "provider": "ollama",
+      "status": "available",
+      "isAvailable": true,
+      "limitedAt": null,
+      "retryAfter": null,
+      "remainingCooldown": 0,
+      "recentRequestCount": 0,
+      "lastError": null,
+      "lastCheckedAt": 1769945334906,
+      "consecutiveFailures": 0
+    },
+    "claude-code": {
+      "provider": "claude-code",
+      "status": "limited",
+      "isAvailable": false,
+      "limitedAt": 1769945441215,
+      "retryAfter": 3600,
+      "remainingCooldown": 3600000,
+      "recentRequestCount": 0,
+      "lastError": "Empty response",
+      "lastCheckedAt": 1769945441215,
+      "consecutiveFailures": 2
+    },
+    "copilot": {
+      "provider": "copilot",
+      "status": "available",
+      "isAvailable": true,
+      "limitedAt": null,
+      "retryAfter": null,
+      "remainingCooldown": 0,
+      "recentRequestCount": 0,
+      "lastError": null,
+      "lastCheckedAt": 1769945334906,
+      "consecutiveFailures": 0
+    },
+    "cursor-agent": {
+      "provider": "cursor-agent",
+      "status": "available",
+      "isAvailable": true,
+      "limitedAt": null,
+      "retryAfter": null,
+      "remainingCooldown": 0,
+      "recentRequestCount": 0,
+      "lastError": null,
+      "lastCheckedAt": 1769945334906,
+      "consecutiveFailures": 0
+    },
+    "aider": {
+      "provider": "aider",
+      "status": "available",
+      "isAvailable": true,
+      "limitedAt": null,
+      "retryAfter": null,
+      "remainingCooldown": 0,
+      "recentRequestCount": 0,
+      "lastError": null,
+      "lastCheckedAt": 1769945334906,
+      "consecutiveFailures": 0
+    },
+    "opencode": {
+      "provider": "opencode",
+      "status": "available",
+      "isAvailable": true,
+      "limitedAt": null,
+      "retryAfter": null,
+      "remainingCooldown": 0,
+      "recentRequestCount": 0,
+      "lastError": null,
+      "lastCheckedAt": 1769945334906,
+      "consecutiveFailures": 0
+    }
+  },
+  "availableProviders": [
+    "gemini-api",
+    "codex",
+    "ollama",
+    "copilot",
+    "cursor-agent",
+    "aider",
+    "opencode"
+  ],
+  "limitedProviders": [
+    "gemini",
+    "claude-code"
+  ],
+  "lastUpdated": 1769945441215,
+  "systemStatus": "healthy"
+}

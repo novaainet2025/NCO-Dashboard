@@ -1,0 +1,14 @@
+{
+  "id": "galleryfeature-1767760733331-149",
+  "name": "GalleryFeature",
+  "type": "section",
+  "category": "Layout",
+  "html": "<div class=\"gallery-feature _02\" style=\"will-change: opacity; opacity: 0.5;\"><div class=\"tab-indicator _02\" style=\"will-change: width, height; width: 0%;\"></div><div class=\"heading-06\">Power That Lasts Beyond the Day</div></div>",
+  "css": "div.gallery-feature._02 { will-change: opacity; opacity: 0.5; }\n\ndiv.tab-indicator._02 { will-change: width, height; width: 0%; }",
+  "source": "https://vrtxs.webflow.io",
+  "sourceFile": "index.html",
+  "taskId": "dl-1767760355079-nl3wmx9",
+  "reusabilityScore": 75,
+  "extractedAt": "2026-01-07T04:38:53.331Z",
+  "version": "1.0.0"
+}

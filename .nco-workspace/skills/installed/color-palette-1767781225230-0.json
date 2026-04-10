@@ -1,0 +1,25 @@
+{
+  "id": "color-palette-1767781225230-0",
+  "name": "Color Palette",
+  "type": "style",
+  "category": "color-palette",
+  "css": ":root {\n  --color-primary-1: #0099ff;\n  --color-neutral-1: rgb(0,0,0);\n  --color-neutral-2: rgba(0,0,0,0);\n  --color-neutral-3: rgb(255,255,255);\n  --color-neutral-4: #000000;\n  --color-neutral-5: #ffffff;\n  --color-neutral-6: rgb(102,102,102);\n  --color-neutral-7: rgb(240,240,240);\n  --color-neutral-8: rgba(34,34,34,0.8);\n  --color-neutral-9: rgba(0,0,0,0.1);\n  --color-neutral-10: rgba(0,0,0,0.05);\n  --color-neutral-11: rgba(255,255,255,0.15);\n  --color-neutral-12: rgb(150,150,150);\n  --color-neutral-13: rgb(204,204,204);\n  --color-neutral-14: rgb(227,227,227);\n  --color-neutral-15: rgb(17,17,17);\n  --color-neutral-16: rgb(34,34,34);\n  --color-neutral-17: rgb(35,31,32);\n  --color-neutral-18: rgba(0,0,0,0.26);\n  --color-neutral-19: rgba(0,0,0,0.24);\n  --color-neutral-20: rgba(0,0,0,0.19);\n  --color-neutral-21: rgba(0,0,0,0.03);\n  --color-info: rgb(0,0,238);\n}",
+  "js": "",
+  "tags": [
+    "color",
+    "palette",
+    "design-system"
+  ],
+  "metadata": {
+    "complexity": 3,
+    "usageCount": 0,
+    "dependencies": []
+  },
+  "variants": [],
+  "source": "https://pearl.framer.website",
+  "sourceFile": "about/index.html",
+  "taskId": "dl-1767760824466-qxh2y0c",
+  "reusabilityScore": 30,
+  "extractedAt": "2026-01-07T10:20:25.230Z",
+  "version": "1.0.0"
+}

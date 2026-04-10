@@ -1,0 +1,24 @@
+{
+  "id": "skill-223788425269-1767761740664",
+  "name": "InstructionsCardTypography",
+  "type": "skill",
+  "category": "navigation",
+  "tags": [
+    "component"
+  ],
+  "html": "<div class=\"instructions-card-typography\"><p class=\"instructions-card-text\">The “Starter Page” template &nbsp;provides a solid foundation for building your pages. It includes a &nbsp;pre-designed header, footer, and a blank section with a container to &nbsp;help you get started quickly.</p><p class=\"instructions-card-text\">Duplicate the Starter Page and start editing or adding sections from other pages.</p></div>",
+  "css": ".instructions-card-typography {\n  grid-row-gap: 22px;\n    flex-flow: column;\n    display: flex;\n  grid-row-gap: 16px;\n}\n\n.instructions-card-text {\n  color: var(--_colors-plates---gray);\n}",
+  "reusabilityScore": 90,
+  "sourceUrl": "https://ritovex.webflow.io/utility-pages/instructions/index.html",
+  "fingerprint": {
+    "contentHash": "39e29b2eae064f40",
+    "structureHash": "1091c1fc460c3b78",
+    "combined": "baaea787ef5268049416b3cc"
+  },
+  "metadata": {
+    "extractedAt": "2026-01-07T04:55:40.664Z",
+    "extractorType": "skill",
+    "version": "1.0.0",
+    "registeredAt": "2026-01-07T04:55:45.047Z"
+  }
+}

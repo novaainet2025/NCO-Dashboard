@@ -1,0 +1,93 @@
+{
+  "id": "security-findings-ui",
+  "name": "Security Dashboard - Open Findings UI",
+  "description": "보안 대시보드에 미해결 취약점 조회/해결 UI 추가",
+  "createdAt": "2025-12-20T08:00:00.000Z",
+  "status": "active",
+  "tasks": [
+    {
+      "id": "task-1-component",
+      "name": "OpenFindingsPanel 컴포넌트",
+      "description": "미해결 취약점 목록을 표시하는 React 컴포넌트 개발",
+      "assignedTo": "cursor-agent",
+      "status": "pending",
+      "priority": "high",
+      "files": [
+        "src/components/security/OpenFindingsPanel.tsx"
+      ],
+      "requirements": [
+        "취약점 목록 표시 (제목, 심각도, 소스)",
+        "심각도별 필터링 UI",
+        "개별 해결/무시 버튼",
+        "일괄 선택 체크박스",
+        "로딩/에러/빈 상태 처리"
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "task-2-hook",
+      "name": "useSecurityFindings 훅",
+      "description": "보안 취약점 데이터 페칭 및 상태 관리 훅",
+      "assignedTo": "codex",
+      "status": "pending",
+      "priority": "high",
+      "files": [
+        "src/hooks/useSecurityFindings.ts"
+      ],
+      "requirements": [
+        "GET /api/security/findings?status=open 호출",
+        "POST /api/security/workflow 개별 처리",
+        "POST /api/security/batch-fix-vulns 일괄 처리",
+        "React Query 캐싱",
+        "에러 핸들링"
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "task-3-integration",
+      "name": "Overview 탭 통합",
+      "description": "OpenFindingsPanel을 Overview 탭에 통합",
+      "assignedTo": "copilot",
+      "status": "pending",
+      "priority": "medium",
+      "files": [
+        "src/pages/SecurityDashboard.tsx"
+      ],
+      "requirements": [
+        "OverviewTab에 OpenFindingsPanel import",
+        "미해결 클릭 시 패널 토글",
+        "해결 후 fixReport 자동 새로고침",
+        "상태 연동"
+      ],
+      "dependencies": ["task-1-component", "task-2-hook"]
+    },
+    {
+      "id": "task-4-style",
+      "name": "스타일 및 UX 개선",
+      "description": "Tailwind CSS 스타일링 및 애니메이션",
+      "assignedTo": "gemini",
+      "status": "pending",
+      "priority": "low",
+      "files": [
+        "src/components/security/OpenFindingsPanel.tsx"
+      ],
+      "requirements": [
+        "심각도별 색상 적용",
+        "호버/포커스 상태",
+        "확장/축소 애니메이션",
+        "반응형 레이아웃"
+      ],
+      "dependencies": ["task-1-component"]
+    }
+  ],
+  "parallelGroups": [
+    {
+      "name": "Phase 1 - 병렬 개발",
+      "tasks": ["task-1-component", "task-2-hook"]
+    },
+    {
+      "name": "Phase 2 - 통합",
+      "tasks": ["task-3-integration", "task-4-style"]
+    }
+  ]
+}

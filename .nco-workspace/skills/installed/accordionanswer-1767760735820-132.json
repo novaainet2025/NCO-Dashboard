@@ -1,0 +1,14 @@
+{
+  "id": "accordionanswer-1767760735820-132",
+  "name": "AccordionAnswer",
+  "type": "component",
+  "category": "UI Component",
+  "html": "<p class=\"accordion-answer\">We provide a complete range of branding and design services — from strategy and identity creation to web design and digital experience development.</p>",
+  "css": "",
+  "source": "https://unusually.webflow.io",
+  "sourceFile": "contact/index.html",
+  "taskId": "dl-1767760355312-xv1atzk",
+  "reusabilityScore": 80,
+  "extractedAt": "2026-01-07T04:38:55.820Z",
+  "version": "1.0.0"
+}

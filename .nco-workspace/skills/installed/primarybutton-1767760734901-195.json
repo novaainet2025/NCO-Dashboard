@@ -1,0 +1,14 @@
+{
+  "id": "primarybutton-1767760734901-195",
+  "name": "PrimaryButton",
+  "type": "component",
+  "category": "UI Component",
+  "html": "<a data-w-id=\"90b2d914-e376-6769-c69c-c5fda7a4166b\" href=\"../../inner-pages/about-us/index.html\" aria-current=\"page\" class=\"primary-button color w-inline-block w--current\"><div class=\"primary-button-div-flex main\" style=\"transform: translate3d(0px, 200%, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d;\"><div class=\"primary-button-div white\"></div><div class=\"primary-button-text hover\">more about us</div></div><div class=\"primary-button-div-flex hover\" style=\"transform: translate3d(0px, 0%, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d;\"><div class=\"primary-button-div white\"></div><div class=\"primary-button-text hover\">more about us</div></div></a>",
+  "css": "div.primary-button-div-flex.main { transform: translate3d(0px, 200%, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d; }\n\ndiv.primary-button-div-flex.hover { transform: translate3d(0px, 0%, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d; }",
+  "source": "https://vistraa.webflow.io",
+  "sourceFile": "inner-pages/about-us/index.html",
+  "taskId": "dl-1767760355238-31uvkwa",
+  "reusabilityScore": 100,
+  "extractedAt": "2026-01-07T04:38:54.901Z",
+  "version": "1.0.0"
+}

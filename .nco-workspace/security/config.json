@@ -1,0 +1,164 @@
+{
+  "enabled": true,
+  "scanInterval": 0,
+  "defaultScanType": "full",
+  "enabledCategories": [
+    "web-security",
+    "authentication",
+    "network",
+    "ssl-tls",
+    "database",
+    "traffic",
+    "configuration",
+    "dependencies"
+  ],
+  "targets": [
+    {
+      "id": "nco-dashboard",
+      "type": "dashboard",
+      "name": "NCO Dashboard",
+      "path": "/mnt/d/NCO-Dashboard",
+      "enabled": true
+    },
+    {
+      "id": "nco-backend",
+      "type": "backend",
+      "name": "NCO Backend",
+      "path": "/opt/neural-cli-orchestrator",
+      "enabled": true
+    },
+    {
+      "id": "nco-api",
+      "type": "external-server",
+      "name": "NCO API Gateway",
+      "url": "http://localhost:6200",
+      "enabled": true
+    },
+    {
+      "id": "nco-websocket",
+      "type": "external-server",
+      "name": "NCO WebSocket",
+      "url": "ws://localhost:6201",
+      "enabled": true
+    }
+  ],
+  "autoFix": {
+    "enabled": true,
+    "autoApprove": ["info", "low", "medium"],
+    "requireApproval": ["high", "critical"],
+    "requireConsensus": ["critical"],
+    "gitBackupEnabled": true,
+    "gitBackupBranch": "security-backup",
+    "maxAutoFixesPerHour": 10
+  },
+  "aiTeam": {
+    "roles": [
+      {
+        "id": "gemini-coordinator",
+        "name": "Scan Coordinator",
+        "provider": "gemini",
+        "role": "scan-coordinator",
+        "responsibilities": [
+          "Initiate security scans",
+          "Coordinate scan execution",
+          "Prioritize findings"
+        ],
+        "status": "active",
+        "delegationChain": ["claude-code", "codex"],
+        "taskCount": 0,
+        "successRate": 1.0
+      },
+      {
+        "id": "claude-analyst",
+        "name": "Vulnerability Analyst",
+        "provider": "claude-code",
+        "role": "vulnerability-analyst",
+        "responsibilities": [
+          "Analyze vulnerabilities",
+          "Assess impact",
+          "Filter false positives"
+        ],
+        "status": "active",
+        "delegationChain": ["gemini", "copilot"],
+        "taskCount": 0,
+        "successRate": 1.0
+      },
+      {
+        "id": "codex-engineer",
+        "name": "Fix Engineer",
+        "provider": "codex",
+        "role": "fix-engineer",
+        "responsibilities": [
+          "Generate code patches",
+          "Develop fixes",
+          "Write remediation scripts"
+        ],
+        "status": "active",
+        "delegationChain": ["copilot", "cursor-agent"],
+        "taskCount": 0,
+        "successRate": 1.0
+      },
+      {
+        "id": "copilot-reviewer",
+        "name": "Code Reviewer",
+        "provider": "copilot",
+        "role": "code-reviewer",
+        "responsibilities": [
+          "Review fixes",
+          "Validate correctness",
+          "Check for regressions"
+        ],
+        "status": "active",
+        "delegationChain": ["cursor-agent", "claude-code"],
+        "taskCount": 0,
+        "successRate": 1.0
+      },
+      {
+        "id": "cursor-reporter",
+        "name": "Report Generator",
+        "provider": "cursor-agent",
+        "role": "report-generator",
+        "responsibilities": [
+          "Generate reports",
+          "Document incidents",
+          "Analyze trends"
+        ],
+        "status": "active",
+        "delegationChain": ["gemini", "claude-code"],
+        "taskCount": 0,
+        "successRate": 1.0
+      },
+      {
+        "id": "ollama-responder",
+        "name": "Alert Responder",
+        "provider": "ollama",
+        "role": "alert-responder",
+        "responsibilities": [
+          "Handle real-time alerts",
+          "Perform triage",
+          "Execute emergency responses"
+        ],
+        "status": "active",
+        "delegationChain": ["gemini", "claude-code"],
+        "taskCount": 0,
+        "successRate": 1.0
+      }
+    ],
+    "consensusThreshold": 0.6,
+    "delegationConfig": {
+      "maxDelegations": 2,
+      "delegationTimeout": 120000,
+      "fallbackChain": ["gemini", "claude-code", "codex", "copilot"]
+    }
+  },
+  "notifications": {
+    "enabled": true,
+    "channels": ["toast", "console"],
+    "minSeverity": "medium",
+    "notifyOnScanComplete": true,
+    "notifyOnFixComplete": true
+  },
+  "retentionDays": 90,
+  "maxConcurrentScans": 1,
+  "scanTimeout": 300000
+}

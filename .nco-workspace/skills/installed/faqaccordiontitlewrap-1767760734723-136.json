@@ -1,0 +1,14 @@
+{
+  "id": "faqaccordiontitlewrap-1767760734723-136",
+  "name": "FaqAccordionTitleWrap",
+  "type": "component",
+  "category": "UI Component",
+  "html": "<div class=\"faq-accordion-title-wrap\"><div class=\"faq-accordion-title\">10. How can I get started working with you?</div><div class=\"faq-icon-flex\"><img loading=\"lazy\" src=\"../../images/68b33f40868544284acdd5ae_Group_1597884066.png\" alt=\"\" class=\"faq-plus\" style=\"opacity: 1;\"><img loading=\"lazy\" src=\"../../images/68b33f812cc1a875c6a27e07_Group_1597884067.png\" alt=\"\" class=\"faq-minuses\" style=\"opacity: 0;\"></div></div>",
+  "css": "img.faq-plus { opacity: 1; }\n\nimg.faq-minuses { opacity: 0; }",
+  "source": "https://vistraa.webflow.io",
+  "sourceFile": "home-pages/home-02/index.html",
+  "taskId": "dl-1767760355238-31uvkwa",
+  "reusabilityScore": 85,
+  "extractedAt": "2026-01-07T04:38:54.723Z",
+  "version": "1.0.0"
+}

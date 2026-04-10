@@ -1,0 +1,14 @@
+{
+  "id": "cardtitlewrap-1767760730870-145",
+  "name": "CardTitleWrap",
+  "type": "component",
+  "category": "UI Component",
+  "html": "<div class=\"card-title-wrap is_category\"><h2 class=\"heading-custom-h5\">Experienced Faculty</h2></div>",
+  "css": "",
+  "source": "https://oxbridge-template.webflow.io",
+  "sourceFile": "about-v2/index.html",
+  "taskId": "dl-1767760355011-0kunbb2",
+  "reusabilityScore": 70,
+  "extractedAt": "2026-01-07T04:38:50.870Z",
+  "version": "1.0.0"
+}

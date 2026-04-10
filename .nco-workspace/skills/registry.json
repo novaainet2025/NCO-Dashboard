@@ -1,0 +1,547 @@
+{
+  "version": "2.0",
+  "description": "NCO Skills Registry - 추출된 스킬은 installed/*.json에서 직접 로드됨",
+  "lastUpdated": "2026-01-08T12:45:00.000Z",
+  "skills": [
+    {
+      "id": "cli-example-plugin",
+      "name": "/example-plugin",
+      "path": "/mnt/d/NCO-Dashboard/.claude/commands/example-plugin.md",
+      "enabled": true,
+      "installedAt": "2026-01-29T04:28:46.822Z",
+      "source": "local",
+      "metadata": {
+        "type": "cli-command",
+        "command": "/example-plugin"
+      }
+    },
+    {
+      "id": "cli-nco-ai-roles",
+      "name": "/nco-ai-roles",
+      "path": "/mnt/d/NCO-Dashboard/.claude/commands/nco-ai-roles.md",
+      "enabled": true,
+      "installedAt": "2026-01-29T04:28:46.822Z",
+      "source": "local",
+      "metadata": {
+        "type": "cli-command",
+        "command": "/nco-ai-roles"
+      }
+    },
+    {
+      "id": "cli-nco-broadcast",
+      "name": "/nco-broadcast",
+      "path": "/mnt/d/NCO-Dashboard/.claude/commands/nco-broadcast.md",
+      "enabled": true,
+      "installedAt": "2026-01-29T04:28:46.822Z",
+      "source": "local",
+      "metadata": {
+        "type": "cli-command",
+        "command": "/nco-broadcast"
+      }
+    },
+    {
+      "id": "cli-nco-comm-compare",
+      "name": "/nco-comm-compare",
+      "path": "/mnt/d/NCO-Dashboard/.claude/commands/nco-comm-compare.md",
+      "enabled": true,
+      "installedAt": "2026-01-29T04:28:46.822Z",
+      "source": "local",
+      "metadata": {
+        "type": "cli-command",
+        "command": "/nco-comm-compare"
+      }
+    },
+    {
+      "id": "cli-nco-comm-methods",
+      "name": "/nco-comm-methods",
+      "path": "/mnt/d/NCO-Dashboard/.claude/commands/nco-comm-methods.md",
+      "enabled": true,
+      "installedAt": "2026-01-29T04:28:46.822Z",
+      "source": "local",
+      "metadata": {
+        "type": "cli-command",
+        "command": "/nco-comm-methods"
+      }
+    },
+    {
+      "id": "cli-nco-commander",
+      "name": "/nco-commander",
+      "path": "/mnt/d/NCO-Dashboard/.claude/commands/nco-commander.md",
+      "enabled": true,
+      "installedAt": "2026-01-29T04:28:46.822Z",
+      "source": "local",
+      "metadata": {
+        "type": "cli-command",
+        "command": "/nco-commander"
+      }
+    },
+    {
+      "id": "cli-nco-conductor",
+      "name": "/nco-conductor",
+      "path": "/mnt/d/NCO-Dashboard/.claude/commands/nco-conductor.md",
+      "enabled": true,
+      "installedAt": "2026-01-29T04:28:46.822Z",
+      "source": "local",
+      "metadata": {
+        "type": "cli-command",
+        "command": "/nco-conductor"
+      }
+    },
+    {
+      "id": "cli-nco-consensus",
+      "name": "/nco-consensus",
+      "path": "/mnt/d/NCO-Dashboard/.claude/commands/nco-consensus.md",
+      "enabled": true,
+      "installedAt": "2026-01-29T04:28:46.822Z",
+      "source": "local",
+      "metadata": {
+        "type": "cli-command",
+        "command": "/nco-consensus"
+      }
+    },
+    {
+      "id": "cli-nco-daemons",
+      "name": "/nco-daemons",
+      "path": "/mnt/d/NCO-Dashboard/.claude/commands/nco-daemons.md",
+      "enabled": true,
+      "installedAt": "2026-01-29T04:28:46.822Z",
+      "source": "local",
+      "metadata": {
+        "type": "cli-command",
+        "command": "/nco-daemons"
+      }
+    },
+    {
+      "id": "cli-nco-dashboard",
+      "name": "/nco-dashboard",
+      "path": "/mnt/d/NCO-Dashboard/.claude/commands/nco-dashboard.md",
+      "enabled": true,
+      "installedAt": "2026-01-29T04:28:46.822Z",
+      "source": "local",
+      "metadata": {
+        "type": "cli-command",
+        "command": "/nco-dashboard"
+      }
+    },
+    {
+      "id": "cli-nco-debug-browser",
+      "name": "/nco-debug-browser",
+      "path": "/mnt/d/NCO-Dashboard/.claude/commands/nco-debug-browser.md",
+      "enabled": true,
+      "installedAt": "2026-01-29T04:28:46.822Z",
+      "source": "local",
+      "metadata": {
+        "type": "cli-command",
+        "command": "/nco-debug-browser"
+      }
+    },
+    {
+      "id": "cli-nco-debug-console",
+      "name": "/nco-debug-console",
+      "path": "/mnt/d/NCO-Dashboard/.claude/commands/nco-debug-console.md",
+      "enabled": true,
+      "installedAt": "2026-01-29T04:28:46.822Z",
+      "source": "local",
+      "metadata": {
+        "type": "cli-command",
+        "command": "/nco-debug-console"
+      }
+    },
+    {
+      "id": "cli-nco-debug-network",
+      "name": "/nco-debug-network",
+      "path": "/mnt/d/NCO-Dashboard/.claude/commands/nco-debug-network.md",
+      "enabled": true,
+      "installedAt": "2026-01-29T04:28:46.822Z",
+      "source": "local",
+      "metadata": {
+        "type": "cli-command",
+        "command": "/nco-debug-network"
+      }
+    },
+    {
+      "id": "cli-nco-debug",
+      "name": "/nco-debug",
+      "path": "/mnt/d/NCO-Dashboard/.claude/commands/nco-debug.md",
+      "enabled": true,
+      "installedAt": "2026-01-29T04:28:46.822Z",
+      "source": "local",
+      "metadata": {
+        "type": "cli-command",
+        "command": "/nco-debug"
+      }
+    },
+    {
+      "id": "cli-nco-discussion",
+      "name": "/nco-discussion",
+      "path": "/mnt/d/NCO-Dashboard/.claude/commands/nco-discussion.md",
+      "enabled": true,
+      "installedAt": "2026-01-29T04:28:46.822Z",
+      "source": "local",
+      "metadata": {
+        "type": "cli-command",
+        "command": "/nco-discussion"
+      }
+    },
+    {
+      "id": "cli-nco-help",
+      "name": "/nco-help",
+      "path": "/mnt/d/NCO-Dashboard/.claude/commands/nco-help.md",
+      "enabled": true,
+      "installedAt": "2026-01-29T04:28:46.822Z",
+      "source": "local",
+      "metadata": {
+        "type": "cli-command",
+        "command": "/nco-help"
+      }
+    },
+    {
+      "id": "cli-nco-hive",
+      "name": "/nco-hive",
+      "path": "/mnt/d/NCO-Dashboard/.claude/commands/nco-hive.md",
+      "enabled": true,
+      "installedAt": "2026-01-29T04:28:46.822Z",
+      "source": "local",
+      "metadata": {
+        "type": "cli-command",
+        "command": "/nco-hive"
+      }
+    },
+    {
+      "id": "cli-nco-hmr",
+      "name": "/nco-hmr",
+      "path": "/mnt/d/NCO-Dashboard/.claude/commands/nco-hmr.md",
+      "enabled": true,
+      "installedAt": "2026-01-29T04:28:46.822Z",
+      "source": "local",
+      "metadata": {
+        "type": "cli-command",
+        "command": "/nco-hmr"
+      }
+    },
+    {
+      "id": "cli-nco-init",
+      "name": "/nco-init",
+      "path": "/mnt/d/NCO-Dashboard/.claude/commands/nco-init.md",
+      "enabled": true,
+      "installedAt": "2026-01-29T04:28:46.822Z",
+      "source": "local",
+      "metadata": {
+        "type": "cli-command",
+        "command": "/nco-init"
+      }
+    },
+    {
+      "id": "cli-nco-issue",
+      "name": "/nco-issue",
+      "path": "/mnt/d/NCO-Dashboard/.claude/commands/nco-issue.md",
+      "enabled": true,
+      "installedAt": "2026-01-29T04:28:46.823Z",
+      "source": "local",
+      "metadata": {
+        "type": "cli-command",
+        "command": "/nco-issue"
+      }
+    },
+    {
+      "id": "cli-nco-logs",
+      "name": "/nco-logs",
+      "path": "/mnt/d/NCO-Dashboard/.claude/commands/nco-logs.md",
+      "enabled": true,
+      "installedAt": "2026-01-29T04:28:46.823Z",
+      "source": "local",
+      "metadata": {
+        "type": "cli-command",
+        "command": "/nco-logs"
+      }
+    },
+    {
+      "id": "cli-nco-optimize",
+      "name": "/nco-optimize",
+      "path": "/mnt/d/NCO-Dashboard/.claude/commands/nco-optimize.md",
+      "enabled": true,
+      "installedAt": "2026-01-29T04:28:46.823Z",
+      "source": "local",
+      "metadata": {
+        "type": "cli-command",
+        "command": "/nco-optimize"
+      }
+    },
+    {
+      "id": "cli-nco-parallel",
+      "name": "/nco-parallel",
+      "path": "/mnt/d/NCO-Dashboard/.claude/commands/nco-parallel.md",
+      "enabled": true,
+      "installedAt": "2026-01-29T04:28:46.823Z",
+      "source": "local",
+      "metadata": {
+        "type": "cli-command",
+        "command": "/nco-parallel"
+      }
+    },
+    {
+      "id": "cli-nco-plan-sync",
+      "name": "/nco-plan-sync",
+      "path": "/mnt/d/NCO-Dashboard/.claude/commands/nco-plan-sync.md",
+      "enabled": true,
+      "installedAt": "2026-01-29T04:28:46.823Z",
+      "source": "local",
+      "metadata": {
+        "type": "cli-command",
+        "command": "/nco-plan-sync"
+      }
+    },
+    {
+      "id": "cli-nco-providers",
+      "name": "/nco-providers",
+      "path": "/mnt/d/NCO-Dashboard/.claude/commands/nco-providers.md",
+      "enabled": true,
+      "installedAt": "2026-01-29T04:28:46.823Z",
+      "source": "local",
+      "metadata": {
+        "type": "cli-command",
+        "command": "/nco-providers"
+      }
+    },
+    {
+      "id": "cli-nco-realtime",
+      "name": "/nco-realtime",
+      "path": "/mnt/d/NCO-Dashboard/.claude/commands/nco-realtime.md",
+      "enabled": true,
+      "installedAt": "2026-01-29T04:28:46.823Z",
+      "source": "local",
+      "metadata": {
+        "type": "cli-command",
+        "command": "/nco-realtime"
+      }
+    },
+    {
+      "id": "cli-nco-skills",
+      "name": "/nco-skills",
+      "path": "/mnt/d/NCO-Dashboard/.claude/commands/nco-skills.md",
+      "enabled": true,
+      "installedAt": "2026-01-29T04:28:46.823Z",
+      "source": "local",
+      "metadata": {
+        "type": "cli-command",
+        "command": "/nco-skills"
+      }
+    },
+    {
+      "id": "cli-nco-start",
+      "name": "/nco-start",
+      "path": "/mnt/d/NCO-Dashboard/.claude/commands/nco-start.md",
+      "enabled": true,
+      "installedAt": "2026-01-29T04:28:46.823Z",
+      "source": "local",
+      "metadata": {
+        "type": "cli-command",
+        "command": "/nco-start"
+      }
+    },
+    {
+      "id": "cli-nco-status",
+      "name": "/nco-status",
+      "path": "/mnt/d/NCO-Dashboard/.claude/commands/nco-status.md",
+      "enabled": true,
+      "installedAt": "2026-01-29T04:28:46.823Z",
+      "source": "local",
+      "metadata": {
+        "type": "cli-command",
+        "command": "/nco-status"
+      }
+    },
+    {
+      "id": "cli-nco-stop",
+      "name": "/nco-stop",
+      "path": "/mnt/d/NCO-Dashboard/.claude/commands/nco-stop.md",
+      "enabled": true,
+      "installedAt": "2026-01-29T04:28:46.823Z",
+      "source": "local",
+      "metadata": {
+        "type": "cli-command",
+        "command": "/nco-stop"
+      }
+    },
+    {
+      "id": "cli-nco-task",
+      "name": "/nco-task",
+      "path": "/mnt/d/NCO-Dashboard/.claude/commands/nco-task.md",
+      "enabled": true,
+      "installedAt": "2026-01-29T04:28:46.823Z",
+      "source": "local",
+      "metadata": {
+        "type": "cli-command",
+        "command": "/nco-task"
+      }
+    },
+    {
+      "id": "cli-nco-test-api",
+      "name": "/nco-test-api",
+      "path": "/mnt/d/NCO-Dashboard/.claude/commands/nco-test-api.md",
+      "enabled": true,
+      "installedAt": "2026-01-29T04:28:46.823Z",
+      "source": "local",
+      "metadata": {
+        "type": "cli-command",
+        "command": "/nco-test-api"
+      }
+    },
+    {
+      "id": "cli-nco-tier1",
+      "name": "/nco-tier1",
+      "path": "/mnt/d/NCO-Dashboard/.claude/commands/nco-tier1.md",
+      "enabled": true,
+      "installedAt": "2026-01-29T04:28:46.823Z",
+      "source": "local",
+      "metadata": {
+        "type": "cli-command",
+        "command": "/nco-tier1"
+      }
+    },
+    {
+      "id": "cli-nco-tier2",
+      "name": "/nco-tier2",
+      "path": "/mnt/d/NCO-Dashboard/.claude/commands/nco-tier2.md",
+      "enabled": true,
+      "installedAt": "2026-01-29T04:28:46.823Z",
+      "source": "local",
+      "metadata": {
+        "type": "cli-command",
+        "command": "/nco-tier2"
+      }
+    },
+    {
+      "id": "cli-nco-tier3",
+      "name": "/nco-tier3",
+      "path": "/mnt/d/NCO-Dashboard/.claude/commands/nco-tier3.md",
+      "enabled": true,
+      "installedAt": "2026-01-29T04:28:46.823Z",
+      "source": "local",
+      "metadata": {
+        "type": "cli-command",
+        "command": "/nco-tier3"
+      }
+    },
+    {
+      "id": "cli-nco-tools",
+      "name": "/nco-tools",
+      "path": "/mnt/d/NCO-Dashboard/.claude/commands/nco-tools.md",
+      "enabled": true,
+      "installedAt": "2026-01-29T04:28:46.823Z",
+      "source": "local",
+      "metadata": {
+        "type": "cli-command",
+        "command": "/nco-tools"
+      }
+    },
+    {
+      "id": "cli-nco-verify",
+      "name": "/nco-verify",
+      "path": "/mnt/d/NCO-Dashboard/.claude/commands/nco-verify.md",
+      "enabled": true,
+      "installedAt": "2026-01-29T04:28:46.823Z",
+      "source": "local",
+      "metadata": {
+        "type": "cli-command",
+        "command": "/nco-verify"
+      }
+    },
+    {
+      "id": "cli-nco-workspace",
+      "name": "/nco-workspace",
+      "path": "/mnt/d/NCO-Dashboard/.claude/commands/nco-workspace.md",
+      "enabled": true,
+      "installedAt": "2026-01-29T04:28:46.823Z",
+      "source": "local",
+      "metadata": {
+        "type": "cli-command",
+        "command": "/nco-workspace"
+      }
+    },
+    {
+      "id": "cli-nco",
+      "name": "/nco",
+      "path": "/mnt/d/NCO-Dashboard/.claude/commands/nco.md",
+      "enabled": true,
+      "installedAt": "2026-01-29T04:28:46.823Z",
+      "source": "local",
+      "metadata": {
+        "type": "cli-command",
+        "command": "/nco"
+      }
+    },
+    {
+      "id": "cli-opencode-agents",
+      "name": "/opencode-agents",
+      "path": "/mnt/d/NCO-Dashboard/.claude/commands/opencode-agents.md",
+      "enabled": true,
+      "installedAt": "2026-01-29T04:28:46.823Z",
+      "source": "local",
+      "metadata": {
+        "type": "cli-command",
+        "command": "/opencode-agents"
+      }
+    },
+    {
+      "id": "cli-opencode-help",
+      "name": "/opencode-help",
+      "path": "/mnt/d/NCO-Dashboard/.claude/commands/opencode-help.md",
+      "enabled": true,
+      "installedAt": "2026-01-29T04:28:46.823Z",
+      "source": "local",
+      "metadata": {
+        "type": "cli-command",
+        "command": "/opencode-help"
+      }
+    },
+    {
+      "id": "cli-opencode-models",
+      "name": "/opencode-models",
+      "path": "/mnt/d/NCO-Dashboard/.claude/commands/opencode-models.md",
+      "enabled": true,
+      "installedAt": "2026-01-29T04:28:46.823Z",
+      "source": "local",
+      "metadata": {
+        "type": "cli-command",
+        "command": "/opencode-models"
+      }
+    },
+    {
+      "id": "cli-opencode-run",
+      "name": "/opencode-run",
+      "path": "/mnt/d/NCO-Dashboard/.claude/commands/opencode-run.md",
+      "enabled": true,
+      "installedAt": "2026-01-29T04:28:46.823Z",
+      "source": "local",
+      "metadata": {
+        "type": "cli-command",
+        "command": "/opencode-run"
+      }
+    },
+    {
+      "id": "cli-rate-limits",
+      "name": "/rate-limits",
+      "path": "/mnt/d/NCO-Dashboard/.claude/commands/rate-limits.md",
+      "enabled": true,
+      "installedAt": "2026-01-29T04:28:46.823Z",
+      "source": "local",
+      "metadata": {
+        "type": "cli-command",
+        "command": "/rate-limits"
+      }
+    },
+    {
+      "id": "cli-ultrawork",
+      "name": "/ultrawork",
+      "path": "/mnt/d/NCO-Dashboard/.claude/commands/ultrawork.md",
+      "enabled": true,
+      "installedAt": "2026-01-29T04:28:46.823Z",
+      "source": "local",
+      "metadata": {
+        "type": "cli-command",
+        "command": "/ultrawork"
+      }
+    }
+  ]
+}

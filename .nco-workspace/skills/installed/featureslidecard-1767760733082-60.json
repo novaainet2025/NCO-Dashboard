@@ -1,0 +1,14 @@
+{
+  "id": "featureslidecard-1767760733082-60",
+  "name": "FeatureSlideCard",
+  "type": "component",
+  "category": "UI Component",
+  "html": "<div class=\"feature-slide-card\"><img loading=\"lazy\" src=\"images/68f14a9a827c479d4e3c7999_Frame_49.webp\" alt=\"Featue Image\"><div class=\"feature-card-info\"><div class=\"text-md\">Freedom</div><div class=\"feature-card-title\"><div class=\"heading-06\">All-Day Comfort, Wireless</div></div></div></div>",
+  "css": "",
+  "source": "https://vrtxs.webflow.io",
+  "sourceFile": "index.html",
+  "taskId": "dl-1767760355079-nl3wmx9",
+  "reusabilityScore": 90,
+  "extractedAt": "2026-01-07T04:38:53.082Z",
+  "version": "1.0.0"
+}

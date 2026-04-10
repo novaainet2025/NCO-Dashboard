@@ -1,0 +1,251 @@
+/**
+ * Framer Wallet Template 애니메이션을 위한 전역 CSS
+ * 
+ * 이 파일은 Framer 스타일의 애니메이션을 지원하기 위한
+ * CSS 변수와 기본 스타일을 제공합니다.
+ */
+
+/* ============================================================================
+   CSS 커스텀 속성 (전역 변수)
+   ============================================================================ */
+
+:root {
+  /* 기본 애니메이션 값 */
+  --framer-opacity: 1;
+  --framer-x: 0px;
+  --framer-y: 0px;
+  --framer-z: 0px;
+  --framer-scale: 1;
+  --framer-rotate: 0deg;
+  --framer-rotate-x: 0deg;
+  --framer-rotate-y: 0deg;
+  --framer-rotate-z: 0deg;
+  --framer-blur: 0px;
+  
+  /* 스크롤 진행도 */
+  --framer-scroll-progress: 0;
+  
+  /* 뷰포트 크기 */
+  --framer-viewport-width: 1920px;
+  --framer-viewport-height: 1080px;
+  
+  /* 이징 함수 (Cubic Bezier) */
+  --framer-ease-default: cubic-bezier(0.4, 0, 0.2, 1);
+  --framer-ease-in: cubic-bezier(0.4, 0, 1, 1);
+  --framer-ease-out: cubic-bezier(0, 0, 0.2, 1);
+  --framer-ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+  
+  /* 애니메이션 지속 시간 */
+  --framer-duration-fast: 0.2s;
+  --framer-duration-normal: 0.3s;
+  --framer-duration-slow: 0.6s;
+}
+
+/* ============================================================================
+   기본 애니메이션 스타일
+   ============================================================================ */
+
+/* Framer 애니메이션이 적용된 요소 */
+[data-framer-animated] {
+  /* GPU 가속을 위한 최적화 */
+  will-change: transform, opacity;
+  
+  /* 기본 transform 적용 */
+  opacity: var(--framer-opacity, 1);
+  transform: translate3d(
+    var(--framer-x, 0px),
+    var(--framer-y, 0px),
+    var(--framer-z, 0px)
+  ) scale(var(--framer-scale, 1))
+  rotate(var(--framer-rotate, 0deg))
+  rotateX(var(--framer-rotate-x, 0deg))
+  rotateY(var(--framer-rotate-y, 0deg))
+  rotateZ(var(--framer-rotate-z, 0deg));
+  
+  /* 부드러운 트랜지션 */
+  transition: opacity var(--framer-duration-normal, 0.3s) var(--framer-ease-default),
+              transform var(--framer-duration-normal, 0.3s) var(--framer-ease-default);
+}
+
+/* Blur 효과가 있는 요소 */
+[data-framer-blur] {
+  filter: blur(var(--framer-blur, 0px));
+  transition: filter var(--framer-duration-normal, 0.3s) var(--framer-ease-default);
+}
+
+/* 하이드레이션 대기 중인 요소 */
+[data-framer-pending] {
+  transition: none !important;
+}
+
+/* 하이드레이션 완료된 요소 */
+[data-framer-hydrated="true"] {
+  transition: opacity var(--framer-duration-slow, 0.6s) var(--framer-ease-default),
+              transform var(--framer-duration-slow, 0.6s) var(--framer-ease-default);
+}
+
+/* ============================================================================
+   스크롤 애니메이션 유틸리티 클래스
+   ============================================================================ */
+
+.framer-scroll-fade {
+  opacity: calc(1 - var(--framer-scroll-progress));
+}
+
+.framer-scroll-slide-up {
+  transform: translateY(calc(var(--framer-scroll-progress) * 100px));
+}
+
+.framer-scroll-scale {
+  transform: scale(calc(1 - var(--framer-scroll-progress) * 0.2));
+}
+
+/* ============================================================================
+   Entrance 애니메이션 (초기 로드)
+   ============================================================================ */
+
+@keyframes framer-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes framer-slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes framer-slide-down {
+  from {
+    opacity: 0;
+    transform: translateY(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes framer-scale-in {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.framer-entrance-fade {
+  animation: framer-fade-in 0.6s var(--framer-ease-default) forwards;
+}
+
+.framer-entrance-slide-up {
+  animation: framer-slide-up 0.6s var(--framer-ease-default) forwards;
+}
+
+.framer-entrance-slide-down {
+  animation: framer-slide-down 0.6s var(--framer-ease-default) forwards;
+}
+
+.framer-entrance-scale {
+  animation: framer-scale-in 0.6s var(--framer-ease-default) forwards;
+}
+
+/* ============================================================================
+   Hover 애니메이션
+   ============================================================================ */
+
+.framer-hover-lift {
+  transition: transform var(--framer-duration-fast, 0.2s) var(--framer-ease-default);
+}
+
+.framer-hover-lift:hover {
+  transform: translateY(-5px);
+}
+
+.framer-hover-scale {
+  transition: transform var(--framer-duration-fast, 0.2s) var(--framer-ease-default);
+}
+
+.framer-hover-scale:hover {
+  transform: scale(1.05);
+}
+
+.framer-hover-glow {
+  transition: box-shadow var(--framer-duration-fast, 0.2s) var(--framer-ease-default);
+}
+
+.framer-hover-glow:hover {
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+}
+
+/* ============================================================================
+   성능 최적화
+   ============================================================================ */
+
+/* GPU 가속 강제 */
+.framer-gpu-accelerated {
+  transform: translateZ(0);
+  backface-visibility: hidden;
+  perspective: 1000px;
+}
+
+/* 레이어 최적화 */
+.framer-layer {
+  isolation: isolate;
+  contain: layout style paint;
+}
+
+/* ============================================================================
+   반응형 조정
+   ============================================================================ */
+
+@media (prefers-reduced-motion: reduce) {
+  /* 사용자가 애니메이션 감소를 선호하는 경우 */
+  [data-framer-animated],
+  [data-framer-blur],
+  .framer-entrance-fade,
+  .framer-entrance-slide-up,
+  .framer-entrance-slide-down,
+  .framer-entrance-scale,
+  .framer-hover-lift,
+  .framer-hover-scale,
+  .framer-hover-glow {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+  }
+}
+
+/* ============================================================================
+   디버깅 유틸리티 (개발 환경에서만 사용)
+   ============================================================================ */
+
+[data-framer-debug] {
+  outline: 2px dashed rgba(255, 0, 0, 0.5);
+  outline-offset: 2px;
+}
+
+[data-framer-debug]::before {
+  content: attr(data-framer-id);
+  position: absolute;
+  top: -20px;
+  left: 0;
+  font-size: 10px;
+  background: rgba(255, 0, 0, 0.8);
+  color: white;
+  padding: 2px 4px;
+  border-radius: 2px;
+  pointer-events: none;
+}

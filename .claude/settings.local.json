@@ -1,0 +1,13 @@
+{
+  "enabledMcpjsonServers": [
+    "playwright",
+    "context7",
+    "chrome-devtools",
+    "desktop-commander",
+    "memory",
+    "filesystem",
+    "github",
+    "nco"
+  ],
+  "enableAllProjectMcpServers": true
+}

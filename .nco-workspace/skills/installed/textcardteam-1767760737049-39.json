@@ -1,0 +1,14 @@
+{
+  "id": "textcardteam-1767760737049-39",
+  "name": "TextCardTeam",
+  "type": "component",
+  "category": "UI Component",
+  "html": "<div class=\"text-card-team\" style=\"touch-action: pan-y;\"><div class=\"name-card-team\" style=\"touch-action: pan-y;\"><div style=\"touch-action: pan-y;\">Jhin Marron</div></div><div class=\"job-card-team\" style=\"touch-action: pan-y;\"><div style=\"touch-action: pan-y;\">3D Artist</div></div></div>",
+  "css": "div.text-card-team { touch-action: pan-y; }\n\ndiv.name-card-team { touch-action: pan-y; }\n\ndiv { touch-action: pan-y; }\n\ndiv.job-card-team { touch-action: pan-y; }",
+  "source": "https://kitpro-audrey.webflow.io",
+  "sourceFile": "index.html",
+  "taskId": "dl-1767760355323-po9gab6",
+  "reusabilityScore": 90,
+  "extractedAt": "2026-01-07T04:38:57.049Z",
+  "version": "1.0.0"
+}

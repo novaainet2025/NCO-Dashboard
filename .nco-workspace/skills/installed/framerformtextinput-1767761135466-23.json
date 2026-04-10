@@ -1,0 +1,14 @@
+{
+  "id": "framerformtextinput-1767761135466-23",
+  "name": "FramerFormTextInput",
+  "type": "utility",
+  "category": "Utility",
+  "html": "<div class=\"framer-form-text-input framer-form-input-wrapper framer-13mpz6w\"><textarea required=\"\" name=\"Name\" placeholder=\"Use case\" class=\"framer-form-input\" style=\"\"></textarea></div>",
+  "css": "",
+  "source": "https://wallettemplate.framer.website",
+  "sourceFile": "support/index.html",
+  "taskId": "dl-1767760822983-sl5gerl",
+  "reusabilityScore": 90,
+  "extractedAt": "2026-01-07T04:45:35.466Z",
+  "version": "1.0.0"
+}

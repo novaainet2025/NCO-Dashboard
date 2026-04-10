@@ -1,0 +1,25 @@
+{
+  "id": "skill-82aed2fc1994-1768313789736",
+  "name": "NavButtonComponent",
+  "type": "skill",
+  "category": "navigation",
+  "tags": [
+    "component",
+    "interactive"
+  ],
+  "html": "<div class=\"nav-button_component\"><div class=\"nav-button_line is-first\" style=\"transform: translate3d(0px, -0.5rem, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d;\"></div><div class=\"nav-button_line is-second\"></div><div class=\"nav-button_line is-third\" style=\"transform: translate3d(0px, 0.5rem, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d;\"></div></div>",
+  "css": ".nav-button_component {\n  animation: none 0s ease 0s 1 normal none running;\n    animation-duration: 0s;\n    animation-timing-function: ease;\n    animation-delay: 0s;\n    animation-iteration-count: 1;\n    animation-direction: normal;\n    animation-play-state: running;\n    transition: all;\n    transition-property: all;\n    transition-duration: 0s;\n    transition-timing-function: ease;\n    transition-delay: 0s;\n    transform-origin: 50% 50%;\n    opacity: 1;\n  grid-row-gap:.5rem;background-color:#8f00ff;flex-direction:column;justify-content:center;align-items:center;width:4rem;height:4rem;padding-left:1rem;padding-right:1rem;display:flex\n  grid-row-gap:.25rem;background-color:var(--bg-color--bg-primary);width:3rem;height:3rem;padding-left:.5rem;padding-right:.5rem;display:block;position:relative\n}\n\n.nav-button_line {\n  animation: none 0s ease 0s 1 normal none running;\n    animation-duration: 0s;\n    animation-timing-function: ease;\n    animation-delay: 0s;\n    animation-iteration-count: 1;\n    animation-direction: normal;\n    animation-play-state: running;\n    transition: all;\n    transition-property: all;\n    transition-duration: 0s;\n    transition-timing-function: ease;\n    transition-delay: 0s;\n    transform-origin: 50% 50%;\n    opacity: 1;\n  animation: none 0s ease 0s 1 normal none running;\n    animation-duration: 0s;\n    animation-timing-function: ease;\n    animation-delay: 0s;\n    animation-iteration-count: 1;\n    animation-direction: normal;\n    animation-play-state: running;\n    transition: all;\n    transition-property: all;\n    transition-duration: 0s;\n    transition-timing-function: ease;\n    transition-delay: 0s;\n    transform-origin: 50% 50%;\n    opacity: 1;\n  animation: none 0s ease 0s 1 normal none running;\n    animation-duration: 0s;\n    animation-timing-function: ease;\n    animation-delay: 0s;\n    animation-iteration-count: 1;\n    animation-direction: normal;\n    animation-play-state: running;\n    transition: all;\n    transition-property: all;\n    transition-duration: 0s;\n    transition-timing-function: ease;\n    transition-delay: 0s;\n    transform-origin: 50% 50%;\n    opacity: 1;\n  background-color:#292d32;border-radius:2px;height:5%\n  background-color:var(--bg-color--bg-white);height:3%;margin:auto;position:absolute;inset:0% 20%\n}\n\ndiv.nav-button_line.is-first { transform: translate3d(0px, -0.5rem, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d; }\n\ndiv.nav-button_line.is-third { transform: translate3d(0px, 0.5rem, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d; }",
+  "reusabilityScore": 95,
+  "sourceUrl": "/mnt/d/NCO-Dashboard/downloads/dl-1767760339146-z1mdbal/index.html",
+  "fingerprint": {
+    "contentHash": "14ef34a7617a49d0",
+    "structureHash": "c2a0e4a863fad661",
+    "combined": "5d32aa25cfb8a41781df40e0"
+  },
+  "metadata": {
+    "extractedAt": "2026-01-13T14:16:29.736Z",
+    "extractorType": "skill",
+    "version": "1.0.0",
+    "registeredAt": "2026-01-13T14:16:33.253Z"
+  }
+}

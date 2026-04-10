@@ -1,0 +1,14 @@
+{
+  "id": "ctasubtitle-1767760736531-335",
+  "name": "CtaSubtitle",
+  "type": "component",
+  "category": "UI Component",
+  "html": "<div class=\"cta-subtitle\" style=\"will-change: opacity; opacity: 0;\"><div class=\"subtitle-component\"><img loading=\"lazy\" src=\"../images/68f7cadfd454c94c5b5251cb_grey-asterisk-icon.svg\" alt=\"Asterisk - Unusually Webflow Template\" class=\"asterisk\"><div class=\"subtitle-block\"><div class=\"subtitle-row\" style=\"transform: translate3d(-29.086%, 0px, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d; will-change: transform;\"><div class=\"subtitle text-color-secondary\">Bring Ideas To Life — </div><div class=\"subtitle text-color-secondary\">Bring Ideas To Life — </div><div class=\"subtitle text-color-secondary\">Bring Ideas To Life — </div></div><div class=\"subtitle-row\" style=\"transform: translate3d(-29.086%, 0px, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d; will-change: transform;\"><div class=\"subtitle text-color-secondary\">Bring Ideas To Life — </div><div class=\"subtitle text-color-secondary\">Bring Ideas To Life — </div><div class=\"subtitle text-color-secondary\">Bring Ideas To Life — </div></div></div></div></div>",
+  "css": "div.cta-subtitle { will-change: opacity; opacity: 0; }\n\ndiv.subtitle-row { transform: translate3d(-29.086%, 0px, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d; will-change: transform; }",
+  "source": "https://unusually.webflow.io",
+  "sourceFile": "projects/index.html",
+  "taskId": "dl-1767760355312-xv1atzk",
+  "reusabilityScore": 85,
+  "extractedAt": "2026-01-07T04:38:56.531Z",
+  "version": "1.0.0"
+}

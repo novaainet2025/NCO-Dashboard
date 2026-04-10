@@ -1,0 +1,14 @@
+{
+  "id": "testimonialv2authormainflex-1767760734775-157",
+  "name": "TestimonialV2AuthorMainFlex",
+  "type": "component",
+  "category": "UI Component",
+  "html": "<div class=\"testimonial-v2-author-main-flex\" aria-hidden=\"true\"><img src=\"../../images/68b61580e93d11e7c9ecf2a5_7KAH5O7uyYUHM4V36uGSsFeB30.png_(3).png\" loading=\"lazy\" alt=\"\" class=\"testimonial-v2-author-img\" aria-hidden=\"true\"><div class=\"testimonial-v2-athor-flex\" aria-hidden=\"true\"><h5 class=\"testimonial-v2-author black\" aria-hidden=\"true\">Liam Parker</h5><div class=\"testimonial-v2-text black\" aria-hidden=\"true\">Marketing Director</div></div></div>",
+  "css": "",
+  "source": "https://vistraa.webflow.io",
+  "sourceFile": "home-pages/home-02/index.html",
+  "taskId": "dl-1767760355238-31uvkwa",
+  "reusabilityScore": 80,
+  "extractedAt": "2026-01-07T04:38:54.775Z",
+  "version": "1.0.0"
+}

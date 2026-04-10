@@ -1,0 +1,26 @@
+{
+  "id": "skill-92bc742904b7-1768313797646",
+  "name": "FaqSingleAccordionWrap",
+  "type": "skill",
+  "category": "navigation",
+  "tags": [
+    "component",
+    "interactive",
+    "modern-layout"
+  ],
+  "html": "<div data-delay=\"500\" data-hover=\"false\" class=\"faq-single-accordion-wrap bg w-dropdown\" style=\"opacity: 1; transform: translate3d(0px, 0px, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d;\"><div class=\"faq-accordion-link w-dropdown-toggle\" id=\"w-dropdown-toggle-7\" aria-controls=\"w-dropdown-list-7\" aria-haspopup=\"menu\" aria-expanded=\"false\" role=\"button\" tabindex=\"0\"><div class=\"faq-accordion-title-wrap\"><div class=\"faq-accordion-title\">6. Do you offer Webflow development only?</div><div class=\"faq-icon-flex\"><img loading=\"lazy\" src=\"../../images/68b33f40868544284acdd5ae_Group_1597884066.png\" alt=\"\" class=\"faq-plus\" style=\"opacity: 1;\"><img loading=\"lazy\" src=\"../../images/68b33f812cc1a875c6a27e07_Group_1597884067.png\" alt=\"\" class=\"faq-minuses\" style=\"opacity: 0;\"></div></div></div><nav class=\"faq-accordion-ans-wrap w-dropdown-list\" id=\"w-dropdown-list-7\" aria-labelledby=\"w-dropdown-toggle-7\" style=\"opacity: 0; width: 100%; height: 0px; display: none;\"><div class=\"faq-accordion-content-wrap\"><p class=\"faq-accordion-ans\">I specialize in web design, UI/UX design, and branding — helping<br>individuals and businesses build strong, professional digital presences.<br>I also offer custom Webflow development for portfolio.</p></div></nav></div>",
+  "css": "div.faq-single-accordion-wrap.bg { opacity: 1; transform: translate3d(0px, 0px, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d; }\n\n.faq-single-accordion-wrap {\n  z-index: 1;\n    background-color: #fff;\n    border-radius: 12px;\n    width: 100%;\n    padding-left: 32px;\n    padding-right: 32px;\n    display: block;\n  padding-left: 20px;\n  padding-left: 15px;\n      padding-right: 15px;\n}\n\n.w-dropdown {\n  text-align: left;\n    z-index: 900;\n    margin-left: auto;\n    margin-right: auto;\n    display: inline-block;\n    position: relative;\n}\n\n.faq-accordion-link {\n  width: 100%;\n    padding: 28px 0 18px;\n    display: block;\n  padding-top: 15px;\n      padding-bottom: 15px;\n  padding-top: 14px;\n      padding-bottom: 14px;\n  padding-top: 10px;\n      padding-bottom: 10px;\n}\n\n.w-dropdown-toggle {\n  vertical-align: top;\n    color: #222;\n    text-align: left;\n    white-space: nowrap;\n    margin-left: auto;\n    margin-right: auto;\n    padding: 20px;\n    text-decoration: none;\n    position: relative;\n  -webkit-user-select: none;\n    user-select: none;\n    cursor: pointer;\n    padding-right: 40px;\n    display: inline-block;\n}\n\n.faq-accordion-title-wrap {\n  grid-column-gap: 20px;\n    justify-content: space-between;\n    align-items: center;\n    display: flex;\n}\n\n.faq-accordion-title {\n  color: #202020;\n    white-space: normal;\n    font-size: 20px;\n    font-weight: 600;\n    line-height: 32px;\n  font-size: 20px;\n      line-height: 30px;\n  font-size: 16px;\n  font-size: 15px;\n      line-height: 24px;\n}\n\n.faq-icon-flex {\n  z-index: 1;\n    flex: none;\n    justify-content: center;\n    align-items: center;\n    display: flex;\n    position: relative;\n  width: 11px;\n}\n\n.faq-minuses {\n  opacity: 0;\n    position: absolute;\n}\n\n.faq-accordion-ans-wrap {\n  background-color: #0000;\n    display: block;\n    position: static;\n    overflow: hidden;\n}\n\n.w-dropdown-list {\n  background: #ddd;\n    min-width: 100%;\n    display: none;\n    position: absolute;\n}\n\n.faq-accordion-content-wrap {\n  max-width: 522px;\n    padding-bottom: 22px;\n    padding-left: 0;\n    padding-right: 0;\n  padding-bottom: 20px;\n      padding-left: 0;\n      padding-right: 20px;\n  padding-bottom: 15px;\n      padding-left: 0;\n      padding-right: 15px;\n}\n\n.faq-accordion-ans {\n  color: #646a69;\n    max-width: 522px;\n    margin-bottom: 0;\n    font-size: 16px;\n    font-weight: 500;\n    line-height: 26px;\n  font-size: 15px;\n  max-width: 100%;\n      font-size: 11px;\n      line-height: 150%;\n  max-width: 100%;\n      font-size: 13px;\n      line-height: 140%;\n}\n\nimg.faq-plus { opacity: 1; }\n\nimg.faq-minuses { opacity: 0; }\n\n#w-dropdown-list-7 { opacity: 0; width: 100%; height: 0px; display: none; }",
+  "reusabilityScore": 94,
+  "sourceUrl": "/mnt/d/NCO-Dashboard/downloads/dl-1767760355238-31uvkwa/inner-pages/about-us/index.html",
+  "fingerprint": {
+    "contentHash": "2f6b26a357d27efe",
+    "structureHash": "1db32ba3e123ad67",
+    "combined": "142e6a1819f66344e16960e6"
+  },
+  "metadata": {
+    "extractedAt": "2026-01-13T14:16:37.646Z",
+    "extractorType": "skill",
+    "version": "1.0.0",
+    "registeredAt": "2026-01-13T14:16:38.039Z"
+  }
+}

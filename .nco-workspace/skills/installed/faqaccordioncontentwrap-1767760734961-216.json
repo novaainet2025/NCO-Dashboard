@@ -1,0 +1,14 @@
+{
+  "id": "faqaccordioncontentwrap-1767760734961-216",
+  "name": "FaqAccordionContentWrap",
+  "type": "component",
+  "category": "UI Component",
+  "html": "<div class=\"faq-accordion-content-wrap\"><p class=\"faq-accordion-ans\">I specialize in web design, UI/UX design, and <br>individuals and businesses build strong, professional digital presences.<br>I also offer custom Webflow development for portfolio.</p></div>",
+  "css": "",
+  "source": "https://vistraa.webflow.io",
+  "sourceFile": "inner-pages/about-us/index.html",
+  "taskId": "dl-1767760355238-31uvkwa",
+  "reusabilityScore": 80,
+  "extractedAt": "2026-01-07T04:38:54.961Z",
+  "version": "1.0.0"
+}

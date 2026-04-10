@@ -1,0 +1,14 @@
+{
+  "id": "wdropdownlist0-1767760734929-205",
+  "name": "WDropdownList0",
+  "type": "component",
+  "category": "UI Component",
+  "html": "<nav class=\"dropdown-column-wrapper pages two w-dropdown-list\" id=\"w-dropdown-list-0\" aria-labelledby=\"w-dropdown-toggle-0\" style=\"display: none; height: 0px; opacity: 0; transform: translate3d(-50%, 10px, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d;\"><div class=\"dropdown-content-wrap two\"><div id=\"w-node-fd908c4c-0912-f4a1-52a7-674ac3a2c74c-bba36a5c\" class=\"dropdown-singel-wrapper\"><div class=\"dropdown-menu-wrapper\"><a href=\"../../home-pages/home-01/index.html\" class=\"dropdown-menu-text-link w-inline-block\" tabindex=\"0\"><div>Home 01</div></a><a href=\"../../home-pages/home-02/index.html\" class=\"dropdown-menu-text-link w-inline-block\" tabindex=\"0\"><div>Home 02</div></a></div></div></div></nav>",
+  "css": "#w-dropdown-list-0 { display: none; height: 0px; opacity: 0; transform: translate3d(-50%, 10px, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d; }",
+  "source": "https://vistraa.webflow.io",
+  "sourceFile": "inner-pages/about-us/index.html",
+  "taskId": "dl-1767760355238-31uvkwa",
+  "reusabilityScore": 90,
+  "extractedAt": "2026-01-07T04:38:54.929Z",
+  "version": "1.0.0"
+}

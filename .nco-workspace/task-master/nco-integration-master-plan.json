@@ -1,0 +1,253 @@
+{
+  "project": "NCO Dashboard 대대적인 통합 작업",
+  "version": "1.1.0",
+  "created": "2026-01-02",
+  "updated": "2026-01-02T19:30:00Z",
+  "status": "in_progress",
+  "ai_consensus": {
+    "discussion_id": "bb6c8c82-1dec-4825-9f72-d053e3127602",
+    "phase2_discussion_id": "9c7fd84f-cd3b-4ed1-9447-cf27c627cafc",
+    "participants": ["gemini-api", "codex", "ollama", "claude-code", "copilot", "aider"],
+    "agreed_priority": [
+      "1. 백엔드/프론트엔드 전체 분석",
+      "2. 코드 정리 및 아키텍처 설계",
+      "3. AI 중앙화 관리",
+      "4. Mock/고아 파일 정리",
+      "5. 자동 학습 시스템",
+      "6. Bolt.diy 통합"
+    ]
+  },
+  "phases": [
+    {
+      "id": "phase-1",
+      "name": "분석 및 정리",
+      "status": "completed",
+      "completed_at": "2026-01-02T18:00:00Z",
+      "tasks": [
+        {
+          "id": "1.1",
+          "name": "NCO 백엔드 분석",
+          "status": "completed",
+          "result": {
+            "api_endpoints": 45,
+            "ai_providers": 8,
+            "lines_of_code": 3880,
+            "issues": ["in-memory data loss", "incomplete consensus mode"]
+          }
+        },
+        {
+          "id": "1.2",
+          "name": "프론트엔드 분석",
+          "status": "completed",
+          "result": {
+            "total_files": 847,
+            "lines_of_code": 345262,
+            "issues": ["4개 중복 AI Provider 정의", "5개 고아 파일", "8개 중복 디렉토리"]
+          }
+        },
+        {
+          "id": "1.3",
+          "name": "Vite 플러그인 분석",
+          "status": "completed",
+          "result": {
+            "total_plugins": 47,
+            "lines_of_code": 56168,
+            "issues": ["3개 미사용 플러그인", "데이터 저장소 혼재"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "phase-2",
+      "name": "AI Provider 중앙화",
+      "status": "completed",
+      "completed_at": "2026-01-02T18:30:00Z",
+      "tasks": [
+        {
+          "id": "2.1",
+          "name": "단일 소스 정의 확립",
+          "status": "completed",
+          "description": "src/types/ai-provider.ts를 단일 소스로 확정",
+          "actions": [
+            "ALL_AI_PROVIDERS 배열 완성",
+            "AI_DISPLAY_NAMES, AI_ICONS 등 메타데이터 통합",
+            "다른 파일의 중복 정의 제거"
+          ]
+        },
+        {
+          "id": "2.2",
+          "name": "constants.ts 정리",
+          "status": "completed",
+          "description": "AI_PROVIDER_IDS 수정 (gemini-api, aider 추가)",
+          "file": "src/lib/constants.ts"
+        },
+        {
+          "id": "2.3",
+          "name": "nco-core.ts 중복 제거",
+          "status": "completed",
+          "description": "AI_PROVIDERS는 ALL_AI_PROVIDERS에서 import, 메타데이터는 constants.ts에서 import",
+          "file": "src/lib/nco-core.ts"
+        },
+        {
+          "id": "2.4",
+          "name": "Context 하드코딩 제거",
+          "status": "pending",
+          "description": "DEFAULT_PROVIDERS를 동적으로 변경 (추후 검토)",
+          "file": "src/context/AIProviderContext.tsx"
+        }
+      ]
+    },
+    {
+      "id": "phase-3",
+      "name": "고아 파일 및 중복 정리",
+      "status": "in_progress",
+      "started_at": "2026-01-02T19:00:00Z",
+      "tasks": [
+        {
+          "id": "3.1",
+          "name": "고아 컴포넌트 제거",
+          "status": "completed",
+          "files_removed": [
+            "src/components/HelloWorld.tsx",
+            "src/pages/FreelancerLandingPage.tsx",
+            "src/pages/BrewBeanLandingPage.tsx",
+            "src/pages/SoccerLandingPage.tsx",
+            "src/pages/ProjectsPage.tsx"
+          ]
+        },
+        {
+          "id": "3.2",
+          "name": "미사용 Vite 플러그인 제거",
+          "status": "completed",
+          "files_removed": [
+            "vite-ai-providers-plugin.ts",
+            "vite-openai-plugin.ts",
+            "vite-gemini-keys-plugin.ts"
+          ]
+        },
+        {
+          "id": "3.3",
+          "name": "중복 디렉토리 통합",
+          "status": "in_progress",
+          "agent_id": "aef5a53",
+          "actions": [
+            "task-master, taskmaster, taskmaster-v2 → task-management로 통합 (진행 중)"
+          ]
+        },
+        {
+          "id": "3.4",
+          "name": "Monitoring 디렉토리 통합",
+          "status": "in_progress",
+          "agent_id": "a7710e1",
+          "actions": [
+            "health, monitor, monitoring, healthcare → monitoring으로 통합 (진행 중)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "phase-4",
+      "name": "데이터 저장소 통합",
+      "status": "in_progress",
+      "started_at": "2026-01-02T19:00:00Z",
+      "tasks": [
+        {
+          "id": "4.1",
+          "name": "SQLite 마이그레이션 스키마 생성",
+          "status": "in_progress",
+          "agent_id": "ab954c3",
+          "migrations": [
+            "004_create_collaboration_tables.sql",
+            "005_migrate_json_to_sqlite.sql",
+            "006_enhance_rate_limit_tracking.sql"
+          ]
+        },
+        {
+          "id": "4.2",
+          "name": "Collaboration JSON → SQLite 마이그레이션",
+          "status": "pending",
+          "from": ".nco-workspace/collaboration/sessions.json",
+          "to": "db/nco.db (CollaborationSession, Participant, Timeline 테이블)"
+        },
+        {
+          "id": "4.3",
+          "name": "Rate Limit 분석 뷰 생성",
+          "status": "pending",
+          "views": [
+            "vw_rate_limit_summary",
+            "vw_recent_rate_limits",
+            "vw_provider_health"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "phase-5",
+      "name": "자동 학습/방지 시스템",
+      "status": "pending",
+      "tasks": [
+        {
+          "id": "5.1",
+          "name": "학습 데이터 수집 시스템",
+          "status": "pending",
+          "description": "작업 결과, 오류, 사용자 피드백 수집"
+        },
+        {
+          "id": "5.2",
+          "name": "패턴 분석 엔진",
+          "status": "pending",
+          "description": "반복되는 오류 패턴 감지"
+        },
+        {
+          "id": "5.3",
+          "name": "자동 규칙 생성",
+          "status": "pending",
+          "description": "감지된 패턴에서 방지 규칙 생성"
+        }
+      ]
+    },
+    {
+      "id": "phase-6",
+      "name": "테스트 및 검증",
+      "status": "pending",
+      "tasks": [
+        {
+          "id": "6.1",
+          "name": "E2E 테스트 실행",
+          "status": "pending",
+          "command": "npm run test"
+        },
+        {
+          "id": "6.2",
+          "name": "빌드 검증",
+          "status": "pending",
+          "command": "npm run build"
+        },
+        {
+          "id": "6.3",
+          "name": "시각적 검증",
+          "status": "pending",
+          "description": "모든 페이지 스크린샷 및 비교"
+        }
+      ]
+    }
+  ],
+  "metrics": {
+    "backend": {
+      "api_endpoints": 45,
+      "ai_providers": 8,
+      "lines_of_code": 3880
+    },
+    "frontend": {
+      "total_files": 847,
+      "lines_of_code": 345262,
+      "components": 289,
+      "libraries": 359
+    },
+    "vite_plugins": {
+      "total": 47,
+      "lines_of_code": 56168,
+      "unused": 3
+    }
+  }
+}

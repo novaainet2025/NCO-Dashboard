@@ -1,0 +1,17 @@
+{
+  "cookies": [
+    {
+      "name": "iconscout_session",
+      "value": "eyJpdiI6ImdtN2xteit6bWdGVkNFRUtHUmdCN2c9PSIsInZhbHVlIjoib3ppQWpSQnVIWm4vaC9mM3pFcjgwaGF1bnBXdXpkbldNWmtJdzZJSGE4TFhJMWhHVW1mNVJLYjkwWUtjM3lZTlpaUFdVa3N2M3pTK1JJVGM3MVJHVzF4cVZFWGMxRjFoczZvUGFTaGZXSXZjQUQ3alRuRG1LVFJwMzF5Y252MUkiLCJtYWMiOiJlYjJlMzJjNDZlYmIyODc2ZGFjMTVkYmEyODFjNjY3NzA2NDM1ZjVkNjE0ZWJhYzIzYjJiMTEyMGFhYjg0MzQzIiwidGFnIjoiIn0%3D",
+      "domain": ".iconscout.com",
+      "path": "/"
+    },
+    {
+      "name": "iconscout_token",
+      "value": "eyJpdiI6IjlvU09paHdaR05VQlRkcnNEYnNOcEE9PSIsInZhbHVlIjoicHBMQ3I5OVo1TVFsVm9SdzMrN3BwN2NGSzMyaVdTKzBSU3FnM0lkRzY0RDk5bFZzRUdnbWYyV2pNWS9LK3U4MCtDRFVMMWZPTFcvTVJxcmZhMlA0bFRLRmE5QjFNVnJyOEgzeDFGTW9nMjlvK1RhbWVtS1R4QkdIdE1rOEQ3WVNZaEluN1FjWVBpOEtJQi9UR0V2VHBBNU1HT3BlMWpRSWZuMlg4SzFETC9Yay9adXlxRFVYTjVSZHdMUXREZFFTR1VOenJBeTZhaVNRNDVTVzF1azkwazBRRmFJLzdRNittRjRVbGtiNzFSbGoxa0pEcVhlRVZvVzN1amVIcDFLNmhqMnUxWGx4MnZhYTdKQ0ovZC9BL09lRm4vaW1vQnV6RE05MFRKV2w4QitDckJhV3BVcFFyNjB5eEpUNlNSdWgiLCJtYWMiOiI2MzRkMzFmODg4M2Y3OTk5ZjY5OTk1MTg3MmQ0NTAxZGJlZWZiNzgwMjhkZDRkZGRhNjNhZTFiN2FjNDFkOTJmIiwidGFnIjoiIn0%3D",
+      "domain": ".iconscout.com",
+      "path": "/"
+    }
+  ],
+  "origins": []
+}

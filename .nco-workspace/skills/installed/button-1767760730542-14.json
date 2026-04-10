@@ -1,0 +1,14 @@
+{
+  "id": "button-1767760730542-14",
+  "name": "Button",
+  "type": "component",
+  "category": "UI Component",
+  "html": "<div class=\"button is_light\"><div class=\"button-text-wrap\"><div data-button=\"is-default\" class=\"button-texts is_default is_white\">About Us</div></div></div>",
+  "css": "",
+  "source": "https://oxbridge-template.webflow.io",
+  "sourceFile": "about-v1/index.html",
+  "taskId": "dl-1767760355011-0kunbb2",
+  "reusabilityScore": 95,
+  "extractedAt": "2026-01-07T04:38:50.542Z",
+  "version": "1.0.0"
+}

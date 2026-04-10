@@ -1,0 +1,14 @@
+{
+  "id": "featuresec-1767760733977-53",
+  "name": "FeatureSec",
+  "type": "section",
+  "category": "Layout",
+  "html": "<div class=\"feature-sec\"><div class=\"feature-txt\">Features</div><ul role=\"list\" class=\"feature-list w-list-unstyled\"><li class=\"list-item-8\"><img src=\"images/67aedee1f65012f386f8ba7a_checked.svg\" loading=\"lazy\" alt=\"\" class=\"image-4\"><div class=\"text-block-28\">Design Updates Every 2 Days</div></li><li class=\"list-item-8\"><img src=\"images/67aedee1f65012f386f8ba7a_checked.svg\" loading=\"lazy\" alt=\"\" class=\"image-4\"><div class=\"text-block-28\">Mid-level Designer</div></li><li class=\"list-item-8\"><img src=\"images/67aedee1f65012f386f8ba7a_checked.svg\" loading=\"lazy\" alt=\"\" class=\"image-4\"><div class=\"text-block-28\">SEO optimization</div></li><li class=\"list-item-8\"><img src=\"images/67aedee1f65012f386f8ba7a_checked.svg\" loading=\"lazy\" alt=\"\" class=\"image-4\"><div class=\"text-block-28\">Monthly analytics</div></li><li class=\"list-item-8\"><img src=\"images/67aedee1f65012f386f8ba7a_checked.svg\" loading=\"lazy\" alt=\"\" class=\"image-4\"><div class=\"text-block-28\">2x Calls Per Month</div></li><li class=\"list-item-8\"><img src=\"images/67aedee1f65012f386f8ba7a_checked.svg\" loading=\"lazy\" alt=\"\" class=\"image-4\"><div class=\"text-block-28\">License free assets</div></li></ul></div>",
+  "css": "",
+  "source": "https://awakeagency.webflow.io",
+  "sourceFile": "index.html",
+  "taskId": "dl-1767760355150-b8l3s2n",
+  "reusabilityScore": 70,
+  "extractedAt": "2026-01-07T04:38:53.977Z",
+  "version": "1.0.0"
+}

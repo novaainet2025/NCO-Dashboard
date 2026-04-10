@@ -1,0 +1,25 @@
+{
+  "id": "skill-aad68d43ed72-1767761740638",
+  "name": "Section",
+  "type": "skill",
+  "category": "card",
+  "tags": [
+    "widget",
+    "interactive"
+  ],
+  "html": "<section class=\"section portfolio-details\"><div class=\"container\"><div class=\"portfolio-details-content\"><div data-w-id=\"85346ec3-e560-cf8a-1177-f3652c0bdadf\" style=\"opacity: 1; transform: translate3d(0px, 0px, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d;\" class=\"portfolio-details-image-wrapper\"><img src=\"../../images/68a8ce127eb5a6e00915f3c7_Work_Thumbnail1.jpg\" loading=\"lazy\" alt=\"Blog Image\" class=\"portfolio-details-image\"></div><div data-w-id=\"4c1a8d86-712e-f0bc-2022-601328981221\" style=\"opacity: 1; transform: translate3d(0px, 0px, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d;\" class=\"portfolio-details-typography\"><div class=\"portfolio-details-rich-text w-richtext\"><h3>About The Project</h3><p>ShopEasy is a modern, intuitive, and feature-rich e-commerce platform designed to provide a seamless online shopping experience for customers and a robust management system for vendors. It aims to simplify the process of setting up and managing an online store, offering a comprehensive suite of tools for product listings, order processing, inventory management, and secure payment handling. For shoppers, ShopEasy delivers a user-friendly interface, personalized recommendations, and a secure checkout process, making online purchases effortless and enjoyable.</p><h3>Projects Challenge</h3><p>This initiative is designed to inspire innovation and foster problem-solving skills through a series of engaging and practical project-based tasks. Participants will tackle real-world scenarios, collaborate, and apply their knowledge to develop creative solutions, pushing the boundaries of their capabilities.</p><figure style=\"max-width:1070pxpx\" class=\"w-richtext-align-fullwidth w-richtext-figure-type-image\"><div><img src=\"../../images/68af70dec5a40cc59af1c741_Portfolio_Rich_Image.jpg\" loading=\"lazy\" alt=\"\"></div></figure><h3>Key Features</h3><p>Our Key Features highlight the most important and impactful aspects of a product, service, or concept. They are the essential elements that define its core functionality, benefits, and what makes it stand out. These features aim to quickly inform and attract users by showcasing the most valuable and differentiating attributes.</p><h6>User Management:</h6><p>Deals with everything related to user accounts, including secure registration, login, password recovery, different access levels for customers and administrators, and personal user profiles with order history.</p><h6>Product Catalog Management:</h6><p>Focuses on how products are added, organized, and presented. This includes tools for creating product listings, handling variations (like sizes or colors), providing rich descriptions and images, and enabling easy search and filtering for customers.</p><h6>Shopping Cart &amp; Checkout:</h6><p>Covers the entire purchasing flow, from customers adding items to their cart to securely completing their payment through integrated gateways.</p><h6>Describes the system's ability to track and manage orders through various stages, providing dashboards for administrators and order history for customers, along with automated notifications. Ensures that stock levels are accurately monitored in real-time, preventing overselling and providing alerts for low stock.</h6></div></div></div></div></section>",
+  "css": ".section {\n  padding-top: var(--section-gap);\n    padding-bottom: var(--section-gap);\n}\n\n.container {\n  width: 100%;\n    max-width: 1320px;\n    margin-left: auto;\n    margin-right: auto;\n    padding-left: 15px;\n    padding-right: 15px;\n  padding-left: 10px;\n      padding-right: 10px;\n}\n\n.portfolio-details-content {\n  width: 100%;\n    max-width: 1070px;\n    margin-left: auto;\n    margin-right: auto;\n}\n\n.portfolio-details-image-wrapper {\n  border-radius: 20px;\n    overflow: hidden;\n  border-radius: 10px;\n}\n\n.portfolio-details-image {\n  width: 100%;\n}\n\ndiv.portfolio-details-image-wrapper { opacity: 1; transform: translate3d(0px, 0px, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d; }\n\ndiv.portfolio-details-typography { opacity: 1; transform: translate3d(0px, 0px, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d; }\n\nfigure.w-richtext-align-fullwidth.w-richtext-figure-type-image { max-width:1070pxpx }",
+  "reusabilityScore": 80,
+  "sourceUrl": "https://ritovex.webflow.io/portfolio/eduplay-learning-portal/index.html",
+  "fingerprint": {
+    "contentHash": "306ed845582fa578",
+    "structureHash": "87f3c1fc3f89d354",
+    "combined": "ec1016a8f7eef046679c4939"
+  },
+  "metadata": {
+    "extractedAt": "2026-01-07T04:55:40.638Z",
+    "extractorType": "skill",
+    "version": "1.0.0",
+    "registeredAt": "2026-01-07T04:55:45.294Z"
+  }
+}

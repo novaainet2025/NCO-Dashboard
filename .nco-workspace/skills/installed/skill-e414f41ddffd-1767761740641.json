@@ -1,0 +1,25 @@
+{
+  "id": "skill-e414f41ddffd-1767761740641",
+  "name": "PortfolioDetailsImageWrapper",
+  "type": "skill",
+  "category": "form",
+  "tags": [
+    "widget",
+    "interactive"
+  ],
+  "html": "<div data-w-id=\"85346ec3-e560-cf8a-1177-f3652c0bdadf\" style=\"opacity: 1; transform: translate3d(0px, 0px, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d;\" class=\"portfolio-details-image-wrapper\"><img src=\"../../images/68b35ad3c1cd99f5b1a47999_Portfolios_Image2.jpg\" loading=\"lazy\" alt=\"Blog Image\" class=\"portfolio-details-image\"></div>",
+  "css": "div.portfolio-details-image-wrapper { opacity: 1; transform: translate3d(0px, 0px, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d; }\n\n.portfolio-details-image-wrapper {\n  border-radius: 20px;\n    overflow: hidden;\n  border-radius: 10px;\n}\n\n.portfolio-details-image {\n  width: 100%;\n}",
+  "reusabilityScore": 72,
+  "sourceUrl": "https://ritovex.webflow.io/portfolio/shopeasy-e-commerce-platform/index.html",
+  "fingerprint": {
+    "contentHash": "b62787c20d3bc64c",
+    "structureHash": "00c25f6e1dd787aa",
+    "combined": "0a50d5881543328a40ee9bb9"
+  },
+  "metadata": {
+    "extractedAt": "2026-01-07T04:55:40.641Z",
+    "extractorType": "skill",
+    "version": "1.0.0",
+    "registeredAt": "2026-01-07T04:55:45.455Z"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "id": "layout--stack-1767790156336-10",
+  "name": "Layout: stack",
+  "type": "layout",
+  "category": "flexbox",
+  "css": "#navbar-bg {\n  display: flex;\n  flex-direction: column;\n  gap: 40px;\n}",
+  "js": "",
+  "tags": [
+    "layout",
+    "pattern",
+    "stack"
+  ],
+  "metadata": {
+    "complexity": 4,
+    "usageCount": 0,
+    "dependencies": []
+  },
+  "variants": [],
+  "sourceSelector": "#navbar-bg",
+  "source": "https://cryptix.framer.website",
+  "sourceFile": "404/index.html",
+  "taskId": "dl-1767760823551-8f3v9nn",
+  "reusabilityScore": 40,
+  "extractedAt": "2026-01-07T12:49:16.336Z",
+  "version": "1.0.0"
+}

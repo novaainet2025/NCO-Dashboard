@@ -1,0 +1,504 @@
+{
+  "id": "web-downloader-debug-2025-12-24",
+  "title": "Web Downloader 종합 디버깅 및 검증",
+  "description": "Web Downloader의 모든 기능에 대한 대규모 종합 디버깅, 테스트, 최적화 프로젝트",
+  "status": "active",
+  "priority": "P0",
+  "type": "comprehensive-debugging",
+  "createdAt": "2025-12-24T00:00:00Z",
+  "updatedAt": "2025-12-24T00:00:00Z",
+  "assignedTo": ["claude-code", "gemini", "codex"],
+  "collaborationMode": "parallel-discussion",
+
+  "scope": {
+    "modules": [
+      "src/pages/WebDownloaderPage.tsx",
+      "src/components/web-downloader/",
+      "src/lib/web-downloader/",
+      "vite-web-downloader-plugin.ts"
+    ],
+    "totalCodeLines": 17400,
+    "totalComponents": 26,
+    "totalLibFiles": 30,
+    "totalApiEndpoints": 50
+  },
+
+  "testDepthLevels": {
+    "level1": {
+      "name": "Basic UI & Navigation",
+      "description": "기본 UI 요소 및 네비게이션 테스트",
+      "tests": [
+        "페이지 로드 확인",
+        "탭 전환 (Downloads/NextJS)",
+        "사이드바 버튼 클릭",
+        "모달 열기/닫기",
+        "URL 입력 폼"
+      ]
+    },
+    "level2": {
+      "name": "Core Download Flow",
+      "description": "핵심 다운로드 플로우 테스트",
+      "tests": [
+        "다운로드 시작/진행/완료",
+        "SSE 실시간 진행률",
+        "작업 취소",
+        "에러 처리",
+        "재다운로드"
+      ]
+    },
+    "level3": {
+      "name": "Asset Processing",
+      "description": "자산 처리 기능 테스트",
+      "tests": [
+        "CSS URL 변환",
+        "이미지 srcset 처리",
+        "폰트 다운로드",
+        "JavaScript 모듈",
+        "링크 변환 (절대→상대)"
+      ]
+    },
+    "level4": {
+      "name": "Advanced Features",
+      "description": "고급 기능 테스트",
+      "tests": [
+        "Framer 애니메이션 보존",
+        "시각적 비교 (0.5%)",
+        "Next.js 마이그레이션",
+        "편집 모드",
+        "Property Panel"
+      ]
+    },
+    "level5": {
+      "name": "Integration & Performance",
+      "description": "통합 및 성능 테스트",
+      "tests": [
+        "전체 파이프라인 (다운로드→마이그레이션→검증)",
+        "병렬 처리 성능",
+        "대용량 사이트 (100MB+)",
+        "메모리 누수",
+        "동시 다운로드"
+      ]
+    }
+  },
+
+  "testCategories": {
+    "download": {
+      "name": "다운로드 기능",
+      "priority": "P0",
+      "tests": [
+        {
+          "id": "DL-001",
+          "name": "기본 다운로드",
+          "steps": ["URL 입력", "옵션 설정", "다운로드 시작", "진행률 확인", "완료 확인"],
+          "expectedResult": "모든 리소스 정상 다운로드"
+        },
+        {
+          "id": "DL-002",
+          "name": "병렬 다운로드",
+          "steps": ["maxConcurrency 설정", "다운로드 시작", "병렬 처리 확인"],
+          "expectedResult": "설정된 동시성으로 병렬 다운로드"
+        },
+        {
+          "id": "DL-003",
+          "name": "재시도 로직",
+          "steps": ["실패하는 리소스 포함", "재시도 확인"],
+          "expectedResult": "지수 백오프로 재시도"
+        }
+      ]
+    },
+    "migration": {
+      "name": "Next.js 마이그레이션",
+      "priority": "P0",
+      "tests": [
+        {
+          "id": "MIG-001",
+          "name": "HTML → JSX 변환",
+          "steps": ["HTML 파일 선택", "마이그레이션 실행", "JSX 결과 확인"],
+          "expectedResult": "유효한 JSX 코드 생성"
+        },
+        {
+          "id": "MIG-002",
+          "name": "CSS → Tailwind 변환",
+          "steps": ["CSS 파일 분석", "Tailwind 클래스 변환"],
+          "expectedResult": "Tailwind 클래스 + custom CSS"
+        },
+        {
+          "id": "MIG-003",
+          "name": "Dev Server 실행",
+          "steps": ["Next.js 프로젝트 선택", "Dev Server 시작", "브라우저 접속"],
+          "expectedResult": "Dev Server 정상 실행"
+        }
+      ]
+    },
+    "assets": {
+      "name": "자산 처리",
+      "priority": "P1",
+      "tests": [
+        {
+          "id": "AST-001",
+          "name": "이미지 처리",
+          "steps": ["이미지 포함 사이트 다운로드", "srcset 확인", "경로 변환 확인"],
+          "expectedResult": "모든 이미지 정상 로드"
+        },
+        {
+          "id": "AST-002",
+          "name": "CSS URL 변환",
+          "steps": ["CSS 다운로드", "url() 패턴 확인", "변환 결과 확인"],
+          "expectedResult": "모든 CSS URL 상대 경로로 변환"
+        },
+        {
+          "id": "AST-003",
+          "name": "폰트 다운로드",
+          "steps": ["@font-face 추출", "폰트 파일 다운로드", "유효성 검증"],
+          "expectedResult": "모든 폰트 정상 로드"
+        }
+      ]
+    },
+    "animation": {
+      "name": "애니메이션 보존",
+      "priority": "P1",
+      "tests": [
+        {
+          "id": "ANI-001",
+          "name": "Framer Motion 감지",
+          "steps": ["Framer 사이트 분석", "런타임 감지"],
+          "expectedResult": "Framer Motion 정상 감지"
+        },
+        {
+          "id": "ANI-002",
+          "name": "CSS 애니메이션 보존",
+          "steps": ["@keyframes 추출", "animation 속성 확인"],
+          "expectedResult": "모든 애니메이션 정상 작동"
+        },
+        {
+          "id": "ANI-003",
+          "name": "스크롤 애니메이션",
+          "steps": ["스크롤 이벤트 트리거", "요소 표시 확인"],
+          "expectedResult": "스크롤 시 애니메이션 작동"
+        }
+      ]
+    },
+    "comparison": {
+      "name": "원본 비교",
+      "priority": "P1",
+      "tests": [
+        {
+          "id": "CMP-001",
+          "name": "시각적 비교",
+          "steps": ["원본 스크린샷", "다운로드 스크린샷", "픽셀 비교"],
+          "expectedResult": "차이 < 0.5%"
+        },
+        {
+          "id": "CMP-002",
+          "name": "DOM 구조 비교",
+          "steps": ["원본 DOM 추출", "다운로드 DOM 비교"],
+          "expectedResult": "구조적 동일성"
+        }
+      ]
+    },
+    "links": {
+      "name": "링크 처리",
+      "priority": "P1",
+      "tests": [
+        {
+          "id": "LNK-001",
+          "name": "깨진 링크 스캔",
+          "steps": ["다운로드 완료 후", "링크 스캔 실행", "결과 확인"],
+          "expectedResult": "깨진 링크 목록 표시"
+        },
+        {
+          "id": "LNK-002",
+          "name": "링크 자동 수정",
+          "steps": ["깨진 링크 선택", "자동 수정 실행"],
+          "expectedResult": "링크 정상 수정"
+        },
+        {
+          "id": "LNK-003",
+          "name": "서버사이드 URL 변환",
+          "steps": [".php, .asp URL 감지", "HTML로 변환"],
+          "expectedResult": "서버사이드 URL 정상 변환"
+        }
+      ]
+    },
+    "editing": {
+      "name": "편집 기능",
+      "priority": "P2",
+      "tests": [
+        {
+          "id": "EDT-001",
+          "name": "요소 선택",
+          "steps": ["편집 모드 진입", "요소 클릭", "선택 확인"],
+          "expectedResult": "요소 정상 선택"
+        },
+        {
+          "id": "EDT-002",
+          "name": "텍스트 편집",
+          "steps": ["요소 선택", "텍스트 수정", "저장"],
+          "expectedResult": "텍스트 변경 반영"
+        },
+        {
+          "id": "EDT-003",
+          "name": "스타일 편집",
+          "steps": ["Property Panel 열기", "스타일 변경", "미리보기"],
+          "expectedResult": "스타일 변경 실시간 반영"
+        },
+        {
+          "id": "EDT-004",
+          "name": "전체 페이지 적용",
+          "steps": ["수정 사항 선택", "모든 페이지에 적용"],
+          "expectedResult": "모든 페이지에 수정 반영"
+        }
+      ]
+    },
+    "sidebar": {
+      "name": "사이드바 버튼",
+      "priority": "P2",
+      "tests": [
+        {
+          "id": "SDB-001",
+          "name": "파일 목록",
+          "steps": ["파일 아이콘 클릭", "목록 확인"],
+          "expectedResult": "다운로드된 파일 목록 표시"
+        },
+        {
+          "id": "SDB-002",
+          "name": "스크린샷",
+          "steps": ["스크린샷 아이콘 클릭", "비교 이미지 확인"],
+          "expectedResult": "스크린샷 정상 표시"
+        },
+        {
+          "id": "SDB-003",
+          "name": "링크 검증",
+          "steps": ["링크 아이콘 클릭", "검증 실행"],
+          "expectedResult": "링크 검증 결과 표시"
+        },
+        {
+          "id": "SDB-004",
+          "name": "재다운로드",
+          "steps": ["재다운로드 버튼 클릭", "진행 확인"],
+          "expectedResult": "누락 리소스 재다운로드"
+        },
+        {
+          "id": "SDB-005",
+          "name": "Next.js 마이그레이션",
+          "steps": ["마이그레이션 버튼 클릭", "프로젝트 생성"],
+          "expectedResult": "Next.js 프로젝트 생성"
+        }
+      ]
+    },
+    "localServer": {
+      "name": "로컬 서버",
+      "priority": "P2",
+      "tests": [
+        {
+          "id": "SRV-001",
+          "name": "HTTP 서버 시작",
+          "steps": ["미리보기 버튼 클릭", "서버 시작 확인"],
+          "expectedResult": "로컬 서버 정상 시작"
+        },
+        {
+          "id": "SRV-002",
+          "name": "페이지 렌더링",
+          "steps": ["브라우저에서 접속", "페이지 확인"],
+          "expectedResult": "페이지 정상 렌더링"
+        },
+        {
+          "id": "SRV-003",
+          "name": "서버 종료",
+          "steps": ["서버 종료 버튼", "상태 확인"],
+          "expectedResult": "서버 정상 종료"
+        }
+      ]
+    }
+  },
+
+  "aiCollaborationPlan": {
+    "phase1": {
+      "name": "병렬 탐색 및 분석",
+      "mode": "/nco-parallel",
+      "tasks": [
+        {"ai": "claude-code", "task": "UI 컴포넌트 테스트 (PreviewEditor, PropertyPanel)"},
+        {"ai": "gemini", "task": "다운로드 로직 테스트 (downloader.ts, orchestrator)"},
+        {"ai": "codex", "task": "마이그레이션 로직 테스트 (migration-engine.ts)"}
+      ]
+    },
+    "phase2": {
+      "name": "토론 및 이슈 분석",
+      "mode": "/nco-discussion",
+      "topic": "발견된 버그 및 최적화 포인트 토론",
+      "rounds": 3
+    },
+    "phase3": {
+      "name": "합의 도출",
+      "mode": "/nco-consensus",
+      "topic": "수정 우선순위 및 해결 방안 합의",
+      "threshold": 75
+    },
+    "phase4": {
+      "name": "병렬 수정",
+      "mode": "/nco-parallel",
+      "tasks": [
+        {"ai": "claude-code", "task": "P0 버그 수정"},
+        {"ai": "gemini", "task": "P1 버그 수정"},
+        {"ai": "codex", "task": "성능 최적화"}
+      ]
+    }
+  },
+
+  "subagentUsage": {
+    "explore": {
+      "purpose": "코드베이스 탐색",
+      "useCases": [
+        "관련 파일 찾기",
+        "의존성 분석",
+        "사용처 확인"
+      ]
+    },
+    "plan": {
+      "purpose": "구현 계획 수립",
+      "useCases": [
+        "버그 수정 계획",
+        "리팩토링 계획",
+        "기능 추가 계획"
+      ]
+    },
+    "generalPurpose": {
+      "purpose": "복잡한 작업 처리",
+      "useCases": [
+        "다중 파일 수정",
+        "통합 테스트",
+        "대규모 리팩토링"
+      ]
+    }
+  },
+
+  "testSamples": {
+    "nextjs": {
+      "name": "oxbridge-template-webflow-io-nextjs",
+      "size": "538MB",
+      "status": "완전한 Next.js 프로젝트",
+      "useFor": ["Next.js 마이그레이션 테스트", "Dev Server 테스트"]
+    },
+    "staticSite": {
+      "name": "dl-1766455206142-etd49d5",
+      "size": "28MB",
+      "status": "분석 완료된 정적 사이트",
+      "useFor": ["링크 변환 테스트", "CSS 처리 테스트"]
+    },
+    "framer": {
+      "name": "cryptix-framer",
+      "size": "472KB",
+      "status": "Framer 빌드 사이트",
+      "useFor": ["Framer 감지 테스트", "애니메이션 테스트"]
+    },
+    "multiPage": {
+      "name": "dl-1766556882183-qqsuuh5",
+      "size": "163MB",
+      "status": "다중 페이지 사이트",
+      "useFor": ["대규모 테스트", "전체 페이지 적용 테스트"]
+    }
+  },
+
+  "verificationChecklist": {
+    "download": [
+      "[ ] URL 입력 및 다운로드 시작",
+      "[ ] SSE 실시간 진행률 표시",
+      "[ ] 다운로드 완료 및 파일 생성",
+      "[ ] 에러 발생 시 재시도",
+      "[ ] 작업 취소 기능"
+    ],
+    "migration": [
+      "[ ] HTML → JSX 변환 정확성",
+      "[ ] CSS → Tailwind 변환",
+      "[ ] 애니메이션 → Framer Motion",
+      "[ ] TypeScript 타입 검증",
+      "[ ] Dev Server 실행"
+    ],
+    "assets": [
+      "[ ] 모든 이미지 로드",
+      "[ ] 모든 CSS 적용",
+      "[ ] 모든 폰트 렌더링",
+      "[ ] 모든 JS 실행"
+    ],
+    "animation": [
+      "[ ] CSS 애니메이션 작동",
+      "[ ] Framer Motion 작동",
+      "[ ] 스크롤 애니메이션",
+      "[ ] 호버 효과"
+    ],
+    "comparison": [
+      "[ ] 시각적 차이 < 0.5%",
+      "[ ] DOM 구조 동일",
+      "[ ] 반응형 동작 동일"
+    ],
+    "links": [
+      "[ ] 모든 내부 링크 작동",
+      "[ ] 깨진 링크 감지",
+      "[ ] 자동 수정 기능"
+    ],
+    "editing": [
+      "[ ] 요소 선택 기능",
+      "[ ] 텍스트 편집",
+      "[ ] 스타일 편집",
+      "[ ] Undo/Redo",
+      "[ ] 전체 페이지 적용"
+    ],
+    "sidebar": [
+      "[ ] 파일 목록 버튼",
+      "[ ] 스크린샷 버튼",
+      "[ ] 링크 검증 버튼",
+      "[ ] 재다운로드 버튼",
+      "[ ] Next.js 마이그레이션 버튼"
+    ],
+    "localServer": [
+      "[ ] 서버 시작",
+      "[ ] 페이지 렌더링",
+      "[ ] 서버 종료"
+    ]
+  },
+
+  "issueTracking": {
+    "logFile": ".nco-workspace/issue-log.json",
+    "categories": ["bug", "performance", "ui", "integration"],
+    "severities": ["P0", "P1", "P2", "P3"]
+  },
+
+  "milestones": [
+    {
+      "id": "M1",
+      "name": "기본 기능 검증",
+      "tests": ["DL-001", "DL-002", "SDB-001", "SDB-002"],
+      "status": "pending"
+    },
+    {
+      "id": "M2",
+      "name": "자산 처리 검증",
+      "tests": ["AST-001", "AST-002", "AST-003"],
+      "status": "pending"
+    },
+    {
+      "id": "M3",
+      "name": "마이그레이션 검증",
+      "tests": ["MIG-001", "MIG-002", "MIG-003"],
+      "status": "pending"
+    },
+    {
+      "id": "M4",
+      "name": "애니메이션 검증",
+      "tests": ["ANI-001", "ANI-002", "ANI-003"],
+      "status": "pending"
+    },
+    {
+      "id": "M5",
+      "name": "편집 기능 검증",
+      "tests": ["EDT-001", "EDT-002", "EDT-003", "EDT-004"],
+      "status": "pending"
+    },
+    {
+      "id": "M6",
+      "name": "통합 테스트",
+      "tests": ["전체 파이프라인", "성능 테스트"],
+      "status": "pending"
+    }
+  ]
+}

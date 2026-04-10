@@ -1,0 +1,24 @@
+{
+  "id": "skill-dbd1fe7e9dde-1768313795991",
+  "name": "FooterSocialIcon",
+  "type": "skill",
+  "category": "footer",
+  "tags": [
+    "utility"
+  ],
+  "html": "<a href=\"https://www.linkedin.com/company/wrappixel\" class=\"footer-social-icon w-inline-block\"><img src=\"../images/67b02256c742c6b7cb28f718_si-linkedin.svg\" loading=\"lazy\" alt=\"\"></a>",
+  "css": ".footer-social-icon {\n  animation: none 0s ease 0s 1 normal none running;\n    animation-duration: 0s;\n    animation-timing-function: ease;\n    animation-delay: 0s;\n    animation-iteration-count: 1;\n    animation-direction: normal;\n    animation-play-state: running;\n    transition: all;\n    transition-property: all;\n    transition-duration: 0s;\n    transition-timing-function: ease;\n    transition-delay: 0s;\n    transform-origin: 10px 10.6484px;\n    opacity: 1;\n  animation: none 0s ease 0s 1 normal none running;\n    animation-duration: 0s;\n    animation-timing-function: ease;\n    animation-delay: 0s;\n    animation-iteration-count: 1;\n    animation-direction: normal;\n    animation-play-state: running;\n    transition: all;\n    transition-property: all;\n    transition-duration: 0s;\n    transition-timing-function: ease;\n    transition-delay: 0s;\n    transform-origin: 10px 10.6484px;\n    opacity: 1;\n  animation: none 0s ease 0s 1 normal none running;\n    animation-duration: 0s;\n    animation-timing-function: ease;\n    animation-delay: 0s;\n    animation-iteration-count: 1;\n    animation-direction: normal;\n    animation-play-state: running;\n    transition: all;\n    transition-property: all;\n    transition-duration: 0s;\n    transition-timing-function: ease;\n    transition-delay: 0s;\n    transform-origin: 10px 10.6484px;\n    opacity: 1;\n  animation: none 0s ease 0s 1 normal none running;\n    animation-duration: 0s;\n    animation-timing-function: ease;\n    animation-delay: 0s;\n    animation-iteration-count: 1;\n    animation-direction: normal;\n    animation-play-state: running;\n    transition: all;\n    transition-property: all;\n    transition-duration: 0s;\n    transition-timing-function: ease;\n    transition-delay: 0s;\n    transform-origin: 10px 10.6484px;\n    opacity: 1;\n}\n\n.w-inline-block {\n  max-width: 100%;\n    display: inline-block;\n}",
+  "reusabilityScore": 70,
+  "sourceUrl": "/mnt/d/NCO-Dashboard/downloads/dl-1767760355150-b8l3s2n/404/index.html",
+  "fingerprint": {
+    "contentHash": "69d614469812c2ae",
+    "structureHash": "77dcef9deb7acfee",
+    "combined": "ad51da7c7bdd2e0a3084e0fe"
+  },
+  "metadata": {
+    "extractedAt": "2026-01-13T14:16:35.991Z",
+    "extractorType": "skill",
+    "version": "1.0.0",
+    "registeredAt": "2026-01-13T14:16:36.229Z"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "id": "skill-b2c9f5198884-1767760973043",
+  "name": "FramerFormTextInput",
+  "type": "skill",
+  "category": "form",
+  "tags": [
+    "utility",
+    "interactive"
+  ],
+  "html": "<div class=\"framer-form-text-input framer-form-input-wrapper framer-1udkgfu\" style=\"--framer-input-background: var(--token-486820f3-7df6-4019-880b-5c0b07aaaa81, rgb(244, 246, 250)); --framer-input-border-bottom-width: 1px; --framer-input-border-color: rgb(225, 231, 242); --framer-input-border-left-width: 1px; --framer-input-border-radius-bottom-left: 99px; --framer-input-border-radius-bottom-right: 99px; --framer-input-border-radius-top-left: 99px; --framer-input-border-radius-top-right: 99px; --framer-input-border-right-width: 1px; --framer-input-border-style: solid; --framer-input-border-top-width: 1px; --framer-input-font-color: var(--token-0ae15d7c-190e-4e2e-8ed9-9540e81e5012, rgb(17, 17, 17)); --framer-input-icon-color: rgb(153, 153, 153); --framer-input-placeholder-color: var(--token-89a0aaee-7ebe-4724-a6cb-bd61586ba0f2, rgb(170, 170, 170)); opacity: 1;\"><input type=\"text\" required=\"\" name=\"Name\" placeholder=\"Full Name *\" class=\"framer-form-input framer-form-input-empty\" value=\"\" style=\"\"></div>",
+  "css": "div.framer-form-text-input.framer-form-input-wrapper { --framer-input-background: var(--token-486820f3-7df6-4019-880b-5c0b07aaaa81, rgb(244, 246, 250)); --framer-input-border-bottom-width: 1px; --framer-input-border-color: rgb(225, 231, 242); --framer-input-border-left-width: 1px; --framer-input-border-radius-bottom-left: 99px; --framer-input-border-radius-bottom-right: 99px; --framer-input-border-radius-top-left: 99px; --framer-input-border-radius-top-right: 99px; --framer-input-border-right-width: 1px; --framer-input-border-style: solid; --framer-input-border-top-width: 1px; --framer-input-font-color: var(--token-0ae15d7c-190e-4e2e-8ed9-9540e81e5012, rgb(17, 17, 17)); --framer-input-icon-color: rgb(153, 153, 153); --framer-input-placeholder-color: var(--token-89a0aaee-7ebe-4724-a6cb-bd61586ba0f2, rgb(170, 170, 170)); opacity: 1; }",
+  "reusabilityScore": 90,
+  "sourceUrl": "https://fitflow-template.framer.website/registration/index.html",
+  "fingerprint": {
+    "contentHash": "b11e0cd257a684ed",
+    "structureHash": "71408e99baf0c437",
+    "combined": "e0c69f0f0dba1ab4e9a6139c"
+  },
+  "metadata": {
+    "extractedAt": "2026-01-07T04:42:53.043Z",
+    "extractorType": "skill",
+    "version": "1.0.0",
+    "registeredAt": "2026-01-07T04:42:53.090Z"
+  },
+  "aiAnalysis": []
+}

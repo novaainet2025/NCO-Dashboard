@@ -1,0 +1,24 @@
+{
+  "id": "skill-ee778e188eee-1767761740664",
+  "name": "InstructionsCardTypography",
+  "type": "skill",
+  "category": "navigation",
+  "tags": [
+    "component"
+  ],
+  "html": "<div class=\"instructions-card-typography\"><p class=\"instructions-card-text\">To adjust the font family, navigate to the Variables panel, then choose the font family you wish to modify.</p><p class=\"instructions-card-text\">If you want to change fonts, you can always go to Site Settings &gt; &nbsp;Fonts. There, you will be able to upload custom fonts, use Google Fonts, or even connect your Adobe Fonts account.</p><p class=\"instructions-card-text\">Once you've uploaded a font from Site Settings, navigate to the Variables panel, then choose the font family you uploaded.</p></div>",
+  "css": ".instructions-card-typography {\n  grid-row-gap: 22px;\n    flex-flow: column;\n    display: flex;\n  grid-row-gap: 16px;\n}\n\n.instructions-card-text {\n  color: var(--_colors-plates---gray);\n}",
+  "reusabilityScore": 90,
+  "sourceUrl": "https://ritovex.webflow.io/utility-pages/instructions/index.html",
+  "fingerprint": {
+    "contentHash": "18652e5eaf64795b",
+    "structureHash": "a05d87c002d37cb5",
+    "combined": "10a85a6f135fc326e25c33c9"
+  },
+  "metadata": {
+    "extractedAt": "2026-01-07T04:55:40.664Z",
+    "extractorType": "skill",
+    "version": "1.0.0",
+    "registeredAt": "2026-01-07T04:55:45.041Z"
+  }
+}

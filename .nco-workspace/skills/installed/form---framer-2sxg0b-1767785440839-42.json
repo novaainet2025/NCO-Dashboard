@@ -1,0 +1,27 @@
+{
+  "id": "form---framer-2sxg0b-1767785440839-42",
+  "name": "Form: .framer-2sxg0b",
+  "type": "component",
+  "category": "form",
+  "html": "<form class=\"framer-2sxg0b\" data-framer-appear-id=\"2sxg0b\" style=\"opacity: 1; transform: none; will-change: transform;\"><div class=\"framer-rh68si\" data-framer-name=\"Inputs + Button\"><div class=\"framer-ap1fya\" data-framer-name=\"Input\"><div class=\"framer-form-text-input framer-form-input-wrapper framer-1w2nc11\"><input type=\"text\" required=\"\" name=\"Name\" placeholder=\"Name *\" class=\"framer-form-input framer-form-input-empty\" value=\"\" style=\"\"></div><div class=\"framer-form-text-input framer-form-input-wrapper framer-wffmii\"><input type=\"email\" required=\"\" name=\"Email\" placeholder=\"Email *\" class=\"framer-form-input framer-form-input-empty\" value=\"\" style=\"\"></div></div><div class=\"framer-h8gjl8\" data-framer-name=\"Services\"><div class=\"framer-9phv1d\" data-framer-name=\"Label\" data-framer-component-type=\"RichTextContainer\" style=\"transform:none\"><p class=\"framer-text framer-styles-preset-16xzgux\" data-styles-preset=\"Iadu_5OYJ\">What services are you interested in?</p></div><div class=\"framer-adimid\" data-framer-name=\"Radio Group\"><label class=\"framer-2szqbd\" data-border=\"true\"><input class=\"framer-form-boolean-input framer-qye8o5\" type=\"radio\" name=\"Services\" checked=\"\" value=\"Content Creation\" style=\"\"><div class=\"framer-asjq5l\" data-framer-component-type=\"RichTextContainer\" style=\"transform:none\"><p class=\"framer-text framer-styles-preset-174its8\" data-styles-preset=\"Gcz6w3w9Y\">Content Creation</p></div></label><label class=\"framer-f27bjc\" data-border=\"true\"><input class=\"framer-form-boolean-input framer-183tmhj\" type=\"radio\" name=\"Services\" value=\"Social Management\" style=\"\"><div class=\"framer-blqr18\" data-framer-component-type=\"RichTextContainer\" style=\"transform:none\"><p class=\"framer-text framer-styles-preset-174its8\" data-styles-preset=\"Gcz6w3w9Y\">Social Management</p></div></label><label class=\"framer-1fr5snb\" data-border=\"true\"><input class=\"framer-form-boolean-input framer-1bj770r\" type=\"radio\" name=\"Services\" value=\"Paid Media\" style=\"\"><div class=\"framer-kp69in\" d",
+  "css": "",
+  "js": "",
+  "tags": [
+    "form",
+    "input",
+    "interactive"
+  ],
+  "metadata": {
+    "complexity": 5,
+    "usageCount": 0,
+    "dependencies": []
+  },
+  "variants": [],
+  "sourceSelector": ".framer-2sxg0b",
+  "source": "https://viral-sma.framer.website",
+  "sourceFile": "book-a-call/index.html",
+  "taskId": "dl-1767760824163-97x43xz",
+  "reusabilityScore": 50,
+  "extractedAt": "2026-01-07T11:30:40.839Z",
+  "version": "1.0.0"
+}

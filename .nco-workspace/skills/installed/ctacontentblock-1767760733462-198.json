@@ -1,0 +1,14 @@
+{
+  "id": "ctacontentblock-1767760733462-198",
+  "name": "CtaContentBlock",
+  "type": "component",
+  "category": "UI Component",
+  "html": "<div data-w-id=\"ab1ab9cc-0ab2-7483-5fcc-83eb7e777ed3\" class=\"cta-content-block\" style=\"opacity: 1; filter: blur(0px); transform: translate3d(0px, 0px, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d;\"><div class=\"cta-content-wrap\"><div class=\"cta-section-top\"><div class=\"cta-subheading-block\"><div class=\"cta-subheading\"><div class=\"cta-sub-heading-text\">Taste Our Tradition</div></div></div><h2 class=\"cta-heading\">Unlock Your Look.<br>Own the VRTX Ultra</h2></div><p class=\"cta-info\">Our commitment: from time-honoured recipes to the warmth of your table, we bake every item with unwavering comfort and care.</p><a aria-label=\"Order Link\" href=\"https://webflow.com/\" target=\"_blank\" class=\"cta-button w-button\">Buy Now</a></div><img src=\"../../images/6907371e5b508b4ffc94f36f_CTA_Image_(1).webp\" loading=\"lazy\" sizes=\"(max-width: 589px) 100vw, 589px\" srcset=\"../../images/6907371e5b508b4ffc94f36f_CTA_Image_(1)-p-500.webp 500w, ../../images/6907371e5b508b4ffc94f36f_CTA_Image_(1).webp 589w\" alt=\"\" class=\"image\"></div>",
+  "css": "div.cta-content-block { opacity: 1; filter: blur(0px); transform: translate3d(0px, 0px, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d; }",
+  "source": "https://vrtxs.webflow.io",
+  "sourceFile": "utility-pages/changelog/index.html",
+  "taskId": "dl-1767760355079-nl3wmx9",
+  "reusabilityScore": 92,
+  "extractedAt": "2026-01-07T04:38:53.462Z",
+  "version": "1.0.0"
+}

@@ -1,0 +1,25 @@
+{
+  "id": "skill-8e84db578b9e-1767761241383",
+  "name": "FramerFormTextInput",
+  "type": "skill",
+  "category": "form",
+  "tags": [
+    "utility",
+    "interactive"
+  ],
+  "html": "<div class=\"framer-form-text-input framer-form-input-wrapper framer-sbkgxz\"><input type=\"tel\" required=\"\" name=\"Phone number\" placeholder=\"+1 234 5678\" class=\"framer-form-input framer-form-input-empty\" value=\"\" style=\"\"></div>",
+  "css": "",
+  "reusabilityScore": 90,
+  "sourceUrl": "https://fizens.framer.ai/contact/index.html",
+  "fingerprint": {
+    "contentHash": "447efa4a56496064",
+    "structureHash": "71408e99baf0c437",
+    "combined": "8bff74a226cd7b6f5303f948"
+  },
+  "metadata": {
+    "extractedAt": "2026-01-07T04:47:21.383Z",
+    "extractorType": "skill",
+    "version": "1.0.0",
+    "registeredAt": "2026-01-07T04:47:22.343Z"
+  }
+}

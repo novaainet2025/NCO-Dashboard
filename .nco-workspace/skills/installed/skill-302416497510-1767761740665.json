@@ -1,0 +1,24 @@
+{
+  "id": "skill-302416497510-1767761740665",
+  "name": "LicensesImageCardSingle",
+  "type": "skill",
+  "category": "card",
+  "tags": [
+    "component"
+  ],
+  "html": "<div class=\"licenses-image-card-single\"><h4 class=\"licenses-image-card-title\">Freepik</h4><div class=\"licenses-image-card-text\">Source: <a href=\"https://www.freepik.com/\" target=\"_blank\" class=\"licenses-image-card-text-link\">https://www.freepik.com/</a></div></div>",
+  "css": ".licenses-image-card-title {\n  color: var(--_colors-plates---gray);\n    margin-bottom: 10px;\n  margin-bottom: 5px;\n}\n\n.licenses-image-card-text {\n  color: var(--_colors-plates---gray);\n    font-size: var(--_typography---paragraphs--md-body);\n}\n\n.licenses-image-card-text-link {\n  color: var(--_colors-plates---gray);\n    text-decoration: none;\n}",
+  "reusabilityScore": 90,
+  "sourceUrl": "https://ritovex.webflow.io/utility-pages/license/index.html",
+  "fingerprint": {
+    "contentHash": "e86f3021224d8319",
+    "structureHash": "06c957abc5e92da7",
+    "combined": "af73a9ab292bd4a4bd8d7d35"
+  },
+  "metadata": {
+    "extractedAt": "2026-01-07T04:55:40.665Z",
+    "extractorType": "skill",
+    "version": "1.0.0",
+    "registeredAt": "2026-01-07T04:55:45.086Z"
+  }
+}

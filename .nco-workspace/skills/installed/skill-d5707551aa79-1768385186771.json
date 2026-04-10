@@ -1,0 +1,24 @@
+{
+  "id": "skill-d5707551aa79-1768385186771",
+  "name": "SgButtonWrap",
+  "type": "skill",
+  "category": "button",
+  "tags": [
+    "component"
+  ],
+  "html": "<div class=\"sg-button-wrap\"><a href=\"#\" class=\"cta-button w-button\">Button</a></div>",
+  "css": ".sg-button-wrap {\n  grid-column-gap:40px;grid-row-gap:40px\n  grid-column-gap:30px;grid-row-gap:30px\n  grid-column-gap:24px;grid-row-gap:24px;flex-flow:wrap\n  grid-column-gap:40px;grid-row-gap:40px\n  grid-column-gap:30px;grid-row-gap:30px\n  grid-column-gap:24px;grid-row-gap:24px;flex-flow:wrap\n  grid-column-gap:40px;grid-row-gap:40px\n  grid-column-gap:30px;grid-row-gap:30px\n  grid-column-gap:24px;grid-row-gap:24px;flex-flow:wrap\n  grid-column-gap:40px;grid-row-gap:40px\n  grid-column-gap:30px;grid-row-gap:30px\n  grid-column-gap:24px;grid-row-gap:24px;flex-flow:wrap\n  grid-column-gap:60px;grid-row-gap:60px;justify-content:flex-start;align-items:center;display:flex\n  grid-column-gap:40px;grid-row-gap:40px\n  grid-column-gap:30px;grid-row-gap:30px\n  grid-column-gap:24px;grid-row-gap:24px;flex-flow:wrap\n  grid-column-gap:40px;grid-row-gap:40px\n  grid-column-gap:30px;grid-row-gap:30px\n  grid-column-gap:24px;grid-row-gap:24px;flex-flow:wrap\n  grid-column-gap:40px;grid-row-gap:40px\n  grid-column-gap:30px;grid-row-gap:30px\n  grid-column-gap:24px;grid-row-gap:24px;flex-flow:wrap\n}\n\n.cta-button {\n  background-color:var(--_colors---colors--background--bg-brand);font-size:var(--_typography---font-size--paragraphs--text-lg);font-weight:var(--_typography---letter-spacing--headings--font-weight--semi-bold);border-radius:24px;padding:12px 36px\n  background-color:var(--_colors---colors--background--bg-brand);font-size:var(--_typography---font-size--paragraphs--text-lg);font-weight:var(--_typography---letter-spacing--headings--font-weight--semi-bold);border-radius:24px;padding:12px 36px\n  background-color:var(--_colors---colors--background--bg-brand);font-size:var(--_typography---font-size--paragraphs--text-lg);font-weight:var(--_typography---letter-spacing--headings--font-weight--semi-bold);border-radius:24px;padding:12px 36px\n  background-color:var(--_colors---colors--background--bg-brand);font-size:var(--_typography---font-size--paragraphs--text-lg);font-weight:var(--_typography---letter-spacing--headings--font-weight--semi-bold);border-radius:24px;padding:12px 36px\n  background-color:var(--_colors---colors--background--bg-brand);font-size:var(--_typography---font-size--paragraphs--text-lg);font-weight:var(--_typography---letter-spacing--headings--font-weight--semi-bold);border-radius:24px;padding:12px 36px\n}\n\n.w-button {\n  color:#fff;line-height:inherit;cursor:pointer;background-color:#3898ec;border:0;border-radius:0;padding:9px 15px;text-decoration:none;display:inline-block\n}",
+  "reusabilityScore": 70,
+  "sourceUrl": "/mnt/d/NCO-Dashboard/downloads/dl-1767760355079-nl3wmx9/utility-pages/style-guide/index.html",
+  "fingerprint": {
+    "contentHash": "0c0621f63ef8cee0",
+    "structureHash": "66e6fdec8ddfc46d",
+    "combined": "1f92daf0a7c8872b7f764d26"
+  },
+  "metadata": {
+    "extractedAt": "2026-01-14T10:06:26.771Z",
+    "extractorType": "skill",
+    "version": "1.0.0",
+    "registeredAt": "2026-01-14T10:06:37.308Z"
+  }
+}

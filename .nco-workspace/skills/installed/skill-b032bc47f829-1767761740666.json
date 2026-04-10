@@ -1,0 +1,24 @@
+{
+  "id": "skill-b032bc47f829-1767761740666",
+  "name": "LicensesImageCard",
+  "type": "skill",
+  "category": "card",
+  "tags": [
+    "component"
+  ],
+  "html": "<div class=\"licenses-image-card\"><div class=\"licenses-image-card-single\"><h4 class=\"licenses-image-card-title\">lucide icons</h4><div class=\"licenses-icons-card-text\">Source: <a href=\"https://lucide.dev/icons/\" target=\"_blank\" class=\"licenses-icons-card-text-link\">https://lucide.dev/icons/</a></div></div><div class=\"licenses-image-card-single\"><h5 class=\"licenses-image-card-title\">SVG Repo</h5><div class=\"licenses-icons-card-text\">Source: <a href=\"https://www.svgrepo.com/\" target=\"_blank\" class=\"licenses-icons-card-text-link\">https://www.svgrepo.com/</a></div></div></div>",
+  "css": ".licenses-image-card {\n  grid-row-gap: 22px;\n    flex-flow: column;\n    display: flex;\n  grid-row-gap: 16px;\n}\n\n.licenses-image-card-title {\n  color: var(--_colors-plates---gray);\n    margin-bottom: 10px;\n  margin-bottom: 5px;\n}\n\n.licenses-icons-card-text {\n  color: var(--_colors-plates---gray);\n    font-size: var(--_typography---paragraphs--md-body);\n}\n\n.licenses-icons-card-text-link {\n  color: var(--_colors-plates---gray);\n    text-decoration: none;\n}",
+  "reusabilityScore": 90,
+  "sourceUrl": "https://ritovex.webflow.io/utility-pages/license/index.html",
+  "fingerprint": {
+    "contentHash": "4f543b916b513ffd",
+    "structureHash": "ab8795742337e1d3",
+    "combined": "db10e3e24bc6b38daedea754"
+  },
+  "metadata": {
+    "extractedAt": "2026-01-07T04:55:40.666Z",
+    "extractorType": "skill",
+    "version": "1.0.0",
+    "registeredAt": "2026-01-07T04:55:45.093Z"
+  }
+}

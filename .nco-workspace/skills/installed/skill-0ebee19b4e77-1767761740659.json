@@ -1,0 +1,25 @@
+{
+  "id": "skill-0ebee19b4e77-1767761740659",
+  "name": "PrimaryButtonInner",
+  "type": "skill",
+  "category": "button",
+  "tags": [
+    "component",
+    "interactive"
+  ],
+  "html": "<a href=\"../../product/standard-plan/index.html\" data-w-id=\"4dfa7433-c376-8406-0291-2b0b2c062df8\" class=\"primary-button-inner secondary w-inline-block\"><div class=\"primary-button-text-wrap\"><div class=\"primary-button-text-block secondary\" style=\"transform: translate3d(0px, 0%, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d;\">Choose Plan</div><div class=\"primary-button-text-block is-text-absolute secondary\" style=\"transform: translate3d(0px, 250%, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d;\">Choose Plan</div></div></a>",
+  "css": ".primary-button-inner {\n  grid-column-gap: 8px;\n    background-color: var(--_colors-plates---primary);\n    color: var(--_colors-plates---white);\n    font-size: var(--_typography---paragraphs--buttons);\n    border-radius: 5px;\n    flex-flow: row;\n    justify-content: center;\n    align-items: center;\n    padding: 14px 24px;\n    line-height: 150%;\n    text-decoration: none;\n    display: flex;\n    position: relative;\n    overflow: hidden;\n  padding-top: 13px;\n      padding-bottom: 13px;\n      font-weight: 400;\n  padding-top: 10px;\n      padding-bottom: 10px;\n  grid-column-gap: 5px;\n      padding-left: 22px;\n      padding-right: 22px;\n      line-height: 140%;\n}\n\n.w-inline-block {\n  max-width: 100%;\n    display: inline-block;\n}\n\n.primary-button-text-wrap {\n  flex-flow: column;\n    justify-content: center;\n    align-items: center;\n    display: flex;\n}\n\n.primary-button-text-block {\n  z-index: 1;\n    justify-content: flex-start;\n    display: flex;\n    position: relative;\n}\n\ndiv.primary-button-text-block.secondary { transform: translate3d(0px, 0%, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d; }\n\ndiv.primary-button-text-block.is-text-absolute { transform: translate3d(0px, 250%, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d; }",
+  "reusabilityScore": 97,
+  "sourceUrl": "https://ritovex.webflow.io/template-pages/pricing/index.html",
+  "fingerprint": {
+    "contentHash": "5332486e2cc77cea",
+    "structureHash": "b02e7a081b4e6b78",
+    "combined": "15aef9535cc3e2707446706b"
+  },
+  "metadata": {
+    "extractedAt": "2026-01-07T04:55:40.659Z",
+    "extractorType": "skill",
+    "version": "1.0.0",
+    "registeredAt": "2026-01-07T04:55:42.580Z"
+  }
+}

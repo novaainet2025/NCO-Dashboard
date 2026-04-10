@@ -1,0 +1,24 @@
+{
+  "id": "skill-0868ccc6fe0c-1767761740662",
+  "name": "TeamMemberTypography",
+  "type": "skill",
+  "category": "other",
+  "tags": [
+    "section"
+  ],
+  "html": "<div class=\"team-member-typography\"><a href=\"../../team-members/thomas-alison/index.html\" class=\"team-member-name\">Thomas Alison</a><div class=\"team-member-bio\">Co Founder &amp; CEO</div></div>",
+  "css": ".team-member-typography {\n  grid-row-gap: 2px;\n    flex-flow: column;\n    justify-content: flex-start;\n    align-items: flex-start;\n    padding: 16px;\n    display: flex;\n  padding: 10px;\n  padding-bottom: 0;\n      padding-left: 0;\n      padding-right: 0;\n}\n\n.team-member-name {\n  color: var(--_colors-plates---primary);\n    font-size: var(--_typography---titles--h5);\n    letter-spacing: -.48px;\n    font-weight: 700;\n    text-decoration: none;\n}\n\n.team-member-bio {\n  color: var(--_colors-plates---gray);\n}",
+  "reusabilityScore": 70,
+  "sourceUrl": "https://ritovex.webflow.io/template-pages/team-members/index.html",
+  "fingerprint": {
+    "contentHash": "b071558998876793",
+    "structureHash": "3ede66409cf7c6be",
+    "combined": "6780917019b7f7c93ce4667c"
+  },
+  "metadata": {
+    "extractedAt": "2026-01-07T04:55:40.662Z",
+    "extractorType": "skill",
+    "version": "1.0.0",
+    "registeredAt": "2026-01-07T04:55:45.531Z"
+  }
+}

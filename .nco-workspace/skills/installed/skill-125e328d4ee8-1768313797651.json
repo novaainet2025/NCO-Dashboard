@@ -1,0 +1,24 @@
+{
+  "id": "skill-125e328d4ee8-1768313797651",
+  "name": "FaqAccordionAns",
+  "type": "skill",
+  "category": "gallery",
+  "tags": [
+    "component"
+  ],
+  "html": "<p class=\"faq-accordion-ans\">I specialize in web design, UI/UX design, and <br>individuals and businesses build strong, professional digital presences.<br>I also offer custom Webflow development for portfolio.</p>",
+  "css": ".faq-accordion-ans {\n  color: #646a69;\n    max-width: 522px;\n    margin-bottom: 0;\n    font-size: 16px;\n    font-weight: 500;\n    line-height: 26px;\n  font-size: 15px;\n  max-width: 100%;\n      font-size: 11px;\n      line-height: 150%;\n  max-width: 100%;\n      font-size: 13px;\n      line-height: 140%;\n}",
+  "reusabilityScore": 85,
+  "sourceUrl": "/mnt/d/NCO-Dashboard/downloads/dl-1767760355238-31uvkwa/inner-pages/my-works/index.html",
+  "fingerprint": {
+    "contentHash": "a0fb62630c8d5ce3",
+    "structureHash": "14fbf72821b66fd2",
+    "combined": "e2eb4c8a2343c0a78b0d430d"
+  },
+  "metadata": {
+    "extractedAt": "2026-01-13T14:16:37.651Z",
+    "extractorType": "skill",
+    "version": "1.0.0",
+    "registeredAt": "2026-01-13T14:16:38.149Z"
+  }
+}

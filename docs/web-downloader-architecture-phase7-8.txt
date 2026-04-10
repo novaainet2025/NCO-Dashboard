@@ -1,0 +1,287 @@
+NCO Web Downloader - Phase 7-8 Architecture
+============================================
+
+┌─────────────────────────────────────────────────────────────────────┐
+│                         Web Downloader UI                            │
+│                    (MigrationPanel.tsx)                              │
+└────────────┬────────────────────────────────────┬────────────────────┘
+             │                                    │
+             ▼                                    ▼
+┌────────────────────────────┐      ┌────────────────────────────────┐
+│   Build Pipeline (Phase 7) │      │  AI Learning System (Phase 8)  │
+│                            │      │                                │
+│  ┌──────────────────────┐ │      │  ┌──────────────────────────┐ │
+│  │ Project Validation   │ │      │  │ Pattern Learning         │ │
+│  └──────────────────────┘ │      │  └──────────────────────────┘ │
+│                            │      │                                │
+│  ┌──────────────────────┐ │      │  ┌──────────────────────────┐ │
+│  │ Dependency Install   │ │      │  │ Download Tracking        │ │
+│  └──────────────────────┘ │      │  └──────────────────────────┘ │
+│                            │      │                                │
+│  ┌──────────────────────┐ │      │  ┌──────────────────────────┐ │
+│  │ Build Execution      │ │      │  │ Site Intelligence        │ │
+│  └──────────────────────┘ │      │  └──────────────────────────┘ │
+│                            │      │                                │
+│  ┌──────────────────────┐ │      │  ┌──────────────────────────┐ │
+│  │ Error Detection      │ │      │  │ NLP Command Parser       │ │
+│  └──────────────────────┘ │      │  └──────────────────────────┘ │
+│                            │      │                                │
+│  ┌──────────────────────┐ │      │  ┌──────────────────────────┐ │
+│  │ Stats Collection     │ │      │  │ Recommendation Engine    │ │
+│  └──────────────────────┘ │      │  └──────────────────────────┘ │
+│                            │      │                                │
+│  ┌──────────────────────┐ │      │  ┌──────────────────────────┐ │
+│  │ Deployment           │ │      │  │ Pattern Analysis         │ │
+│  │ • Vercel             │ │      │  └──────────────────────────┘ │
+│  │ • Netlify            │ │      │                                │
+│  └──────────────────────┘ │      │  ┌──────────────────────────┐ │
+└────────────┬───────────────┘      │  │ Data Persistence         │ │
+             │                       │  └──────────────────────────┘ │
+             │                       └────────────┬───────────────────┘
+             │                                    │
+             ▼                                    ▼
+┌────────────────────────────┐      ┌────────────────────────────────┐
+│   Next.js Project          │      │  Learning Data Store           │
+│   • Build Output           │      │  (.nco-workspace/              │
+│   • .next/                 │      │   web-downloader-learning.json)│
+│   • Build Manifest         │      │                                │
+│   • Bundle Stats           │      │  • Component Patterns          │
+└────────────┬───────────────┘      │  • Download History            │
+             │                       │  • Site Configs                │
+             │                       │  • User Feedback               │
+             ▼                       │  • Error Patterns              │
+┌────────────────────────────┐      └────────────────────────────────┘
+│   Deployment Platforms     │
+│   • Vercel API             │
+│   • Netlify API            │
+│   • Production URLs        │
+└────────────────────────────┘
+
+
+Data Flow - Download with Learning
+===================================
+
+User Input (URL)
+      │
+      ▼
+┌─────────────────────┐
+│ Get Recommendations │ ◄──── AI Learning System
+│ for URL             │       (analyzes historical data)
+└──────────┬──────────┘
+           │
+           ▼ (Apply optimal settings)
+┌─────────────────────┐
+│ Execute Download    │
+│ with Config         │
+└──────────┬──────────┘
+           │
+           ▼ (Record results)
+┌─────────────────────┐
+│ Update Learning     │ ────► AI Learning System
+│ Data                │       (improves future recommendations)
+└─────────────────────┘
+
+
+Data Flow - Build & Deploy
+===========================
+
+Next.js Project
+      │
+      ▼
+┌─────────────────────┐
+│ Validate Project    │
+└──────────┬──────────┘
+           │
+           ▼
+┌─────────────────────┐
+│ Install Dependencies│
+└──────────┬──────────┘
+           │
+           ▼
+┌─────────────────────┐
+│ Run Build Command   │
+│ (npm run build)     │
+└──────────┬──────────┘
+           │
+           ▼
+┌─────────────────────┐
+│ Parse Output        │
+│ • Detect Errors     │
+│ • Collect Stats     │
+└──────────┬──────────┘
+           │
+           ├─── Success ───┐
+           │                ▼
+           │           ┌─────────────────────┐
+           │           │ Deploy to Platform  │
+           │           │ • Vercel / Netlify  │
+           │           └──────────┬──────────┘
+           │                      │
+           │                      ▼
+           │              ┌────────────────┐
+           │              │ Deployment URL │
+           │              └────────────────┘
+           │
+           └─── Failure ──┐
+                          ▼
+                   ┌─────────────────────┐
+                   │ Format Errors       │
+                   │ • File Location     │
+                   │ • Suggestions       │
+                   └─────────────────────┘
+
+
+Learning System Intelligence
+=============================
+
+Input Sources:
+  • Download attempts (success/failure)
+  • Performance metrics (duration, size)
+  • Error patterns (type, frequency)
+  • User feedback (ratings, commands)
+  • Component patterns (HTML/CSS)
+
+Processing:
+  • Pattern recognition
+  • Statistical analysis
+  • Trend detection
+  • Confidence scoring
+
+Output:
+  • Optimal config recommendations
+  • Platform detection
+  • Timeout optimization
+  • Resource blocking suggestions
+  • Natural language commands
+  • Insights and analytics
+
+
+Natural Language Command Parser
+================================
+
+Input: "remove the badge from the navigation"
+  │
+  ▼
+┌─────────────────────┐
+│ Intent Detection    │
+│ • remove            │ ◄── Regex patterns
+│ • replace           │
+│ • modify            │
+│ • extract           │
+└──────────┬──────────┘
+           │
+           ▼
+┌─────────────────────┐
+│ Target Extraction   │
+│ "badge from the     │
+│  navigation"        │
+└──────────┬──────────┘
+           │
+           ▼
+┌─────────────────────┐
+│ Parameter Parsing   │
+│ { element: "badge"  │
+│   location: "nav" } │
+└──────────┬──────────┘
+           │
+           ▼
+     NaturalLanguageCommand
+     {
+       raw: "remove...",
+       intent: "remove",
+       target: "badge from...",
+       action: "remove",
+       parameters: {...}
+     }
+
+
+File Organization
+=================
+
+src/lib/web-downloader/
+├── build-pipeline.ts              (Phase 7 - 13KB)
+│   ├── class BuildPipeline
+│   ├── interface BuildConfig
+│   ├── interface BuildResult
+│   ├── interface BuildError
+│   ├── interface BuildStats
+│   ├── interface DeploymentResult
+│   └── interface BuildProgress
+│
+├── ai-learning-system.ts          (Phase 8 - 19KB)
+│   ├── class AILearningSystem
+│   ├── interface LearningData
+│   ├── interface ComponentPattern
+│   ├── interface DownloadRecord
+│   ├── interface SiteConfig
+│   ├── interface FeedbackRecord
+│   ├── interface NaturalLanguageCommand
+│   ├── interface ErrorPattern
+│   ├── interface Recommendation
+│   └── interface AnalysisReport
+│
+└── ... (other phases)
+
+docs/
+└── web-downloader-phase7-8.md     (Documentation)
+
+.nco-workspace/
+└── web-downloader-learning.json   (Persistent data)
+
+
+Key Interfaces
+==============
+
+BuildPipeline:
+  executeBuild() -> BuildResult
+  deploy() -> DeploymentResult
+  monitorBuild() -> AsyncGenerator<BuildProgress>
+
+AILearningSystem:
+  initialize()
+  recordDownload(record)
+  learnComponentPattern(pattern)
+  recordFeedback(feedback)
+  parseNaturalLanguageCommand(text) -> NaturalLanguageCommand
+  getRecommendations(url) -> Recommendation[]
+  analyzePatterns() -> AnalysisReport
+  exportData(path)
+  importData(path)
+  cleanupOldData(days)
+
+
+Integration Example
+===================
+
+import { BuildPipeline } from '@/lib/web-downloader/build-pipeline';
+import { AILearningSystem } from '@/lib/web-downloader/ai-learning-system';
+
+// Initialize learning system
+const learning = new AILearningSystem();
+await learning.initialize();
+
+// Get recommendations
+const recs = await learning.getRecommendations(url);
+
+// Execute download with recommendations
+const downloadResult = await downloadSite(url, recs);
+
+// Record for future learning
+await learning.recordDownload(downloadResult);
+
+// Build migrated project
+const pipeline = new BuildPipeline({
+  projectPath: downloadResult.outputPath
+});
+
+const buildResult = await pipeline.executeBuild();
+
+if (buildResult.success) {
+  // Deploy to production
+  const deployment = await pipeline.deploy();
+  console.log(`Live at: ${deployment.url}`);
+}
+
+// Analyze learning patterns
+const report = await learning.analyzePatterns();
+console.log(formatAnalysisReport(report));

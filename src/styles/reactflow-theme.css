@@ -1,0 +1,186 @@
+/**
+ * ReactFlow Global Theme for NCO Dashboard
+ * Dark theme styling for Controls, MiniMap, and Background
+ */
+
+/* ===== Controls Panel (Zoom buttons) ===== */
+.react-flow__controls {
+  background: rgba(31, 41, 55, 0.95) !important; /* gray-800 */
+  border: 1px solid rgba(75, 85, 99, 0.8) !important; /* gray-600 */
+  border-radius: 12px !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4) !important;
+  padding: 4px !important;
+  gap: 2px !important;
+}
+
+.react-flow__controls-button {
+  background: transparent !important;
+  border: none !important;
+  border-radius: 8px !important;
+  width: 32px !important;
+  height: 32px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  transition: all 0.2s ease !important;
+}
+
+.react-flow__controls-button:hover {
+  background: rgba(59, 130, 246, 0.3) !important; /* blue-500/30 */
+}
+
+.react-flow__controls-button:active {
+  background: rgba(59, 130, 246, 0.5) !important;
+  transform: scale(0.95) !important;
+}
+
+.react-flow__controls-button svg {
+  fill: #e5e7eb !important; /* gray-200 */
+  width: 16px !important;
+  height: 16px !important;
+}
+
+.react-flow__controls-button:hover svg {
+  fill: #60a5fa !important; /* blue-400 */
+}
+
+/* Divider between zoom and fit buttons */
+.react-flow__controls-button:nth-child(3) {
+  margin-top: 4px !important;
+  padding-top: 4px !important;
+  border-top: 1px solid rgba(75, 85, 99, 0.5) !important;
+}
+
+/* ===== MiniMap ===== */
+.react-flow__minimap {
+  background: rgba(17, 24, 39, 0.95) !important; /* gray-900 */
+  border: 1px solid rgba(75, 85, 99, 0.6) !important;
+  border-radius: 12px !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4) !important;
+  overflow: hidden !important;
+}
+
+.react-flow__minimap-mask {
+  fill: rgba(31, 41, 55, 0.8) !important; /* gray-800 */
+}
+
+.react-flow__minimap svg {
+  border-radius: 10px !important;
+}
+
+/* ===== Background ===== */
+.react-flow__background {
+  background-color: #0f172a !important; /* slate-900 */
+}
+
+.react-flow__background pattern circle {
+  fill: rgba(100, 116, 139, 0.3) !important; /* slate-500/30 */
+}
+
+/* ===== Attribution (hide if needed) ===== */
+.react-flow__attribution {
+  display: none !important;
+}
+
+/* ===== Panel Styling ===== */
+.react-flow__panel {
+  margin: 12px !important;
+}
+
+/* ===== Edge Labels ===== */
+.react-flow__edge-text {
+  font-size: 11px !important;
+  font-weight: 600 !important;
+}
+
+.react-flow__edge-textbg {
+  fill: rgba(248, 250, 252, 0.95) !important;
+  rx: 4 !important;
+  ry: 4 !important;
+}
+
+/* ===== Selection Box ===== */
+.react-flow__selection {
+  background: rgba(59, 130, 246, 0.1) !important;
+  border: 1px dashed rgba(59, 130, 246, 0.5) !important;
+}
+
+/* ===== Node Selection ===== */
+.react-flow__node.selected {
+  box-shadow: 0 0 0 2px #3b82f6 !important;
+}
+
+/* ===== Viewport ===== */
+.react-flow__viewport {
+  transition: transform 0.2s ease-out !important;
+}
+
+/* ===== Handle (Connection points) ===== */
+.react-flow__handle {
+  width: 8px !important;
+  height: 8px !important;
+  background: #3b82f6 !important;
+  border: 2px solid #1e3a5f !important;
+}
+
+.react-flow__handle:hover {
+  background: #60a5fa !important;
+  transform: scale(1.2) !important;
+}
+
+/* ===== Responsive Controls ===== */
+@media (max-width: 768px) {
+  .react-flow__controls {
+    bottom: 60px !important;
+    left: 10px !important;
+  }
+
+  .react-flow__minimap {
+    width: 120px !important;
+    height: 80px !important;
+  }
+}
+
+/* ===== Custom Node Styles ===== */
+.react-flow__node-default,
+.react-flow__node-input,
+.react-flow__node-output {
+  border-radius: 8px !important;
+  font-size: 12px !important;
+}
+
+/* ===== Animated Edges ===== */
+.react-flow__edge.animated path {
+  stroke-dasharray: 5 !important;
+  animation: dashdraw 0.5s linear infinite !important;
+}
+
+@keyframes dashdraw {
+  from {
+    stroke-dashoffset: 10;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* ===== Zoom Indicator (Optional) ===== */
+.react-flow__zoom-indicator {
+  position: absolute;
+  bottom: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(31, 41, 55, 0.9);
+  color: #e5e7eb;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 500;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+
+.react-flow:hover .react-flow__zoom-indicator {
+  opacity: 1;
+}

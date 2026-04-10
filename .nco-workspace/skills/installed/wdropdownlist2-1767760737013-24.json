@@ -1,0 +1,14 @@
+{
+  "id": "wdropdownlist2-1767760737013-24",
+  "name": "WDropdownList2",
+  "type": "component",
+  "category": "UI Component",
+  "html": "<nav class=\"paragraph-faq w-dropdown-list\" id=\"w-dropdown-list-2\" aria-labelledby=\"w-dropdown-toggle-2\"><div>Project timelines depend on complexity, but most are completed within 2–6 weeks. We’ll provide a clear schedule at the start so you always know what to expect.</div></nav>",
+  "css": "",
+  "source": "https://kitpro-audrey.webflow.io",
+  "sourceFile": "index.html",
+  "taskId": "dl-1767760355323-po9gab6",
+  "reusabilityScore": 90,
+  "extractedAt": "2026-01-07T04:38:57.013Z",
+  "version": "1.0.0"
+}

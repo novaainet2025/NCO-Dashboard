@@ -1,0 +1,14 @@
+{
+  "id": "cardside-1767760736136-235",
+  "name": "CardSide",
+  "type": "component",
+  "category": "UI Component",
+  "html": "<div class=\"card-side\"><div class=\"front-logo\"><img loading=\"lazy\" src=\"images/68f2856e580254c18504215c_logoipsum-323.svg\" alt=\"Partner Logo - Unusually Webflow Template\" class=\"partner-logo\"></div></div>",
+  "css": "",
+  "source": "https://unusually.webflow.io",
+  "sourceFile": "index.html",
+  "taskId": "dl-1767760355312-xv1atzk",
+  "reusabilityScore": 85,
+  "extractedAt": "2026-01-07T04:38:56.136Z",
+  "version": "1.0.0"
+}

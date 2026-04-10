@@ -1,0 +1,25 @@
+{
+  "id": "skill-9b0ac24c22b1-1768313795993",
+  "name": "AboutCard5",
+  "type": "skill",
+  "category": "card",
+  "tags": [
+    "component",
+    "interactive"
+  ],
+  "html": "<div data-w-id=\"1e851da6-c909-1d8a-dab8-79ffee927f74\" style=\"opacity: 1; transform: translate3d(0px, 0px, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d;\" class=\"about-card-5\"><div class=\"text-block-20\">Customer Stories</div><h3 class=\"heading-15\">“Awake Design Agency brought our ideas to life with exceptional creativity and precision, exceeding expectations.”</h3><div class=\"div-block-32\"><p class=\"heading-16\">Sarah Mitchell</p><div class=\"text-block-21\">Marketing Head at TalentConnect</div></div></div>",
+  "css": "div.about-card-5 { opacity: 1; transform: translate3d(0px, 0px, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d; }\n\n.about-card-5 {\n  grid-column-gap: 24px;\n    grid-row-gap: 24px;\n    background-color: var(--black-50);\n    border-radius: 16px;\n    flex-flow: column;\n    min-height: 500px;\n    padding: 32px;\n    display: flex;\n  padding: 20px;\n}\n\n.text-block-20 {\n  color: var(--black-60);\n    letter-spacing: 1px;\n    text-transform: uppercase;\n    font-weight: 500;\n}\n\n.heading-15 {\n  color: var(--black-100);\n    font-size: var(--heading-h5-desktop);\n    margin-top: 24px;\n    margin-bottom: 10px;\n    font-weight: 500;\n    line-height: 120%;\n}\n\n.div-block-32 {\n  flex-flow: column;\n    justify-content: flex-start;\n    align-items: flex-start;\n    margin-top: auto;\n    display: flex;\n}\n\n.heading-16 {\n  color: var(--black-100);\n    font-size: var(--regular-medium);\n    line-height: var(--regular-medium);\n    margin-top: 0;\n    margin-bottom: 4px;\n    font-weight: 500;\n}\n\n.text-block-21 {\n  color: var(--black-60);\n    font-size: var(--regular-small);\n}",
+  "reusabilityScore": 92,
+  "sourceUrl": "/mnt/d/NCO-Dashboard/downloads/dl-1767760355150-b8l3s2n/index.html",
+  "fingerprint": {
+    "contentHash": "d02b281e3055118c",
+    "structureHash": "28d743aca9396b13",
+    "combined": "eee8c1939652d7cff86edc98"
+  },
+  "metadata": {
+    "extractedAt": "2026-01-13T14:16:35.993Z",
+    "extractorType": "skill",
+    "version": "1.0.0",
+    "registeredAt": "2026-01-13T14:16:36.115Z"
+  }
+}

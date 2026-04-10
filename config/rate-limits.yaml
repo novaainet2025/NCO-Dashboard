@@ -1,0 +1,24 @@
+# Centralized AI rate limit policy (template)
+version: 1
+defaults:
+  retry_after_seconds: 30
+  window_ttl_seconds: 86400   # cost window TTL (per day)
+models:
+  gemini-pro:
+    rps: 5        # requests per second
+    rpm: 120      # requests per minute
+    concurrent: 20
+    daily_cost_usd: 50
+    reset: minute
+  codex:
+    rps: 4
+    rpm: 90
+    concurrent: 15
+    daily_cost_usd: 40
+    reset: minute
+  claude-code:
+    rps: 3
+    rpm: 60
+    concurrent: 10
+    daily_cost_usd: 35
+    reset: minute

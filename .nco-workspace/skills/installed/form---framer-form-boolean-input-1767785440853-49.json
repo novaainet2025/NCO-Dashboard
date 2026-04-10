@@ -1,0 +1,27 @@
+{
+  "id": "form---framer-form-boolean-input-1767785440853-49",
+  "name": "Form: .framer-form-boolean-input",
+  "type": "component",
+  "category": "form",
+  "html": "<input class=\"framer-form-boolean-input framer-kxgtcs\" type=\"radio\" name=\"Budget\" value=\"$2K-$5K\" style=\"\">",
+  "css": ".framer-form-boolean-input {\n  appearance: none;\n  background-color: #fff;\n  background: var(--framer-input-background);\n  border-radius: var(--framer-input-border-radius-top-left)var(--framer-input-border-radius-top-right)var(--framer-input-border-radius-bottom-right)var(--framer-input-border-radius-bottom-left);\n  corner-shape: var(--framer-input-corner-shape);\n  box-shadow: var(--framer-input-box-shadow);\n  transition: var(--framer-input-boolean-checked-transition);\n  justify-content: center;\n  align-items: center;\n  margin: 0;\n  transition-property: box-shadow,background;\n  display: flex;\n  position: relative;\n  overflow: hidden;\n}",
+  "js": "",
+  "tags": [
+    "form",
+    "input",
+    "interactive"
+  ],
+  "metadata": {
+    "complexity": 5,
+    "usageCount": 0,
+    "dependencies": []
+  },
+  "variants": [],
+  "sourceSelector": ".framer-form-boolean-input",
+  "source": "https://viral-sma.framer.website",
+  "sourceFile": "book-a-call/index.html",
+  "taskId": "dl-1767760824163-97x43xz",
+  "reusabilityScore": 50,
+  "extractedAt": "2026-01-07T11:30:40.853Z",
+  "version": "1.0.0"
+}

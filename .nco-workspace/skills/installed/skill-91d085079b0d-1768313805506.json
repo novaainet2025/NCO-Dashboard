@@ -1,0 +1,25 @@
+{
+  "id": "skill-91d085079b0d-1768313805506",
+  "name": "NavbarMenuButton",
+  "type": "skill",
+  "category": "navigation",
+  "tags": [
+    "component"
+  ],
+  "html": "<div data-w-id=\"610f7e16-4edb-d120-b897-783c0f26d5ef\" class=\"navbar-menu-button w-nav-button\" style=\"-webkit-user-select: text;\" aria-label=\"menu\" role=\"button\" tabindex=\"0\" aria-controls=\"w-nav-overlay-0\" aria-haspopup=\"menu\" aria-expanded=\"false\"><div class=\"menu-image-wrap\"><img width=\"25\" loading=\"lazy\" alt=\"\" src=\"/api/downloader/file?path=%2Fmnt%2Fd%2FNCO-Dashboard%2Fdownloads%2Fdl-1767760355323-po9gab6%2Fimages%2F681ac1be6dc1323f9117294f_three-horizontal-lines-icon.svg\" class=\"menu-image\"></div></div>",
+  "css": "div.navbar-menu-button.w-nav-button { -webkit-user-select: text; }\n\n.navbar-menu-button {\n  z-index:2;padding:0;display:flex;overflow:hidden\n  z-index:3;padding:0;transition:all .5s cubic-bezier(.215,.61,.355,1);position:relative\n}\n\n.w-nav-button {\n  float:right;cursor:pointer;-webkit-tap-highlight-color:#0000;tap-highlight-color:#0000;-webkit-user-select:none;user-select:none;padding:18px;font-size:24px;display:none;position:relative\n}\n\n.menu-image-wrap {\n  display:block\n  display:block\n}\n\n.menu-image {\n  filter:invert();width:1.5vw;height:1.5vw\n  width:2vw;height:2vw\n  width:1rem;height:1rem\n}",
+  "reusabilityScore": 97,
+  "sourceUrl": "https://kitpro-audrey.webflow.io/",
+  "fingerprint": {
+    "contentHash": "463a1de309f65474",
+    "structureHash": "a54d56287d9c1b77",
+    "combined": "59bd87236b3f06c40a832009"
+  },
+  "metadata": {
+    "extractedAt": "2026-01-13T14:16:45.506Z",
+    "extractorType": "skill",
+    "version": "1.0.0",
+    "registeredAt": "2026-01-13T14:16:45.581Z"
+  },
+  "aiAnalysis": []
+}

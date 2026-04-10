@@ -1,0 +1,14 @@
+{
+  "id": "gallerytabtextblock-1767760733225-111",
+  "name": "GalleryTabTextBlock",
+  "type": "component",
+  "category": "UI Component",
+  "html": "<div class=\"gallery-tab-text-block\"><div class=\"gallery-sub-title\">Intuitive Gestures</div><div class=\"gallery-tab-text-wrap\"><div class=\"text-white\"><h3 class=\"heading-05\">Tap, swipe, manage everything easily</h3></div><p>The responsive earcup surface is a hub for simple, intuitive gesture control. With a tap or swipe, you can instantly manage playback, adjust volume, answer calls, or toggle between ANC modes </p></div></div>",
+  "css": "",
+  "source": "https://vrtxs.webflow.io",
+  "sourceFile": "index.html",
+  "taskId": "dl-1767760355079-nl3wmx9",
+  "reusabilityScore": 85,
+  "extractedAt": "2026-01-07T04:38:53.225Z",
+  "version": "1.0.0"
+}

@@ -1,0 +1,25 @@
+{
+  "id": "hover--data-framer-component-type-deprecatedrichtext--a-hover--data-framer-component-type-deprecatedrichtext--a-hover-span-not--data-text-fill---1767781240183-23",
+  "name": "Hover  data framer component type DeprecatedRichText  a hover  data framer component type DeprecatedRichText  a hover span not  data text fill  ",
+  "type": "animation",
+  "category": "hover-effect",
+  "css": ".element {\n  transition: all 0.3s ease;\n}\n\n.element:hover {\n  color: var(--framer-link-hover-text-color, var(--framer-link-text-color, var(--framer-text-color, #000)));\n  text-transform: var(--framer-link-hover-text-transform, var(--framer-link-text-transform, var(--framer-text-transform, none)));\n}",
+  "js": "",
+  "tags": [
+    "animation",
+    "hover",
+    "interactive"
+  ],
+  "metadata": {
+    "complexity": 3,
+    "usageCount": 0,
+    "dependencies": []
+  },
+  "variants": [],
+  "source": "https://pearl.framer.website",
+  "sourceFile": "work/small-birdy-grocery-web-app/index.html",
+  "taskId": "dl-1767760824466-qxh2y0c",
+  "reusabilityScore": 30,
+  "extractedAt": "2026-01-07T10:20:40.183Z",
+  "version": "1.0.0"
+}

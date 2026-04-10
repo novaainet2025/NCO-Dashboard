@@ -1,0 +1,14 @@
+{
+  "id": "featurecardinfo-1767760733075-57",
+  "name": "FeatureCardInfo",
+  "type": "component",
+  "category": "UI Component",
+  "html": "<div class=\"feature-card-info\"><div class=\"text-md\">Immersive sound</div><div class=\"feature-card-title\"><div class=\"heading-06\">PREMIUM ACOUSTIC TECHNOLOGY</div></div></div>",
+  "css": "",
+  "source": "https://vrtxs.webflow.io",
+  "sourceFile": "index.html",
+  "taskId": "dl-1767760355079-nl3wmx9",
+  "reusabilityScore": 90,
+  "extractedAt": "2026-01-07T04:38:53.075Z",
+  "version": "1.0.0"
+}

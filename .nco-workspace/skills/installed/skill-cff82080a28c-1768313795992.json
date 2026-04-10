@@ -1,0 +1,24 @@
+{
+  "id": "skill-cff82080a28c-1768313795992",
+  "name": "WNode555d084448b34229Fe52Cbdb4d30d2895f68a69d",
+  "type": "skill",
+  "category": "button",
+  "tags": [
+    "component"
+  ],
+  "html": "<div id=\"w-node-_555d0844-48b3-4229-fe52-cbdb4d30d289-5f68a69d\" class=\"submit-button-wrapper\"><div data-w-id=\"670a64ea-e1e1-d167-d47f-b60a99e3463b\" class=\"contact-submit-btn\"><input type=\"submit\" data-wait=\"Please wait...\" class=\"submit-button w-button\" value=\"Send Message\" disabled=\"\"><div class=\"btn-icon\"><img src=\"https://cdn.prod.website-files.com/67a5fb8bc33c7f25ab4e52d9/67a9e2599fa438b2b5ca91b6_arrow-top-right.png\" loading=\"lazy\" width=\"8\" height=\"8\" alt=\"arrow-img\"></div></div></div>",
+  "css": ".submit-button-wrapper {\n  justify-content: center;\n    margin-top: 0;\n    display: flex;\n  margin-top: 0;\n  align-items: flex-start;\n}\n\n.contact-submit-btn {\n  grid-column-gap: 14px;\n    grid-row-gap: 14px;\n    background-color: var(--black-100);\n    cursor: pointer;\n    border: 1px solid #0000001a;\n    border-radius: 999px;\n    justify-content: center;\n    align-items: center;\n    padding: 10px 10px 10px 20px;\n    display: flex;\n}\n\n.submit-button {\n  pointer-events: auto;\n    color: var(--white-100);\n    cursor: pointer;\n    background-color: #0000;\n    border-radius: 50px;\n    padding: 0;\n    font-family: Inter Tight, sans-serif;\n    font-size: 18px;\n    font-weight: 500;\n    line-height: 120%;\n    transition: border-color .4s;\n  width: 100%;\n      margin-top: 1rem;\n  width: auto;\n      margin-top: 0;\n      font-size: 16px;\n}\n\n.w-button {\n  color: #fff;\n    line-height: inherit;\n    cursor: pointer;\n    background-color: #3898ec;\n    border: 0;\n    border-radius: 0;\n    padding: 9px 15px;\n    text-decoration: none;\n    display: inline-block;\n}\n\n.btn-icon {\n  animation: none 0s ease 0s 1 normal none running;\n    animation-duration: 0s;\n    animation-timing-function: ease;\n    animation-delay: 0s;\n    animation-iteration-count: 1;\n    animation-direction: normal;\n    animation-play-state: running;\n    transition: all;\n    transition-property: all;\n    transition-duration: 0s;\n    transition-timing-function: ease;\n    transition-delay: 0s;\n    transform-origin: 16px 16px;\n    opacity: 1;\n  background-color: var(--white-100);\n    border-radius: 25px;\n    justify-content: center;\n    align-items: center;\n    width: 32px;\n    height: 32px;\n    display: flex;\n}",
+  "reusabilityScore": 90,
+  "sourceUrl": "/mnt/d/NCO-Dashboard/downloads/dl-1767760355150-b8l3s2n/contact/index.html",
+  "fingerprint": {
+    "contentHash": "bf1e3e1700b00d6b",
+    "structureHash": "9682f297f92894f5",
+    "combined": "58e076eb078ae364d2cc6e5d"
+  },
+  "metadata": {
+    "extractedAt": "2026-01-13T14:16:35.992Z",
+    "extractorType": "skill",
+    "version": "1.0.0",
+    "registeredAt": "2026-01-13T14:16:36.144Z"
+  }
+}

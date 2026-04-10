@@ -1,0 +1,25 @@
+{
+  "id": "skill-696a59d2ac44-1767761740640",
+  "name": "PortfolioDetailsImageWrapper",
+  "type": "skill",
+  "category": "form",
+  "tags": [
+    "widget",
+    "interactive"
+  ],
+  "html": "<div data-w-id=\"85346ec3-e560-cf8a-1177-f3652c0bdadf\" style=\"opacity: 1; transform: translate3d(0px, 0px, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d;\" class=\"portfolio-details-image-wrapper\"><img src=\"../../images/68a8ce8b7d0302aff8503cf5_Work_Thumbnail2.jpg\" loading=\"lazy\" alt=\"Blog Image\" class=\"portfolio-details-image\"></div>",
+  "css": "div.portfolio-details-image-wrapper { opacity: 1; transform: translate3d(0px, 0px, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d; }\n\n.portfolio-details-image-wrapper {\n  border-radius: 20px;\n    overflow: hidden;\n  border-radius: 10px;\n}\n\n.portfolio-details-image {\n  width: 100%;\n}",
+  "reusabilityScore": 72,
+  "sourceUrl": "https://ritovex.webflow.io/portfolio/medtrack-healthcare-app/index.html",
+  "fingerprint": {
+    "contentHash": "9668f78d13530e67",
+    "structureHash": "00c25f6e1dd787aa",
+    "combined": "1d100824c71b74b0a6d582ec"
+  },
+  "metadata": {
+    "extractedAt": "2026-01-07T04:55:40.640Z",
+    "extractorType": "skill",
+    "version": "1.0.0",
+    "registeredAt": "2026-01-07T04:55:45.452Z"
+  }
+}

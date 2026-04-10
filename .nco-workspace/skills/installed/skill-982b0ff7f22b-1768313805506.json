@@ -1,0 +1,26 @@
+{
+  "id": "skill-982b0ff7f22b-1768313805506",
+  "name": "ButtonAction",
+  "type": "skill",
+  "category": "hero",
+  "tags": [
+    "component",
+    "interactive"
+  ],
+  "html": "<div data-w-id=\"4694869a-23d6-293d-e800-8630a28fc140\" style=\"transform: translate3d(0px, 0px, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); opacity: 1; transform-style: preserve-3d;\" class=\"button-action\"><div class=\"text-button\"><div class=\"inner-text-button\">Contact us</div><div data-w-id=\"4694869a-23d6-293d-e800-8630a28fc144\" class=\"inner-text-button absolute\" style=\"transform: translate3d(0px, 100%, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d;\">Contact us</div></div><div class=\"wrapper-icon-hero\"><div data-w-id=\"4694869a-23d6-293d-e800-8630a28fc147\" class=\"icon-hero first\" style=\"transform: translate3d(0vw, 0vw, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d;\">arrow_outward</div><div data-w-id=\"4694869a-23d6-293d-e800-8630a28fc149\" class=\"icon-hero second\" style=\"transform: translate3d(-2vw, 2vw, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d;\">arrow_outward</div></div></div>",
+  "css": "div.button-action { transform: translate3d(0px, 0px, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); opacity: 1; transform-style: preserve-3d; }\n\n.button-action {\n  margin-top:var(--spacing--margin-plus-contact);padding:var(--spacing--spacing-button-up-down)var(--spacing--spacing-button-left-right);grid-column-gap:1.3vw;grid-row-gap:1.3vw;cursor:pointer;background-color:#fff;border-radius:99vw;justify-content:center;align-items:center;transition:none;display:flex;position:absolute\n}\n\n.text-button {\n  flex-flow:column;display:flex;position:relative;overflow:hidden\n}\n\n.inner-text-button {\n  color:var(--color-style--secondary-color-6);font-size:var(--text-size--small-text-size-button);line-height:var(--text-height--small-text-height-button);position:relative;overflow:hidden\n}\n\n.wrapper-icon-hero {\n  background-color:var(--color-style--secondary-color-6);font-family:var(--base-value--secondary-font);border-radius:99vw;flex-flow:column;justify-content:center;align-items:center;width:3vw;height:3vw;display:flex;position:relative;overflow:hidden\n  width:5vw;height:5vw\n  width:2.3rem;height:2.3rem\n}\n\n.icon-hero {\n  font-size:var(--text-size--small-size-icon);line-height:var(--text-height--small-height-icon)\n}\n\ndiv.inner-text-button.absolute { transform: translate3d(0px, 100%, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d; }\n\ndiv.icon-hero.first { transform: translate3d(0vw, 0vw, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d; }\n\ndiv.icon-hero.second { transform: translate3d(-2vw, 2vw, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d; }",
+  "reusabilityScore": 97,
+  "sourceUrl": "https://kitpro-audrey.webflow.io/",
+  "fingerprint": {
+    "contentHash": "ba89a3b28ad5e9bc",
+    "structureHash": "3635a7de5670772b",
+    "combined": "f9143ad80d03830ef6b8be8a"
+  },
+  "metadata": {
+    "extractedAt": "2026-01-13T14:16:45.506Z",
+    "extractorType": "skill",
+    "version": "1.0.0",
+    "registeredAt": "2026-01-13T14:16:45.592Z"
+  },
+  "aiAnalysis": []
+}

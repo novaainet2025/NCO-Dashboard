@@ -1,0 +1,14 @@
+{
+  "id": "boxcard-1767760730764-99",
+  "name": "BoxCard",
+  "type": "component",
+  "category": "UI Component",
+  "html": "<div data-w-id=\"b6b50be2-f12e-6c46-1cf6-a4acb214d3e3\" style=\"opacity: 1; transform: translate3d(0px, 0px, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d;\" class=\"box-card is_core-value is_animated\"><img src=\"../images/68e755ef2cd83d4d68bc915a_icon_(5).svg\" loading=\"lazy\" alt=\"card icon\" class=\"box-icon\"><h3 class=\"heading-custom-h5 is_small\">Innovation</h3><div class=\"max-width _230\"><p>Solving problems through collaboration.</p></div></div>",
+  "css": "div.box-card.is_core-value { opacity: 1; transform: translate3d(0px, 0px, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d; }",
+  "source": "https://oxbridge-template.webflow.io",
+  "sourceFile": "about-v2/index.html",
+  "taskId": "dl-1767760355011-0kunbb2",
+  "reusabilityScore": 97,
+  "extractedAt": "2026-01-07T04:38:50.764Z",
+  "version": "1.0.0"
+}

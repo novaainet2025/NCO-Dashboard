@@ -1,0 +1,73 @@
+{
+  "total_downloads": 56,
+  "unique_skills": 25,
+  "top_10": [
+    {
+      "name": "Eslint plugin react debug",
+      "downloads": 26
+    },
+    {
+      "name": "Docker OSX",
+      "downloads": 3
+    },
+    {
+      "name": "agents",
+      "downloads": 2
+    },
+    {
+      "name": "playwright-skill",
+      "downloads": 2
+    },
+    {
+      "name": "test-skill",
+      "downloads": 2
+    },
+    {
+      "name": "awesome-claude-skills",
+      "downloads": 2
+    },
+    {
+      "name": "repomix",
+      "downloads": 1
+    },
+    {
+      "name": "Skill_Seekers",
+      "downloads": 1
+    },
+    {
+      "name": "claude-code-plugins-plus",
+      "downloads": 1
+    },
+    {
+      "name": "notebooklm-skill",
+      "downloads": 1
+    }
+  ],
+  "downloads": {
+    "repomix": 1,
+    "agents": 2,
+    "playwright-skill": 2,
+    "test-skill": 2,
+    "awesome-claude-skills": 2,
+    "Skill_Seekers": 1,
+    "claude-code-plugins-plus": 1,
+    "notebooklm-skill": 1,
+    "claude-office-skills": 1,
+    "claude-skills-marketplace": 1,
+    "n8n-skills": 1,
+    "claudekit": 1,
+    "claude-skills-automation": 1,
+    "fastagent-plugins": 1,
+    "claude-rubycritic-skill": 1,
+    "claude-code-skills": 1,
+    "agenticflow-skill": 1,
+    "skillz": 1,
+    "skills-to-extensions": 1,
+    "local-skills-agent": 1,
+    "skills-orchestrator": 1,
+    "chrome-debug-skill": 1,
+    "browser-skill": 1,
+    "Eslint plugin react debug": 26,
+    "Docker OSX": 3
+  }
+}

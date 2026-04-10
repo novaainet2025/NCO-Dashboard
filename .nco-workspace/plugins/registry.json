@@ -1,0 +1,3247 @@
+{
+  "plugins": [
+    {
+      "name": "rate-limits",
+      "path": ".nco-workspace/plugins/rate-limits",
+      "version": "1.0.0",
+      "enabled": true,
+      "loadedAt": "2025-11-27T04:00:00Z",
+      "author": "claude",
+      "priority": "P0",
+      "description": "AI Rate Limit 실시간 모니터링 및 관리 시스템",
+      "dependencies": [],
+      "capabilities": [
+        "rateLimitMonitoring",
+        "autoExclusion",
+        "realTimeStatus",
+        "cooldownManagement"
+      ]
+    },
+    {
+      "name": "mcp-integration",
+      "path": ".nco-workspace/plugins/mcp-integration",
+      "version": "1.0.0",
+      "enabled": true,
+      "loadedAt": "2025-11-26T16:00:00Z",
+      "author": "AG-11",
+      "phase": 7,
+      "description": "MCP integration for file access across all AI providers",
+      "dependencies": [],
+      "capabilities": [
+        "fileRead",
+        "fileWrite",
+        "fileEdit",
+        "mcpServers"
+      ]
+    },
+    {
+      "name": "skill-system",
+      "path": ".nco-workspace/plugins/skill-system",
+      "version": "1.0.0",
+      "enabled": true,
+      "loadedAt": "2025-11-26T16:00:00Z",
+      "author": "AG-13",
+      "phase": 7,
+      "description": "Skill registry and auto-injection system",
+      "dependencies": [],
+      "capabilities": [
+        "skillRegistry",
+        "autoInjection",
+        "yamlParsing"
+      ]
+    },
+    {
+      "id": "3rzy-n8n-mcp-czlonkowski",
+      "name": "N8n Mcp Czlonkowski",
+      "package": "3rzy/n8n-mcp-czlonkowski",
+      "version": "1.0.0",
+      "description": "Plugin: 3rzy/n8n-mcp-czlonkowski",
+      "author": "Unknown",
+      "components": {
+        "skills": [],
+        "commands": [],
+        "agents": [],
+        "hooks": [],
+        "mcpServers": []
+      },
+      "tags": [],
+      "enabled": true,
+      "installedAt": 1767607439805,
+      "path": "/mnt/d/NCO-Dashboard/.nco-workspace/plugins/N8n Mcp Czlonkowski"
+    },
+    {
+      "id": "czlonkowski-n8n-skills",
+      "name": "N8n Skills",
+      "package": "czlonkowski/n8n-skills",
+      "version": "1.0.0",
+      "description": "Plugin: czlonkowski/n8n-skills",
+      "author": "Unknown",
+      "components": {
+        "skills": [],
+        "commands": [],
+        "agents": [],
+        "hooks": [],
+        "mcpServers": []
+      },
+      "tags": [],
+      "enabled": true,
+      "installedAt": 1767610764320,
+      "path": "/mnt/d/NCO-Dashboard/.nco-workspace/plugins/N8n Skills"
+    },
+    {
+      "id": "-anthropic-ai-claude-code",
+      "name": "Claude code",
+      "package": "@anthropic-ai/claude-code",
+      "version": "1.0.0",
+      "description": "Plugin: @anthropic-ai/claude-code",
+      "author": "Unknown",
+      "components": {
+        "skills": [],
+        "commands": [],
+        "agents": [],
+        "hooks": [],
+        "mcpServers": []
+      },
+      "tags": [],
+      "enabled": true,
+      "installedAt": 1767610787872,
+      "path": "/mnt/d/NCO-Dashboard/.nco-workspace/plugins/Claude code"
+    },
+    {
+      "id": "-anthropic-ai-claude-agent-sdk",
+      "name": "Claude agent sdk",
+      "package": "@anthropic-ai/claude-agent-sdk",
+      "version": "1.0.0",
+      "description": "Plugin: @anthropic-ai/claude-agent-sdk",
+      "author": "Unknown",
+      "components": {
+        "skills": [],
+        "commands": [],
+        "agents": [],
+        "hooks": [],
+        "mcpServers": []
+      },
+      "tags": [],
+      "enabled": true,
+      "installedAt": 1767610789650,
+      "path": "/mnt/d/NCO-Dashboard/.nco-workspace/plugins/Claude agent sdk"
+    },
+    {
+      "id": "-zed-industries-claude-code-acp",
+      "name": "Claude code acp",
+      "package": "@zed-industries/claude-code-acp",
+      "version": "1.0.0",
+      "description": "Plugin: @zed-industries/claude-code-acp",
+      "author": "Unknown",
+      "components": {
+        "skills": [],
+        "commands": [],
+        "agents": [],
+        "hooks": [],
+        "mcpServers": []
+      },
+      "tags": [],
+      "enabled": true,
+      "installedAt": 1767610795511,
+      "path": "/mnt/d/NCO-Dashboard/.nco-workspace/plugins/Claude code acp"
+    },
+    {
+      "id": "-musistudio-claude-code-router",
+      "name": "Claude code router",
+      "package": "@musistudio/claude-code-router",
+      "version": "1.0.0",
+      "description": "Plugin: @musistudio/claude-code-router",
+      "author": "Unknown",
+      "components": {
+        "skills": [],
+        "commands": [],
+        "agents": [],
+        "hooks": [],
+        "mcpServers": []
+      },
+      "tags": [],
+      "enabled": true,
+      "installedAt": 1767610802924,
+      "path": "/mnt/d/NCO-Dashboard/.nco-workspace/plugins/Claude code router"
+    },
+    {
+      "id": "ai-sdk-provider-claude-code",
+      "name": "Ai sdk provider claude code",
+      "package": "ai-sdk-provider-claude-code",
+      "version": "1.0.0",
+      "description": "Plugin: ai-sdk-provider-claude-code",
+      "author": "Unknown",
+      "components": {
+        "skills": [],
+        "commands": [],
+        "agents": [],
+        "hooks": [],
+        "mcpServers": []
+      },
+      "tags": [],
+      "enabled": true,
+      "installedAt": 1767610806150,
+      "path": "/mnt/d/NCO-Dashboard/.nco-workspace/plugins/Ai sdk provider claude code"
+    },
+    {
+      "id": "claude-plugins",
+      "name": "Claude plugins",
+      "package": "claude-plugins",
+      "version": "1.0.0",
+      "description": "Plugin: claude-plugins",
+      "author": "Unknown",
+      "components": {
+        "skills": [],
+        "commands": [],
+        "agents": [],
+        "hooks": [],
+        "mcpServers": []
+      },
+      "tags": [],
+      "enabled": true,
+      "installedAt": 1767610808232,
+      "path": "/mnt/d/NCO-Dashboard/.nco-workspace/plugins/Claude plugins"
+    },
+    {
+      "id": "computer-use-mcp",
+      "name": "Computer use mcp",
+      "package": "computer-use-mcp",
+      "version": "1.0.0",
+      "description": "Plugin: computer-use-mcp",
+      "author": "Unknown",
+      "components": {
+        "skills": [],
+        "commands": [],
+        "agents": [],
+        "hooks": [],
+        "mcpServers": []
+      },
+      "tags": [],
+      "enabled": true,
+      "installedAt": 1767611083193,
+      "path": "/mnt/d/NCO-Dashboard/.nco-workspace/plugins/Computer use mcp"
+    },
+    {
+      "id": "computer-control-mcp",
+      "name": "Computer control mcp",
+      "package": "computer-control-mcp",
+      "version": "1.0.0",
+      "description": "Plugin: computer-control-mcp",
+      "author": "Unknown",
+      "components": {
+        "skills": [],
+        "commands": [],
+        "agents": [],
+        "hooks": [],
+        "mcpServers": []
+      },
+      "tags": [],
+      "enabled": true,
+      "installedAt": 1767611088587,
+      "path": "/mnt/d/NCO-Dashboard/.nco-workspace/plugins/Computer control mcp"
+    },
+    {
+      "id": "freeCodeCamp-freeCodeCamp",
+      "name": "FreeCodeCamp",
+      "package": "freeCodeCamp/freeCodeCamp",
+      "version": "1.0.0",
+      "description": "Plugin: freeCodeCamp/freeCodeCamp",
+      "author": "Unknown",
+      "components": {
+        "skills": [],
+        "commands": [],
+        "agents": [],
+        "hooks": [],
+        "mcpServers": []
+      },
+      "tags": [],
+      "enabled": true,
+      "installedAt": 1767611097531,
+      "path": "/mnt/d/NCO-Dashboard/.nco-workspace/plugins/FreeCodeCamp"
+    },
+    {
+      "id": "jwasham-coding-interview-university",
+      "name": "Coding Interview University",
+      "package": "jwasham/coding-interview-university",
+      "version": "1.0.0",
+      "description": "Plugin: jwasham/coding-interview-university",
+      "author": "Unknown",
+      "components": {
+        "skills": [],
+        "commands": [],
+        "agents": [],
+        "hooks": [],
+        "mcpServers": []
+      },
+      "tags": [],
+      "enabled": true,
+      "installedAt": 1767611108505,
+      "path": "/mnt/d/NCO-Dashboard/.nco-workspace/plugins/Coding Interview University"
+    },
+    {
+      "id": "ossu-computer-science",
+      "name": "Computer Science",
+      "package": "ossu/computer-science",
+      "version": "1.0.0",
+      "description": "Plugin: ossu/computer-science",
+      "author": "Unknown",
+      "components": {
+        "skills": [],
+        "commands": [],
+        "agents": [],
+        "hooks": [],
+        "mcpServers": []
+      },
+      "tags": [],
+      "enabled": true,
+      "installedAt": 1767611109815,
+      "path": "/mnt/d/NCO-Dashboard/.nco-workspace/plugins/Computer Science"
+    },
+    {
+      "id": "papers-we-love-papers-we-love",
+      "name": "Papers We Love",
+      "package": "papers-we-love/papers-we-love",
+      "version": "1.0.0",
+      "description": "Plugin: papers-we-love/papers-we-love",
+      "author": "Unknown",
+      "components": {
+        "skills": [],
+        "commands": [],
+        "agents": [],
+        "hooks": [],
+        "mcpServers": []
+      },
+      "tags": [],
+      "enabled": true,
+      "installedAt": 1767611115856,
+      "path": "/mnt/d/NCO-Dashboard/.nco-workspace/plugins/Papers We Love"
+    },
+    {
+      "id": "opencv-opencv",
+      "name": "Opencv",
+      "package": "opencv/opencv",
+      "version": "1.0.0",
+      "description": "Plugin: opencv/opencv",
+      "author": "Unknown",
+      "components": {
+        "skills": [],
+        "commands": [],
+        "agents": [],
+        "hooks": [],
+        "mcpServers": []
+      },
+      "tags": [],
+      "enabled": true,
+      "installedAt": 1767611118538,
+      "path": "/mnt/d/NCO-Dashboard/.nco-workspace/plugins/Opencv"
+    },
+    {
+      "id": "Developer-Y-cs-video-courses",
+      "name": "Cs Video Courses",
+      "package": "Developer-Y/cs-video-courses",
+      "version": "1.0.0",
+      "description": "Plugin: Developer-Y/cs-video-courses",
+      "author": "Unknown",
+      "components": {
+        "skills": [],
+        "commands": [],
+        "agents": [],
+        "hooks": [],
+        "mcpServers": []
+      },
+      "tags": [],
+      "enabled": true,
+      "installedAt": 1767611120917,
+      "path": "/mnt/d/NCO-Dashboard/.nco-workspace/plugins/Cs Video Courses"
+    },
+    {
+      "id": "prakhar1989-awesome-courses",
+      "name": "Awesome Courses",
+      "package": "prakhar1989/awesome-courses",
+      "version": "1.0.0",
+      "description": "Plugin: prakhar1989/awesome-courses",
+      "author": "Unknown",
+      "components": {
+        "skills": [],
+        "commands": [],
+        "agents": [],
+        "hooks": [],
+        "mcpServers": []
+      },
+      "tags": [],
+      "enabled": true,
+      "installedAt": 1767611122667,
+      "path": "/mnt/d/NCO-Dashboard/.nco-workspace/plugins/Awesome Courses"
+    },
+    {
+      "id": "chrislgarry-Apollo-11",
+      "name": "Apollo 11",
+      "package": "chrislgarry/Apollo-11",
+      "version": "1.0.0",
+      "description": "Plugin: chrislgarry/Apollo-11",
+      "author": "Unknown",
+      "components": {
+        "skills": [],
+        "commands": [],
+        "agents": [],
+        "hooks": [],
+        "mcpServers": []
+      },
+      "tags": [],
+      "enabled": true,
+      "installedAt": 1767611126879,
+      "path": "/mnt/d/NCO-Dashboard/.nco-workspace/plugins/Apollo 11"
+    },
+    {
+      "id": "openinterpreter-open-interpreter",
+      "name": "Open Interpreter",
+      "package": "openinterpreter/open-interpreter",
+      "version": "1.0.0",
+      "description": "Plugin: openinterpreter/open-interpreter",
+      "author": "Unknown",
+      "components": {
+        "skills": [],
+        "commands": [],
+        "agents": [],
+        "hooks": [],
+        "mcpServers": []
+      },
+      "tags": [],
+      "enabled": true,
+      "installedAt": 1767611128060,
+      "path": "/mnt/d/NCO-Dashboard/.nco-workspace/plugins/Open Interpreter"
+    },
+    {
+      "id": "janhq-jan",
+      "name": "Jan",
+      "package": "janhq/jan",
+      "version": "1.0.0",
+      "description": "Plugin: janhq/jan",
+      "author": "Unknown",
+      "components": {
+        "skills": [],
+        "commands": [],
+        "agents": [],
+        "hooks": [],
+        "mcpServers": []
+      },
+      "tags": [],
+      "enabled": true,
+      "installedAt": 1767611136157,
+      "path": "/mnt/d/NCO-Dashboard/.nco-workspace/plugins/Jan"
+    },
+    {
+      "id": "vite-plugin-mcp",
+      "name": "Vite plugin mcp",
+      "package": "vite-plugin-mcp",
+      "version": "1.0.0",
+      "description": "Plugin: vite-plugin-mcp",
+      "author": "Unknown",
+      "components": {
+        "skills": [],
+        "commands": [],
+        "agents": [],
+        "hooks": [],
+        "mcpServers": []
+      },
+      "tags": [],
+      "enabled": true,
+      "installedAt": 1767611791482,
+      "path": "/mnt/d/NCO-Dashboard/.nco-workspace/plugins/Vite plugin mcp"
+    },
+    {
+      "id": "mcp-framework",
+      "name": "Mcp framework",
+      "package": "mcp-framework",
+      "version": "1.0.0",
+      "description": "Plugin: mcp-framework",
+      "author": "Unknown",
+      "components": {
+        "skills": [],
+        "commands": [],
+        "agents": [],
+        "hooks": [],
+        "mcpServers": []
+      },
+      "tags": [],
+      "enabled": true,
+      "installedAt": 1767611795009,
+      "path": "/mnt/d/NCO-Dashboard/.nco-workspace/plugins/Mcp framework"
+    },
+    {
+      "id": "AidenYuanDev-vite-plugin-mcp",
+      "name": "vite-plugin-mcp",
+      "package": "AidenYuanDev/vite-plugin-mcp",
+      "version": "1.0.0",
+      "description": "Plugin: AidenYuanDev/vite-plugin-mcp",
+      "author": "Unknown",
+      "components": {
+        "skills": [],
+        "commands": [],
+        "agents": [],
+        "hooks": [],
+        "mcpServers": []
+      },
+      "tags": [],
+      "enabled": true,
+      "installedAt": 1767611913429,
+      "path": "/mnt/d/NCO-Dashboard/.nco-workspace/plugins/vite-plugin-mcp"
+    },
+    {
+      "id": "claude-flow",
+      "name": "Claude flow",
+      "package": "claude-flow",
+      "version": "1.0.0",
+      "description": "Plugin: claude-flow",
+      "author": "Unknown",
+      "components": {
+        "skills": [],
+        "commands": [],
+        "agents": [],
+        "hooks": [],
+        "mcpServers": []
+      },
+      "tags": [],
+      "enabled": true,
+      "installedAt": 1767612058794,
+      "path": "/mnt/d/NCO-Dashboard/.nco-workspace/plugins/Claude flow"
+    },
+    {
+      "id": "agentvibes",
+      "name": "Agentvibes",
+      "package": "agentvibes",
+      "version": "1.0.0",
+      "description": "Plugin: agentvibes",
+      "author": "Unknown",
+      "components": {
+        "skills": [],
+        "commands": [],
+        "agents": [],
+        "hooks": [],
+        "mcpServers": []
+      },
+      "tags": [],
+      "enabled": true,
+      "installedAt": 1767612071926,
+      "path": "/mnt/d/NCO-Dashboard/.nco-workspace/plugins/Agentvibes"
+    },
+    {
+      "id": "zubeid-youtube-mcp-server",
+      "name": "Zubeid youtube mcp server",
+      "package": "zubeid-youtube-mcp-server",
+      "version": "1.0.0",
+      "description": "Plugin: zubeid-youtube-mcp-server",
+      "author": "Unknown",
+      "components": {
+        "skills": [],
+        "commands": [],
+        "agents": [],
+        "hooks": [],
+        "mcpServers": []
+      },
+      "tags": [],
+      "enabled": true,
+      "installedAt": 1767612073974,
+      "path": "/mnt/d/NCO-Dashboard/.nco-workspace/plugins/Zubeid youtube mcp server"
+    },
+    {
+      "id": "-assistant-ui-mcp-docs-server",
+      "name": "Mcp docs server",
+      "package": "@assistant-ui/mcp-docs-server",
+      "version": "1.0.0",
+      "description": "Plugin: @assistant-ui/mcp-docs-server",
+      "author": "Unknown",
+      "components": {
+        "skills": [],
+        "commands": [],
+        "agents": [],
+        "hooks": [],
+        "mcpServers": []
+      },
+      "tags": [],
+      "enabled": true,
+      "installedAt": 1767612079769,
+      "path": "/mnt/d/NCO-Dashboard/.nco-workspace/plugins/Mcp docs server"
+    },
+    {
+      "id": "wshobson-agents",
+      "name": "Agents",
+      "package": "wshobson/agents",
+      "version": "1.0.0",
+      "description": "Plugin: wshobson/agents",
+      "author": "Unknown",
+      "components": {
+        "skills": [],
+        "commands": [],
+        "agents": [],
+        "hooks": [],
+        "mcpServers": []
+      },
+      "tags": [],
+      "enabled": true,
+      "installedAt": 1767612083068,
+      "path": "/mnt/d/NCO-Dashboard/.nco-workspace/plugins/Agents"
+    },
+    {
+      "id": "hesreallyhim-awesome-claude-code",
+      "name": "Awesome Claude Code",
+      "package": "hesreallyhim/awesome-claude-code",
+      "version": "1.0.0",
+      "description": "Plugin: hesreallyhim/awesome-claude-code",
+      "author": "Unknown",
+      "components": {
+        "skills": [],
+        "commands": [],
+        "agents": [],
+        "hooks": [],
+        "mcpServers": []
+      },
+      "tags": [],
+      "enabled": true,
+      "installedAt": 1767612086840,
+      "path": "/mnt/d/NCO-Dashboard/.nco-workspace/plugins/Awesome Claude Code"
+    },
+    {
+      "id": "ComposioHQ-awesome-claude-skills",
+      "name": "Awesome Claude Skills",
+      "package": "ComposioHQ/awesome-claude-skills",
+      "version": "1.0.0",
+      "description": "Plugin: ComposioHQ/awesome-claude-skills",
+      "author": "Unknown",
+      "components": {
+        "skills": [],
+        "commands": [],
+        "agents": [],
+        "hooks": [],
+        "mcpServers": []
+      },
+      "tags": [],
+      "enabled": true,
+      "installedAt": 1767612088197,
+      "path": "/mnt/d/NCO-Dashboard/.nco-workspace/plugins/Awesome Claude Skills"
+    },
+    {
+      "id": "oraios-serena",
+      "name": "Serena",
+      "package": "oraios/serena",
+      "version": "1.0.0",
+      "description": "Plugin: oraios/serena",
+      "author": "Unknown",
+      "components": {
+        "skills": [],
+        "commands": [],
+        "agents": [],
+        "hooks": [],
+        "mcpServers": []
+      },
+      "tags": [],
+      "enabled": true,
+      "installedAt": 1767612091893,
+      "path": "/mnt/d/NCO-Dashboard/.nco-workspace/plugins/Serena"
+    },
+    {
+      "id": "nextlevelbuilder-ui-ux-pro-max-skill",
+      "name": "Ui Ux Pro Max Skill",
+      "package": "nextlevelbuilder/ui-ux-pro-max-skill",
+      "version": "1.0.0",
+      "description": "Plugin: nextlevelbuilder/ui-ux-pro-max-skill",
+      "author": "Unknown",
+      "components": {
+        "skills": [],
+        "commands": [],
+        "agents": [],
+        "hooks": [],
+        "mcpServers": []
+      },
+      "tags": [],
+      "enabled": true,
+      "installedAt": 1767612103011,
+      "path": "/mnt/d/NCO-Dashboard/.nco-workspace/plugins/Ui Ux Pro Max Skill"
+    },
+    {
+      "id": "VoltAgent-awesome-claude-code-subagents",
+      "name": "Awesome Claude Code Subagents",
+      "package": "VoltAgent/awesome-claude-code-subagents",
+      "version": "1.0.0",
+      "description": "Plugin: VoltAgent/awesome-claude-code-subagents",
+      "author": "Unknown",
+      "components": {
+        "skills": [],
+        "commands": [],
+        "agents": [],
+        "hooks": [],
+        "mcpServers": []
+      },
+      "tags": [],
+      "enabled": true,
+      "installedAt": 1767612106539,
+      "path": "/mnt/d/NCO-Dashboard/.nco-workspace/plugins/Awesome Claude Code Subagents"
+    },
+    {
+      "id": "togiberlin-ui-ux-designer-roadmap",
+      "name": "Ui Ux Designer Roadmap",
+      "package": "togiberlin/ui-ux-designer-roadmap",
+      "version": "1.0.0",
+      "description": "Plugin: togiberlin/ui-ux-designer-roadmap",
+      "author": "Unknown",
+      "components": {
+        "skills": [],
+        "commands": [],
+        "agents": [],
+        "hooks": [],
+        "mcpServers": []
+      },
+      "tags": [],
+      "enabled": true,
+      "installedAt": 1767612123804,
+      "path": "/mnt/d/NCO-Dashboard/.nco-workspace/plugins/Ui Ux Designer Roadmap"
+    },
+    {
+      "id": "hendurhance-ui-ux",
+      "name": "Ui Ux",
+      "package": "hendurhance/ui-ux",
+      "version": "1.0.0",
+      "description": "Plugin: hendurhance/ui-ux",
+      "author": "Unknown",
+      "components": {
+        "skills": [],
+        "commands": [],
+        "agents": [],
+        "hooks": [],
+        "mcpServers": []
+      },
+      "tags": [],
+      "enabled": true,
+      "installedAt": 1767612127749,
+      "path": "/mnt/d/NCO-Dashboard/.nco-workspace/plugins/Ui Ux"
+    },
+    {
+      "id": "donnemartin-system-design-primer",
+      "name": "System Design Primer",
+      "package": "donnemartin/system-design-primer",
+      "version": "1.0.0",
+      "description": "Plugin: donnemartin/system-design-primer",
+      "author": "Unknown",
+      "components": {
+        "skills": [],
+        "commands": [],
+        "agents": [],
+        "hooks": [],
+        "mcpServers": []
+      },
+      "tags": [],
+      "enabled": true,
+      "installedAt": 1767612184444,
+      "path": "/mnt/d/NCO-Dashboard/.nco-workspace/plugins/System Design Primer"
+    },
+    {
+      "id": "rustdesk-rustdesk",
+      "name": "Rustdesk",
+      "package": "rustdesk/rustdesk",
+      "version": "1.0.0",
+      "description": "Plugin: rustdesk/rustdesk",
+      "author": "Unknown",
+      "components": {
+        "skills": [],
+        "commands": [],
+        "agents": [],
+        "hooks": [],
+        "mcpServers": []
+      },
+      "tags": [],
+      "enabled": true,
+      "installedAt": 1767612187561,
+      "path": "/mnt/d/NCO-Dashboard/.nco-workspace/plugins/Rustdesk"
+    },
+    {
+      "id": "shadcn-ui-ui",
+      "name": "Ui",
+      "package": "shadcn-ui/ui",
+      "version": "1.0.0",
+      "description": "Plugin: shadcn-ui/ui",
+      "author": "Unknown",
+      "components": {
+        "skills": [],
+        "commands": [],
+        "agents": [],
+        "hooks": [],
+        "mcpServers": []
+      },
+      "tags": [],
+      "enabled": true,
+      "installedAt": 1767612189066,
+      "path": "/mnt/d/NCO-Dashboard/.nco-workspace/plugins/Ui"
+    },
+    {
+      "id": "mui-material-ui",
+      "name": "Material Ui",
+      "package": "mui/material-ui",
+      "version": "1.0.0",
+      "description": "Plugin: mui/material-ui",
+      "author": "Unknown",
+      "components": {
+        "skills": [],
+        "commands": [],
+        "agents": [],
+        "hooks": [],
+        "mcpServers": []
+      },
+      "tags": [],
+      "enabled": true,
+      "installedAt": 1767612194336,
+      "path": "/mnt/d/NCO-Dashboard/.nco-workspace/plugins/Material Ui"
+    },
+    {
+      "id": "ant-design-ant-design",
+      "name": "Ant Design",
+      "package": "ant-design/ant-design",
+      "version": "1.0.0",
+      "description": "Plugin: ant-design/ant-design",
+      "author": "Unknown",
+      "components": {
+        "skills": [],
+        "commands": [],
+        "agents": [],
+        "hooks": [],
+        "mcpServers": []
+      },
+      "tags": [],
+      "enabled": true,
+      "installedAt": 1767612195618,
+      "path": "/mnt/d/NCO-Dashboard/.nco-workspace/plugins/Ant Design"
+    },
+    {
+      "id": "iluwatar-java-design-patterns",
+      "name": "Java Design Patterns",
+      "package": "iluwatar/java-design-patterns",
+      "version": "1.0.0",
+      "description": "Plugin: iluwatar/java-design-patterns",
+      "author": "Unknown",
+      "components": {
+        "skills": [],
+        "commands": [],
+        "agents": [],
+        "hooks": [],
+        "mcpServers": []
+      },
+      "tags": [],
+      "enabled": true,
+      "installedAt": 1767612194808,
+      "path": "/mnt/d/NCO-Dashboard/.nco-workspace/plugins/Java Design Patterns"
+    },
+    {
+      "id": "clash-verge-rev-clash-verge-rev",
+      "name": "Clash Verge Rev",
+      "package": "clash-verge-rev/clash-verge-rev",
+      "version": "1.0.0",
+      "description": "Plugin: clash-verge-rev/clash-verge-rev",
+      "author": "Unknown",
+      "components": {
+        "skills": [],
+        "commands": [],
+        "agents": [],
+        "hooks": [],
+        "mcpServers": []
+      },
+      "tags": [],
+      "enabled": true,
+      "installedAt": 1767612205240,
+      "path": "/mnt/d/NCO-Dashboard/.nco-workspace/plugins/Clash Verge Rev"
+    },
+    {
+      "id": "gin-gonic-gin",
+      "name": "Gin",
+      "package": "gin-gonic/gin",
+      "version": "1.0.0",
+      "description": "Plugin: gin-gonic/gin",
+      "author": "Unknown",
+      "components": {
+        "skills": [],
+        "commands": [],
+        "agents": [],
+        "hooks": [],
+        "mcpServers": []
+      },
+      "tags": [],
+      "enabled": true,
+      "installedAt": 1767612210859,
+      "path": "/mnt/d/NCO-Dashboard/.nco-workspace/plugins/Gin"
+    },
+    {
+      "id": "-dword-design-eslint-plugin-import-alias",
+      "name": "Eslint plugin import alias",
+      "package": "@dword-design/eslint-plugin-import-alias",
+      "version": "1.0.0",
+      "description": "Plugin: @dword-design/eslint-plugin-import-alias",
+      "author": "Unknown",
+      "components": {
+        "skills": [],
+        "commands": [],
+        "agents": [],
+        "hooks": [],
+        "mcpServers": []
+      },
+      "tags": [],
+      "enabled": true,
+      "installedAt": 1767612215296,
+      "path": "/mnt/d/NCO-Dashboard/.nco-workspace/plugins/Eslint plugin import alias"
+    },
+    {
+      "id": "-metamask-eslint-plugin-design-tokens",
+      "name": "Eslint plugin design tokens",
+      "package": "@metamask/eslint-plugin-design-tokens",
+      "version": "1.0.0",
+      "description": "Plugin: @metamask/eslint-plugin-design-tokens",
+      "author": "Unknown",
+      "components": {
+        "skills": [],
+        "commands": [],
+        "agents": [],
+        "hooks": [],
+        "mcpServers": []
+      },
+      "tags": [],
+      "enabled": true,
+      "installedAt": 1767612223259,
+      "path": "/mnt/d/NCO-Dashboard/.nco-workspace/plugins/Eslint plugin design tokens"
+    },
+    {
+      "id": "ByteByteGoHq-system-design-101",
+      "name": "System Design 101",
+      "package": "ByteByteGoHq/system-design-101",
+      "version": "1.0.0",
+      "description": "Plugin: ByteByteGoHq/system-design-101",
+      "author": "Unknown",
+      "components": {
+        "skills": [],
+        "commands": [],
+        "agents": [],
+        "hooks": [],
+        "mcpServers": []
+      },
+      "tags": [],
+      "enabled": true,
+      "installedAt": 1767612257453,
+      "path": "/mnt/d/NCO-Dashboard/.nco-workspace/plugins/System Design 101"
+    },
+    {
+      "id": "bradtraversy-design-resources-for-developers",
+      "name": "Design Resources For Developers",
+      "package": "bradtraversy/design-resources-for-developers",
+      "version": "1.0.0",
+      "description": "Plugin: bradtraversy/design-resources-for-developers",
+      "author": "Unknown",
+      "components": {
+        "skills": [],
+        "commands": [],
+        "agents": [],
+        "hooks": [],
+        "mcpServers": []
+      },
+      "tags": [],
+      "enabled": true,
+      "installedAt": 1767612269643,
+      "path": "/mnt/d/NCO-Dashboard/.nco-workspace/plugins/Design Resources For Developers"
+    },
+    {
+      "id": "microsoft-PowerToys",
+      "name": "PowerToys",
+      "package": "microsoft/PowerToys",
+      "version": "1.0.0",
+      "description": "Plugin: microsoft/PowerToys",
+      "author": "Unknown",
+      "components": {
+        "skills": [],
+        "commands": [],
+        "agents": [],
+        "hooks": [],
+        "mcpServers": []
+      },
+      "tags": [],
+      "enabled": true,
+      "installedAt": 1767612284057,
+      "path": "/mnt/d/NCO-Dashboard/.nco-workspace/plugins/PowerToys"
+    },
+    {
+      "id": "browser-use-browser-use",
+      "name": "Browser Use",
+      "package": "browser-use/browser-use",
+      "version": "1.0.0",
+      "description": "Plugin: browser-use/browser-use",
+      "author": "Unknown",
+      "components": {
+        "skills": [],
+        "commands": [],
+        "agents": [],
+        "hooks": [],
+        "mcpServers": []
+      },
+      "tags": [],
+      "enabled": true,
+      "installedAt": 1767612286231,
+      "path": "/mnt/d/NCO-Dashboard/.nco-workspace/plugins/Browser Use"
+    },
+    {
+      "id": "anthropics-claude-code",
+      "name": "Claude Code",
+      "package": "anthropics/claude-code",
+      "version": "1.0.0",
+      "description": "Plugin: anthropics/claude-code",
+      "author": "Unknown",
+      "components": {
+        "skills": [],
+        "commands": [],
+        "agents": [],
+        "hooks": [],
+        "mcpServers": []
+      },
+      "tags": [],
+      "enabled": true,
+      "installedAt": 1767612287816,
+      "path": "/mnt/d/NCO-Dashboard/.nco-workspace/plugins/Claude Code"
+    },
+    {
+      "id": "makeplane-plane",
+      "name": "Plane",
+      "package": "makeplane/plane",
+      "version": "1.0.0",
+      "description": "Plugin: makeplane/plane",
+      "author": "Unknown",
+      "components": {
+        "skills": [],
+        "commands": [],
+        "agents": [],
+        "hooks": [],
+        "mcpServers": []
+      },
+      "tags": [],
+      "enabled": true,
+      "installedAt": 1767612290026,
+      "path": "/mnt/d/NCO-Dashboard/.nco-workspace/plugins/Plane"
+    },
+    {
+      "id": "crewAIInc-crewAI",
+      "name": "CrewAI",
+      "package": "crewAIInc/crewAI",
+      "version": "1.0.0",
+      "description": "Plugin: crewAIInc/crewAI",
+      "author": "Unknown",
+      "components": {
+        "skills": [],
+        "commands": [],
+        "agents": [],
+        "hooks": [],
+        "mcpServers": []
+      },
+      "tags": [],
+      "enabled": true,
+      "installedAt": 1767612291632,
+      "path": "/mnt/d/NCO-Dashboard/.nco-workspace/plugins/CrewAI"
+    },
+    {
+      "id": "LAION-AI-Open-Assistant",
+      "name": "Open Assistant",
+      "package": "LAION-AI/Open-Assistant",
+      "version": "1.0.0",
+      "description": "Plugin: LAION-AI/Open-Assistant",
+      "author": "Unknown",
+      "components": {
+        "skills": [],
+        "commands": [],
+        "agents": [],
+        "hooks": [],
+        "mcpServers": []
+      },
+      "tags": [],
+      "enabled": true,
+      "installedAt": 1767612293590,
+      "path": "/mnt/d/NCO-Dashboard/.nco-workspace/plugins/Open Assistant"
+    },
+    {
+      "id": "chenfei-wu-TaskMatrix",
+      "name": "TaskMatrix",
+      "package": "chenfei-wu/TaskMatrix",
+      "version": "1.0.0",
+      "description": "Plugin: chenfei-wu/TaskMatrix",
+      "author": "Unknown",
+      "components": {
+        "skills": [],
+        "commands": [],
+        "agents": [],
+        "hooks": [],
+        "mcpServers": []
+      },
+      "tags": [],
+      "enabled": true,
+      "installedAt": 1767612296117,
+      "path": "/mnt/d/NCO-Dashboard/.nco-workspace/plugins/TaskMatrix"
+    },
+    {
+      "id": "eyaltoledano-claude-task-master",
+      "name": "Claude Task Master",
+      "package": "eyaltoledano/claude-task-master",
+      "version": "1.0.0",
+      "description": "Plugin: eyaltoledano/claude-task-master",
+      "author": "Unknown",
+      "components": {
+        "skills": [],
+        "commands": [],
+        "agents": [],
+        "hooks": [],
+        "mcpServers": []
+      },
+      "tags": [],
+      "enabled": true,
+      "installedAt": 1767612307115,
+      "path": "/mnt/d/NCO-Dashboard/.nco-workspace/plugins/Claude Task Master"
+    },
+    {
+      "id": "plandex-ai-plandex",
+      "name": "Plandex",
+      "package": "plandex-ai/plandex",
+      "version": "1.0.0",
+      "description": "Plugin: plandex-ai/plandex",
+      "author": "Unknown",
+      "components": {
+        "skills": [],
+        "commands": [],
+        "agents": [],
+        "hooks": [],
+        "mcpServers": []
+      },
+      "tags": [],
+      "enabled": true,
+      "installedAt": 1767612346419,
+      "path": "/mnt/d/NCO-Dashboard/.nco-workspace/plugins/Plandex"
+    },
+    {
+      "id": "BloopAI-vibe-kanban",
+      "name": "Vibe Kanban",
+      "package": "BloopAI/vibe-kanban",
+      "version": "1.0.0",
+      "description": "Plugin: BloopAI/vibe-kanban",
+      "author": "Unknown",
+      "components": {
+        "skills": [],
+        "commands": [],
+        "agents": [],
+        "hooks": [],
+        "mcpServers": []
+      },
+      "tags": [],
+      "enabled": true,
+      "installedAt": 1767668153894,
+      "path": "/mnt/d/NCO-Dashboard/.nco-workspace/plugins/Vibe Kanban"
+    },
+    {
+      "id": "trimstray-the-book-of-secret-knowledge",
+      "name": "The Book Of Secret Knowledge",
+      "package": "trimstray/the-book-of-secret-knowledge",
+      "version": "1.0.0",
+      "description": "Plugin: trimstray/the-book-of-secret-knowledge",
+      "author": "Unknown",
+      "components": {
+        "skills": [],
+        "commands": [],
+        "agents": [],
+        "hooks": [],
+        "mcpServers": []
+      },
+      "tags": [],
+      "enabled": true,
+      "installedAt": 1767668199182,
+      "path": "/mnt/d/NCO-Dashboard/.nco-workspace/plugins/The Book Of Secret Knowledge"
+    },
+    {
+      "id": "-oclif-plugin-plugins",
+      "name": "Plugin plugins",
+      "package": "@oclif/plugin-plugins",
+      "version": "1.0.0",
+      "description": "Plugin: @oclif/plugin-plugins",
+      "author": "Unknown",
+      "components": {
+        "skills": [],
+        "commands": [],
+        "agents": [],
+        "hooks": [],
+        "mcpServers": []
+      },
+      "tags": [],
+      "enabled": true,
+      "installedAt": 1767668215201,
+      "path": "/mnt/d/NCO-Dashboard/.nco-workspace/plugins/Plugin plugins"
+    },
+    {
+      "id": "-vue-cli-plugin-router",
+      "name": "Cli plugin router",
+      "package": "@vue/cli-plugin-router",
+      "version": "1.0.0",
+      "description": "Plugin: @vue/cli-plugin-router",
+      "author": "Unknown",
+      "components": {
+        "skills": [],
+        "commands": [],
+        "agents": [],
+        "hooks": [],
+        "mcpServers": []
+      },
+      "tags": [],
+      "enabled": true,
+      "installedAt": 1767668217733,
+      "path": "/mnt/d/NCO-Dashboard/.nco-workspace/plugins/Cli plugin router"
+    },
+    {
+      "id": "-vue-cli-plugin-vuex",
+      "name": "Cli plugin vuex",
+      "package": "@vue/cli-plugin-vuex",
+      "version": "1.0.0",
+      "description": "Plugin: @vue/cli-plugin-vuex",
+      "author": "Unknown",
+      "components": {
+        "skills": [],
+        "commands": [],
+        "agents": [],
+        "hooks": [],
+        "mcpServers": []
+      },
+      "tags": [],
+      "enabled": true,
+      "installedAt": 1767668220415,
+      "path": "/mnt/d/NCO-Dashboard/.nco-workspace/plugins/Cli plugin vuex"
+    },
+    {
+      "id": "-oclif-plugin-version",
+      "name": "Plugin version",
+      "package": "@oclif/plugin-version",
+      "version": "1.0.0",
+      "description": "Plugin: @oclif/plugin-version",
+      "author": "Unknown",
+      "components": {
+        "skills": [],
+        "commands": [],
+        "agents": [],
+        "hooks": [],
+        "mcpServers": []
+      },
+      "tags": [],
+      "enabled": true,
+      "installedAt": 1767668234637,
+      "path": "/mnt/d/NCO-Dashboard/.nco-workspace/plugins/Plugin version"
+    },
+    {
+      "id": "-salesforce-plugin-info",
+      "name": "Plugin info",
+      "package": "@salesforce/plugin-info",
+      "version": "1.0.0",
+      "description": "Plugin: @salesforce/plugin-info",
+      "author": "Unknown",
+      "components": {
+        "skills": [],
+        "commands": [],
+        "agents": [],
+        "hooks": [],
+        "mcpServers": []
+      },
+      "tags": [],
+      "enabled": true,
+      "installedAt": 1767668244948,
+      "path": "/mnt/d/NCO-Dashboard/.nco-workspace/plugins/Plugin info"
+    },
+    {
+      "id": "-oclif-plugin-warn-if-update-available",
+      "name": "Plugin warn if update available",
+      "package": "@oclif/plugin-warn-if-update-available",
+      "version": "1.0.0",
+      "description": "Plugin: @oclif/plugin-warn-if-update-available",
+      "author": "Unknown",
+      "components": {
+        "skills": [],
+        "commands": [],
+        "agents": [],
+        "hooks": [],
+        "mcpServers": []
+      },
+      "tags": [],
+      "enabled": true,
+      "installedAt": 1767668246652,
+      "path": "/mnt/d/NCO-Dashboard/.nco-workspace/plugins/Plugin warn if update available"
+    },
+    {
+      "id": "-salesforce-plugin-telemetry",
+      "name": "Plugin telemetry",
+      "package": "@salesforce/plugin-telemetry",
+      "version": "1.0.0",
+      "description": "Plugin: @salesforce/plugin-telemetry",
+      "author": "Unknown",
+      "components": {
+        "skills": [],
+        "commands": [],
+        "agents": [],
+        "hooks": [],
+        "mcpServers": []
+      },
+      "tags": [],
+      "enabled": true,
+      "installedAt": 1767668248943,
+      "path": "/mnt/d/NCO-Dashboard/.nco-workspace/plugins/Plugin telemetry"
+    },
+    {
+      "id": "cline-cline",
+      "name": "Cline",
+      "package": "cline/cline",
+      "version": "1.0.0",
+      "description": "Plugin: cline/cline",
+      "author": "Unknown",
+      "components": {
+        "skills": [],
+        "commands": [],
+        "agents": [],
+        "hooks": [],
+        "mcpServers": []
+      },
+      "tags": [],
+      "enabled": true,
+      "installedAt": 1767668265124,
+      "path": "/mnt/d/NCO-Dashboard/.nco-workspace/plugins/Cline"
+    },
+    {
+      "id": "hoppscotch-hoppscotch",
+      "name": "Hoppscotch",
+      "package": "hoppscotch/hoppscotch",
+      "version": "1.0.0",
+      "description": "Plugin: hoppscotch/hoppscotch",
+      "author": "Unknown",
+      "components": {
+        "skills": [],
+        "commands": [],
+        "agents": [],
+        "hooks": [],
+        "mcpServers": []
+      },
+      "tags": [],
+      "enabled": true,
+      "installedAt": 1767668268176,
+      "path": "/mnt/d/NCO-Dashboard/.nco-workspace/plugins/Hoppscotch"
+    },
+    {
+      "id": "google-gemini-gemini-cli",
+      "name": "Gemini Cli",
+      "package": "google-gemini/gemini-cli",
+      "version": "1.0.0",
+      "description": "Plugin: google-gemini/gemini-cli",
+      "author": "Unknown",
+      "components": {
+        "skills": [],
+        "commands": [],
+        "agents": [],
+        "hooks": [],
+        "mcpServers": []
+      },
+      "tags": [],
+      "enabled": true,
+      "installedAt": 1767668269853,
+      "path": "/mnt/d/NCO-Dashboard/.nco-workspace/plugins/Gemini Cli"
+    },
+    {
+      "id": "-salesforce-plugin-settings",
+      "name": "Plugin settings",
+      "package": "@salesforce/plugin-settings",
+      "version": "1.0.0",
+      "description": "Plugin: @salesforce/plugin-settings",
+      "author": "Unknown",
+      "components": {
+        "skills": [],
+        "commands": [],
+        "agents": [],
+        "hooks": [],
+        "mcpServers": []
+      },
+      "tags": [],
+      "enabled": true,
+      "installedAt": 1767668272943,
+      "path": "/mnt/d/NCO-Dashboard/.nco-workspace/plugins/Plugin settings"
+    },
+    {
+      "id": "-oclif-plugin-help",
+      "name": "Plugin help",
+      "package": "@oclif/plugin-help",
+      "version": "1.0.0",
+      "description": "Plugin: @oclif/plugin-help",
+      "author": "Unknown",
+      "components": {
+        "skills": [],
+        "commands": [],
+        "agents": [],
+        "hooks": [],
+        "mcpServers": []
+      },
+      "tags": [],
+      "enabled": true,
+      "installedAt": 1767668274556,
+      "path": "/mnt/d/NCO-Dashboard/.nco-workspace/plugins/Plugin help"
+    },
+    {
+      "id": "-expo-plugin-warn-if-update-available",
+      "name": "Plugin warn if update available",
+      "package": "@expo/plugin-warn-if-update-available",
+      "version": "1.0.0",
+      "description": "Plugin: @expo/plugin-warn-if-update-available",
+      "author": "Unknown",
+      "components": {
+        "skills": [],
+        "commands": [],
+        "agents": [],
+        "hooks": [],
+        "mcpServers": []
+      },
+      "tags": [],
+      "enabled": true,
+      "installedAt": 1767668276251,
+      "path": "/mnt/d/NCO-Dashboard/.nco-workspace/plugins/Plugin warn if update available"
+    },
+    {
+      "id": "cli-cli",
+      "name": "Cli",
+      "package": "cli/cli",
+      "version": "1.0.0",
+      "description": "Plugin: cli/cli",
+      "author": "Unknown",
+      "components": {
+        "skills": [],
+        "commands": [],
+        "agents": [],
+        "hooks": [],
+        "mcpServers": []
+      },
+      "tags": [],
+      "enabled": true,
+      "installedAt": 1767668291971,
+      "path": "/mnt/d/NCO-Dashboard/.nco-workspace/plugins/Cli"
+    },
+    {
+      "id": "-vercel-detect-agent",
+      "name": "Detect agent",
+      "package": "@vercel/detect-agent",
+      "version": "1.0.0",
+      "description": "Plugin: @vercel/detect-agent",
+      "author": "Unknown",
+      "components": {
+        "skills": [],
+        "commands": [],
+        "agents": [],
+        "hooks": [],
+        "mcpServers": []
+      },
+      "tags": [],
+      "enabled": true,
+      "installedAt": 1767668379093,
+      "path": "/mnt/d/NCO-Dashboard/.nco-workspace/plugins/Detect agent"
+    },
+    {
+      "id": "-salesforce-plugin-agent",
+      "name": "Plugin agent",
+      "package": "@salesforce/plugin-agent",
+      "version": "1.0.0",
+      "description": "Plugin: @salesforce/plugin-agent",
+      "author": "Unknown",
+      "components": {
+        "skills": [],
+        "commands": [],
+        "agents": [],
+        "hooks": [],
+        "mcpServers": []
+      },
+      "tags": [],
+      "enabled": true,
+      "installedAt": 1767668384805,
+      "path": "/mnt/d/NCO-Dashboard/.nco-workspace/plugins/Plugin agent"
+    },
+    {
+      "id": "langflow-ai-langflow",
+      "name": "Langflow",
+      "package": "langflow-ai/langflow",
+      "version": "1.0.0",
+      "description": "Plugin: langflow-ai/langflow",
+      "author": "Unknown",
+      "components": {
+        "skills": [],
+        "commands": [],
+        "agents": [],
+        "hooks": [],
+        "mcpServers": []
+      },
+      "tags": [],
+      "enabled": true,
+      "installedAt": 1767668388777,
+      "path": "/mnt/d/NCO-Dashboard/.nco-workspace/plugins/Langflow"
+    },
+    {
+      "id": "agenthints",
+      "name": "Agenthints",
+      "package": "agenthints",
+      "version": "1.0.0",
+      "description": "Plugin: agenthints",
+      "author": "Unknown",
+      "components": {
+        "skills": [],
+        "commands": [],
+        "agents": [],
+        "hooks": [],
+        "mcpServers": []
+      },
+      "tags": [],
+      "enabled": true,
+      "installedAt": 1767668392575,
+      "path": "/mnt/d/NCO-Dashboard/.nco-workspace/plugins/Agenthints"
+    },
+    {
+      "id": "langgenius-dify",
+      "name": "Dify",
+      "package": "langgenius/dify",
+      "version": "1.0.0",
+      "description": "Plugin: langgenius/dify",
+      "author": "Unknown",
+      "components": {
+        "skills": [],
+        "commands": [],
+        "agents": [],
+        "hooks": [],
+        "mcpServers": []
+      },
+      "tags": [],
+      "enabled": true,
+      "installedAt": 1767668397437,
+      "path": "/mnt/d/NCO-Dashboard/.nco-workspace/plugins/Dify"
+    },
+    {
+      "id": "langchain-ai-langchain",
+      "name": "Langchain",
+      "package": "langchain-ai/langchain",
+      "version": "1.0.0",
+      "description": "Plugin: langchain-ai/langchain",
+      "author": "Unknown",
+      "components": {
+        "skills": [],
+        "commands": [],
+        "agents": [],
+        "hooks": [],
+        "mcpServers": []
+      },
+      "tags": [],
+      "enabled": true,
+      "installedAt": 1767668398729,
+      "path": "/mnt/d/NCO-Dashboard/.nco-workspace/plugins/Langchain"
+    },
+    {
+      "id": "cline",
+      "name": "Cline",
+      "package": "cline",
+      "version": "1.0.0",
+      "description": "Plugin: cline",
+      "author": "Unknown",
+      "components": {
+        "skills": [],
+        "commands": [],
+        "agents": [],
+        "hooks": [],
+        "mcpServers": []
+      },
+      "tags": [],
+      "enabled": true,
+      "installedAt": 1767668402702,
+      "path": "/mnt/d/NCO-Dashboard/.nco-workspace/plugins/Cline"
+    },
+    {
+      "id": "clasp-ai",
+      "name": "Clasp ai",
+      "package": "clasp-ai",
+      "version": "1.0.0",
+      "description": "Plugin: clasp-ai",
+      "author": "Unknown",
+      "components": {
+        "skills": [],
+        "commands": [],
+        "agents": [],
+        "hooks": [],
+        "mcpServers": []
+      },
+      "tags": [],
+      "enabled": true,
+      "installedAt": 1767668412368,
+      "path": "/mnt/d/NCO-Dashboard/.nco-workspace/plugins/Clasp ai"
+    },
+    {
+      "id": "x1xhlol-system-prompts-and-models-of-ai-tools",
+      "name": "System Prompts And Models Of Ai Tools",
+      "package": "x1xhlol/system-prompts-and-models-of-ai-tools",
+      "version": "1.0.0",
+      "description": "Plugin: x1xhlol/system-prompts-and-models-of-ai-tools",
+      "author": "Unknown",
+      "components": {
+        "skills": [],
+        "commands": [],
+        "agents": [],
+        "hooks": [],
+        "mcpServers": []
+      },
+      "tags": [],
+      "enabled": true,
+      "installedAt": 1767668413423,
+      "path": "/mnt/d/NCO-Dashboard/.nco-workspace/plugins/System Prompts And Models Of Ai Tools"
+    },
+    {
+      "id": "Shubhamsaboo-awesome-llm-apps",
+      "name": "Awesome Llm Apps",
+      "package": "Shubhamsaboo/awesome-llm-apps",
+      "version": "1.0.0",
+      "description": "Plugin: Shubhamsaboo/awesome-llm-apps",
+      "author": "Unknown",
+      "components": {
+        "skills": [],
+        "commands": [],
+        "agents": [],
+        "hooks": [],
+        "mcpServers": []
+      },
+      "tags": [],
+      "enabled": true,
+      "installedAt": 1767668420413,
+      "path": "/mnt/d/NCO-Dashboard/.nco-workspace/plugins/Awesome Llm Apps"
+    },
+    {
+      "id": "infiniflow-ragflow",
+      "name": "Ragflow",
+      "package": "infiniflow/ragflow",
+      "version": "1.0.0",
+      "description": "Plugin: infiniflow/ragflow",
+      "author": "Unknown",
+      "components": {
+        "skills": [],
+        "commands": [],
+        "agents": [],
+        "hooks": [],
+        "mcpServers": []
+      },
+      "tags": [],
+      "enabled": true,
+      "installedAt": 1767668424936,
+      "path": "/mnt/d/NCO-Dashboard/.nco-workspace/plugins/Ragflow"
+    },
+    {
+      "id": "lobehub-lobe-chat",
+      "name": "Lobe Chat",
+      "package": "lobehub/lobe-chat",
+      "version": "1.0.0",
+      "description": "Plugin: lobehub/lobe-chat",
+      "author": "Unknown",
+      "components": {
+        "skills": [],
+        "commands": [],
+        "agents": [],
+        "hooks": [],
+        "mcpServers": []
+      },
+      "tags": [],
+      "enabled": true,
+      "installedAt": 1767668426119,
+      "path": "/mnt/d/NCO-Dashboard/.nco-workspace/plugins/Lobe Chat"
+    },
+    {
+      "id": "dair-ai-Prompt-Engineering-Guide",
+      "name": "Prompt Engineering Guide",
+      "package": "dair-ai/Prompt-Engineering-Guide",
+      "version": "1.0.0",
+      "description": "Plugin: dair-ai/Prompt-Engineering-Guide",
+      "author": "Unknown",
+      "components": {
+        "skills": [],
+        "commands": [],
+        "agents": [],
+        "hooks": [],
+        "mcpServers": []
+      },
+      "tags": [],
+      "enabled": true,
+      "installedAt": 1767668428508,
+      "path": "/mnt/d/NCO-Dashboard/.nco-workspace/plugins/Prompt Engineering Guide"
+    },
+    {
+      "id": "ansible-ansible",
+      "name": "Ansible",
+      "package": "ansible/ansible",
+      "version": "1.0.0",
+      "description": "Plugin: ansible/ansible",
+      "author": "Unknown",
+      "components": {
+        "skills": [],
+        "commands": [],
+        "agents": [],
+        "hooks": [],
+        "mcpServers": []
+      },
+      "tags": [],
+      "enabled": true,
+      "installedAt": 1767668432465,
+      "path": "/mnt/d/NCO-Dashboard/.nco-workspace/plugins/Ansible"
+    },
+    {
+      "id": "FoundationAgents-MetaGPT",
+      "name": "MetaGPT",
+      "package": "FoundationAgents/MetaGPT",
+      "version": "1.0.0",
+      "description": "Plugin: FoundationAgents/MetaGPT",
+      "author": "Unknown",
+      "components": {
+        "skills": [],
+        "commands": [],
+        "agents": [],
+        "hooks": [],
+        "mcpServers": []
+      },
+      "tags": [],
+      "enabled": true,
+      "installedAt": 1767668433281,
+      "path": "/mnt/d/NCO-Dashboard/.nco-workspace/plugins/MetaGPT"
+    },
+    {
+      "id": "OpenBB-finance-OpenBB",
+      "name": "OpenBB",
+      "package": "OpenBB-finance/OpenBB",
+      "version": "1.0.0",
+      "description": "Plugin: OpenBB-finance/OpenBB",
+      "author": "Unknown",
+      "components": {
+        "skills": [],
+        "commands": [],
+        "agents": [],
+        "hooks": [],
+        "mcpServers": []
+      },
+      "tags": [],
+      "enabled": true,
+      "installedAt": 1767668434440,
+      "path": "/mnt/d/NCO-Dashboard/.nco-workspace/plugins/OpenBB"
+    },
+    {
+      "id": "openai-codex",
+      "name": "Codex",
+      "package": "openai/codex",
+      "version": "1.0.0",
+      "description": "Plugin: openai/codex",
+      "author": "Unknown",
+      "components": {
+        "skills": [],
+        "commands": [],
+        "agents": [],
+        "hooks": [],
+        "mcpServers": []
+      },
+      "tags": [],
+      "enabled": true,
+      "installedAt": 1767668437594,
+      "path": "/mnt/d/NCO-Dashboard/.nco-workspace/plugins/Codex"
+    },
+    {
+      "id": "microsoft-autogen",
+      "name": "Autogen",
+      "package": "microsoft/autogen",
+      "version": "1.0.0",
+      "description": "Plugin: microsoft/autogen",
+      "author": "Unknown",
+      "components": {
+        "skills": [],
+        "commands": [],
+        "agents": [],
+        "hooks": [],
+        "mcpServers": []
+      },
+      "tags": [],
+      "enabled": true,
+      "installedAt": 1767668438727,
+      "path": "/mnt/d/NCO-Dashboard/.nco-workspace/plugins/Autogen"
+    },
+    {
+      "id": "Mintplex-Labs-anything-llm",
+      "name": "Anything Llm",
+      "package": "Mintplex-Labs/anything-llm",
+      "version": "1.0.0",
+      "description": "Plugin: Mintplex-Labs/anything-llm",
+      "author": "Unknown",
+      "components": {
+        "skills": [],
+        "commands": [],
+        "agents": [],
+        "hooks": [],
+        "mcpServers": []
+      },
+      "tags": [],
+      "enabled": true,
+      "installedAt": 1767668440941,
+      "path": "/mnt/d/NCO-Dashboard/.nco-workspace/plugins/Anything Llm"
+    },
+    {
+      "id": "opendatalab-MinerU",
+      "name": "MinerU",
+      "package": "opendatalab/MinerU",
+      "version": "1.0.0",
+      "description": "Plugin: opendatalab/MinerU",
+      "author": "Unknown",
+      "components": {
+        "skills": [],
+        "commands": [],
+        "agents": [],
+        "hooks": [],
+        "mcpServers": []
+      },
+      "tags": [],
+      "enabled": true,
+      "installedAt": 1767668442653,
+      "path": "/mnt/d/NCO-Dashboard/.nco-workspace/plugins/MinerU"
+    },
+    {
+      "id": "anomalyco-opencode",
+      "name": "Opencode",
+      "package": "anomalyco/opencode",
+      "version": "1.0.0",
+      "description": "Plugin: anomalyco/opencode",
+      "author": "Unknown",
+      "components": {
+        "skills": [],
+        "commands": [],
+        "agents": [],
+        "hooks": [],
+        "mcpServers": []
+      },
+      "tags": [],
+      "enabled": true,
+      "installedAt": 1767668445506,
+      "path": "/mnt/d/NCO-Dashboard/.nco-workspace/plugins/Opencode"
+    },
+    {
+      "id": "huginn-huginn",
+      "name": "Huginn",
+      "package": "huginn/huginn",
+      "version": "1.0.0",
+      "description": "Plugin: huginn/huginn",
+      "author": "Unknown",
+      "components": {
+        "skills": [],
+        "commands": [],
+        "agents": [],
+        "hooks": [],
+        "mcpServers": []
+      },
+      "tags": [],
+      "enabled": true,
+      "installedAt": 1767668448117,
+      "path": "/mnt/d/NCO-Dashboard/.nco-workspace/plugins/Huginn"
+    },
+    {
+      "id": "microsoft-ai-agents-for-beginners",
+      "name": "Ai Agents For Beginners",
+      "package": "microsoft/ai-agents-for-beginners",
+      "version": "1.0.0",
+      "description": "Plugin: microsoft/ai-agents-for-beginners",
+      "author": "Unknown",
+      "components": {
+        "skills": [],
+        "commands": [],
+        "agents": [],
+        "hooks": [],
+        "mcpServers": []
+      },
+      "tags": [],
+      "enabled": true,
+      "installedAt": 1767668449162,
+      "path": "/mnt/d/NCO-Dashboard/.nco-workspace/plugins/Ai Agents For Beginners"
+    },
+    {
+      "id": "mem0ai-mem0",
+      "name": "Mem0",
+      "package": "mem0ai/mem0",
+      "version": "1.0.0",
+      "description": "Plugin: mem0ai/mem0",
+      "author": "Unknown",
+      "components": {
+        "skills": [],
+        "commands": [],
+        "agents": [],
+        "hooks": [],
+        "mcpServers": []
+      },
+      "tags": [],
+      "enabled": true,
+      "installedAt": 1767668453464,
+      "path": "/mnt/d/NCO-Dashboard/.nco-workspace/plugins/Mem0"
+    },
+    {
+      "id": "reworkd-AgentGPT",
+      "name": "AgentGPT",
+      "package": "reworkd/AgentGPT",
+      "version": "1.0.0",
+      "description": "Plugin: reworkd/AgentGPT",
+      "author": "Unknown",
+      "components": {
+        "skills": [],
+        "commands": [],
+        "agents": [],
+        "hooks": [],
+        "mcpServers": []
+      },
+      "tags": [],
+      "enabled": true,
+      "installedAt": 1767668463808,
+      "path": "/mnt/d/NCO-Dashboard/.nco-workspace/plugins/AgentGPT"
+    },
+    {
+      "id": "agno-agi-agno",
+      "name": "Agno",
+      "package": "agno-agi/agno",
+      "version": "1.0.0",
+      "description": "Plugin: agno-agi/agno",
+      "author": "Unknown",
+      "components": {
+        "skills": [],
+        "commands": [],
+        "agents": [],
+        "hooks": [],
+        "mcpServers": []
+      },
+      "tags": [],
+      "enabled": true,
+      "installedAt": 1767668465391,
+      "path": "/mnt/d/NCO-Dashboard/.nco-workspace/plugins/Agno"
+    },
+    {
+      "id": "anthropics-skills",
+      "name": "Skills",
+      "package": "anthropics/skills",
+      "version": "1.0.0",
+      "description": "Plugin: anthropics/skills",
+      "author": "Unknown",
+      "components": {
+        "skills": [],
+        "commands": [],
+        "agents": [],
+        "hooks": [],
+        "mcpServers": []
+      },
+      "tags": [],
+      "enabled": true,
+      "installedAt": 1767668468238,
+      "path": "/mnt/d/NCO-Dashboard/.nco-workspace/plugins/Skills"
+    },
+    {
+      "id": "danny-avila-LibreChat",
+      "name": "LibreChat",
+      "package": "danny-avila/LibreChat",
+      "version": "1.0.0",
+      "description": "Plugin: danny-avila/LibreChat",
+      "author": "Unknown",
+      "components": {
+        "skills": [],
+        "commands": [],
+        "agents": [],
+        "hooks": [],
+        "mcpServers": []
+      },
+      "tags": [],
+      "enabled": true,
+      "installedAt": 1767668471906,
+      "path": "/mnt/d/NCO-Dashboard/.nco-workspace/plugins/LibreChat"
+    },
+    {
+      "id": "666ghj-BettaFish",
+      "name": "BettaFish",
+      "package": "666ghj/BettaFish",
+      "version": "1.0.0",
+      "description": "Plugin: 666ghj/BettaFish",
+      "author": "Unknown",
+      "components": {
+        "skills": [],
+        "commands": [],
+        "agents": [],
+        "hooks": [],
+        "mcpServers": []
+      },
+      "tags": [],
+      "enabled": true,
+      "installedAt": 1767668473648,
+      "path": "/mnt/d/NCO-Dashboard/.nco-workspace/plugins/BettaFish"
+    },
+    {
+      "id": "warpdotdev-Warp",
+      "name": "Warp",
+      "package": "warpdotdev/Warp",
+      "version": "1.0.0",
+      "description": "Plugin: warpdotdev/Warp",
+      "author": "Unknown",
+      "components": {
+        "skills": [],
+        "commands": [],
+        "agents": [],
+        "hooks": [],
+        "mcpServers": []
+      },
+      "tags": [],
+      "enabled": true,
+      "installedAt": 1767668481154,
+      "path": "/mnt/d/NCO-Dashboard/.nco-workspace/plugins/Warp"
+    },
+    {
+      "id": "e2b-dev-awesome-ai-agents",
+      "name": "Awesome Ai Agents",
+      "package": "e2b-dev/awesome-ai-agents",
+      "version": "1.0.0",
+      "description": "Plugin: e2b-dev/awesome-ai-agents",
+      "author": "Unknown",
+      "components": {
+        "skills": [],
+        "commands": [],
+        "agents": [],
+        "hooks": [],
+        "mcpServers": []
+      },
+      "tags": [],
+      "enabled": true,
+      "installedAt": 1767668497461,
+      "path": "/mnt/d/NCO-Dashboard/.nco-workspace/plugins/Awesome Ai Agents"
+    },
+    {
+      "id": "ohmyzsh-ohmyzsh",
+      "name": "Ohmyzsh",
+      "package": "ohmyzsh/ohmyzsh",
+      "version": "1.0.0",
+      "description": "Plugin: ohmyzsh/ohmyzsh",
+      "author": "Unknown",
+      "components": {
+        "skills": [],
+        "commands": [],
+        "agents": [],
+        "hooks": [],
+        "mcpServers": []
+      },
+      "tags": [],
+      "enabled": true,
+      "installedAt": 1767668558958,
+      "path": "/mnt/d/NCO-Dashboard/.nco-workspace/plugins/Ohmyzsh"
+    },
+    {
+      "id": "Significant-Gravitas-AutoGPT",
+      "name": "AutoGPT",
+      "package": "Significant-Gravitas/AutoGPT",
+      "version": "1.0.0",
+      "description": "Plugin: Significant-Gravitas/AutoGPT",
+      "author": "Unknown",
+      "components": {
+        "skills": [],
+        "commands": [],
+        "agents": [],
+        "hooks": [],
+        "mcpServers": []
+      },
+      "tags": [],
+      "enabled": true,
+      "installedAt": 1767668563055,
+      "path": "/mnt/d/NCO-Dashboard/.nco-workspace/plugins/AutoGPT"
+    },
+    {
+      "id": "serverless-serverless",
+      "name": "Serverless",
+      "package": "serverless/serverless",
+      "version": "1.0.0",
+      "description": "Plugin: serverless/serverless",
+      "author": "Unknown",
+      "components": {
+        "skills": [],
+        "commands": [],
+        "agents": [],
+        "hooks": [],
+        "mcpServers": []
+      },
+      "tags": [],
+      "enabled": true,
+      "installedAt": 1767668571463,
+      "path": "/mnt/d/NCO-Dashboard/.nco-workspace/plugins/Serverless"
+    },
+    {
+      "id": "zsh-users-zsh-autosuggestions",
+      "name": "Zsh Autosuggestions",
+      "package": "zsh-users/zsh-autosuggestions",
+      "version": "1.0.0",
+      "description": "Plugin: zsh-users/zsh-autosuggestions",
+      "author": "Unknown",
+      "components": {
+        "skills": [],
+        "commands": [],
+        "agents": [],
+        "hooks": [],
+        "mcpServers": []
+      },
+      "tags": [],
+      "enabled": true,
+      "installedAt": 1767668573169,
+      "path": "/mnt/d/NCO-Dashboard/.nco-workspace/plugins/Zsh Autosuggestions"
+    },
+    {
+      "id": "withfig-autocomplete",
+      "name": "Autocomplete",
+      "package": "withfig/autocomplete",
+      "version": "1.0.0",
+      "description": "Plugin: withfig/autocomplete",
+      "author": "Unknown",
+      "components": {
+        "skills": [],
+        "commands": [],
+        "agents": [],
+        "hooks": [],
+        "mcpServers": []
+      },
+      "tags": [],
+      "enabled": true,
+      "installedAt": 1767668589336,
+      "path": "/mnt/d/NCO-Dashboard/.nco-workspace/plugins/Autocomplete"
+    },
+    {
+      "id": "highlightjs-highlight.js",
+      "name": "Highlight.js",
+      "package": "highlightjs/highlight.js",
+      "version": "1.0.0",
+      "description": "Plugin: highlightjs/highlight.js",
+      "author": "Unknown",
+      "components": {
+        "skills": [],
+        "commands": [],
+        "agents": [],
+        "hooks": [],
+        "mcpServers": []
+      },
+      "tags": [],
+      "enabled": true,
+      "installedAt": 1767668591169,
+      "path": "/mnt/d/NCO-Dashboard/.nco-workspace/plugins/Highlight.js"
+    },
+    {
+      "id": "postcss-autoprefixer",
+      "name": "Autoprefixer",
+      "package": "postcss/autoprefixer",
+      "version": "1.0.0",
+      "description": "Plugin: postcss/autoprefixer",
+      "author": "Unknown",
+      "components": {
+        "skills": [],
+        "commands": [],
+        "agents": [],
+        "hooks": [],
+        "mcpServers": []
+      },
+      "tags": [],
+      "enabled": true,
+      "installedAt": 1767668594136,
+      "path": "/mnt/d/NCO-Dashboard/.nco-workspace/plugins/Autoprefixer"
+    },
+    {
+      "id": "certbot-certbot",
+      "name": "Certbot",
+      "package": "certbot/certbot",
+      "version": "1.0.0",
+      "description": "Plugin: certbot/certbot",
+      "author": "Unknown",
+      "components": {
+        "skills": [],
+        "commands": [],
+        "agents": [],
+        "hooks": [],
+        "mcpServers": []
+      },
+      "tags": [],
+      "enabled": true,
+      "installedAt": 1767668595465,
+      "path": "/mnt/d/NCO-Dashboard/.nco-workspace/plugins/Certbot"
+    },
+    {
+      "id": "AutomaApp-automa",
+      "name": "Automa",
+      "package": "AutomaApp/automa",
+      "version": "1.0.0",
+      "description": "Plugin: AutomaApp/automa",
+      "author": "Unknown",
+      "components": {
+        "skills": [],
+        "commands": [],
+        "agents": [],
+        "hooks": [],
+        "mcpServers": []
+      },
+      "tags": [],
+      "enabled": true,
+      "installedAt": 1767668597544,
+      "path": "/mnt/d/NCO-Dashboard/.nco-workspace/plugins/Automa"
+    },
+    {
+      "id": "zai-org-Open-AutoGLM",
+      "name": "Open AutoGLM",
+      "package": "zai-org/Open-AutoGLM",
+      "version": "1.0.0",
+      "description": "Plugin: zai-org/Open-AutoGLM",
+      "author": "Unknown",
+      "components": {
+        "skills": [],
+        "commands": [],
+        "agents": [],
+        "hooks": [],
+        "mcpServers": []
+      },
+      "tags": [],
+      "enabled": true,
+      "installedAt": 1767668600902,
+      "path": "/mnt/d/NCO-Dashboard/.nco-workspace/plugins/Open AutoGLM"
+    },
+    {
+      "id": "SnapKit-Masonry",
+      "name": "Masonry",
+      "package": "SnapKit/Masonry",
+      "version": "1.0.0",
+      "description": "Plugin: SnapKit/Masonry",
+      "author": "Unknown",
+      "components": {
+        "skills": [],
+        "commands": [],
+        "agents": [],
+        "hooks": [],
+        "mcpServers": []
+      },
+      "tags": [],
+      "enabled": true,
+      "installedAt": 1767668602738,
+      "path": "/mnt/d/NCO-Dashboard/.nco-workspace/plugins/Masonry"
+    },
+    {
+      "id": "Dujltqzv-Some-Many-Books",
+      "name": "Some Many Books",
+      "package": "Dujltqzv/Some-Many-Books",
+      "version": "1.0.0",
+      "description": "Plugin: Dujltqzv/Some-Many-Books",
+      "author": "Unknown",
+      "components": {
+        "skills": [],
+        "commands": [],
+        "agents": [],
+        "hooks": [],
+        "mcpServers": []
+      },
+      "tags": [],
+      "enabled": true,
+      "installedAt": 1767668604783,
+      "path": "/mnt/d/NCO-Dashboard/.nco-workspace/plugins/Some Many Books"
+    },
+    {
+      "id": "AutoHotkey-AutoHotkey",
+      "name": "AutoHotkey",
+      "package": "AutoHotkey/AutoHotkey",
+      "version": "1.0.0",
+      "description": "Plugin: AutoHotkey/AutoHotkey",
+      "author": "Unknown",
+      "components": {
+        "skills": [],
+        "commands": [],
+        "agents": [],
+        "hooks": [],
+        "mcpServers": []
+      },
+      "tags": [],
+      "enabled": true,
+      "installedAt": 1767668620159,
+      "path": "/mnt/d/NCO-Dashboard/.nco-workspace/plugins/AutoHotkey"
+    },
+    {
+      "id": "chengazhen-cursor-auto-free",
+      "name": "Cursor Auto Free",
+      "package": "chengazhen/cursor-auto-free",
+      "version": "1.0.0",
+      "description": "Plugin: chengazhen/cursor-auto-free",
+      "author": "Unknown",
+      "components": {
+        "skills": [],
+        "commands": [],
+        "agents": [],
+        "hooks": [],
+        "mcpServers": []
+      },
+      "tags": [],
+      "enabled": true,
+      "installedAt": 1767668636740,
+      "path": "/mnt/d/NCO-Dashboard/.nco-workspace/plugins/Cursor Auto Free"
+    },
+    {
+      "id": "trycua-cua",
+      "name": "Cua",
+      "package": "trycua/cua",
+      "version": "1.0.0",
+      "description": "Plugin: trycua/cua",
+      "author": "Unknown",
+      "components": {
+        "skills": [],
+        "commands": [],
+        "agents": [],
+        "hooks": [],
+        "mcpServers": []
+      },
+      "tags": [],
+      "enabled": true,
+      "installedAt": 1767668666495,
+      "path": "/mnt/d/NCO-Dashboard/.nco-workspace/plugins/Cua"
+    },
+    {
+      "id": "go-vgo-robotgo",
+      "name": "Robotgo",
+      "package": "go-vgo/robotgo",
+      "version": "1.0.0",
+      "description": "Plugin: go-vgo/robotgo",
+      "author": "Unknown",
+      "components": {
+        "skills": [],
+        "commands": [],
+        "agents": [],
+        "hooks": [],
+        "mcpServers": []
+      },
+      "tags": [],
+      "enabled": true,
+      "installedAt": 1767668670033,
+      "path": "/mnt/d/NCO-Dashboard/.nco-workspace/plugins/Robotgo"
+    },
+    {
+      "id": "CursorTouch-Windows-MCP",
+      "name": "Windows MCP",
+      "package": "CursorTouch/Windows-MCP",
+      "version": "1.0.0",
+      "description": "Plugin: CursorTouch/Windows-MCP",
+      "author": "Unknown",
+      "components": {
+        "skills": [],
+        "commands": [],
+        "agents": [],
+        "hooks": [],
+        "mcpServers": []
+      },
+      "tags": [],
+      "enabled": true,
+      "installedAt": 1767668677709,
+      "path": "/mnt/d/NCO-Dashboard/.nco-workspace/plugins/Windows MCP"
+    },
+    {
+      "id": "-docusaurus-plugin-debug",
+      "name": "Plugin debug",
+      "package": "@docusaurus/plugin-debug",
+      "version": "1.0.0",
+      "description": "Plugin: @docusaurus/plugin-debug",
+      "author": "Unknown",
+      "components": {
+        "skills": [],
+        "commands": [],
+        "agents": [],
+        "hooks": [],
+        "mcpServers": []
+      },
+      "tags": [],
+      "enabled": true,
+      "installedAt": 1767690333034,
+      "path": "/mnt/d/NCO-Dashboard/.nco-workspace/plugins/Plugin debug"
+    },
+    {
+      "id": "eslint-plugin-react-debug",
+      "name": "Eslint plugin react debug",
+      "package": "eslint-plugin-react-debug",
+      "version": "1.0.0",
+      "description": "Plugin: eslint-plugin-react-debug",
+      "author": "Unknown",
+      "components": {
+        "skills": [],
+        "commands": [],
+        "agents": [],
+        "hooks": [],
+        "mcpServers": []
+      },
+      "tags": [],
+      "enabled": true,
+      "installedAt": 1767690335299,
+      "path": "/mnt/d/NCO-Dashboard/.nco-workspace/plugins/Eslint plugin react debug"
+    },
+    {
+      "id": "babel-plugin-debug-macros",
+      "name": "Babel plugin debug macros",
+      "package": "babel-plugin-debug-macros",
+      "version": "1.0.0",
+      "description": "Plugin: babel-plugin-debug-macros",
+      "author": "Unknown",
+      "components": {
+        "skills": [],
+        "commands": [],
+        "agents": [],
+        "hooks": [],
+        "mcpServers": []
+      },
+      "tags": [],
+      "enabled": true,
+      "installedAt": 1767690340080,
+      "path": "/mnt/d/NCO-Dashboard/.nco-workspace/plugins/Babel plugin debug macros"
+    },
+    {
+      "id": "go-gitea-gitea",
+      "name": "Gitea",
+      "package": "go-gitea/gitea",
+      "version": "1.0.0",
+      "description": "Plugin: go-gitea/gitea",
+      "author": "Unknown",
+      "components": {
+        "skills": [],
+        "commands": [],
+        "agents": [],
+        "hooks": [],
+        "mcpServers": []
+      },
+      "tags": [],
+      "enabled": true,
+      "installedAt": 1767690360984,
+      "path": "/mnt/d/NCO-Dashboard/.nco-workspace/plugins/Gitea"
+    },
+    {
+      "id": "hashicorp-terraform",
+      "name": "Terraform",
+      "package": "hashicorp/terraform",
+      "version": "1.0.0",
+      "description": "Plugin: hashicorp/terraform",
+      "author": "Unknown",
+      "components": {
+        "skills": [],
+        "commands": [],
+        "agents": [],
+        "hooks": [],
+        "mcpServers": []
+      },
+      "tags": [],
+      "enabled": true,
+      "installedAt": 1767690363740,
+      "path": "/mnt/d/NCO-Dashboard/.nco-workspace/plugins/Terraform"
+    },
+    {
+      "id": "reviewdog-reviewdog",
+      "name": "Reviewdog",
+      "package": "reviewdog/reviewdog",
+      "version": "1.0.0",
+      "description": "Plugin: reviewdog/reviewdog",
+      "author": "Unknown",
+      "components": {
+        "skills": [],
+        "commands": [],
+        "agents": [],
+        "hooks": [],
+        "mcpServers": []
+      },
+      "tags": [],
+      "enabled": true,
+      "installedAt": 1767690365666,
+      "path": "/mnt/d/NCO-Dashboard/.nco-workspace/plugins/Reviewdog"
+    },
+    {
+      "id": "krahets-hello-algo",
+      "name": "Hello Algo",
+      "package": "krahets/hello-algo",
+      "version": "1.0.0",
+      "description": "Plugin: krahets/hello-algo",
+      "author": "Unknown",
+      "components": {
+        "skills": [],
+        "commands": [],
+        "agents": [],
+        "hooks": [],
+        "mcpServers": []
+      },
+      "tags": [],
+      "enabled": true,
+      "installedAt": 1767690394057,
+      "path": "/mnt/d/NCO-Dashboard/.nco-workspace/plugins/Hello Algo"
+    },
+    {
+      "id": "rust-lang-rust",
+      "name": "Rust",
+      "package": "rust-lang/rust",
+      "version": "1.0.0",
+      "description": "Plugin: rust-lang/rust",
+      "author": "Unknown",
+      "components": {
+        "skills": [],
+        "commands": [],
+        "agents": [],
+        "hooks": [],
+        "mcpServers": []
+      },
+      "tags": [],
+      "enabled": true,
+      "installedAt": 1767690396459,
+      "path": "/mnt/d/NCO-Dashboard/.nco-workspace/plugins/Rust"
+    },
+    {
+      "id": "prettier-plugin-rust",
+      "name": "Prettier plugin rust",
+      "package": "prettier-plugin-rust",
+      "version": "1.0.0",
+      "description": "Plugin: prettier-plugin-rust",
+      "author": "Unknown",
+      "components": {
+        "skills": [],
+        "commands": [],
+        "agents": [],
+        "hooks": [],
+        "mcpServers": []
+      },
+      "tags": [],
+      "enabled": true,
+      "installedAt": 1767690422387,
+      "path": "/mnt/d/NCO-Dashboard/.nco-workspace/plugins/Prettier plugin rust"
+    },
+    {
+      "id": "vite-plugin-wasm-pack",
+      "name": "Vite plugin wasm pack",
+      "package": "vite-plugin-wasm-pack",
+      "version": "1.0.0",
+      "description": "Plugin: vite-plugin-wasm-pack",
+      "author": "Unknown",
+      "components": {
+        "skills": [],
+        "commands": [],
+        "agents": [],
+        "hooks": [],
+        "mcpServers": []
+      },
+      "tags": [],
+      "enabled": true,
+      "installedAt": 1767690424947,
+      "path": "/mnt/d/NCO-Dashboard/.nco-workspace/plugins/Vite plugin wasm pack"
+    },
+    {
+      "id": "astral-sh-uv",
+      "name": "Uv",
+      "package": "astral-sh/uv",
+      "version": "1.0.0",
+      "description": "Plugin: astral-sh/uv",
+      "author": "Unknown",
+      "components": {
+        "skills": [],
+        "commands": [],
+        "agents": [],
+        "hooks": [],
+        "mcpServers": []
+      },
+      "tags": [],
+      "enabled": true,
+      "installedAt": 1767690426833,
+      "path": "/mnt/d/NCO-Dashboard/.nco-workspace/plugins/Uv"
+    },
+    {
+      "id": "rust-unofficial-awesome-rust",
+      "name": "Awesome Rust",
+      "package": "rust-unofficial/awesome-rust",
+      "version": "1.0.0",
+      "description": "Plugin: rust-unofficial/awesome-rust",
+      "author": "Unknown",
+      "components": {
+        "skills": [],
+        "commands": [],
+        "agents": [],
+        "hooks": [],
+        "mcpServers": []
+      },
+      "tags": [],
+      "enabled": true,
+      "installedAt": 1767690435538,
+      "path": "/mnt/d/NCO-Dashboard/.nco-workspace/plugins/Awesome Rust"
+    },
+    {
+      "id": "sickcodes-Docker-OSX",
+      "name": "Docker OSX",
+      "package": "sickcodes/Docker-OSX",
+      "version": "1.0.0",
+      "description": "Plugin: sickcodes/Docker-OSX",
+      "author": "Unknown",
+      "components": {
+        "skills": [],
+        "commands": [],
+        "agents": [],
+        "hooks": [],
+        "mcpServers": []
+      },
+      "tags": [],
+      "enabled": true,
+      "installedAt": 1767698457836,
+      "path": "/mnt/d/NCO-Dashboard/.nco-workspace/plugins/Docker OSX"
+    },
+    {
+      "id": "theonedev-onedev",
+      "name": "Onedev",
+      "package": "theonedev/onedev",
+      "version": "1.0.0",
+      "description": "Plugin: theonedev/onedev",
+      "author": "Unknown",
+      "components": {
+        "skills": [],
+        "commands": [],
+        "agents": [],
+        "hooks": [],
+        "mcpServers": []
+      },
+      "tags": [],
+      "enabled": true,
+      "installedAt": 1767698473209,
+      "path": "/mnt/d/NCO-Dashboard/.nco-workspace/plugins/Onedev"
+    },
+    {
+      "id": "promptfoo-promptfoo",
+      "name": "Promptfoo",
+      "package": "promptfoo/promptfoo",
+      "version": "1.0.0",
+      "description": "Plugin: promptfoo/promptfoo",
+      "author": "Unknown",
+      "components": {
+        "skills": [],
+        "commands": [],
+        "agents": [],
+        "hooks": [],
+        "mcpServers": []
+      },
+      "tags": [],
+      "enabled": true,
+      "installedAt": 1767698481551,
+      "path": "/mnt/d/NCO-Dashboard/.nco-workspace/plugins/Promptfoo"
+    },
+    {
+      "id": "concourse-concourse",
+      "name": "Concourse",
+      "package": "concourse/concourse",
+      "version": "1.0.0",
+      "description": "Plugin: concourse/concourse",
+      "author": "Unknown",
+      "components": {
+        "skills": [],
+        "commands": [],
+        "agents": [],
+        "hooks": [],
+        "mcpServers": []
+      },
+      "tags": [],
+      "enabled": true,
+      "installedAt": 1767698485470,
+      "path": "/mnt/d/NCO-Dashboard/.nco-workspace/plugins/Concourse"
+    },
+    {
+      "id": "dbeaver-dbeaver",
+      "name": "Dbeaver",
+      "package": "dbeaver/dbeaver",
+      "version": "1.0.0",
+      "description": "Plugin: dbeaver/dbeaver",
+      "author": "Unknown",
+      "components": {
+        "skills": [],
+        "commands": [],
+        "agents": [],
+        "hooks": [],
+        "mcpServers": []
+      },
+      "tags": [],
+      "enabled": true,
+      "installedAt": 1767698514121,
+      "path": "/mnt/d/NCO-Dashboard/.nco-workspace/plugins/Dbeaver"
+    },
+    {
+      "id": "x64dbg-x64dbg",
+      "name": "X64dbg",
+      "package": "x64dbg/x64dbg",
+      "version": "1.0.0",
+      "description": "Plugin: x64dbg/x64dbg",
+      "author": "Unknown",
+      "components": {
+        "skills": [],
+        "commands": [],
+        "agents": [],
+        "hooks": [],
+        "mcpServers": []
+      },
+      "tags": [],
+      "enabled": true,
+      "installedAt": 1767698520123,
+      "path": "/mnt/d/NCO-Dashboard/.nco-workspace/plugins/X64dbg"
+    },
+    {
+      "id": "directus-directus",
+      "name": "Directus",
+      "package": "directus/directus",
+      "version": "1.0.0",
+      "description": "Plugin: directus/directus",
+      "author": "Unknown",
+      "components": {
+        "skills": [],
+        "commands": [],
+        "agents": [],
+        "hooks": [],
+        "mcpServers": []
+      },
+      "tags": [],
+      "enabled": true,
+      "installedAt": 1767698526967,
+      "path": "/mnt/d/NCO-Dashboard/.nco-workspace/plugins/Directus"
+    },
+    {
+      "id": "sequelize-sequelize",
+      "name": "Sequelize",
+      "package": "sequelize/sequelize",
+      "version": "1.0.0",
+      "description": "Plugin: sequelize/sequelize",
+      "author": "Unknown",
+      "components": {
+        "skills": [],
+        "commands": [],
+        "agents": [],
+        "hooks": [],
+        "mcpServers": []
+      },
+      "tags": [],
+      "enabled": true,
+      "installedAt": 1767698529094,
+      "path": "/mnt/d/NCO-Dashboard/.nco-workspace/plugins/Sequelize"
+    },
+    {
+      "id": "CodePhiliaX-Chat2DB",
+      "name": "Chat2DB",
+      "package": "CodePhiliaX/Chat2DB",
+      "version": "1.0.0",
+      "description": "Plugin: CodePhiliaX/Chat2DB",
+      "author": "Unknown",
+      "components": {
+        "skills": [],
+        "commands": [],
+        "agents": [],
+        "hooks": [],
+        "mcpServers": []
+      },
+      "tags": [],
+      "enabled": true,
+      "installedAt": 1767698530458,
+      "path": "/mnt/d/NCO-Dashboard/.nco-workspace/plugins/Chat2DB"
+    },
+    {
+      "id": "sqlitebrowser-sqlitebrowser",
+      "name": "Sqlitebrowser",
+      "package": "sqlitebrowser/sqlitebrowser",
+      "version": "1.0.0",
+      "description": "Plugin: sqlitebrowser/sqlitebrowser",
+      "author": "Unknown",
+      "components": {
+        "skills": [],
+        "commands": [],
+        "agents": [],
+        "hooks": [],
+        "mcpServers": []
+      },
+      "tags": [],
+      "enabled": true,
+      "installedAt": 1767698534675,
+      "path": "/mnt/d/NCO-Dashboard/.nco-workspace/plugins/Sqlitebrowser"
+    },
+    {
+      "id": "chartdb-chartdb",
+      "name": "Chartdb",
+      "package": "chartdb/chartdb",
+      "version": "1.0.0",
+      "description": "Plugin: chartdb/chartdb",
+      "author": "Unknown",
+      "components": {
+        "skills": [],
+        "commands": [],
+        "agents": [],
+        "hooks": [],
+        "mcpServers": []
+      },
+      "tags": [],
+      "enabled": true,
+      "installedAt": 1767698535728,
+      "path": "/mnt/d/NCO-Dashboard/.nco-workspace/plugins/Chartdb"
+    },
+    {
+      "id": "clockworklabs-SpacetimeDB",
+      "name": "SpacetimeDB",
+      "package": "clockworklabs/SpacetimeDB",
+      "version": "1.0.0",
+      "description": "Plugin: clockworklabs/SpacetimeDB",
+      "author": "Unknown",
+      "components": {
+        "skills": [],
+        "commands": [],
+        "agents": [],
+        "hooks": [],
+        "mcpServers": []
+      },
+      "tags": [],
+      "enabled": true,
+      "installedAt": 1767698536648,
+      "path": "/mnt/d/NCO-Dashboard/.nco-workspace/plugins/SpacetimeDB"
+    },
+    {
+      "id": "excalidraw-excalidraw",
+      "name": "Excalidraw",
+      "package": "excalidraw/excalidraw",
+      "version": "1.0.0",
+      "description": "Plugin: excalidraw/excalidraw",
+      "author": "Unknown",
+      "components": {
+        "skills": [],
+        "commands": [],
+        "agents": [],
+        "hooks": [],
+        "mcpServers": []
+      },
+      "tags": [],
+      "enabled": true,
+      "installedAt": 1767699224971,
+      "path": "/mnt/d/NCO-Dashboard/.nco-workspace/plugins/Excalidraw"
+    },
+    {
+      "id": "joplin-plugin-plantuml2",
+      "name": "Joplin plugin plantuml2",
+      "package": "joplin-plugin-plantuml2",
+      "version": "1.0.0",
+      "description": "Plugin: joplin-plugin-plantuml2",
+      "author": "Unknown",
+      "components": {
+        "skills": [],
+        "commands": [],
+        "agents": [],
+        "hooks": [],
+        "mcpServers": []
+      },
+      "tags": [],
+      "enabled": true,
+      "installedAt": 1767699227679,
+      "path": "/mnt/d/NCO-Dashboard/.nco-workspace/plugins/Joplin plugin plantuml2"
+    },
+    {
+      "id": "mermaid-js-mermaid",
+      "name": "Mermaid",
+      "package": "mermaid-js/mermaid",
+      "version": "1.0.0",
+      "description": "Plugin: mermaid-js/mermaid",
+      "author": "Unknown",
+      "components": {
+        "skills": [],
+        "commands": [],
+        "agents": [],
+        "hooks": [],
+        "mcpServers": []
+      },
+      "tags": [],
+      "enabled": true,
+      "installedAt": 1767699229514,
+      "path": "/mnt/d/NCO-Dashboard/.nco-workspace/plugins/Mermaid"
+    },
+    {
+      "id": "mingrammer-diagrams",
+      "name": "Diagrams",
+      "package": "mingrammer/diagrams",
+      "version": "1.0.0",
+      "description": "Plugin: mingrammer/diagrams",
+      "author": "Unknown",
+      "components": {
+        "skills": [],
+        "commands": [],
+        "agents": [],
+        "hooks": [],
+        "mcpServers": []
+      },
+      "tags": [],
+      "enabled": true,
+      "installedAt": 1767699232902,
+      "path": "/mnt/d/NCO-Dashboard/.nco-workspace/plugins/Diagrams"
+    },
+    {
+      "id": "drawdb-io-drawdb",
+      "name": "Drawdb",
+      "package": "drawdb-io/drawdb",
+      "version": "1.0.0",
+      "description": "Plugin: drawdb-io/drawdb",
+      "author": "Unknown",
+      "components": {
+        "skills": [],
+        "commands": [],
+        "agents": [],
+        "hooks": [],
+        "mcpServers": []
+      },
+      "tags": [],
+      "enabled": true,
+      "installedAt": 1767699234708,
+      "path": "/mnt/d/NCO-Dashboard/.nco-workspace/plugins/Drawdb"
+    },
+    {
+      "id": "HarisIqbal88-PlotNeuralNet",
+      "name": "PlotNeuralNet",
+      "package": "HarisIqbal88/PlotNeuralNet",
+      "version": "1.0.0",
+      "description": "Plugin: HarisIqbal88/PlotNeuralNet",
+      "author": "Unknown",
+      "components": {
+        "skills": [],
+        "commands": [],
+        "agents": [],
+        "hooks": [],
+        "mcpServers": []
+      },
+      "tags": [],
+      "enabled": true,
+      "installedAt": 1767699236328,
+      "path": "/mnt/d/NCO-Dashboard/.nco-workspace/plugins/PlotNeuralNet"
+    },
+    {
+      "id": "DayuanJiang-next-ai-draw-io",
+      "name": "Next Ai Draw Io",
+      "package": "DayuanJiang/next-ai-draw-io",
+      "version": "1.0.0",
+      "description": "Plugin: DayuanJiang/next-ai-draw-io",
+      "author": "Unknown",
+      "components": {
+        "skills": [],
+        "commands": [],
+        "agents": [],
+        "hooks": [],
+        "mcpServers": []
+      },
+      "tags": [],
+      "enabled": true,
+      "installedAt": 1767699244636,
+      "path": "/mnt/d/NCO-Dashboard/.nco-workspace/plugins/Next Ai Draw Io"
+    },
+    {
+      "id": "terrastruct-d2",
+      "name": "D2",
+      "package": "terrastruct/d2",
+      "version": "1.0.0",
+      "description": "Plugin: terrastruct/d2",
+      "author": "Unknown",
+      "components": {
+        "skills": [],
+        "commands": [],
+        "agents": [],
+        "hooks": [],
+        "mcpServers": []
+      },
+      "tags": [],
+      "enabled": true,
+      "installedAt": 1767699252601,
+      "path": "/mnt/d/NCO-Dashboard/.nco-workspace/plugins/D2"
+    },
+    {
+      "id": "hiddify-hiddify-app",
+      "name": "Hiddify App",
+      "package": "hiddify/hiddify-app",
+      "version": "1.0.0",
+      "description": "Plugin: hiddify/hiddify-app",
+      "author": "Unknown",
+      "components": {
+        "skills": [],
+        "commands": [],
+        "agents": [],
+        "hooks": [],
+        "mcpServers": []
+      },
+      "tags": [],
+      "enabled": true,
+      "installedAt": 1767699426863,
+      "path": "/mnt/d/NCO-Dashboard/.nco-workspace/plugins/Hiddify App"
+    },
+    {
+      "id": "wting-autojump",
+      "name": "Autojump",
+      "package": "wting/autojump",
+      "version": "1.0.0",
+      "description": "Plugin: wting/autojump",
+      "author": "Unknown",
+      "components": {
+        "skills": [],
+        "commands": [],
+        "agents": [],
+        "hooks": [],
+        "mcpServers": []
+      },
+      "tags": [],
+      "enabled": true,
+      "installedAt": 1767699438598,
+      "path": "/mnt/d/NCO-Dashboard/.nco-workspace/plugins/Autojump"
+    },
+    {
+      "id": "formkit-auto-animate",
+      "name": "Auto Animate",
+      "package": "formkit/auto-animate",
+      "version": "1.0.0",
+      "description": "Plugin: formkit/auto-animate",
+      "author": "Unknown",
+      "components": {
+        "skills": [],
+        "commands": [],
+        "agents": [],
+        "hooks": [],
+        "mcpServers": []
+      },
+      "tags": [],
+      "enabled": true,
+      "installedAt": 1767699454196,
+      "path": "/mnt/d/NCO-Dashboard/.nco-workspace/plugins/Auto Animate"
+    },
+    {
+      "id": "toeverything-AFFiNE",
+      "name": "AFFiNE",
+      "package": "toeverything/AFFiNE",
+      "version": "1.0.0",
+      "description": "Plugin: toeverything/AFFiNE",
+      "author": "Unknown",
+      "components": {
+        "skills": [],
+        "commands": [],
+        "agents": [],
+        "hooks": [],
+        "mcpServers": []
+      },
+      "tags": [],
+      "enabled": true,
+      "installedAt": 1767803306290,
+      "path": "/mnt/d/NCO-Dashboard/.nco-workspace/plugins/AFFiNE"
+    },
+    {
+      "id": "frappe-erpnext",
+      "name": "Erpnext",
+      "package": "frappe/erpnext",
+      "version": "1.0.0",
+      "description": "Plugin: frappe/erpnext",
+      "author": "Unknown",
+      "components": {
+        "skills": [],
+        "commands": [],
+        "agents": [],
+        "hooks": [],
+        "mcpServers": []
+      },
+      "tags": [],
+      "enabled": true,
+      "installedAt": 1767803316317,
+      "path": "/mnt/d/NCO-Dashboard/.nco-workspace/plugins/Erpnext"
+    },
+    {
+      "id": "dgtlmoon-changedetection.io",
+      "name": "Changedetection.io",
+      "package": "dgtlmoon/changedetection.io",
+      "version": "1.0.0",
+      "description": "Plugin: dgtlmoon/changedetection.io",
+      "author": "Unknown",
+      "components": {
+        "skills": [],
+        "commands": [],
+        "agents": [],
+        "hooks": [],
+        "mcpServers": []
+      },
+      "tags": [],
+      "enabled": true,
+      "installedAt": 1767803320117,
+      "path": "/mnt/d/NCO-Dashboard/.nco-workspace/plugins/Changedetection.io"
+    },
+    {
+      "id": "ZuzooVn-machine-learning-for-software-engineers",
+      "name": "Machine Learning For Software Engineers",
+      "package": "ZuzooVn/machine-learning-for-software-engineers",
+      "version": "1.0.0",
+      "description": "Plugin: ZuzooVn/machine-learning-for-software-engineers",
+      "author": "Unknown",
+      "components": {
+        "skills": [],
+        "commands": [],
+        "agents": [],
+        "hooks": [],
+        "mcpServers": []
+      },
+      "tags": [],
+      "enabled": true,
+      "installedAt": 1767803321233,
+      "path": "/mnt/d/NCO-Dashboard/.nco-workspace/plugins/Machine Learning For Software Engineers"
+    },
+    {
+      "id": "joelparkerhenderson-architecture-decision-record",
+      "name": "Architecture Decision Record",
+      "package": "joelparkerhenderson/architecture-decision-record",
+      "version": "1.0.0",
+      "description": "Plugin: joelparkerhenderson/architecture-decision-record",
+      "author": "Unknown",
+      "components": {
+        "skills": [],
+        "commands": [],
+        "agents": [],
+        "hooks": [],
+        "mcpServers": []
+      },
+      "tags": [],
+      "enabled": true,
+      "installedAt": 1767803324481,
+      "path": "/mnt/d/NCO-Dashboard/.nco-workspace/plugins/Architecture Decision Record"
+    },
+    {
+      "id": "plantuml-plantuml",
+      "name": "Plantuml",
+      "package": "plantuml/plantuml",
+      "version": "1.0.0",
+      "description": "Plugin: plantuml/plantuml",
+      "author": "Unknown",
+      "components": {
+        "skills": [],
+        "commands": [],
+        "agents": [],
+        "hooks": [],
+        "mcpServers": []
+      },
+      "tags": [],
+      "enabled": true,
+      "installedAt": 1767803334561,
+      "path": "/mnt/d/NCO-Dashboard/.nco-workspace/plugins/Plantuml"
+    },
+    {
+      "id": "PKU-YuanGroup-Open-Sora-Plan",
+      "name": "Open Sora Plan",
+      "package": "PKU-YuanGroup/Open-Sora-Plan",
+      "version": "1.0.0",
+      "description": "Plugin: PKU-YuanGroup/Open-Sora-Plan",
+      "author": "Unknown",
+      "components": {
+        "skills": [],
+        "commands": [],
+        "agents": [],
+        "hooks": [],
+        "mcpServers": []
+      },
+      "tags": [],
+      "enabled": true,
+      "installedAt": 1767803338471,
+      "path": "/mnt/d/NCO-Dashboard/.nco-workspace/plugins/Open Sora Plan"
+    },
+    {
+      "id": "plankanban-planka",
+      "name": "Planka",
+      "package": "plankanban/planka",
+      "version": "1.0.0",
+      "description": "Plugin: plankanban/planka",
+      "author": "Unknown",
+      "components": {
+        "skills": [],
+        "commands": [],
+        "agents": [],
+        "hooks": [],
+        "mcpServers": []
+      },
+      "tags": [],
+      "enabled": true,
+      "installedAt": 1767803339673,
+      "path": "/mnt/d/NCO-Dashboard/.nco-workspace/plugins/Planka"
+    },
+    {
+      "id": "zhm-real-PathPlanning",
+      "name": "PathPlanning",
+      "package": "zhm-real/PathPlanning",
+      "version": "1.0.0",
+      "description": "Plugin: zhm-real/PathPlanning",
+      "author": "Unknown",
+      "components": {
+        "skills": [],
+        "commands": [],
+        "agents": [],
+        "hooks": [],
+        "mcpServers": []
+      },
+      "tags": [],
+      "enabled": true,
+      "installedAt": 1767803349604,
+      "path": "/mnt/d/NCO-Dashboard/.nco-workspace/plugins/PathPlanning"
+    },
+    {
+      "id": "NorthwoodsSoftware-GoJS",
+      "name": "GoJS",
+      "package": "NorthwoodsSoftware/GoJS",
+      "version": "1.0.0",
+      "description": "Plugin: NorthwoodsSoftware/GoJS",
+      "author": "Unknown",
+      "components": {
+        "skills": [],
+        "commands": [],
+        "agents": [],
+        "hooks": [],
+        "mcpServers": []
+      },
+      "tags": [],
+      "enabled": true,
+      "installedAt": 1767803350810,
+      "path": "/mnt/d/NCO-Dashboard/.nco-workspace/plugins/GoJS"
+    },
+    {
+      "id": "pingcap-talent-plan",
+      "name": "Talent Plan",
+      "package": "pingcap/talent-plan",
+      "version": "1.0.0",
+      "description": "Plugin: pingcap/talent-plan",
+      "author": "Unknown",
+      "components": {
+        "skills": [],
+        "commands": [],
+        "agents": [],
+        "hooks": [],
+        "mcpServers": []
+      },
+      "tags": [],
+      "enabled": true,
+      "installedAt": 1767803353447,
+      "path": "/mnt/d/NCO-Dashboard/.nco-workspace/plugins/Talent Plan"
+    },
+    {
+      "id": "plantuml-stdlib-C4-PlantUML",
+      "name": "C4 PlantUML",
+      "package": "plantuml-stdlib/C4-PlantUML",
+      "version": "1.0.0",
+      "description": "Plugin: plantuml-stdlib/C4-PlantUML",
+      "author": "Unknown",
+      "components": {
+        "skills": [],
+        "commands": [],
+        "agents": [],
+        "hooks": [],
+        "mcpServers": []
+      },
+      "tags": [],
+      "enabled": true,
+      "installedAt": 1767803361951,
+      "path": "/mnt/d/NCO-Dashboard/.nco-workspace/plugins/C4 PlantUML"
+    },
+    {
+      "id": "remotion-dev-remotion",
+      "name": "Remotion",
+      "package": "remotion-dev/remotion",
+      "version": "1.0.0",
+      "description": "Plugin: remotion-dev/remotion",
+      "author": "Unknown",
+      "components": {
+        "skills": [],
+        "commands": [],
+        "agents": [],
+        "hooks": [],
+        "mcpServers": []
+      },
+      "tags": [],
+      "enabled": true,
+      "installedAt": 1769253065310,
+      "path": "/mnt/d/NCO-Dashboard/.nco-workspace/plugins/Remotion"
+    }
+  ],
+  "updatedAt": 1769253065322
+}

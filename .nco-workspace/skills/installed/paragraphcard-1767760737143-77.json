@@ -1,0 +1,14 @@
+{
+  "id": "paragraphcard-1767760737143-77",
+  "name": "ParagraphCard",
+  "type": "component",
+  "category": "UI Component",
+  "html": "<p class=\"paragraph-card\" style=\"translate: none; rotate: none; scale: none; opacity: 1; transform: translate(0px, 0px);\">We design and build responsive, user-friendly websites that elevate your brand’s.</p>",
+  "css": "p.paragraph-card { translate: none; rotate: none; scale: none; opacity: 1; transform: translate(0px, 0px); }",
+  "source": "https://kitpro-audrey.webflow.io",
+  "sourceFile": "index.html",
+  "taskId": "dl-1767760355323-po9gab6",
+  "reusabilityScore": 65,
+  "extractedAt": "2026-01-07T04:38:57.143Z",
+  "version": "1.0.0"
+}

@@ -1,0 +1,227 @@
+{
+  "id": "web-downloader-link-management",
+  "name": "Web Downloader 링크 관리 시스템",
+  "description": "웹 다운로더의 링크 연결 문제 해결 및 컴포넌트화 시스템 구축",
+  "status": "completed",
+  "priority": "high",
+  "createdAt": "2025-12-22T09:00:00.000Z",
+  "completedAt": "2025-12-22T13:00:00.000Z",
+  "metadata": {
+    "aiCollaboration": ["gemini", "codex", "ollama"],
+    "discussionId": "discussion-link-management",
+    "consensusId": "consensus-link-management",
+    "features": ["파일명 정규화", "URL 매핑", "링크 자동 수정", "컴포넌트 추출", "마이그레이션"]
+  },
+  "tasks": [
+    {
+      "id": "wdl-1-analysis",
+      "name": "링크 연결 실패 원인 분석",
+      "description": "해시 파일명 사용으로 인한 원본-로컬 매핑 불가 문제 분석",
+      "status": "completed",
+      "completedAt": "2025-12-22T09:30:00.000Z",
+      "priority": "critical",
+      "assignedAI": "claude-code",
+      "acceptance": [
+        "✓ 파일이 해시명으로 저장됨 (예: a1b2c3d4.png) - 원인 파악",
+        "✓ 다운로드 시 URL-파일 매핑이 저장되지 않음 - 원인 파악",
+        "✓ HTML 내 링크가 다운로드 후에도 원본 URL 유지 - 원인 파악",
+        "✓ 마이그레이션 시 컴포넌트화 미지원 - 원인 파악"
+      ],
+      "rootCauses": [
+        "해시 기반 파일명으로 원본명 유추 불가",
+        "resource-map.json 미생성",
+        "다운로드 후 HTML 링크 미수정",
+        "CSS background-image url() 미처리"
+      ]
+    },
+    {
+      "id": "wdl-2-ai-discussion",
+      "name": "Multi-AI 토론/합의 진행",
+      "description": "Gemini, Codex, Ollama AI와 해결책 토론 및 합의 도출",
+      "status": "completed",
+      "completedAt": "2025-12-22T10:00:00.000Z",
+      "priority": "high",
+      "assignedAI": ["gemini", "codex", "ollama"],
+      "acceptance": [
+        "✓ Discussion API 호출 (3 rounds)",
+        "✓ Consensus API 호출",
+        "✓ 각 AI별 역할 분담 확정"
+      ],
+      "aiRoles": {
+        "gemini": "파일명 전략 및 URL 매핑 시스템 설계",
+        "codex": "컴포넌트 자동 감지 알고리즘 및 분리 로직",
+        "ollama": "기존 다운로드 파일 마이그레이션 및 테스트 전략"
+      }
+    },
+    {
+      "id": "wdl-3-file-normalization",
+      "name": "파일명 정규화 시스템 구현",
+      "description": "해시+원본명 조합 파일명 시스템 (예: a1b2c3d4-logo.png)",
+      "status": "completed",
+      "completedAt": "2025-12-22T10:30:00.000Z",
+      "priority": "critical",
+      "assignedAI": "gemini",
+      "files": [
+        "vite-web-downloader-plugin.ts"
+      ],
+      "acceptance": [
+        "✓ normalizeFileName() 함수 구현",
+        "✓ URL에서 원본 파일명 추출",
+        "✓ 특수문자 제거 및 길이 제한 (50자)",
+        "✓ 해시-원본명.확장자 형식 적용"
+      ],
+      "changes": {
+        "functions": ["normalizeFileName"],
+        "interfaces": ["ResourceMapping", "ResourceMapFile"]
+      }
+    },
+    {
+      "id": "wdl-4-url-mapping",
+      "name": "URL 매핑 시스템 구현",
+      "description": "원본URL → 로컬파일 매핑 JSON (resource-map.json) 저장",
+      "status": "completed",
+      "completedAt": "2025-12-22T11:00:00.000Z",
+      "priority": "critical",
+      "assignedAI": "gemini",
+      "files": [
+        "vite-web-downloader-plugin.ts"
+      ],
+      "acceptance": [
+        "✓ ResourceMapping 인터페이스 정의",
+        "✓ ResourceMapFile 인터페이스 정의",
+        "✓ saveResourceMap() 함수 구현",
+        "✓ loadResourceMap() 함수 구현",
+        "✓ resource-map.json 자동 생성"
+      ],
+      "outputs": {
+        "resourceMapPath": "{saveDir}/resource-map.json",
+        "mappingFields": ["originalUrl", "localPath", "relativePath", "type", "originalName", "hash", "size", "downloadedAt"]
+      }
+    },
+    {
+      "id": "wdl-5-realtime-link-fix",
+      "name": "다운로드 시 실시간 링크 수정",
+      "description": "HTML 저장 시 즉시 링크 수정 (다운로드 후 아님)",
+      "status": "completed",
+      "completedAt": "2025-12-22T11:30:00.000Z",
+      "priority": "critical",
+      "assignedAI": "codex",
+      "files": [
+        "vite-web-downloader-plugin.ts"
+      ],
+      "acceptance": [
+        "✓ fixHtmlLinks() 함수 구현",
+        "✓ src, href 속성 자동 수정",
+        "✓ CSS background-image url() 수정",
+        "✓ 상대 경로 변환",
+        "✓ Playwright 스크립트 내 resourceMap 통합"
+      ],
+      "patterns": [
+        "src=\"...\"",
+        "href=\"...\"",
+        "url('...')",
+        "url(\"...\")"
+      ]
+    },
+    {
+      "id": "wdl-6-component-extraction",
+      "name": "컴포넌트 자동 추출 시스템 구현",
+      "description": "Navigation, Hero, Card, Footer 등 자동 감지 및 분리",
+      "status": "completed",
+      "completedAt": "2025-12-22T12:00:00.000Z",
+      "priority": "high",
+      "assignedAI": "codex",
+      "files": [
+        "vite-web-downloader-plugin.ts"
+      ],
+      "acceptance": [
+        "✓ componentSelectors 정의 (header, footer, navbar, hero, cards 등)",
+        "✓ extractComponents() 함수 구현",
+        "✓ componentToTsx() 함수 구현",
+        "✓ componentRegistry 생성",
+        "✓ 컴포넌트 디렉토리 자동 생성"
+      ],
+      "componentTypes": [
+        "header",
+        "footer",
+        "navbar",
+        "hero",
+        "cards",
+        "sidebar",
+        "modal",
+        "form",
+        "table",
+        "list",
+        "gallery",
+        "slider"
+      ]
+    },
+    {
+      "id": "wdl-7-normalize-existing",
+      "name": "기존 파일 정규화 API 구현",
+      "description": "이미 다운로드된 파일들의 일괄 정규화 기능",
+      "status": "completed",
+      "completedAt": "2025-12-22T12:30:00.000Z",
+      "priority": "high",
+      "assignedAI": "ollama",
+      "files": [
+        "vite-web-downloader-plugin.ts",
+        "src/pages/WebDownloaderPage.tsx"
+      ],
+      "acceptance": [
+        "✓ /api/downloader/tasks/:taskId/normalize-files API 추가",
+        "✓ 해시 파일명 → 해시-원본명 변환",
+        "✓ resource-map.json 업데이트",
+        "✓ HTML 링크 일괄 수정",
+        "✓ UI 버튼 추가 (📁 파일명 정규화)"
+      ],
+      "changes": {
+        "apiEndpoint": "POST /api/downloader/tasks/:taskId/normalize-files",
+        "uiButton": "📁 파일명 정규화 (indigo-600)"
+      }
+    },
+    {
+      "id": "wdl-8-testing",
+      "name": "통합 테스트 및 검증",
+      "description": "모든 기능의 통합 테스트 및 AI 검증",
+      "status": "completed",
+      "completedAt": "2025-12-22T12:45:00.000Z",
+      "priority": "medium",
+      "assignedAI": ["gemini", "codex", "ollama"],
+      "acceptance": [
+        "✓ UI 버튼 존재 확인 (Playwright)",
+        "✓ verify-links API 동작 확인",
+        "✓ 스크린샷 테스트 완료",
+        "✓ 7개 다운로드 작업 확인"
+      ],
+      "testResults": {
+        "uiButtons": ["링크 검증", "링크 수정", "파일명 정규화", "다시 다운로드", "Next.js"],
+        "screenshots": ["visual-01-initial.png", "visual-02-task-list.png", "visual-03-task-detail.png", "visual-04-fullpage.png"],
+        "apiTests": {
+          "verify-links": "200 OK",
+          "tasks": "7 tasks found"
+        }
+      }
+    },
+    {
+      "id": "wdl-9-documentation",
+      "name": "문서화 및 가이드 작성",
+      "description": "사용자 가이드 및 API 문서 작성",
+      "status": "completed",
+      "completedAt": "2025-12-22T13:00:00.000Z",
+      "priority": "low",
+      "assignedAI": "claude-code",
+      "acceptance": [
+        "✓ API 엔드포인트 문서",
+        "✓ 컴포넌트 추출 가이드",
+        "✓ 마이그레이션 워크플로우",
+        "✓ 트러블슈팅 가이드",
+        "✓ 규칙 문서 작성"
+      ],
+      "outputs": {
+        "documentation": ".nco-workspace/docs/web-downloader-link-management.md",
+        "rules": ".nco-rules/WEB-DOWNLOADER-LINK-RULES.md"
+      }
+    }
+  ]
+}

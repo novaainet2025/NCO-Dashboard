@@ -1,0 +1,14 @@
+{
+  "id": "ctatitle-1767760736557-345",
+  "name": "CtaTitle",
+  "type": "component",
+  "category": "UI Component",
+  "html": "<h2 class=\"cta-title _03\" style=\"will-change: transform; transform: translate3d(0px, -89.3112%, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d;\"><span class=\"text-color-secondary _03\">Your</span></h2>",
+  "css": "h2.cta-title._03 { will-change: transform; transform: translate3d(0px, -89.3112%, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d; }",
+  "source": "https://unusually.webflow.io",
+  "sourceFile": "projects/index.html",
+  "taskId": "dl-1767760355312-xv1atzk",
+  "reusabilityScore": 70,
+  "extractedAt": "2026-01-07T04:38:56.557Z",
+  "version": "1.0.0"
+}

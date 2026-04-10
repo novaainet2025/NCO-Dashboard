@@ -1,0 +1,12 @@
+{
+  "autoCheckpoint": true,
+  "autoCommitOnTestPass": true,
+  "commitMessageTemplate": "checkpoint: {message}",
+  "maxCheckpoints": 50,
+  "excludePatterns": [
+    "node_modules",
+    ".git",
+    "dist",
+    ".nco-workspace/checkpoints"
+  ]
+}

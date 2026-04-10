@@ -1,0 +1,24 @@
+{
+  "id": "skill-fa049fb9f1f0-1768313797646",
+  "name": "FooterSocialLink",
+  "type": "skill",
+  "category": "footer",
+  "tags": [
+    "utility"
+  ],
+  "html": "<a href=\"https://dribbble.com/\" target=\"_blank\" class=\"footer-social-link w-inline-block\"><img src=\"../../images/68b348f17db03bbb046707f2_Group_(1).svg\" loading=\"lazy\" alt=\"\" class=\"footer-social-link-img\"></a>",
+  "css": ".footer-social-link {\n  animation: none 0s ease 0s 1 normal none running;\n    animation-duration: 0s;\n    animation-timing-function: ease;\n    animation-delay: 0s;\n    animation-iteration-count: 1;\n    animation-direction: normal;\n    animation-play-state: running;\n    transition: 0.35s;\n    transition-property: all;\n    transition-duration: 0.35s;\n    transition-timing-function: ease;\n    transition-delay: 0s;\n    transform-origin: 26px 26px;\n    opacity: 1;\n  animation: none 0s ease 0s 1 normal none running;\n    animation-duration: 0s;\n    animation-timing-function: ease;\n    animation-delay: 0s;\n    animation-iteration-count: 1;\n    animation-direction: normal;\n    animation-play-state: running;\n    transition: 0.35s;\n    transition-property: all;\n    transition-duration: 0.35s;\n    transition-timing-function: ease;\n    transition-delay: 0s;\n    transform-origin: 26px 26px;\n    opacity: 1;\n  animation: none 0s ease 0s 1 normal none running;\n    animation-duration: 0s;\n    animation-timing-function: ease;\n    animation-delay: 0s;\n    animation-iteration-count: 1;\n    animation-direction: normal;\n    animation-play-state: running;\n    transition: 0.35s;\n    transition-property: all;\n    transition-duration: 0.35s;\n    transition-timing-function: ease;\n    transition-delay: 0s;\n    transform-origin: 26px 26px;\n    opacity: 1;\n  background-color: #ffffff14;\n    border: 1px solid #ffffff29;\n    border-radius: 100%;\n    justify-content: center;\n    align-items: center;\n    width: 52px;\n    height: 52px;\n    transition: all .35s;\n    display: flex;\n  width: 40px;\n      height: 40px;\n}\n\n.w-inline-block {\n  max-width: 100%;\n    display: inline-block;\n}\n\n.footer-social-link-img {\n  animation: none 0s ease 0s 1 normal none running;\n    animation-duration: 0s;\n    animation-timing-function: ease;\n    animation-delay: 0s;\n    animation-iteration-count: 1;\n    animation-direction: normal;\n    animation-play-state: running;\n    transition: all;\n    transition-property: all;\n    transition-duration: 0s;\n    transition-timing-function: ease;\n    transition-delay: 0s;\n    transform-origin: 12px 12px;\n    opacity: 1;\n  animation: none 0s ease 0s 1 normal none running;\n    animation-duration: 0s;\n    animation-timing-function: ease;\n    animation-delay: 0s;\n    animation-iteration-count: 1;\n    animation-direction: normal;\n    animation-play-state: running;\n    transition: all;\n    transition-property: all;\n    transition-duration: 0s;\n    transition-timing-function: ease;\n    transition-delay: 0s;\n    transform-origin: 12px 12px;\n    opacity: 1;\n  animation: none 0s ease 0s 1 normal none running;\n    animation-duration: 0s;\n    animation-timing-function: ease;\n    animation-delay: 0s;\n    animation-iteration-count: 1;\n    animation-direction: normal;\n    animation-play-state: running;\n    transition: all;\n    transition-property: all;\n    transition-duration: 0s;\n    transition-timing-function: ease;\n    transition-delay: 0s;\n    transform-origin: 12px 12px;\n    opacity: 1;\n  max-width: 20px;\n}",
+  "reusabilityScore": 90,
+  "sourceUrl": "/mnt/d/NCO-Dashboard/downloads/dl-1767760355238-31uvkwa/inner-pages/about-us/index.html",
+  "fingerprint": {
+    "contentHash": "f9cf4b481f1c8973",
+    "structureHash": "77dcef9deb7acfee",
+    "combined": "495ac3aa48650dc1465c31ac"
+  },
+  "metadata": {
+    "extractedAt": "2026-01-13T14:16:37.646Z",
+    "extractorType": "skill",
+    "version": "1.0.0",
+    "registeredAt": "2026-01-13T14:16:38.102Z"
+  }
+}

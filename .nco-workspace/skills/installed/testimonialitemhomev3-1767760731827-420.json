@@ -1,0 +1,14 @@
+{
+  "id": "testimonialitemhomev3-1767760731827-420",
+  "name": "TestimonialItemHomeV3",
+  "type": "component",
+  "category": "UI Component",
+  "html": "<div class=\"testimonial-item-home-v3\" aria-hidden=\"true\"><div class=\"home-v3-testimonial-content\" aria-hidden=\"true\"><blockquote class=\"body-text-18px font-width-700\" aria-hidden=\"true\">“Aenean vel nibh a mauris mattis vulputate. Donec sit amet diam eget enim dapibus facilisis. Suspendisse potenti. Fusce blandit neque id turpis gravida tincidunt.”</blockquote><div class=\"home-v3-reviewer-info\" aria-hidden=\"true\"><div class=\"home-v3-testimonial-image\" aria-hidden=\"true\"><img src=\"../images/68d4e14ae311467a1bfbfb5a_team_(2).jpg\" loading=\"lazy\" sizes=\"(max-width: 632px) 100vw, 632px\" srcset=\"../images/68d4e14ae311467a1bfbfb5a_team_(2)-p-500.jpg 500w, ../images/68d4e14ae311467a1bfbfb5a_team_(2).jpg 632w\" alt=\"testimonial\" aria-hidden=\"true\"></div><div class=\"testimonial-content-home_v3\" aria-hidden=\"true\"><div class=\"body-text-18px font-width-700\" aria-hidden=\"true\">Carlos Mendes</div><div aria-hidden=\"true\">Stanford University</div></div></div></div></div>",
+  "css": "",
+  "source": "https://oxbridge-template.webflow.io",
+  "sourceFile": "home-v3/index.html",
+  "taskId": "dl-1767760355011-0kunbb2",
+  "reusabilityScore": 75,
+  "extractedAt": "2026-01-07T04:38:51.827Z",
+  "version": "1.0.0"
+}

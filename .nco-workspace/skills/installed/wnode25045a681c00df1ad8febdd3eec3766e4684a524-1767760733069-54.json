@@ -1,0 +1,14 @@
+{
+  "id": "wnode25045a681c00df1ad8febdd3eec3766e4684a524-1767760733069-54",
+  "name": "WNode25045a681c00Df1aD8feBdd3eec3766e4684a524",
+  "type": "component",
+  "category": "UI Component",
+  "html": "<div id=\"w-node-_25045a68-1c00-df1a-d8fe-bdd3eec3766e-4684a524\" class=\"vivid-cards\" style=\"opacity: 1; filter: blur(0px); transform: translate3d(0px, 0px, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d;\"><div class=\"vivid-icon-wrap\"><img src=\"images/68efd1b58f0a9f31371fab31_vivid-icon-2.svg\" loading=\"lazy\" alt=\"\" class=\"vivid-icon\"></div><p class=\"vivid-feature-heading\">In-Store Pickup</p><div class=\"vivid-feature-indo\">Pick up your online order at an VRTX Store near you.</div></div>",
+  "css": "#w-node-_25045a68-1c00-df1a-d8fe-bdd3eec3766e-4684a524 { opacity: 1; filter: blur(0px); transform: translate3d(0px, 0px, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d; }",
+  "source": "https://vrtxs.webflow.io",
+  "sourceFile": "index.html",
+  "taskId": "dl-1767760355079-nl3wmx9",
+  "reusabilityScore": 90,
+  "extractedAt": "2026-01-07T04:38:53.069Z",
+  "version": "1.0.0"
+}

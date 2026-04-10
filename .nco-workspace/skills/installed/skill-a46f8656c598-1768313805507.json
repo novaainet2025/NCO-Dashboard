@@ -1,0 +1,25 @@
+{
+  "id": "skill-a46f8656c598-1768313805507",
+  "name": "WrapperIconHero",
+  "type": "skill",
+  "category": "hero",
+  "tags": [
+    "section",
+    "interactive"
+  ],
+  "html": "<div class=\"wrapper-icon-hero\"><div data-w-id=\"00c24221-f4a3-641f-7026-6434dd30568d\" class=\"icon-hero first\" style=\"transform: translate3d(0vw, 0vw, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d;\">arrow_outward</div><div data-w-id=\"00c24221-f4a3-641f-7026-6434dd30568f\" class=\"icon-hero second\" style=\"transform: translate3d(-2vw, 2vw, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d;\">arrow_outward</div></div>",
+  "css": ".wrapper-icon-hero {\n  background-color:var(--color-style--secondary-color-6);font-family:var(--base-value--secondary-font);border-radius:99vw;flex-flow:column;justify-content:center;align-items:center;width:3vw;height:3vw;display:flex;position:relative;overflow:hidden\n  width:5vw;height:5vw\n  width:2.3rem;height:2.3rem\n}\n\n.icon-hero {\n  font-size:var(--text-size--small-size-icon);line-height:var(--text-height--small-height-icon)\n}\n\ndiv.icon-hero.first { transform: translate3d(0vw, 0vw, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d; }\n\ndiv.icon-hero.second { transform: translate3d(-2vw, 2vw, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d; }",
+  "reusabilityScore": 75,
+  "sourceUrl": "https://kitpro-audrey.webflow.io/utilities/style-guide/index.html",
+  "fingerprint": {
+    "contentHash": "85205ab107c3f5dc",
+    "structureHash": "3747db8dce143a11",
+    "combined": "b96bbc6aa2e9693e361b85f1"
+  },
+  "metadata": {
+    "extractedAt": "2026-01-13T14:16:45.507Z",
+    "extractorType": "skill",
+    "version": "1.0.0",
+    "registeredAt": "2026-01-13T14:16:46.016Z"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "id": "cardhero-1767760737000-19",
+  "name": "CardHero",
+  "type": "component",
+  "category": "UI Component",
+  "html": "<div class=\"card-hero four\" data-base-x=\"210\" data-base-y=\"60\" style=\"touch-action: none; cursor: grab; user-select: none; translate: none; rotate: none; scale: none; opacity: 1; transform: translate(0%, 1.6532%) translate3d(210px, 60px, 0px);\"><img src=\"/api/downloader/file?path=%2Fmnt%2Fd%2FNCO-Dashboard%2Fdownloads%2Fdl-1767760355323-po9gab6%2Fimages%2F68c3d6a9b1cc8d42899cb2c8_steve_johnson_sp0ovpems6y_unsplash.webp\" loading=\"lazy\" sizes=\"(max-width: 767px) 100vw, (max-width: 948px) 95vw, 901px\" srcset=\"/api/downloader/file?path=%2Fmnt%2Fd%2FNCO-Dashboard%2Fdownloads%2Fdl-1767760355323-po9gab6%2Fimages%2F68c3d6a9b1cc8d42899cb2c8_steve_johnson_sp0ovpems6y_unsplash-p-500.webp 500w, /api/downloader/file?path=%2Fmnt%2Fd%2FNCO-Dashboard%2Fdownloads%2Fdl-1767760355323-po9gab6%2Fimages%2F68c3d6a9b1cc8d42899cb2c8_steve_johnson_sp0ovpems6y_unsplash-p-800.webp 800w, /api/downloader/file?path=%2Fmnt%2Fd%2FNCO-Dashboard%2Fdownloads%2Fdl-1767760355323-po9gab6%2Fimages%2F68c3d6a9b1cc8d42899cb2c8_steve_johnson_sp0ovpems6y_unsplash.webp 901w\" alt=\"Metallic reflective 3D waves forming futuristic landscape.\" class=\"cover-image-hero\" style=\"touch-action: none;\"></div>",
+  "css": "div.card-hero.four { touch-action: none; cursor: grab; user-select: none; translate: none; rotate: none; scale: none; opacity: 1; transform: translate(0%, 1.6532%) translate3d(210px, 60px, 0px); }\n\nimg.cover-image-hero { touch-action: none; }",
+  "source": "https://kitpro-audrey.webflow.io",
+  "sourceFile": "index.html",
+  "taskId": "dl-1767760355323-po9gab6",
+  "reusabilityScore": 94,
+  "extractedAt": "2026-01-07T04:38:57.000Z",
+  "version": "1.0.0"
+}

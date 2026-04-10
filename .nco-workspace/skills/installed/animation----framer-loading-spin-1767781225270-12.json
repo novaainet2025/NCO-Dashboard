@@ -1,0 +1,71 @@
+{
+  "id": "animation----framer-loading-spin-1767781225270-12",
+  "name": "Animation: __framer-loading-spin",
+  "type": "animation",
+  "category": "keyframes",
+  "css": "@keyframes __framer-loading-spin {\n  from {\n    transform: rotate(0deg);\n  }\n  to {\n    transform: rotate(360deg);\n  }\n}\n\n.animate-__framer-loading-spin {\n  animation: __framer-loading-spin 800ms linear forwards;\n}",
+  "js": "",
+  "tags": [
+    "animation",
+    "keyframes",
+    "rotate"
+  ],
+  "metadata": {
+    "complexity": 5,
+    "usageCount": 0,
+    "dependencies": []
+  },
+  "variants": [
+    {
+      "id": "__framer-loading-spin-0.2s",
+      "name": "0.2s duration",
+      "css": ".animate-__framer-loading-spin-02s { animation: __framer-loading-spin 0.2s ease forwards; }"
+    },
+    {
+      "id": "__framer-loading-spin-0.3s",
+      "name": "0.3s duration",
+      "css": ".animate-__framer-loading-spin-03s { animation: __framer-loading-spin 0.3s ease forwards; }"
+    },
+    {
+      "id": "__framer-loading-spin-0.5s",
+      "name": "0.5s duration",
+      "css": ".animate-__framer-loading-spin-05s { animation: __framer-loading-spin 0.5s ease forwards; }"
+    },
+    {
+      "id": "__framer-loading-spin-0.8s",
+      "name": "0.8s duration",
+      "css": ".animate-__framer-loading-spin-08s { animation: __framer-loading-spin 0.8s ease forwards; }"
+    },
+    {
+      "id": "__framer-loading-spin-1s",
+      "name": "1s duration",
+      "css": ".animate-__framer-loading-spin-1s { animation: __framer-loading-spin 1s ease forwards; }"
+    },
+    {
+      "id": "__framer-loading-spin-ease-in",
+      "name": "ease-in",
+      "css": ".animate-__framer-loading-spin-ease-in { animation: __framer-loading-spin 0.5s ease-in forwards; }"
+    },
+    {
+      "id": "__framer-loading-spin-ease-out",
+      "name": "ease-out",
+      "css": ".animate-__framer-loading-spin-ease-out { animation: __framer-loading-spin 0.5s ease-out forwards; }"
+    },
+    {
+      "id": "__framer-loading-spin-ease-in-out",
+      "name": "ease-in-out",
+      "css": ".animate-__framer-loading-spin-ease-in-out { animation: __framer-loading-spin 0.5s ease-in-out forwards; }"
+    },
+    {
+      "id": "__framer-loading-spin-linear",
+      "name": "linear",
+      "css": ".animate-__framer-loading-spin-linear { animation: __framer-loading-spin 0.5s linear forwards; }"
+    }
+  ],
+  "source": "https://pearl.framer.website",
+  "sourceFile": "about/index.html",
+  "taskId": "dl-1767760824466-qxh2y0c",
+  "reusabilityScore": 50,
+  "extractedAt": "2026-01-07T10:20:25.270Z",
+  "version": "1.0.0"
+}

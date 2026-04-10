@@ -1,0 +1,14 @@
+{
+  "id": "testimonialtext-1767760736264-276",
+  "name": "TestimonialText",
+  "type": "component",
+  "category": "UI Component",
+  "html": "<p class=\"testimonial-text\" aria-hidden=\"true\">The team brought our vision to life with a level of creativity and precision that exceeded expectations. Our brand now stands out in a crowded market.</p>",
+  "css": "",
+  "source": "https://unusually.webflow.io",
+  "sourceFile": "index.html",
+  "taskId": "dl-1767760355312-xv1atzk",
+  "reusabilityScore": 75,
+  "extractedAt": "2026-01-07T04:38:56.264Z",
+  "version": "1.0.0"
+}

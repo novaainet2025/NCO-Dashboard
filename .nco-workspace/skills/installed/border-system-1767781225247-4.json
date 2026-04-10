@@ -1,0 +1,25 @@
+{
+  "id": "border-system-1767781225247-4",
+  "name": "Border System",
+  "type": "style",
+  "category": "border",
+  "css": ":root {\n  --radius-none: 8px;\n  --radius-sm: 10px;\n  --radius-md: 12px;\n  --radius-lg: 15px;\n  --radius-xl: 16px;\n  --radius-2xl: 24px;\n  --radius-full: 64px;\n}",
+  "js": "",
+  "tags": [
+    "border",
+    "radius",
+    "design-system"
+  ],
+  "metadata": {
+    "complexity": 2,
+    "usageCount": 0,
+    "dependencies": []
+  },
+  "variants": [],
+  "source": "https://pearl.framer.website",
+  "sourceFile": "about/index.html",
+  "taskId": "dl-1767760824466-qxh2y0c",
+  "reusabilityScore": 20,
+  "extractedAt": "2026-01-07T10:20:25.247Z",
+  "version": "1.0.0"
+}

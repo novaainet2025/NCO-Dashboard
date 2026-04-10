@@ -1,0 +1,14 @@
+{
+  "id": "itemcard-1767760737042-37",
+  "name": "ItemCard",
+  "type": "component",
+  "category": "UI Component",
+  "html": "<div class=\"item-card\" aria-label=\"Copywriter\"><div class=\"split-char\" aria-hidden=\"true\" style=\"position: relative; display: inline-block; translate: none; rotate: none; scale: none; filter: none; transform: translate(0px, 0px); opacity: 1;\">C</div><div class=\"split-char\" aria-hidden=\"true\" style=\"position: relative; display: inline-block; translate: none; rotate: none; scale: none; filter: none; transform: translate(0px, 0px); opacity: 1;\">o</div><div class=\"split-char\" aria-hidden=\"true\" style=\"position: relative; display: inline-block; translate: none; rotate: none; scale: none; filter: none; transform: translate(0px, 0px); opacity: 1;\">p</div><div class=\"split-char\" aria-hidden=\"true\" style=\"position: relative; display: inline-block; translate: none; rotate: none; scale: none; filter: none; transform: translate(0px, 0px); opacity: 1;\">y</div><div class=\"split-char\" aria-hidden=\"true\" style=\"position: relative; display: inline-block; translate: none; rotate: none; scale: none; filter: none; transform: translate(0px, 0px); opacity: 1;\">w</div><div class=\"split-char\" aria-hidden=\"true\" style=\"position: relative; display: inline-block; translate: none; rotate: none; scale: none; filter: none; transform: translate(0px, 0px); opacity: 1;\">r</div><div class=\"split-char\" aria-hidden=\"true\" style=\"position: relative; display: inline-block; translate: none; rotate: none; scale: none; filter: none; transform: translate(0px, 0px); opacity: 1;\">i</div><div class=\"split-char\" aria-hidden=\"true\" style=\"position: relative; display: inline-block; translate: none; rotate: none; scale: none; filter: none; transform: translate(0px, 0px); opacity: 1;\">t</div><div class=\"split-char\" aria-hidden=\"true\" style=\"position: relative; display: inline-block; translate: none; rotate: none; scale: none; filter: none; transform: translate(0px, 0px); opacity: 1;\">e</div><div class=\"split-char\" aria-hidden=\"true\" style=\"position: relative; display: inline-block; translate: none; rotate: none; scale: none; filter: none; transform: translate(0px, 0px); opacity: 1;\">r</div></div>",
+  "css": "div.split-char { position: relative; display: inline-block; translate: none; rotate: none; scale: none; filter: none; transform: translate(0px, 0px); opacity: 1; }",
+  "source": "https://kitpro-audrey.webflow.io",
+  "sourceFile": "index.html",
+  "taskId": "dl-1767760355323-po9gab6",
+  "reusabilityScore": 90,
+  "extractedAt": "2026-01-07T04:38:57.042Z",
+  "version": "1.0.0"
+}

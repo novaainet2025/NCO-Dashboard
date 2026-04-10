@@ -1,0 +1,14 @@
+{
+  "id": "testimonialcontentwrapper-1767760736396-311",
+  "name": "TestimonialContentWrapper",
+  "type": "component",
+  "category": "UI Component",
+  "html": "<div class=\"testimonial-content-wrapper\"><div id=\"w-node-_074279ce-41c9-9d71-2dc4-791929c3cc1d-f6ce788f\" class=\"client-wrap\"><img alt=\"Emily Carter\" loading=\"lazy\" src=\"../../images/68f90a651d8ab1af80923783_client-01.jpg\" sizes=\"100vw\" srcset=\"../../images/68f90a651d8ab1af80923783_client-01-p-500.jpg 500w, ../../images/68f90a651d8ab1af80923783_client-01-p-800.jpg 800w, ../../images/68f90a651d8ab1af80923783_client-01.jpg 860w\" class=\"testimonial-picture\"><div class=\"client-content-block\"><div class=\"text-size-regular\">Emily Carter</div><div class=\"vertical-line\"></div><div class=\"text-size-tiny\">CEO</div></div></div><div id=\"w-node-_6c14247a-196c-459a-81f8-c47e61d8e153-f6ce788f\" class=\"card-line\"></div><div id=\"w-node-_1b8ed8db-7859-8240-00a3-76ea3925ca83-f6ce788f\" class=\"testimonial-content\"><div class=\"text-rich-text w-richtext\"><blockquote>\"<em>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Proin elementum sem neque, et posuere erat interdum vitae.”</em></blockquote></div></div></div>",
+  "css": "",
+  "source": "https://unusually.webflow.io",
+  "sourceFile": "project/mobile/index.html",
+  "taskId": "dl-1767760355312-xv1atzk",
+  "reusabilityScore": 80,
+  "extractedAt": "2026-01-07T04:38:56.396Z",
+  "version": "1.0.0"
+}

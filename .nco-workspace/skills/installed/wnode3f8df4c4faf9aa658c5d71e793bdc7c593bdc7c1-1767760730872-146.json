@@ -1,0 +1,14 @@
+{
+  "id": "wnode3f8df4c4faf9aa658c5d71e793bdc7c593bdc7c1-1767760730872-146",
+  "name": "WNode3f8df4c4Faf9Aa658c5d71e793bdc7c593bdc7c1",
+  "type": "section",
+  "category": "Layout",
+  "html": "<div id=\"w-node-_3f8df4c4-faf9-aa65-8c5d-71e793bdc7c5-93bdc7c1\" class=\"section-about-v2-hero-left\"><div class=\"about-v2-hero-content\"><div data-w-id=\"3f8df4c4-faf9-aa65-8c5d-71e793bdc7c7\" class=\"breadcrumbs-about-hero-v2\" style=\"opacity: 1; transform: translate3d(0px, 0px, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d;\"><a data-wf--light-link--variant=\"is-both-white\" href=\"../index.html\" class=\"link-item w-variant-3c18afb3-65c2-f8f6-f0f9-bb94c5344725 w-inline-block\"><div class=\"link-default w-variant-3c18afb3-65c2-f8f6-f0f9-bb94c5344725\" style=\"translate: none; rotate: none; scale: none; transform: translate(0px, 0%);\">Home</div><div class=\"link-absolute w-variant-3c18afb3-65c2-f8f6-f0f9-bb94c5344725\" style=\"translate: none; rotate: none; scale: none; transform: translate(0px, 0%);\">Home</div></a><div>.</div><a data-wf--light-link--variant=\"is-both-white\" href=\"../about-v2/index.html\" aria-current=\"page\" class=\"link-item w-variant-3c18afb3-65c2-f8f6-f0f9-bb94c5344725 w-inline-block w--current\"><div class=\"link-default w-variant-3c18afb3-65c2-f8f6-f0f9-bb94c5344725\" style=\"translate: none; rotate: none; scale: none; transform: translate(0px, 0%);\">About</div><div class=\"link-absolute w-variant-3c18afb3-65c2-f8f6-f0f9-bb94c5344725\" style=\"translate: none; rotate: none; scale: none; transform: translate(0px, 0%);\">About</div></a></div><h1 data-w-id=\"3f8df4c4-faf9-aa65-8c5d-71e793bdc7d0\" style=\"opacity: 1; transform: translate3d(0px, 0px, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d;\">About Oxbridge University.</h1></div></div>",
+  "css": "div.breadcrumbs-about-hero-v2 { opacity: 1; transform: translate3d(0px, 0px, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d; }\n\ndiv.link-default.w-variant-3c18afb3-65c2-f8f6-f0f9-bb94c5344725 { translate: none; rotate: none; scale: none; transform: translate(0px, 0%); }\n\ndiv.link-absolute.w-variant-3c18afb3-65c2-f8f6-f0f9-bb94c5344725 { translate: none; rotate: none; scale: none; transform: translate(0px, 0%); }\n\nh1 { opacity: 1; transform: translate3d(0px, 0px, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d; }",
+  "source": "https://oxbridge-template.webflow.io",
+  "sourceFile": "about-v2/index.html",
+  "taskId": "dl-1767760355011-0kunbb2",
+  "reusabilityScore": 70,
+  "extractedAt": "2026-01-07T04:38:50.872Z",
+  "version": "1.0.0"
+}

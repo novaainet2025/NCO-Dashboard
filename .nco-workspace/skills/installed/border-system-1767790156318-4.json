@@ -1,0 +1,25 @@
+{
+  "id": "border-system-1767790156318-4",
+  "name": "Border System",
+  "type": "style",
+  "category": "border",
+  "css": ":root {\n  --radius-none: 8px;\n  --radius-sm: 10px;\n  --radius-md: 11px;\n  --radius-lg: 15px;\n  --radius-xl: 48px;\n  --radius-2xl: 50px;\n  --radius-full: 100%;\n}",
+  "js": "",
+  "tags": [
+    "border",
+    "radius",
+    "design-system"
+  ],
+  "metadata": {
+    "complexity": 2,
+    "usageCount": 0,
+    "dependencies": []
+  },
+  "variants": [],
+  "source": "https://cryptix.framer.website",
+  "sourceFile": "404/index.html",
+  "taskId": "dl-1767760823551-8f3v9nn",
+  "reusabilityScore": 20,
+  "extractedAt": "2026-01-07T12:49:16.318Z",
+  "version": "1.0.0"
+}

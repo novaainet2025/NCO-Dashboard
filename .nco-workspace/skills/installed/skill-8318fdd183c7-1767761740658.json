@@ -1,0 +1,25 @@
+{
+  "id": "skill-8318fdd183c7-1767761740658",
+  "name": "PrimaryButtonTextWrap",
+  "type": "skill",
+  "category": "button",
+  "tags": [
+    "component",
+    "interactive"
+  ],
+  "html": "<div class=\"primary-button-text-wrap\"><div class=\"primary-button-text-block w-variant-e542b707-47be-8374-03f0-de6722c5f865\" style=\"transform: translate3d(0px, 0%, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d;\">Get a Free Consultation</div><div class=\"primary-button-text-block w-variant-e542b707-47be-8374-03f0-de6722c5f865 is-text-absolute\" style=\"transform: translate3d(0px, 250%, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d;\">Get a Free Consultation</div></div>",
+  "css": ".primary-button-text-wrap {\n  flex-flow: column;\n    justify-content: center;\n    align-items: center;\n    display: flex;\n}\n\n.primary-button-text-block {\n  z-index: 1;\n    justify-content: flex-start;\n    display: flex;\n    position: relative;\n}\n\ndiv.primary-button-text-block.w-variant-e542b707-47be-8374-03f0-de6722c5f865 { transform: translate3d(0px, 0%, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d; }",
+  "reusabilityScore": 95,
+  "sourceUrl": "https://ritovex.webflow.io/template-pages/portfolio/index.html",
+  "fingerprint": {
+    "contentHash": "79975fb8d4ecfb60",
+    "structureHash": "04c0bae6edeb71d7",
+    "combined": "b141e43f3e28d50df2f9ae2e"
+  },
+  "metadata": {
+    "extractedAt": "2026-01-07T04:55:40.658Z",
+    "extractorType": "skill",
+    "version": "1.0.0",
+    "registeredAt": "2026-01-07T04:55:42.685Z"
+  }
+}

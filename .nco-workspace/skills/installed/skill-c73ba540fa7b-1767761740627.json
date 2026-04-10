@@ -1,0 +1,24 @@
+{
+  "id": "skill-c73ba540fa7b-1767761740627",
+  "name": "FooterSocialMediaWrapper",
+  "type": "skill",
+  "category": "footer",
+  "tags": [
+    "utility"
+  ],
+  "html": "<div class=\"footer-social-media-wrapper\"><div class=\"footer-social-media-title\">Follow Us</div><a href=\"https://www.facebook.com/\" target=\"_blank\" class=\"footer-social-media-icon\"></a><a href=\"https://www.facebook.com/\" target=\"_blank\" class=\"footer-social-media-icon\"></a><a href=\"https://twitter.com/\" target=\"_blank\" class=\"footer-social-media-icon\"></a><a href=\"https://twitter.com/\" target=\"_blank\" class=\"footer-social-media-icon\"></a><a href=\"https://www.pinterest.com/\" target=\"_blank\" class=\"footer-social-media-icon\"></a><a href=\"https://www.tiktok.com/\" target=\"_blank\" class=\"footer-social-media-icon\"></a></div>",
+  "css": ".footer-social-media-wrapper {\n  grid-column-gap: 16px;\n    justify-content: space-between;\n    align-items: center;\n    display: flex;\n}\n\n.footer-social-media-title {\n  color: var(--_colors-plates---white);\n    font-size: var(--_typography---titles--h6);\n    letter-spacing: -.4px;\n    font-weight: 700;\n  font-weight: 500;\n}\n\n.footer-social-media-icon {\n  color: var(--_colors-plates---white);\n    font-family: \"Fa Brands 400\", Arial, sans-serif;\n    font-size: var(--_typography---paragraphs--md-body);\n    text-decoration: none;\n}",
+  "reusabilityScore": 90,
+  "sourceUrl": "https://ritovex.webflow.io/401/index.html",
+  "fingerprint": {
+    "contentHash": "67ba5614ba7be3f3",
+    "structureHash": "a8281a95f20e36b6",
+    "combined": "61b348cdc2cbdc141893e57c"
+  },
+  "metadata": {
+    "extractedAt": "2026-01-07T04:55:40.627Z",
+    "extractorType": "skill",
+    "version": "1.0.0",
+    "registeredAt": "2026-01-07T04:55:42.738Z"
+  }
+}

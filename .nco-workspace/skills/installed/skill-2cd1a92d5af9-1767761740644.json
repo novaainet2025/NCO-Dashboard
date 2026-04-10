@@ -1,0 +1,24 @@
+{
+  "id": "skill-2cd1a92d5af9-1767761740644",
+  "name": "PricingDetailsRichContent",
+  "type": "skill",
+  "category": "card",
+  "tags": [
+    "section"
+  ],
+  "html": "<div class=\"pricing-details-rich-content\"><div class=\"pricing-details-about-rich\"><div class=\"pricing-details-about-rich-content w-richtext\"><h3>About This Price</h3><p>Explaining different pricing levels for various features or quantities. Highlighting any applied discounts, their conditions, or how long they're valid. Details about installment plans, financing options, or accepted payment methods. Briefly mentioning how this price compares to market averages or competitors. Explaining why the price is what it is, emphasizing the quality, features, or benefits included.</p></div></div><div class=\"pricing-features-wrapper\"><div class=\"pricing-features-title-wrapper\"><div class=\"pricing-features-title\">Feature Description</div></div><ul role=\"list\" class=\"pricing-features-list\"><li class=\"pricing-features-list-item\"><img src=\"../../images/68b1c1df47e216d2acfe2681_Pricing_Features_List_Item_Icon1.svg\" loading=\"lazy\" alt=\"Check\" class=\"pricing-features-list-item-icon\"><div class=\"pricing-features-list-item-text\">Custom Website Design</div></li><li class=\"pricing-features-list-item\"><img src=\"../../images/68b1c1df47e216d2acfe2681_Pricing_Features_List_Item_Icon1.svg\" loading=\"lazy\" alt=\"Check\" class=\"pricing-features-list-item-icon\"><div class=\"pricing-features-list-item-text\">Basic &amp; Technical SEO</div></li><li class=\"pricing-features-list-item\"><img src=\"../../images/68b1c1dfd407c7e0524bb1c9_Pricing_Features_List_Item_Icon2.svg\" loading=\"lazy\" alt=\"Times\" class=\"pricing-features-list-item-icon\"><div class=\"pricing-features-list-item-text\">Support and Maintenance</div></li><li class=\"pricing-features-list-item\"><img src=\"../../images/68b1c1dfd407c7e0524bb1c9_Pricing_Features_List_Item_Icon2.svg\" loading=\"lazy\" alt=\"Times\" class=\"pricing-features-list-item-icon\"><div class=\"pricing-features-list-item-text\">E-commerce Integration</div></li><li class=\"pricing-features-list-item\"><img src=\"../../images/68b1c1dfd407c7e0524bb1c9_Pricing_Features_List_Item_Icon2.svg\" loading=\"lazy\" alt=\"Times\" class=\"pricing-features-list-item-icon\"><div class=\"pricing-features-list-item-text\">Brand Content Management System (CMS) Palette</div></li></ul></div><div class=\"pricing-details-about-rich\"><div class=\"pricing-details-about-rich-content w-richtext\"><h3>Why Choose This Plan</h3><p>How the plan directly solves the customer's specific problems or helps them achieve their objectives. What sets this plan apart from alternatives, emphasizing its distinctive features, advantages, or innovations. Focusing on the positive outcomes and results the customer will experience, rather than just listing technical specifications.</p></div></div></div>",
+  "css": ".pricing-details-rich-content {\n  grid-row-gap: 60px;\n    flex-flow: column;\n    width: 100%;\n    max-width: 805px;\n    display: flex;\n  grid-row-gap: 30px;\n  grid-row-gap: 20px;\n}\n\n.pricing-features-title-wrapper {\n  margin-bottom: 28px;\n  margin-bottom: 20px;\n  margin-bottom: 16px;\n}\n\n.pricing-features-title {\n  color: var(--_colors-plates---primary);\n    font-size: var(--_typography---titles--h5);\n    letter-spacing: -.48px;\n    font-weight: 700;\n    line-height: 150%;\n    display: inline-block;\n}\n\n.pricing-features-list {\n  grid-row-gap: 20px;\n    margin-bottom: 0;\n    padding-left: 0;\n    list-style-type: none;\n    display: flex;\n  grid-row-gap: 12px;\n  grid-row-gap: 8px;\n}\n\n.pricing-features-list-item {\n  grid-column-gap: 10px;\n    justify-content: flex-start;\n    align-items: flex-start;\n    display: flex;\n  grid-column-gap: 8px;\n}\n\n.pricing-features-list-item-icon {\n  margin-top: 5px;\n}\n\n.pricing-features-list-item-text {\n  color: var(--_colors-plates---gray);\n    font-size: var(--_typography---paragraphs--md-body);\n    line-height: 150%;\n}",
+  "reusabilityScore": 75,
+  "sourceUrl": "https://ritovex.webflow.io/product/basic-plan/index.html",
+  "fingerprint": {
+    "contentHash": "c60eec1cdd4aad42",
+    "structureHash": "a1207b5466b1d898",
+    "combined": "b713e0e97354dfa733e2fc0f"
+  },
+  "metadata": {
+    "extractedAt": "2026-01-07T04:55:40.644Z",
+    "extractorType": "skill",
+    "version": "1.0.0",
+    "registeredAt": "2026-01-07T04:55:45.438Z"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "id": "featuretitleleft-1767760733392-173",
+  "name": "FeatureTitleLeft",
+  "type": "section",
+  "category": "Layout",
+  "html": "<div class=\"feature-title-left\"><div data-wf--sub-title--variant=\"base\" class=\"sub-title\">Features</div><h2 class=\"feature-heading\">Discover the VRTX Ultra Experience</h2></div>",
+  "css": "",
+  "source": "https://vrtxs.webflow.io",
+  "sourceFile": "index.html",
+  "taskId": "dl-1767760355079-nl3wmx9",
+  "reusabilityScore": 70,
+  "extractedAt": "2026-01-07T04:38:53.392Z",
+  "version": "1.0.0"
+}

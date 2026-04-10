@@ -1,0 +1,14 @@
+{
+  "id": "revealimgmain-1767760731381-313",
+  "name": "RevealImgMain",
+  "type": "component",
+  "category": "UI Component",
+  "html": "<div class=\"reveal_img-main is_testimonial-home-v2\" aria-hidden=\"true\"><div class=\"img-wrapper-reveal\" aria-hidden=\"true\"><img src=\"../images/68c25be5f7228722d5aeb9ed_testimonial_(1).avif\" loading=\"lazy\" alt=\"reviewer profile\" class=\"reveal-image\" aria-hidden=\"true\"></div></div>",
+  "css": "",
+  "source": "https://oxbridge-template.webflow.io",
+  "sourceFile": "home-v2/index.html",
+  "taskId": "dl-1767760355011-0kunbb2",
+  "reusabilityScore": 80,
+  "extractedAt": "2026-01-07T04:38:51.381Z",
+  "version": "1.0.0"
+}

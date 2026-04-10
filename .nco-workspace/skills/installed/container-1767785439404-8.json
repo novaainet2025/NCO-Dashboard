@@ -1,0 +1,26 @@
+{
+  "id": "container-1767785439404-8",
+  "name": "Container",
+  "type": "layout",
+  "category": "container",
+  "css": ".nco-stagger-container > * {\n}",
+  "js": "",
+  "tags": [
+    "container",
+    "layout",
+    "responsive"
+  ],
+  "metadata": {
+    "complexity": 2,
+    "usageCount": 0,
+    "dependencies": []
+  },
+  "variants": [],
+  "sourceSelector": ".nco-stagger-container > *",
+  "source": "https://viral-sma.framer.website",
+  "sourceFile": "404/index.html",
+  "taskId": "dl-1767760824163-97x43xz",
+  "reusabilityScore": 20,
+  "extractedAt": "2026-01-07T11:30:39.404Z",
+  "version": "1.0.0"
+}

@@ -1,0 +1,24 @@
+{
+  "id": "skill-fe54afc4b13c-1767761740644",
+  "name": "PricingPackages",
+  "type": "skill",
+  "category": "pricing",
+  "tags": [
+    "section"
+  ],
+  "html": "<div class=\"pricing-packages\"><div data-wf-sku-bindings=\"%5B%7B%22from%22%3A%22f_price_%22%2C%22to%22%3A%22innerHTML%22%7D%5D\" class=\"pricing-price details-price\">$&nbsp;99.00&nbsp;USD</div><div class=\"pricing-packages-name\">/Annual</div></div>",
+  "css": ".pricing-packages {\n  grid-column-gap: 8px;\n    justify-content: flex-start;\n    align-items: center;\n    padding-top: 24px;\n    padding-bottom: 24px;\n    display: flex;\n  grid-column-gap: 5px;\n      padding-top: 16px;\n      padding-bottom: 16px;\n  padding-top: 10px;\n      padding-bottom: 10px;\n}\n\n.pricing-price {\n  color: var(--_colors-plates---primary);\n    font-size: var(--_typography---titles--h1);\n    letter-spacing: -.96px;\n    font-weight: 700;\n    line-height: 150%;\n  letter-spacing: -.1px;\n      line-height: 130%;\n}\n\n.pricing-packages-name {\n  color: var(--_colors-plates---primary);\n    font-size: var(--_typography---titles--h6);\n    letter-spacing: -.4px;\n    font-weight: 700;\n    line-height: 150%;\n}",
+  "reusabilityScore": 75,
+  "sourceUrl": "https://ritovex.webflow.io/product/basic-plan/index.html",
+  "fingerprint": {
+    "contentHash": "57d5d6e12165d26c",
+    "structureHash": "0d2c889351473546",
+    "combined": "be92acb8fcf23dd5172c381f"
+  },
+  "metadata": {
+    "extractedAt": "2026-01-07T04:55:40.644Z",
+    "extractorType": "skill",
+    "version": "1.0.0",
+    "registeredAt": "2026-01-07T04:55:45.435Z"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "id": "input---framer-form-boolean-input-1767785440837-41",
+  "name": "Input: .framer-form-boolean-input",
+  "type": "component",
+  "category": "input",
+  "html": "<input class=\"framer-form-boolean-input framer-qye8o5\" type=\"radio\" name=\"Services\" checked=\"\" value=\"Content Creation\" style=\"\">",
+  "css": ".framer-form-boolean-input {\n  appearance: none;\n  background-color: #fff;\n  background: var(--framer-input-background);\n  border-radius: var(--framer-input-border-radius-top-left)var(--framer-input-border-radius-top-right)var(--framer-input-border-radius-bottom-right)var(--framer-input-border-radius-bottom-left);\n  corner-shape: var(--framer-input-corner-shape);\n  box-shadow: var(--framer-input-box-shadow);\n  transition: var(--framer-input-boolean-checked-transition);\n  justify-content: center;\n  align-items: center;\n  margin: 0;\n  transition-property: box-shadow,background;\n  display: flex;\n  position: relative;\n  overflow: hidden;\n}",
+  "js": "",
+  "tags": [
+    "input",
+    "form",
+    "ui"
+  ],
+  "metadata": {
+    "complexity": 3,
+    "usageCount": 0,
+    "dependencies": []
+  },
+  "variants": [],
+  "sourceSelector": ".framer-form-boolean-input",
+  "source": "https://viral-sma.framer.website",
+  "sourceFile": "book-a-call/index.html",
+  "taskId": "dl-1767760824163-97x43xz",
+  "reusabilityScore": 30,
+  "extractedAt": "2026-01-07T11:30:40.837Z",
+  "version": "1.0.0"
+}

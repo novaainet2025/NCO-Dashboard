@@ -1,0 +1,25 @@
+{
+  "id": "skill-f90629f3d7c2-1768313793159",
+  "name": "PrimaryButtonTextWrap",
+  "type": "skill",
+  "category": "button",
+  "tags": [
+    "component",
+    "interactive"
+  ],
+  "html": "<div class=\"primary-button_text-wrap\"><div class=\"primary_button-text\" style=\"transform: translate3d(0px, 0%, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d;\">Submit</div><div class=\"primary_button-text absolute\" style=\"transform: translate3d(0px, 0%, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d;\">Submit</div></div>",
+  "css": ".primary-button_text-wrap {\n  animation: none 0s ease 0s 1 normal none running;\n    animation-duration: 0s;\n    animation-timing-function: ease;\n    animation-delay: 0s;\n    animation-iteration-count: 1;\n    animation-direction: normal;\n    animation-play-state: running;\n    transition: all;\n    transition-property: all;\n    transition-duration: 0s;\n    transition-timing-function: ease;\n    transition-delay: 0s;\n    transform-origin: 43px 12px;\n    opacity: 1;\n  animation: none 0s ease 0s 1 normal none running;\n    animation-duration: 0s;\n    animation-timing-function: ease;\n    animation-delay: 0s;\n    animation-iteration-count: 1;\n    animation-direction: normal;\n    animation-play-state: running;\n    transition: all;\n    transition-property: all;\n    transition-duration: 0s;\n    transition-timing-function: ease;\n    transition-delay: 0s;\n    transform-origin: 27.5px 12px;\n    opacity: 1;\n  z-index: 10;\n    position: relative;\n    overflow: clip;\n}\n\n.primary_button-text {\n  animation: none 0s ease 0s 1 normal none running;\n    animation-duration: 0s;\n    animation-timing-function: ease;\n    animation-delay: 0s;\n    animation-iteration-count: 1;\n    animation-direction: normal;\n    animation-play-state: running;\n    transition: all;\n    transition-property: all;\n    transition-duration: 0s;\n    transition-timing-function: ease;\n    transition-delay: 0s;\n    transform: matrix(1, 0, 0, 1, 0, 0);\n    transform-origin: 43px 12px;\n    opacity: 1;\n  animation: none 0s ease 0s 1 normal none running;\n    animation-duration: 0s;\n    animation-timing-function: ease;\n    animation-delay: 0s;\n    animation-iteration-count: 1;\n    animation-direction: normal;\n    animation-play-state: running;\n    transition: all;\n    transition-property: all;\n    transition-duration: 0s;\n    transition-timing-function: ease;\n    transition-delay: 0s;\n    transform: matrix(1, 0, 0, 1, 0, 0);\n    transform-origin: 43px 12px;\n    opacity: 1;\n  animation: none 0s ease 0s 1 normal none running;\n    animation-duration: 0s;\n    animation-timing-function: ease;\n    animation-delay: 0s;\n    animation-iteration-count: 1;\n    animation-direction: normal;\n    animation-play-state: running;\n    transition: all;\n    transition-property: all;\n    transition-duration: 0s;\n    transition-timing-function: ease;\n    transition-delay: 0s;\n    transform: matrix(1, 0, 0, 1, 0, 0);\n    transform-origin: 27.5px 12px;\n    opacity: 1;\n  animation: none 0s ease 0s 1 normal none running;\n    animation-duration: 0s;\n    animation-timing-function: ease;\n    animation-delay: 0s;\n    animation-iteration-count: 1;\n    animation-direction: normal;\n    animation-play-state: running;\n    transition: all;\n    transition-property: all;\n    transition-duration: 0s;\n    transition-timing-function: ease;\n    transition-delay: 0s;\n    transform: matrix(1, 0, 0, 1, 0, 0);\n    transform-origin: 27.5px 12px;\n    opacity: 1;\n  font-size: var(--_font-sizes---font-size-final--body-text-regular);\n    font-weight: var(--_font-sizes---font-weight--600);\n}\n\ndiv.primary_button-text { transform: translate3d(0px, 0%, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d; }\n\ndiv.primary_button-text.absolute { transform: translate3d(0px, 0%, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d; }",
+  "reusabilityScore": 95,
+  "sourceUrl": "/mnt/d/NCO-Dashboard/downloads/dl-1767760355011-0kunbb2/contact-v1/index.html",
+  "fingerprint": {
+    "contentHash": "0befb6f8b61922eb",
+    "structureHash": "39a621ac1d1eae70",
+    "combined": "0f091f79af118966a6949601"
+  },
+  "metadata": {
+    "extractedAt": "2026-01-13T14:16:33.159Z",
+    "extractorType": "skill",
+    "version": "1.0.0",
+    "registeredAt": "2026-01-13T14:16:36.069Z"
+  }
+}

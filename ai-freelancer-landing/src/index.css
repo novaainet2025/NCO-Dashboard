@@ -1,0 +1,44 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  
+  body {
+    @apply bg-background text-text;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  
+  .gradient-text {
+    @apply bg-gradient-to-r from-primary via-secondary to-accent bg-clip-text text-transparent;
+  }
+  
+  .glass-effect {
+    @apply bg-surface/80 backdrop-blur-xl border border-border/50;
+  }
+  
+  .glow-primary {
+    box-shadow: 0 0 20px rgba(158, 127, 255, 0.3);
+  }
+  
+  .glow-secondary {
+    box-shadow: 0 0 20px rgba(56, 189, 248, 0.3);
+  }
+  
+  .glow-accent {
+    box-shadow: 0 0 20px rgba(244, 114, 182, 0.3);
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "id": "skill-5e391959d5a8-1767760973032",
+  "name": "FramerFormTextInput",
+  "type": "skill",
+  "category": "form",
+  "tags": [
+    "utility",
+    "interactive"
+  ],
+  "html": "<div class=\"framer-form-text-input framer-form-input-wrapper framer-1q2ckym\"><input type=\"email\" required=\"\" name=\"Email\" placeholder=\"Enter your email\" class=\"framer-form-input framer-form-input-empty\" value=\"\" style=\"\"></div>",
+  "css": "",
+  "reusabilityScore": 90,
+  "sourceUrl": "https://fitflow-template.framer.website/404/index.html",
+  "fingerprint": {
+    "contentHash": "b835f24308023381",
+    "structureHash": "71408e99baf0c437",
+    "combined": "36b276c1b8e68d440bc2e58c"
+  },
+  "metadata": {
+    "extractedAt": "2026-01-07T04:42:53.032Z",
+    "extractorType": "skill",
+    "version": "1.0.0",
+    "registeredAt": "2026-01-07T04:42:53.070Z"
+  },
+  "aiAnalysis": []
+}

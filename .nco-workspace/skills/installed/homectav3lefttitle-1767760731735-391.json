@@ -1,0 +1,14 @@
+{
+  "id": "homectav3lefttitle-1767760731735-391",
+  "name": "HomeCtaV3LeftTitle",
+  "type": "component",
+  "category": "UI Component",
+  "html": "<div class=\"home-cta-v3-left-title\"><h1 data-w-id=\"f6c3f49d-963e-018d-69bc-26c322ee6509\" style=\"opacity: 1; transform: translate3d(0px, 0px, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d;\" class=\"heading-custom-h1\">Start Your Oxbridge Journey Today</h1></div>",
+  "css": "h1.heading-custom-h1 { opacity: 1; transform: translate3d(0px, 0px, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d; }",
+  "source": "https://oxbridge-template.webflow.io",
+  "sourceFile": "home-v3/index.html",
+  "taskId": "dl-1767760355011-0kunbb2",
+  "reusabilityScore": 85,
+  "extractedAt": "2026-01-07T04:38:51.735Z",
+  "version": "1.0.0"
+}

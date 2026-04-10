@@ -1,0 +1,38 @@
+{
+  "id": "multi-action-1767195172759",
+  "taskId": "test-task-id",
+  "file": "index.html",
+  "actions": [
+    {
+      "id": "action-1",
+      "type": "style-change",
+      "timestamp": 1767195171759,
+      "selector": ".header",
+      "description": "Change background",
+      "before": {
+        "styles": {
+          "background": "white"
+        }
+      },
+      "after": {
+        "styles": {
+          "background": "black"
+        }
+      }
+    },
+    {
+      "id": "action-2",
+      "type": "content-change",
+      "timestamp": 1767195172759,
+      "selector": "h1",
+      "description": "Change title",
+      "before": {
+        "textContent": "Old Title"
+      },
+      "after": {
+        "textContent": "New Title"
+      }
+    }
+  ],
+  "checkpoints": []
+}

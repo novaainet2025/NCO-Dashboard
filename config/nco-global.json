@@ -1,0 +1,148 @@
+{
+  "$schema": "./nco-global.schema.json",
+  "_comment": "NCO Global Configuration - Single Source of Truth for 9 AI Providers",
+  "_version": "2.0.0",
+  "_updated": "2026-01-16",
+
+  "system": {
+    "name": "NCO Dashboard",
+    "version": "2.3.2",
+    "apiUrl": "http://localhost:6200",
+    "wsUrl": "ws://localhost:6201",
+    "dashboardUrl": "http://localhost:6260"
+  },
+
+  "providers": {
+    "list": [
+      {
+        "id": "claude-code",
+        "name": "Claude Code",
+        "shortName": "Cla",
+        "role": "Commander",
+        "enabled": true,
+        "priority": 1,
+        "description": "Primary decision maker, highest quality"
+      },
+      {
+        "id": "gemini",
+        "name": "Gemini",
+        "shortName": "Gem",
+        "role": "Supervisor",
+        "enabled": true,
+        "priority": 2,
+        "description": "Good general purpose"
+      },
+      {
+        "id": "gemini-api",
+        "name": "Gemini API",
+        "shortName": "GmA",
+        "role": "Supervisor",
+        "enabled": true,
+        "priority": 3,
+        "description": "Direct API access"
+      },
+      {
+        "id": "codex",
+        "name": "Codex",
+        "shortName": "Cdx",
+        "role": "Worker",
+        "enabled": true,
+        "priority": 4,
+        "description": "Code generation specialist (OpenAI)"
+      },
+      {
+        "id": "ollama",
+        "name": "Ollama",
+        "shortName": "Oll",
+        "role": "Worker",
+        "enabled": true,
+        "priority": 5,
+        "description": "Local model runner"
+      },
+      {
+        "id": "copilot",
+        "name": "GitHub Copilot",
+        "shortName": "Cop",
+        "role": "Worker",
+        "enabled": true,
+        "priority": 6,
+        "description": "Completion-focused"
+      },
+      {
+        "id": "cursor-agent",
+        "name": "Cursor Agent",
+        "shortName": "Cur",
+        "role": "Analyst",
+        "enabled": true,
+        "priority": 7,
+        "description": "IDE integration, code analysis"
+      },
+      {
+        "id": "aider",
+        "name": "Aider",
+        "shortName": "Aid",
+        "role": "Worker",
+        "enabled": true,
+        "priority": 8,
+        "description": "Code editing specialist"
+      },
+      {
+        "id": "opencode",
+        "name": "OpenCode",
+        "shortName": "Opn",
+        "role": "SuperProvider",
+        "enabled": true,
+        "priority": 9,
+        "description": "Super provider with 75+ LLMs, antigravity quota rotation"
+      }
+    ],
+    "totalCount": 9,
+    "order": ["claude-code", "gemini", "gemini-api", "codex", "ollama", "copilot", "cursor-agent", "aider", "opencode"],
+    "roles": {
+      "Commander": ["claude-code"],
+      "Supervisor": ["gemini", "gemini-api"],
+      "Worker": ["codex", "ollama", "copilot", "aider"],
+      "Analyst": ["cursor-agent"],
+      "SuperProvider": ["opencode"]
+    },
+    "fallback": {
+      "primary": "claude-code",
+      "secondary": "opencode"
+    }
+  },
+
+  "statusLine": {
+    "colors": {
+      "online": "\\033[32m",
+      "working": "\\033[31m",
+      "rateLimited": "\\033[33m",
+      "offline": "\\033[90m",
+      "model": "\\033[36m",
+      "reset": "\\033[0m"
+    },
+    "format": "[${MODEL}] API:${API_STATUS} WS:${WS_STATUS} [${AI_STATUS}] ${ONLINE_COUNT}/9 | Ctx:${CTX_PERCENT}% | ${PROJECT_NAME} | $${COST}",
+    "providerCount": 9,
+    "displayOrder": ["Cla", "Gem", "GmA", "Cdx", "Oll", "Cop", "Cur", "Aid", "Opn"],
+    "icons": {
+      "folder": "📁",
+      "working": "⚡",
+      "ready": "🟢",
+      "rateLimited": "🟡",
+      "offline": "⚪"
+    }
+  },
+
+  "clients": {
+    "claudeCode": {
+      "hooksPath": "~/.claude/hooks",
+      "settingsPath": "~/.claude/settings.json",
+      "inheritFrom": "parent"
+    }
+  },
+
+  "inheritance": {
+    "mode": "strict",
+    "allowOverride": ["statusLine.format"],
+    "syncOnStartup": true
+  }
+}

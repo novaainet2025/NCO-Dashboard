@@ -1,0 +1,14 @@
+{
+  "id": "absolutecarditem-1767760737065-45",
+  "name": "AbsoluteCardItem",
+  "type": "component",
+  "category": "UI Component",
+  "html": "<div style=\"transform: translate3d(-100%, 0px, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d; touch-action: pan-y;\" class=\"absolute-card-item\"><div class=\"text-card-team\" style=\"touch-action: pan-y;\"><div class=\"name-card-team\" style=\"touch-action: pan-y;\"><div style=\"touch-action: pan-y;\">Bastian</div></div><div class=\"job-card-team\" style=\"touch-action: pan-y;\"><div style=\"touch-action: pan-y;\">CEO</div></div></div><div class=\"icon-card-team\" style=\"touch-action: pan-y;\"><a href=\"https://www.tumblr.com/\" target=\"_blank\" class=\"icon-social w-inline-block\" style=\"touch-action: pan-y;\"><img src=\"/api/downloader/file?path=%2Fmnt%2Fd%2FNCO-Dashboard%2Fdownloads%2Fdl-1767760355323-po9gab6%2Fimages%2F68c77b39c82308a9620c060b_icons8-tumblr-50.png\" loading=\"lazy\" alt=\"Tumblr &quot;t&quot; white icon on black background.\" class=\"inner-icon-social\" style=\"touch-action: pan-y;\"></a><a href=\"https://www.linkedin.com/\" target=\"_blank\" class=\"icon-social w-inline-block\" style=\"touch-action: pan-y;\"><img src=\"/api/downloader/file?path=%2Fmnt%2Fd%2FNCO-Dashboard%2Fdownloads%2Fdl-1767760355323-po9gab6%2Fimages%2F68c77bc8c6402efc7f0e0b01_icons8_linkedin_50_1_1.webp\" loading=\"lazy\" alt=\"LinkedIn black square logo icon.\" class=\"inner-icon-social\" style=\"touch-action: pan-y;\"></a></div></div>",
+  "css": "div.absolute-card-item { transform: translate3d(-100%, 0px, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d; touch-action: pan-y; }\n\ndiv.text-card-team { touch-action: pan-y; }\n\ndiv.name-card-team { touch-action: pan-y; }\n\ndiv { touch-action: pan-y; }\n\ndiv.job-card-team { touch-action: pan-y; }\n\ndiv.icon-card-team { touch-action: pan-y; }\n\na.icon-social.w-inline-block { touch-action: pan-y; }\n\nimg.inner-icon-social { touch-action: pan-y; }",
+  "source": "https://kitpro-audrey.webflow.io",
+  "sourceFile": "index.html",
+  "taskId": "dl-1767760355323-po9gab6",
+  "reusabilityScore": 90,
+  "extractedAt": "2026-01-07T04:38:57.065Z",
+  "version": "1.0.0"
+}

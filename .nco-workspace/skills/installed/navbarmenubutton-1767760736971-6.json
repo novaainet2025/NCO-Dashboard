@@ -1,0 +1,14 @@
+{
+  "id": "navbarmenubutton-1767760736971-6",
+  "name": "NavbarMenuButton",
+  "type": "component",
+  "category": "UI Component",
+  "html": "<div data-w-id=\"610f7e16-4edb-d120-b897-783c0f26d5ef\" class=\"navbar-menu-button w-nav-button\" style=\"-webkit-user-select: text;\" aria-label=\"menu\" role=\"button\" tabindex=\"0\" aria-controls=\"w-nav-overlay-0\" aria-haspopup=\"menu\" aria-expanded=\"false\"><div class=\"menu-image-wrap\"><img width=\"25\" loading=\"lazy\" alt=\"\" src=\"/api/downloader/file?path=%2Fmnt%2Fd%2FNCO-Dashboard%2Fdownloads%2Fdl-1767760355323-po9gab6%2Fimages%2F681ac1be6dc1323f9117294f_three-horizontal-lines-icon.svg\" class=\"menu-image\"></div></div>",
+  "css": "div.navbar-menu-button.w-nav-button { -webkit-user-select: text; }",
+  "source": "https://kitpro-audrey.webflow.io",
+  "sourceFile": "index.html",
+  "taskId": "dl-1767760355323-po9gab6",
+  "reusabilityScore": 97,
+  "extractedAt": "2026-01-07T04:38:56.971Z",
+  "version": "1.0.0"
+}

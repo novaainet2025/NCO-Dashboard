@@ -1,0 +1,25 @@
+{
+  "id": "skill-f401b5cc5617-1768313805506",
+  "name": "WrapperStyleButton",
+  "type": "skill",
+  "category": "hero",
+  "tags": [
+    "component",
+    "interactive"
+  ],
+  "html": "<div class=\"wrapper-style-button\"><div class=\"link-btn-hero\"><div class=\"tittle-button\">This link button</div><div data-w-id=\"00c24221-f4a3-641f-7026-6434dd305686\" class=\"inner-button\"><div class=\"text-button\"><div class=\"inner-text-button\">Contact us</div><div data-w-id=\"00c24221-f4a3-641f-7026-6434dd30568a\" class=\"inner-text-button absolute\" style=\"transform: translate3d(0px, 100%, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d;\">Contact us</div></div><div class=\"wrapper-icon-hero\"><div data-w-id=\"00c24221-f4a3-641f-7026-6434dd30568d\" class=\"icon-hero first\" style=\"transform: translate3d(0vw, 0vw, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d;\">arrow_outward</div><div data-w-id=\"00c24221-f4a3-641f-7026-6434dd30568f\" class=\"icon-hero second\" style=\"transform: translate3d(-2vw, 2vw, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d;\">arrow_outward</div></div></div></div><div class=\"link-btn-form\"><div class=\"tittle-button\">This button form</div><div data-w-id=\"24f8d2af-4346-2ed1-f053-36077671bb28\" class=\"inner-button\"><div class=\"text-button\"><div class=\"inner-text-button\">Submit</div><div data-w-id=\"24f8d2af-4346-2ed1-f053-36077671bb2c\" class=\"inner-text-button absolute\" style=\"transform: translate3d(0px, 100%, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d;\">Submit</div></div></div></div></div>",
+  "css": ".wrapper-style-button {\n  grid-column-gap:3vw;grid-row-gap:3vw;flex-flow:column;display:flex\n}\n\n.link-btn-hero {\n  grid-column-gap:2vw;grid-row-gap:2vw;flex-flow:column;justify-content:flex-start;align-items:flex-start;display:flex\n}\n\n.tittle-button {\n  color:var(--color-style--secondary-color-1);font-size:var(--paragraph-all-device--paragraph-alternative-size);line-height:var(--paragraph-all-device--paragraph-height)\n  font-size:1.5vw;line-height:2vw\n  font-size:1rem;line-height:1.3rem\n}\n\n.inner-button {\n  padding:var(--spacing--spacing-button-up-down)var(--spacing--spacing-button-left-right);grid-column-gap:1.3vw;grid-row-gap:1.3vw;background-color:var(--color-style--secondary-color-1);cursor:pointer;border-radius:99vw;justify-content:center;align-items:center;transition:all .45s;display:flex\n}\n\n.text-button {\n  flex-flow:column;display:flex;position:relative;overflow:hidden\n}\n\n.inner-text-button {\n  color:var(--color-style--secondary-color-6);font-size:var(--text-size--small-text-size-button);line-height:var(--text-height--small-text-height-button);position:relative;overflow:hidden\n}\n\n.wrapper-icon-hero {\n  background-color:var(--color-style--secondary-color-6);font-family:var(--base-value--secondary-font);border-radius:99vw;flex-flow:column;justify-content:center;align-items:center;width:3vw;height:3vw;display:flex;position:relative;overflow:hidden\n  width:5vw;height:5vw\n  width:2.3rem;height:2.3rem\n}\n\n.icon-hero {\n  font-size:var(--text-size--small-size-icon);line-height:var(--text-height--small-height-icon)\n}\n\n.link-btn-form {\n  grid-column-gap:2vw;grid-row-gap:2vw;flex-flow:column;justify-content:space-between;align-items:flex-start;display:flex\n}\n\ndiv.inner-text-button.absolute { transform: translate3d(0px, 100%, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d; }\n\ndiv.icon-hero.first { transform: translate3d(0vw, 0vw, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d; }\n\ndiv.icon-hero.second { transform: translate3d(-2vw, 2vw, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d; }",
+  "reusabilityScore": 95,
+  "sourceUrl": "https://kitpro-audrey.webflow.io/utilities/style-guide/index.html",
+  "fingerprint": {
+    "contentHash": "7c227b5e5fb9d092",
+    "structureHash": "d87febe16979ed28",
+    "combined": "dee656825842d9ac8b3d3418"
+  },
+  "metadata": {
+    "extractedAt": "2026-01-13T14:16:45.506Z",
+    "extractorType": "skill",
+    "version": "1.0.0",
+    "registeredAt": "2026-01-13T14:16:45.638Z"
+  }
+}

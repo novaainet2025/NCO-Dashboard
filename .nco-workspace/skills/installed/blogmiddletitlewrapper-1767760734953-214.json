@@ -1,0 +1,14 @@
+{
+  "id": "blogmiddletitlewrapper-1767760734953-214",
+  "name": "BlogMiddleTitleWrapper",
+  "type": "component",
+  "category": "UI Component",
+  "html": "<div class=\"blog-middle-title-wrapper testimonial\"><h2 class=\"section-title blog-title\">Clients words</h2><p class=\"section-details testimonial-details v2\">Throughout creative journey, I’ve been honored<br>to receive recognition from respected</p></div>",
+  "css": "",
+  "source": "https://vistraa.webflow.io",
+  "sourceFile": "inner-pages/about-us/index.html",
+  "taskId": "dl-1767760355238-31uvkwa",
+  "reusabilityScore": 85,
+  "extractedAt": "2026-01-07T04:38:54.953Z",
+  "version": "1.0.0"
+}

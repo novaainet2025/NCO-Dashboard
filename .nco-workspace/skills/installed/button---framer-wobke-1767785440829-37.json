@@ -1,0 +1,27 @@
+{
+  "id": "button---framer-wobke-1767785440829-37",
+  "name": "Button: .framer-WObKe",
+  "type": "component",
+  "category": "button",
+  "html": "<button type=\"submit\" class=\"framer-WObKe framer-vS0iE framer-4rszg3 framer-v-4rszg3\" data-framer-name=\"Desktop\" data-reset=\"button\" style=\"background-color: var(--token-2007957d-a074-4c0c-8a33-8d85ed1ba0fd, rgb(0, 0, 0)); width: 100%; border-radius: 50px; opacity: 1;\"><div class=\"framer-otc1oj\" data-framer-name=\"Text\" style=\"opacity: 1;\"><div class=\"framer-1rqkot7\" data-framer-name=\"Text 1\" data-framer-component-type=\"RichTextContainer\" style=\"--extracted-r6o4lv:var(--token-f8dc39cc-9b31-4d20-8",
+  "css": "",
+  "js": "",
+  "tags": [
+    "button",
+    "ui",
+    "interactive"
+  ],
+  "metadata": {
+    "complexity": 3,
+    "usageCount": 0,
+    "dependencies": []
+  },
+  "variants": [],
+  "sourceSelector": ".framer-WObKe",
+  "source": "https://viral-sma.framer.website",
+  "sourceFile": "book-a-call/index.html",
+  "taskId": "dl-1767760824163-97x43xz",
+  "reusabilityScore": 30,
+  "extractedAt": "2026-01-07T11:30:40.829Z",
+  "version": "1.0.0"
+}

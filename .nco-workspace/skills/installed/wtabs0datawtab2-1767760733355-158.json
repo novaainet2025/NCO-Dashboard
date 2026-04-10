@@ -1,0 +1,14 @@
+{
+  "id": "wtabs0datawtab2-1767760733355-158",
+  "name": "WTabs0DataWTab2",
+  "type": "component",
+  "category": "UI Component",
+  "html": "<a data-w-tab=\"Tab 3\" class=\"gallery-tab-link w-inline-block w-tab-link\" tabindex=\"-1\" id=\"w-tabs-0-data-w-tab-2\" href=\"#w-tabs-0-data-w-pane-2\" role=\"tab\" aria-controls=\"w-tabs-0-data-w-pane-2\" aria-selected=\"false\"><div class=\"tab-indicator\"></div><div class=\"heading-06\">Advanced Noise Blocking</div></a>",
+  "css": "",
+  "source": "https://vrtxs.webflow.io",
+  "sourceFile": "index.html",
+  "taskId": "dl-1767760355079-nl3wmx9",
+  "reusabilityScore": 72,
+  "extractedAt": "2026-01-07T04:38:53.355Z",
+  "version": "1.0.0"
+}

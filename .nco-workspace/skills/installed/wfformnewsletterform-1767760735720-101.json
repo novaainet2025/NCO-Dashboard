@@ -1,0 +1,14 @@
+{
+  "id": "wfformnewsletterform-1767760735720-101",
+  "name": "WfFormNewsletterForm",
+  "type": "component",
+  "category": "UI Component",
+  "html": "<form id=\"wf-form-Newsletter-Form\" name=\"wf-form-Newsletter-Form\" data-name=\"Newsletter Form\" method=\"get\" class=\"newsletter-form\" data-wf-page-id=\"68ee74b7102caefef6ce788d\" data-wf-element-id=\"720058e5-9b85-ab5f-a458-9c7fb1b68e4e\" aria-label=\"Newsletter Form\"><div class=\"input-wrap\"><div class=\"form-label\">Name</div><input class=\"form-input w-input\" maxlength=\"256\" name=\"name\" data-name=\"Name\" placeholder=\"\" type=\"text\" id=\"name\" style=\"\"></div><div class=\"input-wrap\"><div class=\"form-label\">Email</div><input class=\"form-input w-input\" maxlength=\"256\" name=\"email\" data-name=\"Email\" placeholder=\"\" type=\"email\" id=\"email\" required=\"\" style=\"\"></div><input type=\"submit\" data-wait=\"Please wait...\" class=\"button is-form-submit w-button\" value=\"Subscribe\" style=\"\"></form>",
+  "css": "",
+  "source": "https://unusually.webflow.io",
+  "sourceFile": "blog/index.html",
+  "taskId": "dl-1767760355312-xv1atzk",
+  "reusabilityScore": 81,
+  "extractedAt": "2026-01-07T04:38:55.720Z",
+  "version": "1.0.0"
+}

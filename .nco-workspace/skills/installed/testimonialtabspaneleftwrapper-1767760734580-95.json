@@ -1,0 +1,14 @@
+{
+  "id": "testimonialtabspaneleftwrapper-1767760734580-95",
+  "name": "TestimonialTabsPaneLeftWrapper",
+  "type": "component",
+  "category": "UI Component",
+  "html": "<div class=\"testimonial-tabs-pane-left-wrapper\"><img loading=\"lazy\" src=\"../../images/68b2ddcb7ed6a1da79c59421_7KAH5O7uyYUHM4V36uGSsFeB30.png.png\" alt=\"\" class=\"testimonial-tabs-pane-left-img\"></div>",
+  "css": "",
+  "source": "https://vistraa.webflow.io",
+  "sourceFile": "home-pages/home-01/index.html",
+  "taskId": "dl-1767760355238-31uvkwa",
+  "reusabilityScore": 75,
+  "extractedAt": "2026-01-07T04:38:54.580Z",
+  "version": "1.0.0"
+}

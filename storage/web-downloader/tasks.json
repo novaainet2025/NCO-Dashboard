@@ -1,0 +1,26 @@
+{
+  "tasks": [
+    {
+      "id": "task_dummy_123",
+      "url": "https://example.com",
+      "status": "completed",
+      "progress": 100,
+      "phase": "completed",
+      "totalResources": 10,
+      "downloadedResources": 10,
+      "failedResources": 0,
+      "bytesDownloaded": 10240,
+      "saveDir": "/mnt/d/NCO-Dashboard/downloads/neura-framer-ai-nextjs",
+      "startedAt": "2025-01-20T10:00:00.000Z",
+      "completedAt": "2025-01-20T10:01:00.000Z",
+      "options": {
+        "maxDepth": 2,
+        "maxConcurrency": 5,
+        "comparisonThreshold": 0.01,
+        "enableVisualComparison": false
+      },
+      "filesExist": true
+    }
+  ],
+  "savedAt": "2025-01-20T12:00:00.000Z"
+}

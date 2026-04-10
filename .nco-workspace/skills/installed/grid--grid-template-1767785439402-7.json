@@ -1,0 +1,52 @@
+{
+  "id": "grid--grid-template-1767785439402-7",
+  "name": "Grid: grid-template",
+  "type": "layout",
+  "category": "grid",
+  "css": ".framer-4Q7zM .framer-121xe9o {\n  display: grid;\n  grid-template-columns: repeat(6, minmax(1px, 1fr));\n  grid-template-rows: repeat(1, min-content);\n  grid-auto-rows: min-content;\n  gap: 48px 24px;\n  justify-content: center;\n}",
+  "js": "",
+  "tags": [
+    "grid",
+    "layout",
+    "grid-template"
+  ],
+  "metadata": {
+    "complexity": 4,
+    "usageCount": 0,
+    "dependencies": []
+  },
+  "variants": [
+    {
+      "id": "cols-repeat-2--1fr-",
+      "name": "repeat(2, 1fr)",
+      "css": ".framer-4Q7zM .framer-121xe9o { grid-template-columns: repeat(2, 1fr); }"
+    },
+    {
+      "id": "cols-repeat-3--1fr-",
+      "name": "repeat(3, 1fr)",
+      "css": ".framer-4Q7zM .framer-121xe9o { grid-template-columns: repeat(3, 1fr); }"
+    },
+    {
+      "id": "cols-repeat-4--1fr-",
+      "name": "repeat(4, 1fr)",
+      "css": ".framer-4Q7zM .framer-121xe9o { grid-template-columns: repeat(4, 1fr); }"
+    },
+    {
+      "id": "cols-repeat-auto-fit--minmax-250px--1fr--",
+      "name": "repeat(auto-fit, minmax(250px, 1fr))",
+      "css": ".framer-4Q7zM .framer-121xe9o { grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); }"
+    },
+    {
+      "id": "cols-repeat-auto-fill--minmax-200px--1fr--",
+      "name": "repeat(auto-fill, minmax(200px, 1fr))",
+      "css": ".framer-4Q7zM .framer-121xe9o { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); }"
+    }
+  ],
+  "sourceSelector": ".framer-4Q7zM .framer-121xe9o",
+  "source": "https://viral-sma.framer.website",
+  "sourceFile": "404/index.html",
+  "taskId": "dl-1767760824163-97x43xz",
+  "reusabilityScore": 40,
+  "extractedAt": "2026-01-07T11:30:39.402Z",
+  "version": "1.0.0"
+}

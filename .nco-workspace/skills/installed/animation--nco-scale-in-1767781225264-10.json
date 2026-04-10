@@ -1,0 +1,71 @@
+{
+  "id": "animation--nco-scale-in-1767781225264-10",
+  "name": "Animation: nco-scale-in",
+  "type": "animation",
+  "category": "keyframes",
+  "css": "@keyframes nco-scale-in {\n  from {\n    opacity: 0;\n    transform: scale(0.9);\n  }\n  to {\n    opacity: 1;\n    transform: scale(1);\n  }\n}\n\n.animate-nco-scale-in {\n  animation: nco-scale-in 1s ease forwards;\n}",
+  "js": "",
+  "tags": [
+    "animation",
+    "keyframes",
+    "scale"
+  ],
+  "metadata": {
+    "complexity": 5,
+    "usageCount": 0,
+    "dependencies": []
+  },
+  "variants": [
+    {
+      "id": "nco-scale-in-0.2s",
+      "name": "0.2s duration",
+      "css": ".animate-nco-scale-in-02s { animation: nco-scale-in 0.2s ease forwards; }"
+    },
+    {
+      "id": "nco-scale-in-0.3s",
+      "name": "0.3s duration",
+      "css": ".animate-nco-scale-in-03s { animation: nco-scale-in 0.3s ease forwards; }"
+    },
+    {
+      "id": "nco-scale-in-0.5s",
+      "name": "0.5s duration",
+      "css": ".animate-nco-scale-in-05s { animation: nco-scale-in 0.5s ease forwards; }"
+    },
+    {
+      "id": "nco-scale-in-0.8s",
+      "name": "0.8s duration",
+      "css": ".animate-nco-scale-in-08s { animation: nco-scale-in 0.8s ease forwards; }"
+    },
+    {
+      "id": "nco-scale-in-1s",
+      "name": "1s duration",
+      "css": ".animate-nco-scale-in-1s { animation: nco-scale-in 1s ease forwards; }"
+    },
+    {
+      "id": "nco-scale-in-ease-in",
+      "name": "ease-in",
+      "css": ".animate-nco-scale-in-ease-in { animation: nco-scale-in 0.5s ease-in forwards; }"
+    },
+    {
+      "id": "nco-scale-in-ease-out",
+      "name": "ease-out",
+      "css": ".animate-nco-scale-in-ease-out { animation: nco-scale-in 0.5s ease-out forwards; }"
+    },
+    {
+      "id": "nco-scale-in-ease-in-out",
+      "name": "ease-in-out",
+      "css": ".animate-nco-scale-in-ease-in-out { animation: nco-scale-in 0.5s ease-in-out forwards; }"
+    },
+    {
+      "id": "nco-scale-in-linear",
+      "name": "linear",
+      "css": ".animate-nco-scale-in-linear { animation: nco-scale-in 0.5s linear forwards; }"
+    }
+  ],
+  "source": "https://pearl.framer.website",
+  "sourceFile": "about/index.html",
+  "taskId": "dl-1767760824466-qxh2y0c",
+  "reusabilityScore": 50,
+  "extractedAt": "2026-01-07T10:20:25.264Z",
+  "version": "1.0.0"
+}

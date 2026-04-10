@@ -1,0 +1,14 @@
+{
+  "id": "gallerytabtextblock-1767760733219-108",
+  "name": "GalleryTabTextBlock",
+  "type": "component",
+  "category": "UI Component",
+  "html": "<div class=\"gallery-tab-text-block\"><div class=\"gallery-sub-title\">All-Day Ease</div><div class=\"gallery-tab-text-wrap\"><div class=\"text-white\"><h3 class=\"heading-05\">Lightweight design for all-day comfort</h3></div><p>Engineered with featherlight aerospace-grade alloys and breathable memory foam cushions. This durable, premium build ensures maximum comfort and a perfect acoustic seal for genuinely long listening sessions.</p></div></div>",
+  "css": "",
+  "source": "https://vrtxs.webflow.io",
+  "sourceFile": "index.html",
+  "taskId": "dl-1767760355079-nl3wmx9",
+  "reusabilityScore": 85,
+  "extractedAt": "2026-01-07T04:38:53.219Z",
+  "version": "1.0.0"
+}

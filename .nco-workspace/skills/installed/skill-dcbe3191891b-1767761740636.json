@@ -1,0 +1,25 @@
+{
+  "id": "skill-dcbe3191891b-1767761740636",
+  "name": "WorkingProcessCardSingle",
+  "type": "skill",
+  "category": "card",
+  "tags": [
+    "component",
+    "interactive"
+  ],
+  "html": "<div data-w-id=\"78b9db37-a5e5-f579-4212-1357e42aa47e\" class=\"working-process-card-single\"><div class=\"working-process-card _01\"><div class=\"working-process-card-icon-number-wrapper\"><div class=\"working-process-card-icon-wrap\"><img src=\"./images/68a8d986192c37ebe5b1f6e2_Working_Process_Card_Icon1.svg\" loading=\"lazy\" alt=\"Process Icon\" class=\"working-process-card-icon\"></div><div class=\"working-process-card-number-wrap\"><div class=\"working-process-card-number\">01</div></div></div><div class=\"working-process-card-title-description\"><h3 class=\"working-process-card-title\">Discovery &amp; Strategy</h3><div class=\"working-process-card-description\">We start by understanding your vision, goals,</div></div></div><div class=\"working-process-card _02\" style=\"will-change: transform; transform: translate3d(0px, -100%, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d;\"><div class=\"working-process-card-icon-number-wrapper\"><div class=\"working-process-card-icon-wrap\"><img src=\"./images/68a8d93a82c71a2fa084211d_Working_Process_Card_Icon2.svg\" loading=\"lazy\" alt=\"Process Icon\" class=\"working-process-card-icon\"></div><div class=\"working-process-card-number-wrap\"><div class=\"working-process-card-number\">02</div></div></div><div class=\"working-process-card-title-description\"><h3 class=\"working-process-card-title\">Design &amp; Development</h3><div class=\"working-process-card-description\">We start by understanding your vision, goals,</div></div></div><div class=\"working-process-card _03\" style=\"will-change: transform; transform: translate3d(0px, -210%, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d;\"><div class=\"working-process-card-icon-number-wrapper\"><div class=\"working-process-card-icon-wrap\"><img src=\"./images/68a8d93a17433548b70ef818_Working_Process_Card_Icon3.svg\" loading=\"lazy\" alt=\"Process Icon\" class=\"working-process-card-icon\"></div><div class=\"working-process-card-number-wrap\"><div class=\"working-process-card-number\">03</div></div></div><div class=\"working-process-card-title-description\"><h3 class=\"working-process-card-title\">Discovery &amp; Strategy</h3><div class=\"working-process-card-description\">We start by understanding your vision, goals,</div></div></div></div>",
+  "css": ".working-process-card-single {\n  grid-column-gap: 24px;\n    grid-row-gap: 24px;\n    flex-flow: column;\n    justify-content: flex-start;\n    display: flex;\n}\n\n.working-process-card {\n  background-color: var(--_colors-plates---white);\n    border: 1px solid #1717171a;\n    border-radius: 20px;\n    padding: 20px 20px 32px 32px;\n    position: relative;\n  border-radius: 12px;\n      padding: 20px;\n  margin-top: -8px;\n      padding: 16px 10px;\n}\n\n.working-process-card-icon-number-wrapper {\n  justify-content: space-between;\n    align-items: center;\n    margin-bottom: 28px;\n    display: flex;\n  margin-bottom: 20px;\n  margin-bottom: 12px;\n}\n\n.working-process-card-icon {\n  width: 100%;\n    max-width: 60px;\n  max-width: 40px;\n  max-width: 36px;\n}\n\n.working-process-card-number {\n  color: #14141433;\n    letter-spacing: -.96px;\n    font-size: 48px;\n    font-weight: 700;\n    line-height: 150%;\n  letter-spacing: -.2px;\n      font-size: 24px;\n}\n\n.working-process-card-title {\n  margin-bottom: 8px;\n  letter-spacing: -.2px;\n}\n\n.working-process-card-description {\n  color: var(--_colors-plates---gray);\n  font-size: 13px;\n}\n\ndiv.working-process-card._02 { will-change: transform; transform: translate3d(0px, -100%, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d; }\n\ndiv.working-process-card._03 { will-change: transform; transform: translate3d(0px, -210%, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d; }",
+  "reusabilityScore": 92,
+  "sourceUrl": "https://ritovex.webflow.io/",
+  "fingerprint": {
+    "contentHash": "408f3224fbcb9d1a",
+    "structureHash": "39c5b23b58762baa",
+    "combined": "00f636827b821d4d432bbfa2"
+  },
+  "metadata": {
+    "extractedAt": "2026-01-07T04:55:40.636Z",
+    "extractorType": "skill",
+    "version": "1.0.0",
+    "registeredAt": "2026-01-07T04:55:42.708Z"
+  }
+}

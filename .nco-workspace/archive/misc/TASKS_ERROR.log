@@ -1,0 +1,54 @@
+Timestamp: 2026-01-07T13:16:53.172Z
+Error: no such table: Task
+Stack: SqliteError: no such table: Task
+    at Database.prepare (/mnt/d/NCO-Dashboard/node_modules/better-sqlite3/lib/methods/wrappers.js:5:21)
+    at getTasksFromDB (file:///mnt/d/NCO-Dashboard/node_modules/.vite-temp/vite.config.ts.timestamp-1767789817819-d161a1a91e6be.mjs:31379:30)
+    at file:///mnt/d/NCO-Dashboard/node_modules/.vite-temp/vite.config.ts.timestamp-1767789817819-d161a1a91e6be.mjs:31464:32
+    at call (file:///mnt/d/NCO-Dashboard/node_modules/vite/dist/node/chunks/config.js:11263:5)
+    at next (file:///mnt/d/NCO-Dashboard/node_modules/vite/dist/node/chunks/config.js:11216:4)
+    at file:///mnt/d/NCO-Dashboard/node_modules/.vite-temp/vite.config.ts.timestamp-1767789817819-d161a1a91e6be.mjs:18186:63
+    at call (file:///mnt/d/NCO-Dashboard/node_modules/vite/dist/node/chunks/config.js:11263:5)
+    at next (file:///mnt/d/NCO-Dashboard/node_modules/vite/dist/node/chunks/config.js:11216:4)
+    at file:///mnt/d/NCO-Dashboard/node_modules/.vite-temp/vite.config.ts.timestamp-1767789817819-d161a1a91e6be.mjs:18165:63
+    at call (file:///mnt/d/NCO-Dashboard/node_modules/vite/dist/node/chunks/config.js:11263:5)
+    at next (file:///mnt/d/NCO-Dashboard/node_modules/vite/dist/node/chunks/config.js:11216:4)
+    at file:///mnt/d/NCO-Dashboard/node_modules/.vite-temp/vite.config.ts.timestamp-1767789817819-d161a1a91e6be.mjs:18133:18
+    at call (file:///mnt/d/NCO-Dashboard/node_modules/vite/dist/node/chunks/config.js:11263:5)
+    at next (file:///mnt/d/NCO-Dashboard/node_modules/vite/dist/node/chunks/config.js:11216:4)
+    at file:///mnt/d/NCO-Dashboard/node_modules/.vite-temp/vite.config.ts.timestamp-1767789817819-d161a1a91e6be.mjs:17970:68
+    at call (file:///mnt/d/NCO-Dashboard/node_modules/vite/dist/node/chunks/config.js:11263:5)
+    at next (file:///mnt/d/NCO-Dashboard/node_modules/vite/dist/node/chunks/config.js:11216:4)
+    at file:///mnt/d/NCO-Dashboard/node_modules/.vite-temp/vite.config.ts.timestamp-1767789817819-d161a1a91e6be.mjs:17955:65
+    at call (file:///mnt/d/NCO-Dashboard/node_modules/vite/dist/node/chunks/config.js:11263:5)
+    at next (file:///mnt/d/NCO-Dashboard/node_modules/vite/dist/node/chunks/config.js:11216:4)
+    at file:///mnt/d/NCO-Dashboard/node_modules/.vite-temp/vite.config.ts.timestamp-1767789817819-d161a1a91e6be.mjs:17940:66
+    at call (file:///mnt/d/NCO-Dashboard/node_modules/vite/dist/node/chunks/config.js:11263:5)
+    at next (file:///mnt/d/NCO-Dashboard/node_modules/vite/dist/node/chunks/config.js:11216:4)
+    at file:///mnt/d/NCO-Dashboard/node_modules/.vite-temp/vite.config.ts.timestamp-1767789817819-d161a1a91e6be.mjs:17909:72
+    at call (file:///mnt/d/NCO-Dashboard/node_modules/vite/dist/node/chunks/config.js:11263:5)
+    at next (file:///mnt/d/NCO-Dashboard/node_modules/vite/dist/node/chunks/config.js:11216:4)
+    at file:///mnt/d/NCO-Dashboard/node_modules/.vite-temp/vite.config.ts.timestamp-1767789817819-d161a1a91e6be.mjs:17877:63
+    at call (file:///mnt/d/NCO-Dashboard/node_modules/vite/dist/node/chunks/config.js:11263:5)
+    at next (file:///mnt/d/NCO-Dashboard/node_modules/vite/dist/node/chunks/config.js:11216:4)
+    at file:///mnt/d/NCO-Dashboard/node_modules/.vite-temp/vite.config.ts.timestamp-1767789817819-d161a1a91e6be.mjs:17841:94
+    at call (file:///mnt/d/NCO-Dashboard/node_modules/vite/dist/node/chunks/config.js:11263:5)
+    at next (file:///mnt/d/NCO-Dashboard/node_modules/vite/dist/node/chunks/config.js:11216:4)
+    at file:///mnt/d/NCO-Dashboard/node_modules/.vite-temp/vite.config.ts.timestamp-1767789817819-d161a1a91e6be.mjs:17782:69
+    at call (file:///mnt/d/NCO-Dashboard/node_modules/vite/dist/node/chunks/config.js:11263:5)
+    at next (file:///mnt/d/NCO-Dashboard/node_modules/vite/dist/node/chunks/config.js:11216:4)
+    at next (file:///mnt/d/NCO-Dashboard/node_modules/vite/dist/node/chunks/config.js:11205:86)
+    at next (file:///mnt/d/NCO-Dashboard/node_modules/vite/dist/node/chunks/config.js:11205:86)
+    at next (file:///mnt/d/NCO-Dashboard/node_modules/vite/dist/node/chunks/config.js:11205:86)
+    at file:///mnt/d/NCO-Dashboard/node_modules/.vite-temp/vite.config.ts.timestamp-1767789817819-d161a1a91e6be.mjs:17274:9
+    at call (file:///mnt/d/NCO-Dashboard/node_modules/vite/dist/node/chunks/config.js:11263:5)
+    at next (file:///mnt/d/NCO-Dashboard/node_modules/vite/dist/node/chunks/config.js:11216:4)
+    at file:///mnt/d/NCO-Dashboard/node_modules/.vite-temp/vite.config.ts.timestamp-1767789817819-d161a1a91e6be.mjs:16500:9
+    at call (file:///mnt/d/NCO-Dashboard/node_modules/vite/dist/node/chunks/config.js:11263:5)
+    at next (file:///mnt/d/NCO-Dashboard/node_modules/vite/dist/node/chunks/config.js:11216:4)
+    at next (file:///mnt/d/NCO-Dashboard/node_modules/vite/dist/node/chunks/config.js:11205:86)
+    at next (file:///mnt/d/NCO-Dashboard/node_modules/vite/dist/node/chunks/config.js:11205:86)
+    at file:///mnt/d/NCO-Dashboard/node_modules/.vite-temp/vite.config.ts.timestamp-1767789817819-d161a1a91e6be.mjs:15516:51
+    at call (file:///mnt/d/NCO-Dashboard/node_modules/vite/dist/node/chunks/config.js:11263:5)
+    at next (file:///mnt/d/NCO-Dashboard/node_modules/vite/dist/node/chunks/config.js:11216:4)
+    at file:///mnt/d/NCO-Dashboard/node_modules/.vite-temp/vite.config.ts.timestamp-1767789817819-d161a1a91e6be.mjs:15489:49
+---

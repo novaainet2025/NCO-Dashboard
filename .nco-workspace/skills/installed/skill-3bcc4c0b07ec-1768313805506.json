@@ -1,0 +1,25 @@
+{
+  "id": "skill-3bcc4c0b07ec-1768313805506",
+  "name": "WrapperInCard",
+  "type": "skill",
+  "category": "card",
+  "tags": [
+    "component",
+    "interactive"
+  ],
+  "html": "<div class=\"wrapper-in-card\"><div class=\"item-card\" aria-label=\"3D\"><div class=\"split-char\" aria-hidden=\"true\" style=\"position: relative; display: inline-block; translate: none; rotate: none; scale: none; filter: none; transform: translate(0px, 0px); opacity: 1;\">3</div><div class=\"split-char\" aria-hidden=\"true\" style=\"position: relative; display: inline-block; translate: none; rotate: none; scale: none; filter: none; transform: translate(0px, 0px); opacity: 1;\">D</div></div><p class=\"paragraph-card\" style=\"translate: none; rotate: none; scale: none; opacity: 1; transform: translate(0px, 0px);\">We craft immersive 3D visuals that bring ideas to life, from product mockups to dynamic animations.</p></div>",
+  "css": ".wrapper-in-card {\n  grid-column-gap:.7vw;grid-row-gap:.7vw;flex-flow:column;display:flex\n  grid-column-gap:1vw;grid-row-gap:1vw\n  grid-column-gap:.8rem;grid-row-gap:.8rem\n}\n\n.item-card {\n  color:var(--color-style--secondary-color-1);font-size:var(--text-size--small-medium-size);line-height:var(--text-height--small-medium-height)\n}\n\n.paragraph-card {\n  font-size:var(--text-size--small-size-service);line-height:var(--text-height--small-height-service);text-align:left\n}\n\ndiv.split-char { position: relative; display: inline-block; translate: none; rotate: none; scale: none; filter: none; transform: translate(0px, 0px); opacity: 1; }\n\np.paragraph-card { translate: none; rotate: none; scale: none; opacity: 1; transform: translate(0px, 0px); }",
+  "reusabilityScore": 90,
+  "sourceUrl": "https://kitpro-audrey.webflow.io/",
+  "fingerprint": {
+    "contentHash": "a7ae1322b45cdddf",
+    "structureHash": "a2466a338d1d380e",
+    "combined": "d38be7307765dc2c8d69483d"
+  },
+  "metadata": {
+    "extractedAt": "2026-01-13T14:16:45.506Z",
+    "extractorType": "skill",
+    "version": "1.0.0",
+    "registeredAt": "2026-01-13T14:16:45.713Z"
+  }
+}

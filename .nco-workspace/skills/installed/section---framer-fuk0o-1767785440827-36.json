@@ -1,0 +1,26 @@
+{
+  "id": "section---framer-fuk0o-1767785440827-36",
+  "name": "Section: .framer-fUk0O",
+  "type": "layout",
+  "category": "section",
+  "css": ".framer-fUk0O {\n}",
+  "js": "",
+  "tags": [
+    "section",
+    "layout",
+    "structure"
+  ],
+  "metadata": {
+    "complexity": 3,
+    "usageCount": 0,
+    "dependencies": []
+  },
+  "variants": [],
+  "sourceSelector": ".framer-fUk0O",
+  "source": "https://viral-sma.framer.website",
+  "sourceFile": "book-a-call/index.html",
+  "taskId": "dl-1767760824163-97x43xz",
+  "reusabilityScore": 30,
+  "extractedAt": "2026-01-07T11:30:40.827Z",
+  "version": "1.0.0"
+}

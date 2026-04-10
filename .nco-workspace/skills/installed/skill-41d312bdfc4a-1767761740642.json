@@ -1,0 +1,25 @@
+{
+  "id": "skill-41d312bdfc4a-1767761740642",
+  "name": "PortfolioDetailsImageWrapper",
+  "type": "skill",
+  "category": "form",
+  "tags": [
+    "widget",
+    "interactive"
+  ],
+  "html": "<div data-w-id=\"85346ec3-e560-cf8a-1177-f3652c0bdadf\" style=\"opacity: 1; transform: translate3d(0px, 0px, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d;\" class=\"portfolio-details-image-wrapper\"><img src=\"../../images/68a8d02d50c1399d195e2285_Work_Thumbnail4.jpg\" loading=\"lazy\" alt=\"Blog Image\" class=\"portfolio-details-image\"></div>",
+  "css": "div.portfolio-details-image-wrapper { opacity: 1; transform: translate3d(0px, 0px, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d; }\n\n.portfolio-details-image-wrapper {\n  border-radius: 20px;\n    overflow: hidden;\n  border-radius: 10px;\n}\n\n.portfolio-details-image {\n  width: 100%;\n}",
+  "reusabilityScore": 72,
+  "sourceUrl": "https://ritovex.webflow.io/portfolio/smartcity-traffic-solution/index.html",
+  "fingerprint": {
+    "contentHash": "3dbe032d557ca7bb",
+    "structureHash": "00c25f6e1dd787aa",
+    "combined": "f5003c43762b3b9ab584d128"
+  },
+  "metadata": {
+    "extractedAt": "2026-01-07T04:55:40.642Z",
+    "extractorType": "skill",
+    "version": "1.0.0",
+    "registeredAt": "2026-01-07T04:55:45.457Z"
+  }
+}

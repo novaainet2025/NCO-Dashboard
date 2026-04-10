@@ -1,0 +1,14 @@
+{
+  "id": "framerformtextinput-1767761135464-22",
+  "name": "FramerFormTextInput",
+  "type": "utility",
+  "category": "Utility",
+  "html": "<div class=\"framer-form-text-input framer-form-input-wrapper framer-cwy9k5\"><input type=\"text\" required=\"\" name=\"Last name\" placeholder=\"Perminov\" class=\"framer-form-input framer-form-input-empty\" value=\"\" style=\"\"></div>",
+  "css": "",
+  "source": "https://wallettemplate.framer.website",
+  "sourceFile": "support/index.html",
+  "taskId": "dl-1767760822983-sl5gerl",
+  "reusabilityScore": 90,
+  "extractedAt": "2026-01-07T04:45:35.464Z",
+  "version": "1.0.0"
+}

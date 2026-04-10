@@ -1,0 +1,26 @@
+{
+  "id": "skill-02116127ccca-1767761241376",
+  "name": "Framer8ictb",
+  "type": "skill",
+  "category": "button",
+  "tags": [
+    "component",
+    "interactive"
+  ],
+  "html": "<button class=\"framer-8ICtb framer-eQH5O framer-gcwc9l framer-v-gcwc9l\" data-framer-name=\"Default\" data-highlight=\"true\" data-reset=\"button\" tabindex=\"0\" style=\"background-color: var(--token-280335e9-be31-4ef5-b9cd-cc20e0b684ad, rgb(239, 244, 255)); border-radius: 100px; opacity: 1;\"><div class=\"framer-1eag6k8\" data-framer-component-type=\"RichTextContainer\" style=\"--extracted-r6o4lv:var(--token-339c53a4-6403-428e-9760-233187b03aa1, rgb(23, 23, 23));opacity:1;transform:none\"><p class=\"framer-text framer-styles-preset-1qxz29p\" data-styles-preset=\"Kx5POubhZ\" style=\"--framer-text-color:var(--extracted-r6o4lv, var(--token-339c53a4-6403-428e-9760-233187b03aa1, rgb(23, 23, 23)))\">Load More</p></div></button>",
+  "css": "button.framer-8ICtb.framer-eQH5O { background-color: var(--token-280335e9-be31-4ef5-b9cd-cc20e0b684ad, rgb(239, 244, 255)); border-radius: 100px; opacity: 1; }\n\ndiv.framer-1eag6k8 { --extracted-r6o4lv:var(--token-339c53a4-6403-428e-9760-233187b03aa1, rgb(23, 23, 23));opacity:1;transform:none }\n\np.framer-text.framer-styles-preset-1qxz29p { --framer-text-color:var(--extracted-r6o4lv, var(--token-339c53a4-6403-428e-9760-233187b03aa1, rgb(23, 23, 23))) }",
+  "reusabilityScore": 100,
+  "sourceUrl": "https://fizens.framer.ai/articles/index.html",
+  "fingerprint": {
+    "contentHash": "5765b24c2a6b43f9",
+    "structureHash": "e377797b534fb3a3",
+    "combined": "ce859efa3aa658cbf51750d5"
+  },
+  "metadata": {
+    "extractedAt": "2026-01-07T04:47:21.376Z",
+    "extractorType": "skill",
+    "version": "1.0.0",
+    "registeredAt": "2026-01-07T04:47:22.038Z"
+  },
+  "aiAnalysis": []
+}

@@ -1,0 +1,14 @@
+{
+  "id": "revealimage-1767760732525-494",
+  "name": "RevealImage",
+  "type": "section",
+  "category": "Layout",
+  "html": "<div data-poster-url=\"images/68c10c9ebb0b6c07b4dc5afe_uiversity_hero-poster-00001.jpg\" data-video-urls=\"media/68c10c9ebb0b6c07b4dc5afe_uiversity_hero-transcode.mp4,media/68c10c9ebb0b6c07b4dc5afe_uiversity_hero-transcode.webm\" data-autoplay=\"true\" data-loop=\"true\" data-wf-ignore=\"true\" class=\"reveal-image hero-video-home-v1 w-background-video w-background-video-atom\" style=\"filter: blur(0px); transform: translate3d(0px, 0%, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d;\"><video id=\"1bca9fc3-6587-ed01-d703-9681e9c8e600-video\" autoplay=\"\" loop=\"\" style=\"background-image:url(&quot;images/68c10c9ebb0b6c07b4dc5afe_uiversity_hero-poster-00001.jpg&quot;)\" muted=\"\" playsinline=\"\" data-wf-ignore=\"true\" data-object-fit=\"cover\"><source src=\"media/68c10c9ebb0b6c07b4dc5afe_uiversity_hero-transcode.mp4\" data-wf-ignore=\"true\"><source src=\"media/68c10c9ebb0b6c07b4dc5afe_uiversity_hero-transcode.webm\" data-wf-ignore=\"true\"></video><noscript><style>\n  [data-wf-bgvideo-fallback-img] {\n    display: none;\n  }\n  @media (prefers-reduced-motion: reduce) {\n    [data-wf-bgvideo-fallback-img] {\n      position: absolute;\n      z-index: -100;\n      display: inline-block;\n      height: 100%;\n      width: 100%;\n      object-fit: cover;\n    }\n  }</style><img data-wf-bgvideo-fallback-img=\"true\" src=\"images/68c10c9ebb0b6c07b4dc5afe_uiversity_hero-poster-00001.jpg\" alt=\"\"/></noscript><div aria-live=\"polite\"><button type=\"button\" data-w-bg-video-control=\"true\" aria-controls=\"1bca9fc3-6587-ed01-d703-9681e9c8e600-video\" class=\"w-backgroundvideo-backgroundvideoplaypausebutton controller w-background-video--control\"><span><img src=\"images/68d12f59caf5b84838f56a90_video_controller_(2).svg\" loading=\"lazy\" alt=\"Pause video\"></span><span hidden=\"\"><img loading=\"lazy\" alt=\"Play video\" src=\"images/68d12f63785de5d33b213aa5_video_controller_(1).svg\"></span></button></div></div>",
+  "css": "div.reveal-image.hero-video-home-v1 { filter: blur(0px); transform: translate3d(0px, 0%, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d; }\n\n#1bca9fc3-6587-ed01-d703-9681e9c8e600-video { background-image:url(\"images/68c10c9ebb0b6c07b4dc5afe_uiversity_hero-poster-00001.jpg\") }",
+  "source": "https://oxbridge-template.webflow.io",
+  "sourceFile": "index.html",
+  "taskId": "dl-1767760355011-0kunbb2",
+  "reusabilityScore": 90,
+  "extractedAt": "2026-01-07T04:38:52.525Z",
+  "version": "1.0.0"
+}

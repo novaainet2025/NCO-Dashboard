@@ -1,0 +1,4657 @@
+{
+  "tasks": [
+    {
+      "task_id": "84059ee8-5e2b-491f-9692-4cd9804a9069",
+      "task_desc": "Say hello in one word. Reply with just the word.",
+      "task_type": "general",
+      "ai_name": "codex",
+      "status": "success",
+      "duration_ms": 3431,
+      "error_message": null,
+      "timestamp": 1769954446,
+      "fingerprint": "540c48a9"
+    },
+    {
+      "task_id": "16b40b38-f34c-4782-a824-a6d4b121d645",
+      "task_desc": "Say hello in one word. Reply with just the word.",
+      "task_type": "general",
+      "ai_name": "gemini",
+      "status": "success",
+      "duration_ms": 4475,
+      "error_message": null,
+      "timestamp": 1769954405,
+      "fingerprint": "540c48a9"
+    },
+    {
+      "task_id": "441e0214-221f-4f15-bdf1-e0a8be659523",
+      "task_desc": "Say hello in one word",
+      "task_type": "general",
+      "ai_name": "gemini",
+      "status": "success",
+      "duration_ms": 1191,
+      "error_message": null,
+      "timestamp": 1769954212,
+      "fingerprint": "01ceb644"
+    },
+    {
+      "task_id": "488ea911-3cbe-487d-b4ff-b133e9a5de53",
+      "task_desc": "Say hello in one word. Reply with just the word.",
+      "task_type": "general",
+      "ai_name": "gemini",
+      "status": "success",
+      "duration_ms": 1194,
+      "error_message": null,
+      "timestamp": 1769953244,
+      "fingerprint": "540c48a9"
+    },
+    {
+      "task_id": "66b1658d-3e54-4be6-af93-7b1a7f15d403",
+      "task_desc": "## 📁 Project File Structure\n  /index.html\n  /package-lock.json\n  /package.json\n  /postcss.config.js\n  /src/\n  /src/App.jsx\n  /src/App.tsx\n  /src/index.css\n  /src/main.tsx\n  /tailwind.config.js\n  /tsc",
+      "task_type": "bug_fix",
+      "ai_name": "gemini",
+      "status": "success",
+      "duration_ms": 25158,
+      "error_message": null,
+      "timestamp": 1769951910,
+      "fingerprint": "3d082788"
+    },
+    {
+      "task_id": "4579d9bc-d811-4eba-b8f5-a49f15ddf082",
+      "task_desc": "You are a focused code assistant. The user wants a SIMPLE modification.\n\n\n<system_constraints>\n  You are operating in a WebContainer environment — an in-browser Node.js runtime.\n\n  ## Environment Limi",
+      "task_type": "bug_fix",
+      "ai_name": "gemini",
+      "status": "success",
+      "duration_ms": 18484,
+      "error_message": null,
+      "timestamp": 1769951081,
+      "fingerprint": "05930f51"
+    },
+    {
+      "task_id": "58fe5cdf-8c29-45ee-bb19-3f303cdce99e",
+      "task_desc": "\n\n\n\n## CONVERSATION HISTORY:\n[1] user: 개발자 포트폴리오 웹사이트를 만들어줘. 히어로 섹션, 프로젝트 갤러리, 스킬 섹션, 연락처 폼 포함. 모던 디자인.\n[2] assistant: 💭 Analyzing user intent...\n💭 Intent classified: full_site (complexity: complex)",
+      "task_type": "bug_fix",
+      "ai_name": "gemini",
+      "status": "success",
+      "duration_ms": 47,
+      "error_message": null,
+      "timestamp": 1769945441,
+      "fingerprint": "36067105"
+    },
+    {
+      "task_id": "1f463e87-cb19-4787-8f12-f7e0e5cfc9bc",
+      "task_desc": "[지휘관 Claude Code] 이 토론의 최종 결론을 작성하세요.\n\n**핵심 원칙:** 주제에 대해 직접 답변하는 결론을 작성하세요. 메타 분석(AI 한계 등)은 금지합니다.\n\n**토론 정보:**\n- 주제: [CLI] ## CONVERSATION HISTORY:\n- 총 메시지 수: 5\n- 주요 논의 포인트:\n- [Gemini] READ the existi",
+      "task_type": "bug_fix",
+      "ai_name": "gemini",
+      "status": "success",
+      "duration_ms": 9757,
+      "error_message": null,
+      "timestamp": 1769945407,
+      "fingerprint": "448000ad"
+    },
+    {
+      "task_id": "a5bdace6-5110-463e-a475-17d9e049de24",
+      "task_desc": "\n\n\n\n## CONVERSATION HISTORY:\n[1] user: 개발자 포트폴리오 웹사이트를 만들어줘. 히어로 섹션, 프로젝트 갤러리, 스킬 섹션, 연락처 폼 포함. 모던 디자인.\n[2] assistant: 💭 Analyzing user intent...\n💭 Intent classified: full_site (complexity: complex)",
+      "task_type": "bug_fix",
+      "ai_name": "gemini",
+      "status": "success",
+      "duration_ms": 33419,
+      "error_message": null,
+      "timestamp": 1769945369,
+      "fingerprint": "36067105"
+    },
+    {
+      "task_id": "1861a94c-cd52-4447-bd45-b7b8ece71999",
+      "task_desc": "\n\n\n\n## CONVERSATION HISTORY:\n[1] user: 개발자 포트폴리오 웹사이트를 만들어줘. 히어로 섹션, 프로젝트 갤러리, 스킬 섹션, 연락처 폼 포함. 모던 디자인.\n[2] assistant: 💭 Analyzing user intent...\n💭 Intent classified: full_site (complexity: complex)",
+      "task_type": "bug_fix",
+      "ai_name": "claude-code",
+      "status": "success",
+      "duration_ms": 179207,
+      "error_message": null,
+      "timestamp": 1769945515,
+      "fingerprint": "36067105"
+    },
+    {
+      "task_id": "2060eee0-2a7a-419a-af60-def5b85a4289",
+      "task_desc": "\n\n\n\n## CONVERSATION HISTORY:\n[1] user: 개발자 포트폴리오 웹사이트를 만들어줘. 히어로 섹션, 프로젝트 갤러리, 스킬 섹션, 연락처 폼 포함. 모던 디자인.\n[2] assistant: 💭 Analyzing user intent...\n💭 Intent classified: full_site (complexity: complex)",
+      "task_type": "bug_fix",
+      "ai_name": "gemini",
+      "status": "success",
+      "duration_ms": 33025,
+      "error_message": null,
+      "timestamp": 1769945344,
+      "fingerprint": "36067105"
+    },
+    {
+      "task_id": "6bbb41cf-562d-4a59-b294-e6e6b0a69569",
+      "task_desc": "Say hello and compute 3+4. Reply in one sentence.",
+      "task_type": "general",
+      "ai_name": "claude-code",
+      "status": "success",
+      "duration_ms": 4844,
+      "error_message": null,
+      "timestamp": 1769938111,
+      "fingerprint": "7519da3b"
+    },
+    {
+      "task_id": "8a21318f-4452-4733-ad4f-6041e55e74df",
+      "task_desc": "[지휘관 Claude Code] 이 토론의 최종 결론을 작성하세요.\n\n**핵심 원칙:** 주제에 대해 직접 답변하는 결론을 작성하세요. 메타 분석(AI 한계 등)은 금지합니다.\n\n**토론 정보:**\n- 주제: [CLI] [토론 주제]\n- 총 메시지 수: 5\n- 주요 논의 포인트:\n- [Gemini] **핵심 합의 사항**: 참여자들이 동의한 주요 포인트\n-",
+      "task_type": "testing",
+      "ai_name": "gemini",
+      "status": "success",
+      "duration_ms": 36331,
+      "error_message": null,
+      "timestamp": 1769938142,
+      "fingerprint": "0aac2d56"
+    },
+    {
+      "task_id": "4e18cd59-6ef9-4499-b93d-a735e5ad8c42",
+      "task_desc": "Say hello and compute 3+4. Reply in one sentence.",
+      "task_type": "general",
+      "ai_name": "codex",
+      "status": "failure",
+      "duration_ms": 4105,
+      "error_message": null,
+      "timestamp": 1769938106,
+      "fingerprint": "7519da3b"
+    },
+    {
+      "task_id": "c34c41f8-d472-4c1f-ad85-6e9c3fa2ea02",
+      "task_desc": "Say hello and compute 2+3. Reply in one sentence.",
+      "task_type": "general",
+      "ai_name": "gemini",
+      "status": "success",
+      "duration_ms": 1239,
+      "error_message": null,
+      "timestamp": 1769938101,
+      "fingerprint": "329b37fd"
+    },
+    {
+      "task_id": "95f8bc19-7243-457c-8d22-829aa9133fe0",
+      "task_desc": "[지휘관 Claude Code] 이 토론의 최종 결론을 작성하세요.\n\n**핵심 원칙:** 주제에 대해 직접 답변하는 결론을 작성하세요. 메타 분석(AI 한계 등)은 금지합니다.\n\n**토론 정보:**\n- 주제: E2E Test: Say your name and compute 1+1.\n- 총 메시지 수: 2\n- 주요 논의 포인트:\n- [Gemini] **환경 ",
+      "task_type": "testing",
+      "ai_name": "gemini",
+      "status": "success",
+      "duration_ms": 30690,
+      "error_message": null,
+      "timestamp": 1769937658,
+      "fingerprint": "192d429c"
+    },
+    {
+      "task_id": "0f2c2c87-f4df-444d-bcd1-81b78165134a",
+      "task_desc": "[토론 주제]\nE2E Test: Say your name and compute 1+1.\n\n[사전 분석 결과 - 참고 자료]\n## 📋 프로젝트 컨텍스트\n- Stack: React 19 + Vite 7 + TypeScript 5.9 + Tailwind CSS 3.4\n- NCO Engine: /opt/neural-cli-orchestrator\n- Ports: ",
+      "task_type": "testing",
+      "ai_name": "gemini",
+      "status": "success",
+      "duration_ms": 2313,
+      "error_message": null,
+      "timestamp": 1769937506,
+      "fingerprint": "681f9bb9"
+    },
+    {
+      "task_id": "ffb87e71-1dee-46a5-86e7-d3a9b266b844",
+      "task_desc": "[토론 주제]\nE2E Test: Say your name and compute 1+1.\n\n[사전 분석 결과 - 참고 자료]\n## 📋 프로젝트 컨텍스트\n- Stack: React 19 + Vite 7 + TypeScript 5.9 + Tailwind CSS 3.4\n- NCO Engine: /opt/neural-cli-orchestrator\n- Ports: ",
+      "task_type": "testing",
+      "ai_name": "gemini",
+      "status": "success",
+      "duration_ms": 15838,
+      "error_message": null,
+      "timestamp": 1769937415,
+      "fingerprint": "39940e69"
+    },
+    {
+      "task_id": "691fbb08-5a1a-4bc4-9be3-43862d69180f",
+      "task_desc": "[지휘관 Claude Code] 토론을 진행합니다.\n\n주제: E2E Test: Say your name and compute 1+1.\n현재 라운드: 1\n주요 포인트: \n\n다음 발언자에게 가이드라인을 제공하세요.",
+      "task_type": "testing",
+      "ai_name": "gemini",
+      "status": "success",
+      "duration_ms": 12078,
+      "error_message": null,
+      "timestamp": 1769937366,
+      "fingerprint": "70f02255"
+    },
+    {
+      "task_id": "8ac75a40-c216-4940-9a45-4f83530fe32e",
+      "task_desc": "[지휘관 Claude Code] 이 토론의 최종 결론을 작성하세요.\n\n**핵심 원칙:** 주제에 대해 직접 답변하는 결론을 작성하세요. 메타 분석(AI 한계 등)은 금지합니다.\n\n**토론 정보:**\n- 주제: E2E WebSocket Push Test: 각 AI는 자신의 이름과 현재 상태를 한 문장으로 답하세요.\n- 총 메시지 수: 2\n- 주요 논의 포인트",
+      "task_type": "testing",
+      "ai_name": "gemini",
+      "status": "success",
+      "duration_ms": 15687,
+      "error_message": null,
+      "timestamp": 1769937079,
+      "fingerprint": "25f759ff"
+    },
+    {
+      "task_id": "ee347018-5ef3-4f23-9b3b-55e263b616a9",
+      "task_desc": "[지휘관 Claude Code] 라운드 1 요약을 작성하세요.\n\n주제: E2E WebSocket Push Test: 각 AI는 자신의 이름과 현재 상태를 한 문장으로 답하세요.\n주요 포인트: [Gemini] [라운드 1/1 - 최종 결론]\n[Gemini] AI Provider 연동의 복잡성\n[Gemini] 특정 E2E 테스트 프레임워크 선정\n합의 AI: G",
+      "task_type": "testing",
+      "ai_name": "gemini",
+      "status": "success",
+      "duration_ms": 5387,
+      "error_message": null,
+      "timestamp": 1769937062,
+      "fingerprint": "4495d18e"
+    },
+    {
+      "task_id": "a1f69072-0478-463f-82c6-488c388df01e",
+      "task_desc": "[토론 주제]\nE2E WebSocket Push Test: 각 AI는 자신의 이름과 현재 상태를 한 문장으로 답하세요.\n\n[사전 분석 결과 - 참고 자료]\n## 📋 프로젝트 컨텍스트\n- Stack: React 19 + Vite 7 + TypeScript 5.9 + Tailwind CSS 3.4\n- NCO Engine: /opt/neural-cli-orch",
+      "task_type": "testing",
+      "ai_name": "gemini",
+      "status": "success",
+      "duration_ms": 5,
+      "error_message": null,
+      "timestamp": 1769937049,
+      "fingerprint": "2d40ab85"
+    },
+    {
+      "task_id": "f3bdbd5f-c96b-43f3-a3a9-ba84f8f5c858",
+      "task_desc": "[토론 주제]\nE2E WebSocket Push Test: 각 AI는 자신의 이름과 현재 상태를 한 문장으로 답하세요.\n\n[사전 분석 결과 - 참고 자료]\n## 📋 프로젝트 컨텍스트\n- Stack: React 19 + Vite 7 + TypeScript 5.9 + Tailwind CSS 3.4\n- NCO Engine: /opt/neural-cli-orch",
+      "task_type": "testing",
+      "ai_name": "gemini",
+      "status": "success",
+      "duration_ms": 23004,
+      "error_message": null,
+      "timestamp": 1769937042,
+      "fingerprint": "1d20f1e2"
+    },
+    {
+      "task_id": "d9fdedd5-c2e5-49d3-aa51-bacc3e360232",
+      "task_desc": "[지휘관 Claude Code] 토론을 진행합니다.\n\n주제: E2E WebSocket Push Test: 각 AI는 자신의 이름과 현재 상태를 한 문장으로 답하세요.\n현재 라운드: 1\n주요 포인트: \n\n다음 발언자에게 가이드라인을 제공하세요.",
+      "task_type": "testing",
+      "ai_name": "gemini",
+      "status": "success",
+      "duration_ms": 5659,
+      "error_message": null,
+      "timestamp": 1769937018,
+      "fingerprint": "09f87ca0"
+    },
+    {
+      "task_id": "808eae6b-fa66-40a5-956a-eff90f6b45bb",
+      "task_desc": "Hello, respond with one sentence.",
+      "task_type": "general",
+      "ai_name": "gemini",
+      "status": "success",
+      "duration_ms": 1084,
+      "error_message": null,
+      "timestamp": 1769936816,
+      "fingerprint": "34df0958"
+    },
+    {
+      "task_id": "4a868026-cfd5-41bc-a766-60f85f2a2c0f",
+      "task_desc": "Return JSON: {\"type\":\"style\",\"changes\":[{\"type\":\"style\",\"property\":\"color\",\"value\":\"red\"}],\"explanation\":\"Changed to red\"}",
+      "task_type": "general",
+      "ai_name": "gemini",
+      "status": "success",
+      "duration_ms": 1632,
+      "error_message": null,
+      "timestamp": 1769936042,
+      "fingerprint": "4aaf6990"
+    },
+    {
+      "task_id": "ec28d3ec-c3a4-4a57-a106-ab0d93470625",
+      "task_desc": "You are a CSS/HTML expert. The user wants to modify a web element.\nYou must respond with a JSON object containing the modifications.\n\nCRITICAL RULES based on element type:\nThis is a <div> element (tex",
+      "task_type": "testing",
+      "ai_name": "gemini",
+      "status": "success",
+      "duration_ms": 1511,
+      "error_message": null,
+      "timestamp": 1769936039,
+      "fingerprint": "6909ba09"
+    },
+    {
+      "id": "learn_disc_cd25867e-a162-4fcc-b86c-7372e34638dd_opencode",
+      "status": "success",
+      "createdAt": 1769953872720,
+      "completedAt": 1769953872720,
+      "executionTime": 0,
+      "timestamp": 1768141513
+    },
+    {
+      "id": "learn_disc_cd25867e-a162-4fcc-b86c-7372e34638dd_claude-code",
+      "status": "success",
+      "createdAt": 1769953872720,
+      "completedAt": 1769953872720,
+      "executionTime": 0,
+      "timestamp": 1767818380
+    },
+    {
+      "id": "learn_disc_cd25867e-a162-4fcc-b86c-7372e34638dd_cursor-agent",
+      "status": "success",
+      "createdAt": 1769953872720,
+      "completedAt": 1769953872720,
+      "executionTime": 0,
+      "timestamp": 1769227462
+    },
+    {
+      "id": "learn_disc_cd25867e-a162-4fcc-b86c-7372e34638dd_ollama",
+      "status": "success",
+      "createdAt": 1769953872720,
+      "completedAt": 1769953872720,
+      "executionTime": 0,
+      "timestamp": 1769800753
+    },
+    {
+      "id": "learn_disc_cd25867e-a162-4fcc-b86c-7372e34638dd_copilot",
+      "status": "success",
+      "createdAt": 1769953872720,
+      "completedAt": 1769953872720,
+      "executionTime": 0,
+      "timestamp": 1769318384
+    },
+    {
+      "id": "learn_disc_cd25867e-a162-4fcc-b86c-7372e34638dd_gemini-api",
+      "status": "success",
+      "createdAt": 1769953872720,
+      "completedAt": 1769953872720,
+      "executionTime": 0,
+      "timestamp": 1768972200
+    },
+    {
+      "id": "learn_disc_cd25867e-a162-4fcc-b86c-7372e34638dd_gemini",
+      "status": "success",
+      "createdAt": 1769953872720,
+      "completedAt": 1769953872720,
+      "executionTime": 0,
+      "timestamp": 1767874269
+    },
+    {
+      "id": "learn_disc_cd25867e-a162-4fcc-b86c-7372e34638dd_aider",
+      "status": "success",
+      "createdAt": 1769953872720,
+      "completedAt": 1769953872720,
+      "executionTime": 0,
+      "timestamp": 1769636429
+    },
+    {
+      "id": "learn_disc_cd25867e-a162-4fcc-b86c-7372e34638dd_codex",
+      "status": "success",
+      "createdAt": 1769953872720,
+      "completedAt": 1769953872720,
+      "executionTime": 0,
+      "timestamp": 1768707737
+    },
+    {
+      "id": "learn_disc_f4570bcb-8c47-4698-b33c-288d5702c622_claude-code",
+      "status": "success",
+      "createdAt": 1769947740453,
+      "completedAt": 1769947740453,
+      "executionTime": 0,
+      "timestamp": 1769210199
+    },
+    {
+      "id": "learn_disc_f4570bcb-8c47-4698-b33c-288d5702c622_copilot",
+      "status": "success",
+      "createdAt": 1769947740453,
+      "completedAt": 1769947740453,
+      "executionTime": 0,
+      "timestamp": 1769230138
+    },
+    {
+      "id": "learn_disc_f4570bcb-8c47-4698-b33c-288d5702c622_ollama",
+      "status": "success",
+      "createdAt": 1769947740453,
+      "completedAt": 1769947740453,
+      "executionTime": 0,
+      "timestamp": 1768997342
+    },
+    {
+      "id": "learn_disc_f4570bcb-8c47-4698-b33c-288d5702c622_cursor-agent",
+      "status": "success",
+      "createdAt": 1769947740453,
+      "completedAt": 1769947740453,
+      "executionTime": 0,
+      "timestamp": 1769610774
+    },
+    {
+      "id": "learn_disc_f4570bcb-8c47-4698-b33c-288d5702c622_opencode",
+      "status": "success",
+      "createdAt": 1769947740453,
+      "completedAt": 1769947740453,
+      "executionTime": 0,
+      "timestamp": 1767946297
+    },
+    {
+      "id": "learn_disc_f4570bcb-8c47-4698-b33c-288d5702c622_gemini-api",
+      "status": "success",
+      "createdAt": 1769947740453,
+      "completedAt": 1769947740453,
+      "executionTime": 0,
+      "timestamp": 1769468577
+    },
+    {
+      "id": "learn_disc_f4570bcb-8c47-4698-b33c-288d5702c622_gemini",
+      "status": "success",
+      "createdAt": 1769947740453,
+      "completedAt": 1769947740453,
+      "executionTime": 0,
+      "timestamp": 1767943902
+    },
+    {
+      "id": "learn_disc_f4570bcb-8c47-4698-b33c-288d5702c622_aider",
+      "status": "success",
+      "createdAt": 1769947740453,
+      "completedAt": 1769947740453,
+      "executionTime": 0,
+      "timestamp": 1767948127
+    },
+    {
+      "id": "learn_disc_f4570bcb-8c47-4698-b33c-288d5702c622_codex",
+      "status": "success",
+      "createdAt": 1769947740453,
+      "completedAt": 1769947740453,
+      "executionTime": 0,
+      "timestamp": 1767661178
+    },
+    {
+      "id": "learn_disc_discussion_1769937354028_2tqgcj_codex",
+      "status": "success",
+      "createdAt": 1769937354028,
+      "completedAt": 1769937354028,
+      "executionTime": 152772,
+      "timestamp": 1768857283
+    },
+    {
+      "id": "learn_disc_discussion_1769937354028_2tqgcj_gemini",
+      "status": "success",
+      "createdAt": 1769937354028,
+      "completedAt": 1769937354028,
+      "executionTime": 152772,
+      "timestamp": 1767737100
+    },
+    {
+      "id": "learn_disc_discussion_1769937013044_q5kiij_codex",
+      "status": "success",
+      "createdAt": 1769937013044,
+      "completedAt": 1769937013044,
+      "executionTime": 34380,
+      "timestamp": 1768198826
+    },
+    {
+      "id": "learn_disc_discussion_1769937013044_q5kiij_gemini",
+      "status": "success",
+      "createdAt": 1769937013044,
+      "completedAt": 1769937013044,
+      "executionTime": 34380,
+      "timestamp": 1768172374
+    },
+    {
+      "id": "learn_disc_2b860454-5640-4e39-9efe-61e097fd97c7_copilot",
+      "status": "success",
+      "createdAt": 1769934071872,
+      "completedAt": 1769934071872,
+      "executionTime": 0,
+      "timestamp": 1768405594
+    },
+    {
+      "id": "learn_disc_2b860454-5640-4e39-9efe-61e097fd97c7_cursor-agent",
+      "status": "success",
+      "createdAt": 1769934071872,
+      "completedAt": 1769934071872,
+      "executionTime": 0,
+      "timestamp": 1768400192
+    },
+    {
+      "id": "learn_disc_2b860454-5640-4e39-9efe-61e097fd97c7_opencode",
+      "status": "success",
+      "createdAt": 1769934071872,
+      "completedAt": 1769934071872,
+      "executionTime": 0,
+      "timestamp": 1769914859
+    },
+    {
+      "id": "learn_disc_2b860454-5640-4e39-9efe-61e097fd97c7_claude-code",
+      "status": "success",
+      "createdAt": 1769934071872,
+      "completedAt": 1769934071872,
+      "executionTime": 0,
+      "timestamp": 1767370662
+    },
+    {
+      "id": "learn_disc_2b860454-5640-4e39-9efe-61e097fd97c7_gemini-api",
+      "status": "success",
+      "createdAt": 1769934071872,
+      "completedAt": 1769934071872,
+      "executionTime": 0,
+      "timestamp": 1768828102
+    },
+    {
+      "id": "learn_disc_2b860454-5640-4e39-9efe-61e097fd97c7_gemini",
+      "status": "success",
+      "createdAt": 1769934071872,
+      "completedAt": 1769934071872,
+      "executionTime": 0,
+      "timestamp": 1769323519
+    },
+    {
+      "id": "learn_disc_2b860454-5640-4e39-9efe-61e097fd97c7_ollama",
+      "status": "success",
+      "createdAt": 1769934071872,
+      "completedAt": 1769934071872,
+      "executionTime": 0,
+      "timestamp": 1768433882
+    },
+    {
+      "id": "learn_disc_2b860454-5640-4e39-9efe-61e097fd97c7_aider",
+      "status": "success",
+      "createdAt": 1769934071872,
+      "completedAt": 1769934071872,
+      "executionTime": 0,
+      "timestamp": 1768542682
+    },
+    {
+      "id": "learn_disc_2b860454-5640-4e39-9efe-61e097fd97c7_codex",
+      "status": "success",
+      "createdAt": 1769934071872,
+      "completedAt": 1769934071872,
+      "executionTime": 0,
+      "timestamp": 1769033337
+    },
+    {
+      "id": "learn_disc_2e44f5d7-4469-45a7-8d5c-ebe10173320f_gemini",
+      "status": "success",
+      "createdAt": 1769931472476,
+      "completedAt": 1769931472476,
+      "executionTime": 0,
+      "timestamp": 1769043527
+    },
+    {
+      "id": "learn_disc_427c2b08-455d-4f2a-ac4b-fa5e73e8f400_claude-code",
+      "status": "success",
+      "createdAt": 1769930211786,
+      "completedAt": 1769930211786,
+      "executionTime": 0,
+      "timestamp": 1769053160
+    },
+    {
+      "id": "learn_disc_427c2b08-455d-4f2a-ac4b-fa5e73e8f400_gemini",
+      "status": "success",
+      "createdAt": 1769930211786,
+      "completedAt": 1769930211786,
+      "executionTime": 0,
+      "timestamp": 1767371839
+    },
+    {
+      "id": "learn_disc_c2e93a6e-e8cc-4bf4-89b9-af2fe91315f1_codex",
+      "status": "success",
+      "createdAt": 1769929990421,
+      "completedAt": 1769929990421,
+      "executionTime": 0,
+      "timestamp": 1769628145
+    },
+    {
+      "id": "learn_disc_c2e93a6e-e8cc-4bf4-89b9-af2fe91315f1_gemini",
+      "status": "success",
+      "createdAt": 1769929990421,
+      "completedAt": 1769929990421,
+      "executionTime": 0,
+      "timestamp": 1768582984
+    },
+    {
+      "id": "learn_disc_2bb7efc9-69c2-4bc7-9c5b-44a45fd673d3_gemini",
+      "status": "success",
+      "createdAt": 1769929869722,
+      "completedAt": 1769929869722,
+      "executionTime": 0,
+      "timestamp": 1769829757
+    },
+    {
+      "id": "learn_disc_27fcb6e1-471e-4860-a540-8642f49d05c7_gemini",
+      "status": "success",
+      "createdAt": 1769929861090,
+      "completedAt": 1769929861090,
+      "executionTime": 0,
+      "timestamp": 1769681328
+    },
+    {
+      "id": "learn_disc_ba3d1a40-14ba-4493-8287-f26c2b52afd6_gemini",
+      "status": "success",
+      "createdAt": 1769929855502,
+      "completedAt": 1769929855502,
+      "executionTime": 0,
+      "timestamp": 1768749077
+    },
+    {
+      "id": "learn_disc_ba3d1a40-14ba-4493-8287-f26c2b52afd6_codex",
+      "status": "success",
+      "createdAt": 1769929855502,
+      "completedAt": 1769929855502,
+      "executionTime": 0,
+      "timestamp": 1767895709
+    },
+    {
+      "id": "learn_disc_ab672034-9778-429b-958f-09d1f5ea3a21_cursor-agent",
+      "status": "success",
+      "createdAt": 1769929210174,
+      "completedAt": 1769929210174,
+      "executionTime": 0,
+      "timestamp": 1768546722
+    },
+    {
+      "id": "learn_disc_ab672034-9778-429b-958f-09d1f5ea3a21_claude-code",
+      "status": "success",
+      "createdAt": 1769929210174,
+      "completedAt": 1769929210174,
+      "executionTime": 0,
+      "timestamp": 1767643532
+    },
+    {
+      "id": "learn_disc_ab672034-9778-429b-958f-09d1f5ea3a21_aider",
+      "status": "success",
+      "createdAt": 1769929210174,
+      "completedAt": 1769929210174,
+      "executionTime": 0,
+      "timestamp": 1767712272
+    },
+    {
+      "id": "learn_disc_ab672034-9778-429b-958f-09d1f5ea3a21_copilot",
+      "status": "success",
+      "createdAt": 1769929210174,
+      "completedAt": 1769929210174,
+      "executionTime": 0,
+      "timestamp": 1768899154
+    },
+    {
+      "id": "learn_disc_ab672034-9778-429b-958f-09d1f5ea3a21_ollama",
+      "status": "success",
+      "createdAt": 1769929210174,
+      "completedAt": 1769929210174,
+      "executionTime": 0,
+      "timestamp": 1767996029
+    },
+    {
+      "id": "learn_disc_ab672034-9778-429b-958f-09d1f5ea3a21_opencode",
+      "status": "success",
+      "createdAt": 1769929210174,
+      "completedAt": 1769929210174,
+      "executionTime": 0,
+      "timestamp": 1768823434
+    },
+    {
+      "id": "learn_disc_ab672034-9778-429b-958f-09d1f5ea3a21_codex",
+      "status": "success",
+      "createdAt": 1769929210174,
+      "completedAt": 1769929210174,
+      "executionTime": 0,
+      "timestamp": 1769135915
+    },
+    {
+      "id": "learn_disc_ab672034-9778-429b-958f-09d1f5ea3a21_gemini-api",
+      "status": "success",
+      "createdAt": 1769929210174,
+      "completedAt": 1769929210174,
+      "executionTime": 0,
+      "timestamp": 1767701148
+    },
+    {
+      "id": "learn_disc_ab672034-9778-429b-958f-09d1f5ea3a21_gemini",
+      "status": "success",
+      "createdAt": 1769929210174,
+      "completedAt": 1769929210174,
+      "executionTime": 0,
+      "timestamp": 1767715465
+    },
+    {
+      "id": "learn_disc_06646e3c-003f-4182-9e7d-062dfc648069_cursor-agent",
+      "status": "success",
+      "createdAt": 1769929193756,
+      "completedAt": 1769929193756,
+      "executionTime": 0,
+      "timestamp": 1769193223
+    },
+    {
+      "id": "learn_disc_06646e3c-003f-4182-9e7d-062dfc648069_copilot",
+      "status": "success",
+      "createdAt": 1769929193756,
+      "completedAt": 1769929193756,
+      "executionTime": 0,
+      "timestamp": 1768769980
+    },
+    {
+      "id": "learn_disc_06646e3c-003f-4182-9e7d-062dfc648069_opencode",
+      "status": "success",
+      "createdAt": 1769929193756,
+      "completedAt": 1769929193756,
+      "executionTime": 0,
+      "timestamp": 1768176417
+    },
+    {
+      "id": "learn_disc_06646e3c-003f-4182-9e7d-062dfc648069_claude-code",
+      "status": "success",
+      "createdAt": 1769929193756,
+      "completedAt": 1769929193756,
+      "executionTime": 0,
+      "timestamp": 1769107762
+    },
+    {
+      "id": "learn_disc_06646e3c-003f-4182-9e7d-062dfc648069_ollama",
+      "status": "success",
+      "createdAt": 1769929193756,
+      "completedAt": 1769929193756,
+      "executionTime": 0,
+      "timestamp": 1768884113
+    },
+    {
+      "id": "learn_disc_06646e3c-003f-4182-9e7d-062dfc648069_gemini",
+      "status": "success",
+      "createdAt": 1769929193756,
+      "completedAt": 1769929193756,
+      "executionTime": 0,
+      "timestamp": 1768235113
+    },
+    {
+      "id": "learn_disc_06646e3c-003f-4182-9e7d-062dfc648069_aider",
+      "status": "success",
+      "createdAt": 1769929193756,
+      "completedAt": 1769929193756,
+      "executionTime": 0,
+      "timestamp": 1768331946
+    },
+    {
+      "id": "learn_disc_06646e3c-003f-4182-9e7d-062dfc648069_codex",
+      "status": "success",
+      "createdAt": 1769929193756,
+      "completedAt": 1769929193756,
+      "executionTime": 0,
+      "timestamp": 1768860711
+    },
+    {
+      "id": "learn_disc_06646e3c-003f-4182-9e7d-062dfc648069_gemini-api",
+      "status": "success",
+      "createdAt": 1769929193756,
+      "completedAt": 1769929193756,
+      "executionTime": 0,
+      "timestamp": 1767854886
+    },
+    {
+      "id": "learn_disc_discussion_1769877874870_oui017_opencode",
+      "status": "success",
+      "createdAt": 1769877874870,
+      "completedAt": 1769877874870,
+      "executionTime": 79344,
+      "timestamp": 1768255119
+    },
+    {
+      "id": "learn_disc_discussion_1769877874870_oui017_gemini",
+      "status": "success",
+      "createdAt": 1769877874870,
+      "completedAt": 1769877874870,
+      "executionTime": 79344,
+      "timestamp": 1769891691
+    },
+    {
+      "id": "learn_disc_discussion_1769877874870_oui017_claude-code",
+      "status": "success",
+      "createdAt": 1769877874870,
+      "completedAt": 1769877874870,
+      "executionTime": 79344,
+      "timestamp": 1768878907
+    },
+    {
+      "id": "learn_disc_discussion_1769877874496_smdp7b_opencode",
+      "status": "success",
+      "createdAt": 1769877874496,
+      "completedAt": 1769877874496,
+      "executionTime": 78070,
+      "timestamp": 1769448084
+    },
+    {
+      "id": "learn_disc_discussion_1769877874496_smdp7b_gemini",
+      "status": "success",
+      "createdAt": 1769877874496,
+      "completedAt": 1769877874496,
+      "executionTime": 78070,
+      "timestamp": 1768838765
+    },
+    {
+      "id": "learn_disc_discussion_1769877874496_smdp7b_claude-code",
+      "status": "success",
+      "createdAt": 1769877874496,
+      "completedAt": 1769877874496,
+      "executionTime": 78070,
+      "timestamp": 1769485121
+    },
+    {
+      "id": "learn_disc_738ef5fe-e151-45dc-b089-015bf2861b01_ollama",
+      "status": "success",
+      "createdAt": 1769874844064,
+      "completedAt": 1769874844064,
+      "executionTime": 0,
+      "timestamp": 1769166049
+    },
+    {
+      "id": "learn_disc_738ef5fe-e151-45dc-b089-015bf2861b01_gemini",
+      "status": "success",
+      "createdAt": 1769874844064,
+      "completedAt": 1769874844064,
+      "executionTime": 0,
+      "timestamp": 1768310542
+    },
+    {
+      "id": "learn_disc_discussion_1769867210030_77kvcv_opencode",
+      "status": "success",
+      "createdAt": 1769867210030,
+      "completedAt": 1769867210030,
+      "executionTime": 74745,
+      "timestamp": 1767749159
+    },
+    {
+      "id": "learn_disc_discussion_1769867210030_77kvcv_claude-code",
+      "status": "success",
+      "createdAt": 1769867210030,
+      "completedAt": 1769867210030,
+      "executionTime": 74745,
+      "timestamp": 1767436207
+    },
+    {
+      "id": "learn_disc_discussion_1769867210030_77kvcv_gemini",
+      "status": "success",
+      "createdAt": 1769867210030,
+      "completedAt": 1769867210030,
+      "executionTime": 74745,
+      "timestamp": 1769359644
+    },
+    {
+      "id": "learn_disc_discussion_1769867206179_e8oj8b_opencode",
+      "status": "success",
+      "createdAt": 1769867206179,
+      "completedAt": 1769867206179,
+      "executionTime": 77542,
+      "timestamp": 1768379043
+    },
+    {
+      "id": "learn_disc_discussion_1769867206179_e8oj8b_claude-code",
+      "status": "success",
+      "createdAt": 1769867206179,
+      "completedAt": 1769867206179,
+      "executionTime": 77542,
+      "timestamp": 1768597935
+    },
+    {
+      "id": "learn_disc_discussion_1769867206179_e8oj8b_gemini",
+      "status": "success",
+      "createdAt": 1769867206179,
+      "completedAt": 1769867206179,
+      "executionTime": 77542,
+      "timestamp": 1768229281
+    },
+    {
+      "id": "learn_disc_discussion_1769866293074_vbja8v_claude-code",
+      "status": "success",
+      "createdAt": 1769866293074,
+      "completedAt": 1769866293074,
+      "executionTime": 38778,
+      "timestamp": 1769436072
+    },
+    {
+      "id": "learn_disc_discussion_1769866293074_vbja8v_gemini",
+      "status": "success",
+      "createdAt": 1769866293074,
+      "completedAt": 1769866293074,
+      "executionTime": 38778,
+      "timestamp": 1768940797
+    },
+    {
+      "id": "learn_disc_a201143e-9fbc-4068-9c37-988858f63887_opencode",
+      "status": "success",
+      "createdAt": 1769866273091,
+      "completedAt": 1769866273091,
+      "executionTime": 0,
+      "timestamp": 1768923482
+    },
+    {
+      "id": "learn_disc_a201143e-9fbc-4068-9c37-988858f63887_claude-code",
+      "status": "success",
+      "createdAt": 1769866273091,
+      "completedAt": 1769866273091,
+      "executionTime": 0,
+      "timestamp": 1769645840
+    },
+    {
+      "id": "learn_disc_a201143e-9fbc-4068-9c37-988858f63887_codex",
+      "status": "success",
+      "createdAt": 1769866273091,
+      "completedAt": 1769866273091,
+      "executionTime": 0,
+      "timestamp": 1769196536
+    },
+    {
+      "id": "learn_disc_a201143e-9fbc-4068-9c37-988858f63887_aider",
+      "status": "success",
+      "createdAt": 1769866273091,
+      "completedAt": 1769866273091,
+      "executionTime": 0,
+      "timestamp": 1768897568
+    },
+    {
+      "id": "learn_disc_a201143e-9fbc-4068-9c37-988858f63887_cursor-agent",
+      "status": "success",
+      "createdAt": 1769866273091,
+      "completedAt": 1769866273091,
+      "executionTime": 0,
+      "timestamp": 1769725394
+    },
+    {
+      "id": "learn_disc_a201143e-9fbc-4068-9c37-988858f63887_copilot",
+      "status": "success",
+      "createdAt": 1769866273091,
+      "completedAt": 1769866273091,
+      "executionTime": 0,
+      "timestamp": 1769152731
+    },
+    {
+      "id": "learn_disc_a201143e-9fbc-4068-9c37-988858f63887_ollama",
+      "status": "success",
+      "createdAt": 1769866273091,
+      "completedAt": 1769866273091,
+      "executionTime": 0,
+      "timestamp": 1769133277
+    },
+    {
+      "id": "learn_disc_a201143e-9fbc-4068-9c37-988858f63887_gemini-api",
+      "status": "success",
+      "createdAt": 1769866273091,
+      "completedAt": 1769866273091,
+      "executionTime": 0,
+      "timestamp": 1768368026
+    },
+    {
+      "id": "learn_disc_a201143e-9fbc-4068-9c37-988858f63887_gemini",
+      "status": "success",
+      "createdAt": 1769866273091,
+      "completedAt": 1769866273091,
+      "executionTime": 0,
+      "timestamp": 1769408842
+    },
+    {
+      "id": "learn_disc_discussion_1769866240758_1ygbfk_cursor-agent",
+      "status": "success",
+      "createdAt": 1769866240758,
+      "completedAt": 1769866240758,
+      "executionTime": 47305,
+      "timestamp": 1769802667
+    },
+    {
+      "id": "learn_disc_discussion_1769866240758_1ygbfk_claude-code",
+      "status": "success",
+      "createdAt": 1769866240758,
+      "completedAt": 1769866240758,
+      "executionTime": 47305,
+      "timestamp": 1769631687
+    },
+    {
+      "id": "learn_disc_discussion_1769866240758_1ygbfk_gemini",
+      "status": "success",
+      "createdAt": 1769866240758,
+      "completedAt": 1769866240758,
+      "executionTime": 47305,
+      "timestamp": 1769692502
+    },
+    {
+      "id": "learn_disc_bfa4e044-b2f0-4bfc-916a-06ec0ec9f9ba_opencode",
+      "status": "success",
+      "createdAt": 1769866197731,
+      "completedAt": 1769866197731,
+      "executionTime": 0,
+      "timestamp": 1769501389
+    },
+    {
+      "id": "learn_disc_bfa4e044-b2f0-4bfc-916a-06ec0ec9f9ba_claude-code",
+      "status": "success",
+      "createdAt": 1769866197731,
+      "completedAt": 1769866197731,
+      "executionTime": 0,
+      "timestamp": 1768787001
+    },
+    {
+      "id": "learn_disc_bfa4e044-b2f0-4bfc-916a-06ec0ec9f9ba_copilot",
+      "status": "success",
+      "createdAt": 1769866197731,
+      "completedAt": 1769866197731,
+      "executionTime": 0,
+      "timestamp": 1767964691
+    },
+    {
+      "id": "learn_disc_bfa4e044-b2f0-4bfc-916a-06ec0ec9f9ba_cursor-agent",
+      "status": "success",
+      "createdAt": 1769866197731,
+      "completedAt": 1769866197731,
+      "executionTime": 0,
+      "timestamp": 1767381268
+    },
+    {
+      "id": "learn_disc_bfa4e044-b2f0-4bfc-916a-06ec0ec9f9ba_ollama",
+      "status": "success",
+      "createdAt": 1769866197731,
+      "completedAt": 1769866197731,
+      "executionTime": 0,
+      "timestamp": 1767860889
+    },
+    {
+      "id": "learn_disc_bfa4e044-b2f0-4bfc-916a-06ec0ec9f9ba_gemini-api",
+      "status": "success",
+      "createdAt": 1769866197731,
+      "completedAt": 1769866197731,
+      "executionTime": 0,
+      "timestamp": 1769436398
+    },
+    {
+      "id": "learn_disc_bfa4e044-b2f0-4bfc-916a-06ec0ec9f9ba_gemini",
+      "status": "success",
+      "createdAt": 1769866197731,
+      "completedAt": 1769866197731,
+      "executionTime": 0,
+      "timestamp": 1769669543
+    },
+    {
+      "id": "learn_disc_bfa4e044-b2f0-4bfc-916a-06ec0ec9f9ba_aider",
+      "status": "success",
+      "createdAt": 1769866197731,
+      "completedAt": 1769866197731,
+      "executionTime": 0,
+      "timestamp": 1767481438
+    },
+    {
+      "id": "learn_disc_bfa4e044-b2f0-4bfc-916a-06ec0ec9f9ba_codex",
+      "status": "success",
+      "createdAt": 1769866197731,
+      "completedAt": 1769866197731,
+      "executionTime": 0,
+      "timestamp": 1768677004
+    },
+    {
+      "id": "learn_disc_discussion_1769866161490_nvkhte_claude-code",
+      "status": "success",
+      "createdAt": 1769866161490,
+      "completedAt": 1769866161490,
+      "executionTime": 63712,
+      "timestamp": 1768989420
+    },
+    {
+      "id": "learn_disc_discussion_1769866161490_nvkhte_gemini",
+      "status": "success",
+      "createdAt": 1769866161490,
+      "completedAt": 1769866161490,
+      "executionTime": 63712,
+      "timestamp": 1768389333
+    },
+    {
+      "id": "learn_disc_consensus_1769865963716_uww0op_cursor-agent",
+      "status": "success",
+      "createdAt": 1769865963716,
+      "completedAt": 1769865963716,
+      "executionTime": 50152,
+      "timestamp": 1768192032
+    },
+    {
+      "id": "learn_disc_consensus_1769865963716_uww0op_claude-code",
+      "status": "success",
+      "createdAt": 1769865963716,
+      "completedAt": 1769865963716,
+      "executionTime": 50152,
+      "timestamp": 1768617881
+    },
+    {
+      "id": "learn_disc_consensus_1769865963716_uww0op_gemini",
+      "status": "success",
+      "createdAt": 1769865963716,
+      "completedAt": 1769865963716,
+      "executionTime": 50152,
+      "timestamp": 1767662535
+    },
+    {
+      "id": "learn_disc_discussion_1769856064015_8oq9ob_gemini",
+      "status": "success",
+      "createdAt": 1769856064015,
+      "completedAt": 1769856064015,
+      "executionTime": 76596,
+      "timestamp": 1768913227
+    },
+    {
+      "id": "learn_disc_discussion_1769850566486_68tan3_gemini-api",
+      "status": "success",
+      "createdAt": 1769850566486,
+      "completedAt": 1769850566486,
+      "executionTime": 198437,
+      "timestamp": 1767380664
+    },
+    {
+      "id": "learn_disc_discussion_1769850566486_68tan3_gemini",
+      "status": "success",
+      "createdAt": 1769850566486,
+      "completedAt": 1769850566486,
+      "executionTime": 198437,
+      "timestamp": 1767860271
+    },
+    {
+      "id": "learn_disc_discussion_1769850566486_68tan3_claude-code",
+      "status": "success",
+      "createdAt": 1769850566486,
+      "completedAt": 1769850566486,
+      "executionTime": 198437,
+      "timestamp": 1767987873
+    },
+    {
+      "id": "learn_disc_discussion_1769846213980_2druaa_ollama",
+      "status": "success",
+      "createdAt": 1769846213980,
+      "completedAt": 1769846213980,
+      "executionTime": 88301,
+      "timestamp": 1769868464
+    },
+    {
+      "id": "learn_disc_discussion_1769846213980_2druaa_gemini-api",
+      "status": "success",
+      "createdAt": 1769846213980,
+      "completedAt": 1769846213980,
+      "executionTime": 88301,
+      "timestamp": 1767761487
+    },
+    {
+      "id": "learn_disc_discussion_1769846213980_2druaa_gemini",
+      "status": "success",
+      "createdAt": 1769846213980,
+      "completedAt": 1769846213980,
+      "executionTime": 88301,
+      "timestamp": 1769687362
+    },
+    {
+      "id": "learn_disc_discussion_1769845615716_aineo6_opencode",
+      "status": "success",
+      "createdAt": 1769845615716,
+      "completedAt": 1769845615716,
+      "executionTime": 122151,
+      "timestamp": 1768133083
+    },
+    {
+      "id": "learn_disc_discussion_1769845615716_aineo6_gemini",
+      "status": "success",
+      "createdAt": 1769845615716,
+      "completedAt": 1769845615716,
+      "executionTime": 122151,
+      "timestamp": 1768387606
+    },
+    {
+      "id": "learn_disc_discussion_1769845615716_aineo6_claude-code",
+      "status": "success",
+      "createdAt": 1769845615716,
+      "completedAt": 1769845615716,
+      "executionTime": 122151,
+      "timestamp": 1768019497
+    },
+    {
+      "id": "learn_disc_discussion_1769844587582_sxd4rz_opencode",
+      "status": "success",
+      "createdAt": 1769844587582,
+      "completedAt": 1769844587582,
+      "executionTime": 131708,
+      "timestamp": 1769194628
+    },
+    {
+      "id": "learn_disc_discussion_1769844587582_sxd4rz_ollama",
+      "status": "success",
+      "createdAt": 1769844587582,
+      "completedAt": 1769844587582,
+      "executionTime": 131708,
+      "timestamp": 1769210794
+    },
+    {
+      "id": "learn_disc_discussion_1769844587582_sxd4rz_codex",
+      "status": "success",
+      "createdAt": 1769844587582,
+      "completedAt": 1769844587582,
+      "executionTime": 131708,
+      "timestamp": 1768664815
+    },
+    {
+      "id": "learn_disc_discussion_1769844587582_sxd4rz_gemini-api",
+      "status": "success",
+      "createdAt": 1769844587582,
+      "completedAt": 1769844587582,
+      "executionTime": 131708,
+      "timestamp": 1768529361
+    },
+    {
+      "id": "learn_disc_discussion_1769844587582_sxd4rz_gemini",
+      "status": "success",
+      "createdAt": 1769844587582,
+      "completedAt": 1769844587582,
+      "executionTime": 131708,
+      "timestamp": 1769685419
+    },
+    {
+      "id": "learn_disc_discussion_1769844528525_eh0fz6_opencode",
+      "status": "success",
+      "createdAt": 1769844528525,
+      "completedAt": 1769844528525,
+      "executionTime": 144608,
+      "timestamp": 1768761950
+    },
+    {
+      "id": "learn_disc_discussion_1769844528525_eh0fz6_ollama",
+      "status": "success",
+      "createdAt": 1769844528525,
+      "completedAt": 1769844528525,
+      "executionTime": 144608,
+      "timestamp": 1769918047
+    },
+    {
+      "id": "learn_disc_discussion_1769844528525_eh0fz6_codex",
+      "status": "success",
+      "createdAt": 1769844528525,
+      "completedAt": 1769844528525,
+      "executionTime": 144608,
+      "timestamp": 1769594604
+    },
+    {
+      "id": "learn_disc_discussion_1769844528525_eh0fz6_gemini-api",
+      "status": "success",
+      "createdAt": 1769844528525,
+      "completedAt": 1769844528525,
+      "executionTime": 144608,
+      "timestamp": 1768970406
+    },
+    {
+      "id": "learn_disc_discussion_1769844528525_eh0fz6_gemini",
+      "status": "success",
+      "createdAt": 1769844528525,
+      "completedAt": 1769844528525,
+      "executionTime": 144608,
+      "timestamp": 1767766937
+    },
+    {
+      "id": "learn_disc_discussion_1769774580372_yzniv1_ollama",
+      "status": "success",
+      "createdAt": 1769774580372,
+      "completedAt": 1769774580372,
+      "executionTime": 11864,
+      "timestamp": 1769065985
+    },
+    {
+      "id": "learn_disc_discussion_1769774580372_yzniv1_copilot",
+      "status": "success",
+      "createdAt": 1769774580372,
+      "completedAt": 1769774580372,
+      "executionTime": 11864,
+      "timestamp": 1768399834
+    },
+    {
+      "id": "learn_disc_discussion_1769774580372_yzniv1_cursor-agent",
+      "status": "success",
+      "createdAt": 1769774580372,
+      "completedAt": 1769774580372,
+      "executionTime": 11864,
+      "timestamp": 1768583982
+    },
+    {
+      "id": "learn_disc_discussion_1769774580372_yzniv1_aider",
+      "status": "success",
+      "createdAt": 1769774580372,
+      "completedAt": 1769774580372,
+      "executionTime": 11864,
+      "timestamp": 1769486370
+    },
+    {
+      "id": "learn_disc_discussion_1769774580372_yzniv1_codex",
+      "status": "success",
+      "createdAt": 1769774580372,
+      "completedAt": 1769774580372,
+      "executionTime": 11864,
+      "timestamp": 1767565617
+    },
+    {
+      "id": "learn_disc_discussion_1769774580372_yzniv1_gemini-api",
+      "status": "success",
+      "createdAt": 1769774580372,
+      "completedAt": 1769774580372,
+      "executionTime": 11864,
+      "timestamp": 1768712600
+    },
+    {
+      "id": "learn_disc_discussion_1769774580372_yzniv1_gemini",
+      "status": "success",
+      "createdAt": 1769774580372,
+      "completedAt": 1769774580372,
+      "executionTime": 11864,
+      "timestamp": 1769638923
+    },
+    {
+      "id": "learn_disc_discussion_1769774580372_yzniv1_opencode",
+      "status": "success",
+      "createdAt": 1769774580372,
+      "completedAt": 1769774580372,
+      "executionTime": 11864,
+      "timestamp": 1768079579
+    },
+    {
+      "id": "learn_disc_discussion_1769768763201_enjoqb_gemini-api",
+      "status": "success",
+      "createdAt": 1769768763201,
+      "completedAt": 1769768763201,
+      "executionTime": 12539,
+      "timestamp": 1769246040
+    },
+    {
+      "id": "learn_disc_discussion_1769768763201_enjoqb_cursor-agent",
+      "status": "success",
+      "createdAt": 1769768763201,
+      "completedAt": 1769768763201,
+      "executionTime": 12539,
+      "timestamp": 1769919811
+    },
+    {
+      "id": "learn_disc_discussion_1769768763201_enjoqb_copilot",
+      "status": "success",
+      "createdAt": 1769768763201,
+      "completedAt": 1769768763201,
+      "executionTime": 12539,
+      "timestamp": 1769941406
+    },
+    {
+      "id": "learn_disc_discussion_1769768763201_enjoqb_ollama",
+      "status": "success",
+      "createdAt": 1769768763201,
+      "completedAt": 1769768763201,
+      "executionTime": 12539,
+      "timestamp": 1769832570
+    },
+    {
+      "id": "learn_disc_discussion_1769768763201_enjoqb_aider",
+      "status": "success",
+      "createdAt": 1769768763201,
+      "completedAt": 1769768763201,
+      "executionTime": 12539,
+      "timestamp": 1768595450
+    },
+    {
+      "id": "learn_disc_discussion_1769768763201_enjoqb_codex",
+      "status": "success",
+      "createdAt": 1769768763201,
+      "completedAt": 1769768763201,
+      "executionTime": 12539,
+      "timestamp": 1768115426
+    },
+    {
+      "id": "learn_disc_discussion_1769768763201_enjoqb_opencode",
+      "status": "success",
+      "createdAt": 1769768763201,
+      "completedAt": 1769768763201,
+      "executionTime": 12539,
+      "timestamp": 1767433828
+    },
+    {
+      "id": "learn_disc_discussion_1769768763201_enjoqb_gemini",
+      "status": "success",
+      "createdAt": 1769768763201,
+      "completedAt": 1769768763201,
+      "executionTime": 12539,
+      "timestamp": 1768673901
+    },
+    {
+      "id": "learn_disc_discussion_1769768616394_llce58_aider",
+      "status": "success",
+      "createdAt": 1769768616394,
+      "completedAt": 1769768616394,
+      "executionTime": 22111,
+      "timestamp": 1769357910
+    },
+    {
+      "id": "learn_disc_discussion_1769768616394_llce58_opencode",
+      "status": "success",
+      "createdAt": 1769768616394,
+      "completedAt": 1769768616394,
+      "executionTime": 22111,
+      "timestamp": 1767531883
+    },
+    {
+      "id": "learn_disc_discussion_1769768616394_llce58_ollama",
+      "status": "success",
+      "createdAt": 1769768616394,
+      "completedAt": 1769768616394,
+      "executionTime": 22111,
+      "timestamp": 1768202712
+    },
+    {
+      "id": "learn_disc_discussion_1769768616394_llce58_codex",
+      "status": "success",
+      "createdAt": 1769768616394,
+      "completedAt": 1769768616394,
+      "executionTime": 22111,
+      "timestamp": 1768637217
+    },
+    {
+      "id": "learn_disc_discussion_1769768616394_llce58_gemini",
+      "status": "success",
+      "createdAt": 1769768616394,
+      "completedAt": 1769768616394,
+      "executionTime": 22111,
+      "timestamp": 1768669900
+    },
+    {
+      "id": "learn_disc_discussion_1769761792527_i1tuik_claude-code",
+      "status": "success",
+      "createdAt": 1769761792527,
+      "completedAt": 1769761792527,
+      "executionTime": 75748,
+      "timestamp": 1768618713
+    },
+    {
+      "id": "learn_disc_discussion_1769761792527_i1tuik_gemini",
+      "status": "success",
+      "createdAt": 1769761792527,
+      "completedAt": 1769761792527,
+      "executionTime": 75748,
+      "timestamp": 1769344099
+    },
+    {
+      "id": "learn_disc_delegation_1769761406581_1selyc_gemini",
+      "status": "success",
+      "createdAt": 1769761406581,
+      "completedAt": 1769761406581,
+      "executionTime": 17829,
+      "timestamp": 1769744521
+    },
+    {
+      "id": "learn_disc_delegation_1769761406581_1selyc_claude-code",
+      "status": "success",
+      "createdAt": 1769761406581,
+      "completedAt": 1769761406581,
+      "executionTime": 17829,
+      "timestamp": 1768164748
+    },
+    {
+      "id": "learn_disc_parallel_1769761405081_1rraod_gemini",
+      "status": "success",
+      "createdAt": 1769761405081,
+      "completedAt": 1769761405081,
+      "executionTime": 13634,
+      "timestamp": 1769834492
+    },
+    {
+      "id": "learn_disc_parallel_1769761405081_1rraod_aider",
+      "status": "success",
+      "createdAt": 1769761405081,
+      "completedAt": 1769761405081,
+      "executionTime": 13634,
+      "timestamp": 1768339164
+    },
+    {
+      "id": "learn_disc_consensus_1769761401166_1teo95_aider",
+      "status": "success",
+      "createdAt": 1769761401166,
+      "completedAt": 1769761401166,
+      "executionTime": 27625,
+      "timestamp": 1767584244
+    },
+    {
+      "id": "learn_disc_consensus_1769761401166_1teo95_gemini",
+      "status": "success",
+      "createdAt": 1769761401166,
+      "completedAt": 1769761401166,
+      "executionTime": 27625,
+      "timestamp": 1768150264
+    },
+    {
+      "id": "learn_disc_discussion_1769761400110_egrbd1_aider",
+      "status": "success",
+      "createdAt": 1769761400110,
+      "completedAt": 1769761400110,
+      "executionTime": 81295,
+      "timestamp": 1769486324
+    },
+    {
+      "id": "learn_disc_discussion_1769761400110_egrbd1_gemini",
+      "status": "success",
+      "createdAt": 1769761400110,
+      "completedAt": 1769761400110,
+      "executionTime": 81295,
+      "timestamp": 1768078088
+    },
+    {
+      "id": "learn_disc_352f2e36-99e6-42c7-a19b-c39fc17b982b_opencode",
+      "status": "success",
+      "createdAt": 1769761350920,
+      "completedAt": 1769761350920,
+      "executionTime": 0,
+      "timestamp": 1768564308
+    },
+    {
+      "id": "learn_disc_352f2e36-99e6-42c7-a19b-c39fc17b982b_ollama",
+      "status": "success",
+      "createdAt": 1769761350920,
+      "completedAt": 1769761350920,
+      "executionTime": 0,
+      "timestamp": 1768078082
+    },
+    {
+      "id": "learn_disc_352f2e36-99e6-42c7-a19b-c39fc17b982b_cursor-agent",
+      "status": "success",
+      "createdAt": 1769761350920,
+      "completedAt": 1769761350920,
+      "executionTime": 0,
+      "timestamp": 1769206492
+    },
+    {
+      "id": "learn_disc_352f2e36-99e6-42c7-a19b-c39fc17b982b_gemini",
+      "status": "success",
+      "createdAt": 1769761350920,
+      "completedAt": 1769761350920,
+      "executionTime": 0,
+      "timestamp": 1768295058
+    },
+    {
+      "id": "learn_disc_352f2e36-99e6-42c7-a19b-c39fc17b982b_claude-code",
+      "status": "success",
+      "createdAt": 1769761350920,
+      "completedAt": 1769761350920,
+      "executionTime": 0,
+      "timestamp": 1767675878
+    },
+    {
+      "id": "learn_disc_352f2e36-99e6-42c7-a19b-c39fc17b982b_copilot",
+      "status": "success",
+      "createdAt": 1769761350920,
+      "completedAt": 1769761350920,
+      "executionTime": 0,
+      "timestamp": 1768707677
+    },
+    {
+      "id": "learn_disc_352f2e36-99e6-42c7-a19b-c39fc17b982b_gemini-api",
+      "status": "success",
+      "createdAt": 1769761350920,
+      "completedAt": 1769761350920,
+      "executionTime": 0,
+      "timestamp": 1768424865
+    },
+    {
+      "id": "learn_disc_352f2e36-99e6-42c7-a19b-c39fc17b982b_aider",
+      "status": "success",
+      "createdAt": 1769761350920,
+      "completedAt": 1769761350920,
+      "executionTime": 0,
+      "timestamp": 1768499195
+    },
+    {
+      "id": "learn_disc_352f2e36-99e6-42c7-a19b-c39fc17b982b_codex",
+      "status": "success",
+      "createdAt": 1769761350920,
+      "completedAt": 1769761350920,
+      "executionTime": 0,
+      "timestamp": 1769671796
+    },
+    {
+      "id": "learn_disc_cli_group_NCO-Dashboard_1769759933287_opencode",
+      "status": "success",
+      "createdAt": 1769759933287,
+      "completedAt": 1769759933287,
+      "executionTime": 31126,
+      "timestamp": 1769811726
+    },
+    {
+      "id": "learn_disc_cli_group_NCO-Dashboard_1769759933287_claude-code",
+      "status": "success",
+      "createdAt": 1769759933287,
+      "completedAt": 1769759933287,
+      "executionTime": 31126,
+      "timestamp": 1769457366
+    },
+    {
+      "id": "learn_disc_561b3941-480e-48be-a2ad-7ad2d1763e76_opencode",
+      "status": "success",
+      "createdAt": 1769758766173,
+      "completedAt": 1769758766173,
+      "executionTime": 0,
+      "timestamp": 1769522311
+    },
+    {
+      "id": "learn_disc_561b3941-480e-48be-a2ad-7ad2d1763e76_claude-code",
+      "status": "success",
+      "createdAt": 1769758766173,
+      "completedAt": 1769758766173,
+      "executionTime": 0,
+      "timestamp": 1768726299
+    },
+    {
+      "id": "learn_disc_561b3941-480e-48be-a2ad-7ad2d1763e76_ollama",
+      "status": "success",
+      "createdAt": 1769758766173,
+      "completedAt": 1769758766173,
+      "executionTime": 0,
+      "timestamp": 1768210193
+    },
+    {
+      "id": "learn_disc_561b3941-480e-48be-a2ad-7ad2d1763e76_cursor-agent",
+      "status": "success",
+      "createdAt": 1769758766173,
+      "completedAt": 1769758766173,
+      "executionTime": 0,
+      "timestamp": 1767925451
+    },
+    {
+      "id": "learn_disc_561b3941-480e-48be-a2ad-7ad2d1763e76_aider",
+      "status": "success",
+      "createdAt": 1769758766173,
+      "completedAt": 1769758766173,
+      "executionTime": 0,
+      "timestamp": 1767718847
+    },
+    {
+      "id": "learn_disc_561b3941-480e-48be-a2ad-7ad2d1763e76_gemini",
+      "status": "success",
+      "createdAt": 1769758766173,
+      "completedAt": 1769758766173,
+      "executionTime": 0,
+      "timestamp": 1768619204
+    },
+    {
+      "id": "learn_disc_561b3941-480e-48be-a2ad-7ad2d1763e76_copilot",
+      "status": "success",
+      "createdAt": 1769758766173,
+      "completedAt": 1769758766173,
+      "executionTime": 0,
+      "timestamp": 1767788228
+    },
+    {
+      "id": "learn_disc_561b3941-480e-48be-a2ad-7ad2d1763e76_codex",
+      "status": "success",
+      "createdAt": 1769758766173,
+      "completedAt": 1769758766173,
+      "executionTime": 0,
+      "timestamp": 1768200488
+    },
+    {
+      "id": "learn_disc_561b3941-480e-48be-a2ad-7ad2d1763e76_gemini-api",
+      "status": "success",
+      "createdAt": 1769758766173,
+      "completedAt": 1769758766173,
+      "executionTime": 0,
+      "timestamp": 1768887884
+    },
+    {
+      "id": "learn_disc_90e054c7-0c89-46cb-9e77-945d96ec2bc3_opencode",
+      "status": "success",
+      "createdAt": 1769758757462,
+      "completedAt": 1769758757462,
+      "executionTime": 0,
+      "timestamp": 1768656616
+    },
+    {
+      "id": "learn_disc_90e054c7-0c89-46cb-9e77-945d96ec2bc3_claude-code",
+      "status": "success",
+      "createdAt": 1769758757462,
+      "completedAt": 1769758757462,
+      "executionTime": 0,
+      "timestamp": 1768061536
+    },
+    {
+      "id": "learn_disc_90e054c7-0c89-46cb-9e77-945d96ec2bc3_cursor-agent",
+      "status": "success",
+      "createdAt": 1769758757462,
+      "completedAt": 1769758757462,
+      "executionTime": 0,
+      "timestamp": 1769671750
+    },
+    {
+      "id": "learn_disc_90e054c7-0c89-46cb-9e77-945d96ec2bc3_ollama",
+      "status": "success",
+      "createdAt": 1769758757462,
+      "completedAt": 1769758757462,
+      "executionTime": 0,
+      "timestamp": 1768693702
+    },
+    {
+      "id": "learn_disc_90e054c7-0c89-46cb-9e77-945d96ec2bc3_aider",
+      "status": "success",
+      "createdAt": 1769758757462,
+      "completedAt": 1769758757462,
+      "executionTime": 0,
+      "timestamp": 1769708697
+    },
+    {
+      "id": "learn_disc_90e054c7-0c89-46cb-9e77-945d96ec2bc3_gemini",
+      "status": "success",
+      "createdAt": 1769758757462,
+      "completedAt": 1769758757462,
+      "executionTime": 0,
+      "timestamp": 1767467535
+    },
+    {
+      "id": "learn_disc_90e054c7-0c89-46cb-9e77-945d96ec2bc3_copilot",
+      "status": "success",
+      "createdAt": 1769758757462,
+      "completedAt": 1769758757462,
+      "executionTime": 0,
+      "timestamp": 1769013378
+    },
+    {
+      "id": "learn_disc_90e054c7-0c89-46cb-9e77-945d96ec2bc3_codex",
+      "status": "success",
+      "createdAt": 1769758757462,
+      "completedAt": 1769758757462,
+      "executionTime": 0,
+      "timestamp": 1769038875
+    },
+    {
+      "id": "learn_disc_90e054c7-0c89-46cb-9e77-945d96ec2bc3_gemini-api",
+      "status": "success",
+      "createdAt": 1769758757462,
+      "completedAt": 1769758757462,
+      "executionTime": 0,
+      "timestamp": 1767429061
+    },
+    {
+      "id": "learn_disc_discussion_1769758119418_gvfzsn_ollama",
+      "status": "success",
+      "createdAt": 1769758119418,
+      "completedAt": 1769758119418,
+      "executionTime": 106192,
+      "timestamp": 1768683842
+    },
+    {
+      "id": "learn_disc_discussion_1769758119418_gvfzsn_aider",
+      "status": "success",
+      "createdAt": 1769758119418,
+      "completedAt": 1769758119418,
+      "executionTime": 106192,
+      "timestamp": 1769064654
+    },
+    {
+      "id": "learn_disc_discussion_1769758119418_gvfzsn_codex",
+      "status": "success",
+      "createdAt": 1769758119418,
+      "completedAt": 1769758119418,
+      "executionTime": 106192,
+      "timestamp": 1769633711
+    },
+    {
+      "id": "learn_disc_discussion_1769758119418_gvfzsn_claude-code",
+      "status": "success",
+      "createdAt": 1769758119418,
+      "completedAt": 1769758119418,
+      "executionTime": 106192,
+      "timestamp": 1768085074
+    },
+    {
+      "id": "learn_disc_discussion_1769758119418_gvfzsn_gemini",
+      "status": "success",
+      "createdAt": 1769758119418,
+      "completedAt": 1769758119418,
+      "executionTime": 106192,
+      "timestamp": 1768223412
+    },
+    {
+      "id": "learn_disc_cli_group_NCO-Dashboard_1769741626747_cursor-agent",
+      "status": "success",
+      "createdAt": 1769741626747,
+      "completedAt": 1769741626747,
+      "executionTime": 9961,
+      "timestamp": 1767793212
+    },
+    {
+      "id": "learn_disc_cli_group_NCO-Dashboard_1769741626747_aider",
+      "status": "success",
+      "createdAt": 1769741626747,
+      "completedAt": 1769741626747,
+      "executionTime": 9961,
+      "timestamp": 1769209051
+    },
+    {
+      "id": "learn_disc_cli_group_NCO-Dashboard_1769741626747_opencode",
+      "status": "success",
+      "createdAt": 1769741626747,
+      "completedAt": 1769741626747,
+      "executionTime": 9961,
+      "timestamp": 1767881807
+    },
+    {
+      "id": "learn_disc_cli_group_NCO-Dashboard_1769741626747_claude-code",
+      "status": "success",
+      "createdAt": 1769741626747,
+      "completedAt": 1769741626747,
+      "executionTime": 9961,
+      "timestamp": 1768161908
+    },
+    {
+      "id": "learn_disc_cli_group_NCO-Dashboard_1769740377104_cursor-agent",
+      "status": "success",
+      "createdAt": 1769740377104,
+      "completedAt": 1769740377104,
+      "executionTime": 29530,
+      "timestamp": 1769496814
+    },
+    {
+      "id": "learn_disc_cli_group_NCO-Dashboard_1769740377104_aider",
+      "status": "success",
+      "createdAt": 1769740377104,
+      "completedAt": 1769740377104,
+      "executionTime": 29530,
+      "timestamp": 1767821869
+    },
+    {
+      "id": "learn_disc_cli_group_NCO-Dashboard_1769740377104_opencode",
+      "status": "success",
+      "createdAt": 1769740377104,
+      "completedAt": 1769740377104,
+      "executionTime": 29530,
+      "timestamp": 1767661386
+    },
+    {
+      "id": "learn_disc_cli_group_NCO-Dashboard_1769740377104_gemini",
+      "status": "success",
+      "createdAt": 1769740377104,
+      "completedAt": 1769740377104,
+      "executionTime": 29530,
+      "timestamp": 1769727864
+    },
+    {
+      "id": "learn_disc_cli_group_NCO-Dashboard_1769740377104_claude-code",
+      "status": "success",
+      "createdAt": 1769740377104,
+      "completedAt": 1769740377104,
+      "executionTime": 29530,
+      "timestamp": 1767399207
+    },
+    {
+      "id": "learn_disc_discussion_1769701008528_okcvp9_aider",
+      "status": "success",
+      "createdAt": 1769701008528,
+      "completedAt": 1769701008528,
+      "executionTime": 182302,
+      "timestamp": 1769861860
+    },
+    {
+      "id": "learn_disc_discussion_1769701008528_okcvp9_opencode",
+      "status": "success",
+      "createdAt": 1769701008528,
+      "completedAt": 1769701008528,
+      "executionTime": 182302,
+      "timestamp": 1767676659
+    },
+    {
+      "id": "learn_disc_discussion_1769701008528_okcvp9_cursor-agent",
+      "status": "success",
+      "createdAt": 1769701008528,
+      "completedAt": 1769701008528,
+      "executionTime": 182302,
+      "timestamp": 1768044999
+    },
+    {
+      "id": "learn_disc_discussion_1769701008528_okcvp9_gemini-api",
+      "status": "success",
+      "createdAt": 1769701008528,
+      "completedAt": 1769701008528,
+      "executionTime": 182302,
+      "timestamp": 1768417415
+    },
+    {
+      "id": "learn_disc_discussion_1769701008528_okcvp9_gemini",
+      "status": "success",
+      "createdAt": 1769701008528,
+      "completedAt": 1769701008528,
+      "executionTime": 182302,
+      "timestamp": 1769072102
+    },
+    {
+      "id": "learn_disc_discussion_1769701008528_okcvp9_claude-code",
+      "status": "success",
+      "createdAt": 1769701008528,
+      "completedAt": 1769701008528,
+      "executionTime": 182302,
+      "timestamp": 1769072187
+    },
+    {
+      "id": "learn_disc_discussion_1769699111620_yeqeet_codex",
+      "status": "success",
+      "createdAt": 1769699111620,
+      "completedAt": 1769699111620,
+      "executionTime": 80251,
+      "timestamp": 1767972727
+    },
+    {
+      "id": "learn_disc_discussion_1769699111620_yeqeet_ollama",
+      "status": "success",
+      "createdAt": 1769699111620,
+      "completedAt": 1769699111620,
+      "executionTime": 80251,
+      "timestamp": 1768702335
+    },
+    {
+      "id": "learn_disc_discussion_1769699111620_yeqeet_copilot",
+      "status": "success",
+      "createdAt": 1769699111620,
+      "completedAt": 1769699111620,
+      "executionTime": 80251,
+      "timestamp": 1769467135
+    },
+    {
+      "id": "learn_disc_discussion_1769699111620_yeqeet_claude-code",
+      "status": "success",
+      "createdAt": 1769699111620,
+      "completedAt": 1769699111620,
+      "executionTime": 80251,
+      "timestamp": 1768846613
+    },
+    {
+      "id": "learn_disc_discussion_1769699111620_yeqeet_gemini",
+      "status": "success",
+      "createdAt": 1769699111620,
+      "completedAt": 1769699111620,
+      "executionTime": 80251,
+      "timestamp": 1767805548
+    },
+    {
+      "id": "learn_disc_discussion_1769699111620_yeqeet_gemini-api",
+      "status": "success",
+      "createdAt": 1769699111620,
+      "completedAt": 1769699111620,
+      "executionTime": 80251,
+      "timestamp": 1769056956
+    },
+    {
+      "id": "learn_disc_discussion_1769699111620_yeqeet_cursor-agent",
+      "status": "success",
+      "createdAt": 1769699111620,
+      "completedAt": 1769699111620,
+      "executionTime": 80251,
+      "timestamp": 1769202820
+    },
+    {
+      "id": "learn_disc_discussion_1769699111620_yeqeet_aider",
+      "status": "success",
+      "createdAt": 1769699111620,
+      "completedAt": 1769699111620,
+      "executionTime": 80251,
+      "timestamp": 1769591832
+    },
+    {
+      "id": "learn_disc_discussion_1769699111620_yeqeet_opencode",
+      "status": "success",
+      "createdAt": 1769699111620,
+      "completedAt": 1769699111620,
+      "executionTime": 80251,
+      "timestamp": 1767613949
+    },
+    {
+      "id": "learn_disc_discussion_1769697752423_o1t4bm_aider",
+      "status": "success",
+      "createdAt": 1769697752423,
+      "completedAt": 1769697752423,
+      "executionTime": 64352,
+      "timestamp": 1768289996
+    },
+    {
+      "id": "learn_disc_discussion_1769697752423_o1t4bm_claude-code",
+      "status": "success",
+      "createdAt": 1769697752423,
+      "completedAt": 1769697752423,
+      "executionTime": 64352,
+      "timestamp": 1769682462
+    },
+    {
+      "id": "learn_disc_discussion_1769697752423_o1t4bm_gemini",
+      "status": "success",
+      "createdAt": 1769697752423,
+      "completedAt": 1769697752423,
+      "executionTime": 64352,
+      "timestamp": 1768000120
+    },
+    {
+      "id": "learn_disc_discussion_1769697715616_94wxxt_cursor-agent",
+      "status": "success",
+      "createdAt": 1769697715616,
+      "completedAt": 1769697715616,
+      "executionTime": 88593,
+      "timestamp": 1767391072
+    },
+    {
+      "id": "learn_disc_discussion_1769697715616_94wxxt_claude-code",
+      "status": "success",
+      "createdAt": 1769697715616,
+      "completedAt": 1769697715616,
+      "executionTime": 88593,
+      "timestamp": 1769707492
+    },
+    {
+      "id": "learn_disc_discussion_1769697715616_94wxxt_gemini",
+      "status": "success",
+      "createdAt": 1769697715616,
+      "completedAt": 1769697715616,
+      "executionTime": 88593,
+      "timestamp": 1768924666
+    },
+    {
+      "id": "learn_disc_cli_group_NCO-Dashboard_1769692110850_ollama",
+      "status": "success",
+      "createdAt": 1769692110850,
+      "completedAt": 1769692110850,
+      "executionTime": 40126,
+      "timestamp": 1768274672
+    },
+    {
+      "id": "learn_disc_cli_group_NCO-Dashboard_1769692110850_gemini",
+      "status": "success",
+      "createdAt": 1769692110850,
+      "completedAt": 1769692110850,
+      "executionTime": 40126,
+      "timestamp": 1767860718
+    },
+    {
+      "id": "learn_disc_cli_group_NCO-Dashboard_1769691894328_gemini",
+      "status": "success",
+      "createdAt": 1769691894328,
+      "completedAt": 1769691894328,
+      "executionTime": 44044,
+      "timestamp": 1768309070
+    },
+    {
+      "id": "learn_disc_consensus_1769691838767_07g9p4_codex",
+      "status": "success",
+      "createdAt": 1769691838767,
+      "completedAt": 1769691838767,
+      "executionTime": 42217,
+      "timestamp": 1767755651
+    },
+    {
+      "id": "learn_disc_consensus_1769691838767_07g9p4_aider",
+      "status": "success",
+      "createdAt": 1769691838767,
+      "completedAt": 1769691838767,
+      "executionTime": 42217,
+      "timestamp": 1768016614
+    },
+    {
+      "id": "learn_disc_consensus_1769691838767_07g9p4_opencode",
+      "status": "success",
+      "createdAt": 1769691838767,
+      "completedAt": 1769691838767,
+      "executionTime": 42217,
+      "timestamp": 1769659371
+    },
+    {
+      "id": "learn_disc_consensus_1769691838767_07g9p4_gemini",
+      "status": "success",
+      "createdAt": 1769691838767,
+      "completedAt": 1769691838767,
+      "executionTime": 42217,
+      "timestamp": 1768468282
+    },
+    {
+      "id": "learn_disc_consensus_1769691838767_07g9p4_claude-code",
+      "status": "success",
+      "createdAt": 1769691838767,
+      "completedAt": 1769691838767,
+      "executionTime": 42217,
+      "timestamp": 1767788612
+    },
+    {
+      "id": "learn_disc_cli_group_NCO-Dashboard_1769691829564_gemini",
+      "status": "success",
+      "createdAt": 1769691829564,
+      "completedAt": 1769691829564,
+      "executionTime": 22897,
+      "timestamp": 1768873225
+    },
+    {
+      "id": "learn_disc_cli_group_NCO-Dashboard_1769691829564_gemini-api",
+      "status": "success",
+      "createdAt": 1769691829564,
+      "completedAt": 1769691829564,
+      "executionTime": 22897,
+      "timestamp": 1768712878
+    },
+    {
+      "id": "learn_disc_discussion_1769691822202_x4dmve_aider",
+      "status": "success",
+      "createdAt": 1769691822202,
+      "completedAt": 1769691822202,
+      "executionTime": 153269,
+      "timestamp": 1768383480
+    },
+    {
+      "id": "learn_disc_discussion_1769691822202_x4dmve_codex",
+      "status": "success",
+      "createdAt": 1769691822202,
+      "completedAt": 1769691822202,
+      "executionTime": 153269,
+      "timestamp": 1767375818
+    },
+    {
+      "id": "learn_disc_discussion_1769691822202_x4dmve_opencode",
+      "status": "success",
+      "createdAt": 1769691822202,
+      "completedAt": 1769691822202,
+      "executionTime": 153269,
+      "timestamp": 1767612066
+    },
+    {
+      "id": "learn_disc_discussion_1769691822202_x4dmve_gemini",
+      "status": "success",
+      "createdAt": 1769691822202,
+      "completedAt": 1769691822202,
+      "executionTime": 153269,
+      "timestamp": 1768561618
+    },
+    {
+      "id": "learn_disc_discussion_1769691822202_x4dmve_claude-code",
+      "status": "success",
+      "createdAt": 1769691822202,
+      "completedAt": 1769691822202,
+      "executionTime": 153269,
+      "timestamp": 1768988547
+    },
+    {
+      "id": "learn_disc_cli_group_NCO-Dashboard_1769691635433_claude-code",
+      "status": "success",
+      "createdAt": 1769691635433,
+      "completedAt": 1769691635433,
+      "executionTime": 73835,
+      "timestamp": 1769692076
+    },
+    {
+      "id": "learn_disc_cli_group_NCO-Dashboard_1769691635433_gemini",
+      "status": "success",
+      "createdAt": 1769691635433,
+      "completedAt": 1769691635433,
+      "executionTime": 73835,
+      "timestamp": 1769938761
+    },
+    {
+      "id": "learn_disc_disc-1769647869_gemini",
+      "status": "success",
+      "createdAt": 1769647869000,
+      "completedAt": 1769647869000,
+      "executionTime": 0,
+      "timestamp": 1769250832
+    },
+    {
+      "id": "learn_disc_disc-1769647869_claude-code",
+      "status": "success",
+      "createdAt": 1769647869000,
+      "completedAt": 1769647869000,
+      "executionTime": 0,
+      "timestamp": 1768877178
+    },
+    {
+      "id": "learn_disc_discussion_1769674562077_vfrblg_claude-code",
+      "status": "success",
+      "createdAt": 1769674562077,
+      "completedAt": 1769674562077,
+      "executionTime": 95129,
+      "timestamp": 1767829580
+    },
+    {
+      "id": "learn_disc_discussion_1769674562077_vfrblg_gemini",
+      "status": "success",
+      "createdAt": 1769674562077,
+      "completedAt": 1769674562077,
+      "executionTime": 95129,
+      "timestamp": 1767521826
+    },
+    {
+      "id": "learn_disc_consensus_1769662024087_x8x1xd_cursor-agent",
+      "status": "success",
+      "createdAt": 1769662024087,
+      "completedAt": 1769662024087,
+      "executionTime": 60028,
+      "timestamp": 1769871907
+    },
+    {
+      "id": "learn_disc_consensus_1769662024087_x8x1xd_claude-code",
+      "status": "success",
+      "createdAt": 1769662024087,
+      "completedAt": 1769662024087,
+      "executionTime": 60028,
+      "timestamp": 1769438184
+    },
+    {
+      "id": "learn_disc_consensus_1769662024087_x8x1xd_gemini",
+      "status": "success",
+      "createdAt": 1769662024087,
+      "completedAt": 1769662024087,
+      "executionTime": 60028,
+      "timestamp": 1767871311
+    },
+    {
+      "id": "learn_disc_discussion_1769653986767_3tp6y8_cursor-agent",
+      "status": "success",
+      "createdAt": 1769653986767,
+      "completedAt": 1769653986767,
+      "executionTime": 104715,
+      "timestamp": 1767622843
+    },
+    {
+      "id": "learn_disc_discussion_1769653986767_3tp6y8_claude-code",
+      "status": "success",
+      "createdAt": 1769653986767,
+      "completedAt": 1769653986767,
+      "executionTime": 104715,
+      "timestamp": 1768052578
+    },
+    {
+      "id": "learn_disc_discussion_1769653986767_3tp6y8_gemini",
+      "status": "success",
+      "createdAt": 1769653986767,
+      "completedAt": 1769653986767,
+      "executionTime": 104715,
+      "timestamp": 1768987984
+    },
+    {
+      "id": "learn_disc_discussion_1769653849002_8pjyxo_gemini",
+      "status": "success",
+      "createdAt": 1769653849002,
+      "completedAt": 1769653849002,
+      "executionTime": 23679,
+      "timestamp": 1769156192
+    },
+    {
+      "id": "learn_disc_consensus_1769653842928_s6p40h_aider",
+      "status": "success",
+      "createdAt": 1769653842928,
+      "completedAt": 1769653842928,
+      "executionTime": 25290,
+      "timestamp": 1769581216
+    },
+    {
+      "id": "learn_disc_consensus_1769653842928_s6p40h_gemini",
+      "status": "success",
+      "createdAt": 1769653842928,
+      "completedAt": 1769653842928,
+      "executionTime": 25290,
+      "timestamp": 1769303095
+    },
+    {
+      "id": "learn_disc_parallel_1769653838790_anlz8f_gemini",
+      "status": "success",
+      "createdAt": 1769653838791,
+      "completedAt": 1769653838791,
+      "executionTime": 22449,
+      "timestamp": 1769786916
+    },
+    {
+      "id": "learn_disc_parallel_1769653838790_anlz8f_aider",
+      "status": "success",
+      "createdAt": 1769653838791,
+      "completedAt": 1769653838791,
+      "executionTime": 22449,
+      "timestamp": 1768126773
+    },
+    {
+      "id": "learn_disc_parallel_1769653838782_ff26nq_aider",
+      "status": "success",
+      "createdAt": 1769653838782,
+      "completedAt": 1769653838782,
+      "executionTime": 13497,
+      "timestamp": 1769630915
+    },
+    {
+      "id": "learn_disc_parallel_1769653838782_ff26nq_gemini",
+      "status": "success",
+      "createdAt": 1769653838782,
+      "completedAt": 1769653838782,
+      "executionTime": 13497,
+      "timestamp": 1768810921
+    },
+    {
+      "id": "learn_disc_discussion_1769653806674_b7529a_gemini",
+      "status": "success",
+      "createdAt": 1769653806674,
+      "completedAt": 1769653806674,
+      "executionTime": 48224,
+      "timestamp": 1769608184
+    },
+    {
+      "id": "learn_disc_discussion_1769653802178_mspau8_aider",
+      "status": "success",
+      "createdAt": 1769653802178,
+      "completedAt": 1769653802178,
+      "executionTime": 29347,
+      "timestamp": 1768430096
+    },
+    {
+      "id": "learn_disc_discussion_1769653802178_mspau8_gemini",
+      "status": "success",
+      "createdAt": 1769653802178,
+      "completedAt": 1769653802178,
+      "executionTime": 29347,
+      "timestamp": 1769657196
+    },
+    {
+      "id": "learn_disc_discussion_1769653798905_1s928g_aider",
+      "status": "success",
+      "createdAt": 1769653798905,
+      "completedAt": 1769653798905,
+      "executionTime": 33955,
+      "timestamp": 1768325140
+    },
+    {
+      "id": "learn_disc_discussion_1769653798905_1s928g_gemini",
+      "status": "success",
+      "createdAt": 1769653798905,
+      "completedAt": 1769653798905,
+      "executionTime": 33955,
+      "timestamp": 1768134077
+    },
+    {
+      "id": "learn_disc_discussion_1769609491324_0lksht_claude-code",
+      "status": "success",
+      "createdAt": 1769609491324,
+      "completedAt": 1769609491324,
+      "executionTime": 68222,
+      "timestamp": 1769778418
+    },
+    {
+      "id": "learn_disc_discussion_1769609491324_0lksht_gemini",
+      "status": "success",
+      "createdAt": 1769609491324,
+      "completedAt": 1769609491324,
+      "executionTime": 68222,
+      "timestamp": 1769395865
+    },
+    {
+      "id": "learn_disc_parallel_1769604744916_luomx1_cursor-agent",
+      "status": "success",
+      "createdAt": 1769604744917,
+      "completedAt": 1769604744917,
+      "executionTime": 32980,
+      "timestamp": 1769176327
+    },
+    {
+      "id": "learn_disc_parallel_1769604744916_luomx1_gemini-api",
+      "status": "success",
+      "createdAt": 1769604744917,
+      "completedAt": 1769604744917,
+      "executionTime": 32980,
+      "timestamp": 1769271527
+    },
+    {
+      "id": "learn_disc_parallel_1769604681516_vdhtoe_ollama",
+      "status": "success",
+      "createdAt": 1769604681516,
+      "completedAt": 1769604681516,
+      "executionTime": 6587,
+      "timestamp": 1768107969
+    },
+    {
+      "id": "learn_disc_parallel_1769604681516_vdhtoe_gemini",
+      "status": "success",
+      "createdAt": 1769604681516,
+      "completedAt": 1769604681516,
+      "executionTime": 6587,
+      "timestamp": 1768644266
+    },
+    {
+      "id": "learn_disc_parallel_1769604681516_vdhtoe_aider",
+      "status": "success",
+      "createdAt": 1769604681516,
+      "completedAt": 1769604681516,
+      "executionTime": 6587,
+      "timestamp": 1769876105
+    },
+    {
+      "id": "learn_disc_parallel_1769604681516_vdhtoe_opencode",
+      "status": "success",
+      "createdAt": 1769604681516,
+      "completedAt": 1769604681516,
+      "executionTime": 6587,
+      "timestamp": 1769161405
+    },
+    {
+      "id": "learn_disc_parallel_1769604681516_vdhtoe_codex",
+      "status": "success",
+      "createdAt": 1769604681516,
+      "completedAt": 1769604681516,
+      "executionTime": 6587,
+      "timestamp": 1769855120
+    },
+    {
+      "id": "learn_disc_cli_group_NCO-Dashboard_1769595522241_claude-code",
+      "status": "success",
+      "createdAt": 1769595522241,
+      "completedAt": 1769595522241,
+      "executionTime": 70389,
+      "timestamp": 1769239146
+    },
+    {
+      "id": "learn_disc_parallel_1769595515315_2fq7gn_gemini",
+      "status": "success",
+      "createdAt": 1769595515315,
+      "completedAt": 1769595515315,
+      "executionTime": 23716,
+      "timestamp": 1768247896
+    },
+    {
+      "id": "learn_disc_parallel_1769595515315_2fq7gn_codex",
+      "status": "success",
+      "createdAt": 1769595515315,
+      "completedAt": 1769595515315,
+      "executionTime": 23716,
+      "timestamp": 1767445755
+    },
+    {
+      "id": "learn_disc_parallel_1769595515315_2fq7gn_aider",
+      "status": "success",
+      "createdAt": 1769595515315,
+      "completedAt": 1769595515315,
+      "executionTime": 23716,
+      "timestamp": 1768933372
+    },
+    {
+      "id": "learn_disc_42e7fec6-7b93-4504-b831-be7f83832fcb_claude-code",
+      "status": "success",
+      "createdAt": 1769595293302,
+      "completedAt": 1769595293302,
+      "executionTime": 0,
+      "timestamp": 1767806309
+    },
+    {
+      "id": "learn_disc_42e7fec6-7b93-4504-b831-be7f83832fcb_cursor-agent",
+      "status": "success",
+      "createdAt": 1769595293302,
+      "completedAt": 1769595293302,
+      "executionTime": 0,
+      "timestamp": 1768374052
+    },
+    {
+      "id": "learn_disc_42e7fec6-7b93-4504-b831-be7f83832fcb_copilot",
+      "status": "success",
+      "createdAt": 1769595293302,
+      "completedAt": 1769595293302,
+      "executionTime": 0,
+      "timestamp": 1768530450
+    },
+    {
+      "id": "learn_disc_42e7fec6-7b93-4504-b831-be7f83832fcb_aider",
+      "status": "success",
+      "createdAt": 1769595293302,
+      "completedAt": 1769595293302,
+      "executionTime": 0,
+      "timestamp": 1768546943
+    },
+    {
+      "id": "learn_disc_42e7fec6-7b93-4504-b831-be7f83832fcb_opencode",
+      "status": "success",
+      "createdAt": 1769595293302,
+      "completedAt": 1769595293302,
+      "executionTime": 0,
+      "timestamp": 1769892087
+    },
+    {
+      "id": "learn_disc_42e7fec6-7b93-4504-b831-be7f83832fcb_gemini",
+      "status": "success",
+      "createdAt": 1769595293302,
+      "completedAt": 1769595293302,
+      "executionTime": 0,
+      "timestamp": 1767522487
+    },
+    {
+      "id": "learn_disc_42e7fec6-7b93-4504-b831-be7f83832fcb_codex",
+      "status": "success",
+      "createdAt": 1769595293302,
+      "completedAt": 1769595293302,
+      "executionTime": 0,
+      "timestamp": 1768508396
+    },
+    {
+      "id": "learn_disc_42e7fec6-7b93-4504-b831-be7f83832fcb_ollama",
+      "status": "success",
+      "createdAt": 1769595293302,
+      "completedAt": 1769595293302,
+      "executionTime": 0,
+      "timestamp": 1769839007
+    },
+    {
+      "id": "learn_disc_42e7fec6-7b93-4504-b831-be7f83832fcb_gemini-api",
+      "status": "success",
+      "createdAt": 1769595293302,
+      "completedAt": 1769595293302,
+      "executionTime": 0,
+      "timestamp": 1767512903
+    },
+    {
+      "id": "learn_disc_cli_group_NCO-Dashboard_1769594015184_gemini",
+      "status": "success",
+      "createdAt": 1769594015184,
+      "completedAt": 1769594015184,
+      "executionTime": 106254,
+      "timestamp": 1767873347
+    },
+    {
+      "id": "learn_disc_5e01c385-522d-4fcf-83cd-d48ddf016d3b_opencode",
+      "status": "success",
+      "createdAt": 1769592934095,
+      "completedAt": 1769592934095,
+      "executionTime": 0,
+      "timestamp": 1767744481
+    },
+    {
+      "id": "learn_disc_5e01c385-522d-4fcf-83cd-d48ddf016d3b_cursor-agent",
+      "status": "success",
+      "createdAt": 1769592934095,
+      "completedAt": 1769592934095,
+      "executionTime": 0,
+      "timestamp": 1769162478
+    },
+    {
+      "id": "learn_disc_5e01c385-522d-4fcf-83cd-d48ddf016d3b_claude-code",
+      "status": "success",
+      "createdAt": 1769592934095,
+      "completedAt": 1769592934095,
+      "executionTime": 0,
+      "timestamp": 1767702175
+    },
+    {
+      "id": "learn_disc_5e01c385-522d-4fcf-83cd-d48ddf016d3b_gemini",
+      "status": "success",
+      "createdAt": 1769592934095,
+      "completedAt": 1769592934095,
+      "executionTime": 0,
+      "timestamp": 1769304209
+    },
+    {
+      "id": "learn_disc_5e01c385-522d-4fcf-83cd-d48ddf016d3b_ollama",
+      "status": "success",
+      "createdAt": 1769592934095,
+      "completedAt": 1769592934095,
+      "executionTime": 0,
+      "timestamp": 1768421005
+    },
+    {
+      "id": "learn_disc_5e01c385-522d-4fcf-83cd-d48ddf016d3b_gemini-api",
+      "status": "success",
+      "createdAt": 1769592934095,
+      "completedAt": 1769592934095,
+      "executionTime": 0,
+      "timestamp": 1768872063
+    },
+    {
+      "id": "learn_disc_5e01c385-522d-4fcf-83cd-d48ddf016d3b_copilot",
+      "status": "success",
+      "createdAt": 1769592934095,
+      "completedAt": 1769592934095,
+      "executionTime": 0,
+      "timestamp": 1769065122
+    },
+    {
+      "id": "learn_disc_5e01c385-522d-4fcf-83cd-d48ddf016d3b_aider",
+      "status": "success",
+      "createdAt": 1769592934095,
+      "completedAt": 1769592934095,
+      "executionTime": 0,
+      "timestamp": 1768925839
+    },
+    {
+      "id": "learn_disc_5e01c385-522d-4fcf-83cd-d48ddf016d3b_codex",
+      "status": "success",
+      "createdAt": 1769592934095,
+      "completedAt": 1769592934095,
+      "executionTime": 0,
+      "timestamp": 1768249394
+    },
+    {
+      "id": "learn_disc_cli_group_NCO-Dashboard_1769584928938_aider",
+      "status": "success",
+      "createdAt": 1769584928938,
+      "completedAt": 1769584928938,
+      "executionTime": 44953,
+      "timestamp": 1767718983
+    },
+    {
+      "id": "learn_disc_discussion_1769584920183_nz8jr1_aider",
+      "status": "success",
+      "createdAt": 1769584920183,
+      "completedAt": 1769584920183,
+      "executionTime": 71836,
+      "timestamp": 1767507620
+    },
+    {
+      "id": "learn_disc_discussion_1769584920183_nz8jr1_claude-code",
+      "status": "success",
+      "createdAt": 1769584920183,
+      "completedAt": 1769584920183,
+      "executionTime": 71836,
+      "timestamp": 1769357295
+    },
+    {
+      "id": "learn_disc_discussion_1769584920183_nz8jr1_gemini",
+      "status": "success",
+      "createdAt": 1769584920183,
+      "completedAt": 1769584920183,
+      "executionTime": 71836,
+      "timestamp": 1768787857
+    },
+    {
+      "id": "learn_disc_discussion_1769577858847_3poomd_cursor-agent",
+      "status": "success",
+      "createdAt": 1769577858847,
+      "completedAt": 1769577858847,
+      "executionTime": 80918,
+      "timestamp": 1768893341
+    },
+    {
+      "id": "learn_disc_discussion_1769577858847_3poomd_claude-code",
+      "status": "success",
+      "createdAt": 1769577858847,
+      "completedAt": 1769577858847,
+      "executionTime": 80918,
+      "timestamp": 1767370982
+    },
+    {
+      "id": "learn_disc_discussion_1769577858847_3poomd_gemini",
+      "status": "success",
+      "createdAt": 1769577858847,
+      "completedAt": 1769577858847,
+      "executionTime": 80918,
+      "timestamp": 1767473309
+    },
+    {
+      "id": "learn_disc_discussion_1769533883838_wu2e1z_aider",
+      "status": "success",
+      "createdAt": 1769533883838,
+      "completedAt": 1769533883838,
+      "executionTime": 63640,
+      "timestamp": 1768424064
+    },
+    {
+      "id": "learn_disc_discussion_1769533883838_wu2e1z_claude-code",
+      "status": "success",
+      "createdAt": 1769533883838,
+      "completedAt": 1769533883838,
+      "executionTime": 63640,
+      "timestamp": 1768174517
+    },
+    {
+      "id": "learn_disc_discussion_1769533883838_wu2e1z_gemini",
+      "status": "success",
+      "createdAt": 1769533883838,
+      "completedAt": 1769533883838,
+      "executionTime": 63640,
+      "timestamp": 1769589589
+    },
+    {
+      "id": "learn_disc_b7383124-b69b-430a-992c-9a7bffdec03b_aider",
+      "status": "success",
+      "createdAt": 1769531601713,
+      "completedAt": 1769531601713,
+      "executionTime": 0,
+      "timestamp": 1769777154
+    },
+    {
+      "id": "learn_disc_b7383124-b69b-430a-992c-9a7bffdec03b_codex",
+      "status": "success",
+      "createdAt": 1769531601713,
+      "completedAt": 1769531601713,
+      "executionTime": 0,
+      "timestamp": 1768026438
+    },
+    {
+      "id": "learn_disc_b7383124-b69b-430a-992c-9a7bffdec03b_opencode",
+      "status": "success",
+      "createdAt": 1769531601713,
+      "completedAt": 1769531601713,
+      "executionTime": 0,
+      "timestamp": 1768783256
+    },
+    {
+      "id": "learn_disc_b7383124-b69b-430a-992c-9a7bffdec03b_cursor-agent",
+      "status": "success",
+      "createdAt": 1769531601713,
+      "completedAt": 1769531601713,
+      "executionTime": 0,
+      "timestamp": 1769316128
+    },
+    {
+      "id": "learn_disc_b7383124-b69b-430a-992c-9a7bffdec03b_copilot",
+      "status": "success",
+      "createdAt": 1769531601713,
+      "completedAt": 1769531601713,
+      "executionTime": 0,
+      "timestamp": 1768071240
+    },
+    {
+      "id": "learn_disc_b7383124-b69b-430a-992c-9a7bffdec03b_claude-code",
+      "status": "success",
+      "createdAt": 1769531601713,
+      "completedAt": 1769531601713,
+      "executionTime": 0,
+      "timestamp": 1769070230
+    },
+    {
+      "id": "learn_disc_b7383124-b69b-430a-992c-9a7bffdec03b_ollama",
+      "status": "success",
+      "createdAt": 1769531601713,
+      "completedAt": 1769531601713,
+      "executionTime": 0,
+      "timestamp": 1768758846
+    },
+    {
+      "id": "learn_disc_b7383124-b69b-430a-992c-9a7bffdec03b_gemini-api",
+      "status": "success",
+      "createdAt": 1769531601713,
+      "completedAt": 1769531601713,
+      "executionTime": 0,
+      "timestamp": 1768955048
+    },
+    {
+      "id": "learn_disc_b7383124-b69b-430a-992c-9a7bffdec03b_gemini",
+      "status": "success",
+      "createdAt": 1769531601713,
+      "completedAt": 1769531601713,
+      "executionTime": 0,
+      "timestamp": 1768403936
+    },
+    {
+      "id": "learn_disc_2267d36a-1d79-4753-b2a9-4067304779cd_codex",
+      "status": "success",
+      "createdAt": 1769531541710,
+      "completedAt": 1769531541710,
+      "executionTime": 0,
+      "timestamp": 1768607119
+    },
+    {
+      "id": "learn_disc_2267d36a-1d79-4753-b2a9-4067304779cd_gemini-api",
+      "status": "success",
+      "createdAt": 1769531541710,
+      "completedAt": 1769531541710,
+      "executionTime": 0,
+      "timestamp": 1767818117
+    },
+    {
+      "id": "learn_disc_2267d36a-1d79-4753-b2a9-4067304779cd_opencode",
+      "status": "success",
+      "createdAt": 1769531541710,
+      "completedAt": 1769531541710,
+      "executionTime": 0,
+      "timestamp": 1768949293
+    },
+    {
+      "id": "learn_disc_2267d36a-1d79-4753-b2a9-4067304779cd_aider",
+      "status": "success",
+      "createdAt": 1769531541710,
+      "completedAt": 1769531541710,
+      "executionTime": 0,
+      "timestamp": 1768911090
+    },
+    {
+      "id": "learn_disc_2267d36a-1d79-4753-b2a9-4067304779cd_cursor-agent",
+      "status": "success",
+      "createdAt": 1769531541710,
+      "completedAt": 1769531541710,
+      "executionTime": 0,
+      "timestamp": 1769137099
+    },
+    {
+      "id": "learn_disc_2267d36a-1d79-4753-b2a9-4067304779cd_copilot",
+      "status": "success",
+      "createdAt": 1769531541710,
+      "completedAt": 1769531541710,
+      "executionTime": 0,
+      "timestamp": 1768346454
+    },
+    {
+      "id": "learn_disc_2267d36a-1d79-4753-b2a9-4067304779cd_claude-code",
+      "status": "success",
+      "createdAt": 1769531541710,
+      "completedAt": 1769531541710,
+      "executionTime": 0,
+      "timestamp": 1767555249
+    },
+    {
+      "id": "learn_disc_2267d36a-1d79-4753-b2a9-4067304779cd_ollama",
+      "status": "success",
+      "createdAt": 1769531541710,
+      "completedAt": 1769531541710,
+      "executionTime": 0,
+      "timestamp": 1769753620
+    },
+    {
+      "id": "learn_disc_2267d36a-1d79-4753-b2a9-4067304779cd_gemini",
+      "status": "success",
+      "createdAt": 1769531541710,
+      "completedAt": 1769531541710,
+      "executionTime": 0,
+      "timestamp": 1768014518
+    },
+    {
+      "id": "learn_disc_8cdb483a-53a3-4fd3-950b-1cd7c8731ce0_codex",
+      "status": "success",
+      "createdAt": 1769531541708,
+      "completedAt": 1769531541708,
+      "executionTime": 0,
+      "timestamp": 1767816157
+    },
+    {
+      "id": "learn_disc_8cdb483a-53a3-4fd3-950b-1cd7c8731ce0_gemini-api",
+      "status": "success",
+      "createdAt": 1769531541708,
+      "completedAt": 1769531541708,
+      "executionTime": 0,
+      "timestamp": 1769282846
+    },
+    {
+      "id": "learn_disc_8cdb483a-53a3-4fd3-950b-1cd7c8731ce0_opencode",
+      "status": "success",
+      "createdAt": 1769531541708,
+      "completedAt": 1769531541708,
+      "executionTime": 0,
+      "timestamp": 1768364699
+    },
+    {
+      "id": "learn_disc_8cdb483a-53a3-4fd3-950b-1cd7c8731ce0_aider",
+      "status": "success",
+      "createdAt": 1769531541708,
+      "completedAt": 1769531541708,
+      "executionTime": 0,
+      "timestamp": 1769233499
+    },
+    {
+      "id": "learn_disc_8cdb483a-53a3-4fd3-950b-1cd7c8731ce0_cursor-agent",
+      "status": "success",
+      "createdAt": 1769531541708,
+      "completedAt": 1769531541708,
+      "executionTime": 0,
+      "timestamp": 1769200280
+    },
+    {
+      "id": "learn_disc_8cdb483a-53a3-4fd3-950b-1cd7c8731ce0_copilot",
+      "status": "success",
+      "createdAt": 1769531541708,
+      "completedAt": 1769531541708,
+      "executionTime": 0,
+      "timestamp": 1767521406
+    },
+    {
+      "id": "learn_disc_8cdb483a-53a3-4fd3-950b-1cd7c8731ce0_claude-code",
+      "status": "success",
+      "createdAt": 1769531541708,
+      "completedAt": 1769531541708,
+      "executionTime": 0,
+      "timestamp": 1768871860
+    },
+    {
+      "id": "learn_disc_8cdb483a-53a3-4fd3-950b-1cd7c8731ce0_ollama",
+      "status": "success",
+      "createdAt": 1769531541708,
+      "completedAt": 1769531541708,
+      "executionTime": 0,
+      "timestamp": 1769753727
+    },
+    {
+      "id": "learn_disc_8cdb483a-53a3-4fd3-950b-1cd7c8731ce0_gemini",
+      "status": "success",
+      "createdAt": 1769531541708,
+      "completedAt": 1769531541708,
+      "executionTime": 0,
+      "timestamp": 1767859755
+    },
+    {
+      "id": "learn_disc_50e92a0a-a8a2-4a5c-b5bb-e4e5b628149a_gemini-api",
+      "status": "success",
+      "createdAt": 1769531541699,
+      "completedAt": 1769531541699,
+      "executionTime": 0,
+      "timestamp": 1767737082
+    },
+    {
+      "id": "learn_disc_50e92a0a-a8a2-4a5c-b5bb-e4e5b628149a_codex",
+      "status": "success",
+      "createdAt": 1769531541699,
+      "completedAt": 1769531541699,
+      "executionTime": 0,
+      "timestamp": 1769768496
+    },
+    {
+      "id": "learn_disc_50e92a0a-a8a2-4a5c-b5bb-e4e5b628149a_opencode",
+      "status": "success",
+      "createdAt": 1769531541699,
+      "completedAt": 1769531541699,
+      "executionTime": 0,
+      "timestamp": 1767748929
+    },
+    {
+      "id": "learn_disc_50e92a0a-a8a2-4a5c-b5bb-e4e5b628149a_aider",
+      "status": "success",
+      "createdAt": 1769531541699,
+      "completedAt": 1769531541699,
+      "executionTime": 0,
+      "timestamp": 1769648527
+    },
+    {
+      "id": "learn_disc_50e92a0a-a8a2-4a5c-b5bb-e4e5b628149a_cursor-agent",
+      "status": "success",
+      "createdAt": 1769531541699,
+      "completedAt": 1769531541699,
+      "executionTime": 0,
+      "timestamp": 1769219377
+    },
+    {
+      "id": "learn_disc_50e92a0a-a8a2-4a5c-b5bb-e4e5b628149a_copilot",
+      "status": "success",
+      "createdAt": 1769531541699,
+      "completedAt": 1769531541699,
+      "executionTime": 0,
+      "timestamp": 1769084018
+    },
+    {
+      "id": "learn_disc_50e92a0a-a8a2-4a5c-b5bb-e4e5b628149a_claude-code",
+      "status": "success",
+      "createdAt": 1769531541699,
+      "completedAt": 1769531541699,
+      "executionTime": 0,
+      "timestamp": 1767694011
+    },
+    {
+      "id": "learn_disc_50e92a0a-a8a2-4a5c-b5bb-e4e5b628149a_ollama",
+      "status": "success",
+      "createdAt": 1769531541699,
+      "completedAt": 1769531541699,
+      "executionTime": 0,
+      "timestamp": 1767500205
+    },
+    {
+      "id": "learn_disc_50e92a0a-a8a2-4a5c-b5bb-e4e5b628149a_gemini",
+      "status": "success",
+      "createdAt": 1769531541699,
+      "completedAt": 1769531541699,
+      "executionTime": 0,
+      "timestamp": 1769463367
+    },
+    {
+      "id": "learn_disc_4ed1973a-7ea9-412f-83c6-c0a590cb69ce_gemini-api",
+      "status": "success",
+      "createdAt": 1769531541697,
+      "completedAt": 1769531541697,
+      "executionTime": 0,
+      "timestamp": 1767368623
+    },
+    {
+      "id": "learn_disc_4ed1973a-7ea9-412f-83c6-c0a590cb69ce_codex",
+      "status": "success",
+      "createdAt": 1769531541697,
+      "completedAt": 1769531541697,
+      "executionTime": 0,
+      "timestamp": 1768151403
+    },
+    {
+      "id": "learn_disc_4ed1973a-7ea9-412f-83c6-c0a590cb69ce_opencode",
+      "status": "success",
+      "createdAt": 1769531541697,
+      "completedAt": 1769531541697,
+      "executionTime": 0,
+      "timestamp": 1768683997
+    },
+    {
+      "id": "learn_disc_4ed1973a-7ea9-412f-83c6-c0a590cb69ce_aider",
+      "status": "success",
+      "createdAt": 1769531541697,
+      "completedAt": 1769531541697,
+      "executionTime": 0,
+      "timestamp": 1767736429
+    },
+    {
+      "id": "learn_disc_4ed1973a-7ea9-412f-83c6-c0a590cb69ce_cursor-agent",
+      "status": "success",
+      "createdAt": 1769531541697,
+      "completedAt": 1769531541697,
+      "executionTime": 0,
+      "timestamp": 1768843315
+    },
+    {
+      "id": "learn_disc_4ed1973a-7ea9-412f-83c6-c0a590cb69ce_copilot",
+      "status": "success",
+      "createdAt": 1769531541697,
+      "completedAt": 1769531541697,
+      "executionTime": 0,
+      "timestamp": 1767848514
+    },
+    {
+      "id": "learn_disc_4ed1973a-7ea9-412f-83c6-c0a590cb69ce_claude-code",
+      "status": "success",
+      "createdAt": 1769531541697,
+      "completedAt": 1769531541697,
+      "executionTime": 0,
+      "timestamp": 1768674593
+    },
+    {
+      "id": "learn_disc_4ed1973a-7ea9-412f-83c6-c0a590cb69ce_ollama",
+      "status": "success",
+      "createdAt": 1769531541697,
+      "completedAt": 1769531541697,
+      "executionTime": 0,
+      "timestamp": 1768401831
+    },
+    {
+      "id": "learn_disc_4ed1973a-7ea9-412f-83c6-c0a590cb69ce_gemini",
+      "status": "success",
+      "createdAt": 1769531541697,
+      "completedAt": 1769531541697,
+      "executionTime": 0,
+      "timestamp": 1769336388
+    },
+    {
+      "id": "learn_disc_903f601f-4e4e-4187-ae1d-2c54c84aa19a_gemini-api",
+      "status": "success",
+      "createdAt": 1769531541695,
+      "completedAt": 1769531541695,
+      "executionTime": 0,
+      "timestamp": 1768804623
+    },
+    {
+      "id": "learn_disc_903f601f-4e4e-4187-ae1d-2c54c84aa19a_codex",
+      "status": "success",
+      "createdAt": 1769531541695,
+      "completedAt": 1769531541695,
+      "executionTime": 0,
+      "timestamp": 1768426147
+    },
+    {
+      "id": "learn_disc_903f601f-4e4e-4187-ae1d-2c54c84aa19a_opencode",
+      "status": "success",
+      "createdAt": 1769531541695,
+      "completedAt": 1769531541695,
+      "executionTime": 0,
+      "timestamp": 1768429109
+    },
+    {
+      "id": "learn_disc_903f601f-4e4e-4187-ae1d-2c54c84aa19a_aider",
+      "status": "success",
+      "createdAt": 1769531541695,
+      "completedAt": 1769531541695,
+      "executionTime": 0,
+      "timestamp": 1769839659
+    },
+    {
+      "id": "learn_disc_903f601f-4e4e-4187-ae1d-2c54c84aa19a_cursor-agent",
+      "status": "success",
+      "createdAt": 1769531541695,
+      "completedAt": 1769531541695,
+      "executionTime": 0,
+      "timestamp": 1769564809
+    },
+    {
+      "id": "learn_disc_903f601f-4e4e-4187-ae1d-2c54c84aa19a_copilot",
+      "status": "success",
+      "createdAt": 1769531541695,
+      "completedAt": 1769531541695,
+      "executionTime": 0,
+      "timestamp": 1768148475
+    },
+    {
+      "id": "learn_disc_903f601f-4e4e-4187-ae1d-2c54c84aa19a_claude-code",
+      "status": "success",
+      "createdAt": 1769531541695,
+      "completedAt": 1769531541695,
+      "executionTime": 0,
+      "timestamp": 1768420503
+    },
+    {
+      "id": "learn_disc_903f601f-4e4e-4187-ae1d-2c54c84aa19a_ollama",
+      "status": "success",
+      "createdAt": 1769531541695,
+      "completedAt": 1769531541695,
+      "executionTime": 0,
+      "timestamp": 1767701877
+    },
+    {
+      "id": "learn_disc_903f601f-4e4e-4187-ae1d-2c54c84aa19a_gemini",
+      "status": "success",
+      "createdAt": 1769531541695,
+      "completedAt": 1769531541695,
+      "executionTime": 0,
+      "timestamp": 1767464075
+    },
+    {
+      "id": "learn_disc_discussion_1769531498532_63ddjb_gemini",
+      "status": "success",
+      "createdAt": 1769531498532,
+      "completedAt": 1769531498532,
+      "executionTime": 60958,
+      "timestamp": 1767542307
+    },
+    {
+      "id": "learn_disc_c817a020-0c53-43d1-857a-24bd737033d1_codex",
+      "status": "success",
+      "createdAt": 1769531415090,
+      "completedAt": 1769531415090,
+      "executionTime": 0,
+      "timestamp": 1769446546
+    },
+    {
+      "id": "learn_disc_c817a020-0c53-43d1-857a-24bd737033d1_gemini-api",
+      "status": "success",
+      "createdAt": 1769531415090,
+      "completedAt": 1769531415090,
+      "executionTime": 0,
+      "timestamp": 1768973910
+    },
+    {
+      "id": "learn_disc_c817a020-0c53-43d1-857a-24bd737033d1_opencode",
+      "status": "success",
+      "createdAt": 1769531415090,
+      "completedAt": 1769531415090,
+      "executionTime": 0,
+      "timestamp": 1768264050
+    },
+    {
+      "id": "learn_disc_c817a020-0c53-43d1-857a-24bd737033d1_aider",
+      "status": "success",
+      "createdAt": 1769531415090,
+      "completedAt": 1769531415090,
+      "executionTime": 0,
+      "timestamp": 1768908054
+    },
+    {
+      "id": "learn_disc_c817a020-0c53-43d1-857a-24bd737033d1_cursor-agent",
+      "status": "success",
+      "createdAt": 1769531415090,
+      "completedAt": 1769531415090,
+      "executionTime": 0,
+      "timestamp": 1769722349
+    },
+    {
+      "id": "learn_disc_c817a020-0c53-43d1-857a-24bd737033d1_copilot",
+      "status": "success",
+      "createdAt": 1769531415090,
+      "completedAt": 1769531415090,
+      "executionTime": 0,
+      "timestamp": 1767427050
+    },
+    {
+      "id": "learn_disc_c817a020-0c53-43d1-857a-24bd737033d1_claude-code",
+      "status": "success",
+      "createdAt": 1769531415090,
+      "completedAt": 1769531415090,
+      "executionTime": 0,
+      "timestamp": 1767418200
+    },
+    {
+      "id": "learn_disc_c817a020-0c53-43d1-857a-24bd737033d1_ollama",
+      "status": "success",
+      "createdAt": 1769531415090,
+      "completedAt": 1769531415090,
+      "executionTime": 0,
+      "timestamp": 1767842585
+    },
+    {
+      "id": "learn_disc_c817a020-0c53-43d1-857a-24bd737033d1_gemini",
+      "status": "success",
+      "createdAt": 1769531415090,
+      "completedAt": 1769531415090,
+      "executionTime": 0,
+      "timestamp": 1767962017
+    },
+    {
+      "id": "learn_disc_15592048-76cb-4061-b33c-17e470a43630_opencode",
+      "status": "success",
+      "createdAt": 1769531280704,
+      "completedAt": 1769531280704,
+      "executionTime": 0,
+      "timestamp": 1769949818
+    },
+    {
+      "id": "learn_disc_15592048-76cb-4061-b33c-17e470a43630_ollama",
+      "status": "success",
+      "createdAt": 1769531280704,
+      "completedAt": 1769531280704,
+      "executionTime": 0,
+      "timestamp": 1768074957
+    },
+    {
+      "id": "learn_disc_15592048-76cb-4061-b33c-17e470a43630_cursor-agent",
+      "status": "success",
+      "createdAt": 1769531280704,
+      "completedAt": 1769531280704,
+      "executionTime": 0,
+      "timestamp": 1769225512
+    },
+    {
+      "id": "learn_disc_15592048-76cb-4061-b33c-17e470a43630_claude-code",
+      "status": "success",
+      "createdAt": 1769531280704,
+      "completedAt": 1769531280704,
+      "executionTime": 0,
+      "timestamp": 1767601319
+    },
+    {
+      "id": "learn_disc_15592048-76cb-4061-b33c-17e470a43630_gemini",
+      "status": "success",
+      "createdAt": 1769531280704,
+      "completedAt": 1769531280704,
+      "executionTime": 0,
+      "timestamp": 1767582677
+    },
+    {
+      "id": "learn_disc_15592048-76cb-4061-b33c-17e470a43630_copilot",
+      "status": "success",
+      "createdAt": 1769531280704,
+      "completedAt": 1769531280704,
+      "executionTime": 0,
+      "timestamp": 1768519523
+    },
+    {
+      "id": "learn_disc_15592048-76cb-4061-b33c-17e470a43630_aider",
+      "status": "success",
+      "createdAt": 1769531280704,
+      "completedAt": 1769531280704,
+      "executionTime": 0,
+      "timestamp": 1769789731
+    },
+    {
+      "id": "learn_disc_15592048-76cb-4061-b33c-17e470a43630_codex",
+      "status": "success",
+      "createdAt": 1769531280704,
+      "completedAt": 1769531280704,
+      "executionTime": 0,
+      "timestamp": 1769585876
+    },
+    {
+      "id": "learn_disc_15592048-76cb-4061-b33c-17e470a43630_gemini-api",
+      "status": "success",
+      "createdAt": 1769531280704,
+      "completedAt": 1769531280704,
+      "executionTime": 0,
+      "timestamp": 1768567327
+    },
+    {
+      "id": "learn_disc_abc38030-ffd2-4856-b397-63938412748a_cursor-agent",
+      "status": "success",
+      "createdAt": 1769524404295,
+      "completedAt": 1769524404295,
+      "executionTime": 0,
+      "timestamp": 1769614719
+    },
+    {
+      "id": "learn_disc_abc38030-ffd2-4856-b397-63938412748a_claude-code",
+      "status": "success",
+      "createdAt": 1769524404295,
+      "completedAt": 1769524404295,
+      "executionTime": 0,
+      "timestamp": 1767492122
+    },
+    {
+      "id": "learn_disc_abc38030-ffd2-4856-b397-63938412748a_opencode",
+      "status": "success",
+      "createdAt": 1769524404295,
+      "completedAt": 1769524404295,
+      "executionTime": 0,
+      "timestamp": 1769404728
+    },
+    {
+      "id": "learn_disc_abc38030-ffd2-4856-b397-63938412748a_gemini-api",
+      "status": "success",
+      "createdAt": 1769524404295,
+      "completedAt": 1769524404295,
+      "executionTime": 0,
+      "timestamp": 1768198818
+    },
+    {
+      "id": "learn_disc_abc38030-ffd2-4856-b397-63938412748a_aider",
+      "status": "success",
+      "createdAt": 1769524404295,
+      "completedAt": 1769524404295,
+      "executionTime": 0,
+      "timestamp": 1767962281
+    },
+    {
+      "id": "learn_disc_abc38030-ffd2-4856-b397-63938412748a_ollama",
+      "status": "success",
+      "createdAt": 1769524404295,
+      "completedAt": 1769524404295,
+      "executionTime": 0,
+      "timestamp": 1769321490
+    },
+    {
+      "id": "learn_disc_abc38030-ffd2-4856-b397-63938412748a_copilot",
+      "status": "success",
+      "createdAt": 1769524404295,
+      "completedAt": 1769524404295,
+      "executionTime": 0,
+      "timestamp": 1767761852
+    },
+    {
+      "id": "learn_disc_abc38030-ffd2-4856-b397-63938412748a_codex",
+      "status": "success",
+      "createdAt": 1769524404295,
+      "completedAt": 1769524404295,
+      "executionTime": 0,
+      "timestamp": 1768417431
+    },
+    {
+      "id": "learn_disc_abc38030-ffd2-4856-b397-63938412748a_gemini",
+      "status": "success",
+      "createdAt": 1769524404295,
+      "completedAt": 1769524404295,
+      "executionTime": 0,
+      "timestamp": 1769792411
+    },
+    {
+      "id": "learn_disc_9bee9c17-226b-4f9d-aa5a-d62df5e96631_opencode",
+      "status": "success",
+      "createdAt": 1769523996390,
+      "completedAt": 1769523996390,
+      "executionTime": 0,
+      "timestamp": 1768356113
+    },
+    {
+      "id": "learn_disc_9bee9c17-226b-4f9d-aa5a-d62df5e96631_cursor-agent",
+      "status": "success",
+      "createdAt": 1769523996390,
+      "completedAt": 1769523996390,
+      "executionTime": 0,
+      "timestamp": 1769421126
+    },
+    {
+      "id": "learn_disc_9bee9c17-226b-4f9d-aa5a-d62df5e96631_claude-code",
+      "status": "success",
+      "createdAt": 1769523996390,
+      "completedAt": 1769523996390,
+      "executionTime": 0,
+      "timestamp": 1768893433
+    },
+    {
+      "id": "learn_disc_9bee9c17-226b-4f9d-aa5a-d62df5e96631_copilot",
+      "status": "success",
+      "createdAt": 1769523996390,
+      "completedAt": 1769523996390,
+      "executionTime": 0,
+      "timestamp": 1768821607
+    },
+    {
+      "id": "learn_disc_9bee9c17-226b-4f9d-aa5a-d62df5e96631_gemini",
+      "status": "success",
+      "createdAt": 1769523996390,
+      "completedAt": 1769523996390,
+      "executionTime": 0,
+      "timestamp": 1768373895
+    },
+    {
+      "id": "learn_disc_9bee9c17-226b-4f9d-aa5a-d62df5e96631_ollama",
+      "status": "success",
+      "createdAt": 1769523996390,
+      "completedAt": 1769523996390,
+      "executionTime": 0,
+      "timestamp": 1767390095
+    },
+    {
+      "id": "learn_disc_9bee9c17-226b-4f9d-aa5a-d62df5e96631_aider",
+      "status": "success",
+      "createdAt": 1769523996390,
+      "completedAt": 1769523996390,
+      "executionTime": 0,
+      "timestamp": 1768513309
+    },
+    {
+      "id": "learn_disc_9bee9c17-226b-4f9d-aa5a-d62df5e96631_codex",
+      "status": "success",
+      "createdAt": 1769523996390,
+      "completedAt": 1769523996390,
+      "executionTime": 0,
+      "timestamp": 1769817272
+    },
+    {
+      "id": "learn_disc_9bee9c17-226b-4f9d-aa5a-d62df5e96631_gemini-api",
+      "status": "success",
+      "createdAt": 1769523996390,
+      "completedAt": 1769523996390,
+      "executionTime": 0,
+      "timestamp": 1767964073
+    },
+    {
+      "id": "learn_disc_discussion_1769523986719_gu25ok_cursor-agent",
+      "status": "success",
+      "createdAt": 1769523986719,
+      "completedAt": 1769523986719,
+      "executionTime": 74043,
+      "timestamp": 1767884647
+    },
+    {
+      "id": "learn_disc_discussion_1769523986719_gu25ok_claude-code",
+      "status": "success",
+      "createdAt": 1769523986719,
+      "completedAt": 1769523986719,
+      "executionTime": 74043,
+      "timestamp": 1769893081
+    },
+    {
+      "id": "learn_disc_discussion_1769523986719_gu25ok_gemini",
+      "status": "success",
+      "createdAt": 1769523986719,
+      "completedAt": 1769523986719,
+      "executionTime": 74043,
+      "timestamp": 1769130571
+    },
+    {
+      "id": "learn_disc_eb860b3c-f3db-4115-accb-9298e5a16998_cursor-agent",
+      "status": "success",
+      "createdAt": 1769522924926,
+      "completedAt": 1769522924926,
+      "executionTime": 0,
+      "timestamp": 1768636336
+    },
+    {
+      "id": "learn_disc_eb860b3c-f3db-4115-accb-9298e5a16998_aider",
+      "status": "success",
+      "createdAt": 1769522924926,
+      "completedAt": 1769522924926,
+      "executionTime": 0,
+      "timestamp": 1769682659
+    },
+    {
+      "id": "learn_disc_eb860b3c-f3db-4115-accb-9298e5a16998_claude-code",
+      "status": "success",
+      "createdAt": 1769522924926,
+      "completedAt": 1769522924926,
+      "executionTime": 0,
+      "timestamp": 1769169920
+    },
+    {
+      "id": "learn_disc_eb860b3c-f3db-4115-accb-9298e5a16998_opencode",
+      "status": "success",
+      "createdAt": 1769522924926,
+      "completedAt": 1769522924926,
+      "executionTime": 0,
+      "timestamp": 1768457109
+    },
+    {
+      "id": "learn_disc_eb860b3c-f3db-4115-accb-9298e5a16998_codex",
+      "status": "success",
+      "createdAt": 1769522924926,
+      "completedAt": 1769522924926,
+      "executionTime": 0,
+      "timestamp": 1767606399
+    },
+    {
+      "id": "learn_disc_eb860b3c-f3db-4115-accb-9298e5a16998_copilot",
+      "status": "success",
+      "createdAt": 1769522924926,
+      "completedAt": 1769522924926,
+      "executionTime": 0,
+      "timestamp": 1769559637
+    },
+    {
+      "id": "learn_disc_eb860b3c-f3db-4115-accb-9298e5a16998_ollama",
+      "status": "success",
+      "createdAt": 1769522924926,
+      "completedAt": 1769522924926,
+      "executionTime": 0,
+      "timestamp": 1769866313
+    },
+    {
+      "id": "learn_disc_eb860b3c-f3db-4115-accb-9298e5a16998_gemini-api",
+      "status": "success",
+      "createdAt": 1769522924926,
+      "completedAt": 1769522924926,
+      "executionTime": 0,
+      "timestamp": 1767699952
+    },
+    {
+      "id": "learn_disc_eb860b3c-f3db-4115-accb-9298e5a16998_gemini",
+      "status": "success",
+      "createdAt": 1769522924926,
+      "completedAt": 1769522924926,
+      "executionTime": 0,
+      "timestamp": 1769659921
+    },
+    {
+      "id": "learn_disc_218cae1e-8921-40e8-b4d0-694918883b33_opencode",
+      "status": "success",
+      "createdAt": 1769522883068,
+      "completedAt": 1769522883068,
+      "executionTime": 0,
+      "timestamp": 1769157599
+    },
+    {
+      "id": "learn_disc_218cae1e-8921-40e8-b4d0-694918883b33_claude-code",
+      "status": "success",
+      "createdAt": 1769522883068,
+      "completedAt": 1769522883068,
+      "executionTime": 0,
+      "timestamp": 1767438780
+    },
+    {
+      "id": "learn_disc_218cae1e-8921-40e8-b4d0-694918883b33_cursor-agent",
+      "status": "success",
+      "createdAt": 1769522883068,
+      "completedAt": 1769522883068,
+      "executionTime": 0,
+      "timestamp": 1768533504
+    },
+    {
+      "id": "learn_disc_218cae1e-8921-40e8-b4d0-694918883b33_aider",
+      "status": "success",
+      "createdAt": 1769522883068,
+      "completedAt": 1769522883068,
+      "executionTime": 0,
+      "timestamp": 1769954016
+    },
+    {
+      "id": "learn_disc_218cae1e-8921-40e8-b4d0-694918883b33_gemini",
+      "status": "success",
+      "createdAt": 1769522883068,
+      "completedAt": 1769522883068,
+      "executionTime": 0,
+      "timestamp": 1767446762
+    },
+    {
+      "id": "learn_disc_218cae1e-8921-40e8-b4d0-694918883b33_gemini-api",
+      "status": "success",
+      "createdAt": 1769522883068,
+      "completedAt": 1769522883068,
+      "executionTime": 0,
+      "timestamp": 1769483580
+    },
+    {
+      "id": "learn_disc_218cae1e-8921-40e8-b4d0-694918883b33_ollama",
+      "status": "success",
+      "createdAt": 1769522883068,
+      "completedAt": 1769522883068,
+      "executionTime": 0,
+      "timestamp": 1768152004
+    },
+    {
+      "id": "learn_disc_218cae1e-8921-40e8-b4d0-694918883b33_copilot",
+      "status": "success",
+      "createdAt": 1769522883068,
+      "completedAt": 1769522883068,
+      "executionTime": 0,
+      "timestamp": 1769723958
+    },
+    {
+      "id": "learn_disc_218cae1e-8921-40e8-b4d0-694918883b33_codex",
+      "status": "success",
+      "createdAt": 1769522883068,
+      "completedAt": 1769522883068,
+      "executionTime": 0,
+      "timestamp": 1768355307
+    },
+    {
+      "id": "learn_disc_discussion_1769522875603_iqcwtm_cursor-agent",
+      "status": "success",
+      "createdAt": 1769522875603,
+      "completedAt": 1769522875603,
+      "executionTime": 67878,
+      "timestamp": 1768070203
+    },
+    {
+      "id": "learn_disc_discussion_1769522875603_iqcwtm_claude-code",
+      "status": "success",
+      "createdAt": 1769522875603,
+      "completedAt": 1769522875603,
+      "executionTime": 67878,
+      "timestamp": 1767437818
+    },
+    {
+      "id": "learn_disc_discussion_1769522875603_iqcwtm_gemini",
+      "status": "success",
+      "createdAt": 1769522875603,
+      "completedAt": 1769522875603,
+      "executionTime": 67878,
+      "timestamp": 1768317919
+    },
+    {
+      "id": "learn_disc_21fc5bf2-6f09-44a8-b0c1-4fc9cd752b79_opencode",
+      "status": "success",
+      "createdAt": 1769522329864,
+      "completedAt": 1769522329864,
+      "executionTime": 0,
+      "timestamp": 1768165475
+    },
+    {
+      "id": "learn_disc_21fc5bf2-6f09-44a8-b0c1-4fc9cd752b79_cursor-agent",
+      "status": "success",
+      "createdAt": 1769522329864,
+      "completedAt": 1769522329864,
+      "executionTime": 0,
+      "timestamp": 1768779340
+    },
+    {
+      "id": "learn_disc_21fc5bf2-6f09-44a8-b0c1-4fc9cd752b79_aider",
+      "status": "success",
+      "createdAt": 1769522329864,
+      "completedAt": 1769522329864,
+      "executionTime": 0,
+      "timestamp": 1769243657
+    },
+    {
+      "id": "learn_disc_21fc5bf2-6f09-44a8-b0c1-4fc9cd752b79_claude-code",
+      "status": "success",
+      "createdAt": 1769522329864,
+      "completedAt": 1769522329864,
+      "executionTime": 0,
+      "timestamp": 1769635416
+    },
+    {
+      "id": "learn_disc_21fc5bf2-6f09-44a8-b0c1-4fc9cd752b79_copilot",
+      "status": "success",
+      "createdAt": 1769522329864,
+      "completedAt": 1769522329864,
+      "executionTime": 0,
+      "timestamp": 1767701503
+    },
+    {
+      "id": "learn_disc_21fc5bf2-6f09-44a8-b0c1-4fc9cd752b79_gemini",
+      "status": "success",
+      "createdAt": 1769522329864,
+      "completedAt": 1769522329864,
+      "executionTime": 0,
+      "timestamp": 1767662599
+    },
+    {
+      "id": "learn_disc_21fc5bf2-6f09-44a8-b0c1-4fc9cd752b79_gemini-api",
+      "status": "success",
+      "createdAt": 1769522329864,
+      "completedAt": 1769522329864,
+      "executionTime": 0,
+      "timestamp": 1767565564
+    },
+    {
+      "id": "learn_disc_21fc5bf2-6f09-44a8-b0c1-4fc9cd752b79_ollama",
+      "status": "success",
+      "createdAt": 1769522329864,
+      "completedAt": 1769522329864,
+      "executionTime": 0,
+      "timestamp": 1769482593
+    },
+    {
+      "id": "learn_disc_21fc5bf2-6f09-44a8-b0c1-4fc9cd752b79_codex",
+      "status": "success",
+      "createdAt": 1769522329864,
+      "completedAt": 1769522329864,
+      "executionTime": 0,
+      "timestamp": 1769106557
+    },
+    {
+      "id": "learn_disc_discussion_1769522143910_4xswc2_cursor-agent",
+      "status": "success",
+      "createdAt": 1769522143910,
+      "completedAt": 1769522143910,
+      "executionTime": 107287,
+      "timestamp": 1768701986
+    },
+    {
+      "id": "learn_disc_discussion_1769522143910_4xswc2_claude-code",
+      "status": "success",
+      "createdAt": 1769522143910,
+      "completedAt": 1769522143910,
+      "executionTime": 107287,
+      "timestamp": 1769291992
+    },
+    {
+      "id": "learn_disc_discussion_1769522143910_4xswc2_gemini",
+      "status": "success",
+      "createdAt": 1769522143910,
+      "completedAt": 1769522143910,
+      "executionTime": 107287,
+      "timestamp": 1767543148
+    },
+    {
+      "id": "learn_disc_cli_group_NCO-Dashboard_1769521814522_gemini",
+      "status": "success",
+      "createdAt": 1769521814522,
+      "completedAt": 1769521814522,
+      "executionTime": 123638,
+      "timestamp": 1769906632
+    },
+    {
+      "id": "learn_disc_484770a9-a633-4dc2-9f61-c9755ea76b42_opencode",
+      "status": "success",
+      "createdAt": 1769521625902,
+      "completedAt": 1769521625902,
+      "executionTime": 0,
+      "timestamp": 1767880350
+    },
+    {
+      "id": "learn_disc_484770a9-a633-4dc2-9f61-c9755ea76b42_cursor-agent",
+      "status": "success",
+      "createdAt": 1769521625902,
+      "completedAt": 1769521625902,
+      "executionTime": 0,
+      "timestamp": 1767377978
+    },
+    {
+      "id": "learn_disc_484770a9-a633-4dc2-9f61-c9755ea76b42_claude-code",
+      "status": "success",
+      "createdAt": 1769521625902,
+      "completedAt": 1769521625902,
+      "executionTime": 0,
+      "timestamp": 1768398769
+    },
+    {
+      "id": "learn_disc_484770a9-a633-4dc2-9f61-c9755ea76b42_copilot",
+      "status": "success",
+      "createdAt": 1769521625902,
+      "completedAt": 1769521625902,
+      "executionTime": 0,
+      "timestamp": 1768953923
+    },
+    {
+      "id": "learn_disc_484770a9-a633-4dc2-9f61-c9755ea76b42_gemini-api",
+      "status": "success",
+      "createdAt": 1769521625902,
+      "completedAt": 1769521625902,
+      "executionTime": 0,
+      "timestamp": 1768629255
+    },
+    {
+      "id": "learn_disc_484770a9-a633-4dc2-9f61-c9755ea76b42_gemini",
+      "status": "success",
+      "createdAt": 1769521625902,
+      "completedAt": 1769521625902,
+      "executionTime": 0,
+      "timestamp": 1769597212
+    },
+    {
+      "id": "learn_disc_484770a9-a633-4dc2-9f61-c9755ea76b42_ollama",
+      "status": "success",
+      "createdAt": 1769521625902,
+      "completedAt": 1769521625902,
+      "executionTime": 0,
+      "timestamp": 1768133899
+    },
+    {
+      "id": "learn_disc_484770a9-a633-4dc2-9f61-c9755ea76b42_aider",
+      "status": "success",
+      "createdAt": 1769521625902,
+      "completedAt": 1769521625902,
+      "executionTime": 0,
+      "timestamp": 1768016746
+    },
+    {
+      "id": "learn_disc_484770a9-a633-4dc2-9f61-c9755ea76b42_codex",
+      "status": "success",
+      "createdAt": 1769521625902,
+      "completedAt": 1769521625902,
+      "executionTime": 0,
+      "timestamp": 1769376018
+    },
+    {
+      "id": "learn_disc_73da93a2-2c55-4b79-8843-6c12cd876255_cursor-agent",
+      "status": "success",
+      "createdAt": 1769520053052,
+      "completedAt": 1769520053052,
+      "executionTime": 0,
+      "timestamp": 1768336673
+    },
+    {
+      "id": "learn_disc_73da93a2-2c55-4b79-8843-6c12cd876255_claude-code",
+      "status": "success",
+      "createdAt": 1769520053052,
+      "completedAt": 1769520053052,
+      "executionTime": 0,
+      "timestamp": 1768860900
+    },
+    {
+      "id": "learn_disc_73da93a2-2c55-4b79-8843-6c12cd876255_aider",
+      "status": "success",
+      "createdAt": 1769520053052,
+      "completedAt": 1769520053052,
+      "executionTime": 0,
+      "timestamp": 1768875217
+    },
+    {
+      "id": "learn_disc_73da93a2-2c55-4b79-8843-6c12cd876255_opencode",
+      "status": "success",
+      "createdAt": 1769520053052,
+      "completedAt": 1769520053052,
+      "executionTime": 0,
+      "timestamp": 1768404082
+    },
+    {
+      "id": "learn_disc_73da93a2-2c55-4b79-8843-6c12cd876255_gemini-api",
+      "status": "success",
+      "createdAt": 1769520053052,
+      "completedAt": 1769520053052,
+      "executionTime": 0,
+      "timestamp": 1769019535
+    },
+    {
+      "id": "learn_disc_73da93a2-2c55-4b79-8843-6c12cd876255_gemini",
+      "status": "success",
+      "createdAt": 1769520053052,
+      "completedAt": 1769520053052,
+      "executionTime": 0,
+      "timestamp": 1767755367
+    },
+    {
+      "id": "learn_disc_73da93a2-2c55-4b79-8843-6c12cd876255_copilot",
+      "status": "success",
+      "createdAt": 1769520053052,
+      "completedAt": 1769520053052,
+      "executionTime": 0,
+      "timestamp": 1768161148
+    },
+    {
+      "id": "learn_disc_73da93a2-2c55-4b79-8843-6c12cd876255_ollama",
+      "status": "success",
+      "createdAt": 1769520053052,
+      "completedAt": 1769520053052,
+      "executionTime": 0,
+      "timestamp": 1767927336
+    },
+    {
+      "id": "learn_disc_73da93a2-2c55-4b79-8843-6c12cd876255_codex",
+      "status": "success",
+      "createdAt": 1769520053052,
+      "completedAt": 1769520053052,
+      "executionTime": 0,
+      "timestamp": 1768543812
+    },
+    {
+      "id": "learn_disc_discussion_1769518233415_x23o1r_cursor-agent",
+      "status": "success",
+      "createdAt": 1769518233415,
+      "completedAt": 1769518233415,
+      "executionTime": 83927,
+      "timestamp": 1768026930
+    },
+    {
+      "id": "learn_disc_discussion_1769518233415_x23o1r_gemini",
+      "status": "success",
+      "createdAt": 1769518233415,
+      "completedAt": 1769518233415,
+      "executionTime": 83927,
+      "timestamp": 1769633809
+    },
+    {
+      "id": "learn_disc_discussion_1769518228419_a72y3w_aider",
+      "status": "success",
+      "createdAt": 1769518228419,
+      "completedAt": 1769518228419,
+      "executionTime": 69403,
+      "timestamp": 1767841816
+    },
+    {
+      "id": "learn_disc_discussion_1769518228419_a72y3w_cursor-agent",
+      "status": "success",
+      "createdAt": 1769518228419,
+      "completedAt": 1769518228419,
+      "executionTime": 69403,
+      "timestamp": 1768498640
+    },
+    {
+      "id": "learn_disc_discussion_1769518228419_a72y3w_gemini",
+      "status": "success",
+      "createdAt": 1769518228419,
+      "completedAt": 1769518228419,
+      "executionTime": 69403,
+      "timestamp": 1769039170
+    },
+    {
+      "id": "learn_disc_6bf1d22b-6df5-486b-ab5c-b9ad534f23ae_cursor-agent",
+      "status": "success",
+      "createdAt": 1769518074064,
+      "completedAt": 1769518074064,
+      "executionTime": 0,
+      "timestamp": 1768592678
+    },
+    {
+      "id": "learn_disc_6bf1d22b-6df5-486b-ab5c-b9ad534f23ae_claude-code",
+      "status": "success",
+      "createdAt": 1769518074064,
+      "completedAt": 1769518074064,
+      "executionTime": 0,
+      "timestamp": 1769949741
+    },
+    {
+      "id": "learn_disc_6bf1d22b-6df5-486b-ab5c-b9ad534f23ae_ollama",
+      "status": "success",
+      "createdAt": 1769518074064,
+      "completedAt": 1769518074064,
+      "executionTime": 0,
+      "timestamp": 1769251771
+    },
+    {
+      "id": "learn_disc_6bf1d22b-6df5-486b-ab5c-b9ad534f23ae_gemini-api",
+      "status": "success",
+      "createdAt": 1769518074064,
+      "completedAt": 1769518074064,
+      "executionTime": 0,
+      "timestamp": 1767639401
+    },
+    {
+      "id": "learn_disc_6bf1d22b-6df5-486b-ab5c-b9ad534f23ae_gemini",
+      "status": "success",
+      "createdAt": 1769518074064,
+      "completedAt": 1769518074064,
+      "executionTime": 0,
+      "timestamp": 1767836752
+    },
+    {
+      "id": "learn_disc_6bf1d22b-6df5-486b-ab5c-b9ad534f23ae_copilot",
+      "status": "success",
+      "createdAt": 1769518074064,
+      "completedAt": 1769518074064,
+      "executionTime": 0,
+      "timestamp": 1767597176
+    },
+    {
+      "id": "learn_disc_6bf1d22b-6df5-486b-ab5c-b9ad534f23ae_opencode",
+      "status": "success",
+      "createdAt": 1769518074064,
+      "completedAt": 1769518074064,
+      "executionTime": 0,
+      "timestamp": 1767918712
+    },
+    {
+      "id": "learn_disc_6bf1d22b-6df5-486b-ab5c-b9ad534f23ae_aider",
+      "status": "success",
+      "createdAt": 1769518074064,
+      "completedAt": 1769518074064,
+      "executionTime": 0,
+      "timestamp": 1769744133
+    },
+    {
+      "id": "learn_disc_6bf1d22b-6df5-486b-ab5c-b9ad534f23ae_codex",
+      "status": "success",
+      "createdAt": 1769518074064,
+      "completedAt": 1769518074064,
+      "executionTime": 0,
+      "timestamp": 1769775620
+    },
+    {
+      "id": "learn_disc_cli_group_NCO-Dashboard_1769518051003_cursor-agent",
+      "status": "success",
+      "createdAt": 1769518051003,
+      "completedAt": 1769518051003,
+      "executionTime": 100500,
+      "timestamp": 1768996045
+    },
+    {
+      "id": "learn_disc_discussion_1769518045898_6jcher_cursor-agent",
+      "status": "success",
+      "createdAt": 1769518045898,
+      "completedAt": 1769518045898,
+      "executionTime": 101091,
+      "timestamp": 1769651078
+    },
+    {
+      "id": "learn_disc_discussion_1769518045898_6jcher_claude-code",
+      "status": "success",
+      "createdAt": 1769518045898,
+      "completedAt": 1769518045898,
+      "executionTime": 101091,
+      "timestamp": 1768346093
+    },
+    {
+      "id": "learn_disc_discussion_1769518045898_6jcher_gemini",
+      "status": "success",
+      "createdAt": 1769518045898,
+      "completedAt": 1769518045898,
+      "executionTime": 101091,
+      "timestamp": 1769789836
+    },
+    {
+      "id": "learn_disc_36726ffb-250e-4b55-9249-ba2e23d35fab_cursor-agent",
+      "status": "success",
+      "createdAt": 1769471447776,
+      "completedAt": 1769471447776,
+      "executionTime": 0,
+      "timestamp": 1767995157
+    },
+    {
+      "id": "learn_disc_36726ffb-250e-4b55-9249-ba2e23d35fab_ollama",
+      "status": "success",
+      "createdAt": 1769471447776,
+      "completedAt": 1769471447776,
+      "executionTime": 0,
+      "timestamp": 1769789546
+    },
+    {
+      "id": "learn_disc_36726ffb-250e-4b55-9249-ba2e23d35fab_gemini",
+      "status": "success",
+      "createdAt": 1769471447776,
+      "completedAt": 1769471447776,
+      "executionTime": 0,
+      "timestamp": 1768701479
+    },
+    {
+      "id": "learn_disc_36726ffb-250e-4b55-9249-ba2e23d35fab_gemini-api",
+      "status": "success",
+      "createdAt": 1769471447776,
+      "completedAt": 1769471447776,
+      "executionTime": 0,
+      "timestamp": 1769429036
+    },
+    {
+      "id": "learn_disc_36726ffb-250e-4b55-9249-ba2e23d35fab_aider",
+      "status": "success",
+      "createdAt": 1769471447776,
+      "completedAt": 1769471447776,
+      "executionTime": 0,
+      "timestamp": 1768796968
+    },
+    {
+      "id": "learn_disc_36726ffb-250e-4b55-9249-ba2e23d35fab_opencode",
+      "status": "success",
+      "createdAt": 1769471447776,
+      "completedAt": 1769471447776,
+      "executionTime": 0,
+      "timestamp": 1767775121
+    },
+    {
+      "id": "learn_disc_36726ffb-250e-4b55-9249-ba2e23d35fab_copilot",
+      "status": "success",
+      "createdAt": 1769471447776,
+      "completedAt": 1769471447776,
+      "executionTime": 0,
+      "timestamp": 1769834640
+    },
+    {
+      "id": "learn_disc_36726ffb-250e-4b55-9249-ba2e23d35fab_claude-code",
+      "status": "success",
+      "createdAt": 1769471447776,
+      "completedAt": 1769471447776,
+      "executionTime": 0,
+      "timestamp": 1769392894
+    },
+    {
+      "id": "learn_disc_36726ffb-250e-4b55-9249-ba2e23d35fab_codex",
+      "status": "success",
+      "createdAt": 1769471447776,
+      "completedAt": 1769471447776,
+      "executionTime": 0,
+      "timestamp": 1769102016
+    },
+    {
+      "id": "learn_disc_cli_group_NCO-Dashboard_1769432094883_gemini",
+      "status": "success",
+      "createdAt": 1769432094883,
+      "completedAt": 1769432094883,
+      "executionTime": 54119,
+      "timestamp": 1768790761
+    },
+    {
+      "id": "learn_disc_05d30ca4-d4b7-46d9-b6a0-dd8aca145152_cursor-agent",
+      "status": "success",
+      "createdAt": 1769427574117,
+      "completedAt": 1769427574117,
+      "executionTime": 0,
+      "timestamp": 1768989794
+    },
+    {
+      "id": "learn_disc_05d30ca4-d4b7-46d9-b6a0-dd8aca145152_aider",
+      "status": "success",
+      "createdAt": 1769427574117,
+      "completedAt": 1769427574117,
+      "executionTime": 0,
+      "timestamp": 1767909000
+    },
+    {
+      "id": "learn_disc_05d30ca4-d4b7-46d9-b6a0-dd8aca145152_ollama",
+      "status": "success",
+      "createdAt": 1769427574117,
+      "completedAt": 1769427574117,
+      "executionTime": 0,
+      "timestamp": 1768167242
+    },
+    {
+      "id": "learn_disc_05d30ca4-d4b7-46d9-b6a0-dd8aca145152_gemini",
+      "status": "success",
+      "createdAt": 1769427574117,
+      "completedAt": 1769427574117,
+      "executionTime": 0,
+      "timestamp": 1768997000
+    },
+    {
+      "id": "learn_disc_05d30ca4-d4b7-46d9-b6a0-dd8aca145152_gemini-api",
+      "status": "success",
+      "createdAt": 1769427574117,
+      "completedAt": 1769427574117,
+      "executionTime": 0,
+      "timestamp": 1769518100
+    },
+    {
+      "id": "learn_disc_05d30ca4-d4b7-46d9-b6a0-dd8aca145152_opencode",
+      "status": "success",
+      "createdAt": 1769427574117,
+      "completedAt": 1769427574117,
+      "executionTime": 0,
+      "timestamp": 1768502152
+    },
+    {
+      "id": "learn_disc_05d30ca4-d4b7-46d9-b6a0-dd8aca145152_copilot",
+      "status": "success",
+      "createdAt": 1769427574117,
+      "completedAt": 1769427574117,
+      "executionTime": 0,
+      "timestamp": 1767990735
+    },
+    {
+      "id": "learn_disc_05d30ca4-d4b7-46d9-b6a0-dd8aca145152_claude-code",
+      "status": "success",
+      "createdAt": 1769427574117,
+      "completedAt": 1769427574117,
+      "executionTime": 0,
+      "timestamp": 1768057660
+    },
+    {
+      "id": "learn_disc_05d30ca4-d4b7-46d9-b6a0-dd8aca145152_codex",
+      "status": "success",
+      "createdAt": 1769427574117,
+      "completedAt": 1769427574117,
+      "executionTime": 0,
+      "timestamp": 1768353213
+    },
+    {
+      "id": "learn_disc_cli_group_NCO-Dashboard_1769425546978_gemini-api",
+      "status": "success",
+      "createdAt": 1769425546978,
+      "completedAt": 1769425546978,
+      "executionTime": 48213,
+      "timestamp": 1769874970
+    },
+    {
+      "id": "learn_disc_630f7c5c-e087-4262-a10e-93a5bf6dc0fc_cursor-agent",
+      "status": "success",
+      "createdAt": 1769414994722,
+      "completedAt": 1769414994722,
+      "executionTime": 0,
+      "timestamp": 1769480421
+    },
+    {
+      "id": "learn_disc_630f7c5c-e087-4262-a10e-93a5bf6dc0fc_ollama",
+      "status": "success",
+      "createdAt": 1769414994722,
+      "completedAt": 1769414994722,
+      "executionTime": 0,
+      "timestamp": 1768370518
+    },
+    {
+      "id": "learn_disc_630f7c5c-e087-4262-a10e-93a5bf6dc0fc_gemini-api",
+      "status": "success",
+      "createdAt": 1769414994722,
+      "completedAt": 1769414994722,
+      "executionTime": 0,
+      "timestamp": 1769823862
+    },
+    {
+      "id": "learn_disc_630f7c5c-e087-4262-a10e-93a5bf6dc0fc_gemini",
+      "status": "success",
+      "createdAt": 1769414994722,
+      "completedAt": 1769414994722,
+      "executionTime": 0,
+      "timestamp": 1767857013
+    },
+    {
+      "id": "learn_disc_630f7c5c-e087-4262-a10e-93a5bf6dc0fc_aider",
+      "status": "success",
+      "createdAt": 1769414994722,
+      "completedAt": 1769414994722,
+      "executionTime": 0,
+      "timestamp": 1769792606
+    },
+    {
+      "id": "learn_disc_630f7c5c-e087-4262-a10e-93a5bf6dc0fc_opencode",
+      "status": "success",
+      "createdAt": 1769414994722,
+      "completedAt": 1769414994722,
+      "executionTime": 0,
+      "timestamp": 1768141574
+    },
+    {
+      "id": "learn_disc_630f7c5c-e087-4262-a10e-93a5bf6dc0fc_copilot",
+      "status": "success",
+      "createdAt": 1769414994722,
+      "completedAt": 1769414994722,
+      "executionTime": 0,
+      "timestamp": 1769307921
+    },
+    {
+      "id": "learn_disc_630f7c5c-e087-4262-a10e-93a5bf6dc0fc_claude-code",
+      "status": "success",
+      "createdAt": 1769414994722,
+      "completedAt": 1769414994722,
+      "executionTime": 0,
+      "timestamp": 1767623029
+    },
+    {
+      "id": "learn_disc_630f7c5c-e087-4262-a10e-93a5bf6dc0fc_codex",
+      "status": "success",
+      "createdAt": 1769414994722,
+      "completedAt": 1769414994722,
+      "executionTime": 0,
+      "timestamp": 1768059791
+    },
+    {
+      "id": "learn_disc_5f2ec1d1-78a0-473c-a95e-46035992b07d_cursor-agent",
+      "status": "success",
+      "createdAt": 1769414196480,
+      "completedAt": 1769414196480,
+      "executionTime": 0,
+      "timestamp": 1768225656
+    },
+    {
+      "id": "learn_disc_5f2ec1d1-78a0-473c-a95e-46035992b07d_ollama",
+      "status": "success",
+      "createdAt": 1769414196480,
+      "completedAt": 1769414196480,
+      "executionTime": 0,
+      "timestamp": 1768738037
+    },
+    {
+      "id": "learn_disc_5f2ec1d1-78a0-473c-a95e-46035992b07d_gemini-api",
+      "status": "success",
+      "createdAt": 1769414196480,
+      "completedAt": 1769414196480,
+      "executionTime": 0,
+      "timestamp": 1769277042
+    },
+    {
+      "id": "learn_disc_5f2ec1d1-78a0-473c-a95e-46035992b07d_gemini",
+      "status": "success",
+      "createdAt": 1769414196480,
+      "completedAt": 1769414196480,
+      "executionTime": 0,
+      "timestamp": 1767723031
+    },
+    {
+      "id": "learn_disc_5f2ec1d1-78a0-473c-a95e-46035992b07d_aider",
+      "status": "success",
+      "createdAt": 1769414196480,
+      "completedAt": 1769414196480,
+      "executionTime": 0,
+      "timestamp": 1769284941
+    },
+    {
+      "id": "learn_disc_5f2ec1d1-78a0-473c-a95e-46035992b07d_opencode",
+      "status": "success",
+      "createdAt": 1769414196480,
+      "completedAt": 1769414196480,
+      "executionTime": 0,
+      "timestamp": 1768132116
+    },
+    {
+      "id": "learn_disc_5f2ec1d1-78a0-473c-a95e-46035992b07d_copilot",
+      "status": "success",
+      "createdAt": 1769414196480,
+      "completedAt": 1769414196480,
+      "executionTime": 0,
+      "timestamp": 1768092963
+    },
+    {
+      "id": "learn_disc_5f2ec1d1-78a0-473c-a95e-46035992b07d_claude-code",
+      "status": "success",
+      "createdAt": 1769414196480,
+      "completedAt": 1769414196480,
+      "executionTime": 0,
+      "timestamp": 1769949943
+    },
+    {
+      "id": "learn_disc_5f2ec1d1-78a0-473c-a95e-46035992b07d_codex",
+      "status": "success",
+      "createdAt": 1769414196480,
+      "completedAt": 1769414196480,
+      "executionTime": 0,
+      "timestamp": 1768960363
+    },
+    {
+      "id": "learn_disc_cli_group_NCO-Dashboard_1769328101959_claude-code",
+      "status": "success",
+      "createdAt": 1769328101959,
+      "completedAt": 1769328101959,
+      "executionTime": 507216,
+      "timestamp": 1769864071
+    },
+    {
+      "id": "learn_disc_f39e559a-e146-4eba-9374-4240fbdca3a6_opencode",
+      "status": "success",
+      "createdAt": 1769320616924,
+      "completedAt": 1769320616924,
+      "executionTime": 0,
+      "timestamp": 1769043647
+    }
+  ],
+  "strategies": [
+    {
+      "strategy_id": 1,
+      "task_type": "testing",
+      "strategy_description": "Optimal approach for testing tasks based on historical success patterns.",
+      "success_rate": 100,
+      "usage_count": 11,
+      "last_used": 1769938142,
+      "created_at": 1769936039
+    },
+    {
+      "strategy_id": 2,
+      "task_type": "general",
+      "strategy_description": "Optimal approach for general tasks based on historical success patterns.",
+      "success_rate": 94.9579,
+      "usage_count": 9,
+      "last_used": 1769954446,
+      "created_at": 1769936042
+    },
+    {
+      "strategy_id": 3,
+      "task_type": "bug_fix",
+      "strategy_description": "Optimal approach for bug fix tasks based on historical success patterns.",
+      "success_rate": 100,
+      "usage_count": 7,
+      "last_used": 1769951910,
+      "created_at": 1769945344
+    }
+  ],
+  "knowledgeEntries": [
+    {
+      "key": "task:general:codex:540c48a9",
+      "type": "pattern",
+      "timestamp": 1769954446,
+      "data": {
+        "ai": "codex",
+        "task_type": "general",
+        "duration_ms": 3431,
+        "status": "success",
+        "error": null
+      }
+    },
+    {
+      "key": "task:general:gemini:540c48a9",
+      "type": "pattern",
+      "timestamp": 1769954405,
+      "data": {
+        "ai": "gemini",
+        "task_type": "general",
+        "duration_ms": 4475,
+        "status": "success",
+        "error": null
+      }
+    },
+    {
+      "key": "task:general:gemini:01ceb644",
+      "type": "pattern",
+      "timestamp": 1769954212,
+      "data": {
+        "ai": "gemini",
+        "task_type": "general",
+        "duration_ms": 1191,
+        "status": "success",
+        "error": null
+      }
+    },
+    {
+      "key": "task:general:gemini:540c48a9",
+      "type": "pattern",
+      "timestamp": 1769953244,
+      "data": {
+        "ai": "gemini",
+        "task_type": "general",
+        "duration_ms": 1194,
+        "status": "success",
+        "error": null
+      }
+    },
+    {
+      "key": "task:bug_fix:gemini:3d082788",
+      "type": "pattern",
+      "timestamp": 1769951910,
+      "data": {
+        "ai": "gemini",
+        "task_type": "bug_fix",
+        "duration_ms": 25158,
+        "status": "success",
+        "error": null
+      }
+    },
+    {
+      "key": "task:bug_fix:gemini:05930f51",
+      "type": "pattern",
+      "timestamp": 1769951081,
+      "data": {
+        "ai": "gemini",
+        "task_type": "bug_fix",
+        "duration_ms": 18484,
+        "status": "success",
+        "error": null
+      }
+    },
+    {
+      "key": "task:bug_fix:gemini:36067105",
+      "type": "pattern",
+      "timestamp": 1769945441,
+      "data": {
+        "ai": "gemini",
+        "task_type": "bug_fix",
+        "duration_ms": 47,
+        "status": "success",
+        "error": null
+      }
+    },
+    {
+      "key": "task:bug_fix:gemini:448000ad",
+      "type": "pattern",
+      "timestamp": 1769945407,
+      "data": {
+        "ai": "gemini",
+        "task_type": "bug_fix",
+        "duration_ms": 9757,
+        "status": "success",
+        "error": null
+      }
+    },
+    {
+      "key": "task:bug_fix:gemini:36067105",
+      "type": "pattern",
+      "timestamp": 1769945369,
+      "data": {
+        "ai": "gemini",
+        "task_type": "bug_fix",
+        "duration_ms": 33419,
+        "status": "success",
+        "error": null
+      }
+    },
+    {
+      "key": "task:bug_fix:claude-code:36067105",
+      "type": "pattern",
+      "timestamp": 1769945515,
+      "data": {
+        "ai": "claude-code",
+        "task_type": "bug_fix",
+        "duration_ms": 179207,
+        "status": "success",
+        "error": null
+      }
+    },
+    {
+      "key": "task:bug_fix:gemini:36067105",
+      "type": "pattern",
+      "timestamp": 1769945344,
+      "data": {
+        "ai": "gemini",
+        "task_type": "bug_fix",
+        "duration_ms": 33025,
+        "status": "success",
+        "error": null
+      }
+    },
+    {
+      "key": "task:general:claude-code:7519da3b",
+      "type": "pattern",
+      "timestamp": 1769938111,
+      "data": {
+        "ai": "claude-code",
+        "task_type": "general",
+        "duration_ms": 4844,
+        "status": "success",
+        "error": null
+      }
+    },
+    {
+      "key": "task:testing:gemini:0aac2d56",
+      "type": "pattern",
+      "timestamp": 1769938142,
+      "data": {
+        "ai": "gemini",
+        "task_type": "testing",
+        "duration_ms": 36331,
+        "status": "success",
+        "error": null
+      }
+    },
+    {
+      "key": "task:general:codex:7519da3b",
+      "type": "failure",
+      "timestamp": 1769938106,
+      "data": {
+        "ai": "codex",
+        "task_type": "general",
+        "duration_ms": 4105,
+        "status": "failure",
+        "error": null
+      }
+    },
+    {
+      "key": "task:general:gemini:329b37fd",
+      "type": "pattern",
+      "timestamp": 1769938101,
+      "data": {
+        "ai": "gemini",
+        "task_type": "general",
+        "duration_ms": 1239,
+        "status": "success",
+        "error": null
+      }
+    },
+    {
+      "key": "task:testing:gemini:192d429c",
+      "type": "pattern",
+      "timestamp": 1769937658,
+      "data": {
+        "ai": "gemini",
+        "task_type": "testing",
+        "duration_ms": 30690,
+        "status": "success",
+        "error": null
+      }
+    },
+    {
+      "key": "task:testing:gemini:681f9bb9",
+      "type": "pattern",
+      "timestamp": 1769937506,
+      "data": {
+        "ai": "gemini",
+        "task_type": "testing",
+        "duration_ms": 2313,
+        "status": "success",
+        "error": null
+      }
+    },
+    {
+      "key": "task:testing:gemini:39940e69",
+      "type": "pattern",
+      "timestamp": 1769937415,
+      "data": {
+        "ai": "gemini",
+        "task_type": "testing",
+        "duration_ms": 15838,
+        "status": "success",
+        "error": null
+      }
+    },
+    {
+      "key": "task:testing:gemini:70f02255",
+      "type": "pattern",
+      "timestamp": 1769937366,
+      "data": {
+        "ai": "gemini",
+        "task_type": "testing",
+        "duration_ms": 12078,
+        "status": "success",
+        "error": null
+      }
+    },
+    {
+      "key": "task:testing:gemini:25f759ff",
+      "type": "pattern",
+      "timestamp": 1769937079,
+      "data": {
+        "ai": "gemini",
+        "task_type": "testing",
+        "duration_ms": 15687,
+        "status": "success",
+        "error": null
+      }
+    },
+    {
+      "key": "task:testing:gemini:4495d18e",
+      "type": "pattern",
+      "timestamp": 1769937062,
+      "data": {
+        "ai": "gemini",
+        "task_type": "testing",
+        "duration_ms": 5387,
+        "status": "success",
+        "error": null
+      }
+    },
+    {
+      "key": "task:testing:gemini:2d40ab85",
+      "type": "pattern",
+      "timestamp": 1769937049,
+      "data": {
+        "ai": "gemini",
+        "task_type": "testing",
+        "duration_ms": 5,
+        "status": "success",
+        "error": null
+      }
+    },
+    {
+      "key": "task:testing:gemini:1d20f1e2",
+      "type": "pattern",
+      "timestamp": 1769937042,
+      "data": {
+        "ai": "gemini",
+        "task_type": "testing",
+        "duration_ms": 23004,
+        "status": "success",
+        "error": null
+      }
+    },
+    {
+      "key": "task:testing:gemini:09f87ca0",
+      "type": "pattern",
+      "timestamp": 1769937018,
+      "data": {
+        "ai": "gemini",
+        "task_type": "testing",
+        "duration_ms": 5659,
+        "status": "success",
+        "error": null
+      }
+    },
+    {
+      "key": "task:general:gemini:34df0958",
+      "type": "pattern",
+      "timestamp": 1769936816,
+      "data": {
+        "ai": "gemini",
+        "task_type": "general",
+        "duration_ms": 1084,
+        "status": "success",
+        "error": null
+      }
+    },
+    {
+      "key": "task:general:gemini:4aaf6990",
+      "type": "pattern",
+      "timestamp": 1769936042,
+      "data": {
+        "ai": "gemini",
+        "task_type": "general",
+        "duration_ms": 1632,
+        "status": "success",
+        "error": null
+      }
+    },
+    {
+      "key": "task:testing:gemini:6909ba09",
+      "type": "pattern",
+      "timestamp": 1769936039,
+      "data": {
+        "ai": "gemini",
+        "task_type": "testing",
+        "duration_ms": 1511,
+        "status": "success",
+        "error": null
+      }
+    }
+  ],
+  "lastUpdated": 1769960497468
+}

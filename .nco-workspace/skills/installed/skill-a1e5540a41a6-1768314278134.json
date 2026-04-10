@@ -1,0 +1,25 @@
+{
+  "id": "skill-a1e5540a41a6-1768314278134",
+  "name": "CardWrapper",
+  "type": "skill",
+  "category": "card",
+  "tags": [
+    "component",
+    "interactive"
+  ],
+  "html": "<div style=\"transform: translate3d(0px, 0px, 0px) scale3d(1, 1, 1) rotateX(360deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d;\" class=\"card-wrapper _03\"><div class=\"card-side\"><div class=\"front-logo\"><img loading=\"lazy\" src=\"images/68f2856e580254c18504215a_logoipsum-233.svg\" alt=\"Partner Logo - Unusually Webflow Template\" class=\"partner-logo\"></div></div><div class=\"card-side is-back\"><div class=\"back-logo\"><img loading=\"lazy\" src=\"images/68f2856e580254c185042162_logoipsum-234.svg\" alt=\"Partner Logo - Unusually Webflow Template\" class=\"partner-logo back\"></div></div></div>",
+  "css": "div.card-wrapper._03 { transform: translate3d(0px, 0px, 0px) scale3d(1, 1, 1) rotateX(360deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d; }\n\n.card-wrapper {\n  flex-direction: row;\n    justify-content: space-between;\n    align-items: center;\n    width: 100%;\n    height: 100%;\n    padding-top: 3rem;\n    padding-bottom: 3rem;\n    position: relative;\n}\n\n.card-side {\n  backface-visibility: hidden;\n    background-color: #fff;\n    border-radius: 1rem;\n    justify-content: center;\n    align-items: center;\n    display: flex;\n    position: absolute;\n    inset: 0%;\n  backface-visibility: hidden;\n  padding-top: 2rem;\n      padding-bottom: 2rem;\n}\n\n.front-logo {\n  background-color: #fff;\n    border-radius: 1rem;\n    justify-content: center;\n    align-items: center;\n    width: 100%;\n    height: 100%;\n    display: flex;\n}\n\n.partner-logo {\n  height: 2rem;\n  height: 1.75rem;\n  height: 1.5rem;\n}\n\n.back-logo {\n  border-radius: .75rem;\n    justify-content: center;\n    align-items: center;\n    width: 100%;\n    height: 100%;\n    display: flex;\n    position: relative;\n}",
+  "reusabilityScore": 95,
+  "sourceUrl": "/mnt/d/NCO-Dashboard/downloads/dl-1767760355312-xv1atzk/index.html",
+  "fingerprint": {
+    "contentHash": "3bffeb2f9417aff6",
+    "structureHash": "6e6f3a88a8d8d54e",
+    "combined": "931357a6f3470a4e7f4f5054"
+  },
+  "metadata": {
+    "extractedAt": "2026-01-13T14:24:38.134Z",
+    "extractorType": "skill",
+    "version": "1.0.0",
+    "registeredAt": "2026-01-13T14:24:39.119Z"
+  }
+}

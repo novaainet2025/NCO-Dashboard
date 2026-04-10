@@ -1,0 +1,24 @@
+{
+  "id": "skill-d3b6c33feaa3-1768384406935",
+  "name": "IdeaButtonBlock",
+  "type": "skill",
+  "category": "button",
+  "tags": [
+    "component"
+  ],
+  "html": "<div class=\"idea-button-block\"><p class=\"heading-05\">$449</p><a aria-label=\"Order Link\" href=\"#Product\" class=\"price-button w-button\">Buy Now</a></div>",
+  "css": ".idea-button-block {\n  grid-column-gap:16px;grid-row-gap:16px;background-color:var(--_colors---primary-colors--dark);color:var(--_colors---primary-colors--white);text-align:center;border-radius:61px;align-items:center;margin-left:0;margin-right:0;padding:12px 12px 12px 24px;display:inline-flex\n}\n\n.heading-05 {\n  font-size:var(--_typography---font-size--headings--h5);line-height:var(--_typography---line-height--headings--h5);font-weight:var(--_typography---letter-spacing--headings--font-weight--medium)\n  font-size:var(--_typography---font-size--headings--h5);line-height:var(--_typography---line-height--headings--h5);font-weight:var(--_typography---letter-spacing--headings--font-weight--medium)\n  font-size:var(--_typography---font-size--headings--h5);line-height:var(--_typography---line-height--headings--h5);font-weight:var(--_typography---letter-spacing--headings--font-weight--medium)\n  font-size:var(--_typography---font-size--headings--h5);line-height:var(--_typography---line-height--headings--h5);font-weight:var(--_typography---letter-spacing--headings--font-weight--medium)\n}\n\n.price-button {\n  background-color:var(--_colors---colors--background--bg-brand);font-size:var(--_typography---font-size--paragraphs--text-lg);font-weight:var(--_typography---letter-spacing--headings--font-weight--semi-bold);text-align:center;border-radius:55px;width:100%;padding:12px 24px;transition:background-color .3s\n}\n\n.w-button {\n  color:#fff;line-height:inherit;cursor:pointer;background-color:#3898ec;border:0;border-radius:0;padding:9px 15px;text-decoration:none;display:inline-block\n}",
+  "reusabilityScore": 95,
+  "sourceUrl": "/mnt/d/NCO-Dashboard/downloads/dl-1767760355079-nl3wmx9/index.html",
+  "fingerprint": {
+    "contentHash": "32346102d339cc82",
+    "structureHash": "bb27b077b693a7fb",
+    "combined": "47eaaf7b53c04f6a21ff044b"
+  },
+  "metadata": {
+    "extractedAt": "2026-01-14T09:53:26.935Z",
+    "extractorType": "skill",
+    "version": "1.0.0",
+    "registeredAt": "2026-01-14T09:53:28.134Z"
+  }
+}

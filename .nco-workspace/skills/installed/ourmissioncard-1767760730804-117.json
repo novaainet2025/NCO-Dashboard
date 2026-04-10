@@ -1,0 +1,14 @@
+{
+  "id": "ourmissioncard-1767760730804-117",
+  "name": "OurMissionCard",
+  "type": "component",
+  "category": "UI Component",
+  "html": "<div class=\"our-mission-card\"><div class=\"reveal_img-main about-v2-our_mission\"><div class=\"img-wrapper-reveal\"><img src=\"../images/68d528122fb8d7f47f7b5bf5_oxbridge_images_(9)_(1).avif\" loading=\"lazy\" sizes=\"100vw\" srcset=\"../images/68d528122fb8d7f47f7b5bf5_oxbridge_images_(9)_(1)-p-500.avif 500w, ../images/68d528122fb8d7f47f7b5bf5_oxbridge_images_(9)_(1)-p-800.avif 800w, ../images/68d528122fb8d7f47f7b5bf5_oxbridge_images_(9)_(1)-p-1080.avif 1080w, ../images/68d528122fb8d7f47f7b5bf5_oxbridge_images_(9)_(1)-p-1600.avif 1600w, ../images/68d528122fb8d7f47f7b5bf5_oxbridge_images_(9)_(1)-p-2000.avif 2000w, ../images/68d528122fb8d7f47f7b5bf5_oxbridge_images_(9)_(1).avif 3840w\" alt=\"about\" class=\"reveal-image\"></div></div><div class=\"margin-y _40x24\"><h3 class=\"heading-custom-h4\">Our Mission</h3></div><div class=\"margin-bottom margin-16\"><p>Oxbridge University is dedicated to fostering a community of form the excellence, integrity, and lifelong learning. Guided by core values to &nbsp;that place equal emphasis on academic rigor, inclusivity, and social responsibility, Harbor provides a transformative.</p></div><p>Our mission is to empower students to reach their full potential form through high-quality education, innovative research. <br>Our vision is to be a globally recognized institution where academic excellence, innovation, and diversity intersect to shape future.</p></div>",
+  "css": "",
+  "source": "https://oxbridge-template.webflow.io",
+  "sourceFile": "about-v2/index.html",
+  "taskId": "dl-1767760355011-0kunbb2",
+  "reusabilityScore": 90,
+  "extractedAt": "2026-01-07T04:38:50.804Z",
+  "version": "1.0.0"
+}

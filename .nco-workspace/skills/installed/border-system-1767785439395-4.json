@@ -1,0 +1,25 @@
+{
+  "id": "border-system-1767785439395-4",
+  "name": "Border System",
+  "type": "style",
+  "category": "border",
+  "css": ":root {\n  --radius-none: 8px;\n  --radius-sm: 10px;\n  --radius-md: 11px;\n  --radius-lg: 15px;\n  --radius-xl: 16px;\n  --radius-2xl: 20px;\n  --radius-full: 50px;\n}",
+  "js": "",
+  "tags": [
+    "border",
+    "radius",
+    "design-system"
+  ],
+  "metadata": {
+    "complexity": 2,
+    "usageCount": 0,
+    "dependencies": []
+  },
+  "variants": [],
+  "source": "https://viral-sma.framer.website",
+  "sourceFile": "404/index.html",
+  "taskId": "dl-1767760824163-97x43xz",
+  "reusabilityScore": 20,
+  "extractedAt": "2026-01-07T11:30:39.395Z",
+  "version": "1.0.0"
+}

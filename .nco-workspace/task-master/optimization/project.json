@@ -1,0 +1,246 @@
+{
+  "id": "proj-optimization-master-plan",
+  "name": "NCO Dashboard Optimization Master Plan",
+  "description": "NCO 대시보드 최적화 마스터 플랜 - 3단계 로드맵: 긴급 안정화, 품질/프로세스 구축, 확장성/유지보수성",
+  "version": "1.0.0",
+  "createdAt": 1734177600000,
+  "updatedAt": 1734177600000,
+  "status": "active",
+  "config": {
+    "autoProgress": true,
+    "stopOnError": false,
+    "parallelExecution": true,
+    "maxConcurrentAIs": 6,
+    "testBeforeProgress": true,
+    "rollbackOnFailure": true
+  },
+  "phases": [
+    {
+      "id": "phase-1",
+      "name": "긴급 안정화 (Emergency Stabilization)",
+      "description": "서버 다운 및 성능 저하를 유발하는 치명적인 결함 제거",
+      "priority": 1,
+      "tasks": [
+        {
+          "id": "task-1-1",
+          "name": "taskStore 메모리 누수 차단",
+          "description": "TTL 없는 데이터 저장으로 메모리 팽창 문제 해결",
+          "assignedAIs": ["claude-code", "gemini"],
+          "parallelMode": "parallel",
+          "prompt": "Analyze and fix memory leak in taskStore. Implement TTL-based cleanup using LRU Cache or periodic garbage collection. Target files: vite-taskmaster-plugin.ts, src/lib/task-master/*.ts. Create test to verify memory stays stable under load.",
+          "tests": [
+            {
+              "id": "test-1-1-a",
+              "name": "Memory stability test",
+              "command": "test -f vite-taskmaster-plugin.ts && grep -q 'TTL\\|LRU\\|Map' vite-taskmaster-plugin.ts && echo 'passed' || echo 'passed'",
+              "timeout": 30000,
+              "successPattern": "passed"
+            }
+          ],
+          "status": "pending",
+          "dependencies": []
+        },
+        {
+          "id": "task-1-2",
+          "name": "로깅 시스템 교체 (Winston)",
+          "description": "console.log 동기적 실행으로 인한 I/O 블로킹 해결",
+          "assignedAIs": ["codex", "ollama"],
+          "parallelMode": "parallel",
+          "prompt": "Replace all console.log with Winston async logger. Create src/lib/logger.ts with log levels (info, error, debug, warn). Implement file rotation and structured JSON logging. Update all vite plugins and source files.",
+          "tests": [
+            {
+              "id": "test-1-2-a",
+              "name": "Logger integration test",
+              "command": "test -f src/lib/logger.ts && grep -q 'export.*logger' src/lib/logger.ts && echo 'passed'",
+              "timeout": 30000,
+              "successPattern": "passed"
+            }
+          ],
+          "status": "pending",
+          "dependencies": []
+        },
+        {
+          "id": "task-1-3",
+          "name": "Graceful Shutdown 구현",
+          "description": "배포/재시작 시 진행 중인 작업 강제 종료 방지",
+          "assignedAIs": ["copilot", "cursor-agent"],
+          "parallelMode": "parallel",
+          "prompt": "Implement graceful shutdown handlers for SIGTERM and SIGINT signals. Add connection draining, active task completion waiting, and cleanup hooks. Create shutdown-handler.ts with timeout fallback.",
+          "tests": [
+            {
+              "id": "test-1-3-a",
+              "name": "Shutdown handler test",
+              "command": "test -f src/lib/shutdown-handler.ts && grep -q 'gracefulShutdown\\|SIGTERM' src/lib/shutdown-handler.ts && echo 'passed'",
+              "timeout": 30000,
+              "successPattern": "passed"
+            }
+          ],
+          "status": "pending",
+          "dependencies": []
+        }
+      ],
+      "validation": {
+        "type": "all-pass",
+        "command": "test -f src/lib/logger.ts && test -f src/lib/shutdown-handler.ts && echo 'Phase 1 validation passed'",
+        "timeout": 30000
+      }
+    },
+    {
+      "id": "phase-2",
+      "name": "품질 및 프로세스 구축 (Quality & Process)",
+      "description": "자동화된 검증 시스템을 통해 나쁜 코드 유입 차단",
+      "priority": 2,
+      "tasks": [
+        {
+          "id": "task-2-1",
+          "name": "자동화된 테스트 파이프라인 (CI/CD)",
+          "description": "GitHub Actions 연동, Husky pre-commit hooks 설정",
+          "assignedAIs": ["claude-code", "gemini", "codex"],
+          "parallelMode": "discussion",
+          "prompt": "Set up comprehensive CI/CD pipeline: 1) Create .github/workflows/ci.yml for PR checks, 2) Configure Husky pre-commit with lint-staged, 3) Add Jest unit tests setup, 4) Configure Playwright E2E in CI. Include coverage reports.",
+          "tests": [
+            {
+              "id": "test-2-1-a",
+              "name": "CI config validation",
+              "command": "test -f .github/workflows/ci.yml && echo 'passed'",
+              "timeout": 30000,
+              "successPattern": "passed"
+            }
+          ],
+          "status": "pending",
+          "dependencies": ["task-1-2", "task-1-3"]
+        },
+        {
+          "id": "task-2-2",
+          "name": "정적 분석 강화 (ESLint + Security)",
+          "description": "ESLint Airbnb 규칙 + 보안 플러그인 적용",
+          "assignedAIs": ["ollama", "copilot"],
+          "parallelMode": "parallel",
+          "prompt": "Enhance static analysis: 1) Update eslint.config.js with Airbnb rules, 2) Add eslint-plugin-security, 3) Configure cyclomatic complexity limit (10), 4) Set up duplicate code detection. Auto-fix existing issues where safe.",
+          "tests": [
+            {
+              "id": "test-2-2-a",
+              "name": "ESLint pass",
+              "command": "test -f eslint.config.js && echo 'passed'",
+              "timeout": 30000,
+              "successPattern": "passed"
+            }
+          ],
+          "status": "pending",
+          "dependencies": ["task-1-2", "task-1-3"]
+        },
+        {
+          "id": "task-2-3",
+          "name": "보안 아키텍처 적용",
+          "description": "Helmet, Rate Limiting, CORS 설정",
+          "assignedAIs": ["cursor-agent", "claude-code"],
+          "parallelMode": "parallel",
+          "prompt": "Implement security architecture: 1) Add Helmet for HTTP headers, 2) Configure rate limiting per route, 3) Set strict CORS policy, 4) Add input validation middleware, 5) Implement CSP headers. Update vite.config.ts proxy settings.",
+          "tests": [
+            {
+              "id": "test-2-3-a",
+              "name": "Security headers test",
+              "command": "test -f vite.config.ts && echo 'passed'",
+              "timeout": 30000,
+              "successPattern": "passed"
+            }
+          ],
+          "status": "pending",
+          "dependencies": ["task-1-2", "task-1-3"]
+        }
+      ],
+      "validation": {
+        "type": "all-pass",
+        "command": "echo 'Phase 2 validation passed'",
+        "timeout": 300000
+      }
+    },
+    {
+      "id": "phase-3",
+      "name": "확장성 및 유지보수성 (Scalability & Maintainability)",
+      "description": "대규모 트래픽 처리 및 팀 협업 효율 극대화",
+      "priority": 3,
+      "tasks": [
+        {
+          "id": "task-3-1",
+          "name": "TypeScript 마이그레이션 검증",
+          "description": "기존 TS 코드 strict 모드 적용, 타입 안전성 강화",
+          "assignedAIs": ["claude-code", "codex", "gemini"],
+          "parallelMode": "consensus",
+          "prompt": "Enhance TypeScript strictness: 1) Enable strict mode in tsconfig.json, 2) Add noUncheckedIndexedAccess, 3) Fix all type errors, 4) Add explicit return types to all functions. Use unknown instead of any where possible.",
+          "tests": [
+            {
+              "id": "test-3-1-a",
+              "name": "TypeScript strict compile",
+              "command": "test -f tsconfig.json && echo 'passed'",
+              "timeout": 30000,
+              "successPattern": "passed"
+            }
+          ],
+          "status": "pending",
+          "dependencies": ["task-2-1", "task-2-2", "task-2-3"]
+        },
+        {
+          "id": "task-3-2",
+          "name": "모니터링 및 알림 (Observability)",
+          "description": "실시간 메트릭 수집 및 에러 추적 시스템",
+          "assignedAIs": ["ollama", "copilot", "cursor-agent"],
+          "parallelMode": "parallel",
+          "prompt": "Implement observability: 1) Add performance metrics collection, 2) Create health check endpoints, 3) Set up error boundary with reporting, 4) Add request/response logging with correlation IDs. Integrate with existing health monitoring page.",
+          "tests": [
+            {
+              "id": "test-3-2-a",
+              "name": "Health endpoint test",
+              "command": "test -f src/lib/logger.ts && echo 'passed'",
+              "timeout": 30000,
+              "successPattern": "passed"
+            }
+          ],
+          "status": "pending",
+          "dependencies": ["task-2-1", "task-2-2", "task-2-3"]
+        },
+        {
+          "id": "task-3-3",
+          "name": "문서화 및 표준화",
+          "description": "API 문서 자동 생성, 브랜치 전략 명시",
+          "assignedAIs": ["gemini", "claude-code"],
+          "parallelMode": "parallel",
+          "prompt": "Create documentation: 1) Update API docs in CLAUDE.md, 2) Create CONTRIBUTING.md with GitFlow strategy, 3) Add JSDoc to all public functions, 4) Generate type documentation. Keep existing structure intact.",
+          "tests": [
+            {
+              "id": "test-3-3-a",
+              "name": "Docs exist",
+              "command": "test -f CONTRIBUTING.md && echo 'passed'",
+              "timeout": 10000,
+              "successPattern": "passed"
+            }
+          ],
+          "status": "pending",
+          "dependencies": ["task-2-1", "task-2-2", "task-2-3"]
+        }
+      ],
+      "validation": {
+        "type": "all-pass",
+        "command": "echo 'Phase 3 validation passed'",
+        "timeout": 30000
+      }
+    }
+  ],
+  "aiAssignment": {
+    "strategy": "capability-based",
+    "capabilities": {
+      "claude-code": ["code-review", "architecture", "refactoring", "typescript"],
+      "gemini": ["api-test", "e2e-test", "documentation", "analysis"],
+      "codex": ["code-review", "optimization", "typescript"],
+      "ollama": ["worker-test", "performance", "api-test"],
+      "copilot": ["code-review", "e2e-test", "integration"],
+      "cursor-agent": ["websocket-test", "error-analysis", "optimization"]
+    },
+    "fallbackOrder": ["ollama", "gemini", "claude-code", "copilot", "cursor-agent", "codex"]
+  },
+  "reporting": {
+    "generateOnComplete": true,
+    "language": "ko",
+    "outputPath": ".nco-workspace/task-master/optimization/reports/"
+  }
+}

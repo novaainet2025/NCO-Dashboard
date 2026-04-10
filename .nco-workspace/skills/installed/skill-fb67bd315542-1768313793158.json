@@ -1,0 +1,25 @@
+{
+  "id": "skill-fb67bd315542-1768313793158",
+  "name": "WBackgroundvideoBackgroundvideoplaypausebutton",
+  "type": "skill",
+  "category": "button",
+  "tags": [
+    "component",
+    "video"
+  ],
+  "html": "<button type=\"button\" data-w-bg-video-control=\"true\" aria-controls=\"760e75b9-e61d-58c8-2dd5-06b55f433c6b-video\" class=\"w-backgroundvideo-backgroundvideoplaypausebutton controller is_home-v3 w-background-video--control\"><span><img src=\"../images/68d12f59caf5b84838f56a90_video_controller_(2).svg\" loading=\"lazy\" alt=\"Pause video\"></span><span hidden=\"\"><img loading=\"lazy\" alt=\"Play video\" src=\"../images/68d12f63785de5d33b213aa5_video_controller_(1).svg\"></span></button>",
+  "css": ".controller {\n  pointer-events: auto;\n    width: 35px;\n}\n\n.w-background-video--control {\n  background-color: #0000;\n    padding: 0;\n    position: absolute;\n    bottom: 1em;\n    right: 1em;\n}",
+  "reusabilityScore": 100,
+  "sourceUrl": "/mnt/d/NCO-Dashboard/downloads/dl-1767760355011-0kunbb2/about-v3/index.html",
+  "fingerprint": {
+    "contentHash": "75c3ec7fcf76dfbe",
+    "structureHash": "4dedff74c04a9370",
+    "combined": "7b4abcbcbfbb62e708b9576a"
+  },
+  "metadata": {
+    "extractedAt": "2026-01-13T14:16:33.158Z",
+    "extractorType": "skill",
+    "version": "1.0.0",
+    "registeredAt": "2026-01-13T14:16:33.490Z"
+  }
+}

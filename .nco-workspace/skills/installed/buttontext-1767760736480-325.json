@@ -1,0 +1,14 @@
+{
+  "id": "buttontext-1767760736480-325",
+  "name": "ButtonText",
+  "type": "component",
+  "category": "UI Component",
+  "html": "<div class=\"button-text alternate-text\" aria-label=\"Mobile\"><div class=\"gsap_split_word gsap_split_word1\" aria-hidden=\"true\" style=\"position: relative; display: inline-block;\"><div class=\"gsap_split_letter gsap_split_letter1\" aria-hidden=\"true\" style=\"position: relative; display: inline-block;\">M</div><div class=\"gsap_split_letter gsap_split_letter2\" aria-hidden=\"true\" style=\"position: relative; display: inline-block;\">o</div><div class=\"gsap_split_letter gsap_split_letter3\" aria-hidden=\"true\" style=\"position: relative; display: inline-block;\">b</div><div class=\"gsap_split_letter gsap_split_letter4\" aria-hidden=\"true\" style=\"position: relative; display: inline-block;\">i</div><div class=\"gsap_split_letter gsap_split_letter5\" aria-hidden=\"true\" style=\"position: relative; display: inline-block;\">l</div><div class=\"gsap_split_letter gsap_split_letter6\" aria-hidden=\"true\" style=\"position: relative; display: inline-block;\">e</div></div></div>",
+  "css": "div.gsap_split_word.gsap_split_word1 { position: relative; display: inline-block; }\n\ndiv.gsap_split_letter.gsap_split_letter1 { position: relative; display: inline-block; }\n\ndiv.gsap_split_letter.gsap_split_letter2 { position: relative; display: inline-block; }\n\ndiv.gsap_split_letter.gsap_split_letter3 { position: relative; display: inline-block; }\n\ndiv.gsap_split_letter.gsap_split_letter4 { position: relative; display: inline-block; }\n\ndiv.gsap_split_letter.gsap_split_letter5 { position: relative; display: inline-block; }\n\ndiv.gsap_split_letter.gsap_split_letter6 { position: relative; display: inline-block; }",
+  "source": "https://unusually.webflow.io",
+  "sourceFile": "project/space/index.html",
+  "taskId": "dl-1767760355312-xv1atzk",
+  "reusabilityScore": 95,
+  "extractedAt": "2026-01-07T04:38:56.480Z",
+  "version": "1.0.0"
+}

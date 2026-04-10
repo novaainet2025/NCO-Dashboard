@@ -1,0 +1,14 @@
+{
+  "id": "buttoncontact-1767760737075-49",
+  "name": "ButtonContact",
+  "type": "component",
+  "category": "UI Component",
+  "html": "<div class=\"button-contact\" style=\"will-change: transform; transform: translate3d(0px, 0px, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d;\"><img src=\"/api/downloader/file?path=%2Fmnt%2Fd%2FNCO-Dashboard%2Fdownloads%2Fdl-1767760355323-po9gab6%2Fimages%2F68d634a542c78e1f08f0325f_glitch_lab_app_2d0mk82tgi8_unsplash_1_(3).webp\" loading=\"lazy\" sizes=\"100vw\" srcset=\"/api/downloader/file?path=%2Fmnt%2Fd%2FNCO-Dashboard%2Fdownloads%2Fdl-1767760355323-po9gab6%2Fimages%2F68d634a542c78e1f08f0325f_glitch_lab_app_2d0mk82tgi8_unsplash_1_(3)-p-500.webp 500w, /api/downloader/file?path=%2Fmnt%2Fd%2FNCO-Dashboard%2Fdownloads%2Fdl-1767760355323-po9gab6%2Fimages%2F68d634a542c78e1f08f0325f_glitch_lab_app_2d0mk82tgi8_unsplash_1_(3)-p-800.webp 800w, /api/downloader/file?path=%2Fmnt%2Fd%2FNCO-Dashboard%2Fdownloads%2Fdl-1767760355323-po9gab6%2Fimages%2F68d634a542c78e1f08f0325f_glitch_lab_app_2d0mk82tgi8_unsplash_1_(3).webp 1000w\" alt=\"Abstract glitch swirl in rainbow colors.\" class=\"cover-image-hero\" style=\"will-change: transform; transform: translate3d(0px, 0px, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d;\"></div>",
+  "css": "div.button-contact { will-change: transform; transform: translate3d(0px, 0px, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d; }\n\nimg.cover-image-hero { will-change: transform; transform: translate3d(0px, 0px, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d; }",
+  "source": "https://kitpro-audrey.webflow.io",
+  "sourceFile": "index.html",
+  "taskId": "dl-1767760355323-po9gab6",
+  "reusabilityScore": 90,
+  "extractedAt": "2026-01-07T04:38:57.075Z",
+  "version": "1.0.0"
+}

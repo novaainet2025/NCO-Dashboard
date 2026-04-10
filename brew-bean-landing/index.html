@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Brew & Bean - Artisan Coffee Experience</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <!-- Navigation -->
+  <nav class="nav" id="nav">
+    <div class="nav-container">
+      <div class="nav-logo">
+        <span class="logo-icon">☕</span>
+        <span class="logo-text">Brew & Bean</span>
+      </div>
+      <ul class="nav-menu">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#coffees">Our Coffees</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <button class="nav-toggle" aria-label="Toggle navigation">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero" id="home">
+    <div class="hero-background">
+      <div class="hero-overlay"></div>
+      <div class="hero-pattern"></div>
+    </div>
+    <div class="hero-content">
+      <div class="hero-badge">Since 2015</div>
+      <h1 class="hero-title">
+        <span class="title-line">Crafting Perfect</span>
+        <span class="title-line title-accent">Coffee Moments</span>
+      </h1>
+      <p class="hero-description">
+        Experience the art of coffee at Brew & Bean. Every cup tells a story, 
+        every sip brings warmth. Join us for an unforgettable coffee journey.
+      </p>
+      <div class="hero-actions">
+        <a href="#coffees" class="btn btn-primary">Explore Our Coffees</a>
+        <a href="#contact" class="btn btn-secondary">Visit Us</a>
+      </div>
+    </div>
+    <div class="hero-scroll">
+      <div class="scroll-indicator"></div>
+    </div>
+  </section>
+
+  <!-- Coffee Cards Section -->
+  <section class="coffees" id="coffees">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-badge">Our Signature Blends</span>
+        <h2 class="section-title">Discover Your Perfect Cup</h2>
+        <p class="section-description">
+          Each blend is carefully crafted to deliver a unique experience, 
+          from bold and rich to smooth and delicate.
+        </p>
+      </div>
+      
+      <div class="coffee-grid">
+        <!-- Coffee Card 1 -->
+        <div class="coffee-card">
+          <div class="coffee-image">
+            <img 
+              src="https://images.pexels.com/photos/302899/pexels-photo-302899.jpeg?auto=compress&cs=tinysrgb&w=800&h=1200&fit=crop" 
+              alt="Espresso Blend"
+              loading="lazy"
+            >
+            <div class="coffee-overlay"></div>
+          </div>
+          <div class="coffee-content">
+            <div class="coffee-badge">Bold & Rich</div>
+            <h3 class="coffee-name">Espresso Blend</h3>
+            <p class="coffee-description">
+              A dark, intense blend with notes of dark chocolate and caramel. 
+              Perfect for those who love a strong, full-bodied coffee experience.
+            </p>
+            <div class="coffee-details">
+              <span class="detail-item">
+                <span class="detail-label">Origin:</span>
+                <span class="detail-value">Colombia, Brazil</span>
+              </span>
+              <span class="detail-item">
+                <span class="detail-label">Roast:</span>
+                <span class="detail-value">Dark</span>
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Coffee Card 2 -->
+        <div class="coffee-card">
+          <div class="coffee-image">
+            <img 
+              src="https://images.pexels.com/photos/302904/pexels-photo-302904.jpeg?auto=compress&cs=tinysrgb&w=800&h=1200&fit=crop" 
+              alt="Cappuccino Blend"
+              loading="lazy"
+            >
+            <div class="coffee-overlay"></div>
+          </div>
+          <div class="coffee-content">
+            <div class="coffee-badge">Smooth & Balanced</div>
+            <h3 class="coffee-name">Cappuccino Blend</h3>
+            <p class="coffee-description">
+              A perfectly balanced medium roast with hints of vanilla and hazelnut. 
+              Smooth, creamy, and delightfully aromatic.
+            </p>
+            <div class="coffee-details">
+              <span class="detail-item">
+                <span class="detail-label">Origin:</span>
+                <span class="detail-value">Ethiopia, Guatemala</span>
+              </span>
+              <span class="detail-item">
+                <span class="detail-label">Roast:</span>
+                <span class="detail-value">Medium</span>
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Coffee Card 3 -->
+        <div class="coffee-card">
+          <div class="coffee-image">
+            <img 
+              src="https://images.pexels.com/photos/302905/pexels-photo-302905.jpeg?auto=compress&cs=tinysrgb&w=800&h=1200&fit=crop" 
+              alt="Latte Blend"
+              loading="lazy"
+            >
+            <div class="coffee-overlay"></div>
+          </div>
+          <div class="coffee-content">
+            <div class="coffee-badge">Delicate & Floral</div>
+            <h3 class="coffee-name">Latte Blend</h3>
+            <p class="coffee-description">
+              A light, floral blend with citrus notes and a smooth finish. 
+              Ideal for those who prefer a gentle, nuanced coffee experience.
+            </p>
+            <div class="coffee-details">
+              <span class="detail-item">
+                <span class="detail-label">Origin:</span>
+                <span class="detail-value">Kenya, Costa Rica</span>
+              </span>
+              <span class="detail-item">
+                <span class="detail-label">Roast:</span>
+                <span class="detail-value">Light</span>
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section class="contact" id="contact">
+    <div class="container">
+      <div class="contact-wrapper">
+        <div class="contact-info">
+          <div class="section-header">
+            <span class="section-badge">Visit Us</span>
+            <h2 class="section-title">Come Experience Brew & Bean</h2>
+            <p class="section-description">
+              We're located in the heart of the city, ready to serve you 
+              the perfect cup of coffee. Stop by and say hello!
+            </p>
+          </div>
+
+          <div class="contact-details">
+            <div class="contact-item">
+              <div class="contact-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                  <circle cx="12" cy="10" r="3"></circle>
+                </svg>
+              </div>
+              <div class="contact-content">
+                <h3 class="contact-label">Address</h3>
+                <p class="contact-value">123 Coffee Street<br>Downtown District<br>City, State 12345</p>
+              </div>
+            </div>
+
+            <div class="contact-item">
+              <div class="contact-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                </svg>
+              </div>
+              <div class="contact-content">
+                <h3 class="contact-label">Phone</h3>
+                <p class="contact-value">
+                  <a href="tel:+1234567890">(123) 456-7890</a>
+                </p>
+              </div>
+            </div>
+
+            <div class="contact-item">
+              <div class="contact-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                  <polyline points="22,6 12,13 2,6"></polyline>
+                </svg>
+              </div>
+              <div class="contact-content">
+                <h3 class="contact-label">Email</h3>
+                <p class="contact-value">
+                  <a href="mailto:hello@brewandbean.com">hello@brewandbean.com</a>
+                </p>
+              </div>
+            </div>
+
+            <div class="contact-item">
+              <div class="contact-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <polyline points="12 6 12 12 16 14"></polyline>
+                </svg>
+              </div>
+              <div class="contact-content">
+                <h3 class="contact-label">Hours</h3>
+                <p class="contact-value">
+                  Monday - Friday: 7:00 AM - 8:00 PM<br>
+                  Saturday - Sunday: 8:00 AM - 9:00 PM
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="contact-map">
+          <div class="map-placeholder">
+            <div class="map-content">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                <circle cx="12" cy="10" r="3"></circle>
+              </svg>
+              <p>Map View</p>
+              <span>123 Coffee Street, Downtown District</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-brand">
+          <div class="footer-logo">
+            <span class="logo-icon">☕</span>
+            <span class="logo-text">Brew & Bean</span>
+          </div>
+          <p class="footer-tagline">Crafting perfect coffee moments since 2015</p>
+        </div>
+        <div class="footer-links">
+          <div class="footer-column">
+            <h4>Quick Links</h4>
+            <ul>
+              <li><a href="#home">Home</a></li>
+              <li><a href="#coffees">Our Coffees</a></li>
+              <li><a href="#contact">Contact</a></li>
+            </ul>
+          </div>
+          <div class="footer-column">
+            <h4>Connect</h4>
+            <ul>
+              <li><a href="#" aria-label="Facebook">Facebook</a></li>
+              <li><a href="#" aria-label="Instagram">Instagram</a></li>
+              <li><a href="#" aria-label="Twitter">Twitter</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2025 Brew & Bean. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="./main.js"></script>
+</body>
+</html>

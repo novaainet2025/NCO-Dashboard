@@ -1,0 +1,25 @@
+{
+  "id": "skill-eff0eb4b978e-1767761740627",
+  "name": "PasswordFormInputFieldWrapper",
+  "type": "skill",
+  "category": "form",
+  "tags": [
+    "utility",
+    "interactive"
+  ],
+  "html": "<div class=\"password-form-input-field-wrapper\"><img loading=\"lazy\" src=\"../images/68b20297e07cb473efb8d522_Password_Form_Input_Field_Icon.svg\" alt=\"Key\" class=\"password-form-input-field-icon\"><input class=\"password-form-input-field w-password-page w-input\" maxlength=\"256\" name=\"pass\" data-name=\"field\" placeholder=\"Enter your password\" type=\"password\" id=\"pass\" style=\"\"></div>",
+  "css": ".password-form-input-field-wrapper {\n  flex-flow: column;\n    justify-content: center;\n    align-items: flex-start;\n    margin-bottom: 24px;\n    display: flex;\n    position: relative;\n  margin-bottom: 16px;\n}\n\n.password-form-input-field-icon {\n  position: absolute;\n    inset: auto auto auto 20px;\n}\n\n.password-form-input-field {\n  color: var(--_colors-plates---gray);\n    font-size: var(--_typography---paragraphs--md-body);\n    background-color: #fff0;\n    border: 1px solid #0000001a;\n    border-radius: 8px;\n    min-height: 56px;\n    margin-bottom: 0;\n    padding-left: 46px;\n    padding-right: 46px;\n  min-height: 45px;\n  min-height: 42px;\n}\n\n.w-input {\n  color: #333;\n    vertical-align: middle;\n    background-color: #fff;\n    border: 1px solid #ccc;\n    width: 100%;\n    height: 38px;\n    margin-bottom: 10px;\n    padding: 8px 12px;\n    font-size: 14px;\n    line-height: 1.42857;\n    display: block;\n}",
+  "reusabilityScore": 90,
+  "sourceUrl": "https://ritovex.webflow.io/401/index.html",
+  "fingerprint": {
+    "contentHash": "16f355cf89f0eba8",
+    "structureHash": "db46bb10448beb3f",
+    "combined": "c67c42c299b3804d81e132f7"
+  },
+  "metadata": {
+    "extractedAt": "2026-01-07T04:55:40.627Z",
+    "extractorType": "skill",
+    "version": "1.0.0",
+    "registeredAt": "2026-01-07T04:55:42.736Z"
+  }
+}

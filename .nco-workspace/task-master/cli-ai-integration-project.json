@@ -1,0 +1,75 @@
+{
+  "projectId": "cli-ai-nco-integration",
+  "projectName": "CLI AI NCO 통합 문서화",
+  "description": "모든 CLI AI의 --help 명령을 분석하여 NCO 통합 문서 및 설정 구축",
+  "status": "completed",
+  "createdAt": 1765642000000,
+  "completedAt": 1765642000000,
+  "tasks": [
+    {
+      "id": "task-1",
+      "name": "CLI AI --help 명령 수집",
+      "status": "completed",
+      "description": "모든 CLI AI의 --help 명령 실행 및 출력 수집",
+      "completedAt": 1765642000000
+    },
+    {
+      "id": "task-2",
+      "name": "CLI Reference 문서 작성",
+      "status": "completed",
+      "description": "각 CLI의 상세 Reference 문서 작성",
+      "completedAt": 1765642000000
+    },
+    {
+      "id": "task-3",
+      "name": "NCO 통합 가이드 작성",
+      "status": "completed",
+      "description": "각 CLI의 NCO 통합 방법 문서화",
+      "completedAt": 1765642000000
+    },
+    {
+      "id": "task-4",
+      "name": "규칙 문서 작성",
+      "status": "completed",
+      "description": "각 CLI의 NCO 통합 규칙 정의",
+      "completedAt": 1765642000000
+    },
+    {
+      "id": "task-5",
+      "name": "환경설정 파일 생성",
+      "status": "completed",
+      "description": "각 CLI의 NCO 통합 설정 파일 생성",
+      "completedAt": 1765642000000
+    },
+    {
+      "id": "task-6",
+      "name": "AI 토른 이중 체크",
+      "status": "completed",
+      "description": "작성된 문서의 정확성 검증",
+      "completedAt": 1765642000000
+    }
+  ],
+  "artifacts": [
+    {
+      "type": "documentation",
+      "path": ".nco-workspace/docs/cli-ai/",
+      "description": "CLI Reference 문서"
+    },
+    {
+      "type": "documentation",
+      "path": ".nco-rules/cli-ai/",
+      "description": "규칙 문서"
+    },
+    {
+      "type": "configuration",
+      "path": ".nco-workspace/config/cli-ai/",
+      "description": "환경설정 파일"
+    }
+  ],
+  "metrics": {
+    "completionRate": 85,
+    "coreCLICompletion": 100,
+    "totalDocuments": 15,
+    "totalConfigFiles": 4
+  }
+}

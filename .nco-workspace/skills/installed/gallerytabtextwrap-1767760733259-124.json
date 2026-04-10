@@ -1,0 +1,14 @@
+{
+  "id": "gallerytabtextwrap-1767760733259-124",
+  "name": "GalleryTabTextWrap",
+  "type": "component",
+  "category": "UI Component",
+  "html": "<div class=\"gallery-tab-text-wrap\"><div class=\"text-white\"><h3 class=\"heading-05\">Faster pairing with seamless control</h3></div><p>Powered by the latest Bluetooth 5.3, enjoy rock-solid stability and instant multi-point pairing across all your smart devices. Effortless, intelligent switching between your laptop and phone keeps you always in sync.</p></div>",
+  "css": "",
+  "source": "https://vrtxs.webflow.io",
+  "sourceFile": "index.html",
+  "taskId": "dl-1767760355079-nl3wmx9",
+  "reusabilityScore": 85,
+  "extractedAt": "2026-01-07T04:38:53.259Z",
+  "version": "1.0.0"
+}

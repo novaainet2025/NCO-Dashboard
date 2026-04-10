@@ -1,0 +1,14 @@
+{
+  "id": "navbuttonwrap-1767760732989-24",
+  "name": "NavButtonWrap",
+  "type": "component",
+  "category": "UI Component",
+  "html": "<div class=\"nav-button-wrap desktop-only\"><a href=\"#Product\" aria-label=\"Order Link\" class=\"button w-inline-block\"><p class=\"heading-06\">Pre-order</p></a></div>",
+  "css": "",
+  "source": "https://vrtxs.webflow.io",
+  "sourceFile": "index.html",
+  "taskId": "dl-1767760355079-nl3wmx9",
+  "reusabilityScore": 95,
+  "extractedAt": "2026-01-07T04:38:52.989Z",
+  "version": "1.0.0"
+}

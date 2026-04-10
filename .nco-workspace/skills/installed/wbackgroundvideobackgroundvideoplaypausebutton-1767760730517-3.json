@@ -1,0 +1,14 @@
+{
+  "id": "wbackgroundvideobackgroundvideoplaypausebutton-1767760730517-3",
+  "name": "WBackgroundvideoBackgroundvideoplaypausebutton",
+  "type": "component",
+  "category": "UI Component",
+  "html": "<button type=\"button\" data-w-bg-video-control=\"true\" aria-controls=\"3355ee31-fa75-cfa0-6a77-873ce930977c-video\" class=\"w-backgroundvideo-backgroundvideoplaypausebutton controller w-background-video--control\"><span><img src=\"../images/68d12f59caf5b84838f56a90_video_controller_(2).svg\" loading=\"lazy\" alt=\"Pause video\"></span><span hidden=\"\"><img loading=\"lazy\" alt=\"Play video\" src=\"../images/68d12f63785de5d33b213aa5_video_controller_(1).svg\"></span></button>",
+  "css": "",
+  "source": "https://oxbridge-template.webflow.io",
+  "sourceFile": "about-v1/index.html",
+  "taskId": "dl-1767760355011-0kunbb2",
+  "reusabilityScore": 100,
+  "extractedAt": "2026-01-07T04:38:50.517Z",
+  "version": "1.0.0"
+}

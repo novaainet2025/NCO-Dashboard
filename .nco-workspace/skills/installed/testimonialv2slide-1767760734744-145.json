@@ -1,0 +1,14 @@
+{
+  "id": "testimonialv2slide-1767760734744-145",
+  "name": "TestimonialV2Slide",
+  "type": "component",
+  "category": "UI Component",
+  "html": "<div class=\"testimonial-v2-slide w-slide\" aria-label=\"1 of 4\" role=\"group\" style=\"transition: all; transform: translateX(0px); opacity: 1;\"><a href=\"#\" class=\"testimonial-v2-vedio w-inline-block w-lightbox\" aria-label=\"open lightbox\" aria-haspopup=\"dialog\"><img src=\"../../images/68b60dfd7dfeccf884edbdd4_Frame_2085664227.png\" loading=\"lazy\" alt=\"\" class=\"testimonial-v2-vedio-img\"><div class=\"testimonial-slider-vedio-content-wrap\"><div class=\"testimonial-v2-vedio-top-content\"><img src=\"../../images/68b60ebee319bca39cb68e5d_Frame_1321318601_(1).png\" loading=\"lazy\" alt=\"\" class=\"testimonial-reating-img\"><div class=\"testimonial-v2-rate\">4.9/5</div></div><img src=\"../../images/68b610bd069da781c2c07bf9_Frame_2085664232.svg\" loading=\"lazy\" alt=\"\" class=\"testimonial-v2-vedio-icon\"><div class=\"testimonial-v2-athor-flex\"><h5 class=\"testimonial-v2-author\">Ronald Richards</h5><div class=\"testimonial-v2-text\">Laravel developer</div></div></div><script type=\"application/json\" class=\"w-json\">{\n  \"items\": [\n    {\n      \"url\": \"https://www.youtube.com/watch?v=OLWSh7VZIRU\",\n      \"originalUrl\": \"https://www.youtube.com/watch?v=OLWSh7VZIRU\",\n      \"width\": 940,\n      \"height\": 528,\n      \"thumbnailUrl\": \"https://i.ytimg.com/vi/OLWSh7VZIRU/hqdefault.jpg\",\n      \"html\": \"<iframe class=\\\"embedly-embed\\\" src=\\\"//cdn.embedly.com/widgets/media.html?src=https%3A%2F%2Fwww.youtube.com%2Fembed%2FOLWSh7VZIRU%3Ffeature%3Doembed&display_name=YouTube&url=https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3DOLWSh7VZIRU&image=https%3A%2F%2Fi.ytimg.com%2Fvi%2FOLWSh7VZIRU%2Fhqdefault.jpg&type=text%2Fhtml&schema=youtube\\\" width=\\\"940\\\" height=\\\"528\\\" scrolling=\\\"no\\\" title=\\\"YouTube embed\\\" frameborder=\\\"0\\\" allow=\\\"autoplay; fullscreen; encrypted-media; picture-in-picture;\\\" allowfullscreen=\\\"true\\\"></iframe>\",\n      \"type\": \"video\"\n    }\n  ],\n  \"group\": \"\"\n}</script></a></div>",
+  "css": "div.testimonial-v2-slide.w-slide { transition: all; transform: translateX(0px); opacity: 1; }",
+  "source": "https://vistraa.webflow.io",
+  "sourceFile": "home-pages/home-02/index.html",
+  "taskId": "dl-1767760355238-31uvkwa",
+  "reusabilityScore": 80,
+  "extractedAt": "2026-01-07T04:38:54.744Z",
+  "version": "1.0.0"
+}

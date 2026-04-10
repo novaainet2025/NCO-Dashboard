@@ -1,0 +1,14 @@
+{
+  "id": "card3-1767760733933-35",
+  "name": "Card3",
+  "type": "component",
+  "category": "UI Component",
+  "html": "<div data-w-id=\"5daca492-060a-69d8-58c2-f7617508d084\" style=\"opacity: 1; transform: translate3d(0px, 0px, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d;\" class=\"card-3\"><div data-w-id=\"30921add-b727-7bcb-e20b-9b819761b4c1\" class=\"small-card\"><div class=\"div-block-196\"><img src=\"images/67adb22b8be398062d992b05_genome.jpg\" loading=\"lazy\" alt=\"\" sizes=\"(max-width: 624px) 100vw, 624px\" srcset=\"images/67adb22b8be398062d992b05_genome-p-500.jpg 500w, images/67adb22b8be398062d992b05_genome.jpg 624w\" class=\"avatar\"><a href=\"https://www.wrappixel.com/\" target=\"_blank\" class=\"div-block-197 w-inline-block\"><div class=\"div-block-198\"><img src=\"images/68e7aa7a27b1149298a5e8ad_round-arrow-right.svg\" loading=\"lazy\" alt=\"\" class=\"image-30\"></div></a></div><p class=\"heading-7\">Genome</p></div><div class=\"chips\"><a href=\"#\" class=\"link-block-2 w-inline-block\"><div>Brand identity design</div></a><a href=\"#\" class=\"link-block-2 w-inline-block\"><div>UX Research</div></a></div></div>",
+  "css": "div.card-3 { opacity: 1; transform: translate3d(0px, 0px, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d; }",
+  "source": "https://awakeagency.webflow.io",
+  "sourceFile": "index.html",
+  "taskId": "dl-1767760355150-b8l3s2n",
+  "reusabilityScore": 92,
+  "extractedAt": "2026-01-07T04:38:53.933Z",
+  "version": "1.0.0"
+}

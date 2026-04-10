@@ -1,0 +1,25 @@
+{
+  "id": "skill-04e52b185cd1-1767761740627",
+  "name": "WCommerceCommercecartform",
+  "type": "skill",
+  "category": "footer",
+  "tags": [
+    "component",
+    "interactive"
+  ],
+  "html": "<form style=\"display:none\" class=\"w-commerce-commercecartform\" data-node-type=\"commerce-cart-form\"><script type=\"text/x-wf-template\" id=\"wf-template-439643bd-749d-d82a-1452-a3ef26ea69ea\"></script><div class=\"w-commerce-commercecartlist cart-list\" data-wf-collection=\"database.commerceOrder.userItems\" data-wf-template-id=\"wf-template-439643bd-749d-d82a-1452-a3ef26ea69ea\"></div><div class=\"w-commerce-commercecartfooter cart-footer\"><div aria-live=\"polite\" aria-atomic=\"true\" class=\"w-commerce-commercecartlineitem cart-line-item\"><div class=\"cart-footer-subtotal-title\">Subtotal</div><div class=\"w-commerce-commercecartordervalue cart-footer-price\"></div></div><div><a href=\"../checkout/index.html\" value=\"Continue to Checkout\" class=\"w-commerce-commercecartcheckoutbutton primary-button-inner\" data-loading-text=\"Hang Tight...\" data-node-type=\"cart-checkout-button\">Continue to Checkout</a></div></div></form>",
+  "css": "form.w-commerce-commercecartform { display:none }\n\n.w-commerce-commercecartform {\n  flex-direction: column;\n    flex: 1;\n    justify-content: flex-start;\n    display: flex;\n}\n\n.w-commerce-commercecartlist {\n  -webkit-overflow-scrolling: touch;\n    flex: 1;\n    padding: 12px 24px;\n    overflow: auto;\n}\n\n.cart-list {\n  padding: 0 0 28px;\n}\n\n.w-commerce-commercecartfooter {\n  border-top: 1px solid #e6e6e6;\n    flex-direction: column;\n    flex: none;\n    padding: 16px 24px 24px;\n    display: flex;\n}\n\n.cart-footer {\n  border-top-color: #00000014;\n    padding: 28px 0;\n  padding-top: 24px;\n      padding-bottom: 24px;\n}\n\n.w-commerce-commercecartlineitem {\n  flex: none;\n    justify-content: space-between;\n    align-items: baseline;\n    margin-bottom: 16px;\n    display: flex;\n}\n\n.cart-line-item {\n  margin-bottom: 20px;\n  margin-bottom: 24px;\n}\n\n.cart-footer-subtotal-title {\n  color: var(--_colors-plates---primary);\n    font-size: 24px;\n  font-size: 18px;\n}\n\n.w-commerce-commercecartordervalue {\n  font-weight: 700;\n}\n\n.cart-footer-price {\n  color: var(--_colors-plates---primary);\n    font-size: 24px;\n    font-weight: 400;\n  font-size: 22px;\n  font-size: 18px;\n}\n\n.w-commerce-commercecartcheckoutbutton {\n  color: #fff;\n    cursor: pointer;\n    -webkit-appearance: none;\n    appearance: none;\n    text-align: center;\n    background-color: #3898ec;\n    border-width: 0;\n    border-radius: 2px;\n    align-items: center;\n    padding: 9px 15px;\n    text-decoration: none;\n    display: block;\n}\n\n.primary-button-inner {\n  grid-column-gap: 8px;\n    background-color: var(--_colors-plates---primary);\n    color: var(--_colors-plates---white);\n    font-size: var(--_typography---paragraphs--buttons);\n    border-radius: 5px;\n    flex-flow: row;\n    justify-content: center;\n    align-items: center;\n    padding: 14px 24px;\n    line-height: 150%;\n    text-decoration: none;\n    display: flex;\n    position: relative;\n    overflow: hidden;\n  padding-top: 13px;\n      padding-bottom: 13px;\n      font-weight: 400;\n  padding-top: 10px;\n      padding-bottom: 10px;\n  grid-column-gap: 5px;\n      padding-left: 22px;\n      padding-right: 22px;\n      line-height: 140%;\n}",
+  "reusabilityScore": 77,
+  "sourceUrl": "https://ritovex.webflow.io/401/index.html",
+  "fingerprint": {
+    "contentHash": "e99706d03ead1aa5",
+    "structureHash": "2717b4315f282325",
+    "combined": "7623c5872c1cf8872bc62732"
+  },
+  "metadata": {
+    "extractedAt": "2026-01-07T04:55:40.627Z",
+    "extractorType": "skill",
+    "version": "1.0.0",
+    "registeredAt": "2026-01-07T04:55:45.335Z"
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "version": "2.0",
+  "lastUpdated": "2026-02-01T12:00:00.000Z",
+  "activeFeatures": [],
+  "primaryFeature": null,
+  "features": {
+    "cli-command-claude-code-migration": {
+      "phase": "completed",
+      "matchRate": 100,
+      "completedAt": "2026-02-01T10:00:00.000Z",
+      "reportPath": "docs/04-report/features/cli-command-claude-code-migration.report.md"
+    },
+    "vite-performance-optimization": {
+      "phase": "archived",
+      "matchRate": 95,
+      "startedAt": "2026-02-01T11:10:00.000Z",
+      "completedAt": "2026-02-01T12:10:00.000Z",
+      "archivedAt": "2026-02-01T12:15:00.000Z",
+      "archivedTo": "docs/archive/2026-02/vite-performance-optimization/"
+    }
+  },
+  "pipeline": {
+    "currentPhase": 1,
+    "level": "Dynamic",
+    "phaseHistory": []
+  },
+  "session": {
+    "startedAt": "2026-01-30T13:50:25.956Z",
+    "onboardingCompleted": false,
+    "lastActivity": "2026-02-01T12:00:00.000Z"
+  },
+  "history": [
+    {
+      "feature": "cli-command-claude-code-migration",
+      "action": "report",
+      "timestamp": "2026-02-01T10:00:00.000Z",
+      "matchRate": 100
+    },
+    {
+      "feature": "vite-performance-optimization",
+      "action": "plan",
+      "timestamp": "2026-02-01T11:10:00.000Z",
+      "matchRate": null
+    },
+    {
+      "feature": "vite-performance-optimization",
+      "action": "analyze",
+      "timestamp": "2026-02-01T12:00:00.000Z",
+      "matchRate": 95
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "id": "skill-200180898d2f-1767761241369",
+  "name": "FramerFormTextInput",
+  "type": "skill",
+  "category": "form",
+  "tags": [
+    "utility",
+    "interactive"
+  ],
+  "html": "<div class=\"framer-form-text-input framer-form-input-wrapper framer-t6lru\" style=\"--framer-input-border-bottom-width: 1px; --framer-input-border-color: var(--token-6d563747-b62b-410c-9b86-e78d45abd919, rgb(229, 231, 235)); --framer-input-border-left-width: 1px; --framer-input-border-radius-bottom-left: 1000px; --framer-input-border-radius-bottom-right: 1000px; --framer-input-border-radius-top-left: 1000px; --framer-input-border-radius-top-right: 1000px; --framer-input-border-right-width: 1px; --framer-input-border-style: solid; --framer-input-border-top-width: 1px; --framer-input-font-color: var(--token-339c53a4-6403-428e-9760-233187b03aa1, rgb(23, 23, 23)); --framer-input-icon-color: rgb(153, 153, 153); --framer-input-placeholder-color: var(--token-7a7eea7e-1a34-40d2-9031-46365a7daac5, rgb(107, 114, 128)); opacity: 1;\"><input type=\"email\" required=\"\" name=\"Email\" placeholder=\"Enter your email\" class=\"framer-form-input framer-form-input-empty\" value=\"\" style=\"\"></div>",
+  "css": "div.framer-form-text-input.framer-form-input-wrapper { --framer-input-border-bottom-width: 1px; --framer-input-border-color: var(--token-6d563747-b62b-410c-9b86-e78d45abd919, rgb(229, 231, 235)); --framer-input-border-left-width: 1px; --framer-input-border-radius-bottom-left: 1000px; --framer-input-border-radius-bottom-right: 1000px; --framer-input-border-radius-top-left: 1000px; --framer-input-border-radius-top-right: 1000px; --framer-input-border-right-width: 1px; --framer-input-border-style: solid; --framer-input-border-top-width: 1px; --framer-input-font-color: var(--token-339c53a4-6403-428e-9760-233187b03aa1, rgb(23, 23, 23)); --framer-input-icon-color: rgb(153, 153, 153); --framer-input-placeholder-color: var(--token-7a7eea7e-1a34-40d2-9031-46365a7daac5, rgb(107, 114, 128)); opacity: 1; }",
+  "reusabilityScore": 90,
+  "sourceUrl": "https://fizens.framer.ai/404/index.html",
+  "fingerprint": {
+    "contentHash": "6213888e4146f7ce",
+    "structureHash": "71408e99baf0c437",
+    "combined": "bdb4c7297e5d4980b6cfe08b"
+  },
+  "metadata": {
+    "extractedAt": "2026-01-07T04:47:21.369Z",
+    "extractorType": "skill",
+    "version": "1.0.0",
+    "registeredAt": "2026-01-07T04:47:22.332Z"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "id": "skill-0ca77ed3f4ea-1768313805506",
+  "name": "CardHero",
+  "type": "skill",
+  "category": "hero",
+  "tags": [
+    "component",
+    "interactive"
+  ],
+  "html": "<div class=\"card-hero one\" data-base-x=\"0\" data-base-y=\"0\" style=\"touch-action: none; cursor: grab; user-select: none; translate: none; rotate: none; scale: none; opacity: 1; transform: translate(0%, 3.9052%) translate3d(0px, 0px, 0px);\"><img src=\"/api/downloader/file?path=%2Fmnt%2Fd%2FNCO-Dashboard%2Fdownloads%2Fdl-1767760355323-po9gab6%2Fimages%2F68c3c671e2d58e50e65d393c_steve_johnson_rpyuwecsirg_unsplash.webp\" loading=\"lazy\" sizes=\"(max-width: 767px) 100vw, (max-width: 947px) 95vw, 900px\" srcset=\"/api/downloader/file?path=%2Fmnt%2Fd%2FNCO-Dashboard%2Fdownloads%2Fdl-1767760355323-po9gab6%2Fimages%2F68c3c671e2d58e50e65d393c_steve_johnson_rpyuwecsirg_unsplash-p-500.webp 500w, /api/downloader/file?path=%2Fmnt%2Fd%2FNCO-Dashboard%2Fdownloads%2Fdl-1767760355323-po9gab6%2Fimages%2F68c3c671e2d58e50e65d393c_steve_johnson_rpyuwecsirg_unsplash-p-800.webp 800w, /api/downloader/file?path=%2Fmnt%2Fd%2FNCO-Dashboard%2Fdownloads%2Fdl-1767760355323-po9gab6%2Fimages%2F68c3c671e2d58e50e65d393c_steve_johnson_rpyuwecsirg_unsplash.webp 900w\" alt=\"3D crystal rods stacked diagonally with light reflections.\" class=\"cover-image-hero\" style=\"touch-action: none;\"></div>",
+  "css": "div.card-hero.one { touch-action: none; cursor: grab; user-select: none; translate: none; rotate: none; scale: none; opacity: 1; transform: translate(0%, 3.9052%) translate3d(0px, 0px, 0px); }\n\n.card-hero {\n  background-color:#0000;border-radius:1vw;width:12vw;height:16vw;position:absolute;overflow:hidden;transform:none;box-shadow:0 1px 15px 6px #0000000f\n}\n\n.cover-image-hero {\n  object-fit:cover;border-radius:1vw;width:100vw;max-width:100%;height:100%;overflow:clip\n}\n\nimg.cover-image-hero { touch-action: none; }",
+  "reusabilityScore": 94,
+  "sourceUrl": "https://kitpro-audrey.webflow.io/",
+  "fingerprint": {
+    "contentHash": "05da6efbe51be31d",
+    "structureHash": "00c25f6e1dd787aa",
+    "combined": "602a657e7284ceb4f298e351"
+  },
+  "metadata": {
+    "extractedAt": "2026-01-13T14:16:45.506Z",
+    "extractorType": "skill",
+    "version": "1.0.0",
+    "registeredAt": "2026-01-13T14:16:45.656Z"
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "id": "skill-78250fbeaa19-1768313805506",
+  "name": "WDropdownList3",
+  "type": "skill",
+  "category": "navigation",
+  "tags": [
+    "component"
+  ],
+  "html": "<nav class=\"paragraph-faq w-dropdown-list\" id=\"w-dropdown-list-3\" aria-labelledby=\"w-dropdown-toggle-3\"><div>Yes. We offer revisions to refine and perfect the final product, making sure it meets your expectations and achieves the desired impact.</div></nav>",
+  "css": ".paragraph-faq {\n  color:var(--color-style--secondary-color-1);font-size:var(--paragraph-all-device--paragraph-size);line-height:var(--paragraph-all-device--paragraph-height);background-color:#0000;flex:none;margin-top:10px;display:block;position:static\n  margin-top:10px\n}\n\n.w-dropdown-list {\n  background:#ddd;min-width:100%;display:none;position:absolute\n}",
+  "reusabilityScore": 90,
+  "sourceUrl": "https://kitpro-audrey.webflow.io/",
+  "fingerprint": {
+    "contentHash": "1b2c2a006d9a250a",
+    "structureHash": "a5a746274f216847",
+    "combined": "9bb224df28c81498a280f5fc"
+  },
+  "metadata": {
+    "extractedAt": "2026-01-13T14:16:45.506Z",
+    "extractorType": "skill",
+    "version": "1.0.0",
+    "registeredAt": "2026-01-13T14:16:45.702Z"
+  }
+}

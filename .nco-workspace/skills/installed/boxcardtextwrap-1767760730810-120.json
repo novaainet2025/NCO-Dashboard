@@ -1,0 +1,14 @@
+{
+  "id": "boxcardtextwrap-1767760730810-120",
+  "name": "BoxCardTextWrap",
+  "type": "component",
+  "category": "UI Component",
+  "html": "<div class=\"box-card-text-wrap\"><div class=\"card-title-wrap is_category\"><h2 class=\"heading-custom-h5\">Experienced Faculty</h2></div><div class=\"box-button-wrap\"><p>Mentors with real insight.</p></div></div>",
+  "css": "",
+  "source": "https://oxbridge-template.webflow.io",
+  "sourceFile": "about-v2/index.html",
+  "taskId": "dl-1767760355011-0kunbb2",
+  "reusabilityScore": 90,
+  "extractedAt": "2026-01-07T04:38:50.810Z",
+  "version": "1.0.0"
+}

@@ -1,0 +1,24 @@
+{
+  "id": "skill-5104960edafc-1768313805506",
+  "name": "WDropdownList2",
+  "type": "skill",
+  "category": "navigation",
+  "tags": [
+    "component"
+  ],
+  "html": "<nav class=\"paragraph-faq w-dropdown-list\" id=\"w-dropdown-list-2\" aria-labelledby=\"w-dropdown-toggle-2\"><div>Project timelines depend on complexity, but most are completed within 2–6 weeks. We’ll provide a clear schedule at the start so you always know what to expect.</div></nav>",
+  "css": ".paragraph-faq {\n  color:var(--color-style--secondary-color-1);font-size:var(--paragraph-all-device--paragraph-size);line-height:var(--paragraph-all-device--paragraph-height);background-color:#0000;flex:none;margin-top:10px;display:block;position:static\n  margin-top:10px\n}\n\n.w-dropdown-list {\n  background:#ddd;min-width:100%;display:none;position:absolute\n}",
+  "reusabilityScore": 90,
+  "sourceUrl": "https://kitpro-audrey.webflow.io/",
+  "fingerprint": {
+    "contentHash": "06c86e9307a6e5f7",
+    "structureHash": "e118ce6305b9b46a",
+    "combined": "f235e64d8ea4d6c8ea548ed7"
+  },
+  "metadata": {
+    "extractedAt": "2026-01-13T14:16:45.506Z",
+    "extractorType": "skill",
+    "version": "1.0.0",
+    "registeredAt": "2026-01-13T14:16:45.699Z"
+  }
+}

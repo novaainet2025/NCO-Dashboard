@@ -1,0 +1,14 @@
+{
+  "id": "teammemberimagewrapper-1767760735655-85",
+  "name": "TeamMemberImageWrapper",
+  "type": "section",
+  "category": "Layout",
+  "html": "<div class=\"team-member-image-wrapper\"><img sizes=\"100vw\" srcset=\"../images/68f83975aeed2d04e2e4fafb_member-03-p-500.jpg 500w, ../images/68f83975aeed2d04e2e4fafb_member-03-p-800.jpg 800w, ../images/68f83975aeed2d04e2e4fafb_member-03.jpg 1024w\" alt=\"Image - Unusually Webflow Template\" src=\"../images/68f83975aeed2d04e2e4fafb_member-03.jpg\" loading=\"lazy\" class=\"cover-image\" style=\"translate: none; rotate: none; scale: none; transform: translate3d(0px, 0px, 0px);\"></div>",
+  "css": "img.cover-image { translate: none; rotate: none; scale: none; transform: translate3d(0px, 0px, 0px); }",
+  "source": "https://unusually.webflow.io",
+  "sourceFile": "about/index.html",
+  "taskId": "dl-1767760355312-xv1atzk",
+  "reusabilityScore": 65,
+  "extractedAt": "2026-01-07T04:38:55.655Z",
+  "version": "1.0.0"
+}

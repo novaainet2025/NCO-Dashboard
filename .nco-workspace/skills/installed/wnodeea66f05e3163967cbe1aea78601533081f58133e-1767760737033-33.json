@@ -1,0 +1,14 @@
+{
+  "id": "wnodeea66f05e3163967cbe1aea78601533081f58133e-1767760737033-33",
+  "name": "WNodeEa66f05e3163967cBe1aEa78601533081f58133e",
+  "type": "component",
+  "category": "UI Component",
+  "html": "<div id=\"w-node-ea66f05e-3163-967c-be1a-ea7860153308-1f58133e\" class=\"space-card null\"><div class=\"space-mobile\"><div class=\"inner-bg-service\"><div data-poster-url=\"images/68d49e018202942a5b92ded8_5091624-hd_1280_720_24fps-poster-00001.jpg\" data-video-urls=\"media/68d49e018202942a5b92ded8_5091624-hd_1280_720_24fps-transcode.mp4,media/68d49e018202942a5b92ded8_5091624-hd_1280_720_24fps-transcode.webm\" data-autoplay=\"true\" data-loop=\"true\" data-wf-ignore=\"true\" class=\"background-video w-background-video w-background-video-atom\"><video id=\"79487902-1c9f-df1c-873f-3a1aaee956a9-video\" autoplay=\"\" loop=\"\" style=\"background-image:url(\" api=\"\" downloader=\"\" file?path=\"%2Fmnt%2Fd%2FNCO-Dashboard%2Fdownloads%2Fdl-1767760355323-po9gab6%2Fimages%2F68d49e018202942a5b92ded8_5091624-hd_1280_720_24fps-poster-00001.jpg&quot;)&quot;\" muted=\"\" playsinline=\"\" data-wf-ignore=\"true\" data-object-fit=\"cover\"><source src=\"/api/downloader/file?path=%2Fmnt%2Fd%2FNCO-Dashboard%2Fdownloads%2Fdl-1767760355323-po9gab6%2Fmedia%2F68d49e018202942a5b92ded8_5091624-hd_1280_720_24fps-transcode.mp4\" data-wf-ignore=\"true\"><source src=\"/api/downloader/file?path=%2Fmnt%2Fd%2FNCO-Dashboard%2Fdownloads%2Fdl-1767760355323-po9gab6%2Fmedia%2F68d49e018202942a5b92ded8_5091624-hd_1280_720_24fps-transcode.webm\" data-wf-ignore=\"true\"></video></div><div class=\"blur\"></div></div></div></div>",
+  "css": "#79487902-1c9f-df1c-873f-3a1aaee956a9-video { background-image:url( }",
+  "source": "https://kitpro-audrey.webflow.io",
+  "sourceFile": "index.html",
+  "taskId": "dl-1767760355323-po9gab6",
+  "reusabilityScore": 90,
+  "extractedAt": "2026-01-07T04:38:57.033Z",
+  "version": "1.0.0"
+}

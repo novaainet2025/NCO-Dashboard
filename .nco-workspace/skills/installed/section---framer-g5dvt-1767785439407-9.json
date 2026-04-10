@@ -1,0 +1,26 @@
+{
+  "id": "section---framer-g5dvt-1767785439407-9",
+  "name": "Section: .framer-g5dvt",
+  "type": "layout",
+  "category": "section",
+  "css": ".framer-g5dvt {\n}",
+  "js": "",
+  "tags": [
+    "section",
+    "layout",
+    "structure"
+  ],
+  "metadata": {
+    "complexity": 3,
+    "usageCount": 0,
+    "dependencies": []
+  },
+  "variants": [],
+  "sourceSelector": ".framer-g5dvt",
+  "source": "https://viral-sma.framer.website",
+  "sourceFile": "404/index.html",
+  "taskId": "dl-1767760824163-97x43xz",
+  "reusabilityScore": 30,
+  "extractedAt": "2026-01-07T11:30:39.407Z",
+  "version": "1.0.0"
+}

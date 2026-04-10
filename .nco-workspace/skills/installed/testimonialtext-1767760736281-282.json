@@ -1,0 +1,14 @@
+{
+  "id": "testimonialtext-1767760736281-282",
+  "name": "TestimonialText",
+  "type": "component",
+  "category": "UI Component",
+  "html": "<p class=\"testimonial-text\" aria-hidden=\"true\">From concept to launch, they were with us every step of the way. Their professionalism and attention to detail made the entire process seamless.</p>",
+  "css": "",
+  "source": "https://unusually.webflow.io",
+  "sourceFile": "index.html",
+  "taskId": "dl-1767760355312-xv1atzk",
+  "reusabilityScore": 75,
+  "extractedAt": "2026-01-07T04:38:56.281Z",
+  "version": "1.0.0"
+}

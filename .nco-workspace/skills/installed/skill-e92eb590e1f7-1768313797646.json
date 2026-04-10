@@ -1,0 +1,25 @@
+{
+  "id": "skill-e92eb590e1f7-1768313797646",
+  "name": "WDropdownToggle2",
+  "type": "skill",
+  "category": "navigation",
+  "tags": [
+    "component",
+    "modern-layout"
+  ],
+  "html": "<div class=\"faq-accordion-link w-dropdown-toggle\" id=\"w-dropdown-toggle-2\" aria-controls=\"w-dropdown-list-2\" aria-haspopup=\"menu\" aria-expanded=\"false\" role=\"button\" tabindex=\"0\"><div class=\"faq-accordion-title-wrap\"><div class=\"faq-accordion-title\">1. What services do you offer?</div><div class=\"faq-icon-flex\"><img loading=\"lazy\" src=\"../../images/68b33f40868544284acdd5ae_Group_1597884066.png\" alt=\"\" class=\"faq-plus\" style=\"opacity: 1;\"><img loading=\"lazy\" src=\"../../images/68b33f812cc1a875c6a27e07_Group_1597884067.png\" alt=\"\" class=\"faq-minuses\" style=\"opacity: 0;\"></div></div></div>",
+  "css": ".faq-accordion-link {\n  width: 100%;\n    padding: 28px 0 18px;\n    display: block;\n  padding-top: 15px;\n      padding-bottom: 15px;\n  padding-top: 14px;\n      padding-bottom: 14px;\n  padding-top: 10px;\n      padding-bottom: 10px;\n}\n\n.w-dropdown-toggle {\n  vertical-align: top;\n    color: #222;\n    text-align: left;\n    white-space: nowrap;\n    margin-left: auto;\n    margin-right: auto;\n    padding: 20px;\n    text-decoration: none;\n    position: relative;\n  -webkit-user-select: none;\n    user-select: none;\n    cursor: pointer;\n    padding-right: 40px;\n    display: inline-block;\n}\n\n.faq-accordion-title-wrap {\n  grid-column-gap: 20px;\n    justify-content: space-between;\n    align-items: center;\n    display: flex;\n}\n\n.faq-accordion-title {\n  color: #202020;\n    white-space: normal;\n    font-size: 20px;\n    font-weight: 600;\n    line-height: 32px;\n  font-size: 20px;\n      line-height: 30px;\n  font-size: 16px;\n  font-size: 15px;\n      line-height: 24px;\n}\n\n.faq-icon-flex {\n  z-index: 1;\n    flex: none;\n    justify-content: center;\n    align-items: center;\n    display: flex;\n    position: relative;\n  width: 11px;\n}\n\n.faq-minuses {\n  opacity: 0;\n    position: absolute;\n}\n\nimg.faq-plus { opacity: 1; }\n\nimg.faq-minuses { opacity: 0; }",
+  "reusabilityScore": 85,
+  "sourceUrl": "/mnt/d/NCO-Dashboard/downloads/dl-1767760355238-31uvkwa/inner-pages/about-us/index.html",
+  "fingerprint": {
+    "contentHash": "659eaaf1f137dd60",
+    "structureHash": "12c5bca182a174cd",
+    "combined": "b524121a990e7ddc761387a8"
+  },
+  "metadata": {
+    "extractedAt": "2026-01-13T14:16:37.646Z",
+    "extractorType": "skill",
+    "version": "1.0.0",
+    "registeredAt": "2026-01-13T14:16:38.142Z"
+  }
+}

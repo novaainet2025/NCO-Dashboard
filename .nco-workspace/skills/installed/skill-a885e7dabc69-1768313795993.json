@@ -1,0 +1,26 @@
+{
+  "id": "skill-a885e7dabc69-1768313795993",
+  "name": "Card1",
+  "type": "skill",
+  "category": "card",
+  "tags": [
+    "component",
+    "interactive"
+  ],
+  "html": "<div data-w-id=\"4c59f5ea-8902-3ed7-f744-beb222178250\" style=\"opacity: 1; transform: translate3d(0px, 0px, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d;\" class=\"card-1\"><div data-w-id=\"30921add-b727-7bcb-e20b-9b819761b4c1\" class=\"small-card\"><div class=\"div-block-196\"><img src=\"images/67adb22b6801ba1be2c8816a_flowbank.jpg\" loading=\"lazy\" alt=\"\" sizes=\"(max-width: 624px) 100vw, 624px\" srcset=\"images/67adb22b6801ba1be2c8816a_flowbank-p-500.jpg 500w, images/67adb22b6801ba1be2c8816a_flowbank.jpg 624w\" class=\"avatar\"><a href=\"https://www.wrappixel.com/\" target=\"_blank\" class=\"div-block-197 w-inline-block\"><div class=\"div-block-198\"><img src=\"images/68e7aa7a27b1149298a5e8ad_round-arrow-right.svg\" loading=\"lazy\" alt=\"\" class=\"image-30\"></div></a></div><p class=\"heading-7\">FlowBank</p></div><div class=\"chips\"><a href=\"#\" class=\"link-block-2 w-inline-block\"><div>UX Research</div></a><a href=\"#\" class=\"link-block-2 w-inline-block\"><div>Interface Design</div></a></div></div>",
+  "css": "div.card-1 { opacity: 1; transform: translate3d(0px, 0px, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d; }\n\n.card-1 {\n  grid-column-gap: 16px;\n    grid-row-gap: 16px;\n    background-color: #fff;\n    flex-flow: column;\n    width: 100%;\n    display: flex;\n  width: 100%;\n  grid-column-gap: 10px;\n      grid-row-gap: 10px;\n}\n\n.small-card {\n  grid-column-gap: 12px;\n    grid-row-gap: 12px;\n    flex-flow: column;\n    justify-content: flex-start;\n    align-items: flex-start;\n    display: flex;\n}\n\n.div-block-196 {\n  width: 100%;\n    height: 100%;\n    position: relative;\n  width: 100%;\n      height: 100%;\n}\n\n.avatar {\n  border-radius: 16px;\n  width: 100%;\n      height: 100%;\n}\n\n.div-block-197 {\n  background-color: #000000b3;\n    border-radius: 16px;\n    width: 100%;\n    height: 100%;\n    padding: 20px;\n    display: none;\n    position: absolute;\n    inset: 0% auto auto;\n}\n\n.w-inline-block {\n  max-width: 100%;\n    display: inline-block;\n}\n\n.div-block-198 {\n  justify-content: flex-end;\n    align-items: flex-start;\n    display: flex;\n}\n\n.image-30 {\n  position: relative;\n}\n\n.heading-7 {\n  font-size: var(--heading-h5-desktop);\n    line-height: var(--heading-h5-desktop);\n    margin-top: 10px;\n    margin-bottom: 0;\n    font-weight: 500;\n}\n\n.chips {\n  grid-column-gap: 12px;\n    grid-row-gap: 8px;\n    flex-flow: wrap;\n    justify-content: flex-start;\n    align-items: flex-start;\n    margin-top: 0;\n    margin-bottom: 0;\n    padding-bottom: 0;\n    display: flex;\n}\n\n.link-block-2 {\n  border: 1px solid var(--black-10);\n    color: var(--black-100);\n    font-size: var(--regular-small);\n    border-radius: 25px;\n    height: 32px;\n    padding: 6px 16px;\n    text-decoration: none;\n}",
+  "reusabilityScore": 92,
+  "sourceUrl": "/mnt/d/NCO-Dashboard/downloads/dl-1767760355150-b8l3s2n/index.html",
+  "fingerprint": {
+    "contentHash": "b7955b91c022362f",
+    "structureHash": "924830496c7bf032",
+    "combined": "72bd3eb88a770b0c8fa9a382"
+  },
+  "metadata": {
+    "extractedAt": "2026-01-13T14:16:35.993Z",
+    "extractorType": "skill",
+    "version": "1.0.0",
+    "registeredAt": "2026-01-13T14:16:36.049Z"
+  },
+  "aiAnalysis": []
+}

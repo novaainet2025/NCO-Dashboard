@@ -1,0 +1,14 @@
+{
+  "id": "revealimgmain-1767760730680-76",
+  "name": "RevealImgMain",
+  "type": "section",
+  "category": "Layout",
+  "html": "<div class=\"reveal_img-main is_team-about-v1\"><div class=\"img-wrapper-reveal\" style=\"transform: translate3d(0px, 0%, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d;\"><img src=\"../images/68d4e14ae311467a1bfbfb5a_team_(2).jpg\" loading=\"lazy\" alt=\"team\" sizes=\"(max-width: 632px) 100vw, 632px\" srcset=\"../images/68d4e14ae311467a1bfbfb5a_team_(2)-p-500.jpg 500w, ../images/68d4e14ae311467a1bfbfb5a_team_(2).jpg 632w\" class=\"reveal-image\" style=\"transform: translate3d(0px, 0%, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d; filter: blur(0px);\"></div></div>",
+  "css": "div.img-wrapper-reveal { transform: translate3d(0px, 0%, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d; }\n\nimg.reveal-image { transform: translate3d(0px, 0%, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d; filter: blur(0px); }",
+  "source": "https://oxbridge-template.webflow.io",
+  "sourceFile": "about-v1/index.html",
+  "taskId": "dl-1767760355011-0kunbb2",
+  "reusabilityScore": 70,
+  "extractedAt": "2026-01-07T04:38:50.680Z",
+  "version": "1.0.0"
+}

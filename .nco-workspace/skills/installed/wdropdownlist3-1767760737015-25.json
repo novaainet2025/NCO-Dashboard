@@ -1,0 +1,14 @@
+{
+  "id": "wdropdownlist3-1767760737015-25",
+  "name": "WDropdownList3",
+  "type": "component",
+  "category": "UI Component",
+  "html": "<nav class=\"paragraph-faq w-dropdown-list\" id=\"w-dropdown-list-3\" aria-labelledby=\"w-dropdown-toggle-3\"><div>Yes. We offer revisions to refine and perfect the final product, making sure it meets your expectations and achieves the desired impact.</div></nav>",
+  "css": "",
+  "source": "https://kitpro-audrey.webflow.io",
+  "sourceFile": "index.html",
+  "taskId": "dl-1767760355323-po9gab6",
+  "reusabilityScore": 90,
+  "extractedAt": "2026-01-07T04:38:57.015Z",
+  "version": "1.0.0"
+}

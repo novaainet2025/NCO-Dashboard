@@ -1,0 +1,27 @@
+{
+  "id": "skill-6b54edf21016-1767761241369",
+  "name": "FramerR0dsm",
+  "type": "skill",
+  "category": "card",
+  "tags": [
+    "component",
+    "interactive",
+    "modern-layout"
+  ],
+  "html": "<button type=\"submit\" class=\"framer-r0dSM framer-M16O5 framer-iNiBz framer-1g3il03 framer-v-1g3il03\" data-framer-name=\"Default\" data-reset=\"button\" tabindex=\"0\" style=\"height:100%;opacity:1\"><div class=\"framer-11sc35e\" data-framer-name=\"Content\" style=\"background-color: var(--token-6d2eb3af-fe77-4a09-8815-78a070874f6e, rgb(0, 64, 193)); border-radius: 1000px; transform: none; opacity: 1;\"><div class=\"framer-3pj9jp-container\" style=\"opacity:1\"><div style=\"display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; overflow: hidden; padding: 12px 24px; box-sizing: border-box;\"><p class=\"rolling-text-inner-c688efe9-2ce1-4587-b4fd-6905fbb199c7\"><span style=\"display: block; font-family: Poppins, &quot;Poppins Placeholder&quot;, sans-serif; font-size: 16px; font-style: normal; font-weight: 500; letter-spacing: 0px; line-height: 1.5em; transform: none; will-change: transform;\">S</span><span style=\"display: block; font-family: Poppins, &quot;Poppins Placeholder&quot;, sans-serif; font-size: 16px; font-style: normal; font-weight: 500; letter-spacing: 0px; line-height: 1.5em; transform: none; will-change: transform;\">u</span><span style=\"display: block; font-family: Poppins, &quot;Poppins Placeholder&quot;, sans-serif; font-size: 16px; font-style: normal; font-weight: 500; letter-spacing: 0px; line-height: 1.5em; transform: none; will-change: transform;\">b</span><span style=\"display: block; font-family: Poppins, &quot;Poppins Placeholder&quot;, sans-serif; font-size: 16px; font-style: normal; font-weight: 500; letter-spacing: 0px; line-height: 1.5em; transform: none; will-change: transform;\">c</span><span style=\"display: block; font-family: Poppins, &quot;Poppins Placeholder&quot;, sans-serif; font-size: 16px; font-style: normal; font-weight: 500; letter-spacing: 0px; line-height: 1.5em; transform: none; will-change: transform;\">r</span><span style=\"display: block; font-family: Poppins, &quot;Poppins Placeholder&quot;, sans-serif; font-size: 16px; font-style: normal; font-weight: 500; letter-spacing: 0px; line-height: 1.5em; transform: none; will-change: transform;\">i</span><span style=\"display: block; font-family: Poppins, &quot;Poppins Placeholder&quot;, sans-serif; font-size: 16px; font-style: normal; font-weight: 500; letter-spacing: 0px; line-height: 1.5em; transform: none; will-change: transform;\">b</span><span style=\"display: block; font-family: Poppins, &quot;Poppins Placeholder&quot;, sans-serif; font-size: 16px; font-style: normal; font-weight: 500; letter-spacing: 0px; line-height: 1.5em; transform: none; will-change: transform;\">e</span></p><style>\n    .rolling-text-inner-c688efe9-2ce1-4587-b4fd-6905fbb199c7 {\n      --font-size: 16px;\n      --text: var(--token-0c35c7d3-21de-4070-8046-4a3fa0c5baf0, rgb(250, 250, 250));\n      --line-height-abs: 24px;\n      box-sizing: border-box; margin: 0; padding: 0; vertical-align: top;\n      display: flex; overflow: hidden; width: max-content;\n      font-family: \"Poppins\", \"Poppins Placeholder\", sans-serif; font-size: 16px;\n      text-transform: none; user-select: none;\n      text-shadow: 0 var(--line-height-abs) 0 var(--text);\n    }\n    .rolling-text-inner-c688efe9-2ce1-4587-b4fd-6905fbb199c7 span {\n      display: block; -webkit-backface-visibility: hidden; backface-visibility: hidden;\n      white-space: pre; flex-shrink: 0;\n      font-family: inherit; font-weight: inherit; font-style: inherit;\n      font-size: inherit; letter-spacing: inherit;\n      line-height: 1.5em;\n      color: var(--text);\n    }\n  </style></div></div></div></button>",
+  "css": "button.framer-r0dSM.framer-M16O5 { height:100%;opacity:1 }\n\ndiv.framer-11sc35e { background-color: var(--token-6d2eb3af-fe77-4a09-8815-78a070874f6e, rgb(0, 64, 193)); border-radius: 1000px; transform: none; opacity: 1; }\n\ndiv.framer-3pj9jp-container { opacity:1 }\n\ndiv { display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; overflow: hidden; padding: 12px 24px; box-sizing: border-box; }\n\nspan { display: block; font-family: Poppins, \"Poppins Placeholder\", sans-serif; font-size: 16px; font-style: normal; font-weight: 500; letter-spacing: 0px; line-height: 1.5em; transform: none; will-change: transform; }",
+  "reusabilityScore": 99,
+  "sourceUrl": "https://fizens.framer.ai/404/index.html",
+  "fingerprint": {
+    "contentHash": "67548a83191fe93b",
+    "structureHash": "3616bfe5052295a8",
+    "combined": "7872097a1f666f7dc1f6adc2"
+  },
+  "metadata": {
+    "extractedAt": "2026-01-07T04:47:21.369Z",
+    "extractorType": "skill",
+    "version": "1.0.0",
+    "registeredAt": "2026-01-07T04:47:22.041Z"
+  },
+  "aiAnalysis": []
+}

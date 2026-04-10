@@ -1,0 +1,14 @@
+{
+  "id": "testimonialslidearrow-1767760734735-141",
+  "name": "TestimonialSlideArrow",
+  "type": "component",
+  "category": "UI Component",
+  "html": "<div class=\"testimonial-slide-arrow right w-slider-arrow-right\" role=\"button\" tabindex=\"0\" aria-controls=\"w-slider-mask-0\" aria-label=\"next slide\"><img src=\"../../images/68bc9d10296bcb32b8ca6c66_angle-left-solid_(3).png\" loading=\"lazy\" alt=\"\" class=\"arrow-2 _1\" style=\"opacity: 1;\"><img src=\"../../images/68bc9d025965593a6d47a68d_angle-left-solid_(2).png\" loading=\"lazy\" alt=\"\" class=\"arrow-2 _2\" style=\"opacity: 0;\"></div>",
+  "css": "img.arrow-2._1 { opacity: 1; }\n\nimg.arrow-2._2 { opacity: 0; }",
+  "source": "https://vistraa.webflow.io",
+  "sourceFile": "home-pages/home-02/index.html",
+  "taskId": "dl-1767760355238-31uvkwa",
+  "reusabilityScore": 85,
+  "extractedAt": "2026-01-07T04:38:54.735Z",
+  "version": "1.0.0"
+}

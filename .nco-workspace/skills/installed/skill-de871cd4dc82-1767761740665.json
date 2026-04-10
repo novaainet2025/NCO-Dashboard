@@ -1,0 +1,24 @@
+{
+  "id": "skill-de871cd4dc82-1767761740665",
+  "name": "InstructionsCardText",
+  "type": "skill",
+  "category": "card",
+  "tags": [
+    "component"
+  ],
+  "html": "<p class=\"instructions-card-text\">SVG element color <br>In order to change the color of SVGs, Download .svg file from Assets and &nbsp;open it to any text editor. Change HEX color code with color of your &nbsp;choice and replace updated .svg file with the current file.</p>",
+  "css": ".instructions-card-text {\n  color: var(--_colors-plates---gray);\n}",
+  "reusabilityScore": 85,
+  "sourceUrl": "https://ritovex.webflow.io/utility-pages/instructions/index.html",
+  "fingerprint": {
+    "contentHash": "7ca19bd6c62f6f87",
+    "structureHash": "cd3183ec2aad0466",
+    "combined": "ab35b43ef4b7f52f3ec9569d"
+  },
+  "metadata": {
+    "extractedAt": "2026-01-07T04:55:40.665Z",
+    "extractorType": "skill",
+    "version": "1.0.0",
+    "registeredAt": "2026-01-07T04:55:45.208Z"
+  }
+}

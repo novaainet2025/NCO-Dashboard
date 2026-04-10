@@ -1,0 +1,165 @@
+{
+  "id": "report-daily-dyIq7D",
+  "type": "daily",
+  "title": "Daily Security Report - 2025. 12. 9.",
+  "generatedAt": 1765277144058,
+  "generatedBy": "cursor-agent",
+  "period": {
+    "start": 1765190744056,
+    "end": 1765277144056
+  },
+  "summary": {
+    "overallScore": 100,
+    "scoreTrend": "stable",
+    "totalScans": 6,
+    "totalFindings": 9,
+    "findingsBySeverity": {
+      "info": 0,
+      "low": 0,
+      "medium": 6,
+      "high": 3,
+      "critical": 0
+    },
+    "findingsByCategory": {
+      "web-security": 3,
+      "authentication": 0,
+      "network": 0,
+      "ssl-tls": 2,
+      "database": 0,
+      "traffic": 3,
+      "configuration": 1,
+      "dependencies": 0
+    },
+    "fixedCount": 0,
+    "pendingCount": 9,
+    "newFindings": 9,
+    "aiActivity": {
+      "tasksCompleted": 12,
+      "delegations": 0,
+      "consensusDecisions": 0,
+      "averageResponseTime": 0
+    }
+  },
+  "sections": [
+    {
+      "id": "critical-findings",
+      "title": "Critical & High Severity Findings",
+      "content": "- **[HIGH]** Path Traversal\n  - Category: Web Security\n  - Status: open\n  - Location: ws://localhost:6201\n- **[HIGH]** Path Traversal\n  - Category: Web Security\n  - Status: open\n  - Location: /mnt/d/NCO-Dashboard\n- **[HIGH]** Cross-Site Scripting (XSS)\n  - Category: Web Security\n  - Status: open\n  - Location: /mnt/d/NCO-Dashboard\n",
+      "tables": [
+        {
+          "title": "Findings List",
+          "headers": [
+            "Severity",
+            "Title",
+            "Category",
+            "Status",
+            "Detected"
+          ],
+          "rows": [
+            [
+              "HIGH",
+              "Path Traversal",
+              "Web Security",
+              "open",
+              "2025. 12. 9."
+            ],
+            [
+              "HIGH",
+              "Path Traversal",
+              "Web Security",
+              "open",
+              "2025. 12. 9."
+            ],
+            [
+              "HIGH",
+              "Cross-Site Scripting (XSS)",
+              "Web Security",
+              "open",
+              "2025. 12. 9."
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "findings-by-category",
+      "title": "Findings by Category",
+      "content": "### Web Security\nSQL Injection, XSS, Command Injection, Path Traversal\n\n- Total findings: 3\n- Open: 3\n- Fixed: 0\n\n### SSL/TLS\nCertificate Expiry, Weak Ciphers, HSTS\n\n- Total findings: 2\n- Open: 2\n- Fixed: 0\n\n### Traffic Analysis\nDDoS, Geographic Anomaly, Bot Detection, Tor/Proxy\n\n- Total findings: 3\n- Open: 3\n- Fixed: 0\n\n### Configuration\nDirectory Listing, Error Exposure\n\n- Total findings: 1\n- Open: 1\n- Fixed: 0\n\n"
+    },
+    {
+      "id": "scan-activity",
+      "title": "Scan Activity",
+      "content": "- Total scans: 6\n- Completed: 6\n- Failed: 0\n- Average duration: 0s\n",
+      "tables": [
+        {
+          "title": "Scan History",
+          "headers": [
+            "ID",
+            "Type",
+            "Status",
+            "Findings",
+            "Score",
+            "Duration"
+          ],
+          "rows": [
+            [
+              "scan-HFd3rGh",
+              "quick",
+              "completed",
+              "0",
+              "100",
+              "1s"
+            ],
+            [
+              "scan-nHzaSE7",
+              "full",
+              "completed",
+              "2",
+              "55",
+              "0s"
+            ],
+            [
+              "scan-uIETmC_",
+              "quick",
+              "completed",
+              "1",
+              "70",
+              "0s"
+            ],
+            [
+              "scan-5tJosxK",
+              "quick",
+              "completed",
+              "3",
+              "40",
+              "0s"
+            ],
+            [
+              "scan-mAZBu5J",
+              "quick",
+              "completed",
+              "1",
+              "85",
+              "0s"
+            ],
+            [
+              "scan-IbD9R9B",
+              "full",
+              "completed",
+              "2",
+              "70",
+              "0s"
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "recommendations": [
+    "Prioritize fixing 3 high severity vulnerabilities within this week",
+    "Focus security improvements on Web Security (3 findings)",
+    "Run security scans regularly to catch new vulnerabilities early",
+    "Enable auto-fix for low and medium severity issues to reduce manual work",
+    "Review and update security policies based on recurring vulnerability patterns"
+  ]
+}

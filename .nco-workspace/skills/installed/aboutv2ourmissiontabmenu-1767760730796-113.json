@@ -1,0 +1,14 @@
+{
+  "id": "aboutv2ourmissiontabmenu-1767760730796-113",
+  "name": "AboutV2OurMissionTabMenu",
+  "type": "component",
+  "category": "UI Component",
+  "html": "<div data-w-id=\"f7979be9-c188-91ac-d073-d90e95ecad9e\" style=\"opacity: 1; transform: translate3d(0px, 0px, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d;\" class=\"about-v2-our_mission-tab-menu w-tab-menu\" role=\"tablist\"><a data-w-tab=\"Tab 1\" class=\"about-v2-our_mission-tab_link is_with-title w-inline-block w-tab-link\" tabindex=\"-1\" id=\"w-tabs-0-data-w-tab-0\" href=\"#w-tabs-0-data-w-pane-0\" role=\"tab\" aria-controls=\"w-tabs-0-data-w-pane-0\" aria-selected=\"false\"><div class=\"max-width _410\"><h2>Oxbridge mission and vision.</h2></div><div class=\"wrap-of-tab-text\"><div class=\"tab-text\">Our Story</div></div></a><a data-w-tab=\"Tab 2\" class=\"about-v2-our_mission-tab_link w-inline-block w-tab-link\" id=\"w-tabs-0-data-w-tab-1\" href=\"#w-tabs-0-data-w-pane-1\" role=\"tab\" aria-controls=\"w-tabs-0-data-w-pane-1\" aria-selected=\"true\"><div class=\"wrap-of-tab-text\" style=\"border-color: rgb(4, 63, 255);\"><div class=\"tab-text\" style=\"color: rgb(4, 63, 255);\">Our Vision</div></div></a><a data-w-tab=\"Tab 3\" class=\"about-v2-our_mission-tab_link is_default w-inline-block w-tab-link\" tabindex=\"-1\" id=\"w-tabs-0-data-w-tab-2\" href=\"#w-tabs-0-data-w-pane-2\" role=\"tab\" aria-controls=\"w-tabs-0-data-w-pane-2\" aria-selected=\"false\"><div class=\"wrap-of-tab-text\"><div class=\"tab-text\">Our Mission</div></div></a></div>",
+  "css": "div.about-v2-our_mission-tab-menu.w-tab-menu { opacity: 1; transform: translate3d(0px, 0px, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d; }\n\ndiv.wrap-of-tab-text { border-color: rgb(4, 63, 255); }\n\ndiv.tab-text { color: rgb(4, 63, 255); }",
+  "source": "https://oxbridge-template.webflow.io",
+  "sourceFile": "about-v2/index.html",
+  "taskId": "dl-1767760355011-0kunbb2",
+  "reusabilityScore": 92,
+  "extractedAt": "2026-01-07T04:38:50.796Z",
+  "version": "1.0.0"
+}

@@ -1,0 +1,25 @@
+{
+  "id": "transition--opacity-1767781225276-14",
+  "name": "Transition: opacity",
+  "type": "animation",
+  "category": "transition",
+  "css": ".transition-opacity {\n  transition-property: opacity;\n  transition-duration: 0.3s;\n  transition-timing-function: ease;\n}",
+  "js": "",
+  "tags": [
+    "transition",
+    "hover",
+    "opacity"
+  ],
+  "metadata": {
+    "complexity": 2,
+    "usageCount": 0,
+    "dependencies": []
+  },
+  "variants": [],
+  "source": "https://pearl.framer.website",
+  "sourceFile": "about/index.html",
+  "taskId": "dl-1767760824466-qxh2y0c",
+  "reusabilityScore": 20,
+  "extractedAt": "2026-01-07T10:20:25.276Z",
+  "version": "1.0.0"
+}

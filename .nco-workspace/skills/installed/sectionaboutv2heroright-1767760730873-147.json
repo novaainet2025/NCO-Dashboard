@@ -1,0 +1,14 @@
+{
+  "id": "sectionaboutv2heroright-1767760730873-147",
+  "name": "SectionAboutV2HeroRight",
+  "type": "section",
+  "category": "Layout",
+  "html": "<div class=\"section-about-v2-hero-right\"><div data-w-id=\"3f8df4c4-faf9-aa65-8c5d-71e793bdc7d3\" class=\"reveal_img-main is_about-v2-hero rounded-none\"><div class=\"img-wrapper-reveal rounded-none\" style=\"transform: translate3d(0px, 0%, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d;\"><img src=\"../images/68d5280f4d0fd85536111bae_oxbridge_images_(11)_(1).avif\" loading=\"lazy\" alt=\"hero image\" sizes=\"(max-width: 767px) 100vw, (max-width: 991px) 728px, 939.984375px\" srcset=\"../images/68d5280f4d0fd85536111bae_oxbridge_images_(11)_(1)-p-500.avif 500w, ../images/68d5280f4d0fd85536111bae_oxbridge_images_(11)_(1)-p-800.avif 800w, ../images/68d5280f4d0fd85536111bae_oxbridge_images_(11)_(1)-p-1080.avif 1080w, ../images/68d5280f4d0fd85536111bae_oxbridge_images_(11)_(1)-p-1600.avif 1600w, ../images/68d5280f4d0fd85536111bae_oxbridge_images_(11)_(1)-p-2000.avif 2000w, ../images/68d5280f4d0fd85536111bae_oxbridge_images_(11)_(1)-p-2600.avif 2600w, ../images/68d5280f4d0fd85536111bae_oxbridge_images_(11)_(1)-p-3200.avif 3200w, ../images/68d5280f4d0fd85536111bae_oxbridge_images_(11)_(1).avif 3840w\" class=\"reveal-image rounded-none\" style=\"filter: blur(0px); transform: translate3d(0px, 0%, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d;\"></div></div></div>",
+  "css": "div.img-wrapper-reveal.rounded-none { transform: translate3d(0px, 0%, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d; }\n\nimg.reveal-image.rounded-none { filter: blur(0px); transform: translate3d(0px, 0%, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d; }",
+  "source": "https://oxbridge-template.webflow.io",
+  "sourceFile": "about-v2/index.html",
+  "taskId": "dl-1767760355011-0kunbb2",
+  "reusabilityScore": 70,
+  "extractedAt": "2026-01-07T04:38:50.874Z",
+  "version": "1.0.0"
+}

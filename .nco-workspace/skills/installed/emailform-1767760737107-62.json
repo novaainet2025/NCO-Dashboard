@@ -1,0 +1,14 @@
+{
+  "id": "emailform-1767760737107-62",
+  "name": "EmailForm",
+  "type": "component",
+  "category": "UI Component",
+  "html": "<form id=\"email-form\" name=\"email-form\" data-name=\"Email Form\" method=\"get\" class=\"wrapp-in-form\" data-wf-page-id=\"68c23437c466c39e1f58133e\" data-wf-element-id=\"4694869a-23d6-293d-e800-8630a28fc11c\" aria-label=\"Email Form\"><div class=\"wrapper-field\"><label for=\"name\" class=\"label-text\">Name</label><input class=\"rounded-field w-input\" maxlength=\"256\" name=\"name\" data-name=\"Name\" placeholder=\"Name\" type=\"text\" id=\"name\" required=\"\" style=\"\"></div><div class=\"wrapper-field\"><label for=\"Phone\" class=\"label-text\">Phone</label><input class=\"rounded-field w-input\" maxlength=\"256\" name=\"Phone\" data-name=\"Phone\" placeholder=\"Phone number\" type=\"tel\" id=\"Phone\" required=\"\" style=\"\"></div><div class=\"wrapper-field\"><label for=\"email\" class=\"label-text\">Email Address</label><input class=\"rounded-field w-input\" maxlength=\"256\" name=\"email\" data-name=\"Email\" placeholder=\"E-mail\" type=\"email\" id=\"email\" required=\"\" style=\"\"></div><div class=\"wrapper-field\"><label for=\"field\" class=\"label-text\">Phone</label><textarea id=\"field\" name=\"field\" maxlength=\"5000\" data-name=\"Field\" placeholder=\"Message\" class=\"text-area w-input\" style=\"\"></textarea></div><div data-w-id=\"4694869a-23d6-293d-e800-8630a28fc12d\" class=\"submit-button\"><input type=\"submit\" data-wait=\"\" class=\"form-button-field w-button\" value=\"\" style=\"\"><div class=\"buttin-in-wrapp\"><div class=\"button-text-wrapp\"><div style=\"transform: translate3d(0px, 100%, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d;\" class=\"button-text absolute\">Submit</div><div class=\"button-text show\">Submit</div></div></div></div></form>",
+  "css": "div.button-text.absolute { transform: translate3d(0px, 100%, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d; }",
+  "source": "https://kitpro-audrey.webflow.io",
+  "sourceFile": "index.html",
+  "taskId": "dl-1767760355323-po9gab6",
+  "reusabilityScore": 81,
+  "extractedAt": "2026-01-07T04:38:57.107Z",
+  "version": "1.0.0"
+}

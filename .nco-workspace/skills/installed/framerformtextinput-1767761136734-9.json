@@ -1,0 +1,14 @@
+{
+  "id": "framerformtextinput-1767761136734-9",
+  "name": "FramerFormTextInput",
+  "type": "utility",
+  "category": "Utility",
+  "html": "<div class=\"framer-form-text-input framer-form-input-wrapper framer-1w2nc11\"><input type=\"text\" required=\"\" name=\"Name\" placeholder=\"Name *\" class=\"framer-form-input framer-form-input-empty\" value=\"\" style=\"\"></div>",
+  "css": "",
+  "source": "https://viral-sma.framer.website",
+  "sourceFile": "book-a-call/index.html",
+  "taskId": "dl-1767760824163-97x43xz",
+  "reusabilityScore": 90,
+  "extractedAt": "2026-01-07T04:45:36.734Z",
+  "version": "1.0.0"
+}

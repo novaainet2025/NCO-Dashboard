@@ -1,0 +1,25 @@
+{
+  "id": "skill-e6b00be8eda6-1768313789736",
+  "name": "ButtonBannerText",
+  "type": "skill",
+  "category": "hero",
+  "tags": [
+    "component",
+    "interactive"
+  ],
+  "html": "<div class=\"button_banner-text is-bottom\" style=\"transform: translate3d(0px, 0%, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d;\"><div class=\"button_text text-color-primary w-variant-16339642-0577-1bb6-ab84-e46e09c4ed4d\">Reserve Now</div></div>",
+  "css": "div.button_banner-text.is-bottom { transform: translate3d(0px, 0%, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d; }\n\n.button_banner-text {\n  animation: none 0s ease 0s 1 normal none running;\n    animation-duration: 0s;\n    animation-timing-function: ease;\n    animation-delay: 0s;\n    animation-iteration-count: 1;\n    animation-direction: normal;\n    animation-play-state: running;\n    transition: all;\n    transition-property: all;\n    transition-duration: 0s;\n    transition-timing-function: ease;\n    transition-delay: 0s;\n    transform: matrix(1, 0, 0, 1, 0, 0);\n    transform-origin: 69.6016px 8px;\n    opacity: 1;\n  animation: none 0s ease 0s 1 normal none running;\n    animation-duration: 0s;\n    animation-timing-function: ease;\n    animation-delay: 0s;\n    animation-iteration-count: 1;\n    animation-direction: normal;\n    animation-play-state: running;\n    transition: all;\n    transition-property: all;\n    transition-duration: 0s;\n    transition-timing-function: ease;\n    transition-delay: 0s;\n    transform: matrix(1, 0, 0, 1, 0, 0);\n    transform-origin: 69.6016px 8px;\n    opacity: 1;\n}\n\n.button_text {\n  animation: none 0s ease 0s 1 normal none running;\n    animation-duration: 0s;\n    animation-timing-function: ease;\n    animation-delay: 0s;\n    animation-iteration-count: 1;\n    animation-direction: normal;\n    animation-play-state: running;\n    transition: all;\n    transition-property: all;\n    transition-duration: 0s;\n    transition-timing-function: ease;\n    transition-delay: 0s;\n    transform-origin: 69.6016px 8px;\n    opacity: 1;\n  animation: none 0s ease 0s 1 normal none running;\n    animation-duration: 0s;\n    animation-timing-function: ease;\n    animation-delay: 0s;\n    animation-iteration-count: 1;\n    animation-direction: normal;\n    animation-play-state: running;\n    transition: all;\n    transition-property: all;\n    transition-duration: 0s;\n    transition-timing-function: ease;\n    transition-delay: 0s;\n    transform-origin: 69.6016px 8px;\n    opacity: 1;\n  line-height:1\n}\n\n.text-color-primary {\n  color:var(--text-color--text-primary)\n}",
+  "reusabilityScore": 95,
+  "sourceUrl": "/mnt/d/NCO-Dashboard/downloads/dl-1767760339146-z1mdbal/index.html",
+  "fingerprint": {
+    "contentHash": "512006207d850363",
+    "structureHash": "184f3a1a256d80b6",
+    "combined": "5239cdf3f2ed9553e74f02eb"
+  },
+  "metadata": {
+    "extractedAt": "2026-01-13T14:16:29.736Z",
+    "extractorType": "skill",
+    "version": "1.0.0",
+    "registeredAt": "2026-01-13T14:16:33.260Z"
+  }
+}

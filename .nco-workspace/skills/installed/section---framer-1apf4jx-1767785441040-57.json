@@ -1,0 +1,26 @@
+{
+  "id": "section---framer-1apf4jx-1767785441040-57",
+  "name": "Section: .framer-1apf4jx",
+  "type": "layout",
+  "category": "section",
+  "css": ".framer-1apf4jx {\n}",
+  "js": "",
+  "tags": [
+    "section",
+    "layout",
+    "structure"
+  ],
+  "metadata": {
+    "complexity": 3,
+    "usageCount": 0,
+    "dependencies": []
+  },
+  "variants": [],
+  "sourceSelector": ".framer-1apf4jx",
+  "source": "https://viral-sma.framer.website",
+  "sourceFile": "case-studies/border/index.html",
+  "taskId": "dl-1767760824163-97x43xz",
+  "reusabilityScore": 30,
+  "extractedAt": "2026-01-07T11:30:41.040Z",
+  "version": "1.0.0"
+}

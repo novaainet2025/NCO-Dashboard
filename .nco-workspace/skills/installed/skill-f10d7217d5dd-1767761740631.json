@@ -1,0 +1,24 @@
+{
+  "id": "skill-f10d7217d5dd-1767761740631",
+  "name": "BlogDetailsSocialMediaSingle",
+  "type": "skill",
+  "category": "other",
+  "tags": [
+    "utility"
+  ],
+  "html": "<div class=\"blog-details-social-media-single\"><a href=\"https://www.facebook.com/\" target=\"_blank\" class=\"blog-details-social-media-icon\"></a><a href=\"https://www.instagram.com/\" target=\"_blank\" class=\"blog-details-social-media-icon\"></a><a href=\"https://twitter.com/\" target=\"_blank\" class=\"blog-details-social-media-icon\"></a><a href=\"https://linkedin.com/\" target=\"_blank\" class=\"blog-details-social-media-icon\"></a><a href=\"https://www.pinterest.com/\" target=\"_blank\" class=\"blog-details-social-media-icon\"></a><a href=\"https://www.tiktok.com/\" target=\"_blank\" class=\"blog-details-social-media-icon\"></a></div>",
+  "css": ".blog-details-social-media-single {\n  grid-column-gap: 18px;\n    justify-content: flex-start;\n    align-items: center;\n    display: flex;\n  grid-column-gap: 10px;\n}\n\n.blog-details-social-media-icon {\n  color: var(--_colors-plates---gray);\n    font-family: \"Fa Brands 400\", Arial, sans-serif;\n    font-size: var(--_typography---paragraphs--lg-body);\n    text-decoration: none;\n}",
+  "reusabilityScore": 90,
+  "sourceUrl": "https://ritovex.webflow.io/blog/best-tools-for-app-development-today-world-vqrqo/index.html",
+  "fingerprint": {
+    "contentHash": "abe1154c0a9bdf64",
+    "structureHash": "7a5d5dc48463b472",
+    "combined": "dcdf05dc343959f34a2cfbeb"
+  },
+  "metadata": {
+    "extractedAt": "2026-01-07T04:55:40.631Z",
+    "extractorType": "skill",
+    "version": "1.0.0",
+    "registeredAt": "2026-01-07T04:55:42.781Z"
+  }
+}

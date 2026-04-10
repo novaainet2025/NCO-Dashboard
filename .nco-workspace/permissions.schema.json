@@ -1,0 +1,54 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://nco-dashboard.dev/schemas/permissions.json",
+  "title": "NCO Permissions Configuration",
+  "description": "Security rules for command and file operation permissions",
+  "type": "object",
+  "properties": {
+    "permissions": {
+      "type": "object",
+      "description": "Permission rules organized by action type",
+      "properties": {
+        "allow": {
+          "type": "array",
+          "description": "Commands/paths that are always allowed without prompting",
+          "items": {
+            "type": "string",
+            "description": "Pattern in format 'Tool(pattern)', e.g., 'Bash(git:*)', 'Read(~/.zshrc)'"
+          }
+        },
+        "deny": {
+          "type": "array",
+          "description": "Commands/paths that are always denied",
+          "items": {
+            "type": "string",
+            "description": "Pattern in format 'Tool(pattern)', e.g., 'Bash(rm -rf:*)', 'Read(./.env)'"
+          }
+        },
+        "requireConfirmation": {
+          "type": "array",
+          "description": "Commands/paths that require user confirmation",
+          "items": {
+            "type": "string",
+            "description": "Pattern in format 'Tool(pattern)', e.g., 'Bash(git push:*)'"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "defaultPolicy": {
+      "type": "string",
+      "description": "Default action for unmatched operations",
+      "enum": ["allow", "deny", "prompt"],
+      "default": "prompt"
+    }
+  },
+  "required": ["permissions"],
+  "definitions": {
+    "permissionPattern": {
+      "type": "string",
+      "pattern": "^(Bash|Read|Write|Delete|Execute)\\(.+\\)$",
+      "description": "Permission pattern format: Tool(pattern). Supports wildcards (*) and glob patterns."
+    }
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "id": "headinghero-1767760737116-66",
+  "name": "HeadingHero",
+  "type": "section",
+  "category": "Layout",
+  "html": "<div class=\"heading-hero one\"><h1 class=\"heading-text-hero\" aria-label=\"An agency built on vision, detail, and design precision.\"><div aria-hidden=\"true\" style=\"position: relative; display: block; text-align: start; translate: none; rotate: none; scale: none; opacity: 1; transform: translate(0px, 0px);\">An agency built on vision, detail, </div><div aria-hidden=\"true\" style=\"position: relative; display: block; text-align: start; translate: none; rotate: none; scale: none; opacity: 1; transform: translate(0px, 0px);\">and design precision.</div></h1></div>",
+  "css": "div { position: relative; display: block; text-align: start; translate: none; rotate: none; scale: none; opacity: 1; transform: translate(0px, 0px); }",
+  "source": "https://kitpro-audrey.webflow.io",
+  "sourceFile": "index.html",
+  "taskId": "dl-1767760355323-po9gab6",
+  "reusabilityScore": 75,
+  "extractedAt": "2026-01-07T04:38:57.116Z",
+  "version": "1.0.0"
+}

@@ -1,0 +1,14 @@
+{
+  "id": "innercardimage-1767760737099-59",
+  "name": "InnerCardImage",
+  "type": "component",
+  "category": "UI Component",
+  "html": "<div class=\"inner-card-image\" style=\"touch-action: pan-y;\"><img src=\"/api/downloader/file?path=%2Fmnt%2Fd%2FNCO-Dashboard%2Fdownloads%2Fdl-1767760355323-po9gab6%2Fimages%2F68c7808c80253efe737b8210_1_(4).webp\" loading=\"lazy\" style=\"filter: grayscale(0%) blur(0px); touch-action: pan-y;\" sizes=\"100vw\" alt=\"Portrait of man in red shirt smiling with crossed arms.\" srcset=\"/api/downloader/file?path=%2Fmnt%2Fd%2FNCO-Dashboard%2Fdownloads%2Fdl-1767760355323-po9gab6%2Fimages%2F68c7808c80253efe737b8210_1_(4)-p-500.webp 500w, /api/downloader/file?path=%2Fmnt%2Fd%2FNCO-Dashboard%2Fdownloads%2Fdl-1767760355323-po9gab6%2Fimages%2F68c7808c80253efe737b8210_1_(4).webp 667w\" class=\"image-team\"></div>",
+  "css": "div.inner-card-image { touch-action: pan-y; }\n\nimg.image-team { filter: grayscale(0%) blur(0px); touch-action: pan-y; }",
+  "source": "https://kitpro-audrey.webflow.io",
+  "sourceFile": "index.html",
+  "taskId": "dl-1767760355323-po9gab6",
+  "reusabilityScore": 85,
+  "extractedAt": "2026-01-07T04:38:57.099Z",
+  "version": "1.0.0"
+}

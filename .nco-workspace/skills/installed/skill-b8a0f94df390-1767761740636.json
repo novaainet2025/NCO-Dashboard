@@ -1,0 +1,25 @@
+{
+  "id": "skill-b8a0f94df390-1767761740636",
+  "name": "WorkingProcessCard",
+  "type": "skill",
+  "category": "card",
+  "tags": [
+    "component",
+    "interactive"
+  ],
+  "html": "<div class=\"working-process-card _03\" style=\"will-change: transform; transform: translate3d(0px, -210%, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d;\"><div class=\"working-process-card-icon-number-wrapper\"><div class=\"working-process-card-icon-wrap\"><img src=\"./images/68a8d93a17433548b70ef818_Working_Process_Card_Icon3.svg\" loading=\"lazy\" alt=\"Process Icon\" class=\"working-process-card-icon\"></div><div class=\"working-process-card-number-wrap\"><div class=\"working-process-card-number\">03</div></div></div><div class=\"working-process-card-title-description\"><h3 class=\"working-process-card-title\">Discovery &amp; Strategy</h3><div class=\"working-process-card-description\">We start by understanding your vision, goals,</div></div></div>",
+  "css": "div.working-process-card._03 { will-change: transform; transform: translate3d(0px, -210%, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d; }\n\n.working-process-card {\n  background-color: var(--_colors-plates---white);\n    border: 1px solid #1717171a;\n    border-radius: 20px;\n    padding: 20px 20px 32px 32px;\n    position: relative;\n  border-radius: 12px;\n      padding: 20px;\n  margin-top: -8px;\n      padding: 16px 10px;\n}\n\n.working-process-card-icon-number-wrapper {\n  justify-content: space-between;\n    align-items: center;\n    margin-bottom: 28px;\n    display: flex;\n  margin-bottom: 20px;\n  margin-bottom: 12px;\n}\n\n.working-process-card-icon {\n  width: 100%;\n    max-width: 60px;\n  max-width: 40px;\n  max-width: 36px;\n}\n\n.working-process-card-number {\n  color: #14141433;\n    letter-spacing: -.96px;\n    font-size: 48px;\n    font-weight: 700;\n    line-height: 150%;\n  letter-spacing: -.2px;\n      font-size: 24px;\n}\n\n.working-process-card-title {\n  margin-bottom: 8px;\n  letter-spacing: -.2px;\n}\n\n.working-process-card-description {\n  color: var(--_colors-plates---gray);\n  font-size: 13px;\n}",
+  "reusabilityScore": 95,
+  "sourceUrl": "https://ritovex.webflow.io/",
+  "fingerprint": {
+    "contentHash": "0f001b9004cf62f9",
+    "structureHash": "20a425c92348b480",
+    "combined": "e5e9b6ba3cb16a5a65b91b65"
+  },
+  "metadata": {
+    "extractedAt": "2026-01-07T04:55:40.636Z",
+    "extractorType": "skill",
+    "version": "1.0.0",
+    "registeredAt": "2026-01-07T04:55:42.633Z"
+  }
+}

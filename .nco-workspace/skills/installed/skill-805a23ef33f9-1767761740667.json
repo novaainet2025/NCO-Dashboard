@@ -1,0 +1,24 @@
+{
+  "id": "skill-805a23ef33f9-1767761740667",
+  "name": "StyleGuideCardTitleWrapper",
+  "type": "skill",
+  "category": "card",
+  "tags": [
+    "component"
+  ],
+  "html": "<div class=\"style-guide-card-title-wrapper\"><h3 class=\"style-guide-card-title\">Color Palette:</h3></div>",
+  "css": ".style-guide-card-title-wrapper {\n  border-bottom: 1px solid #0000001a;\n    margin-bottom: 22px;\n    padding-bottom: 22px;\n}",
+  "reusabilityScore": 65,
+  "sourceUrl": "https://ritovex.webflow.io/utility-pages/style-guide/index.html",
+  "fingerprint": {
+    "contentHash": "50ddf54e69d3e948",
+    "structureHash": "2e7cca3a6359f3c4",
+    "combined": "f78b769e92de12f80ab00398"
+  },
+  "metadata": {
+    "extractedAt": "2026-01-07T04:55:40.667Z",
+    "extractorType": "skill",
+    "version": "1.0.0",
+    "registeredAt": "2026-01-07T04:55:45.556Z"
+  }
+}

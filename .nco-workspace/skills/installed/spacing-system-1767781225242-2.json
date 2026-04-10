@@ -1,0 +1,25 @@
+{
+  "id": "spacing-system-1767781225242-2",
+  "name": "Spacing System",
+  "type": "style",
+  "category": "spacing",
+  "css": ":root {\n  --spacing-0: 0px;\n  --spacing-1: 4px;\n  --spacing-2: 6px;\n  --spacing-3: 8px;\n  --spacing-4: 12px;\n  --spacing-5: 16px;\n  --spacing-6: 20px;\n  --spacing-7: 24px;\n  --spacing-8: 32px;\n  --spacing-9: 40px;\n  --spacing-10: 48px;\n  --spacing-11: 64px;\n  --spacing-12: 80px;\n  --spacing-13: 120px;\n  --spacing-14: 160px;\n  --spacing-15: 240px;\n}",
+  "js": "",
+  "tags": [
+    "spacing",
+    "layout",
+    "design-system"
+  ],
+  "metadata": {
+    "complexity": 2,
+    "usageCount": 0,
+    "dependencies": []
+  },
+  "variants": [],
+  "source": "https://pearl.framer.website",
+  "sourceFile": "about/index.html",
+  "taskId": "dl-1767760824466-qxh2y0c",
+  "reusabilityScore": 20,
+  "extractedAt": "2026-01-07T10:20:25.242Z",
+  "version": "1.0.0"
+}

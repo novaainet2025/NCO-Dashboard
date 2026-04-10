@@ -1,0 +1,14 @@
+{
+  "id": "wnode1b8ed8db7859824000a376ea3925ca83f6ce788f-1767760736444-321",
+  "name": "WNode1b8ed8db7859824000a376ea3925ca83F6ce788f",
+  "type": "component",
+  "category": "UI Component",
+  "html": "<div id=\"w-node-_1b8ed8db-7859-8240-00a3-76ea3925ca83-f6ce788f\" class=\"testimonial-content\"><div class=\"text-rich-text w-richtext\"><blockquote>\"<em>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Proin elementum sem neque, et posuere erat interdum vitae.</em></blockquote></div></div>",
+  "css": "",
+  "source": "https://unusually.webflow.io",
+  "sourceFile": "project/reality/index.html",
+  "taskId": "dl-1767760355312-xv1atzk",
+  "reusabilityScore": 75,
+  "extractedAt": "2026-01-07T04:38:56.444Z",
+  "version": "1.0.0"
+}

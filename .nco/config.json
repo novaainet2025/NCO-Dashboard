@@ -1,0 +1,14 @@
+{
+  "workspace": {
+    "id": "nco-dashboard",
+    "name": "NCO-Dashboard",
+    "path": "/mnt/d/NCO-Dashboard",
+    "registeredAt": "2025-12-24T14:19:16Z",
+    "updatedAt": "2026-01-10T20:26:00Z",
+    "apiRegistered": true
+  },
+  "nco": {
+    "apiUrl": "http://localhost:6200",
+    "wsUrl": "ws://localhost:6201"
+  }
+}

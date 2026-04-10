@@ -1,0 +1,24 @@
+{
+  "id": "skill-237c48eb2a60-1767761740664",
+  "name": "InstructionsCardTypography",
+  "type": "skill",
+  "category": "navigation",
+  "tags": [
+    "component"
+  ],
+  "html": "<div class=\"instructions-card-typography\"><p class=\"instructions-card-text\">This template utilizes the &nbsp;Webflow variables feature, allowing you to effortlessly modify all &nbsp;colors, which will be promptly updated across the entire site.</p><p class=\"instructions-card-text\">To adjust a color, navigate to the Variables panel, then choose the color you wish to modify.</p><p class=\"instructions-card-text\">SVG element color <br>In order to change the color of SVGs, Download .svg file from Assets and &nbsp;open it to any text editor. Change HEX color code with color of your &nbsp;choice and replace updated .svg file with the current file.</p></div>",
+  "css": ".instructions-card-typography {\n  grid-row-gap: 22px;\n    flex-flow: column;\n    display: flex;\n  grid-row-gap: 16px;\n}\n\n.instructions-card-text {\n  color: var(--_colors-plates---gray);\n}",
+  "reusabilityScore": 90,
+  "sourceUrl": "https://ritovex.webflow.io/utility-pages/instructions/index.html",
+  "fingerprint": {
+    "contentHash": "79c3b6d0e75c6f37",
+    "structureHash": "e6f208cd7a897ab6",
+    "combined": "b63f9bff342e7e4d78e8714f"
+  },
+  "metadata": {
+    "extractedAt": "2026-01-07T04:55:40.664Z",
+    "extractorType": "skill",
+    "version": "1.0.0",
+    "registeredAt": "2026-01-07T04:55:45.034Z"
+  }
+}

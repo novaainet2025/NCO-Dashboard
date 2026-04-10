@@ -1,0 +1,25 @@
+{
+  "id": "skill-891a4a45013d-1767761740654",
+  "name": "TeamMemberDetailsInformationSingle",
+  "type": "skill",
+  "category": "form",
+  "tags": [
+    "section",
+    "interactive"
+  ],
+  "html": "<div class=\"team-member-details-information-single\"><div class=\"team-member-details-information-icon-wrap\"><img src=\"../../images/68ad15d8d052fd810d2a4f5f_Team_Member_Details_Information_Icon2.svg\" loading=\"lazy\" alt=\"Mail\"></div><div class=\"team-member-details-information-text-wrap\"><div class=\"team-member-details-information-text\">Email Address</div><div class=\"team-member-details-information-details\">hello@domain.com</div></div></div>",
+  "css": ".team-member-details-information-single {\n  grid-column-gap: 18px;\n    justify-content: flex-start;\n    align-items: center;\n    display: flex;\n  grid-column-gap: 10px;\n  align-items: flex-start;\n}\n\n.team-member-details-information-icon-wrap {\n  background-color: #1414141a;\n    border-radius: 100%;\n    flex-flow: column;\n    justify-content: center;\n    align-items: center;\n    width: 100%;\n    max-width: 48px;\n    height: 48px;\n    display: flex;\n}\n\n.team-member-details-information-text {\n  color: var(--_colors-plates---gray);\n    margin-bottom: 4px;\n}\n\n.team-member-details-information-details {\n  color: var(--_colors-plates---primary);\n    font-size: var(--_typography---titles--h6);\n    letter-spacing: -.4px;\n    font-weight: 700;\n    line-height: 150%;\n  font-size: 18px;\n      font-weight: 500;\n  letter-spacing: -.1px;\n      max-width: 200px;\n      font-size: 16px;\n}",
+  "reusabilityScore": 70,
+  "sourceUrl": "https://ritovex.webflow.io/team-members/thomas-alison/index.html",
+  "fingerprint": {
+    "contentHash": "b94705c64e8c7f7a",
+    "structureHash": "e44c493dba6d2b03",
+    "combined": "f62c933453473ddf61e2b24b"
+  },
+  "metadata": {
+    "extractedAt": "2026-01-07T04:55:40.654Z",
+    "extractorType": "skill",
+    "version": "1.0.0",
+    "registeredAt": "2026-01-07T04:55:45.493Z"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "id": "primarybutton-1767760734385-20",
+  "name": "PrimaryButton",
+  "type": "component",
+  "category": "UI Component",
+  "html": "<a data-w-id=\"3f476a84-bf8e-0094-f177-733b6f82544a\" href=\"../../blog/the-hidden-layer-of-creativity-meaning-over-appearance/index.html\" class=\"primary-button blog w-inline-block\" style=\"color: rgb(23, 23, 23); border-color: rgba(23, 23, 23, 0.08); background-color: rgba(255, 83, 31, 0);\"><div style=\"transform: translate3d(0px, 200%, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d;\" class=\"primary-button-div-flex main\"><div class=\"primary-button-div white\"></div><div class=\"primary-button-text hover\">Read more</div></div><div style=\"transform: translate3d(0px, 0%, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d;\" class=\"primary-button-div-flex hover\"><div data-w-id=\"3f476a84-bf8e-0094-f177-733b6f825450\" class=\"primary-button-div blog\" style=\"background-color: rgb(255, 83, 31);\"></div><div class=\"primary-button-text hover\">Read more</div></div></a>",
+  "css": "a.primary-button.blog { color: rgb(23, 23, 23); border-color: rgba(23, 23, 23, 0.08); background-color: rgba(255, 83, 31, 0); }\n\ndiv.primary-button-div-flex.main { transform: translate3d(0px, 200%, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d; }\n\ndiv.primary-button-div-flex.hover { transform: translate3d(0px, 0%, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d; }\n\ndiv.primary-button-div.blog { background-color: rgb(255, 83, 31); }",
+  "source": "https://vistraa.webflow.io",
+  "sourceFile": "home-pages/home-01/index.html",
+  "taskId": "dl-1767760355238-31uvkwa",
+  "reusabilityScore": 100,
+  "extractedAt": "2026-01-07T04:38:54.385Z",
+  "version": "1.0.0"
+}

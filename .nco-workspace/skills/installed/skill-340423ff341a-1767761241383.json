@@ -1,0 +1,25 @@
+{
+  "id": "skill-340423ff341a-1767761241383",
+  "name": "FramerFormTextInput",
+  "type": "skill",
+  "category": "form",
+  "tags": [
+    "utility",
+    "interactive"
+  ],
+  "html": "<div class=\"framer-form-text-input framer-form-input-wrapper framer-wtjzjm\"><input type=\"email\" required=\"\" name=\"Email\" placeholder=\"Enter your email\" class=\"framer-form-input framer-form-input-empty\" value=\"\" style=\"\"></div>",
+  "css": "",
+  "reusabilityScore": 90,
+  "sourceUrl": "https://fizens.framer.ai/contact/index.html",
+  "fingerprint": {
+    "contentHash": "c7772e5fdfb9d250",
+    "structureHash": "71408e99baf0c437",
+    "combined": "bd5dca96c71b96560858adc7"
+  },
+  "metadata": {
+    "extractedAt": "2026-01-07T04:47:21.383Z",
+    "extractorType": "skill",
+    "version": "1.0.0",
+    "registeredAt": "2026-01-07T04:47:22.340Z"
+  }
+}

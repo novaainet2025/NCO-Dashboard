@@ -1,0 +1,25 @@
+{
+  "id": "skill-e63a9e618e2e-1767761740635",
+  "name": "WCommerceCommercecheckoutcustomerinfowrapper",
+  "type": "skill",
+  "category": "navigation",
+  "tags": [
+    "component",
+    "interactive"
+  ],
+  "html": "<form data-node-type=\"commerce-checkout-customer-info-wrapper\" class=\"w-commerce-commercecheckoutcustomerinfowrapper\"><div class=\"w-commerce-commercecheckoutblockheader checkout-header\"><h2 class=\"checkout-title\">Customer Info</h2><div>* Required</div></div><fieldset class=\"w-commerce-commercecheckoutblockcontent checkout-content\"><label for=\"wf-ecom-email\" class=\"w-commerce-commercecheckoutlabel\">Email *</label><input id=\"wf-ecom-email\" data-wf-bindings=\"%5B%7B%22value%22%3A%7B%22type%22%3A%22PlainText%22%2C%22filter%22%3A%7B%22type%22%3A%22identity%22%2C%22params%22%3A%5B%5D%7D%2C%22dataPath%22%3A%22database.commerceOrder.customerEmail%22%7D%7D%5D\" class=\"w-commerce-commercecheckoutemailinput checkout-input-field\" type=\"text\" name=\"email\" required=\"\" value=\"\" style=\"\"></fieldset></form>",
+  "css": ".w-commerce-commercecheckoutcustomerinfowrapper {\n  margin-bottom: 20px;\n}\n\n.w-commerce-commercecheckoutblockheader {\n  background-color: #fff;\n    border: 1px solid #e6e6e6;\n    justify-content: space-between;\n    align-items: baseline;\n    padding: 4px 20px;\n    display: flex;\n}\n\n.checkout-header {\n  background-color: var(--_colors-plates---white);\n    border-color: #14141433;\n    border-radius: 12px;\n    margin-bottom: 16px;\n    padding: 16px;\n  border-radius: 10px;\n      padding: 10px;\n}\n\n.checkout-title {\n  font-size: 30px;\n    font-weight: 700;\n  font-size: 24px;\n}\n\n.w-commerce-commercecheckoutblockcontent {\n  background-color: #fff;\n    border-bottom: 1px solid #e6e6e6;\n    border-left: 1px solid #e6e6e6;\n    border-right: 1px solid #e6e6e6;\n    padding: 20px;\n}\n\n.checkout-content {\n  border: 1px solid #14141433;\n    border-radius: 12px;\n    padding: 16px;\n  border-radius: 10px;\n}\n\n.w-commerce-commercecheckoutlabel {\n  margin-bottom: 8px;\n}\n\n.w-commerce-commercecheckoutemailinput {\n  -webkit-appearance: none;\n    appearance: none;\n    background-color: #fafafa;\n    border: 1px solid #ddd;\n    border-radius: 3px;\n    width: 100%;\n    height: 38px;\n    margin-bottom: 0;\n    padding: 8px 12px;\n    line-height: 20px;\n    display: block;\n  font-size: 16px;\n}\n\n.checkout-input-field {\n  background-color: var(--_colors-plates---white);\n    border-color: #14141433;\n    border-radius: 12px;\n    height: 48px;\n  height: 46px;\n  height: 42px;\n  border-radius: 10px;\n      height: 38px;\n}",
+  "reusabilityScore": 77,
+  "sourceUrl": "https://ritovex.webflow.io/checkout/index.html",
+  "fingerprint": {
+    "contentHash": "b4c397bc11b1d368",
+    "structureHash": "32bca3fdcb7e96fa",
+    "combined": "4561ac19435cf36f79f58f3e"
+  },
+  "metadata": {
+    "extractedAt": "2026-01-07T04:55:40.635Z",
+    "extractorType": "skill",
+    "version": "1.0.0",
+    "registeredAt": "2026-01-07T04:55:45.341Z"
+  }
+}

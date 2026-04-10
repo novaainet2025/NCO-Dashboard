@@ -1,0 +1,201 @@
+{
+  "version": "1.0.0",
+  "lastUpdated": 1765642000000,
+  "description": "Codex CLI NCO Integration Configuration - Complete feature access",
+  "nco": {
+    "apiBaseURL": "http://localhost:6200",
+    "wsBaseURL": "ws://localhost:6201",
+    "apiToken": "nco_secret_key_change_me_in_production",
+    "timeout": 90000,
+    "retryAttempts": 3,
+    "retryDelay": 1000
+  },
+  "codex": {
+    "providerId": "codex",
+    "enabled": true,
+    "cliPath": "codex",
+    "requiresTTY": true,
+    "workspace": "/mnt/d/NCO-Dashboard"
+  },
+  "features": {
+    "tasks": {
+      "enabled": true,
+      "endpoints": {
+        "submit": "/api/tasks",
+        "getStatus": "/api/tasks/{taskId}",
+        "cancel": "/api/tasks/{taskId}",
+        "list": "/api/tasks"
+      },
+      "capabilities": [
+        "submit_task",
+        "get_task_status",
+        "get_task_result",
+        "cancel_task",
+        "poll_task",
+        "wait_for_completion"
+      ]
+    },
+    "chat": {
+      "enabled": true,
+      "endpoints": {
+        "messages": "/api/chat/messages",
+        "stream": "/api/chat/stream",
+        "parallel": "/api/chat/parallel",
+        "discussion": "/api/chat/discussion",
+        "consensus": "/api/chat/consensus",
+        "broadcast": "/api/chat/broadcast",
+        "ais": "/api/chat/ais"
+      },
+      "capabilities": [
+        "send_message",
+        "stream_response",
+        "parallel_chat",
+        "discussion_mode",
+        "consensus_mode",
+        "broadcast_message",
+        "list_ais"
+      ]
+    },
+    "daemons": {
+      "enabled": true,
+      "endpoints": {
+        "list": "/api/daemons",
+        "start": "/api/daemons/{name}/start",
+        "stop": "/api/daemons/{name}/stop",
+        "restart": "/api/daemons/{name}/restart",
+        "status": "/api/daemons/{name}/status"
+      },
+      "capabilities": [
+        "list_daemons",
+        "start_daemon",
+        "stop_daemon",
+        "restart_daemon",
+        "get_daemon_status"
+      ]
+    },
+    "queue": {
+      "enabled": true,
+      "endpoints": {
+        "metrics": "/api/queue/metrics",
+        "list": "/api/queues"
+      },
+      "capabilities": [
+        "get_queue_metrics",
+        "list_queues"
+      ]
+    },
+    "rateLimits": {
+      "enabled": true,
+      "endpoints": {
+        "history": "/api/rate-limits/history",
+        "state": "/api/rate-limits/state",
+        "check": "/api/rate-limits/check"
+      },
+      "capabilities": [
+        "check_rate_limit",
+        "get_rate_limit_history",
+        "get_rate_limit_state"
+      ]
+    },
+    "aiProviders": {
+      "enabled": true,
+      "endpoints": {
+        "list": "/api/ai-providers",
+        "enabled": "/api/ai-providers/enabled",
+        "config": "/api/ai-providers/config"
+      },
+      "capabilities": [
+        "list_providers",
+        "get_enabled_providers",
+        "get_provider_config"
+      ]
+    },
+    "collaboration": {
+      "enabled": true,
+      "endpoints": {
+        "sessions": "/api/collaboration/sessions",
+        "create": "/api/collaboration/sessions",
+        "messages": "/api/collaboration/sessions/{id}/messages"
+      },
+      "capabilities": [
+        "create_session",
+        "list_sessions",
+        "get_session_messages"
+      ]
+    },
+    "workspaces": {
+      "enabled": true,
+      "endpoints": {
+        "list": "/api/workspaces",
+        "create": "/api/workspaces",
+        "get": "/api/workspaces/{id}",
+        "update": "/api/workspaces/{id}"
+      },
+      "capabilities": [
+        "list_workspaces",
+        "create_workspace",
+        "get_workspace",
+        "update_workspace"
+      ]
+    },
+    "taskMaster": {
+      "enabled": true,
+      "endpoints": {
+        "projects": "/api/task-master/projects",
+        "tasks": "/api/task-master/tasks",
+        "delegate": "/api/task-master/tasks/{id}/delegate"
+      },
+      "capabilities": [
+        "list_projects",
+        "create_project",
+        "list_tasks",
+        "create_task",
+        "delegate_task"
+      ]
+    },
+    "health": {
+      "enabled": true,
+      "endpoints": {
+        "check": "/health",
+        "monitoring": "/api/health-monitoring",
+        "recovery": "/api/recovery"
+      },
+      "capabilities": [
+        "health_check",
+        "monitoring_status",
+        "recovery_actions"
+      ]
+    },
+    "cache": {
+      "enabled": true,
+      "endpoints": {
+        "get": "/api/cache",
+        "set": "/api/cache",
+        "delete": "/api/cache/{key}"
+      },
+      "capabilities": [
+        "get_cache",
+        "set_cache",
+        "delete_cache"
+      ]
+    }
+  },
+  "rules": {
+    "mandatory": [
+      "All Codex CLI operations MUST use NCO Gateway (localhost:6200)",
+      "Codex CLI MUST NOT use IPC-Redis or port 8080",
+      "All API calls MUST include Authorization header",
+      "Codex CLI MUST check rate limits before submitting tasks",
+      "Codex CLI MUST handle errors gracefully with retry logic",
+      "Codex CLI MUST use proper timeout values (90s default)"
+    ],
+    "bestPractices": [
+      "Use async mode for complex tasks",
+      "Use sync mode for quick queries",
+      "Poll task status with exponential backoff",
+      "Log all operations for debugging",
+      "Validate inputs before API calls",
+      "Handle rate limit errors with appropriate cooldown"
+    ]
+  }
+}

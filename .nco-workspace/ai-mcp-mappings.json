@@ -1,0 +1,139 @@
+{
+  "mappings": {
+    "gemini": {
+      "enabledMCPs": [
+        "filesystem",
+        "memory",
+        "github",
+        "gitlab",
+        "playwright",
+        "brave-search",
+        "chrome-devtools",
+        "chrome-devtools-mcp-for-extension",
+        "langchain-mcp-adapters",
+        "wonderwhy-er-desktop-commander",
+        "upstash-context7-mcp"
+      ]
+    },
+    "gemini-api": {
+      "enabledMCPs": [
+        "filesystem",
+        "memory",
+        "github",
+        "gitlab",
+        "playwright",
+        "brave-search",
+        "chrome-devtools",
+        "chrome-devtools-mcp-for-extension",
+        "langchain-mcp-adapters",
+        "wonderwhy-er-desktop-commander",
+        "upstash-context7-mcp"
+      ]
+    },
+    "codex": {
+      "enabledMCPs": [
+        "filesystem",
+        "memory",
+        "github",
+        "gitlab",
+        "playwright",
+        "brave-search",
+        "chrome-devtools",
+        "chrome-devtools-mcp-for-extension",
+        "langchain-mcp-adapters",
+        "wonderwhy-er-desktop-commander",
+        "upstash-context7-mcp"
+      ]
+    },
+    "ollama": {
+      "enabledMCPs": [
+        "filesystem",
+        "memory",
+        "github",
+        "gitlab",
+        "playwright",
+        "brave-search",
+        "chrome-devtools",
+        "chrome-devtools-mcp-for-extension",
+        "langchain-mcp-adapters",
+        "wonderwhy-er-desktop-commander",
+        "upstash-context7-mcp"
+      ]
+    },
+    "claude-code": {
+      "enabledMCPs": [
+        "filesystem",
+        "memory",
+        "github",
+        "gitlab",
+        "playwright",
+        "brave-search",
+        "chrome-devtools",
+        "chrome-devtools-mcp-for-extension",
+        "langchain-mcp-adapters",
+        "wonderwhy-er-desktop-commander",
+        "upstash-context7-mcp"
+      ]
+    },
+    "copilot": {
+      "enabledMCPs": [
+        "filesystem",
+        "memory",
+        "github",
+        "gitlab",
+        "playwright",
+        "brave-search",
+        "chrome-devtools",
+        "chrome-devtools-mcp-for-extension",
+        "langchain-mcp-adapters",
+        "wonderwhy-er-desktop-commander",
+        "upstash-context7-mcp"
+      ]
+    },
+    "cursor-agent": {
+      "enabledMCPs": [
+        "filesystem",
+        "memory",
+        "github",
+        "gitlab",
+        "playwright",
+        "brave-search",
+        "chrome-devtools",
+        "chrome-devtools-mcp-for-extension",
+        "langchain-mcp-adapters",
+        "wonderwhy-er-desktop-commander",
+        "upstash-context7-mcp"
+      ]
+    },
+    "aider": {
+      "enabledMCPs": [
+        "filesystem",
+        "memory",
+        "github",
+        "gitlab",
+        "playwright",
+        "brave-search",
+        "chrome-devtools",
+        "chrome-devtools-mcp-for-extension",
+        "langchain-mcp-adapters",
+        "wonderwhy-er-desktop-commander",
+        "upstash-context7-mcp"
+      ]
+    },
+    "opencode": {
+      "enabledMCPs": [
+        "filesystem",
+        "memory",
+        "github",
+        "gitlab",
+        "playwright",
+        "brave-search",
+        "chrome-devtools",
+        "chrome-devtools-mcp-for-extension",
+        "langchain-mcp-adapters",
+        "wonderwhy-er-desktop-commander",
+        "upstash-context7-mcp"
+      ]
+    }
+  }
+}

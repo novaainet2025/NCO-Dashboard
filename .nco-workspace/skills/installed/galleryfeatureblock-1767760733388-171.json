@@ -1,0 +1,14 @@
+{
+  "id": "galleryfeatureblock-1767760733388-171",
+  "name": "GalleryFeatureBlock",
+  "type": "section",
+  "category": "Layout",
+  "html": "<div class=\"gallery-feature-block\"><div class=\"gallery-feature _01\" style=\"will-change: opacity; opacity: 1;\"><div class=\"tab-indicator _01\" style=\"will-change: width, height; width: 100%;\"></div><div class=\"heading-06\">Lightweight Build, Premium Touch</div></div><div class=\"gallery-feature _02\" style=\"will-change: opacity; opacity: 0.5;\"><div class=\"tab-indicator _02\" style=\"will-change: width, height; width: 0%;\"></div><div class=\"heading-06\">Power That Lasts Beyond the Day</div></div><div class=\"gallery-feature _03\" style=\"will-change: opacity; opacity: 0.5;\"><div class=\"tab-indicator _03\" style=\"will-change: width, height; width: 0%;\"></div><div class=\"heading-06\">Advanced Noise Blocking</div></div><div class=\"gallery-feature _04\" style=\"will-change: opacity; opacity: 0.5;\"><div class=\"tab-indicator _04\" style=\"will-change: width, height; width: 0%;\"></div><div class=\"heading-06\">Tailored Audio Experience</div></div><div class=\"gallery-feature _05\" style=\"will-change: opacity; opacity: 0.5;\"><div class=\"tab-indicator _05\" style=\"will-change: width, height; width: 0%;\"></div><div class=\"heading-06\">Seamless Device Pairing</div></div><div class=\"gallery-feature _06\" style=\"will-change: opacity; opacity: 0.5;\"><div class=\"tab-indicator _06\" style=\"will-change: width, height; width: 0%;\"></div><div class=\"heading-06\">Effortless User Commands</div></div></div>",
+  "css": "div.gallery-feature._01 { will-change: opacity; opacity: 1; }\n\ndiv.tab-indicator._01 { will-change: width, height; width: 100%; }\n\ndiv.gallery-feature._02 { will-change: opacity; opacity: 0.5; }\n\ndiv.tab-indicator._02 { will-change: width, height; width: 0%; }\n\ndiv.gallery-feature._03 { will-change: opacity; opacity: 0.5; }\n\ndiv.tab-indicator._03 { will-change: width, height; width: 0%; }\n\ndiv.gallery-feature._04 { will-change: opacity; opacity: 0.5; }\n\ndiv.tab-indicator._04 { will-change: width, height; width: 0%; }\n\ndiv.gallery-feature._05 { will-change: opacity; opacity: 0.5; }\n\ndiv.tab-indicator._05 { will-change: width, height; width: 0%; }\n\ndiv.gallery-feature._06 { will-change: opacity; opacity: 0.5; }\n\ndiv.tab-indicator._06 { will-change: width, height; width: 0%; }",
+  "source": "https://vrtxs.webflow.io",
+  "sourceFile": "index.html",
+  "taskId": "dl-1767760355079-nl3wmx9",
+  "reusabilityScore": 70,
+  "extractedAt": "2026-01-07T04:38:53.388Z",
+  "version": "1.0.0"
+}

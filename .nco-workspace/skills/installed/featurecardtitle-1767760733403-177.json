@@ -1,0 +1,14 @@
+{
+  "id": "featurecardtitle-1767760733403-177",
+  "name": "FeatureCardTitle",
+  "type": "component",
+  "category": "UI Component",
+  "html": "<div class=\"feature-card-title\"><div class=\"heading-06\">BOLD COLOR, MODERN DESIGN</div></div>",
+  "css": "",
+  "source": "https://vrtxs.webflow.io",
+  "sourceFile": "index.html",
+  "taskId": "dl-1767760355079-nl3wmx9",
+  "reusabilityScore": 65,
+  "extractedAt": "2026-01-07T04:38:53.403Z",
+  "version": "1.0.0"
+}

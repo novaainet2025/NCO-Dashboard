@@ -1,0 +1,14 @@
+{
+  "id": "testimonialv2slidemainwrapper-1767760734755-150",
+  "name": "TestimonialV2SlideMainWrapper",
+  "type": "component",
+  "category": "UI Component",
+  "html": "<div class=\"testimonial-v2-slide-main-wrapper\" aria-hidden=\"true\"><div class=\"testimonial-v2-vedio-top-content _2\" aria-hidden=\"true\"><img src=\"../../images/68b6122ae3205e3c5a9f7e93_Frame_1321318601_(2).png\" loading=\"lazy\" alt=\"\" class=\"testimonial-reating-img\" aria-hidden=\"true\"><div class=\"testimonial-v2-rate _2\" aria-hidden=\"true\">4.9/5</div></div><div class=\"testimonial-v2-author-content-flex\" aria-hidden=\"true\"><h5 class=\"testimonial-slide-content\" aria-hidden=\"true\">“Working with Emma Taylor was one of the best decisions we made for our brand. The entire process was smooth, collaborative.”</h5><div class=\"testimonial-v2-author-main-flex\" aria-hidden=\"true\"><img src=\"../../images/68b612efb161d57cbe8d58e1_ts8MgB1FpFjd7jnBx1Jl28eE.png_(1).png\" loading=\"lazy\" alt=\"\" class=\"testimonial-v2-author-img\" aria-hidden=\"true\"><div class=\"testimonial-v2-athor-flex\" aria-hidden=\"true\"><h5 class=\"testimonial-v2-author black\" aria-hidden=\"true\">Ronald Richards</h5><div class=\"testimonial-v2-text black\" aria-hidden=\"true\">Laravel developer</div></div></div></div></div>",
+  "css": "",
+  "source": "https://vistraa.webflow.io",
+  "sourceFile": "home-pages/home-02/index.html",
+  "taskId": "dl-1767760355238-31uvkwa",
+  "reusabilityScore": 80,
+  "extractedAt": "2026-01-07T04:38:54.755Z",
+  "version": "1.0.0"
+}

@@ -1,0 +1,14 @@
+{
+  "id": "framerforminput-1767761136074-32",
+  "name": "FramerFormInput",
+  "type": "utility",
+  "category": "Utility",
+  "html": "<select name=\"Number of sessions a week\" required=\"\" class=\"framer-form-input\"><option value=\"\" disabled=\"\" selected=\"\">How many sessions per week are you aiming for? *</option><option value=\"1-2 session a week\">1-2 session a week</option><option value=\"3-4 session a week\">3-4 session a week</option><option value=\"5+ session a week\">5+ session a week</option></select>",
+  "css": "",
+  "source": "https://fitflow-template.framer.website",
+  "sourceFile": "registration/index.html",
+  "taskId": "dl-1767760823249-z0nccbl",
+  "reusabilityScore": 90,
+  "extractedAt": "2026-01-07T04:45:36.074Z",
+  "version": "1.0.0"
+}

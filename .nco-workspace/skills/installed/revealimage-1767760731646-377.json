@@ -1,0 +1,14 @@
+{
+  "id": "revealimage-1767760731646-377",
+  "name": "RevealImage",
+  "type": "section",
+  "category": "Layout",
+  "html": "<div data-poster-url=\"../images/68d223c99b388b75d0ec8167_home_v3-poster-00001.jpg\" data-video-urls=\"../media/68d223c99b388b75d0ec8167_home_v3-transcode.mp4,../media/68d223c99b388b75d0ec8167_home_v3-transcode.webm\" data-autoplay=\"true\" data-loop=\"true\" data-wf-ignore=\"true\" class=\"reveal-image hero-video-home-v1 w-background-video w-background-video-atom\" style=\"filter: blur(0px); transform: translate3d(0px, 0%, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d;\"><video id=\"a0a96eb9-2cb3-5e0e-2810-405435c275e6-video\" autoplay=\"\" loop=\"\" style=\"background-image:url(&quot;../images/68d223c99b388b75d0ec8167_home_v3-poster-00001.jpg&quot;)\" muted=\"\" playsinline=\"\" data-wf-ignore=\"true\" data-object-fit=\"cover\"><source src=\"../media/68d223c99b388b75d0ec8167_home_v3-transcode.mp4\" data-wf-ignore=\"true\"><source src=\"../media/68d223c99b388b75d0ec8167_home_v3-transcode.webm\" data-wf-ignore=\"true\"></video><noscript><style>\n  [data-wf-bgvideo-fallback-img] {\n    display: none;\n  }\n  @media (prefers-reduced-motion: reduce) {\n    [data-wf-bgvideo-fallback-img] {\n      position: absolute;\n      z-index: -100;\n      display: inline-block;\n      height: 100%;\n      width: 100%;\n      object-fit: cover;\n    }\n  }</style><img data-wf-bgvideo-fallback-img=\"true\" src=\"../images/68d223c99b388b75d0ec8167_home_v3-poster-00001.jpg\" alt=\"\"/></noscript><div aria-live=\"polite\"><button type=\"button\" data-w-bg-video-control=\"true\" aria-controls=\"a0a96eb9-2cb3-5e0e-2810-405435c275e6-video\" class=\"w-backgroundvideo-backgroundvideoplaypausebutton controller is_home-v3 w-background-video--control\"><span><img src=\"../images/68d12f59caf5b84838f56a90_video_controller_(2).svg\" loading=\"lazy\" alt=\"Pause video\"></span><span hidden=\"\"><img loading=\"lazy\" alt=\"Play video\" src=\"../images/68d12f63785de5d33b213aa5_video_controller_(1).svg\"></span></button></div></div>",
+  "css": "div.reveal-image.hero-video-home-v1 { filter: blur(0px); transform: translate3d(0px, 0%, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d; }\n\n#a0a96eb9-2cb3-5e0e-2810-405435c275e6-video { background-image:url(\"../images/68d223c99b388b75d0ec8167_home_v3-poster-00001.jpg\") }",
+  "source": "https://oxbridge-template.webflow.io",
+  "sourceFile": "home-v3/index.html",
+  "taskId": "dl-1767760355011-0kunbb2",
+  "reusabilityScore": 90,
+  "extractedAt": "2026-01-07T04:38:51.646Z",
+  "version": "1.0.0"
+}

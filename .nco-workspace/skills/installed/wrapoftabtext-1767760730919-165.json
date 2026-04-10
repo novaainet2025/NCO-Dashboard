@@ -1,0 +1,14 @@
+{
+  "id": "wrapoftabtext-1767760730919-165",
+  "name": "WrapOfTabText",
+  "type": "component",
+  "category": "UI Component",
+  "html": "<div class=\"wrap-of-tab-text\" style=\"border-color: rgb(4, 63, 255);\"><div class=\"tab-text\" style=\"color: rgb(4, 63, 255);\">Our Vision</div></div>",
+  "css": "div.wrap-of-tab-text { border-color: rgb(4, 63, 255); }\n\ndiv.tab-text { color: rgb(4, 63, 255); }",
+  "source": "https://oxbridge-template.webflow.io",
+  "sourceFile": "about-v2/index.html",
+  "taskId": "dl-1767760355011-0kunbb2",
+  "reusabilityScore": 60,
+  "extractedAt": "2026-01-07T04:38:50.919Z",
+  "version": "1.0.0"
+}

@@ -1,0 +1,14 @@
+{
+  "id": "feedbackcard-1767760733101-66",
+  "name": "FeedbackCard",
+  "type": "component",
+  "category": "UI Component",
+  "html": "<div class=\"feedback-card\" aria-hidden=\"true\"><img loading=\"lazy\" src=\"images/68f14f1b78168e138d68bdbb_”_1.svg\" alt=\"\" aria-hidden=\"true\"><p class=\"feedback-text\" aria-hidden=\"true\">I'm thrilled with this purchase. The cart is incredibly easy to maneuver even in tight spaces, and the control system is intuitive. It’s a definite upgrade from our previous model .</p><div class=\"feedback-names\" aria-hidden=\"true\"><img loading=\"lazy\" src=\"images/6900c3a7492f9e7040b32ce3_Testimonial_Author_03.webp\" alt=\"\" class=\"testimonial-author-image\" aria-hidden=\"true\"><div class=\"feedback-author\" aria-hidden=\"true\"><div class=\"semi-bold\" aria-hidden=\"true\">Jackson Davis</div><div class=\"text-sm\" aria-hidden=\"true\">College Student</div></div></div></div>",
+  "css": "",
+  "source": "https://vrtxs.webflow.io",
+  "sourceFile": "index.html",
+  "taskId": "dl-1767760355079-nl3wmx9",
+  "reusabilityScore": 90,
+  "extractedAt": "2026-01-07T04:38:53.101Z",
+  "version": "1.0.0"
+}

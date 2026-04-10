@@ -1,0 +1,51 @@
+================================================================================
+BUNDLE SIZE ANALYSIS REPORT
+Generated: 2025-11-29T12:04:23.812Z
+================================================================================
+
+SUMMARY
+--------------------------------------------------------------------------------
+Total Bundle Size:     2.8 MB
+Estimated Gzip Size:   858.94 KB
+Target Size:           5 MB
+Status:                PASS
+
+JAVASCRIPT CHUNKS
+--------------------------------------------------------------------------------
+assets/index-DhjkC8Zh.js: 522 KB (18.2%)
+assets/charts-vendor-D4tjN2KT.js: 380.38 KB (13.3%)
+assets/terminal-vendor-Mb1jPsLJ.js: 285.26 KB (10.0%)
+assets/index-_1xQWgiQ.js: 254.38 KB (8.9%)
+assets/html2canvas.esm-CJ7z3xiY.js: 194.42 KB (6.8%)
+assets/DashboardComponents-DktjkaYu.js: 149.56 KB (5.2%)
+assets/UnifiedMonitoringDashboard-NIur1-WS.js: 144.48 KB (5.0%)
+assets/CollaborationPage-B4le8IA7.js: 100.6 KB (3.5%)
+assets/FileTreePage-DNBK4q4L.js: 87.42 KB (3.1%)
+assets/data-vendor-CBdnOOhX.js: 79.61 KB (2.8%)
+assets/ChatSidebar-D6vCNyMQ.js: 60.8 KB (2.1%)
+assets/index-Krd804qY.js: 59.08 KB (2.1%)
+assets/SmartRouterPage-CUGEQaYH.js: 55.7 KB (1.9%)
+assets/DiscussionChat-CAO5zmqK.js: 46.05 KB (1.6%)
+assets/HealthAndRecoveryDashboard-C7nvc4Rq.js: 39.61 KB (1.4%)
+assets/WorkspaceTest-CEuVCAWd.js: 37.89 KB (1.3%)
+assets/LearningAndEvolutionDashboard-DFC_ANZl.js: 37.32 KB (1.3%)
+assets/MCPManagement-B7qBXFqk.js: 37.2 KB (1.3%)
+assets/UnifiedPersonaManager-IHzYdgl6.js: 31.32 KB (1.1%)
+assets/react-vendor-CY2-h47w.js: 28.94 KB (1.0%)
+assets/ui-vendor-DrDpYH6s.js: 28.77 KB (1.0%)
+assets/MatrixViewPage-DhjZj8mq.js: 26.58 KB (0.9%)
+assets/utils-vendor-fBipeNLA.js: 22.27 KB (0.8%)
+assets/TaskDetailsModal-hQelGDpK.js: 16.75 KB (0.6%)
+assets/editor-vendor-DV3uXcfE.js: 14.57 KB (0.5%)
+assets/TerminalSidebar-BdcrCjgm.js: 9.95 KB (0.3%)
+service-worker.js: 9.07 KB (0.3%)
+assets/useDaemonStatus-DMrP8xQb.js: 4.67 KB (0.2%)
+assets/useRateLimits-B3JvXEjz.js: 1.38 KB (0.0%)
+assets/utils-DSsmnpj9.js: 1.28 KB (0.0%)
+assets/StatusBadge-6JeWC3Lh.js: 1.02 KB (0.0%)
+assets/LoadingSpinner-BnGeR5Qa.js: 567 Bytes (0.0%)
+assets/xterm-Ck5Xybbe.js: 96 Bytes (0.0%)
+
+RECOMMENDATIONS
+--------------------------------------------------------------------------------
+1. WARNING: Chunk "assets/index-DhjkC8Zh.js" is 522 KB (> 500 KB). Monitor this chunk.

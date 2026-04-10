@@ -1,0 +1,14 @@
+{
+  "id": "wdropdownlist4-1767760734939-209",
+  "name": "WDropdownList4",
+  "type": "component",
+  "category": "UI Component",
+  "html": "<nav class=\"faq-accordion-ans-wrap w-dropdown-list\" id=\"w-dropdown-list-4\" aria-labelledby=\"w-dropdown-toggle-4\" style=\"opacity: 0; width: 100%; height: 0px; display: none;\"><div class=\"faq-accordion-content-wrap\"><p class=\"faq-accordion-ans\">I specialize in web design, UI/UX design, and branding — helping<br>individuals and businesses build strong, professional digital presences.<br>I also offer custom Webflow development for portfolio.</p></div></nav>",
+  "css": "#w-dropdown-list-4 { opacity: 0; width: 100%; height: 0px; display: none; }",
+  "source": "https://vistraa.webflow.io",
+  "sourceFile": "inner-pages/about-us/index.html",
+  "taskId": "dl-1767760355238-31uvkwa",
+  "reusabilityScore": 90,
+  "extractedAt": "2026-01-07T04:38:54.939Z",
+  "version": "1.0.0"
+}

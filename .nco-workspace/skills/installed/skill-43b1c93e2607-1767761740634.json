@@ -1,0 +1,24 @@
+{
+  "id": "skill-43b1c93e2607-1767761740634",
+  "name": "CtaTitleWrapper",
+  "type": "skill",
+  "category": "button",
+  "tags": [
+    "component"
+  ],
+  "html": "<div class=\"cta-title-wrapper\"><h6 class=\"cta-subtitle\">Have a project in mind? Just let us know!</h6><h2 class=\"cta-title\">Let’s Start Talk</h2></div>",
+  "css": ".cta-title-wrapper {\n  margin-bottom: 80px;\n  margin-bottom: 30px;\n  margin-bottom: 24px;\n  margin-bottom: 20px;\n}\n\n.cta-subtitle {\n  color: var(--_colors-plates---white);\n    margin-bottom: 10px;\n    display: inline-block;\n  letter-spacing: -.2px;\n      font-size: 15px;\n      font-weight: 500;\n}\n\n.cta-title {\n  color: var(--_colors-plates---white);\n    letter-spacing: -2.4px;\n    font-size: 120px;\n    line-height: 100%;\n  letter-spacing: -.8px;\n      font-size: 86px;\n  font-size: 58px;\n  letter-spacing: -.2px;\n      font-size: 38px;\n}",
+  "reusabilityScore": 90,
+  "sourceUrl": "https://ritovex.webflow.io/checkout/index.html",
+  "fingerprint": {
+    "contentHash": "87b2ccb99442b964",
+    "structureHash": "2a4a7f2fffee272d",
+    "combined": "bdd55f04eac30f3723507a3b"
+  },
+  "metadata": {
+    "extractedAt": "2026-01-07T04:55:40.634Z",
+    "extractorType": "skill",
+    "version": "1.0.0",
+    "registeredAt": "2026-01-07T04:55:44.829Z"
+  }
+}

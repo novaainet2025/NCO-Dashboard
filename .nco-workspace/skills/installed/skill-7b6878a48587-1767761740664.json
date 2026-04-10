@@ -1,0 +1,24 @@
+{
+  "id": "skill-7b6878a48587-1767761740664",
+  "name": "UtilityLinkCardWrap",
+  "type": "skill",
+  "category": "card",
+  "tags": [
+    "component"
+  ],
+  "html": "<div class=\"utility-link-card-wrap\"><a href=\"../../utility-pages/style-guide/index.html\" class=\"utility-link-block w-inline-block\"><img src=\"../../images/68b206df5ae2616ff827ad56_Utility_Link_Block_Icon1.svg\" loading=\"lazy\" alt=\"Utility Icon\"><div class=\"utility-link-block-text\">Style Guide</div></a><a href=\"../../utility-pages/instructions/index.html\" aria-current=\"page\" class=\"utility-link-block w-inline-block w--current\"><img src=\"../../images/68b206dffb62f49664f77d0b_Utility_Link_Block_Active_Icon2.svg\" loading=\"lazy\" alt=\"Utility Icon\"><div class=\"utility-link-block-text\">Instructions</div></a><a href=\"../../utility-pages/license/index.html\" class=\"utility-link-block w-inline-block\"><img src=\"../../images/68b206dfe16abc48158401ba_Utility_Link_Block_Icon3.svg\" loading=\"lazy\" alt=\"Utility Icon\"><div class=\"utility-link-block-text\">Licenses</div></a><a href=\"../../utility-pages/changelog/index.html\" class=\"utility-link-block w-inline-block\"><img src=\"../../images/68b206dfa0543624e41d15b2_Utility_Link_Block_Icon4.svg\" loading=\"lazy\" alt=\"Utility Icon\"><div class=\"utility-link-block-text\">Changelog</div></a></div>",
+  "css": ".utility-link-card-wrap {\n  grid-row-gap: 16px;\n    flex-flow: column;\n    width: 100%;\n    max-width: 300px;\n    display: flex;\n    position: sticky;\n    top: 140px;\n  grid-row-gap: 12px;\n      max-width: 100%;\n      position: static;\n}\n\n.utility-link-block {\n  grid-column-gap: 10px;\n    background-color: var(--_colors-plates---light-gray);\n    color: var(--_colors-plates---primary);\n    border: 1px solid #49485233;\n    border-radius: 14px;\n    justify-content: flex-start;\n    align-items: center;\n    padding: 20px;\n    font-weight: 700;\n    text-decoration: none;\n    display: flex;\n  border-radius: 12px;\n      padding: 16px;\n  border-radius: 10px;\n      padding: 12px;\n  border-radius: 8px;\n      padding: 10px;\n}\n\n.w-inline-block {\n  max-width: 100%;\n    display: inline-block;\n}\n\n.utility-link-block-text {\n  font-size: var(--_typography---titles--h5);\n    line-height: 150%;\n    font-weight: var(--_fonts---font-weight--bold);\n}",
+  "reusabilityScore": 90,
+  "sourceUrl": "https://ritovex.webflow.io/utility-pages/instructions/index.html",
+  "fingerprint": {
+    "contentHash": "8dfebb72061ea604",
+    "structureHash": "01d5105f0034ba85",
+    "combined": "9cd0638ed7be38430406bc55"
+  },
+  "metadata": {
+    "extractedAt": "2026-01-07T04:55:40.664Z",
+    "extractorType": "skill",
+    "version": "1.0.0",
+    "registeredAt": "2026-01-07T04:55:45.023Z"
+  }
+}

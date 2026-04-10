@@ -1,0 +1,14 @@
+{
+  "id": "accordioncontentwrap-1767760735824-134",
+  "name": "AccordionContentWrap",
+  "type": "component",
+  "category": "UI Component",
+  "html": "<div class=\"accordion-content-wrap\" style=\"width: 100%; height: 0px;\"><div class=\"accordion-content-block-2\"><p class=\"accordion-answer\">Project timelines vary depending on scope, but most branding projects are completed within 4–6 weeks from concept to delivery.</p></div></div>",
+  "css": "div.accordion-content-wrap { width: 100%; height: 0px; }",
+  "source": "https://unusually.webflow.io",
+  "sourceFile": "contact/index.html",
+  "taskId": "dl-1767760355312-xv1atzk",
+  "reusabilityScore": 80,
+  "extractedAt": "2026-01-07T04:38:55.824Z",
+  "version": "1.0.0"
+}

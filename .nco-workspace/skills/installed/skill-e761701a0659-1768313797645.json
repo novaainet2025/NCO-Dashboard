@@ -1,0 +1,24 @@
+{
+  "id": "skill-e761701a0659-1768313797645",
+  "name": "SectionSubTitle",
+  "type": "skill",
+  "category": "testimonials",
+  "tags": [
+    "component"
+  ],
+  "html": "<div class=\"section-sub-title testimonial\"><span class=\"sub-title-color\">//</span> Home Pages</div>",
+  "css": ".section-sub-title {\n  animation: none 0s ease 0s 1 normal none running;\n    animation-duration: 0s;\n    animation-timing-function: ease;\n    animation-delay: 0s;\n    animation-iteration-count: 1;\n    animation-direction: normal;\n    animation-play-state: running;\n    transition: all;\n    transition-property: all;\n    transition-duration: 0s;\n    transition-timing-function: ease;\n    transition-delay: 0s;\n    transform-origin: 279px 12px;\n    opacity: 1;\n  text-transform: capitalize;\n    font-weight: 500;\n}\n\n.sub-title-color {\n  animation: none 0s ease 0s 1 normal none running;\n    animation-duration: 0s;\n    animation-timing-function: ease;\n    animation-delay: 0s;\n    animation-iteration-count: 1;\n    animation-direction: normal;\n    animation-play-state: running;\n    transition: all;\n    transition-property: all;\n    transition-duration: 0s;\n    transition-timing-function: ease;\n    transition-delay: 0s;\n    transform-origin: 0px 0px;\n    opacity: 1;\n  color: var(--_color---primary-01);\n}",
+  "reusabilityScore": 60,
+  "sourceUrl": "/mnt/d/NCO-Dashboard/downloads/dl-1767760355238-31uvkwa/index.html",
+  "fingerprint": {
+    "contentHash": "0dbbdf0c5ef3f396",
+    "structureHash": "2e218dd0b753abcb",
+    "combined": "3167bc5141a470bf9d51f768"
+  },
+  "metadata": {
+    "extractedAt": "2026-01-13T14:16:37.645Z",
+    "extractorType": "skill",
+    "version": "1.0.0",
+    "registeredAt": "2026-01-13T14:16:38.197Z"
+  }
+}

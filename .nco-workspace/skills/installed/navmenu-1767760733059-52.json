@@ -1,0 +1,14 @@
+{
+  "id": "navmenu-1767760733059-52",
+  "name": "NavMenu",
+  "type": "component",
+  "category": "UI Component",
+  "html": "<nav role=\"navigation\" class=\"nav-menu w-nav-menu\"><div class=\"nav-link-wrap\"><a href=\"#Features\" class=\"nav-link w-nav-link\">Features</a><a href=\"#Gallery\" class=\"nav-link w-nav-link\">Gallery</a><a href=\"#Specs\" class=\"nav-link w-nav-link\">Tech Specs</a><a href=\"#Product\" aria-label=\"Order Link\" class=\"button is-mobile w-inline-block\"><p class=\"heading-06\">Pre-order</p></a></div></nav>",
+  "css": "",
+  "source": "https://vrtxs.webflow.io",
+  "sourceFile": "index.html",
+  "taskId": "dl-1767760355079-nl3wmx9",
+  "reusabilityScore": 90,
+  "extractedAt": "2026-01-07T04:38:53.059Z",
+  "version": "1.0.0"
+}

@@ -1,0 +1,14 @@
+{
+  "id": "wdropdownlist1-1767760737011-23",
+  "name": "WDropdownList1",
+  "type": "component",
+  "category": "UI Component",
+  "html": "<nav class=\"paragraph-faq w-dropdown-list\" id=\"w-dropdown-list-1\" aria-labelledby=\"w-dropdown-toggle-1\"><div>Yes, absolutely. Every project we take on is customized to fit your needs, style, and brand personality, ensuring the result is truly unique to you.</div></nav>",
+  "css": "",
+  "source": "https://kitpro-audrey.webflow.io",
+  "sourceFile": "index.html",
+  "taskId": "dl-1767760355323-po9gab6",
+  "reusabilityScore": 90,
+  "extractedAt": "2026-01-07T04:38:57.011Z",
+  "version": "1.0.0"
+}

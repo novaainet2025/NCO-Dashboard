@@ -1,0 +1,25 @@
+{
+  "id": "skill-2136a909458e-1768313793160",
+  "name": "PrimaryButtonHoverShapeWrap",
+  "type": "skill",
+  "category": "button",
+  "tags": [
+    "component",
+    "interactive"
+  ],
+  "html": "<div class=\"primary_button-hover-shape_wrap\"><div class=\"primary_button-hover_shape\" style=\"transform: translate3d(0px, 100%, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d;\"></div></div>",
+  "css": ".primary_button-hover-shape_wrap {\n  animation: none 0s ease 0s 1 normal none running;\n    animation-duration: 0s;\n    animation-timing-function: ease;\n    animation-delay: 0s;\n    animation-iteration-count: 1;\n    animation-direction: normal;\n    animation-play-state: running;\n    transition: all;\n    transition-property: all;\n    transition-duration: 0s;\n    transition-timing-function: ease;\n    transition-delay: 0s;\n    transform-origin: 79px 24px;\n    opacity: 1;\n  animation: none 0s ease 0s 1 normal none running;\n    animation-duration: 0s;\n    animation-timing-function: ease;\n    animation-delay: 0s;\n    animation-iteration-count: 1;\n    animation-direction: normal;\n    animation-play-state: running;\n    transition: all;\n    transition-property: all;\n    transition-duration: 0s;\n    transition-timing-function: ease;\n    transition-delay: 0s;\n    transform-origin: 63.5px 24px;\n    opacity: 1;\n  z-index: 0;\n    pointer-events: none;\n    justify-content: center;\n    align-items: center;\n    display: flex;\n    position: absolute;\n    inset: 0%;\n    overflow: clip;\n}\n\n.primary_button-hover_shape {\n  animation: none 0s ease 0s 1 normal none running;\n    animation-duration: 0s;\n    animation-timing-function: ease;\n    animation-delay: 0s;\n    animation-iteration-count: 1;\n    animation-direction: normal;\n    animation-play-state: running;\n    transition: all;\n    transition-property: all;\n    transition-duration: 0s;\n    transition-timing-function: ease;\n    transition-delay: 0s;\n    transform: none;\n    transform-origin: 158px 48px;\n    opacity: 1;\n  animation: none 0s ease 0s 1 normal none running;\n    animation-duration: 0s;\n    animation-timing-function: ease;\n    animation-delay: 0s;\n    animation-iteration-count: 1;\n    animation-direction: normal;\n    animation-play-state: running;\n    transition: all;\n    transition-property: all;\n    transition-duration: 0s;\n    transition-timing-function: ease;\n    transition-delay: 0s;\n    transform: none;\n    transform-origin: 127px 48px;\n    opacity: 1;\n  background-color: var(--color--primary);\n    transform-style: preserve-3d;\n    border-radius: 100%;\n    justify-content: center;\n    align-items: center;\n    width: 200%;\n    height: 200%;\n    margin-left: auto;\n    margin-right: auto;\n    display: flex;\n    position: absolute;\n    inset: 100% 0% 0% -50%;\n}\n\ndiv.primary_button-hover_shape { transform: translate3d(0px, 100%, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d; }",
+  "reusabilityScore": 90,
+  "sourceUrl": "/mnt/d/NCO-Dashboard/downloads/dl-1767760355011-0kunbb2/contact-v1/index.html",
+  "fingerprint": {
+    "contentHash": "d469364bfa92cc93",
+    "structureHash": "f335a08c1f3d9f05",
+    "combined": "d1136f107187f2babf9249c4"
+  },
+  "metadata": {
+    "extractedAt": "2026-01-13T14:16:33.160Z",
+    "extractorType": "skill",
+    "version": "1.0.0",
+    "registeredAt": "2026-01-13T14:16:36.104Z"
+  }
+}

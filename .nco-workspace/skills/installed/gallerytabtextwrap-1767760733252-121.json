@@ -1,0 +1,14 @@
+{
+  "id": "gallerytabtextwrap-1767760733252-121",
+  "name": "GalleryTabTextWrap",
+  "type": "component",
+  "category": "UI Component",
+  "html": "<div class=\"gallery-tab-text-wrap\"><div class=\"text-white\"><h3 class=\"heading-05\">Personalized sound crafted your way</h3></div><p>The Audio Is Yours to Command. Use the dedicated companion app to effortlessly access the advanced Equalizer (EQ). Precisely fine-tune the treble, bass, and mid-range. Choose an expert preset or create your own custom sound profile—the audio is always perfectly tailored to your ears.</p></div>",
+  "css": "",
+  "source": "https://vrtxs.webflow.io",
+  "sourceFile": "index.html",
+  "taskId": "dl-1767760355079-nl3wmx9",
+  "reusabilityScore": 85,
+  "extractedAt": "2026-01-07T04:38:53.252Z",
+  "version": "1.0.0"
+}

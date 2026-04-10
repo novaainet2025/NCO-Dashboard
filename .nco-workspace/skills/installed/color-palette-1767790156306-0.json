@@ -1,0 +1,25 @@
+{
+  "id": "color-palette-1767790156306-0",
+  "name": "Color Palette",
+  "type": "style",
+  "category": "color-palette",
+  "css": ":root {\n  --color-primary-1: #08070e;\n  --color-primary-2: rgb(8,7,14);\n  --color-primary-3: #abffe6;\n  --color-secondary-1: #00ffb2;\n  --color-secondary-2: rgba(8,7,14,0.8);\n  --color-secondary-3: rgb(0,255,178);\n  --color-accent-1: rgba(42,240,124,0);\n  --color-accent-2: rgba(0,255,178,0);\n  --color-accent-3: rgba(42,240,124,0.3);\n  --color-accent-4: rgba(0,255,178,0.1);\n  --color-neutral-1: rgb(0,0,0);\n  --color-neutral-2: rgba(0,0,0,0);\n  --color-neutral-3: rgb(213,213,213);\n  --color-neutral-4: #d5d5d5;\n  --color-neutral-5: #f5f5f5;\n  --color-neutral-6: rgb(255,255,255);\n  --color-neutral-7: rgb(245,245,245);\n  --color-neutral-8: rgba(34,34,34,0.8);\n  --color-neutral-9: rgba(0,0,0,0.1);\n  --color-neutral-10: rgba(0,0,0,0.05);\n  --color-neutral-11: rgba(255,255,255,0.15);\n  --color-neutral-12: #202026;\n  --color-neutral-13: #17171d;\n  --color-neutral-14: rgb(17,17,17);\n  --color-neutral-15: rgba(255,255,255,0);\n  --color-neutral-16: rgba(0,0,0,0.17);\n  --color-neutral-17: rgba(0,0,0,0.14);\n  --color-neutral-18: rgba(0,0,0,0.02);\n  --color-success: rgb(171,255,230);\n  --color-info: rgb(0,0,238);\n}",
+  "js": "",
+  "tags": [
+    "color",
+    "palette",
+    "design-system"
+  ],
+  "metadata": {
+    "complexity": 3,
+    "usageCount": 0,
+    "dependencies": []
+  },
+  "variants": [],
+  "source": "https://cryptix.framer.website",
+  "sourceFile": "404/index.html",
+  "taskId": "dl-1767760823551-8f3v9nn",
+  "reusabilityScore": 30,
+  "extractedAt": "2026-01-07T12:49:16.306Z",
+  "version": "1.0.0"
+}

@@ -1,0 +1,14 @@
+{
+  "id": "button-1767761135962-19",
+  "name": "Button",
+  "type": "component",
+  "category": "UI Component",
+  "html": "<button style=\"position:absolute;top:50%;width:56px;height:56px;border-radius:50%;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;z-index:1000;left:85%;transform:translate(-50%, -50%);background:rgb(166, 173, 191)\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 20 20\" fill=\"none\"><path d=\"M8 4L14 10L8 16\" stroke=\"rgb(255, 255, 255)\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg></button>",
+  "css": "button { position:absolute;top:50%;width:56px;height:56px;border-radius:50%;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;z-index:1000;left:85%;transform:translate(-50%, -50%);background:rgb(166, 173, 191) }",
+  "source": "https://fitflow-template.framer.website",
+  "sourceFile": "index.html",
+  "taskId": "dl-1767760823249-z0nccbl",
+  "reusabilityScore": 90,
+  "extractedAt": "2026-01-07T04:45:35.962Z",
+  "version": "1.0.0"
+}

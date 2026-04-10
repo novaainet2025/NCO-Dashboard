@@ -1,0 +1,278 @@
+{
+  "projectId": "proj-nextjs-migration-100-percent",
+  "projectName": "Next.js 마이그레이션 100% 변환 시스템",
+  "createdAt": "2025-12-31T06:48:34.916Z",
+  "aiConsensus": {
+    "strategy": "(B) 스크립트 + NCO AI 하이브리드",
+    "scriptRatio": "70-80%",
+    "aiRatio": "20-30%",
+    "participants": ["gemini", "gemini-api", "codex", "claude-code", "copilot", "cursor-agent"],
+    "agreement": "unanimous"
+  },
+  "phases": [
+    {
+      "phase": 1,
+      "name": "분석",
+      "executor": "스크립트 100%",
+      "tasks": [
+        {
+          "id": "task-p1-1",
+          "title": "[Phase 1-1] 파일 분류 스크립트 구현",
+          "description": "다운로드된 프로젝트의 파일을 자동 분류: minified/GSAP/CSS-in-JS/동적import 태깅",
+          "priority": "high",
+          "category": "script",
+          "assignedAI": "codex",
+          "status": "pending",
+          "deliverables": [
+            "src/lib/web-downloader/migration/file-classifier.ts",
+            "테스트: 10개 이상 파일 유형 정확 분류"
+          ]
+        },
+        {
+          "id": "task-p1-2",
+          "title": "[Phase 1-2] 의존성 그래프 생성기",
+          "description": "AST 파싱을 통한 파일 간 의존성 그래프 생성 및 시각화",
+          "priority": "high",
+          "category": "script",
+          "assignedAI": "codex",
+          "status": "pending",
+          "deliverables": [
+            "src/lib/web-downloader/migration/dependency-graph.ts",
+            "JSON 형식 의존성 맵 출력"
+          ]
+        },
+        {
+          "id": "task-p1-3",
+          "title": "[Phase 1-3] 변환 가능성 평가 엔진",
+          "description": "각 파일의 자동변환/AI필요/수동필요 분류 평가 시스템",
+          "priority": "high",
+          "category": "script",
+          "assignedAI": "gemini",
+          "status": "pending",
+          "deliverables": [
+            "src/lib/web-downloader/migration/feasibility-evaluator.ts",
+            "평가 리포트 생성 기능"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": 2,
+      "name": "기계적 변환",
+      "executor": "스크립트 90%",
+      "tasks": [
+        {
+          "id": "task-p2-1",
+          "title": "[Phase 2-1] Import 경로 변환 스크립트",
+          "description": "상대경로 → @/ 알리아스, React import 최적화",
+          "priority": "high",
+          "category": "script",
+          "assignedAI": "codex",
+          "status": "pending",
+          "deliverables": [
+            "src/lib/web-downloader/migration/import-transformer.ts"
+          ]
+        },
+        {
+          "id": "task-p2-2",
+          "title": "[Phase 2-2] App Router 구조 변환",
+          "description": "페이지 파일을 Next.js App Router(/app) 구조로 자동 재구성",
+          "priority": "high",
+          "category": "script",
+          "assignedAI": "codex",
+          "status": "pending",
+          "deliverables": [
+            "src/lib/web-downloader/migration/app-router-converter.ts"
+          ]
+        },
+        {
+          "id": "task-p2-3",
+          "title": "[Phase 2-3] 기본 JSX 문법 변환 강화",
+          "description": "class→className, for→htmlFor 외 50+ 패턴 추가",
+          "priority": "medium",
+          "category": "script",
+          "assignedAI": "codex",
+          "status": "pending",
+          "deliverables": [
+            "src/lib/web-downloader/migration/jsx-pattern-transformer.ts",
+            "50+ 변환 패턴 정의"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": 3,
+      "name": "AI 정밀 변환",
+      "executor": "AI 80%",
+      "tasks": [
+        {
+          "id": "task-p3-1",
+          "title": "[Phase 3-1] GSAP/ScrollTrigger AI 변환기",
+          "description": "GSAP 코드를 useGSAP + next/dynamic + ssr:false로 자동 변환",
+          "priority": "critical",
+          "category": "ai",
+          "assignedAI": "claude-code",
+          "status": "pending",
+          "deliverables": [
+            "src/lib/web-downloader/migration/ai/gsap-converter.ts",
+            "useGSAP 훅 템플릿",
+            "next/dynamic 래핑 로직"
+          ]
+        },
+        {
+          "id": "task-p3-2",
+          "title": "[Phase 3-2] 동적 import AI 최적화",
+          "description": "import() → next/dynamic 최적 변환, SSR 옵션 자동 결정",
+          "priority": "critical",
+          "category": "ai",
+          "assignedAI": "claude-code",
+          "status": "pending",
+          "deliverables": [
+            "src/lib/web-downloader/migration/ai/dynamic-import-optimizer.ts"
+          ]
+        },
+        {
+          "id": "task-p3-3",
+          "title": "[Phase 3-3] CSS-in-JS SSR 설정 AI",
+          "description": "styled-components/emotion의 Next.js SSR 설정 자동화",
+          "priority": "critical",
+          "category": "ai",
+          "assignedAI": "gemini",
+          "status": "pending",
+          "deliverables": [
+            "src/lib/web-downloader/migration/ai/css-in-js-configurator.ts",
+            "_document.tsx 자동 생성"
+          ]
+        },
+        {
+          "id": "task-p3-4",
+          "title": "[Phase 3-4] Minified 파일 AI 재작성",
+          "description": "minified 파일 역공학 분석 및 모던 코드로 재작성",
+          "priority": "critical",
+          "category": "ai",
+          "assignedAI": "claude-code",
+          "status": "pending",
+          "deliverables": [
+            "src/lib/web-downloader/migration/ai/minified-rewriter.ts"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": 4,
+      "name": "검증 & 최적화",
+      "executor": "하이브리드",
+      "tasks": [
+        {
+          "id": "task-p4-1",
+          "title": "[Phase 4-1] TypeScript 빌드 검증 스크립트",
+          "description": "next build 자동 실행 및 에러 분류/리포트 생성",
+          "priority": "high",
+          "category": "script",
+          "assignedAI": "codex",
+          "status": "pending",
+          "deliverables": [
+            "src/lib/web-downloader/migration/build-validator.ts"
+          ]
+        },
+        {
+          "id": "task-p4-2",
+          "title": "[Phase 4-2] 런타임 에러 AI 분석/수정",
+          "description": "빌드 에러 자동 분석 및 AI 기반 수정 제안/적용",
+          "priority": "high",
+          "category": "ai",
+          "assignedAI": "claude-code",
+          "status": "pending",
+          "deliverables": [
+            "src/lib/web-downloader/migration/ai/error-analyzer.ts"
+          ]
+        },
+        {
+          "id": "task-p4-3",
+          "title": "[Phase 4-3] 성능 최적화 AI",
+          "description": "Bundle 분석, Code splitting, 이미지/폰트 최적화",
+          "priority": "medium",
+          "category": "ai",
+          "assignedAI": "gemini",
+          "status": "pending",
+          "deliverables": [
+            "src/lib/web-downloader/migration/ai/performance-optimizer.ts"
+          ]
+        }
+      ]
+    }
+  ],
+  "integrationTasks": [
+    {
+      "id": "task-int-1",
+      "title": "[통합] Next.js 버튼 플로우 구현",
+      "description": "4 Phase 전체를 통합하는 버튼 클릭 핸들러 구현",
+      "priority": "critical",
+      "category": "integration",
+      "assignedAI": "claude-code",
+      "status": "pending",
+      "deliverables": [
+        "vite-web-downloader-plugin.ts 수정",
+        "src/components/web-downloader/NextJsEditor.tsx 수정",
+        "API: /api/downloader/migrate-hybrid"
+      ]
+    },
+    {
+      "id": "task-int-2",
+      "title": "[UI] 마이그레이션 진행 대시보드",
+      "description": "4 Phase 진행상황, AI별 역할, 에러 현황 실시간 표시",
+      "priority": "medium",
+      "category": "ui",
+      "assignedAI": "cursor-agent",
+      "status": "pending",
+      "deliverables": [
+        "src/components/web-downloader/HybridMigrationPanel.tsx"
+      ]
+    },
+    {
+      "id": "task-int-3",
+      "title": "[테스트] E2E 마이그레이션 테스트",
+      "description": "Playwright 기반 전체 마이그레이션 플로우 자동 테스트",
+      "priority": "medium",
+      "category": "test",
+      "assignedAI": "copilot",
+      "status": "pending",
+      "deliverables": [
+        "tests/e2e/hybrid-migration.spec.ts"
+      ]
+    }
+  ],
+  "aiRoleAssignments": {
+    "claude-code": {
+      "role": "핵심 AI 변환 담당",
+      "tasks": ["task-p3-1", "task-p3-2", "task-p3-4", "task-p4-2", "task-int-1"],
+      "specialization": ["GSAP/ScrollTrigger 변환", "동적 import 최적화", "minified 재작성", "에러 분석"]
+    },
+    "gemini": {
+      "role": "분석 및 CSS 담당",
+      "tasks": ["task-p1-3", "task-p3-3", "task-p4-3"],
+      "specialization": ["변환 가능성 평가", "CSS-in-JS SSR", "성능 최적화"]
+    },
+    "codex": {
+      "role": "스크립트 변환 담당",
+      "tasks": ["task-p1-1", "task-p1-2", "task-p2-1", "task-p2-2", "task-p2-3", "task-p4-1"],
+      "specialization": ["파일 분류", "의존성 분석", "import 변환", "JSX 패턴"]
+    },
+    "cursor-agent": {
+      "role": "UI 담당",
+      "tasks": ["task-int-2"],
+      "specialization": ["마이그레이션 대시보드 UI"]
+    },
+    "copilot": {
+      "role": "테스트 담당",
+      "tasks": ["task-int-3"],
+      "specialization": ["E2E 테스트"]
+    }
+  },
+  "successMetrics": {
+    "conversionRate": "100%",
+    "buildSuccess": "필수",
+    "runtimeErrors": "0",
+    "automationRatio": "70-80%"
+  }
+}

@@ -1,0 +1,104 @@
+{
+  "$schema": "./hooks.schema.json",
+  "hooks": {
+    "PreTaskExecution": [
+      {
+        "matcher": "claude-code",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "echo 'Starting Claude Code task: $TASK_ID'",
+            "cwd": "."
+          }
+        ]
+      },
+      {
+        "matcher": "gemini-*",
+        "hooks": [
+          {
+            "type": "script",
+            "script": "./scripts/pre-gemini.sh",
+            "env": {
+              "GEMINI_MODE": "enhanced"
+            }
+          }
+        ]
+      }
+    ],
+    "PostTaskExecution": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "npm run lint:fix",
+            "cwd": "."
+          }
+        ]
+      }
+    ],
+    "PreDiscussion": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "webhook",
+            "url": "https://api.example.com/hooks/pre-discussion",
+            "method": "POST",
+            "headers": {
+              "Authorization": "Bearer YOUR_TOKEN"
+            }
+          }
+        ]
+      }
+    ],
+    "PostDiscussion": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "echo 'Discussion completed at $(date)'",
+            "cwd": "."
+          }
+        ]
+      }
+    ],
+    "OnConsensus": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "webhook",
+            "url": "https://api.example.com/hooks/consensus-reached",
+            "method": "POST"
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "echo 'Running tool validation...'",
+            "cwd": "."
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "echo 'Tool execution completed'",
+            "cwd": "."
+          }
+        ]
+      }
+    ]
+  }
+}

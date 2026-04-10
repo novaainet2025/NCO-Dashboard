@@ -1,0 +1,14 @@
+{
+  "id": "pricingtext-1767760730106-59",
+  "name": "PricingText",
+  "type": "section",
+  "category": "Layout",
+  "html": "<div class=\"pricing_text\"><div class=\"h2\">$49</div><div class=\"opacity-50\">.00</div></div>",
+  "css": "",
+  "source": "https://congra-temlis.webflow.io",
+  "sourceFile": "index.html",
+  "taskId": "dl-1767760339146-z1mdbal",
+  "reusabilityScore": 55,
+  "extractedAt": "2026-01-07T04:38:50.106Z",
+  "version": "1.0.0"
+}

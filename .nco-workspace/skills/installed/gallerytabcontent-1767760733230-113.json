@@ -1,0 +1,14 @@
+{
+  "id": "gallerytabcontent-1767760733230-113",
+  "name": "GalleryTabContent",
+  "type": "component",
+  "category": "UI Component",
+  "html": "<div class=\"gallery-tab-content\"><div class=\"gallery-image-wrap\"><img src=\"images/68f675372e8d0074458c4278_2.webp\" loading=\"lazy\" alt=\"\" class=\"gallery-tab-image\"></div><div class=\"gallery-tab-text-block\"><div class=\"gallery-sub-title\">Never Miss a Beat</div><div class=\"gallery-tab-text-wrap\"><div class=\"text-white\"><h3 class=\"heading-05\">Endless power with long battery life</h3></div><p>Unleash Your Playtime. Experience the freedom of up<br>to 35+ hours of continuous, industry-leading playback. When you're short on time, our optimized quick-charge technology delivers 5 hours of power in just 10 minutes ensuring your music keeps pace with your demanding, on-the-go lifestyle.</p></div></div></div>",
+  "css": "",
+  "source": "https://vrtxs.webflow.io",
+  "sourceFile": "index.html",
+  "taskId": "dl-1767760355079-nl3wmx9",
+  "reusabilityScore": 85,
+  "extractedAt": "2026-01-07T04:38:53.230Z",
+  "version": "1.0.0"
+}

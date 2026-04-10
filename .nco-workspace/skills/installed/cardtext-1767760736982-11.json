@@ -1,0 +1,14 @@
+{
+  "id": "cardtext-1767760736982-11",
+  "name": "CardText",
+  "type": "component",
+  "category": "UI Component",
+  "html": "<div class=\"card-text two\"><div class=\"number-service\" style=\"translate: none; rotate: none; scale: none; transform: translate(0px, 0px); opacity: 1; filter: none;\">(02)</div><div class=\"wrapper-in-card\"><div class=\"item-card\" aria-label=\"Website\"><div class=\"split-char\" aria-hidden=\"true\" style=\"position: relative; display: inline-block; translate: none; rotate: none; scale: none; filter: none; transform: translate(0px, 0px); opacity: 1;\">W</div><div class=\"split-char\" aria-hidden=\"true\" style=\"position: relative; display: inline-block; translate: none; rotate: none; scale: none; filter: none; transform: translate(0px, 0px); opacity: 1;\">e</div><div class=\"split-char\" aria-hidden=\"true\" style=\"position: relative; display: inline-block; translate: none; rotate: none; scale: none; filter: none; transform: translate(0px, 0px); opacity: 1;\">b</div><div class=\"split-char\" aria-hidden=\"true\" style=\"position: relative; display: inline-block; translate: none; rotate: none; scale: none; filter: none; transform: translate(0px, 0px); opacity: 1;\">s</div><div class=\"split-char\" aria-hidden=\"true\" style=\"position: relative; display: inline-block; translate: none; rotate: none; scale: none; filter: none; transform: translate(0px, 0px); opacity: 1;\">i</div><div class=\"split-char\" aria-hidden=\"true\" style=\"position: relative; display: inline-block; translate: none; rotate: none; scale: none; filter: none; transform: translate(0px, 0px); opacity: 1;\">t</div><div class=\"split-char\" aria-hidden=\"true\" style=\"position: relative; display: inline-block; translate: none; rotate: none; scale: none; filter: none; transform: translate(0px, 0px); opacity: 1;\">e</div></div><p class=\"paragraph-card\" style=\"translate: none; rotate: none; scale: none; opacity: 1; transform: translate(0px, 0px);\">We design and build responsive, user-friendly websites that elevate your brand’s.</p></div></div>",
+  "css": "div.number-service { translate: none; rotate: none; scale: none; transform: translate(0px, 0px); opacity: 1; filter: none; }\n\ndiv.split-char { position: relative; display: inline-block; translate: none; rotate: none; scale: none; filter: none; transform: translate(0px, 0px); opacity: 1; }\n\np.paragraph-card { translate: none; rotate: none; scale: none; opacity: 1; transform: translate(0px, 0px); }",
+  "source": "https://kitpro-audrey.webflow.io",
+  "sourceFile": "index.html",
+  "taskId": "dl-1767760355323-po9gab6",
+  "reusabilityScore": 95,
+  "extractedAt": "2026-01-07T04:38:56.982Z",
+  "version": "1.0.0"
+}

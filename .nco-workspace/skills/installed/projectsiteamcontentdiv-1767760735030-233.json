@@ -1,0 +1,14 @@
+{
+  "id": "projectsiteamcontentdiv-1767760735030-233",
+  "name": "ProjectsIteamContentDiv",
+  "type": "section",
+  "category": "Layout",
+  "html": "<div class=\"projects-iteam-content-div v-2 w-dyn-list\"><div role=\"list\" class=\"w-dyn-items\"><div role=\"listitem\" class=\"w-dyn-item\"><div class=\"projects-single-content-wrap v2 bg\"><a href=\"../../projects/e-commerce-app-design/index.html\" class=\"projects-img-link v-2 w-inline-block\"><img src=\"../../images/68b0d14b94c4e9f827563b15_Frame_1321318617_(1).png\" loading=\"lazy\" alt=\"\" sizes=\"(max-width: 767px) 100vw, 516px\" srcset=\"../../images/68b0d14b94c4e9f827563b15_Frame_1321318617_(1)-p-500.png 500w, ../../images/68b0d14b94c4e9f827563b15_Frame_1321318617_(1).png 516w\" class=\"projects-img v-2\"></a><div class=\"projects-bottom-name-flex\"><div class=\"projects-bottom-name-left-wrap v2\"><a href=\"../../projects/e-commerce-app-design/index.html\" class=\"projects-bottom-name-link w-inline-block\"><h4 class=\"projects-bottom-name\">E-commerce Design</h4></a><div class=\"projects-details\">UI/UX Design, Development</div></div><div class=\"projects-years-text\">2016</div></div></div></div></div></div>",
+  "css": "",
+  "source": "https://vistraa.webflow.io",
+  "sourceFile": "inner-pages/my-works/index.html",
+  "taskId": "dl-1767760355238-31uvkwa",
+  "reusabilityScore": 70,
+  "extractedAt": "2026-01-07T04:38:55.030Z",
+  "version": "1.0.0"
+}

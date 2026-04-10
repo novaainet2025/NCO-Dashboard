@@ -1,0 +1,14 @@
+{
+  "id": "feedbackcard-1767760733094-64",
+  "name": "FeedbackCard",
+  "type": "component",
+  "category": "UI Component",
+  "html": "<div class=\"feedback-card\"><img loading=\"lazy\" src=\"images/68f14f1b78168e138d68bdbb_”_1.svg\" alt=\"\"><p class=\"feedback-text\">The VRTX Ultra is exactly what our team needed. It’s reliable, efficient, and holds up great under heavy daily use. This has really improved our workflow and productivity.</p><div class=\"feedback-names\"><img loading=\"lazy\" src=\"images/6900c3a77baaf2087a2bb4f5_Testimonial_Author_01.webp\" alt=\"\" class=\"testimonial-author-image\"><div class=\"feedback-author\"><div class=\"semi-bold\">Ethan Miller</div><div class=\"text-sm\">Business Owner</div></div></div></div>",
+  "css": "",
+  "source": "https://vrtxs.webflow.io",
+  "sourceFile": "index.html",
+  "taskId": "dl-1767760355079-nl3wmx9",
+  "reusabilityScore": 90,
+  "extractedAt": "2026-01-07T04:38:53.094Z",
+  "version": "1.0.0"
+}

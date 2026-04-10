@@ -1,0 +1,24 @@
+{
+  "id": "skill-4f8a2fbfee17-1767761740644",
+  "name": "PricingFeaturesWrapper",
+  "type": "skill",
+  "category": "card",
+  "tags": [
+    "section"
+  ],
+  "html": "<div class=\"pricing-features-wrapper\"><div class=\"pricing-features-title-wrapper\"><div class=\"pricing-features-title\">Feature Description</div></div><ul role=\"list\" class=\"pricing-features-list\"><li class=\"pricing-features-list-item\"><img src=\"../../images/68b1c1df47e216d2acfe2681_Pricing_Features_List_Item_Icon1.svg\" loading=\"lazy\" alt=\"Check\" class=\"pricing-features-list-item-icon\"><div class=\"pricing-features-list-item-text\">Custom Website Design</div></li><li class=\"pricing-features-list-item\"><img src=\"../../images/68b1c1df47e216d2acfe2681_Pricing_Features_List_Item_Icon1.svg\" loading=\"lazy\" alt=\"Check\" class=\"pricing-features-list-item-icon\"><div class=\"pricing-features-list-item-text\">Basic &amp; Technical SEO</div></li><li class=\"pricing-features-list-item\"><img src=\"../../images/68b1c1dfd407c7e0524bb1c9_Pricing_Features_List_Item_Icon2.svg\" loading=\"lazy\" alt=\"Times\" class=\"pricing-features-list-item-icon\"><div class=\"pricing-features-list-item-text\">Support and Maintenance</div></li><li class=\"pricing-features-list-item\"><img src=\"../../images/68b1c1dfd407c7e0524bb1c9_Pricing_Features_List_Item_Icon2.svg\" loading=\"lazy\" alt=\"Times\" class=\"pricing-features-list-item-icon\"><div class=\"pricing-features-list-item-text\">E-commerce Integration</div></li><li class=\"pricing-features-list-item\"><img src=\"../../images/68b1c1dfd407c7e0524bb1c9_Pricing_Features_List_Item_Icon2.svg\" loading=\"lazy\" alt=\"Times\" class=\"pricing-features-list-item-icon\"><div class=\"pricing-features-list-item-text\">Brand Content Management System (CMS) Palette</div></li></ul></div>",
+  "css": ".pricing-features-title-wrapper {\n  margin-bottom: 28px;\n  margin-bottom: 20px;\n  margin-bottom: 16px;\n}\n\n.pricing-features-title {\n  color: var(--_colors-plates---primary);\n    font-size: var(--_typography---titles--h5);\n    letter-spacing: -.48px;\n    font-weight: 700;\n    line-height: 150%;\n    display: inline-block;\n}\n\n.pricing-features-list {\n  grid-row-gap: 20px;\n    margin-bottom: 0;\n    padding-left: 0;\n    list-style-type: none;\n    display: flex;\n  grid-row-gap: 12px;\n  grid-row-gap: 8px;\n}\n\n.pricing-features-list-item {\n  grid-column-gap: 10px;\n    justify-content: flex-start;\n    align-items: flex-start;\n    display: flex;\n  grid-column-gap: 8px;\n}\n\n.pricing-features-list-item-icon {\n  margin-top: 5px;\n}\n\n.pricing-features-list-item-text {\n  color: var(--_colors-plates---gray);\n    font-size: var(--_typography---paragraphs--md-body);\n    line-height: 150%;\n}",
+  "reusabilityScore": 70,
+  "sourceUrl": "https://ritovex.webflow.io/product/basic-plan/index.html",
+  "fingerprint": {
+    "contentHash": "d26391270753fc16",
+    "structureHash": "7bb68df153808e0e",
+    "combined": "3112cf99a0bc8610e92f43bd"
+  },
+  "metadata": {
+    "extractedAt": "2026-01-07T04:55:40.644Z",
+    "extractorType": "skill",
+    "version": "1.0.0",
+    "registeredAt": "2026-01-07T04:55:45.467Z"
+  }
+}

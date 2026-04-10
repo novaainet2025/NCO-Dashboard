@@ -1,0 +1,14 @@
+{
+  "id": "primarybuttondivflex-1767760734348-4",
+  "name": "PrimaryButtonDivFlex",
+  "type": "component",
+  "category": "UI Component",
+  "html": "<div style=\"transform: translate3d(0px, 0%, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d;\" class=\"primary-button-div-flex hover\"><div class=\"primary-button-div white\"></div><div class=\"primary-button-text hover\">Book a call</div></div>",
+  "css": "div.primary-button-div-flex.hover { transform: translate3d(0px, 0%, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d; }",
+  "source": "https://vistraa.webflow.io",
+  "sourceFile": "home-pages/home-01/index.html",
+  "taskId": "dl-1767760355238-31uvkwa",
+  "reusabilityScore": 100,
+  "extractedAt": "2026-01-07T04:38:54.348Z",
+  "version": "1.0.0"
+}

@@ -1,0 +1,14 @@
+{
+  "id": "boxcard-1767760730766-100",
+  "name": "BoxCard",
+  "type": "component",
+  "category": "UI Component",
+  "html": "<div data-w-id=\"27961c82-d961-6b8a-be37-1020b1ee5360\" style=\"opacity: 1; transform: translate3d(0px, 0px, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d;\" class=\"box-card is_core-value is_animated\"><img src=\"../images/68e755ef06f7ee9a3a998731_icon_(2).svg\" loading=\"lazy\" alt=\"card icon\" class=\"box-icon\"><h3 class=\"heading-custom-h5 is_small\">Growth</h3><div class=\"max-width _230\"><p>Committing to lifelong learning and impact.</p></div></div>",
+  "css": "div.box-card.is_core-value { opacity: 1; transform: translate3d(0px, 0px, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d; }",
+  "source": "https://oxbridge-template.webflow.io",
+  "sourceFile": "about-v2/index.html",
+  "taskId": "dl-1767760355011-0kunbb2",
+  "reusabilityScore": 97,
+  "extractedAt": "2026-01-07T04:38:50.766Z",
+  "version": "1.0.0"
+}

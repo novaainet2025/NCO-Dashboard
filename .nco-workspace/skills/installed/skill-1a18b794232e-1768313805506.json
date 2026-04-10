@@ -1,0 +1,26 @@
+{
+  "id": "skill-1a18b794232e-1768313805506",
+  "name": "InnerButton",
+  "type": "skill",
+  "category": "hero",
+  "tags": [
+    "component",
+    "interactive"
+  ],
+  "html": "<a data-w-id=\"fecfd7f4-c545-7c55-b322-bfecf39a1aca\" style=\"opacity: 1;\" href=\"https://webflow.com/templates/designers/kitpro-studio\" target=\"_blank\" class=\"inner-button w-inline-block\"><div class=\"text-button\"><div class=\"inner-text-button\">Get started</div><div data-w-id=\"ec6e2fd4-9920-ba02-0bbf-50f8505ff0fa\" class=\"inner-text-button absolute\" style=\"transform: translate3d(0px, 100%, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d;\">Get started</div></div><div class=\"wrapper-icon-hero\"><div data-w-id=\"c630357f-369c-2136-6e1d-96f40351ec99\" class=\"icon-hero first\" style=\"transform: translate3d(0vw, 0vw, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d;\">arrow_outward</div><div data-w-id=\"3c3c050a-5236-43d5-0fdf-d476397c5029\" class=\"icon-hero second\" style=\"transform: translate3d(-2vw, 2vw, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d;\">arrow_outward</div></div></a>",
+  "css": "a.inner-button.w-inline-block { opacity: 1; }\n\n.inner-button {\n  padding:var(--spacing--spacing-button-up-down)var(--spacing--spacing-button-left-right);grid-column-gap:1.3vw;grid-row-gap:1.3vw;background-color:var(--color-style--secondary-color-1);cursor:pointer;border-radius:99vw;justify-content:center;align-items:center;transition:all .45s;display:flex\n}\n\n.w-inline-block {\n  max-width:100%;display:inline-block\n}\n\n.text-button {\n  flex-flow:column;display:flex;position:relative;overflow:hidden\n}\n\n.inner-text-button {\n  color:var(--color-style--secondary-color-6);font-size:var(--text-size--small-text-size-button);line-height:var(--text-height--small-text-height-button);position:relative;overflow:hidden\n}\n\n.wrapper-icon-hero {\n  background-color:var(--color-style--secondary-color-6);font-family:var(--base-value--secondary-font);border-radius:99vw;flex-flow:column;justify-content:center;align-items:center;width:3vw;height:3vw;display:flex;position:relative;overflow:hidden\n  width:5vw;height:5vw\n  width:2.3rem;height:2.3rem\n}\n\n.icon-hero {\n  font-size:var(--text-size--small-size-icon);line-height:var(--text-height--small-height-icon)\n}\n\ndiv.inner-text-button.absolute { transform: translate3d(0px, 100%, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d; }\n\ndiv.icon-hero.first { transform: translate3d(0vw, 0vw, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d; }\n\ndiv.icon-hero.second { transform: translate3d(-2vw, 2vw, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d; }",
+  "reusabilityScore": 100,
+  "sourceUrl": "https://kitpro-audrey.webflow.io/",
+  "fingerprint": {
+    "contentHash": "5d628f1e03a6fdf4",
+    "structureHash": "e044dce5788c7b32",
+    "combined": "e8fb0e79fbad2bc6120ad3b3"
+  },
+  "metadata": {
+    "extractedAt": "2026-01-13T14:16:45.506Z",
+    "extractorType": "skill",
+    "version": "1.0.0",
+    "registeredAt": "2026-01-13T14:16:45.536Z"
+  },
+  "aiAnalysis": []
+}

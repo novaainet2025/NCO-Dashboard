@@ -1,0 +1,14 @@
+{
+  "id": "heroheading-1767760733430-189",
+  "name": "HeroHeading",
+  "type": "section",
+  "category": "Layout",
+  "html": "<div class=\"hero-heading\"><h1 class=\"heading-01\">Sound That Follows Your Rhythm</h1></div>",
+  "css": "",
+  "source": "https://vrtxs.webflow.io",
+  "sourceFile": "index.html",
+  "taskId": "dl-1767760355079-nl3wmx9",
+  "reusabilityScore": 50,
+  "extractedAt": "2026-01-07T04:38:53.430Z",
+  "version": "1.0.0"
+}

@@ -1,0 +1,14 @@
+{
+  "id": "profilecard-1767760733949-41",
+  "name": "ProfileCard",
+  "type": "component",
+  "category": "UI Component",
+  "html": "<div data-w-id=\"cc8deff5-9c4e-5729-3784-fec553d9265b\" style=\"opacity: 1; transform: translate3d(0px, 0px, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d;\" class=\"profile-card\"><img data-w-id=\"e253adec-fdcb-52c7-f8cb-d2809643fb06\" src=\"images/67adda73f2e2b31cbe6b22f6_profile3.png\" alt=\"creative-img-3\" loading=\"lazy\"><div class=\"creative-descp-block\"><p class=\"creative-block-title\">Brian Hanley</p><div class=\"position-txt\">Product Designer</div><div class=\"social-link-div\"><a href=\"https://x.com/wrappixel\" class=\"twitter-link w-inline-block\"><img width=\"20\" height=\"20\" alt=\"twitter-icon\" src=\"images/67addc1083998f646851a971_twitter.png\" loading=\"lazy\"></a><a href=\"https://www.linkedin.com/company/wrappixel/\" class=\"linkedin-link w-inline-block\"><img width=\"20\" height=\"20\" alt=\"linkedin-icon\" src=\"images/67addc10396a59bde77d300f_linkedin.png\" loading=\"lazy\"></a></div></div></div>",
+  "css": "div.profile-card { opacity: 1; transform: translate3d(0px, 0px, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d; }",
+  "source": "https://awakeagency.webflow.io",
+  "sourceFile": "index.html",
+  "taskId": "dl-1767760355150-b8l3s2n",
+  "reusabilityScore": 92,
+  "extractedAt": "2026-01-07T04:38:53.949Z",
+  "version": "1.0.0"
+}

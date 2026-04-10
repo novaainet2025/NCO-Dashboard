@@ -1,0 +1,26 @@
+{
+  "id": "layout--stack-1767785439441-12",
+  "name": "Layout: stack",
+  "type": "layout",
+  "category": "flexbox",
+  "css": ".framer-11y10bt {\n  display: flex;\n  flex-direction: column;\n  gap: 32px;\n}",
+  "js": "",
+  "tags": [
+    "layout",
+    "pattern",
+    "stack"
+  ],
+  "metadata": {
+    "complexity": 4,
+    "usageCount": 0,
+    "dependencies": []
+  },
+  "variants": [],
+  "sourceSelector": ".framer-11y10bt",
+  "source": "https://viral-sma.framer.website",
+  "sourceFile": "404/index.html",
+  "taskId": "dl-1767760824163-97x43xz",
+  "reusabilityScore": 40,
+  "extractedAt": "2026-01-07T11:30:39.441Z",
+  "version": "1.0.0"
+}

@@ -1,0 +1,77 @@
+{
+  "cli": "codex",
+  "providerId": "codex",
+  "version": "1.0.0",
+  "description": "Codex CLI NCO 통합 설정",
+  "executable": {
+    "path": "codex",
+    "type": "cli",
+    "requiresTTY": false,
+    "supportsNonInteractive": true
+  },
+  "defaultOptions": {
+    "json": true,
+    "sandbox": "workspace-write",
+    "askForApproval": "on-request",
+    "color": "never"
+  },
+  "ncoIntegration": {
+    "workerScript": "codex exec --json --sandbox workspace-write --ask-for-approval on-request -C",
+    "outputFormat": "jsonl",
+    "errorHandling": {
+      "parseJson": true,
+      "checkExitCode": true,
+      "timeout": 90000
+    }
+  },
+  "security": {
+    "sandboxRequired": true,
+    "forbiddenOptions": [
+      "dangerously-bypass-approvals-and-sandbox",
+      "sandbox=danger-full-access"
+    ],
+    "allowedSandboxModes": [
+      "read-only",
+      "workspace-write"
+    ]
+  },
+  "examples": {
+    "basic": "codex exec --json --sandbox workspace-write --ask-for-approval on-request -C \"$WORKSPACE_DIR\" \"$PROMPT\"",
+    "review": "codex review --uncommitted \"$REVIEW_INSTRUCTIONS\"",
+    "readOnly": "codex exec --json --sandbox read-only -C \"$WORKSPACE_DIR\" \"$PROMPT\""
+  },
+  "fileAccess": {
+    "native": true,
+    "tools": {
+      "read": "implicit (code analysis)",
+      "write": "via sandbox mode",
+      "edit": "via exec command",
+      "bash": "via exec command"
+    },
+    "sandboxModes": ["read-only", "workspace-write"],
+    "ncoFileApi": {
+      "enabled": true,
+      "baseUrl": "http://localhost:6260/api/file-tree",
+      "note": "Alternative to native file access"
+    }
+  },
+  "skillTriggers": {
+    "claude-subagent-orchestration": {
+      "enabled": true,
+      "autoLoad": true,
+      "triggerPatterns": [
+        "subagent", "서브에이전트", "spawn agent", "create agent",
+        "delegate task", "작업 위임", "병렬 에이전트", "parallel agents",
+        "claude agent", "explore codebase", "코드베이스 분석", "멀티에이전트"
+      ],
+      "api": {
+        "spawn": "http://localhost:6260/api/subagent/spawn",
+        "status": "http://localhost:6260/api/subagent/status",
+        "list": "http://localhost:6260/api/subagent/list",
+        "stop": "http://localhost:6260/api/subagent/stop"
+      },
+      "cli": "./scripts/nco-subagent.sh",
+      "documentation": ".nco-workspace/docs/cli-ai/SUBAGENT-SKILL-GUIDE.md"
+    }
+  }
+}

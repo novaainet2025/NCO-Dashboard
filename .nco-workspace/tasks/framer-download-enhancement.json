@@ -1,0 +1,242 @@
+{
+  "id": "task-framer-download-enhancement-20251222",
+  "name": "Framer/Webflow Download Quality Enhancement",
+  "description": "다운로드된 Framer/Webflow 사이트의 스타일과 애니메이션 품질을 원본 대비 95% 이상으로 개선",
+  "status": "in_progress",
+  "priority": "high",
+  "createdAt": "2025-12-22T08:45:00.000Z",
+  "phases": [
+    {
+      "id": "phase-1-css-extraction",
+      "name": "CSS 완전 추출 시스템",
+      "status": "pending",
+      "tasks": [
+        {
+          "id": "task-1-1",
+          "name": "CSS-in-JS 런타임 스타일 캡처",
+          "description": "styled-components, emotion, Framer 등 CSS-in-JS 라이브러리가 주입한 스타일을 완전히 캡처",
+          "status": "pending",
+          "subtasks": [
+            "document.styleSheets 순회하여 모든 동적 스타일시트 추출",
+            "CSSOM에서 CSSRule 객체를 CSS 텍스트로 직렬화",
+            "<style> 태그 내 인라인 스타일 모두 수집",
+            "Shadow DOM 내부 스타일 추출"
+          ],
+          "implementation": {
+            "file": "vite-web-downloader-plugin.ts",
+            "function": "extractAllStyles",
+            "code": "Array.from(document.styleSheets).forEach(sheet => { try { Array.from(sheet.cssRules).forEach(rule => styles.push(rule.cssText)); } catch(e) {} });"
+          }
+        },
+        {
+          "id": "task-1-2",
+          "name": "CSS 변수 완전 수집",
+          "description": "Framer의 --framer-* CSS 변수와 계산된 값을 모두 추출",
+          "status": "pending",
+          "subtasks": [
+            ":root 및 모든 요소에서 CSS 변수 정의 추출",
+            "getComputedStyle().getPropertyValue()로 계산된 값 수집",
+            "변수 참조 관계 그래프 생성",
+            "누락된 변수에 대한 폴백 값 추론"
+          ]
+        },
+        {
+          "id": "task-1-3",
+          "name": "Computed Style 정확한 추출",
+          "description": "getComputedStyle()로 모든 요소의 최종 스타일 추출",
+          "status": "pending",
+          "subtasks": [
+            "모든 DOM 요소 순회 및 computedStyle 수집",
+            "기본 브라우저 스타일 필터링",
+            "상속된 스타일 vs 명시적 스타일 구분",
+            "단위 변환 (rem → px 등) 처리"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "phase-2-animation-capture",
+      "name": "애니메이션 완전 캡처",
+      "status": "pending",
+      "tasks": [
+        {
+          "id": "task-2-1",
+          "name": "@keyframes 정의 추출",
+          "description": "모든 @keyframes 애니메이션 정의를 추출",
+          "status": "pending",
+          "subtasks": [
+            "CSSKeyframesRule 타입 규칙 필터링",
+            "keyframes name과 모든 keyframe 추출",
+            "중복 keyframes 병합",
+            "vendor prefix 처리 (-webkit-, -moz- 등)"
+          ]
+        },
+        {
+          "id": "task-2-2",
+          "name": "Framer Motion 변환",
+          "description": "Framer Motion의 variants/transitions를 정적 CSS로 변환",
+          "status": "pending",
+          "subtasks": [
+            "data-framer-appear-id 요소 식별",
+            "__framer_data__ 전역 객체에서 애니메이션 설정 추출",
+            "variants를 CSS @keyframes로 변환",
+            "transition 설정을 CSS animation 속성으로 매핑"
+          ],
+          "implementation": {
+            "algorithm": "Framer Motion variants → CSS keyframes 변환",
+            "mapping": {
+              "opacity: [0, 1]": "@keyframes fade-in { from { opacity: 0 } to { opacity: 1 } }",
+              "y: [20, 0]": "@keyframes slide-up { from { transform: translateY(20px) } to { transform: translateY(0) } }",
+              "scale: [0.9, 1]": "@keyframes scale-in { from { transform: scale(0.9) } to { transform: scale(1) } }"
+            }
+          }
+        },
+        {
+          "id": "task-2-3",
+          "name": "스크롤 트리거 애니메이션 재구현",
+          "description": "IntersectionObserver 기반 스크롤 애니메이션 폴리필",
+          "status": "pending",
+          "subtasks": [
+            "Framer appear 요소에 IntersectionObserver 설정",
+            "viewport 진입 시 .nco-animated 클래스 추가",
+            "애니메이션 딜레이 순서 계산 (stagger effect)",
+            "리-트리거 옵션 (once vs repeat) 지원"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "phase-3-react-snapshot",
+      "name": "React SPA 정적 스냅샷",
+      "status": "pending",
+      "tasks": [
+        {
+          "id": "task-3-1",
+          "name": "완전 렌더링 대기",
+          "description": "React 하이드레이션 완료 후 DOM 캡처",
+          "status": "pending",
+          "subtasks": [
+            "networkidle0 이후 추가 대기 시간 설정",
+            "React DevTools로 렌더링 완료 감지",
+            "Lazy-loaded 컴포넌트 로드 대기",
+            "이미지/폰트 로드 완료 대기"
+          ]
+        },
+        {
+          "id": "task-3-2",
+          "name": "호버/포커스 상태 캡처",
+          "description": "인터랙티브 상태의 스타일도 추출",
+          "status": "pending",
+          "subtasks": [
+            ":hover, :focus, :active 의사 클래스 스타일 추출",
+            "CSS 규칙에서 의사 클래스 규칙 식별",
+            "상태별 스타일 차이 계산",
+            "CSS 규칙으로 재생성"
+          ]
+        },
+        {
+          "id": "task-3-3",
+          "name": "반응형 스타일 캡처",
+          "description": "모든 미디어 쿼리 브레이크포인트 스타일 추출",
+          "status": "pending",
+          "subtasks": [
+            "@media 규칙 모두 추출",
+            "주요 브레이크포인트 (mobile, tablet, desktop) 식별",
+            "viewport 크기별 스타일 스냅샷",
+            "미디어 쿼리 병합 및 최적화"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "phase-4-comparison-fix",
+      "name": "비교 알고리즘 수정",
+      "status": "pending",
+      "tasks": [
+        {
+          "id": "task-4-1",
+          "name": "픽셀 비교 정확도 향상",
+          "description": "스크린샷 비교 시 실제 차이를 정확히 계산",
+          "status": "pending",
+          "subtasks": [
+            "pixelmatch 라이브러리 사용",
+            "임계값(threshold) 조정 (0.01 → 0.001)",
+            "안티앨리어싱 차이 무시 옵션",
+            "동적 콘텐츠 영역 마스킹"
+          ]
+        },
+        {
+          "id": "task-4-2",
+          "name": "구조적 비교 추가",
+          "description": "DOM 구조와 스타일 속성 비교",
+          "status": "pending",
+          "subtasks": [
+            "DOM 트리 구조 비교",
+            "각 요소의 computedStyle 비교",
+            "누락된 요소/스타일 식별",
+            "상세 차이 리포트 생성"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "phase-5-resource-recovery",
+      "name": "리소스 복구 시스템",
+      "status": "pending",
+      "tasks": [
+        {
+          "id": "task-5-1",
+          "name": "실패한 리소스 원본 링크 보존",
+          "description": "다운로드 실패 시 원본 URL 유지",
+          "status": "pending",
+          "subtasks": [
+            "리소스 다운로드 실패 추적",
+            "실패한 리소스 src/href를 원본 URL로 복원",
+            "CDN 리소스 직접 참조 허용",
+            "오프라인 폴백 제공"
+          ]
+        },
+        {
+          "id": "task-5-2",
+          "name": "폰트 임베딩",
+          "description": "웹폰트를 Base64로 임베딩",
+          "status": "pending",
+          "subtasks": [
+            "@font-face 규칙에서 폰트 URL 추출",
+            "폰트 파일 다운로드 및 Base64 변환",
+            "data: URL로 폰트 참조 교체",
+            "폰트 서브셋 최적화"
+          ]
+        }
+      ]
+    }
+  ],
+  "implementation": {
+    "targetFile": "vite-web-downloader-plugin.ts",
+    "keyFunctions": [
+      {
+        "name": "extractComprehensiveStyles",
+        "purpose": "모든 CSS-in-JS, 인라인, 외부 스타일 완전 추출"
+      },
+      {
+        "name": "captureFramerAnimations",
+        "purpose": "Framer Motion 애니메이션을 CSS @keyframes로 변환"
+      },
+      {
+        "name": "injectAnimationPolyfill",
+        "purpose": "IntersectionObserver 기반 스크롤 애니메이션 폴리필 주입"
+      },
+      {
+        "name": "compareWithOriginal",
+        "purpose": "원본과 정확한 픽셀/구조 비교"
+      }
+    ]
+  },
+  "successCriteria": {
+    "styleAccuracy": ">= 95%",
+    "animationWorking": "모든 스크롤 트리거 애니메이션 작동",
+    "comparisonAccuracy": "실제 차이와 측정값 일치",
+    "fontLoading": "모든 폰트 정상 로드",
+    "imageLoading": "모든 이미지 표시 또는 원본 링크 보존"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "id": "skill-0f5abae85968-1767760973043",
+  "name": "FramerFormInput",
+  "type": "skill",
+  "category": "form",
+  "tags": [
+    "utility",
+    "interactive"
+  ],
+  "html": "<select name=\"Your Goal\" required=\"\" class=\"framer-form-input\"><option value=\"\" disabled=\"\" selected=\"\">What’s your primary goal? *</option><option value=\"Good Shape\">Good Shape</option><option value=\"Build Strength\">Build Strength</option><option value=\"Lose Weight\">Lose Weight</option></select>",
+  "css": "",
+  "reusabilityScore": 90,
+  "sourceUrl": "https://fitflow-template.framer.website/registration/index.html",
+  "fingerprint": {
+    "contentHash": "990020eee2554ee2",
+    "structureHash": "4a3a557b15c05979",
+    "combined": "5516de9ba3f967e10b6d3810"
+  },
+  "metadata": {
+    "extractedAt": "2026-01-07T04:42:53.043Z",
+    "extractorType": "skill",
+    "version": "1.0.0",
+    "registeredAt": "2026-01-07T04:42:53.096Z"
+  }
+}

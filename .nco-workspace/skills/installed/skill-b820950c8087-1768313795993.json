@@ -1,0 +1,25 @@
+{
+  "id": "skill-b820950c8087-1768313795993",
+  "name": "AboutCard1",
+  "type": "skill",
+  "category": "card",
+  "tags": [
+    "component",
+    "interactive"
+  ],
+  "html": "<div data-w-id=\"b8631148-6abb-dc69-9508-3392cf0c6905\" style=\"opacity: 1; transform: translate3d(0px, 0px, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d;\" class=\"about-card-1\"><div class=\"text-block-15\">Customer Stories</div><div class=\"div-block-28\"><p class=\"heading-11\">Awake’s expertise transformed my vision into success with creativity, precision, and a deep understanding of my goals.</p><div><div class=\"text-block-16\">Sarah Mitchell</div><div class=\"text-block-17\">Founder of Chipsland</div></div></div></div>",
+  "css": "div.about-card-1 { opacity: 1; transform: translate3d(0px, 0px, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d; }\n\n.about-card-1 {\n  background-image: url(\"https://cdn.prod.website-files.com/67a5fb8bc33c7f25ab4e52d9/67ade2073305692602253ca3_bg-cover.jpg\");\n    background-position: 0 0;\n    background-size: auto;\n    border-radius: 16px;\n    flex-flow: column;\n    min-height: 480px;\n    padding: 32px;\n    display: flex;\n  padding: 20px;\n}\n\n.text-block-15 {\n  color: var(--white-60);\n    font-size: var(--regular-small);\n    letter-spacing: 1px;\n    text-transform: uppercase;\n    font-weight: 500;\n}\n\n.div-block-28 {\n  grid-column-gap: 24px;\n    grid-row-gap: 24px;\n    flex-flow: column;\n    justify-content: flex-start;\n    align-items: flex-start;\n    margin-top: auto;\n    display: flex;\n}\n\n.heading-11 {\n  color: var(--white-100);\n    font-size: var(--heading-h5-desktop);\n    margin-top: 0;\n    margin-bottom: 0;\n    font-weight: 500;\n    line-height: 120%;\n}\n\n.text-block-16 {\n  color: var(--white-100);\n    font-size: var(--regular-medium);\n    font-weight: 500;\n}\n\n.text-block-17 {\n  color: var(--white-60);\n    font-size: var(--regular-small);\n}",
+  "reusabilityScore": 92,
+  "sourceUrl": "/mnt/d/NCO-Dashboard/downloads/dl-1767760355150-b8l3s2n/index.html",
+  "fingerprint": {
+    "contentHash": "3f1b56598d1837d4",
+    "structureHash": "5d74daae0b5b1033",
+    "combined": "dcc8c82cddd6288927172f5a"
+  },
+  "metadata": {
+    "extractedAt": "2026-01-13T14:16:35.993Z",
+    "extractorType": "skill",
+    "version": "1.0.0",
+    "registeredAt": "2026-01-13T14:16:36.102Z"
+  }
+}

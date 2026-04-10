@@ -1,0 +1,27 @@
+{
+  "id": "skill-bbe8d68d4c92-1767760943496",
+  "name": "Framer12xszaz",
+  "type": "skill",
+  "category": "navigation",
+  "tags": [
+    "component",
+    "interactive",
+    "modern-layout"
+  ],
+  "html": "<nav class=\"framer-12xszaz\" data-border=\"true\" data-framer-name=\"Next / Previous\"><div class=\"framer-1kyla0v\" data-framer-name=\"Spacer\"></div><!--$--><div class=\"ssr-variant hidden-1s9h67v\"><div class=\"framer-3a3l9h-container\"><!--$--><a class=\"framer-k3iys framer-4QNY8 framer-13fslyp framer-v-1bbuvah framer-2croci\" data-framer-name=\"Next\" style=\"background-color: var(--token-ee4e1a2d-af5a-4f91-bfd9-0904c3822deb, rgb(242, 239, 235)); border-radius: 10px; opacity: 1;\" href=\"../../blog/getting-started-with-bitcoin-wallets/what-are-ordinals-and-why-are-they-important/index.html\" data-framer-page-link-current=\"true\"><div class=\"framer-nmklmv-container\" style=\"transform: none; opacity: 1;\"><div style=\"display:contents\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 256\" focusable=\"false\" color=\"var(--token-41d30f55-9b4e-44cc-b8c9-7a9dbf3b173f, rgba(18, 17, 17, 0.75))\" style=\"user-select: none; width: 100%; height: 100%; display: inline-block; fill: var(--token-41d30f55-9b4e-44cc-b8c9-7a9dbf3b173f, rgba(18, 17, 17, 0.75)); color: var(--token-41d30f55-9b4e-44cc-b8c9-7a9dbf3b173f, rgba(18, 17, 17, 0.75)); flex-shrink: 0;\"><g color=\"var(--token-41d30f55-9b4e-44cc-b8c9-7a9dbf3b173f, rgba(18, 17, 17, 0.75))\" weight=\"regular\"><path d=\"M181.66,133.66l-80,80a8,8,0,0,1-11.32-11.32L164.69,128,90.34,53.66a8,8,0,0,1,11.32-11.32l80,80A8,8,0,0,1,181.66,133.66Z\"></path></g></svg></div></div><div class=\"framer-99ya1v\" style=\"outline: none; display: flex; flex-direction: column; justify-content: flex-start; flex-shrink: 0; --framer-link-text-color: rgb(0, 153, 255); --framer-link-text-decoration: underline; transform: none; opacity: 1;\" data-framer-component-type=\"RichTextContainer\"><p class=\"framer-text framer-styles-preset-1d60juo\" data-styles-preset=\"MY6MeXuAi\">Next</p></div></a><!--/$--></div></div><!--/$--></nav>",
+  "css": "a.framer-k3iys.framer-4QNY8 { background-color: var(--token-ee4e1a2d-af5a-4f91-bfd9-0904c3822deb, rgb(242, 239, 235)); border-radius: 10px; opacity: 1; }\n\ndiv.framer-nmklmv-container { transform: none; opacity: 1; }\n\ndiv { display:contents }\n\nsvg { user-select: none; width: 100%; height: 100%; display: inline-block; fill: var(--token-41d30f55-9b4e-44cc-b8c9-7a9dbf3b173f, rgba(18, 17, 17, 0.75)); color: var(--token-41d30f55-9b4e-44cc-b8c9-7a9dbf3b173f, rgba(18, 17, 17, 0.75)); flex-shrink: 0; }\n\ndiv.framer-99ya1v { outline: none; display: flex; flex-direction: column; justify-content: flex-start; flex-shrink: 0; --framer-link-text-color: rgb(0, 153, 255); --framer-link-text-decoration: underline; transform: none; opacity: 1; }",
+  "reusabilityScore": 94,
+  "sourceUrl": "https://wallettemplate.framer.website/blog/getting-started-with-bitcoin-wallets/index.html",
+  "fingerprint": {
+    "contentHash": "4d335ce077dab531",
+    "structureHash": "5f7421bf31b3771f",
+    "combined": "72a4fa112c578c6d09d0d781"
+  },
+  "metadata": {
+    "extractedAt": "2026-01-07T04:42:23.496Z",
+    "extractorType": "skill",
+    "version": "1.0.0",
+    "registeredAt": "2026-01-07T04:42:24.142Z"
+  },
+  "aiAnalysis": []
+}

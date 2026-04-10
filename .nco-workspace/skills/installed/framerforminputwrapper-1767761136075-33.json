@@ -1,0 +1,14 @@
+{
+  "id": "framerforminputwrapper-1767761136075-33",
+  "name": "FramerFormInputWrapper",
+  "type": "utility",
+  "category": "Utility",
+  "html": "<div class=\"framer-form-input-wrapper framer-form-select-wrapper framer-1lgw1bg\" style=\"--framer-input-background: var(--token-486820f3-7df6-4019-880b-5c0b07aaaa81, rgb(244, 246, 250)); --framer-input-border-bottom-width: 1px; --framer-input-border-color: rgb(225, 231, 242); --framer-input-border-left-width: 1px; --framer-input-border-radius-bottom-left: 99px; --framer-input-border-radius-bottom-right: 99px; --framer-input-border-radius-top-left: 99px; --framer-input-border-radius-top-right: 99px; --framer-input-border-right-width: 1px; --framer-input-border-style: solid; --framer-input-border-top-width: 1px; --framer-input-font-color: var(--token-0ae15d7c-190e-4e2e-8ed9-9540e81e5012, rgb(17, 17, 17)); --framer-input-icon-color: rgb(153, 153, 153); --framer-input-invalid-text-color: var(--token-eac71914-1f5d-45ca-840a-434b3aeb07ee, rgb(148, 158, 155)); opacity: 1;\"><select name=\"Where did you hear about us?\" required=\"\" class=\"framer-form-input\"><option value=\"\" selected=\"\">Choose Answer</option><option value=\"Google Search\">Google Search</option><option value=\"A friend or colleague\">A friend or colleague</option><option value=\"Coach referral\">Coach referral</option><option value=\"Other\">Other</option></select></div>",
+  "css": "div.framer-form-input-wrapper.framer-form-select-wrapper { --framer-input-background: var(--token-486820f3-7df6-4019-880b-5c0b07aaaa81, rgb(244, 246, 250)); --framer-input-border-bottom-width: 1px; --framer-input-border-color: rgb(225, 231, 242); --framer-input-border-left-width: 1px; --framer-input-border-radius-bottom-left: 99px; --framer-input-border-radius-bottom-right: 99px; --framer-input-border-radius-top-left: 99px; --framer-input-border-radius-top-right: 99px; --framer-input-border-right-width: 1px; --framer-input-border-style: solid; --framer-input-border-top-width: 1px; --framer-input-font-color: var(--token-0ae15d7c-190e-4e2e-8ed9-9540e81e5012, rgb(17, 17, 17)); --framer-input-icon-color: rgb(153, 153, 153); --framer-input-invalid-text-color: var(--token-eac71914-1f5d-45ca-840a-434b3aeb07ee, rgb(148, 158, 155)); opacity: 1; }",
+  "source": "https://fitflow-template.framer.website",
+  "sourceFile": "registration/index.html",
+  "taskId": "dl-1767760823249-z0nccbl",
+  "reusabilityScore": 90,
+  "extractedAt": "2026-01-07T04:45:36.075Z",
+  "version": "1.0.0"
+}

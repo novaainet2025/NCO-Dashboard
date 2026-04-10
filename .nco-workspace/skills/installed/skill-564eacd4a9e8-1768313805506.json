@@ -1,0 +1,25 @@
+{
+  "id": "skill-564eacd4a9e8-1768313805506",
+  "name": "InnerButton",
+  "type": "skill",
+  "category": "button",
+  "tags": [
+    "component",
+    "interactive"
+  ],
+  "html": "<div data-w-id=\"24f8d2af-4346-2ed1-f053-36077671bb28\" class=\"inner-button\"><div class=\"text-button\"><div class=\"inner-text-button\">Submit</div><div data-w-id=\"24f8d2af-4346-2ed1-f053-36077671bb2c\" class=\"inner-text-button absolute\" style=\"transform: translate3d(0px, 100%, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d;\">Submit</div></div></div>",
+  "css": ".inner-button {\n  padding:var(--spacing--spacing-button-up-down)var(--spacing--spacing-button-left-right);grid-column-gap:1.3vw;grid-row-gap:1.3vw;background-color:var(--color-style--secondary-color-1);cursor:pointer;border-radius:99vw;justify-content:center;align-items:center;transition:all .45s;display:flex\n}\n\n.text-button {\n  flex-flow:column;display:flex;position:relative;overflow:hidden\n}\n\n.inner-text-button {\n  color:var(--color-style--secondary-color-6);font-size:var(--text-size--small-text-size-button);line-height:var(--text-height--small-text-height-button);position:relative;overflow:hidden\n}\n\ndiv.inner-text-button.absolute { transform: translate3d(0px, 100%, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d; }",
+  "reusabilityScore": 92,
+  "sourceUrl": "https://kitpro-audrey.webflow.io/utilities/style-guide/index.html",
+  "fingerprint": {
+    "contentHash": "4f02d62fb6759d6c",
+    "structureHash": "d111e4eab401cf5a",
+    "combined": "d49fea5763f9f9fa194e8d2c"
+  },
+  "metadata": {
+    "extractedAt": "2026-01-13T14:16:45.507Z",
+    "extractorType": "skill",
+    "version": "1.0.0",
+    "registeredAt": "2026-01-13T14:16:45.687Z"
+  }
+}

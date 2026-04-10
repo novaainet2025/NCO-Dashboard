@@ -1,0 +1,129 @@
+{
+  "id": "uml-topology-master",
+  "name": "NCO UML Topology Complete Implementation",
+  "description": "Complete implementation of system topology visualization with all connections and dependencies",
+  "version": "1.0.0",
+  "createdAt": "2025-12-14T00:37:00.000Z",
+  "status": "completed",
+  "priority": "high",
+  "phases": [
+    {
+      "id": "phase-1-backend",
+      "name": "Backend API Implementation",
+      "status": "pending",
+      "tasks": [
+        {
+          "id": "task-1-1",
+          "name": "Add /api/system/topology endpoint",
+          "description": "Create topology API endpoint in api-gateway.js that provides nodes, edges, and real-time status",
+          "status": "pending",
+          "assignedTo": "claude-code",
+          "files": ["/opt/neural-cli-orchestrator/src/api-gateway.js"],
+          "dependencies": []
+        },
+        {
+          "id": "task-1-2",
+          "name": "Add BullMQ queue status integration",
+          "description": "Integrate Redis BullMQ queue stats for real-time worker status",
+          "status": "pending",
+          "assignedTo": "claude-code",
+          "dependencies": ["task-1-1"]
+        }
+      ]
+    },
+    {
+      "id": "phase-2-frontend",
+      "name": "Frontend Component Implementation",
+      "status": "pending",
+      "tasks": [
+        {
+          "id": "task-2-1",
+          "name": "Create SystemTopologyDiagram component",
+          "description": "React component using ReactFlow for interactive system topology visualization",
+          "status": "pending",
+          "assignedTo": "claude-code",
+          "files": ["src/components/diagrams/SystemTopologyDiagram.tsx"],
+          "dependencies": []
+        },
+        {
+          "id": "task-2-2",
+          "name": "Create topology types",
+          "description": "TypeScript interfaces for topology data",
+          "status": "pending",
+          "assignedTo": "claude-code",
+          "files": ["src/types/topology.ts"],
+          "dependencies": []
+        },
+        {
+          "id": "task-2-3",
+          "name": "Add vite-topology-plugin",
+          "description": "Vite dev server plugin for local topology API",
+          "status": "pending",
+          "assignedTo": "claude-code",
+          "files": ["vite-topology-plugin.ts"],
+          "dependencies": ["task-2-2"]
+        }
+      ]
+    },
+    {
+      "id": "phase-3-integration",
+      "name": "Integration & Testing",
+      "status": "pending",
+      "tasks": [
+        {
+          "id": "task-3-1",
+          "name": "Add topology page/route",
+          "description": "Create topology visualization page in Dashboard",
+          "status": "pending",
+          "assignedTo": "claude-code",
+          "files": ["src/pages/DiagramPage.tsx"],
+          "dependencies": ["task-2-1"]
+        },
+        {
+          "id": "task-3-2",
+          "name": "Test backend API",
+          "description": "Verify /api/system/topology returns correct data",
+          "status": "pending",
+          "assignedTo": "claude-code",
+          "dependencies": ["task-1-1"]
+        },
+        {
+          "id": "task-3-3",
+          "name": "Test frontend rendering",
+          "description": "Verify ReactFlow diagram renders correctly",
+          "status": "pending",
+          "assignedTo": "claude-code",
+          "dependencies": ["task-2-1", "task-3-1"]
+        }
+      ]
+    }
+  ],
+  "dataModel": {
+    "nodes": [
+      {"id": "api-gateway", "type": "service", "label": "API Gateway (6200)", "status": "active"},
+      {"id": "websocket-server", "type": "service", "label": "WebSocket Server (6201)", "status": "active"},
+      {"id": "redis", "type": "database", "label": "Redis (6379)", "status": "active"},
+      {"id": "sqlite", "type": "database", "label": "SQLite DB", "status": "active"},
+      {"id": "worker-gemini", "type": "worker", "label": "Gemini Worker", "status": "idle"},
+      {"id": "worker-codex", "type": "worker", "label": "Codex Worker", "status": "idle"},
+      {"id": "worker-ollama", "type": "worker", "label": "Ollama Worker", "status": "idle"},
+      {"id": "worker-claude", "type": "worker", "label": "Claude Worker", "status": "idle"},
+      {"id": "worker-copilot", "type": "worker", "label": "Copilot Worker", "status": "idle"},
+      {"id": "worker-cursor", "type": "worker", "label": "Cursor Worker", "status": "idle"},
+      {"id": "dashboard", "type": "frontend", "label": "Dashboard (6260)", "status": "active"}
+    ],
+    "edges": [
+      {"source": "dashboard", "target": "api-gateway", "type": "http", "label": "REST API", "bidirectional": false},
+      {"source": "dashboard", "target": "websocket-server", "type": "websocket", "label": "Real-time Events", "bidirectional": true},
+      {"source": "api-gateway", "target": "redis", "type": "pub-sub", "label": "Job Queue", "bidirectional": true},
+      {"source": "websocket-server", "target": "redis", "type": "pub-sub", "label": "Events", "bidirectional": true},
+      {"source": "api-gateway", "target": "sqlite", "type": "database", "label": "Persist Data", "bidirectional": false},
+      {"source": "worker-gemini", "target": "redis", "type": "queue", "label": "Consume Jobs", "bidirectional": false},
+      {"source": "worker-codex", "target": "redis", "type": "queue", "label": "Consume Jobs", "bidirectional": false},
+      {"source": "worker-ollama", "target": "redis", "type": "queue", "label": "Consume Jobs", "bidirectional": false},
+      {"source": "worker-claude", "target": "redis", "type": "queue", "label": "Consume Jobs", "bidirectional": false},
+      {"source": "worker-copilot", "target": "redis", "type": "queue", "label": "Consume Jobs", "bidirectional": false},
+      {"source": "worker-cursor", "target": "redis", "type": "queue", "label": "Consume Jobs", "bidirectional": false}
+    ]
+  }
+}

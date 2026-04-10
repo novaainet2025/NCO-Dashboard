@@ -1,0 +1,14 @@
+{
+  "id": "boxcard-1767760731071-205",
+  "name": "BoxCard",
+  "type": "component",
+  "category": "UI Component",
+  "html": "<div class=\"box-card contact\"><img src=\"../images/68da25341d421250bd40d471_contact_(3).svg\" loading=\"lazy\" alt=\"card icon\" class=\"box-icon is_contact\"><h2 class=\"heading-custom-h5\">Company Address</h2><a data-wf--light-link--variant=\"base\" href=\"https://www.google.com/maps\" target=\"_blank\" class=\"link-item w-inline-block\"><div class=\"link-default\" style=\"translate: none; rotate: none; scale: none; transform: translate(0px, 0%);\">6391 Elgin St. Celina, Delaware 10299</div><div class=\"link-absolute\" style=\"translate: none; rotate: none; scale: none; transform: translate(0px, 0%);\">6391 Elgin St. Celina, Delaware 10299</div></a></div>",
+  "css": "div.link-default { translate: none; rotate: none; scale: none; transform: translate(0px, 0%); }\n\ndiv.link-absolute { translate: none; rotate: none; scale: none; transform: translate(0px, 0%); }",
+  "source": "https://oxbridge-template.webflow.io",
+  "sourceFile": "contact-v1/index.html",
+  "taskId": "dl-1767760355011-0kunbb2",
+  "reusabilityScore": 95,
+  "extractedAt": "2026-01-07T04:38:51.071Z",
+  "version": "1.0.0"
+}

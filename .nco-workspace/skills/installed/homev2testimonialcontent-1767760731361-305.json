@@ -1,0 +1,14 @@
+{
+  "id": "homev2testimonialcontent-1767760731361-305",
+  "name": "HomeV2TestimonialContent",
+  "type": "component",
+  "category": "UI Component",
+  "html": "<div class=\"home-v2-testimonial-content\" aria-hidden=\"true\"><blockquote class=\"heading-custom-h3 is_testimonial\" aria-hidden=\"true\">Pellentesque habitant morbi tristique senectus et netus et malesuada fames ac turpis egestas. Quisque luctus, eros sed viverra accumsan, lorem felis pulvinar elit, ac interdum enim eros nec urna.</blockquote><div class=\"home-v2-reviewer-info\" aria-hidden=\"true\"><div class=\"heading-custom-h5\" aria-hidden=\"true\">Sofia Martinez,<br aria-hidden=\"true\"></div><div aria-hidden=\"true\">New York Campus</div></div></div>",
+  "css": "",
+  "source": "https://oxbridge-template.webflow.io",
+  "sourceFile": "home-v2/index.html",
+  "taskId": "dl-1767760355011-0kunbb2",
+  "reusabilityScore": 80,
+  "extractedAt": "2026-01-07T04:38:51.361Z",
+  "version": "1.0.0"
+}
