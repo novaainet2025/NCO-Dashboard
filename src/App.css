@@ -1,0 +1,251 @@
+/* NCO Dashboard — Dark Theme */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #1a1a2e;
+  color: #e0e0e0;
+  font-family: 'JetBrains Mono', 'Fira Code', 'Consolas', monospace;
+  font-size: 13px;
+}
+
+#root {
+  width: 100%;
+  height: 100%;
+}
+
+/* ── App Shell ─────────────────────── */
+.nco-app {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* ── TopBar ────────────────────────── */
+.top-bar {
+  flex-shrink: 0;
+  height: 42px;
+  background: #0a0a18;
+  border-bottom: 1px solid #252540;
+  display: flex;
+  align-items: center;
+  padding: 0 16px;
+  gap: 18px;
+}
+
+.top-bar-title {
+  font-size: 12px;
+  font-weight: 800;
+  color: #4CAF50;
+  letter-spacing: 3px;
+  white-space: nowrap;
+}
+
+.top-bar-stat {
+  font-size: 10px;
+  color: #444;
+  white-space: nowrap;
+}
+
+.top-bar-stat span {
+  color: #9a9ab0;
+}
+
+.refresh-btn {
+  margin-left: auto;
+  background: none;
+  border: 1px solid #2a2a4a;
+  color: #555;
+  font-size: 10px;
+  padding: 3px 10px;
+  border-radius: 3px;
+  cursor: pointer;
+  font-family: inherit;
+  transition: color 0.15s, border-color 0.15s;
+}
+
+.refresh-btn:hover {
+  color: #4CAF50;
+  border-color: #4CAF5066;
+}
+
+.ws-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #333;
+  flex-shrink: 0;
+  transition: background 0.3s;
+}
+
+.ws-dot.on {
+  background: #4CAF50;
+  box-shadow: 0 0 6px #4CAF5088;
+}
+
+/* ── Main Layout ───────────────────── */
+.main-layout {
+  display: flex;
+  flex: 1;
+  width: 100%;
+  height: calc(100vh - 42px);
+  overflow: hidden;
+}
+
+/* ── Panel Resize Handle ────────────── */
+.panel-resize-handle {
+  width: 5px;
+  flex-shrink: 0;
+  height: 100%;
+  background: transparent;
+  cursor: col-resize;
+  border-left: 1px solid #1a1a3e;
+  transition: background 0.15s, border-color 0.15s;
+  position: relative;
+  z-index: 10;
+}
+.panel-resize-handle:hover,
+.panel-resize-handle:active {
+  background: #29B6F622;
+  border-left-color: #29B6F655;
+}
+
+/* ── Graph Canvas ──────────────────── */
+.graph-wrap {
+  flex: 1;
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+  background: #1a1a2e;
+}
+
+/* React Flow 다크 오버라이드 */
+.react-flow {
+  background: #1a1a2e !important;
+}
+
+.react-flow__pane {
+  cursor: grab;
+}
+
+.react-flow__pane:active {
+  cursor: grabbing;
+}
+
+.react-flow__edge-path {
+  stroke: #3a3a6e;
+  stroke-opacity: 0.7;
+}
+
+.react-flow__edge.selected .react-flow__edge-path {
+  stroke: #6060b0;
+}
+
+/* ── Loading ───────────────────────── */
+.loading-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  z-index: 10;
+}
+
+.loading-text {
+  color: #2a2a4e;
+  font-size: 14px;
+  letter-spacing: 2px;
+  animation: breathe 2s ease-in-out infinite;
+}
+
+/* ── Animations ────────────────────── */
+@keyframes breathe {
+  0%, 100% { opacity: 0.3; }
+  50% { opacity: 0.8; }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 6px currentColor; }
+  50% { box-shadow: 0 0 18px currentColor; }
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.4; transform: scale(0.7); }
+}
+
+/* ── Responsive Layout ─────────────────── */
+@media (max-width: 1100px) {
+  .main-layout {
+    flex-direction: row;
+  }
+}
+
+@media (max-width: 800px) {
+  .top-bar {
+    gap: 6px;
+    padding: 0 6px;
+    font-size: 7px;
+  }
+  .top-bar-title {
+    font-size: 9px;
+  }
+}
+
+/* RightPanel responsive shrink — panelWidth를 덮어쓰지 않도록 min/max만 조정 */
+@media (max-width: 1200px) {
+  .right-panel-responsive {
+    max-width: 280px;
+  }
+}
+
+@media (max-width: 900px) {
+  .right-panel-responsive {
+    max-width: 220px;
+    font-size: 6px;
+  }
+}
+
+/* RightPanel 스크롤바 — 오버레이 스타일 (gap 0) */
+.right-panel-responsive {
+  overflow-y: overlay !important;
+  scrollbar-width: thin;
+  scrollbar-color: #2a2a4e transparent;
+}
+.right-panel-responsive::-webkit-scrollbar {
+  width: 4px;
+  background: transparent;
+}
+.right-panel-responsive::-webkit-scrollbar-track {
+  background: transparent;
+}
+.right-panel-responsive::-webkit-scrollbar-thumb {
+  background: #2a2a4e88;
+  border-radius: 2px;
+}
+
+/* Task node edge styling */
+.edge-task {
+  stroke-dasharray: 4, 3;
+  animation: dash-flow 0.8s linear infinite;
+}
+
+.edge-file {
+  stroke-dasharray: 2, 4;
+  opacity: 0.6;
+}
+/* hmr-trigger 1751453000 */

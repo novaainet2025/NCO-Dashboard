@@ -1,0 +1,1633 @@
+import { useState, useMemo, useCallback, useEffect, useRef } from 'react';
+import './App.css';
+
+import { useNCOGraph, parseNcoTs } from './hooks/useNCOGraph';
+import type { FleetHost, FleetAgent } from './hooks/useNCOGraph';
+import { PhysicsGraph } from './components/canvas/PhysicsGraph';
+import { RightPanel } from './components/panels/RightPanel';
+import { ToastProvider, useToast } from './components/Toast';
+import { ActivityTicker } from './components/panels/ActivityTicker';
+import { STATUS_COLOR } from './types';
+
+// 알람 임계값 기본값 + localStorage 키
+const ALERT_LS_KEY = 'nco-alert-thresholds';
+interface AlertThresholds {
+  failedLast24h: number;   // 24h 실패 수 초과 시 경고
+  successRateMin: number;  // 성공률 % 미만 시 경고 (0=비활성)
+}
+const DEFAULT_THRESHOLDS: AlertThresholds = { failedLast24h: 5, successRateMin: 0 };
+
+const STANDARD_PROVIDER_IDS = [
+  'claude-code', 'codex', 'opencode', 'cursor-agent', 'copilot',
+  'openrouter', 'ollama', 'gemini', 'hermes', 'nvidia', 'higgsfield',
+  'agy', 'openclaw',
+];
+
+// 이 대시보드가 붙은 NCO 서버의 머신명 — 로컬 프로바이더 12종이 이미 이 머신을 대표하므로
+// IS 메시지/fleet push에서 같은 이름의 "원격 호스트"가 파생되면 이중 계상(12+13=25 버그)이 된다.
+const LOCAL_HOSTNAME = 'nova-macstudio';
+
+// 에이전트 상태 변화 감시 → Toast 알림
+function AgentToastWatcher({ agents, tasks }: { agents: import('./types').AgentEntry[]; tasks: import('./types').TaskEntry[] }) {
+  const { toast } = useToast();
+  const prevRef = useRef<Map<string, string>>(new Map());
+
+  useEffect(() => {
+    const prev = prevRef.current;
+    for (const a of agents) {
+      const prevStatus = prev.get(a.id);
+      if (prevStatus && prevStatus !== a.status) {
+        if (a.status === 'error') {
+          toast({ type: 'error', message: `${a.name} 오류 발생${a.health?.lastError ? ': ' + a.health.lastError.slice(0, 60) : ''}` });
+        } else if (a.status === 'working' && prevStatus !== 'working') {
+          toast({ type: 'info', message: `${a.name} 작업 시작${a.currentTask ? ': ' + a.currentTask.slice(0, 40) : ''}`, duration: 3000 });
+        }
+      }
+      prev.set(a.id, a.status);
+    }
+  }, [agents, toast]);
+
+  // 태스크 실패 감지
+  const failRef = useRef<Set<string>>(new Set());
+  useEffect(() => {
+    for (const t of tasks) {
+      if (t.status === 'failed' && !failRef.current.has(t.id)) {
+        failRef.current.add(t.id);
+        toast({ type: 'error', message: `태스크 실패: ${(t.prompt ?? '').slice(0, 50)}`, duration: 8000 });
+      }
+    }
+    // 오래된 ID 정리 (1000개 초과 시)
+    if (failRef.current.size > 1000) failRef.current.clear();
+  }, [tasks, toast]);
+
+  return null;
+}
+
+export default function App() {
+  const { graphData, agents, tasks, sessions, mlxLatency, heatmap, isMessages, fleetData, ncoHealth, connected, liveActivities, projects, memoryOverview, contextNotes, sessionStatusMap, refresh, fleetRefresh } = useNCOGraph();
+  const [selectedNodeId, setSelectedNodeId] = useState<string | null>(null);
+  const [compareNodeId, setCompareNodeId] = useState<string | null>(null);
+  const [nowTime, setNowTime] = useState(() => new Date().toLocaleTimeString('ko-KR'));
+  const [showSearch, setShowSearch] = useState(false);
+  const [searchQuery, setSearchQuery] = useState('');
+  const searchInputRef = useRef<HTMLInputElement>(null);
+  const fitAllRef = useRef<(() => void) | null>(null);
+  const [showAlertSettings, setShowAlertSettings] = useState(false);
+  const [panelWidth, setPanelWidth] = useState(() => Math.max(220, Math.min(700, parseInt(localStorage.getItem('nco-panel-width') ?? '300', 10))));
+  const [alertThresholds, setAlertThresholds] = useState<AlertThresholds>(() => {
+    try { return { ...DEFAULT_THRESHOLDS, ...JSON.parse(localStorage.getItem(ALERT_LS_KEY) ?? '{}') }; }
+    catch { return DEFAULT_THRESHOLDS; }
+  });
+  // 임계값 변경 시 localStorage 저장
+  const updateThreshold = useCallback((key: keyof AlertThresholds, val: number) => {
+    setAlertThresholds(prev => {
+      const next = { ...prev, [key]: val };
+      try { localStorage.setItem(ALERT_LS_KEY, JSON.stringify(next)); } catch {}
+      return next;
+    });
+  }, []);
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setNowTime(new Date().toLocaleTimeString('ko-KR'));
+    }, 1000);
+    return () => clearInterval(timer);
+  }, []);
+
+  // Cmd+K / Ctrl+K → 검색 오버레이
+  useEffect(() => {
+    const handler = (e: KeyboardEvent) => {
+      if ((e.metaKey || e.ctrlKey) && e.key === 'k') {
+        e.preventDefault();
+        setShowSearch(v => !v);
+        setSearchQuery('');
+      }
+      if (e.key === 'Escape') setShowSearch(false);
+    };
+    window.addEventListener('keydown', handler);
+    return () => window.removeEventListener('keydown', handler);
+  }, []);
+
+  useEffect(() => {
+    if (showSearch) setTimeout(() => searchInputRef.current?.focus(), 50);
+  }, [showSearch]);
+
+  // 알람 팝오버 외부 클릭 닫기
+  useEffect(() => {
+    if (!showAlertSettings) return;
+    const close = (e: MouseEvent) => {
+      const t = e.target as HTMLElement;
+      if (!t.closest('[data-alert-popover]')) setShowAlertSettings(false);
+    };
+    document.addEventListener('mousedown', close);
+    return () => document.removeEventListener('mousedown', close);
+  }, [showAlertSettings]);
+
+  // 패널 너비 저장
+  useEffect(() => {
+    try { localStorage.setItem('nco-panel-width', String(panelWidth)); } catch {}
+  }, [panelWidth]);
+
+  // 패널 드래그 핸들러
+  const onPanelDragStart = useCallback((e: React.MouseEvent) => {
+    e.preventDefault();
+    const startX = e.clientX;
+    const startW = panelWidth;
+    const onMove = (me: MouseEvent) => {
+      setPanelWidth(Math.max(220, Math.min(700, startW + (startX - me.clientX))));
+    };
+    const onUp = () => {
+      document.removeEventListener('mousemove', onMove);
+      document.removeEventListener('mouseup', onUp);
+    };
+    document.addEventListener('mousemove', onMove);
+    document.addEventListener('mouseup', onUp);
+  }, [panelWidth]);
+
+  const onSelect = useCallback((id: string | null) => {
+    setSelectedNodeId(id);
+  }, []);
+
+  const onCompare = useCallback((id: string | null) => {
+    setCompareNodeId(id);
+  }, []);
+
+  const updatedAt = graphData.updatedAt
+    ? new Date(graphData.updatedAt).toLocaleTimeString('ko-KR')
+    : '--';
+
+  const workingCount = useMemo(
+    () => agents.filter(a => a.status === 'working').length,
+    [agents]
+  );
+
+  const runningCount = useMemo(
+    () => tasks.filter(t => ['running', 'assigned', 'streaming'].includes(t.status)).length,
+    [tasks]
+  );
+
+  // 5분 이상 'assigned' 상태로 멈춘 태스크 (stuck tasks)
+  const stuckTaskCount = useMemo(() => {
+    const fiveMinAgo = Date.now() - 5 * 60 * 1000;
+    return tasks.filter(t =>
+      t.status === 'assigned' &&
+      t.created_at &&
+      parseNcoTs(t.created_at) < fiveMinAgo
+    ).length;
+  }, [tasks]);
+
+  // Fleet 건강도 계산
+  const healthStats = useMemo(() => {
+    const total = agents.length;
+    if (total === 0) return { pct: 0, healthy: 0, total: 0, error: 0 };
+    const healthy = agents.filter(a => a.status !== 'error' && a.status !== 'offline').length;
+    const error   = agents.filter(a => a.status === 'error').length;
+    return { pct: Math.round((healthy / total) * 100), healthy, total, error };
+  }, [agents]);
+
+  // 검색 결과 필터링
+  const searchResults = useMemo(() => {
+    const q = searchQuery.trim().toLowerCase();
+    if (!q) return tasks.slice(0, 20);
+    return tasks.filter(t =>
+      t.prompt?.toLowerCase().includes(q) ||
+      (t.assigned_to ?? t.provider ?? '').toLowerCase().includes(q) ||
+      t.status.includes(q) ||
+      t.id.includes(q) ||
+      (t.project ?? '').toLowerCase().includes(q)
+    ).slice(0, 30);
+  }, [searchQuery, tasks]);
+
+  // 에이전트 검색 결과
+  const searchAgents = useMemo(() => {
+    const q = searchQuery.trim().toLowerCase();
+    if (!q) return [];
+    return agents.filter(a =>
+      a.id.toLowerCase().includes(q) ||
+      (a.name ?? '').toLowerCase().includes(q) ||
+      (a.role ?? '').toLowerCase().includes(q)
+    ).slice(0, 5);
+  }, [searchQuery, agents]);
+
+  // IS 메시지에서 fleet 호스트 파생 (fleet API 미보고 kangnote/subnote용)
+  const augmentedFleetData = useMemo(() => {
+    const hostMap = new Map<string, { count: number; workingCount: number }>();
+    for (const msg of isMessages) {
+      const text = msg.text ?? '';
+      const fromHost = msg.from?.match(/^(.+?)-claude-\d+/)?.[1]?.toLowerCase();
+      // 로컬 머신 자신의 세션 메시지("N providers" 언급)로 자기 자신을 원격 호스트로 파생하면
+      // 로컬 12 + 합성 미러가 같은 hull에 합산되는 이중 계상 발생 → 제외
+      if (!fromHost || fromHost === 'nco' || fromHost === LOCAL_HOSTNAME) continue;
+
+      // 패턴 1: "status: <name> <N> providers <status>"
+      const m1 = text.match(/^status:\s+\S+\s+(\d+)\s+providers/i);
+      if (m1) {
+        const count = parseInt(m1[1], 10);
+        if (count > 0) {
+          const workingM = text.match(/working[=:](\d+)/i);
+          const workingCount = workingM ? parseInt(workingM[1], 10) : 0;
+          const existing = hostMap.get(fromHost);
+          if (!existing || count > existing.count) hostMap.set(fromHost, { count, workingCount });
+        }
+        continue;
+      }
+
+      // 패턴 2: "providers=NCO online(claude-code,codex,...)" (kangnote 형식)
+      const m2 = text.match(/providers?[=:]\s*NCO\s+online\(([^)]+)\)/i);
+      if (m2) {
+        const provList = m2[1].split(',').map(s => s.trim()).filter(Boolean);
+        const count = provList.length;
+        if (count > 0) {
+          const workingM = text.match(/working[=:](\d+)/i);
+          const workingCount = workingM ? parseInt(workingM[1], 10) : 0;
+          const existing = hostMap.get(fromHost);
+          if (!existing || count > existing.count) hostMap.set(fromHost, { count, workingCount });
+        }
+        continue;
+      }
+
+      // 패턴 3: 숫자만 있는 경우 "N providers" 어디서든
+      const m3 = text.match(/(\d+)\s+providers?/i);
+      if (m3) {
+        const count = parseInt(m3[1], 10);
+        if (count > 0) {
+          const workingM = text.match(/working[=:](\d+)/i);
+          const workingCount = workingM ? parseInt(workingM[1], 10) : 0;
+          const existing = hostMap.get(fromHost);
+          if (!existing || count > existing.count) hostMap.set(fromHost, { count, workingCount });
+        }
+      }
+    }
+    const existingHostNames = new Set(fleetData.hosts.map(h => h.host.toLowerCase()));
+
+    // 기존 fleet 호스트 중 유효 agent가 0개인 경우 합성 agent 주입 (kangnote 등)
+    const augmentedExisting = fleetData.hosts.map(h => {
+      const valid = h.agents.filter(a => !a.id.includes('/') && a.id.length < 50);
+      if (valid.length > 0) return h;
+      const isInfo = hostMap.get(h.host.toLowerCase());
+      const synCount = Math.min(isInfo?.count ?? 9, STANDARD_PROVIDER_IDS.length);
+      const synWorking = isInfo?.workingCount ?? 0;
+      return {
+        ...h,
+        agents: STANDARD_PROVIDER_IDS.slice(0, synCount).map((id, i) => ({
+          id, name: id,
+          status: (i < synWorking ? 'working' : 'idle') as FleetAgent['status'],
+          currentTask: null,
+        } as FleetAgent)),
+      };
+    });
+
+    // IS 메시지 기반 신규 호스트 (fleet API 미등록)
+    const syntheticHosts: FleetHost[] = [];
+    hostMap.forEach(({ count, workingCount }, host) => {
+      if (existingHostNames.has(host)) return;
+      const clampedCount = Math.min(count, STANDARD_PROVIDER_IDS.length);
+      syntheticHosts.push({
+        host,
+        agents: STANDARD_PROVIDER_IDS.slice(0, clampedCount).map((id, i) => ({
+          id, name: id,
+          status: (i < workingCount ? 'working' : 'idle') as FleetAgent['status'],
+          currentTask: null,
+        } as FleetAgent)),
+        from: `${host}-is-derived`, ts: new Date().toISOString(),
+      });
+    });
+
+    const allHosts = [...augmentedExisting, ...syntheticHosts];
+    return {
+      ...fleetData,
+      hosts: allHosts,
+      totalAgents: allHosts.reduce((s, h) => s + h.agents.length, 0),
+      hostCount: allHosts.length,
+    };
+  }, [isMessages, fleetData]);
+
+  // Fleet 전체 현황 (로컬 + 원격 합산, augmented 포함)
+  const globalFleetStats = useMemo(() => {
+    const localTotal = agents.length;
+    const localWorking = agents.filter(a => a.status === 'working').length;
+    const remoteTotal = augmentedFleetData.hosts.reduce((s, h) => s + h.agents.length, 0);
+    const remoteWorking = augmentedFleetData.hosts.reduce((s, h) => s + h.agents.filter(a => a.status === 'working').length, 0);
+    return {
+      total: localTotal + remoteTotal,
+      working: localWorking + remoteWorking,
+      hosts: augmentedFleetData.hostCount,
+    };
+  }, [agents, augmentedFleetData]);
+
+  // 알람 임계값 초과 에이전트 목록 (nova-macstudio-claude-2 제안 #1)
+  const alertAgents = useMemo(() => {
+    return agents.filter(a => {
+      const failAlert = alertThresholds.failedLast24h > 0 && (a.failedLast24h ?? 0) >= alertThresholds.failedLast24h;
+      const rateAlert = alertThresholds.successRateMin > 0 && (a.taskCount ?? 0) > 0 &&
+        (a.successRate ?? 100) < alertThresholds.successRateMin;
+      return failAlert || rateAlert;
+    });
+  }, [agents, alertThresholds]);
+
+  // Working Now 오버레이 — 현재 작업 중인 로컬+원격 에이전트 목록
+  const workingNow = useMemo(() => {
+    const local = agents
+      .filter(a => a.status === 'working')
+      .map(a => ({ id: a.id, name: a.name ?? a.id, task: a.currentTask ?? null, host: null as string | null }));
+    const remote = augmentedFleetData.hosts.flatMap(h =>
+      h.agents
+        .filter(a => a.status === 'working')
+        .map(a => ({ id: `${h.host}:${a.id}`, name: a.name ?? a.id, task: a.currentTask ?? null, host: h.host }))
+    );
+    return [...local, ...remote].slice(0, 8); // 최대 8개
+  }, [agents, augmentedFleetData]);
+
+  // 업타임 포맷 (초 → "Xh Ym" 또는 "Ym")
+  const uptimeLabel = useMemo(() => {
+    if (!ncoHealth) return null;
+    const s = Math.floor(ncoHealth.uptimeSeconds);
+    const h = Math.floor(s / 3600);
+    const m = Math.floor((s % 3600) / 60);
+    return h > 0 ? `${h}h ${m}m` : `${m}m`;
+  }, [ncoHealth]);
+
+  // 오늘 태스크 성공률 (로컬 tasks 기반)
+  const sessionTaskStats = useMemo(() => {
+    const done = tasks.filter(t => t.status === 'completed').length;
+    const fail = tasks.filter(t => t.status === 'failed').length;
+    const total = done + fail;
+    return { done, fail, total, pct: total > 0 ? Math.round((done / total) * 100) : null };
+  }, [tasks]);
+
+  // Fleet 건강도 스파크라인 히스토리 (최대 30개 샘플)
+  const healthHistRef = useRef<number[]>([]);
+  const [healthHist, setHealthHist] = useState<number[]>([]);
+  useEffect(() => {
+    if (healthStats.total === 0) return;
+    healthHistRef.current = [...healthHistRef.current, healthStats.pct].slice(-30);
+    setHealthHist([...healthHistRef.current]);
+  }, [healthStats.pct, healthStats.total]);
+
+  // 원격 Fleet 노드 합성 — fleetData.hosts → 그래프 노드+엣지
+  const mergedGraphData = useMemo(() => {
+    if (!graphData.nodes.length) return graphData;
+
+    // ── 로컬 호스트명 탐지 ────────────────────────────────
+    // 두 가지 fleet 호스트 집합을 분리:
+    // 1. allFleetHostNames: 세션 host 귀속 판정용 (세션명 패턴 제외, agent 유무 무관)
+    //    - session:subnote-* 노드의 host='subnote'를 로컬로 잘못 귀속시키지 않기 위해
+    // 2. validFleetHostList: 실제 fleet agent 노드 생성용 (유효 agent 있는 호스트만)
+    const allFleetHostNames = new Set(
+      augmentedFleetData.hosts
+        .filter(h => !/claude-\d/.test(h.host))  // 세션명 패턴 제외
+        .map(h => h.host.toLowerCase())
+    );
+    const validFleetHostList = augmentedFleetData.hosts.filter(h =>
+      !/claude-\d/.test(h.host) &&
+      // 로컬 머신 자신이 fleet 보고(self-push/IS 파생)에 섞여 들어와도 미러 노드를 만들지 않음
+      // — 로컬 provider 12종이 이미 이 머신을 대표 (이중 계상 방지)
+      h.host.toLowerCase() !== LOCAL_HOSTNAME &&
+      h.agents.filter(a => !a.id.includes('/') && a.id.length < 50).length > 0
+    );
+    // session host 귀속 판정에는 allFleetHostNames 사용
+    const fleetHostNames = allFleetHostNames;
+
+    // 로컬 호스트명: NCO API가 실행 중인 머신 = 이 대시보드가 접속한 머신
+    // provider 노드의 host가 비어있음 → 모두 로컬 프로바이더
+    const localHostname = LOCAL_HOSTNAME;
+
+    // ── 기본 노드 조정 ────────────────────────────────────
+    // - 로컬 provider: host → localHostname
+    // - 로컬 session(non-fleet): host 유지
+    // - 원격 session(in fleet): 나중에 위치 재조정
+    const baseNodes = graphData.nodes
+      // nco-session 노드(NCO 프로바이더 데몬 IS 세션)는 프로바이더 노드와 1:1 중복 → 필터링
+      // fleet:cli:claude-code는 로컬 claude-code 프로바이더와 중복 → 필터링
+      .filter(n => n.type !== 'nco-session')
+      .filter(n => !(n.type === 'provider' && n.id === 'fleet:cli:claude-code'))
+      .map(n => {
+      if (n.type === 'provider') {
+        const existing = n.data.host as string | null;
+        if (!existing || (!fleetHostNames.has(existing.toLowerCase()) && existing !== 'nco')) {
+          return { ...n, data: { ...n.data, host: localHostname } } as typeof n;
+        }
+      }
+      // 로컬 CLI 세션 (host='cli'): 로컬 hull에 통합
+      if (n.type === 'session' && n.data.host === 'cli') {
+        return { ...n, data: { ...n.data, host: localHostname } } as typeof n;
+      }
+      // 'nco' host 세션만 로컬로 귀속 — 나머지 원격 세션(kangnote/subnote/snt 등)은
+      // 각자의 host 값을 유지해 PhysicsGraph hull 그룹핑이 원격 클러스터를 올바르게 표시
+      if (n.type === 'session' && n.data.host === 'nco') {
+        return { ...n, data: { ...n.data, host: localHostname } } as typeof n;
+      }
+      return n;
+    });
+
+    // session 노드에서 원격 호스트 파생 (fleet API 미보고 호스트 포함 — kangnote/subnote 등)
+    const sessionDerivedHosts = new Set<string>();
+    baseNodes.forEach(n => {
+      if (n.type !== 'session' && n.type !== 'nco-session') return;
+      const h = (n.data.host as string | null)?.toLowerCase();
+      if (h && h !== 'nco' && h !== 'cli' && h !== localHostname.toLowerCase()) {
+        sessionDerivedHosts.add(h);
+      }
+    });
+    // 통합 원격 호스트 집합 (fleet API + session 데이터)
+    const combinedRemoteHosts = new Set([...fleetHostNames, ...sessionDerivedHosts]);
+
+    // ── 태스크/파일 노드 생성 (fleet 여부 무관) ──────────────────
+    const providerPosMap = new Map<string, { x: number; y: number }>();
+    baseNodes.forEach(n => {
+      if (n.type === 'provider') providerPosMap.set(n.id, n.position);
+    });
+    const provCx = providerPosMap.size > 0
+      ? [...providerPosMap.values()].reduce((s, p) => s + p.x, 0) / providerPosMap.size : 400;
+    const provCy = providerPosMap.size > 0
+      ? [...providerPosMap.values()].reduce((s, p) => s + p.y, 0) / providerPosMap.size : 300;
+
+    // ── 로컬 호스트 중심 노드 (다이아몬드) — fleet 호스트와 동일 형태 ──
+    const localHostNodeId = `host:${localHostname}`;
+    const localHostNode: typeof graphData.nodes[number] = {
+      id: localHostNodeId,
+      type: 'session' as const,
+      position: { x: provCx, y: provCy },
+      data: {
+        label: localHostname,
+        role: 'Local Host',
+        host: localHostname,
+        status: agents.some(a => a.status === 'working') ? 'working' : 'online',
+        score: 0,
+        enabled: true,
+        taskCount: agents.length,
+        successRate: Math.round((agents.filter(a => a.status !== 'error').length / Math.max(agents.length, 1)) * 100),
+        avgDurationMs: 0,
+        currentTask: agents.find(a => a.currentTask)?.currentTask ?? null,
+      },
+    };
+
+    const taskNodes: typeof graphData.nodes = [];
+    const taskEdges: typeof graphData.edges = [];
+    // 실행 중 태스크 + 최근 300초(5분) 내 완료 태스크 (잔상 확장)
+    const now60 = Date.now() - 300_000;
+    const runningTasksForGraph = tasks.filter(t =>
+      ['running', 'assigned', 'streaming'].includes(t.status) ||
+      (t.status === 'completed' && t.updated_at && parseNcoTs(t.updated_at) > now60)
+    );
+    runningTasksForGraph.slice(0, 12).forEach((t, ti) => {
+      if (!t.assigned_to) return;
+      const taskId = `task:${t.id}`;
+      const provPos = providerPosMap.get(t.assigned_to) ?? { x: provCx, y: provCy };
+      const angle = (ti / Math.max(runningTasksForGraph.length, 1)) * 2 * Math.PI;
+      taskNodes.push({
+        id: taskId,
+        type: 'task' as const,
+        position: {
+          x: provPos.x + Math.cos(angle) * 80,
+          y: provPos.y + Math.sin(angle) * 80,
+        },
+        data: {
+          label: (t.prompt ?? '').slice(0, 60),
+          provider: t.assigned_to,
+          status: t.status,
+          recentDone: t.status === 'completed',  // 잔상 페이드아웃용
+          fullPrompt: t.prompt ?? '',
+          project: t.project ?? '',
+        },
+      });
+      const isActive = ['running', 'assigned', 'streaming'].includes(t.status);
+      taskEdges.push({
+        id: `e-task-${t.id}`,
+        source: t.assigned_to,
+        target: taskId,
+        animated: isActive,
+        data: { collaborationCount: 1, type: 'task' as const },
+        style: { strokeWidth: isActive ? 1.2 : 0.5, opacity: isActive ? 1 : 0.4 },
+      });
+    });
+
+    // 파일 활동 노드 (실시간 도구 활동 기반)
+    const fileNodes: typeof graphData.nodes = [];
+    const fileEdges: typeof graphData.edges = [];
+    const seenFiles = new Set<string>();
+    let fileIdx = 0;
+    Object.values(liveActivities).forEach(acts => {
+      acts.filter(a => a.file).forEach(act => {
+        const fileKey = `${act.session}:${act.file}`;
+        if (seenFiles.has(fileKey)) return;
+        seenFiles.add(fileKey);
+        const fileName = act.file.split('/').pop() ?? act.file;
+        const fileNodeId = `file:${act.session}:${fileName}`;
+        const provPos = providerPosMap.get('claude-code') ?? { x: provCx, y: provCy };
+        const angle = (fileIdx / Math.max(seenFiles.size + 1, 1)) * Math.PI * 2;
+        fileIdx++;
+        fileNodes.push({
+          id: fileNodeId,
+          type: 'file' as const,
+          position: {
+            x: provPos.x + Math.cos(angle) * 65,
+            y: provPos.y + Math.sin(angle) * 65,
+          },
+          data: { label: fileName, file: act.file, tool: act.tool, session: act.session },
+        });
+        fileEdges.push({
+          id: `e-file-${fileNodeId}`,
+          source: 'claude-code',
+          target: fileNodeId,
+          animated: true,
+          data: { collaborationCount: 1, type: 'file' as const },
+          style: { strokeWidth: 0.8 },
+        });
+      });
+    });
+
+    // ── 로컬 세션 → host:localHostname 엣지 (fleet 구조와 통일) ────
+    // fleet 클러스터: fleet:kangnote → kangnote-claude-1 (다이아몬드 엣지)
+    // 로컬 클러스터:  host:nova-macstudio → nova-macstudio-claude-1 (동일 패턴)
+    const localSessionEdges: typeof graphData.edges = [];
+    baseNodes.forEach(n => {
+      if (n.type !== 'session' && n.type !== 'nco-session') return;
+      const host = n.data.host as string | null;
+      if (!host || host !== localHostname) return;
+      if (n.id === localHostNodeId) return; // 자기 자신 제외
+      localSessionEdges.push({
+        id: `local-session-e:${n.id}`,
+        source: localHostNodeId,
+        target: n.id,
+        animated: false,
+        data: { collaborationCount: 1, type: 'session' as const },
+        style: { strokeWidth: 0.8, opacity: 0.5 },
+      });
+    });
+
+    // fleet 데이터(API + IS 파생) 없고 session 파생 원격 호스트도 없으면 로컬만 렌더
+    if (!augmentedFleetData.hosts.length && sessionDerivedHosts.size === 0) {
+      return {
+        ...graphData,
+        nodes: [localHostNode, ...baseNodes, ...taskNodes, ...fileNodes],
+        edges: [...graphData.edges, ...localSessionEdges, ...taskEdges, ...fileEdges],
+      };
+    }
+
+    const existingIds = new Set(graphData.nodes.map(n => n.id));
+    const fleetNodes: typeof graphData.nodes = [];
+    const fleetEdges: typeof graphData.edges = [];
+
+    // 로컬 노드 중심 (평균 위치 + 오프셋으로 원격 배치)
+    const localCx = graphData.nodes.reduce((s, n) => s + n.position.x, 0) / graphData.nodes.length;
+    const localCy = graphData.nodes.reduce((s, n) => s + n.position.y, 0) / graphData.nodes.length;
+
+    // validFleetHostList (215줄에 정의) 재사용 — 중복 필터 제거
+
+    // 유효 fleet 호스트 인덱스 재계산
+    validFleetHostList.forEach((host, hi) => {
+      // 호스트 노드 배치: 로컬 클러스터 주변에 부채꼴 배치
+      const hostAngle = (hi / Math.max(validFleetHostList.length, 1)) * 2 * Math.PI - Math.PI / 2;
+      const hostDist = 180;
+      const hostX = localCx + Math.cos(hostAngle) * hostDist;
+      const hostY = localCy + Math.sin(hostAngle) * hostDist;
+      const hostNodeId = `fleet:${host.host.toLowerCase()}`;
+
+      // 호스트 세션 노드 (다이아몬드) — host 필드 추가로 hull 그룹핑 활성화
+      // 신선도: 마지막 status 보고가 3분 이상 지난 호스트는 라벨에 경과시간 표시 +
+      // stale 상태에서는 working 판정을 신뢰하지 않는다 (2시간 전 데이터가 "현재"처럼 보이던 버그)
+      const staleSec = (host as { staleSeconds?: number | null }).staleSeconds ?? null;
+      const reportAgeSec = host.ts ? (Date.now() - parseNcoTs(host.ts)) / 1000 : 0;
+      const isStale = staleSec != null ? staleSec > 120 : reportAgeSec > 120;
+      const displayStaleSec = staleSec ?? Math.floor(reportAgeSec);
+      const staleLabel = isStale
+        ? ` ⏱${displayStaleSec >= 3600 ? `${Math.floor(displayStaleSec / 3600)}h` : `${Math.floor(displayStaleSec / 60)}m`}`
+        : '';
+      if (!existingIds.has(hostNodeId)) {
+        fleetNodes.push({
+          id: hostNodeId,
+          type: 'session' as const,
+          position: { x: hostX, y: hostY },
+          data: {
+            label: host.host.toLowerCase() + staleLabel,
+            role: 'Remote Host',
+            host: host.host.toLowerCase(),  // ← hull 그룹핑 키 (소문자 정규화)
+            status: isStale ? 'idle' : host.agents.some(a => a.status === 'working') ? 'working' : 'online',
+            score: 0,
+            enabled: true,
+            taskCount: host.agents.length,
+            successRate: Math.round((host.agents.filter(a => a.status !== 'error').length / Math.max(host.agents.length, 1)) * 100),
+            avgDurationMs: 0,
+            currentTask: host.agents.find(a => a.currentTask)?.currentTask ?? null,
+            isStale: isStale,
+          },
+        });
+      }
+
+      // 유효한 에이전트만 노드로 생성
+      const validAgents = host.agents.filter(a => !a.id.includes('/') && a.id.length < 50);
+      // 적응형 배치 반경: 에이전트 수 많을수록 넓게 배치 (노드 겹침 방지)
+      // 7개→80px, 9개→90px, 11개→100px, 14개→110px
+      const agDist = Math.max(70, Math.ceil(Math.sqrt(validAgents.length) * 30));
+      validAgents.forEach((agent, ai) => {
+        const remoteId = `fleet:${host.host}:${agent.id}`;
+        if (existingIds.has(remoteId)) return;
+
+        // 호스트 주변 원형 배치 — validAgents 수 기준으로 각도 계산
+        const agAngle = (ai / Math.max(validAgents.length, 1)) * 2 * Math.PI - Math.PI / 2;
+        const agX = hostX + Math.cos(agAngle) * agDist;
+        const agY = hostY + Math.sin(agAngle) * agDist;
+
+        fleetNodes.push({
+          id: remoteId,
+          type: 'provider' as const,
+          position: { x: agX, y: agY },
+          data: {
+            label: agent.name ?? agent.id,
+            role: 'Remote',
+            host: host.host.toLowerCase(),  // ← hull 그룹핑 키 (소문자 정규화)
+            status: isStale ? 'idle' : agent.status,  // stale 보고의 working/error는 신뢰하지 않음
+            score: 0,
+            enabled: true,
+            taskCount: 0,
+            successRate: 0,
+            avgDurationMs: 0,
+            currentTask: agent.currentTask ?? null,
+            isStale: isStale,
+            since: agent.since ?? null,
+            taskId: agent.taskId ?? null,
+          },
+        });
+
+        // 호스트 → 에이전트 엣지
+        fleetEdges.push({
+          id: `fleet-e:${hostNodeId}-${remoteId}`,
+          source: hostNodeId,
+          target: remoteId,
+          animated: !isStale && agent.status === 'working',
+          data: { collaborationCount: 1 },
+          style: { strokeWidth: 1 },
+        });
+      });
+
+      // 원격 프로바이더 간 ring 엣지 (nova-macstudio의 협업 엣지와 통일된 형태)
+      if (validAgents.length > 1) {
+        for (let ai = 0; ai < validAgents.length; ai++) {
+          const nextIdx = (ai + 1) % validAgents.length;
+          const srcId = `fleet:${host.host}:${validAgents[ai].id}`;
+          const tgtId = `fleet:${host.host}:${validAgents[nextIdx].id}`;
+          fleetEdges.push({
+            id: `fleet-ring-e:${srcId}-${tgtId}`,
+            source: srcId,
+            target: tgtId,
+            animated: false,
+            data: { collaborationCount: 1 },
+            style: { strokeWidth: 0.5, opacity: 0.3 },
+          });
+        }
+      }
+    }); // validFleetHostList.forEach
+
+    // 유효 agent는 없지만 세션이 있는 원격 호스트도 중심 다이아몬드 노드 생성
+    // (fleet API 미보고 호스트 포함 — kangnote/subnote 등)
+    const validFleetHostNames = new Set(validFleetHostList.map(h => h.host.toLowerCase()));
+    const sessionOnlyHosts: Array<{ host: string; agents: typeof validFleetHostList[number]['agents']; ts?: string; staleSeconds?: number | null }> = [
+      ...augmentedFleetData.hosts.filter(h =>
+        !/claude-\d/.test(h.host) && !validFleetHostNames.has(h.host.toLowerCase())
+      ),
+    ];
+    // session 데이터에서 파생된 호스트 중 fleet API에 없는 것도 추가
+    sessionDerivedHosts.forEach(hostName => {
+      if (!validFleetHostNames.has(hostName) && !sessionOnlyHosts.find(h => h.host.toLowerCase() === hostName)) {
+        sessionOnlyHosts.push({ host: hostName, agents: [] });
+      }
+    });
+    const sessionOnlyCount = validFleetHostList.length;
+    sessionOnlyHosts.forEach((host, si) => {
+      const hostNodeId = `fleet:${host.host.toLowerCase()}`;
+      if (existingIds.has(hostNodeId)) return;
+      const staleSec = (host as { staleSeconds?: number | null }).staleSeconds ?? null;
+      const reportAgeSec = host.ts ? (Date.now() - parseNcoTs(host.ts)) / 1000 : 0;
+      const isStale = staleSec != null ? staleSec > 120 : (host.ts ? reportAgeSec > 120 : false);
+      const staleLabel = isStale ? ' ⏱stale' : '';
+      // 기존 valid fleet 호스트 수 이후로 각도 배치
+      const hostAngle = ((sessionOnlyCount + si) / Math.max(validFleetHostList.length + sessionOnlyHosts.length, 1)) * 2 * Math.PI - Math.PI / 2;
+      const hostX = localCx + Math.cos(hostAngle) * 180;
+      const hostY = localCy + Math.sin(hostAngle) * 180;
+      fleetNodes.push({
+        id: hostNodeId,
+        type: 'session' as const,
+        position: { x: hostX, y: hostY },
+        data: {
+          label: host.host.toLowerCase() + staleLabel,
+          role: 'Remote Host',
+          host: host.host.toLowerCase(),
+          status: isStale ? 'idle' : 'online',
+          score: 0, enabled: true, taskCount: 0, successRate: 0, avgDurationMs: 0, currentTask: null,
+          isStale: isStale,
+        },
+      });
+    });
+
+    if (!fleetNodes.length) {
+      return { ...graphData, nodes: [localHostNode, ...baseNodes] };
+    }
+
+    // fleet 호스트 위치 맵 (hull grouping용)
+    const fleetHostPos = new Map<string, { x: number; y: number }>();
+    fleetNodes.forEach(fn => {
+      if (fn.type === 'session') {
+        // data.host is already lowercased; key by host for consistent lookups
+        fleetHostPos.set(fn.data.host as string, fn.position);
+      }
+    });
+
+    // 원격 세션 ID 집합 (fleet API + session 파생 호스트 모두 포함)
+    const remoteSessionIds = new Set<string>();
+    graphData.nodes.forEach(n => {
+      if (n.type !== 'session') return;
+      const host = n.data.host as string | null;
+      if (host && combinedRemoteHosts.has(host.toLowerCase())) remoteSessionIds.add(n.id);
+    });
+
+    // 세션 노드 조정:
+    //  - 원격 세션(fleet 소속) → fleet 호스트 근처로 초기 배치
+    //  - 로컬 세션 → 그대로 유지 (host 보존, 로컬 hull 포함)
+    const hostSessionIdx = new Map<string, number>();
+    const adjustedNodes = baseNodes.map(n => {
+      if (n.type !== 'session') return n;
+      const host = n.data.host as string | null;
+      if (!host || !combinedRemoteHosts.has(host.toLowerCase())) return n;  // 로컬 세션은 유지
+
+      // 원격 세션: fleet 호스트 근처에 초기 배치
+      const fp = fleetHostPos.get(host.toLowerCase()) ?? { x: localCx, y: localCy };
+      const idx = hostSessionIdx.get(host) ?? 0;
+      hostSessionIdx.set(host, idx + 1);
+      const angle = (idx * Math.PI * 0.75) + Math.PI * 0.25;
+      const r = 55 + (idx % 2) * 20;
+      return {
+        ...n,
+        position: { x: fp.x + Math.cos(angle) * r, y: fp.y + Math.sin(angle) * r },
+      };
+    });
+
+    // 원격 세션 엣지 제거 (로컬 provider 연결 대신 fleet host 연결로 대체)
+    const filteredBaseEdges = graphData.edges.filter(e =>
+      !remoteSessionIds.has(e.source) && !remoteSessionIds.has(e.target)
+    );
+
+    // 원격 세션 → fleet 호스트 엣지
+    graphData.nodes.forEach(n => {
+      if (n.type !== 'session') return;
+      const host = n.data.host as string | null;
+      if (!host || !combinedRemoteHosts.has(host.toLowerCase())) return;
+      const hostNodeId = `fleet:${host.toLowerCase()}`;
+      fleetEdges.push({
+        id: `fleet-sess-e:${hostNodeId}-${n.id}`,
+        source: hostNodeId,
+        target: n.id,
+        animated: (n.data.status as string) === 'working',
+        data: { collaborationCount: 1 },
+        style: { strokeWidth: 0.8 },
+      });
+    });
+
+    // cross-PC 연결선은 hull centroid 기반 시각 선으로 PhysicsGraph에서 직접 렌더
+    // (physics 엣지로 추가하면 claude-code가 fleet 쪽으로 당겨지는 부작용)
+    // → PhysicsGraph의 hull 레이어에서 localHostname ↔ fleet hosts 간 점선 그림
+
+    // 약한 provider 협업 엣지 필터링 (strokeWidth < 2 = 협업 3회 미만) — 시각적 노이즈 감소
+    const MIN_EDGE_STRENGTH = 2;
+    const providerIds = new Set(graphData.nodes.filter(n => n.type === 'provider').map(n => n.id));
+    const cleanedEdges = filteredBaseEdges.filter(e => {
+      const isProviderEdge = providerIds.has(e.source) && providerIds.has(e.target);
+      if (isProviderEdge) {
+        return (e.style?.strokeWidth ?? 1) >= MIN_EDGE_STRENGTH;
+      }
+      return true;  // session, nco-session 엣지는 유지
+    });
+
+    // Fix 1: 로컬 세션 → host:localHostname 엣지 (fleet 클러스터와 동일 패턴)
+    // fleet 클러스터: fleet:kangnote → session노드
+    // 로컬 클러스터:  host:nova-macstudio → session노드 (동일 시각 구조)
+    const localSessionEdgesFleet: typeof graphData.edges = adjustedNodes
+      .filter(n => (n.type === 'session' || n.type === 'nco-session') && n.data.host === localHostname && n.id !== localHostNodeId)
+      .map(n => ({
+        id: `local-session-e:${n.id}`,
+        source: localHostNodeId,
+        target: n.id,
+        animated: (n.data.status as string) === 'working',
+        data: { collaborationCount: 1, type: 'session' as const },
+        style: { strokeWidth: 0.8, opacity: 0.5 },
+      }));
+
+    // Fix 2: Inter-session 통신 기반 피어 연결 엣지
+    // - isMessages.from/to 로 세션 간 실제 IS 채널 표시
+    // - session name/label → graph node ID 매핑으로 연결
+    const isEdges: typeof graphData.edges = [];
+    if (isMessages.length > 0) {
+      const sessionLabelToId = new Map<string, string>();
+      // 전략 1: 그래프 세션 노드의 label → node ID
+      graphData.nodes.forEach(n => {
+        if (n.type === 'session' || n.type === 'nco-session') {
+          const label = (n.data.label as string ?? '').toLowerCase();
+          if (label) sessionLabelToId.set(label, n.id);
+        }
+      });
+      // 전략 2: sessions API name/label → node ID (graph node ID와 연결)
+      sessions.forEach(s => {
+        if (s.name) sessionLabelToId.set(s.name.toLowerCase(), s.id);
+        if (s.label && s.label !== s.name) sessionLabelToId.set(s.label.toLowerCase(), s.id);
+        const deviceClaude = s.name?.match(/claude-\d+/)?.[0];
+        if (deviceClaude) sessionLabelToId.set(deviceClaude, s.id);
+      });
+      // 전략 3: fleet 세션 노드
+      fleetNodes.forEach(fn => {
+        if (fn.type === 'session') {
+          const label = (fn.data.label as string ?? '').toLowerCase();
+          if (label) sessionLabelToId.set(label, fn.id);
+        }
+      });
+      // 전략 4: graph 세션의 host-label 조합 역매핑 (축약형 label 대응)
+      [...baseNodes, ...fleetNodes].forEach(n => {
+        if (n.type !== 'session' && n.type !== 'nco-session') return;
+        const host = (n.data.host as string ?? '').toLowerCase();
+        const label = (n.data.label as string ?? '').toLowerCase();
+        if (host && label) {
+          sessionLabelToId.set(`${host}-${label}`, n.id);
+          // claude-N suffix만으로도 매핑 (kangnote-claude-2 → session:kangnote-claude-2)
+          const cm = label.match(/claude-\d+/);
+          if (cm && host) sessionLabelToId.set(`${host}-${cm[0]}`, n.id);
+        }
+      });
+      // 전략 5: sessions API name을 graph node에서 재탐색 (id 불일치 대비)
+      sessions.forEach(s => {
+        if (!s.name) return;
+        const existing = sessionLabelToId.get(s.name.toLowerCase());
+        if (existing) return; // 이미 매핑됨
+        // graph 노드 중 같은 label을 가진 세션 찾기
+        const match = [...baseNodes, ...fleetNodes].find(n =>
+          (n.type === 'session' || n.type === 'nco-session') &&
+          (n.data.label as string ?? '').toLowerCase() === s.name.toLowerCase()
+        );
+        if (match) sessionLabelToId.set(s.name.toLowerCase(), match.id);
+      });
+
+      // IS 메시지 → 세션 간 통신 엣지 (DM/broadcast 구분 + 시간 감쇠)
+      const seenIsPairs = new Map<string, number>(); // pairKey → 최신 timestamp
+      const MAX_AGE_MS = 2 * 60 * 60 * 1000; // 2시간
+      // 전체 세션 ID 목록 (broadcast 분해용)
+      const allSessionIds = [...sessionLabelToId.values()];
+      const allSessionNodeIds = new Set(
+        [...baseNodes, ...fleetNodes]
+          .filter(n => n.type === 'session')
+          .map(n => n.id)
+      );
+
+      const addIsPair = (fromId: string, toId: string, msg: typeof isMessages[0], isBroadcast: boolean) => {
+        if (fromId === toId) return;
+        const pairKey = [fromId, toId].sort().join('↔');
+        const msgTs = parseNcoTs(msg.ts);
+        const existingTs = seenIsPairs.get(pairKey) ?? 0;
+        if (msgTs <= existingTs) return;
+        seenIsPairs.set(pairKey, msgTs);
+
+        const msgAge = Date.now() - msgTs;
+        const ageFactor = 1 - (msgAge / MAX_AGE_MS);
+        const opacity = 0.2 + ageFactor * 0.7;
+
+        const existingIdx = isEdges.findIndex(e => e.id === `is-e:${pairKey}`);
+        if (existingIdx >= 0) isEdges.splice(existingIdx, 1);
+
+        isEdges.push({
+          id: `is-e:${pairKey}`,
+          source: fromId,
+          target: toId,
+          animated: !isBroadcast,
+          data: { collaborationCount: 1, type: 'session' as const, isBroadcast },
+          style: {
+            strokeWidth: isBroadcast ? 0.4 : 1.5,
+            opacity: isBroadcast ? opacity * 0.3 : opacity,  // broadcast는 더 투명
+          },
+        });
+      };
+
+      isMessages.forEach(msg => {
+        const fromId = sessionLabelToId.get(msg.from.toLowerCase());
+        if (!fromId) return;
+        const msgAge = Date.now() - parseNcoTs(msg.ts);
+        if (msgAge > MAX_AGE_MS) return;
+
+        const isBroadcast = !msg.to || msg.to === 'broadcast' || msg.to === 'all' || msg.to === '';
+        if (isBroadcast) {
+          // broadcast: from → 다른 모든 세션 노드에 연결
+          allSessionNodeIds.forEach(sid => {
+            if (sid !== fromId) addIsPair(fromId, sid, msg, true);
+          });
+        } else {
+          const toId = sessionLabelToId.get(msg.to.toLowerCase());
+          if (toId) addIsPair(fromId, toId, msg, false);
+        }
+      });
+
+      // 세션↔프로바이더 연결 엣지 (IS status의 providers 목록 기반)
+      const providerNodeIds = new Set(baseNodes.filter(n => n.type === 'provider').map(n => n.id));
+      sessionStatusMap.forEach((ss, sessionName) => {
+        if (ss.providers.length === 0) return;
+        const sessionNodeId = sessionLabelToId.get(sessionName.toLowerCase());
+        if (!sessionNodeId) return;
+        ss.providers.forEach(provName => {
+          const provId = provName.toLowerCase().trim();
+          if (!providerNodeIds.has(provId)) return;
+          isEdges.push({
+            id: `sess-prov-e:${sessionNodeId}-${provId}`,
+            source: sessionNodeId,
+            target: provId,
+            animated: ss.status === 'working',
+            data: { collaborationCount: 1, type: 'session' as const },
+            style: {
+              strokeWidth: ss.status === 'working' ? 1.0 : 0.5,
+              opacity: ss.status === 'working' ? 0.6 : 0.3,
+            },
+          });
+        });
+      });
+    }
+
+    // Fix 3: 세션 working 상태 — liveActivities + IS 메시지 기반으로 세션 노드 status 갱신
+    // liveActivities: 세션 ID → 활동 목록 (done=false = 진행 중)
+    const activeSessionIdSet = new Set(
+      Object.entries(liveActivities)
+        .filter(([, acts]) => acts.some(a => !a.done))
+        .map(([sid]) => sid)
+    );
+    // IS 메시지 발신 시각 기반: 최근 2분 내 메시지를 보낸 원격 세션 = 활동 중 (working)
+    // done:/answer: = 작업 완료/진행 증거, status:idle만 제외
+    const IS_IDLE_PREFIX = /^(status:\s*(idle|fleet-sync|fleet-status|host=|ping)|ok:|ack:)/i;
+    const isActiveNames = new Set<string>();
+    const twoMinAgo = Date.now() - 2 * 60 * 1000;
+    isMessages.forEach(msg => {
+      if (msg.from && parseNcoTs(msg.ts) >= twoMinAgo && !IS_IDLE_PREFIX.test(msg.text ?? '')) {
+        isActiveNames.add(msg.from.toLowerCase());
+      }
+    });
+
+    // ── 원격 클러스터 미러 프로바이더: 모든 NCO 프로바이더를 원격 호스트에도 표시 ──
+    // 원격 세션도 NCO를 통해 14개 프로바이더를 모두 사용 가능 → 개별 아이콘으로 표시
+    // 미러 상태: 해당 세션이 요청한 작업만 working 표시 (전역 상태 복사 금지)
+    const ncoProviders = graphData.nodes.filter(n => n.type === 'provider' && !n.id.startsWith('fleet:'));
+    // 세션별 활성 프로바이더 매핑: running/assigned 태스크의 (assigned_to, spawned_by) 추적
+    // spawned_by_cli → 세션 이름 (예: kangnote-claude-1) → 세션 host (예: kangnote)로 변환
+    const sessionHostMap = new Map<string, string>();
+    graphData.nodes.filter(n => n.type === 'session').forEach(n => {
+      const label = (n.data.label as string ?? '').toLowerCase();
+      const host = (n.data.host as string ?? '').toLowerCase();
+      if (label && host) sessionHostMap.set(label, host);
+    });
+    const hostWorkingProviders = new Map<string, Set<string>>();
+    tasks.forEach(t => {
+      if (!['running', 'assigned', 'streaming'].includes(t.status)) return;
+      const provider = t.assigned_to;
+      const source = t.spawned_by_cli ?? null;
+      if (provider && source) {
+        // spawned_by_cli → 세션 호스트 매핑
+        const sourceKey = source.toLowerCase();
+        const hostKey = sessionHostMap.get(sourceKey) ?? sourceKey;
+        if (!hostWorkingProviders.has(hostKey)) hostWorkingProviders.set(hostKey, new Set());
+        hostWorkingProviders.get(hostKey)!.add(provider);
+      }
+    });
+    const mirrorNodes: typeof graphData.nodes = [];
+    const mirrorEdges: typeof graphData.edges = [];
+    combinedRemoteHosts.forEach(remoteHost => {
+      const hostKey = remoteHost.toLowerCase();
+      // fleet API가 실제 에이전트 목록을 보고한 호스트는 미러 생략 —
+      // fleet:host:* 실측 노드와 mirror:host:* 추정 노드가 이중으로 그려져
+      // 호스트당 22개(11×2)로 부풀던 버그 수정. 미러는 실측 미보고 호스트 전용.
+      if (validFleetHostNames.has(hostKey)) return;
+      const fleetHostId = `fleet:${hostKey}`;
+      const fp = fleetHostPos.get(hostKey) ?? { x: localCx, y: localCy };
+      const hostWorking = hostWorkingProviders.get(hostKey);
+      ncoProviders.forEach((provider, i) => {
+        const mirrorId = `mirror:${hostKey}:${provider.id}`;
+        // 미러 상태: 해당 세션이 요청한 작업일 때만 working, 아니면 online
+        const isWorkingForHost = hostWorking?.has(provider.id) ?? false;
+        const mirrorStatus = isWorkingForHost ? 'working' : 'online';
+        // 원형 배치: fleet 호스트 위치 기준 반경 70px
+        const angle = (2 * Math.PI * i) / ncoProviders.length - Math.PI / 2;
+        const radius = 70;
+        mirrorNodes.push({
+          id: mirrorId,
+          type: 'provider' as const,
+          position: { x: fp.x + Math.cos(angle) * radius, y: fp.y + Math.sin(angle) * radius },
+          // eslint-disable-next-line @typescript-eslint/no-explicit-any
+          data: Object.assign({}, provider.data, { host: hostKey, status: mirrorStatus, currentTask: null }) as any,
+        });
+        mirrorEdges.push({
+          id: `mirror-e:${hostKey}:${provider.id}`,
+          source: fleetHostId,
+          target: mirrorId,
+          animated: isWorkingForHost,
+          data: { collaborationCount: 1 },
+          style: { strokeWidth: 0.8, opacity: 0.4 },
+        });
+      });
+    });
+
+    const finalNodes = ([localHostNode, ...adjustedNodes, ...fleetNodes, ...mirrorNodes, ...taskNodes, ...fileNodes] as typeof graphData.nodes).map(n => {
+      if (n.type === 'session' || n.type === 'nco-session') {
+        const label = (n.data.label as string ?? '').toLowerCase();
+        const isWorking = activeSessionIdSet.has(n.id) || isActiveNames.has(label);
+        // sessionStatusMap에서 IS 파싱 상태 반영
+        const isStatus = sessionStatusMap.get(label) ?? sessionStatusMap.get(n.data.label as string);
+        const effectiveStatus = isWorking ? 'working' :
+          isStatus?.status === 'working' ? 'working' :
+          isStatus?.status === 'waiting' ? 'online' :
+          isStatus?.status === 'idle' ? 'online' :
+          n.data.status;
+        // IS 상태 텍스트를 currentTask에 주입 (세션 노드에 작업 내용 표시)
+        const currentTask = isStatus?.lastMessage && isStatus.lastMessage !== '' ?
+          isStatus.lastMessage : (n.data.currentTask as string | null);
+        return { ...n, data: { ...n.data, status: effectiveStatus, currentTask } } as typeof n;
+      }
+      return n;
+    });
+
+    // 선택된 프로바이더의 태스크 노드 — 클릭 시 Obsidian 스타일 연결
+    const selTaskNodes: typeof graphData.nodes = [];
+    const selTaskEdges: typeof graphData.edges = [];
+    const selProjectNodes: typeof graphData.nodes = [];
+    const selProjectEdges: typeof graphData.edges = [];
+    if (selectedNodeId && !selectedNodeId.startsWith('task') && !selectedNodeId.startsWith('session') &&
+        !selectedNodeId.startsWith('host:') && !selectedNodeId.startsWith('fleet:') && !selectedNodeId.startsWith('file:')) {
+      const provTasks = tasks.filter(t => (t.provider ?? t.assigned_to) === selectedNodeId).slice(0, 10);
+      const provNode = finalNodes.find(n => n.id === selectedNodeId);
+      if (provNode && provTasks.length > 0) {
+        provTasks.forEach((t, ti) => {
+          const tId = `sel-task:${t.id}`;
+          const angle = (ti / Math.max(provTasks.length, 1)) * 2 * Math.PI - Math.PI / 2;
+          const radius = 160;
+          selTaskNodes.push({
+            id: tId, type: 'task' as const,
+            position: { x: provNode.position.x + Math.cos(angle) * radius, y: provNode.position.y + Math.sin(angle) * radius },
+            data: {
+              label: (t.prompt ?? '').trim().replace(/\s+/g, ' ').slice(0, 24),
+              fullPrompt: (t.prompt ?? '').trim(),
+              provider: t.provider ?? t.assigned_to ?? '',
+              recentDone: t.status === 'completed',
+              status: t.status,
+              project: t.project ?? '',
+            },
+          });
+          selTaskEdges.push({
+            id: `sel-task-e:${t.id}`,
+            source: selectedNodeId, target: tId,
+            animated: ['running', 'assigned', 'streaming'].includes(t.status),
+            data: { collaborationCount: 1 },
+            style: { strokeWidth: 0.8, opacity: t.status === 'completed' ? 0.4 : 0.8 },
+          });
+        });
+      }
+      // 프로젝트 메시: 이 프로바이더가 작업한 프로젝트 노드 표시 (외부 링)
+      if (provNode) {
+        const provProjects = projects.filter(p => p.agents.includes(selectedNodeId)).slice(0, 8);
+        provProjects.forEach((p, pi) => {
+          const pId = `sel-proj:${p.name}`;
+          const angle = (pi / Math.max(provProjects.length, 1)) * 2 * Math.PI + Math.PI / 6;
+          const radius = 270;
+          selProjectNodes.push({
+            id: pId, type: 'task' as const,
+            position: { x: provNode.position.x + Math.cos(angle) * radius, y: provNode.position.y + Math.sin(angle) * radius },
+            data: {
+              label: `📁 ${p.name.slice(0, 14)}`,
+              provider: selectedNodeId,
+              status: p.fail > 0 ? 'failed' : 'completed',
+              recentDone: true,
+              project: p.name,
+              done: p.done, fail: p.fail, total: p.total,
+            },
+          });
+          selProjectEdges.push({
+            id: `sel-proj-e:${p.name}`,
+            source: selectedNodeId, target: pId,
+            animated: false,
+            data: { collaborationCount: p.total },
+            style: { strokeWidth: Math.min(3, 0.5 + p.total / 20), opacity: 0.45 },
+          });
+        });
+      }
+    }
+
+    return {
+      ...graphData,
+      nodes: [...finalNodes, ...selTaskNodes, ...selProjectNodes],
+      edges: [...cleanedEdges, ...fleetEdges, ...localSessionEdgesFleet, ...mirrorEdges, ...isEdges, ...taskEdges, ...fileEdges, ...selTaskEdges, ...selProjectEdges],
+    };
+  }, [graphData, augmentedFleetData, tasks, projects, liveActivities, isMessages, sessions, selectedNodeId, sessionStatusMap]);
+
+  return (
+    <ToastProvider>
+    <AgentToastWatcher agents={agents} tasks={tasks} />
+    <div className="nco-app">
+      {/* TopBar */}
+      <div className="top-bar">
+        <span className="top-bar-title">NCO MESH</span>
+        {/* 에이전트 (로컬+원격) */}
+        <span className="top-bar-stat" title={`로컬: ${agents.length} / 원격: ${globalFleetStats.total - agents.length}`}>
+          에이전트{' '}
+          <span>{agents.length}</span>
+          {augmentedFleetData.hosts.length > 0 && (
+            <span style={{ color: '#26C6DA88', fontSize: 8, marginLeft: 2 }}>
+              +{globalFleetStats.total - agents.length}
+            </span>
+          )}
+        </span>
+        <span className="top-bar-stat">세션 <span>{sessions.length}</span></span>
+        {isMessages.length > 0 && (
+          <span className="top-bar-stat" title={`inter-session 연결 피어: ${[...new Set(isMessages.map(m => m.from))].join(', ')}`}>
+            IS <span style={{ color: '#26C6DA' }}>{new Set(isMessages.map(m => m.from)).size}</span>
+          </span>
+        )}
+        <span className="top-bar-stat" style={{ color: globalFleetStats.working > 0 ? '#2196F3' : undefined }}>
+          작업중 <span style={{ color: globalFleetStats.working > 0 ? '#2196F3' : '#aaa' }}>{globalFleetStats.working}</span>
+        </span>
+        <span className="top-bar-stat">태스크 <span>{runningCount}</span></span>
+        {stuckTaskCount > 0 && (
+          <span className="top-bar-stat" title={`5분 이상 assigned 상태로 멈춘 태스크: ${stuckTaskCount}개`}
+            style={{ color: '#FF8A65' }}>
+            stuck <span style={{ color: '#FF8A65' }}>{stuckTaskCount}</span>
+          </span>
+        )}
+
+        {/* NCO 업타임 + 세션 태스크 통계 */}
+        {uptimeLabel && (
+          <div style={{
+            display: 'flex', alignItems: 'center', gap: 5, marginLeft: 6,
+            padding: '1px 7px', background: '#08081a', border: '1px solid #12122a', borderRadius: 4,
+          }}>
+            <span style={{ fontSize: 7, color: '#5a6a7a', fontFamily: "'JetBrains Mono', monospace", letterSpacing: 0.5 }}>UP</span>
+            <span style={{ fontSize: 8, color: '#7a8a9a', fontFamily: "'JetBrains Mono', monospace" }}>{uptimeLabel}</span>
+            {ncoHealth && ncoHealth.agentsOnline > 0 && (
+              <>
+                <span style={{ color: '#3a3a5e', fontSize: 7 }}>·</span>
+                <span style={{ fontSize: 7, color: '#4CAF50', fontFamily: "'JetBrains Mono', monospace" }}>
+                  {ncoHealth.agentsOnline}{ncoHealth.providerCount > 0 ? `/${ncoHealth.providerCount}` : ''}↑
+                </span>
+              </>
+            )}
+            {sessionTaskStats.pct !== null && (
+              <>
+                <span style={{ color: '#3a3a5e', fontSize: 7 }}>·</span>
+                <span style={{ fontSize: 7.5, fontFamily: "'JetBrains Mono', monospace", color: sessionTaskStats.pct >= 80 ? '#66BB6A' : sessionTaskStats.pct >= 60 ? '#FFB74D' : '#EF5350' }}>
+                  {sessionTaskStats.pct}%
+                </span>
+                <span style={{ fontSize: 6.5, color: '#5a6a7a', fontFamily: "'JetBrains Mono', monospace" }}>
+                  {sessionTaskStats.done}✓{sessionTaskStats.fail > 0 ? ` ${sessionTaskStats.fail}✗` : ''}
+                </span>
+              </>
+            )}
+          </div>
+        )}
+
+        {/* 전체 Fleet 현황 (로컬+원격 합산) */}
+        {globalFleetStats.hosts > 0 && (
+          <div style={{
+            display: 'flex', alignItems: 'center', gap: 4,
+            marginLeft: 4, padding: '1px 6px',
+            background: '#0a0a1a', border: '1px solid #1a1a2e', borderRadius: 4,
+          }}>
+            <span style={{ fontSize: 7, color: '#5a6a7a', fontFamily: "'JetBrains Mono', monospace" }}>
+              FLEET
+            </span>
+            <span style={{ fontSize: 7.5, color: '#8898aa', fontFamily: "'JetBrains Mono', monospace" }}>
+              {globalFleetStats.hosts}PC
+            </span>
+            <span style={{ fontSize: 7.5, color: '#6a7a8a', fontFamily: "'JetBrains Mono', monospace" }}>
+              {globalFleetStats.total}에이전트
+            </span>
+            {globalFleetStats.working > 0 && (
+              <span style={{
+                fontSize: 7, color: '#29B6F6', background: '#29B6F614',
+                borderRadius: 3, padding: '0 4px', fontFamily: "'JetBrains Mono', monospace",
+              }}>
+                ▶{globalFleetStats.working}
+              </span>
+            )}
+          </div>
+        )}
+
+        {/* Fleet 갱신 버튼 */}
+        <button
+          onClick={fleetRefresh}
+          title="원격 Fleet 상태 갱신 (inter-session broadcast)"
+          style={{
+            background: 'none', border: '1px solid #1a1a3e', borderRadius: 3,
+            color: '#445', fontSize: 9, cursor: 'pointer', padding: '1px 5px',
+            fontFamily: "'JetBrains Mono', monospace", marginLeft: 2,
+            transition: 'color 0.2s, border-color 0.2s',
+          }}
+          onMouseEnter={e => { (e.currentTarget as HTMLButtonElement).style.color = '#7988a8'; (e.currentTarget as HTMLButtonElement).style.borderColor = '#3a3a5e'; }}
+          onMouseLeave={e => { (e.currentTarget as HTMLButtonElement).style.color = '#445'; (e.currentTarget as HTMLButtonElement).style.borderColor = '#1a1a3e'; }}
+        >⟳ fleet</button>
+
+        {/* Fleet 건강도 바 (nova-macstudio-claude-2 제안) */}
+        {healthStats.total > 0 && (
+          <div style={{ display: 'flex', alignItems: 'center', gap: 5, marginLeft: 4 }}>
+            <div style={{
+              width: 60, height: 6, background: '#12121e', borderRadius: 3,
+              overflow: 'hidden', border: '1px solid #2a2a3e',
+            }}>
+              <div style={{
+                width: `${healthStats.pct}%`, height: '100%', borderRadius: 3,
+                background: healthStats.pct >= 90 ? '#66BB6A' : healthStats.pct >= 70 ? '#FFB74D' : '#EF5350',
+                transition: 'width 0.5s',
+              }} />
+            </div>
+            <span style={{
+              fontSize: 8, fontFamily: "'JetBrains Mono', monospace",
+              color: healthStats.pct >= 90 ? '#66BB6A' : healthStats.pct >= 70 ? '#FFB74D' : '#EF5350',
+            }}>
+              {healthStats.pct}%
+              {healthStats.error > 0 && <span style={{ color: '#EF5350', marginLeft: 3 }}>✗{healthStats.error}</span>}
+            </span>
+            {/* 스파크라인 */}
+            {healthHist.length >= 2 && (() => {
+              const W = 48, H = 12, pad = 1;
+              const n = healthHist.length;
+              const xStep = (W - pad * 2) / (n - 1);
+              const pts = healthHist.map((v, i) => {
+                const x = pad + i * xStep;
+                const y = H - pad - ((v / 100) * (H - pad * 2));
+                return `${x.toFixed(1)},${y.toFixed(1)}`;
+              }).join(' ');
+              const lastPct = healthHist[n - 1];
+              const lineColor = lastPct >= 90 ? '#66BB6A' : lastPct >= 70 ? '#FFB74D' : '#EF5350';
+              return (
+                <svg width={W} height={H} style={{ display: 'block', opacity: 0.7 }}>
+                  <title>{`건강도 트렌드 (${n}샘플): ${healthHist.slice(-5).join('→')}%`}</title>
+                  <polyline points={pts} fill="none" stroke={lineColor} strokeWidth="1" strokeLinejoin="round" />
+                  {/* 마지막 점 강조 */}
+                  {(() => {
+                    const lx = pad + (n - 1) * xStep;
+                    const ly = H - pad - ((lastPct / 100) * (H - pad * 2));
+                    return <circle cx={lx.toFixed(1)} cy={ly.toFixed(1)} r="1.5" fill={lineColor} />;
+                  })()}
+                </svg>
+              );
+            })()}
+          </div>
+        )}
+
+        {/* MLX 레이턴시 (kangnote 요청) */}
+        {mlxLatency && (
+          <div style={{ display: 'flex', gap: 6, fontSize: 7.5, fontFamily: "'JetBrains Mono', monospace", color: '#445', marginLeft: 4 }}>
+            <span title="로컬 MLX (localhost:8000)">
+              MLX:{' '}
+              <span style={{ color: mlxLatency.local.online ? '#66BB6A' : '#EF5350' }}>
+                {mlxLatency.local.online ? `${mlxLatency.local.latencyMs}ms` : '오프'}
+              </span>
+            </span>
+            <span title="원격 MLX (Tailscale 100.88.88.69)">
+              rMLX:{' '}
+              <span style={{ color: mlxLatency.remote.online ? '#66BB6A' : '#EF535077' }}>
+                {mlxLatency.remote.online ? `${mlxLatency.remote.latencyMs}ms` : '오프'}
+              </span>
+            </span>
+            {mlxLatency.lastKeepaliveAt && (() => {
+              const ts = mlxLatency.lastKeepaliveAt!;
+              // 백엔드가 "HH:MM:SS"(시각만)를 주는 경우 오늘 로컬 날짜로 해석 (NaN분 전 방지)
+              let t: number;
+              if (/^\d{2}:\d{2}:\d{2}$/.test(ts)) {
+                const [h, mi, s] = ts.split(':').map(Number);
+                const d = new Date(); d.setHours(h, mi, s, 0);
+                if (d.getTime() > Date.now()) d.setDate(d.getDate() - 1); // 자정 넘김 보정
+                t = d.getTime();
+              } else {
+                t = new Date(ts.includes('T') ? ts : ts.replace(' ', 'T') + 'Z').getTime();
+              }
+              const mins = Math.floor((Date.now() - t) / 60000);
+              const relLabel = !Number.isFinite(mins) ? '—' : mins < 1 ? '방금' : `${mins}분 전`;
+              const relColor = mins < 5 ? '#66BB6A88' : mins < 15 ? '#FFB74D88' : '#EF535055';
+              return (
+                <span title={`mlx-keepalive 마지막: ${ts}`} style={{ color: '#334' }}>
+                  keep: <span style={{ color: relColor }}>{relLabel}</span>
+                </span>
+              );
+            })()}
+          </div>
+        )}
+
+        <span className="top-bar-stat" style={{ marginLeft: 'auto', fontFamily: "'JetBrains Mono', monospace", letterSpacing: '0.05em' }}>
+          <span style={{ color: '#556' }}>⏱</span> <span style={{ color: '#8899aa' }}>{nowTime}</span>
+        </span>
+        <span className="top-bar-stat">업데이트 <span>{updatedAt}</span></span>
+
+        <button
+          onClick={() => fitAllRef.current?.()}
+          title="전체 노드 화면에 맞추기"
+          className="refresh-btn"
+          style={{ marginRight: 2 }}
+        >⊡ fit</button>
+        <button onClick={refresh} className="refresh-btn">↺ 새로고침</button>
+
+        {/* 알람 뱃지 + 설정 (nova-macstudio-claude-2 제안 #1) */}
+        <div style={{ position: 'relative' }}>
+          <button
+            onClick={() => setShowAlertSettings(v => !v)}
+            title={alertAgents.length > 0 ? `⚠ 임계값 초과 에이전트 ${alertAgents.length}개` : '알람 임계값 설정'}
+            style={{
+              background: alertAgents.length > 0 ? '#EF535022' : 'none',
+              border: `1px solid ${alertAgents.length > 0 ? '#EF535066' : '#1a1a3e'}`,
+              borderRadius: 3, color: alertAgents.length > 0 ? '#EF5350' : '#445',
+              fontSize: 9, cursor: 'pointer', padding: '1px 6px',
+              fontFamily: "'JetBrains Mono', monospace",
+              transition: 'all 0.2s',
+            }}
+          >
+            {alertAgents.length > 0 ? `⚠ ${alertAgents.length}` : '⚙'}
+          </button>
+
+          {/* 설정 팝오버 */}
+          {showAlertSettings && (
+            <div data-alert-popover style={{
+              position: 'absolute', top: '100%', right: 0, zIndex: 100, marginTop: 4,
+              background: '#0d0d1e', border: '1px solid #2a2a4e', borderRadius: 6,
+              padding: '10px 12px', minWidth: 220,
+              fontFamily: "'JetBrains Mono', monospace", boxShadow: '0 4px 20px #00000088',
+            }}>
+              <div style={{ fontSize: 8, color: '#556', letterSpacing: 1, marginBottom: 8 }}>알람 임계값 설정</div>
+
+              {/* 24h 실패 수 */}
+              <label style={{ display: 'flex', alignItems: 'center', gap: 6, marginBottom: 6 }}>
+                <span style={{ fontSize: 7.5, color: '#667', flex: 1 }}>24h 실패 &gt;=</span>
+                <input
+                  type="number" min={0} max={100}
+                  value={alertThresholds.failedLast24h}
+                  onChange={e => updateThreshold('failedLast24h', Number(e.target.value))}
+                  style={{
+                    width: 40, background: '#12122a', border: '1px solid #2a2a4e',
+                    color: '#8899bb', borderRadius: 3, padding: '1px 4px',
+                    fontSize: 8, fontFamily: "'JetBrains Mono', monospace", textAlign: 'right',
+                  }}
+                />
+                <span style={{ fontSize: 7, color: '#445' }}>건</span>
+              </label>
+
+              {/* 성공률 최소 */}
+              <label style={{ display: 'flex', alignItems: 'center', gap: 6, marginBottom: 8 }}>
+                <span style={{ fontSize: 7.5, color: '#667', flex: 1 }}>성공률 &lt;</span>
+                <input
+                  type="number" min={0} max={100}
+                  value={alertThresholds.successRateMin}
+                  onChange={e => updateThreshold('successRateMin', Number(e.target.value))}
+                  style={{
+                    width: 40, background: '#12122a', border: '1px solid #2a2a4e',
+                    color: '#8899bb', borderRadius: 3, padding: '1px 4px',
+                    fontSize: 8, fontFamily: "'JetBrains Mono', monospace", textAlign: 'right',
+                  }}
+                />
+                <span style={{ fontSize: 7, color: '#445' }}>% (0=비활성)</span>
+              </label>
+
+              {/* 현재 알람 목록 */}
+              {alertAgents.length > 0 && (
+                <div style={{ borderTop: '1px solid #1a1a3e', paddingTop: 6 }}>
+                  <div style={{ fontSize: 7, color: '#EF5350', marginBottom: 4 }}>⚠ 임계값 초과</div>
+                  {alertAgents.map(a => (
+                    <div key={a.id} style={{ fontSize: 7, color: '#EF535099', marginBottom: 2 }}>
+                      {a.name ?? a.id}
+                      <span style={{ color: '#445', marginLeft: 4 }}>
+                        fail={a.failedLast24h ?? 0} rate={a.successRate ?? 100}%
+                      </span>
+                    </div>
+                  ))}
+                </div>
+              )}
+              {alertAgents.length === 0 && (
+                <div style={{ fontSize: 7, color: '#334' }}>✓ 모든 에이전트 정상</div>
+              )}
+            </div>
+          )}
+        </div>
+
+        <div className={`ws-dot ${connected ? 'on' : ''}`} title={connected ? 'WebSocket 연결' : '폴링 모드'} />
+      </div>
+
+      {/* Main — 레이아웃은 항상 100%, 스케일은 CSS 변수로 내부 요소에만 적용 */}
+      <div className="main-layout">
+        <div className="graph-wrap" style={{ position: 'relative' }}>
+          {/* 하단 라이브 액티비티 티커 */}
+          <div style={{
+            position: 'absolute',
+            bottom: 14,
+            left: workingNow.length > 0 ? 270 : 14,
+            right: 14,
+            zIndex: 10,
+            pointerEvents: 'none',
+          }}>
+            <ActivityTicker fleetData={augmentedFleetData} />
+          </div>
+
+          {/* Working Now 오버레이 — 좌하단 */}
+          {workingNow.length > 0 && (
+            <div style={{
+              position: 'absolute', bottom: 14, left: 14, zIndex: 10,
+              background: '#07071499', backdropFilter: 'blur(6px)',
+              border: '1px solid #1a2a3a', borderRadius: 6,
+              padding: '5px 8px', minWidth: 160, maxWidth: 240,
+              fontFamily: "'JetBrains Mono', monospace",
+              pointerEvents: 'none',
+            }}>
+              <div style={{ fontSize: 6.5, color: '#29B6F699', letterSpacing: 1.2, marginBottom: 4 }}>
+                ▶ WORKING NOW ({workingNow.length})
+              </div>
+              {workingNow.map(w => (
+                <div key={w.id} style={{ display: 'flex', flexDirection: 'column', marginBottom: 3 }}>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: 4 }}>
+                    <span style={{
+                      width: 5, height: 5, borderRadius: '50%',
+                      background: '#29B6F6', display: 'inline-block', flexShrink: 0,
+                      boxShadow: '0 0 4px #29B6F688',
+                      animation: 'pulse-dot 1.4s ease-in-out infinite',
+                    }} />
+                    <span style={{ fontSize: 8, color: '#8899bb', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                      {w.name}
+                      {w.host && <span style={{ color: '#26C6DA66', fontSize: 7, marginLeft: 3 }}>[{w.host.split('.')[0]}]</span>}
+                    </span>
+                  </div>
+                  {w.task && (
+                    <div style={{
+                      fontSize: 6.5, color: '#4a5a6a', marginLeft: 9,
+                      overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap',
+                      maxWidth: 200,
+                    }}>
+                      {w.task.length > 48 ? w.task.slice(0, 48) + '…' : w.task}
+                    </div>
+                  )}
+                </div>
+              ))}
+            </div>
+          )}
+          {mergedGraphData.nodes.length > 0 ? (
+            <PhysicsGraph
+              nodes={mergedGraphData.nodes}
+              edges={mergedGraphData.edges}
+              agents={agents}
+              tasks={tasks}
+              selectedId={selectedNodeId}
+              compareId={compareNodeId}
+              onSelect={onSelect}
+              onCompare={onCompare}
+              searchQuery={searchQuery}
+              fitAllRef={fitAllRef}
+              liveActivities={liveActivities}
+              isMessages={isMessages}
+              sessionStatusMap={sessionStatusMap}
+            />
+          ) : (
+            <div className="loading-overlay">
+              <div className="loading-text">NCO 연결 중...</div>
+            </div>
+          )}
+        </div>
+
+        {/* 패널 리사이즈 핸들 */}
+        <div
+          className="panel-resize-handle"
+          onMouseDown={onPanelDragStart}
+          title="드래그하여 패널 너비 조절"
+        />
+
+        <div style={{ width: panelWidth, flexShrink: 0, height: '100%', overflow: 'hidden', display: 'flex' }}>
+          <RightPanel
+            agents={agents}
+            tasks={tasks}
+            sessions={sessions}
+            heatmap={heatmap}
+            isMessages={isMessages}
+            fleetData={augmentedFleetData}
+            selectedNodeId={selectedNodeId}
+            compareNodeId={compareNodeId}
+            projects={projects}
+            liveActivities={liveActivities}
+            memoryOverview={memoryOverview}
+            contextNotes={contextNotes}
+          />
+        </div>
+      </div>
+
+      {/* ── Cmd+K 글로벌 태스크 검색 오버레이 ── */}
+      {showSearch && (
+        <div
+          onClick={() => setShowSearch(false)}
+          style={{
+            position: 'fixed', inset: 0, background: '#000000aa', zIndex: 1000,
+            display: 'flex', alignItems: 'flex-start', justifyContent: 'center', paddingTop: 80,
+          }}
+        >
+          <div
+            onClick={e => e.stopPropagation()}
+            style={{
+              width: 540, maxHeight: '60vh', background: '#0d0d1e',
+              border: '1px solid #2a2a4e', borderRadius: 10,
+              boxShadow: '0 24px 80px #000000cc', overflow: 'hidden',
+              display: 'flex', flexDirection: 'column',
+            }}
+          >
+            {/* 검색 입력 */}
+            <div style={{ display: 'flex', alignItems: 'center', gap: 8, padding: '10px 14px', borderBottom: '1px solid #1a1a2e' }}>
+              <span style={{ color: '#334', fontSize: 14 }}>🔍</span>
+              <input
+                ref={searchInputRef}
+                value={searchQuery}
+                onChange={e => setSearchQuery(e.target.value)}
+                placeholder="태스크 검색... (프롬프트, 에이전트, 상태)"
+                style={{
+                  flex: 1, background: 'transparent', border: 'none', outline: 'none',
+                  color: '#8898aa', fontSize: 12, fontFamily: "'JetBrains Mono', monospace",
+                }}
+              />
+              <span style={{ color: '#5a6a7a', fontSize: 9, fontFamily: "'JetBrains Mono', monospace", flexShrink: 0 }}>ESC</span>
+            </div>
+            {/* 결과 목록 */}
+            <div style={{ overflowY: 'auto', flex: 1 }}>
+              {/* 에이전트 매칭 섹션 */}
+              {searchAgents.length > 0 && (
+                <div>
+                  <div style={{ padding: '4px 14px 2px', color: '#5a6a7a', fontSize: 7.5, letterSpacing: 1, fontFamily: "'JetBrains Mono', monospace", background: '#08081a', borderBottom: '1px solid #0c0c18' }}>
+                    AGENTS
+                  </div>
+                  {searchAgents.map(agent => {
+                    const sc = STATUS_COLOR[agent.status] ?? '#556';
+                    return (
+                      <div
+                        key={agent.id}
+                        onClick={() => { onSelect(agent.id); setShowSearch(false); setSearchQuery(''); }}
+                        style={{ padding: '7px 14px', borderBottom: '1px solid #0c0c18', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: 8 }}
+                        onMouseEnter={e => (e.currentTarget.style.background = '#12122a')}
+                        onMouseLeave={e => (e.currentTarget.style.background = 'transparent')}
+                      >
+                        <span style={{ width: 6, height: 6, borderRadius: '50%', background: sc, flexShrink: 0, boxShadow: agent.status === 'working' ? `0 0 6px ${sc}` : undefined }} />
+                        <span style={{ color: '#8898aa', fontSize: 10, fontWeight: 600 }}>{agent.id}</span>
+                        {agent.role && <span style={{ color: '#6a7a8a', fontSize: 8 }}>{agent.role}</span>}
+                        <span style={{ flex: 1 }} />
+                        <span style={{ color: sc + 'aa', fontSize: 8 }}>{agent.status}</span>
+                        {agent.successRate != null && (
+                          <span style={{ color: '#7a8a9a', fontSize: 7.5, fontFamily: "'JetBrains Mono', monospace" }}>
+                            {agent.successRate}%
+                          </span>
+                        )}
+                        <span style={{ color: '#5a6a7a', fontSize: 8 }}>→ 선택</span>
+                      </div>
+                    );
+                  })}
+                </div>
+              )}
+              {searchResults.length === 0 && searchAgents.length === 0 && (
+                <div style={{ color: '#5a6a7a', fontSize: 10, textAlign: 'center', padding: 24 }}>결과 없음</div>
+              )}
+              {searchResults.length > 0 && searchAgents.length > 0 && (
+                <div style={{ padding: '4px 14px 2px', color: '#5a6a7a', fontSize: 7.5, letterSpacing: 1, fontFamily: "'JetBrains Mono', monospace", background: '#08081a', borderBottom: '1px solid #0c0c18' }}>
+                  TASKS
+                </div>
+              )}
+              {searchResults.map(task => {
+                const TCOLOR: Record<string, string> = { completed: '#66BB6A', failed: '#EF5350', running: '#29B6F6', pending: '#FFB74D' };
+                const TICON: Record<string, string> = { completed: '✓', failed: '✗', running: '▶', pending: '⏳' };
+                const tc = TCOLOR[task.status] ?? '#444';
+                const diff = task.created_at ? Math.floor((Date.now() - parseNcoTs(task.created_at)) / 60000) : null;
+                const ago = diff != null ? (diff < 60 ? `${diff}m` : `${Math.floor(diff/60)}h`) : '';
+                return (
+                  <div key={task.id}
+                    onClick={() => setShowSearch(false)}
+                    style={{
+                      padding: '8px 14px', borderBottom: '1px solid #0c0c18', cursor: 'pointer',
+                      transition: 'background 0.1s',
+                    }}
+                    onMouseEnter={e => (e.currentTarget.style.background = '#12122a')}
+                    onMouseLeave={e => (e.currentTarget.style.background = 'transparent')}
+                  >
+                    <div style={{ display: 'flex', alignItems: 'center', gap: 6, marginBottom: 2 }}>
+                      <span style={{ color: tc, fontSize: 10, flexShrink: 0 }}>{TICON[task.status] ?? '○'}</span>
+                      <span style={{ color: tc + 'cc', fontSize: 9, fontWeight: 600, flexShrink: 0 }}>
+                        {task.assigned_to || task.provider}
+                      </span>
+                      <span style={{ color: tc + '77', fontSize: 8, background: tc + '18', borderRadius: 3, padding: '0 4px', flexShrink: 0 }}>
+                        {task.status}
+                      </span>
+                      {task.duration_ms && task.duration_ms > 0 && (
+                        <span style={{ color: '#5a6a7a', fontSize: 8, flexShrink: 0 }}>
+                          {task.duration_ms < 1000 ? `${task.duration_ms}ms` : `${(task.duration_ms/1000).toFixed(1)}s`}
+                        </span>
+                      )}
+                      <span style={{ flex: 1 }} />
+                      {ago && <span style={{ color: '#5a6a7a', fontSize: 8, flexShrink: 0 }}>{ago} 전</span>}
+                    </div>
+                    <div style={{ color: '#5a6a8e', fontSize: 9, overflow: 'hidden', whiteSpace: 'nowrap', textOverflow: 'ellipsis', paddingLeft: 16 }}>
+                      {task.prompt?.slice(0, 80) ?? '(프롬프트 없음)'}
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+            <div style={{ padding: '6px 14px', borderTop: '1px solid #0c0c18', color: '#5a6a7a', fontSize: 8, fontFamily: "'JetBrains Mono', monospace" }}>
+              {searchResults.length}개 결과 · Cmd+K로 토글
+            </div>
+          </div>
+        </div>
+      )}
+    </div>
+    </ToastProvider>
+  );
+}
