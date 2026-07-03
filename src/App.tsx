@@ -401,6 +401,15 @@ export default function App() {
       // fleet:cli:claude-code는 로컬 claude-code 프로바이더와 중복 → 필터링
       .filter(n => n.type !== 'nco-session')
       .filter(n => !(n.type === 'provider' && n.id === 'fleet:cli:claude-code'))
+      // bare 'claude-N' 세션(mesh 내부 이름, device prefix 없음)이
+      // '<LOCAL_HOSTNAME>-claude-N' 세션과 공존하면 같은 세션의 중복 등록 → 제거
+      .filter(n => {
+        if (n.type !== 'session') return true;
+        const label = (n.data.label as string ?? '');
+        if (!/^claude-\d+$/.test(label)) return true;
+        return !graphData.nodes.some(o =>
+          o.type === 'session' && o.data.label === `${LOCAL_HOSTNAME}-${label}`);
+      })
       .map(n => {
       if (n.type === 'provider') {
         const existing = n.data.host as string | null;
@@ -417,6 +426,11 @@ export default function App() {
       if (n.type === 'session' && n.data.host === 'nco') {
         return { ...n, data: { ...n.data, host: localHostname } } as typeof n;
       }
+      // 중복이 아닌 bare 'claude-N' 세션: host가 이름 그대로라 단독 hull을 만드므로
+      // 이 NCO의 로컬 mesh 세션으로 귀속
+      if (n.type === 'session' && /^claude-\d+$/.test((n.data.host as string) ?? '')) {
+        return { ...n, data: { ...n.data, host: localHostname } } as typeof n;
+      }
       return n;
     });
 
@@ -425,7 +439,9 @@ export default function App() {
     baseNodes.forEach(n => {
       if (n.type !== 'session' && n.type !== 'nco-session') return;
       const h = (n.data.host as string | null)?.toLowerCase();
-      if (h && h !== 'nco' && h !== 'cli' && h !== localHostname.toLowerCase()) {
+      // bare 'claude-N'은 mesh 내부 이름(NCO_NAME, device prefix 없음)이 host로 흘러든 것 —
+      // 실제 원격 머신이 아니므로 원격 호스트 파생 금지 (mirror 11개짜리 유령 hull 방지)
+      if (h && h !== 'nco' && h !== 'cli' && h !== localHostname.toLowerCase() && !/^claude-\d+$/.test(h)) {
         sessionDerivedHosts.add(h);
       }
     });
