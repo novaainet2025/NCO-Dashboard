@@ -3,6 +3,7 @@ import { STATUS_COLOR } from '../../types';
 import type { AgentEntry, TaskEntry, SessionEntry } from '../../types';
 import type { HeatmapEntry, InterSessionMessage, FleetData, ProjectEntry, ActivityRecord, MemoryOverview, ContextNotes } from '../../hooks/useNCOGraph';
 import { parseNcoTs, useAgentTimeline } from '../../hooks/useNCOGraph';
+import { CollabPanel, type CollabRealtimeEvent } from './CollabPanel';
 import { SparklineChart } from './SparklineChart';
 
 interface AgentMemStats { total: number; semantic_count: number; avg_importance: number; indexLoaded: boolean; latest?: string; total_accesses: number }
@@ -76,6 +77,7 @@ interface RightPanelProps {
   liveActivities?: Record<string, ActivityRecord[]>;
   memoryOverview?: MemoryOverview | null;
   contextNotes?: ContextNotes | null;
+  collabEvents?: CollabRealtimeEvent[];
 }
 
 // 태스크 CSV/JSON 내보내기 (nova-macstudio-claude-2 제안 #2)
@@ -115,7 +117,7 @@ function relativeTime(ts: string | undefined): string {
   return `${Math.floor(hr / 24)}일 전`;
 }
 
-export function RightPanel({ agents, tasks, sessions, heatmap, isMessages, fleetData, selectedNodeId, compareNodeId, projects = [], liveActivities = {}, memoryOverview = null, contextNotes = null }: RightPanelProps) {
+export function RightPanel({ agents, tasks, sessions, heatmap, isMessages, fleetData, selectedNodeId, compareNodeId, projects = [], liveActivities = {}, memoryOverview = null, contextNotes = null, collabEvents = [] }: RightPanelProps) {
   const selectedAgent = selectedNodeId ? agents.find(a => a.id === selectedNodeId) : null;
   const compareAgent = compareNodeId ? agents.find(a => a.id === compareNodeId) : null;
 
@@ -382,6 +384,8 @@ export function RightPanel({ agents, tasks, sessions, heatmap, isMessages, fleet
         overflowY: 'auto', overflowX: 'hidden',
       }}>
 
+      <CollabPanel events={collabEvents} />
+
       {/* ── 로컬 호스트 노드 선택 패널 (host:*) ── */}
       {selectedLocalHost && !selectedAgent && (
         <div style={{
@@ -641,11 +645,11 @@ export function RightPanel({ agents, tasks, sessions, heatmap, isMessages, fleet
               <div style={{ marginTop: 8 }}>
                 <div style={{ color: '#FFB74D88', fontSize: 7.5, letterSpacing: 1, marginBottom: 4 }}>📁 관련 프로젝트</div>
                 <div style={{ display: 'flex', flexDirection: 'column', gap: 3 }}>
-                  {agentProjects.slice(0, 5).map(p => {
+                  {agentProjects.slice(0, 5).map((p, pi) => {
                     const total = p.total || 1;
                     const donePct = Math.round((p.done / total) * 100);
                     return (
-                      <div key={p.name} style={{
+                      <div key={`${p.name}-${pi}`} style={{
                         display: 'flex', alignItems: 'center', gap: 5,
                         background: '#100d00', borderRadius: 3, padding: '3px 6px',
                         border: '1px solid #FFB74D22',
@@ -1721,7 +1725,7 @@ export function RightPanel({ agents, tasks, sessions, heatmap, isMessages, fleet
             </div>
           )}
           <div style={{ overflowY: 'auto', maxHeight: 200 }}>
-            {projects.map(p => {
+            {projects.map((p, pi) => {
               const total = p.total || 1;
               const donePct    = Math.round((p.done / total) * 100);
               const runPct     = Math.round((p.running / total) * 100);
@@ -1731,7 +1735,7 @@ export function RightPanel({ agents, tasks, sessions, heatmap, isMessages, fleet
                 acts.some(a => a.project === p.name)
               );
               return (
-                <div key={p.name} style={{
+                <div key={`${p.name}-${pi}`} style={{
                   padding: '5px 6px', marginBottom: 4, borderRadius: 4,
                   background: hasActivity ? '#051830' : '#080814',
                   border: `1px solid ${hasActivity ? '#29B6F633' : '#12122a'}`,

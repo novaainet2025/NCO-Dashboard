@@ -4,6 +4,7 @@ import './App.css';
 import { useNCOGraph, parseNcoTs } from './hooks/useNCOGraph';
 import type { FleetHost, FleetAgent } from './hooks/useNCOGraph';
 import { PhysicsGraph } from './components/canvas/PhysicsGraph';
+import type { CollabRealtimeEvent } from './components/panels/CollabPanel';
 import { RightPanel } from './components/panels/RightPanel';
 import { ToastProvider, useToast } from './components/Toast';
 import { ActivityTicker } from './components/panels/ActivityTicker';
@@ -22,6 +23,7 @@ const STANDARD_PROVIDER_IDS = [
   'openrouter', 'ollama', 'gemini', 'hermes', 'nvidia', 'higgsfield',
   'agy', 'openclaw',
 ];
+const COLLAB_WS = 'ws://127.0.0.1:6201';
 
 // 이 대시보드가 붙은 NCO 서버의 머신명 — 로컬 프로바이더 12종이 이미 이 머신을 대표하므로
 // IS 메시지/fleet push에서 같은 이름의 "원격 호스트"가 파생되면 이중 계상(12+13=25 버그)이 된다.
@@ -74,6 +76,7 @@ export default function App() {
   const fitAllRef = useRef<(() => void) | null>(null);
   const [showAlertSettings, setShowAlertSettings] = useState(false);
   const [panelWidth, setPanelWidth] = useState(() => Math.max(220, Math.min(700, parseInt(localStorage.getItem('nco-panel-width') ?? '300', 10))));
+  const [collabEvents, setCollabEvents] = useState<CollabRealtimeEvent[]>([]);
   const [alertThresholds, setAlertThresholds] = useState<AlertThresholds>(() => {
     try { return { ...DEFAULT_THRESHOLDS, ...JSON.parse(localStorage.getItem(ALERT_LS_KEY) ?? '{}') }; }
     catch { return DEFAULT_THRESHOLDS; }
@@ -92,6 +95,64 @@ export default function App() {
       setNowTime(new Date().toLocaleTimeString('ko-KR'));
     }, 1000);
     return () => clearInterval(timer);
+  }, []);
+
+  useEffect(() => {
+    let closed = false;
+    let ws: WebSocket | null = null;
+    let reconnectTimer: ReturnType<typeof setTimeout> | null = null;
+
+    const connect = () => {
+      try {
+        ws = new WebSocket(COLLAB_WS);
+        ws.onmessage = (event) => {
+          try {
+            const msg = JSON.parse(event.data);
+            if (typeof msg?.type !== 'string') return;
+            if (!msg.type.startsWith('discussion:') && !msg.type.startsWith('collab:')) return;
+            const nextEvent: CollabRealtimeEvent = {
+              type: msg.type,
+              id: typeof msg.id === 'string' ? msg.id : undefined,
+              sessionId: typeof msg.sessionId === 'string' ? msg.sessionId : undefined,
+              topic: typeof msg.topic === 'string' ? msg.topic : undefined,
+              title: typeof msg.title === 'string' ? msg.title : undefined,
+              round: typeof msg.round === 'number' ? msg.round : undefined,
+              totalRounds: typeof msg.totalRounds === 'number' ? msg.totalRounds : undefined,
+              agentId: typeof msg.agentId === 'string' ? msg.agentId : undefined,
+              participants: Array.isArray(msg.participants) ? msg.participants.filter((value: unknown): value is string => typeof value === 'string') : undefined,
+              participantCount: typeof msg.participantCount === 'number' ? msg.participantCount : undefined,
+              consensusRate: typeof msg.consensusRate === 'number' ? msg.consensusRate : undefined,
+              status: typeof msg.status === 'string' ? msg.status : undefined,
+              contributionId: typeof msg.contributionId === 'string' ? msg.contributionId : undefined,
+              vote: typeof msg.vote === 'number' ? msg.vote : undefined,
+              score: typeof msg.score === 'number' ? msg.score : undefined,
+              contentPreview: typeof msg.contentPreview === 'string' ? msg.contentPreview : undefined,
+              collaborationType: typeof msg.collaborationType === 'string' ? msg.collaborationType : undefined,
+              resultPreview: typeof msg.resultPreview === 'string' ? msg.resultPreview : undefined,
+              timestamp: typeof msg.timestamp === 'string' ? msg.timestamp : new Date().toISOString(),
+              report: typeof msg.report === 'object' && msg.report !== null ? msg.report : undefined,
+            };
+            setCollabEvents(prev => [nextEvent, ...prev].slice(0, 60));
+          } catch {}
+        };
+        ws.onclose = () => {
+          if (closed) return;
+          reconnectTimer = setTimeout(connect, 10000);
+        };
+        ws.onerror = () => ws?.close();
+      } catch {
+        if (closed) return;
+        reconnectTimer = setTimeout(connect, 10000);
+      }
+    };
+
+    connect();
+
+    return () => {
+      closed = true;
+      if (reconnectTimer) clearTimeout(reconnectTimer);
+      ws?.close();
+    };
   }, []);
 
   // Cmd+K / Ctrl+K → 검색 오버레이
@@ -1528,6 +1589,7 @@ export default function App() {
             liveActivities={liveActivities}
             memoryOverview={memoryOverview}
             contextNotes={contextNotes}
+            collabEvents={collabEvents}
           />
         </div>
       </div>
