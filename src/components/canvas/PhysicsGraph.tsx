@@ -125,6 +125,7 @@ interface SimNode extends d3.SimulationNodeDatum {
   label: string;
   role: string;
   status: string;
+  limited?: boolean;   // gate.available===false (statusline과 동일한 리밋 단일신호)
   score: number;
   enabled: boolean;
   taskCount: number;
@@ -168,6 +169,7 @@ const CB_COLOR: Record<string, string> = {
 interface PhysicsGraphProps {
   nodes: GraphNode[];
   edges: GraphEdge[];
+  localHost?: string;
   agents: AgentEntry[];
   tasks: TaskEntry[];
   selectedId: string | null;
@@ -182,7 +184,8 @@ interface PhysicsGraphProps {
 }
 
 // ── 컴포넌트 ──────────────────────────────────────────────────────
-export function PhysicsGraph({ nodes, edges, agents, tasks, selectedId, compareId, onSelect, onCompare, searchQuery = '', fitAllRef, liveActivities = {}, isMessages = [], sessionStatusMap = new Map() }: PhysicsGraphProps) {
+export function PhysicsGraph(props: PhysicsGraphProps) {
+  const { nodes, edges, agents, tasks, selectedId, compareId, onSelect, onCompare, searchQuery = '', fitAllRef, liveActivities = {}, isMessages = [], sessionStatusMap = new Map() } = props;
   const svgRef = useRef<SVGSVGElement>(null);
   const simRef = useRef<d3.Simulation<SimNode, SimLink> | null>(null);
   const gRef = useRef<d3.Selection<SVGGElement, unknown, null, undefined> | null>(null);
@@ -463,7 +466,7 @@ export function PhysicsGraph({ nodes, edges, agents, tasks, selectedId, compareI
       const isTask = n.type === 'task';
       const isFile = n.type === 'file';
       // 로컬/원격 호스트 판정 + 중앙/링 배치
-      const localHost = nodes.find(m => m.type === 'nco-session')?.data?.host as string ?? 'nco';
+      const localHost = props.localHost ?? nodes.find(m => m.type === 'nco-session')?.data?.host as string ?? 'nco';
       const isLocalHost = (h: string) => h === localHost || h === 'nova-macstudio' || h === 'nco' || !h;
       const remoteHosts = [...new Set(
         nodes.filter(m => m.data?.host && !isLocalHost(m.data.host as string))
@@ -522,6 +525,7 @@ export function PhysicsGraph({ nodes, edges, agents, tasks, selectedId, compareI
         label: n.data.label as string ?? n.id,
         role: (n.data.role as string) ?? (isSession ? 'Session' : isTask ? 'Task' : isFile ? 'File' : 'Agent'),
         status: agent?.status ?? (n.data.status as string ?? 'online'),
+        limited: ((agent as any)?.gate?.available === false) || (n.data.limited as boolean ?? false),
         score: (n.data.score as number) ?? 0,
         enabled: n.data.enabled !== false,
         taskCount: (n.data.taskCount as number) ?? 0,
@@ -1274,6 +1278,15 @@ export function PhysicsGraph({ nodes, edges, agents, tasks, selectedId, compareI
         .attr('fill', '#0a0a18')
         .attr('stroke', c)
         .attr('stroke-width', d.status === 'working' ? 2.5 : 1.2);
+
+      // 리밋 마커: gate.available===false인데 error(빨강)로 안 잡히는 프로바이더(idle-but-gated)에
+      // 앰버 점선 링 — statusline ⛔와 동일 집합. error 노드는 이미 빨강이라 중복 표시 안 함.
+      if (d.limited && d.status !== 'error') {
+        el.append('circle').attr('class', 'limited-ring')
+          .attr('r', nodeR + 2).attr('fill', 'none')
+          .attr('stroke', '#FFA726').attr('stroke-width', 1.2)
+          .attr('stroke-dasharray', '2,2').attr('stroke-opacity', 0.85);
+      }
 
       // 로고 이미지 (축소 버전)
       const baseId = d.id.startsWith('fleet:') ? d.id.split(':').pop()!

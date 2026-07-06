@@ -364,6 +364,8 @@ export default function App() {
     setHealthHist([...healthHistRef.current]);
   }, [healthStats.pct, healthStats.total]);
 
+  const localHost = graphData.nodes.find(n => n.type === 'nco-session')?.data?.host as string ?? 'nco';
+
   // 원격 Fleet 노드 합성 — fleetData.hosts → 그래프 노드+엣지
   const mergedGraphData = useMemo(() => {
     if (!graphData.nodes.length) return graphData;
@@ -968,6 +970,12 @@ export default function App() {
         .filter(([, acts]) => acts.some(a => !a.done))
         .map(([sid]) => sid)
     );
+    // 세션 노드 id는 'session:<name>' prefix를 갖지만 liveActivities 키는 bare name(<device>-claude-N).
+    // 또한 도구 완료(done) 직후 LLM 생성 중에도 '작업중'을 유지하도록, GET이 이미 TTL(진행 30s/완료 12s)로
+    // 필터링한 "최근 활동 세션명" 집합을 label과 매칭한다. (prefix 불일치 + 생성갭 깜빡임 동시 해결)
+    const activeSessionNames = new Set(
+      Object.keys(liveActivities).map(s => s.toLowerCase())
+    );
     // IS 메시지 발신 시각 기반: 최근 2분 내 메시지를 보낸 원격 세션 = 활동 중 (working)
     // done:/answer: = 작업 완료/진행 증거, status:idle만 제외
     const IS_IDLE_PREFIX = /^(status:\s*(idle|fleet-sync|fleet-status|host=|ping)|ok:|ack:)/i;
@@ -1044,7 +1052,7 @@ export default function App() {
     const finalNodes = ([localHostNode, ...adjustedNodes, ...fleetNodes, ...mirrorNodes, ...taskNodes, ...fileNodes] as typeof graphData.nodes).map(n => {
       if (n.type === 'session' || n.type === 'nco-session') {
         const label = (n.data.label as string ?? '').toLowerCase();
-        const isWorking = activeSessionIdSet.has(n.id) || isActiveNames.has(label);
+        const isWorking = activeSessionIdSet.has(n.id) || activeSessionNames.has(label) || isActiveNames.has(label);
         // sessionStatusMap에서 IS 파싱 상태 반영
         const isStatus = sessionStatusMap.get(label) ?? sessionStatusMap.get(n.data.label as string);
         const effectiveStatus = isWorking ? 'working' :
@@ -1479,6 +1487,7 @@ export default function App() {
             <PhysicsGraph
               nodes={mergedGraphData.nodes}
               edges={mergedGraphData.edges}
+              localHost={localHost}
               agents={agents}
               tasks={tasks}
               selectedId={selectedNodeId}
