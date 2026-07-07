@@ -8,6 +8,9 @@ import type { CollabRealtimeEvent } from './components/panels/CollabPanel';
 import { RightPanel } from './components/panels/RightPanel';
 import { ToastProvider, useToast } from './components/Toast';
 import { ActivityTicker } from './components/panels/ActivityTicker';
+import { MacMemoryPanel } from './components/panels/MacMemoryPanel';
+import { TeamEditorModal } from './components/modals/TeamEditorModal';
+import { OrganizationModal } from './components/modals/OrganizationModal';
 import { STATUS_COLOR } from './types';
 
 // 알람 임계값 기본값 + localStorage 키
@@ -66,8 +69,10 @@ function AgentToastWatcher({ agents, tasks }: { agents: import('./types').AgentE
 }
 
 export default function App() {
-  const { graphData, agents, tasks, sessions, mlxLatency, heatmap, isMessages, fleetData, ncoHealth, connected, liveActivities, projects, memoryOverview, contextNotes, sessionStatusMap, refresh, fleetRefresh } = useNCOGraph();
+  const { graphData, agents, tasks, sessions, mlxLatency, heatmap, isMessages, fleetData, ncoHealth, connected, liveActivities, projects, memoryOverview, contextNotes, sessionStatusMap, teams, organizations, refresh, fleetRefresh } = useNCOGraph();
   const [selectedNodeId, setSelectedNodeId] = useState<string | null>(null);
+  const [showTeamModal, setShowTeamModal] = useState(false);
+  const [showOrgModal, setShowOrgModal] = useState(false);
   const [compareNodeId, setCompareNodeId] = useState<string | null>(null);
   const [nowTime, setNowTime] = useState(() => new Date().toLocaleTimeString('ko-KR'));
   const [showSearch, setShowSearch] = useState(false);
@@ -1399,6 +1404,18 @@ export default function App() {
         <span className="top-bar-stat">업데이트 <span>{updatedAt}</span></span>
 
         <button
+          onClick={() => setShowTeamModal(true)}
+          title="팀 생성 — 멤버를 묶어 대시보드에 팀 노드로 표시"
+          className="refresh-btn"
+          style={{ marginRight: 2, color: '#a78bfa', borderColor: '#8b5cf655' }}
+        >+ 팀</button>
+        <button
+          onClick={() => setShowOrgModal(true)}
+          title="회사(AX그룹) 생성 — 팀들을 묶는 상위 그룹"
+          className="refresh-btn"
+          style={{ marginRight: 2, color: '#a78bfa', borderColor: '#8b5cf655' }}
+        >+ 회사</button>
+        <button
           onClick={() => fitAllRef.current?.()}
           title="전체 노드 화면에 맞추기"
           className="refresh-btn"
@@ -1492,6 +1509,10 @@ export default function App() {
       {/* Main — 레이아웃은 항상 100%, 스케일은 CSS 변수로 내부 요소에만 적용 */}
       <div className="main-layout">
         <div className="graph-wrap" style={{ position: 'relative' }}>
+          {/* 우상단 — 이 Mac 통합 메모리 사용량 */}
+          <div style={{ position: 'absolute', top: 14, right: 14, zIndex: 11, pointerEvents: 'none' }}>
+            <MacMemoryPanel />
+          </div>
           {/* 하단 라이브 액티비티 티커 */}
           <div style={{
             position: 'absolute',
@@ -1590,9 +1611,25 @@ export default function App() {
             memoryOverview={memoryOverview}
             contextNotes={contextNotes}
             collabEvents={collabEvents}
+            teams={teams}
+            organizations={organizations}
           />
         </div>
       </div>
+
+      {/* ── 팀 / 회사(AX그룹) 생성 모달 ── */}
+      {showTeamModal && (
+        <TeamModalWithToast
+          agents={agents}
+          sessions={sessions.filter(s => !s.isNco)}
+          organizations={organizations}
+          onClose={() => setShowTeamModal(false)}
+          refresh={refresh}
+        />
+      )}
+      {showOrgModal && (
+        <OrgModalWithToast onClose={() => setShowOrgModal(false)} refresh={refresh} />
+      )}
 
       {/* ── Cmd+K 글로벌 태스크 검색 오버레이 ── */}
       {showSearch && (
@@ -1716,5 +1753,41 @@ export default function App() {
       )}
     </div>
     </ToastProvider>
+  );
+}
+
+// ── 팀/회사 생성 모달 래퍼 — 생성 성공 시 toast + 그래프 즉시 갱신 ──
+function TeamModalWithToast({ agents, sessions, organizations, onClose, refresh }: {
+  agents: import('./types').AgentEntry[];
+  sessions: import('./types').SessionEntry[];
+  organizations: import('./types').OrganizationEntry[];
+  onClose: () => void;
+  refresh: () => void;
+}) {
+  const { toast } = useToast();
+  return (
+    <TeamEditorModal
+      agents={agents}
+      sessions={sessions}
+      organizations={organizations}
+      onClose={onClose}
+      onCreated={name => {
+        toast({ type: 'success', message: `팀 "${name}" 생성됨 — 그래프에 표시됩니다`, duration: 4000 });
+        refresh();
+      }}
+    />
+  );
+}
+
+function OrgModalWithToast({ onClose, refresh }: { onClose: () => void; refresh: () => void }) {
+  const { toast } = useToast();
+  return (
+    <OrganizationModal
+      onClose={onClose}
+      onCreated={name => {
+        toast({ type: 'success', message: `회사 "${name}" 생성됨 — 그래프에 표시됩니다`, duration: 4000 });
+        refresh();
+      }}
+    />
   );
 }

@@ -1,5 +1,5 @@
 import { useState, useEffect, useCallback, useRef } from 'react';
-import type { GraphResponse, AgentEntry, TaskEntry, SessionEntry } from '../types';
+import type { GraphResponse, AgentEntry, TaskEntry, SessionEntry, TeamEntry, OrganizationEntry } from '../types';
 
 export interface HeatmapEntry {
   id: string;
@@ -17,7 +17,10 @@ export function parseNcoTs(ts: string | null | undefined): number {
   const iso = ts.includes('T') ? ts : ts.replace(' ', 'T') + 'Z';
   return new Date(iso).getTime();
 }
-const NCO_WS = 'ws://localhost:6201';
+// 127.0.0.1 강제(IPv4): Chromium은 localhost를 IPv6(::1)로 먼저 해석하는데
+// WS 브리지는 127.0.0.1(IPv4)에만 바인딩 → 'ws://localhost'는 브라우저에서 연결 실패,
+// 5초 폴백 폴링으로 저하된다. IPv4 명시로 실시간 WS 복구.
+const NCO_WS = 'ws://127.0.0.1:6201';
 
 export interface MlxLatency {
   local:  { latencyMs: number; online: boolean };
@@ -217,17 +220,22 @@ export function useNCOGraph() {
   const [projects, setProjects] = useState<ProjectEntry[]>([]);
   const [memoryOverview, setMemoryOverview] = useState<MemoryOverview | null>(null);
   const [contextNotes, setContextNotes] = useState<ContextNotes | null>(null);
+  const [teams, setTeams] = useState<TeamEntry[]>([]);
+  const [organizations, setOrganizations] = useState<OrganizationEntry[]>([]);
   const wsRef = useRef<WebSocket | null>(null);
   const pollRef = useRef<ReturnType<typeof setInterval> | null>(null);
   const activityPollRef = useRef<ReturnType<typeof setInterval> | null>(null);
   const wsReconnectRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const prevAgentStatus = useRef<Map<string, string>>(new Map());
+  // working 상태 sticky window — 폴 주기(activity 2s / main 5·15s / fleet 30s) 불일치로 인한
+  // 랜덤 깜빡임 방지: 한 번 working 감지되면 STICKY_MS 동안 유지한다.
+  const workingStickyRef = useRef<Map<string, number>>(new Map());
   const fleetAutoRefreshed = useRef(false);
   const latestHostTs = useRef<Map<string, string>>(new Map());
 
   const fetchAll = useCallback(async () => {
     try {
-      const [graphRes, agentsRes, tasksRes, sessionsRes, mlxRes, heatmapRes, msgsRes, fleetRes, healthRes, activityRes, projectsRes, memOverviewRes, ctxNotesRes, isActivityRes] = await Promise.all([
+      const [graphRes, agentsRes, tasksRes, sessionsRes, mlxRes, heatmapRes, msgsRes, fleetRes, healthRes, activityRes, projectsRes, memOverviewRes, ctxNotesRes, isActivityRes, teamsRes, orgsRes] = await Promise.all([
         fetch(`${NCO_API}/dashboard/graph`).then(r => r.json()).catch(() => ({ nodes: [], edges: [], updatedAt: '' })),
         fetch(`${NCO_API}/agents`).then(r => r.json()).catch(() => ({ agents: [] })),
         fetch(`${NCO_API}/tasks?limit=50`).then(r => r.json()).catch(() => ({ tasks: [] })),
@@ -242,6 +250,8 @@ export function useNCOGraph() {
         fetch(`${NCO_API}/memory/overview`).then(r => r.json()).catch(() => null),
         fetch(`${NCO_API}/dashboard/context-notes`).then(r => r.json()).catch(() => null),
         fetch(`${NCO_API}/inter-session/activity`).then(r => r.json()).catch(() => null),
+        fetch(`${NCO_API}/teams`).then(r => r.json()).catch(() => null),
+        fetch(`${NCO_API}/organizations`).then(r => r.json()).catch(() => null),
       ]);
 
       if (graphRes.nodes) setGraphData(graphRes);
@@ -362,6 +372,8 @@ export function useNCOGraph() {
       }
       if (activityRes?.activities) setLiveActivities(activityRes.activities);
       if (projectsRes?.projects) setProjects(projectsRes.projects);
+      if (teamsRes?.teams) setTeams(teamsRes.teams);
+      if (orgsRes?.organizations) setOrganizations(orgsRes.organizations);
       if (memOverviewRes?.byAgent) setMemoryOverview(memOverviewRes as MemoryOverview);
       if (ctxNotesRes?.improvementNotes) setContextNotes(ctxNotesRes as ContextNotes);
       if (healthRes?.runtime?.uptime != null) {
@@ -413,6 +425,17 @@ export function useNCOGraph() {
           }
         }
 
+        // sticky window 병합 — 깜빡임 안정화: 이번에 working이면 타임스탬프 갱신,
+        // 최근 STICKY_MS 내에 working이었던 프로바이더는 계속 working으로 유지.
+        const STICKY_MS = 5000;
+        const nowMs = Date.now();
+        const sticky = workingStickyRef.current;
+        for (const p of workingProviders) sticky.set(p, nowMs);
+        for (const [p, ts] of sticky) {
+          if (nowMs - ts <= STICKY_MS) workingProviders.add(p);
+          else sticky.delete(p);
+        }
+
         const mergedNodes = graphRes.nodes.map((node: any) => {
           const agent = agentMap.get(node.id) as AgentEntry | undefined;
           if (!agent) return node;
@@ -437,6 +460,9 @@ export function useNCOGraph() {
               avgDurationMs: agent.avgDurationMs ?? node.data.avgDurationMs,
               p95LatencyMs: agent.p95LatencyMs ?? node.data.p95LatencyMs,
               failedLast24h: agent.failedLast24h ?? 0,
+              // 리밋 단일 신호: statusline과 동일하게 gate.available===false 사용
+              // (status=error뿐 아니라 gate로 리밋된 idle 프로바이더도 표시 — 표면 간 일치)
+              limited: (agent as unknown as { gate?: { available?: boolean } }).gate?.available === false,
             },
           };
         });
@@ -496,6 +522,9 @@ export function useNCOGraph() {
             const msg = JSON.parse(event.data);
             if (msg.type === 'task:started' || msg.type === 'task:completed' || msg.type === 'task:failed') {
               // 태스크 이벤트 → 즉시 리프레시
+              fetchAll();
+            } else if (typeof msg.type === 'string' && (msg.type.startsWith('team:') || msg.type.startsWith('organization:'))) {
+              // 팀/회사 생성·수정·삭제 → 새로고침 없이 그래프 즉시 갱신
               fetchAll();
             } else if (msg.type === 'fleet:update') {
               // fleet:update 수신 시 즉시 갱신
@@ -650,7 +679,7 @@ export function useNCOGraph() {
     };
   }, [fetchAll]);
 
-  return { graphData, agents, tasks, sessions, mlxLatency, heatmap, isMessages, fleetData, ncoHealth, connected, liveActivities, projects, memoryOverview, contextNotes, sessionStatusMap, refresh: fetchAll, fleetRefresh };
+  return { graphData, agents, tasks, sessions, mlxLatency, heatmap, isMessages, fleetData, ncoHealth, connected, liveActivities, projects, memoryOverview, contextNotes, sessionStatusMap, teams, organizations, refresh: fetchAll, fleetRefresh };
 }
 
 export interface TimelinePoint {

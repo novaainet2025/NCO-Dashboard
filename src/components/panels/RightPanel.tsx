@@ -1,6 +1,6 @@
 import { useMemo, useState, useEffect, useCallback } from 'react';
 import { STATUS_COLOR } from '../../types';
-import type { AgentEntry, TaskEntry, SessionEntry } from '../../types';
+import type { AgentEntry, TaskEntry, SessionEntry, TeamEntry, OrganizationEntry } from '../../types';
 import type { HeatmapEntry, InterSessionMessage, FleetData, ProjectEntry, ActivityRecord, MemoryOverview, ContextNotes } from '../../hooks/useNCOGraph';
 import { parseNcoTs, useAgentTimeline } from '../../hooks/useNCOGraph';
 import { CollabPanel, type CollabRealtimeEvent } from './CollabPanel';
@@ -78,6 +78,8 @@ interface RightPanelProps {
   memoryOverview?: MemoryOverview | null;
   contextNotes?: ContextNotes | null;
   collabEvents?: CollabRealtimeEvent[];
+  teams?: TeamEntry[];
+  organizations?: OrganizationEntry[];
 }
 
 // 태스크 CSV/JSON 내보내기 (nova-macstudio-claude-2 제안 #2)
@@ -117,7 +119,7 @@ function relativeTime(ts: string | undefined): string {
   return `${Math.floor(hr / 24)}일 전`;
 }
 
-export function RightPanel({ agents, tasks, sessions, heatmap, isMessages, fleetData, selectedNodeId, compareNodeId, projects = [], liveActivities = {}, memoryOverview = null, contextNotes = null, collabEvents = [] }: RightPanelProps) {
+export function RightPanel({ agents, tasks, sessions, heatmap, isMessages, fleetData, selectedNodeId, compareNodeId, projects = [], liveActivities = {}, memoryOverview = null, contextNotes = null, collabEvents = [], teams = [], organizations = [] }: RightPanelProps) {
   const selectedAgent = selectedNodeId ? agents.find(a => a.id === selectedNodeId) : null;
   const compareAgent = compareNodeId ? agents.find(a => a.id === compareNodeId) : null;
 
@@ -147,6 +149,50 @@ export function RightPanel({ agents, tasks, sessions, heatmap, isMessages, fleet
     if (!selectedNodeId?.startsWith('task_') && !selectedNodeId?.startsWith('task-')) return null;
     return tasks.find(t => t.id === selectedNodeId) ?? null;
   }, [selectedNodeId, tasks]);
+
+  // 팀 노드 선택 (team:* 접두사)
+  const selectedTeam = useMemo(() => {
+    if (!selectedNodeId?.startsWith('team:')) return null;
+    return teams.find(t => `team:${t.id}` === selectedNodeId) ?? null;
+  }, [selectedNodeId, teams]);
+
+  // 팀 태스크 연결 UI 상태 — 최근 태스크를 팀 워크플로우에 연결 (R6)
+  const [attachTaskId, setAttachTaskId] = useState('');
+  const [attaching, setAttaching] = useState(false);
+  const attachTaskToTeam = useCallback(async (teamId: string, taskId: string) => {
+    if (!taskId) return;
+    setAttaching(true);
+    try {
+      await fetch(`/api/teams/${teamId}/tasks`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ taskId }),
+      });
+      setAttachTaskId('');
+      // WS team:updated → fetchAll이 워크플로우를 갱신한다
+    } catch { /* 실패 시 다음 폴링에서 상태 일치 */ }
+    finally { setAttaching(false); }
+  }, []);
+  // 아직 팀 미연결 최근 태스크 (연결 후보)
+  const unlinkedTasks = useMemo(() =>
+    tasks.filter(t => !t.team_id).slice(0, 15),
+  [tasks]);
+  // 이 팀에 연결된 태스크 — 전용 API 사용 (전역 recency window에 밀려도 항상 표시)
+  interface TeamTaskRow { id: string; status: string | null; assigned_to: string | null; prompt: string; stage: string; created_at: string | null }
+  const [teamTasks, setTeamTasks] = useState<TeamTaskRow[]>([]);
+  useEffect(() => {
+    if (!selectedTeam) { setTeamTasks([]); return; }
+    let cancelled = false;
+    const load = () => {
+      fetch(`/api/teams/${selectedTeam.id}/tasks?limit=8`)
+        .then(r => r.json())
+        .then(res => { if (!cancelled && res?.tasks) setTeamTasks(res.tasks); })
+        .catch(() => {});
+    };
+    load();
+    const t = setInterval(load, 15_000);
+    return () => { cancelled = true; clearInterval(t); };
+  }, [selectedTeam, attaching]);
 
   // 로컬 호스트 노드 선택 (host:* 접두사)
   const selectedLocalHost = useMemo(() => {
@@ -980,6 +1026,162 @@ export function RightPanel({ agents, tasks, sessions, heatmap, isMessages, fleet
               {selectedTask.error.slice(0, 120)}
             </div>
           )}
+        </div>
+      ) : selectedTeam ? (
+        /* ── 팀 노드 선택 패널 — 멤버 + 워크플로우 파이프라인 ── */
+        <div style={{ padding: '10px 12px', borderBottom: '1px solid #12122a', flexShrink: 0 }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 6, marginBottom: 8 }}>
+            <span style={{ fontSize: 14, color: selectedTeam.color || '#8b5cf6' }}>▣</span>
+            <div style={{ flex: 1, minWidth: 0 }}>
+              <div style={{ color: selectedTeam.color || '#a78bfa', fontSize: 11, fontWeight: 700, overflow: 'hidden', whiteSpace: 'nowrap', textOverflow: 'ellipsis' }}>
+                {selectedTeam.name}
+              </div>
+              <div style={{ color: '#5a6a7a', fontSize: 7.5 }}>
+                TEAM{selectedTeam.organizationId
+                  ? ` · ${organizations.find(o => o.id === selectedTeam.organizationId)?.name ?? selectedTeam.organizationId}`
+                  : ''}
+              </div>
+            </div>
+            <div style={{
+              padding: '2px 6px', borderRadius: 3, fontSize: 7.5,
+              background: (selectedTeam.status === 'working' ? '#22d3ee' : '#64748b') + '18',
+              border: `1px solid ${(selectedTeam.status === 'working' ? '#22d3ee' : '#64748b')}33`,
+              color: selectedTeam.status === 'working' ? '#22d3ee' : '#64748b',
+            }}>
+              {selectedTeam.status}
+            </div>
+          </div>
+
+          {selectedTeam.description && (
+            <div style={{ color: '#5a6a7a', fontSize: 7.5, marginBottom: 6 }}>{selectedTeam.description}</div>
+          )}
+
+          {/* 관리 체계: 조직 관리 주체 + 팀 리더 */}
+          <div style={{ display: 'flex', gap: 6, marginBottom: 6, fontSize: 7 }}>
+            {selectedTeam.organizationId && (
+              <span style={{ color: '#8898aa', background: '#08081a', border: '1px solid #1a1a3e', borderRadius: 3, padding: '1px 5px' }}>
+                관리: {organizations.find(o => o.id === selectedTeam.organizationId)?.manager ?? '—'}
+              </span>
+            )}
+            {selectedTeam.lead && (
+              <span style={{ color: '#a78bfa', background: '#08081a', border: '1px solid #8b5cf644', borderRadius: 3, padding: '1px 5px' }}>
+                리더: {selectedTeam.lead}
+              </span>
+            )}
+          </div>
+
+          {/* 상시 임무 (charter) — team-runner 자동 디스패치 대상 */}
+          {selectedTeam.charter && (
+            <div style={{ marginBottom: 6 }}>
+              <div style={{ color: '#3a4a5a', fontSize: 6.5, letterSpacing: 1, marginBottom: 2 }}>CHARTER (상시 임무 · 자동)</div>
+              <div style={{ color: '#7a8a9a', fontSize: 7, background: '#0a1005', borderRadius: 3, padding: '3px 5px', border: '1px solid #2a3a1a' }}>
+                🔁 {selectedTeam.charter}
+              </div>
+            </div>
+          )}
+
+          {/* 진행 중 태스크 */}
+          {selectedTeam.activeTask && (
+            <div style={{ marginBottom: 6 }}>
+              <div style={{ color: '#3a4a5a', fontSize: 6.5, letterSpacing: 1, marginBottom: 2 }}>ACTIVE TASK</div>
+              <div style={{ color: '#22d3eecc', fontSize: 7.5, wordBreak: 'break-all', background: '#08181f', borderRadius: 3, padding: '3px 5px' }}>
+                ▶ {selectedTeam.activeTask.slice(0, 100)}
+              </div>
+            </div>
+          )}
+
+          {/* 멤버 목록 */}
+          <div style={{ marginBottom: 6 }}>
+            <div style={{ color: '#3a4a5a', fontSize: 6.5, letterSpacing: 1, marginBottom: 2 }}>MEMBERS ({selectedTeam.members.length})</div>
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 3 }}>
+              {selectedTeam.members.length > 0 ? selectedTeam.members.map(m => (
+                <span key={`${m.type}:${m.ref}`} style={{
+                  fontSize: 7, color: m.type === 'provider' ? '#8898aa' : '#26C6DA',
+                  background: '#08081a', border: '1px solid #1a1a3e', borderRadius: 3, padding: '1px 5px',
+                }}>
+                  {m.type === 'provider' ? '⬡' : '◈'} {m.ref}
+                </span>
+              )) : <span style={{ fontSize: 7, color: '#445' }}>(멤버 없음)</span>}
+            </div>
+          </div>
+
+          {/* 워크플로우 파이프라인: 토론→설계→구현→리뷰→검증 */}
+          <div>
+            <div style={{ color: '#3a4a5a', fontSize: 6.5, letterSpacing: 1, marginBottom: 3 }}>WORKFLOW</div>
+            {([['discussion', '토론'], ['design', '설계'], ['implementation', '구현'], ['review', '리뷰'], ['verification', '검증']] as const).map(([stage, label], si) => {
+              const st = selectedTeam.workflow?.[stage];
+              const total = st ? st.pending + st.running + st.completed + st.failed : 0;
+              const stColor = !st || total === 0 ? '#334155'
+                : st.running > 0 ? '#22d3ee'
+                : st.failed > 0 && st.completed === 0 ? '#ef4444'
+                : st.failed > 0 && st.completed > 0 ? '#FFB74D'
+                : st.completed > 0 ? '#4CAF50' : '#334155';
+              return (
+                <div key={stage} style={{ display: 'flex', alignItems: 'center', gap: 5, padding: '2px 0', fontSize: 7.5 }}>
+                  <span style={{ color: '#445', width: 8 }}>{si + 1}</span>
+                  <span style={{ width: 7, height: 7, borderRadius: 2, background: stColor, flexShrink: 0,
+                    boxShadow: st && st.running > 0 ? `0 0 6px ${stColor}` : 'none' }} />
+                  <span style={{ color: '#8898aa', width: 26 }}>{label}</span>
+                  {st && total > 0 ? (
+                    <span style={{ color: '#5a6a7a', marginLeft: 'auto' }}>
+                      {st.running > 0 && <span style={{ color: '#22d3ee' }}>▶{st.running} </span>}
+                      {st.completed > 0 && <span style={{ color: '#4CAF50' }}>✓{st.completed} </span>}
+                      {st.failed > 0 && <span style={{ color: '#ef4444' }}>✗{st.failed} </span>}
+                      {st.pending > 0 && <span style={{ color: '#667' }}>⏸{st.pending}</span>}
+                    </span>
+                  ) : (
+                    <span style={{ color: '#334', marginLeft: 'auto' }}>—</span>
+                  )}
+                </div>
+              );
+            })}
+          </div>
+
+          {/* 이 팀에 연결된 최근 태스크 (전용 API — 단계 뱃지 포함) */}
+          {teamTasks.length > 0 && (
+            <div style={{ marginTop: 6 }}>
+              <div style={{ color: '#3a4a5a', fontSize: 6.5, letterSpacing: 1, marginBottom: 2 }}>TEAM TASKS ({teamTasks.length})</div>
+              {teamTasks.map(t => {
+                const stageLabel: Record<string, string> = { discussion: '토론', design: '설계', implementation: '구현', review: '리뷰', verification: '검증' };
+                return (
+                  <div key={t.id} style={{ display: 'flex', alignItems: 'center', gap: 4, fontSize: 7, padding: '1px 0' }}>
+                    <span style={{ color: t.status === 'completed' ? '#4CAF50' : (t.status === 'failed' || t.status === 'timed_out') ? '#ef4444' : '#22d3ee', flexShrink: 0 }}>
+                      {t.status === 'completed' ? '✓' : (t.status === 'failed' || t.status === 'timed_out') ? '✗' : '▶'}
+                    </span>
+                    <span style={{ color: '#667', background: '#08081a', borderRadius: 2, padding: '0 3px', flexShrink: 0 }}>
+                      {stageLabel[t.stage] ?? t.stage}
+                    </span>
+                    <span style={{ color: '#7a8a9a', overflow: 'hidden', whiteSpace: 'nowrap', textOverflow: 'ellipsis' }}>
+                      {(t.prompt ?? '').slice(0, 38)}
+                    </span>
+                    {t.assigned_to && <span style={{ color: '#556', marginLeft: 'auto', flexShrink: 0 }}>{t.assigned_to}</span>}
+                  </div>
+                );
+              })}
+            </div>
+          )}
+
+          {/* 태스크 연결 — 최근 미연결 태스크를 이 팀 워크플로우로 (R6) */}
+          <div style={{ marginTop: 6, display: 'flex', gap: 4, alignItems: 'center' }}>
+            <select
+              value={attachTaskId}
+              onChange={e => setAttachTaskId(e.target.value)}
+              style={{ flex: 1, minWidth: 0, background: '#08081a', border: '1px solid #1a1a3e', borderRadius: 3,
+                color: '#8898aa', fontSize: 7, padding: '2px 4px', fontFamily: "'JetBrains Mono', monospace" }}
+            >
+              <option value="">태스크 연결…</option>
+              {unlinkedTasks.map(t => (
+                <option key={t.id} value={t.id}>{(t.prompt ?? t.id).slice(0, 40)}</option>
+              ))}
+            </select>
+            <button
+              disabled={!attachTaskId || attaching}
+              onClick={() => attachTaskToTeam(selectedTeam.id, attachTaskId)}
+              style={{ background: '#8b5cf618', border: '1px solid #8b5cf655', borderRadius: 3, color: '#a78bfa',
+                fontSize: 7.5, cursor: attachTaskId ? 'pointer' : 'default', padding: '2px 7px',
+                opacity: !attachTaskId || attaching ? 0.4 : 1, fontFamily: "'JetBrains Mono', monospace", flexShrink: 0 }}
+            >{attaching ? '…' : '+ 연결'}</button>
+          </div>
         </div>
       ) : selectedSession ? (
         /* ── 세션 노드 선택 패널 ── */

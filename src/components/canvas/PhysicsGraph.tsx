@@ -68,6 +68,15 @@ const SESSION_NODE_R = 10;
 const TASK_NODE_R = 8;
 const FILE_NODE_R = 4;
 const HOST_NODE_R = 26;
+// 팀/회사(AX그룹) 노드 크기 — 팀은 라운드 사각형(스테이지 바 내장), 회사는 대형 원
+const TEAM_NODE_W = 92;
+const TEAM_NODE_H = 48;
+const ORG_NODE_R = 30;
+// 워크플로우 5단계 순서 + 한글 라벨 (백엔드 classifyTaskStage와 동일 순서)
+const TEAM_STAGES = ['discussion', 'design', 'implementation', 'review', 'verification'] as const;
+const TEAM_STAGE_LABEL: Record<string, string> = {
+  discussion: '토론', design: '설계', implementation: '구현', review: '리뷰', verification: '검증',
+};
 // 선택 시 방사형 강조 색상
 const SELECT_COLOR = '#7C4DFF';  // 보라
 const SELECT_GLOW = '#B388FF';
@@ -134,7 +143,7 @@ interface SimNode extends d3.SimulationNodeDatum {
   p95LatencyMs: number;
   currentTask: string | null;
   pendingCount: number;   // 대기 중 태스크 수
-  nodeType: 'provider' | 'session' | 'nco-session' | 'task' | 'file';
+  nodeType: 'provider' | 'session' | 'nco-session' | 'task' | 'file' | 'team' | 'org';
   circuitState?: 'closed' | 'half-open' | 'open'; // CircuitBreaker
   consecutiveFailures: number; // 연속 실패 횟수
   lastError: string | null;    // 마지막 오류 메시지
@@ -150,13 +159,19 @@ interface SimNode extends d3.SimulationNodeDatum {
   since?: string | null;
   taskId?: string | null;
   isStale?: boolean;
+  // 팀/회사(AX그룹) 노드 전용
+  teamWorkflow?: Record<string, { pending: number; running: number; completed: number; failed: number }>;
+  teamMembers?: string[];
+  teamColor?: string | null;
+  teamCount?: number;   // org: 소속 팀 수
+  orgId?: string | null; // team: 소속 회사
 }
 
 interface SimLink extends d3.SimulationLinkDatum<SimNode> {
   id: string;
   strength: number;
   active: boolean;  // 한쪽이라도 working이면 true
-  edgeType?: 'task' | 'file' | 'session' | 'fleet';
+  edgeType?: 'task' | 'file' | 'session' | 'fleet' | 'ax' | 'team';
 }
 
 // CircuitBreaker 색상
@@ -465,6 +480,8 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
       const isSession = n.type === 'session' || n.type === 'nco-session';
       const isTask = n.type === 'task';
       const isFile = n.type === 'file';
+      const isTeam = n.type === 'team';
+      const isOrg = n.type === 'nova-ax';
       // 로컬/원격 호스트 판정 + 중앙/링 배치
       const localHost = props.localHost ?? nodes.find(m => m.type === 'nco-session')?.data?.host as string ?? 'nco';
       const isLocalHost = (h: string) => h === localHost || h === 'nova-macstudio' || h === 'nco' || !h;
@@ -495,7 +512,13 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
 
       let angle: number;
       let defaultR: number;
-      if (isTask || isFile) {
+      if (isTeam || isOrg) {
+        // 팀/회사: 상단 영역에 가로 분산 배치 (position은 서버가 지정, 폴백만 계산)
+        const orgTeamNodes = nodes.filter(m => m.type === 'team' || m.type === 'nova-ax');
+        const otIdx = Math.max(orgTeamNodes.indexOf(n), 0);
+        angle = Math.PI * 1.5 + (otIdx / Math.max(orgTeamNodes.length, 1) - 0.5) * 0.9;
+        defaultR = isOrg ? 320 : 260;
+      } else if (isTask || isFile) {
         angle = (i / nodes.length) * 2 * Math.PI;
         defaultR = 150;
       } else if (isLocal) {
@@ -523,7 +546,7 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
       return {
         id: n.id,
         label: n.data.label as string ?? n.id,
-        role: (n.data.role as string) ?? (isSession ? 'Session' : isTask ? 'Task' : isFile ? 'File' : 'Agent'),
+        role: (n.data.role as string) ?? (isSession ? 'Session' : isTask ? 'Task' : isFile ? 'File' : isTeam ? 'Team' : isOrg ? 'Company' : 'Agent'),
         status: agent?.status ?? (n.data.status as string ?? 'online'),
         limited: ((agent as any)?.gate?.available === false) || (n.data.limited as boolean ?? false),
         score: (n.data.score as number) ?? 0,
@@ -534,11 +557,11 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
         p95LatencyMs: agent?.p95LatencyMs ?? 0,
         currentTask: agent?.currentTask ?? (n.data.currentTask as string | null) ?? null,
         pendingCount,
-        nodeType: (n.type === 'nco-session' ? 'nco-session' : isSession ? 'session' : isTask ? 'task' : isFile ? 'file' : 'provider') as SimNode['nodeType'],
+        nodeType: (n.type === 'nco-session' ? 'nco-session' : isSession ? 'session' : isTask ? 'task' : isFile ? 'file' : isTeam ? 'team' : isOrg ? 'org' : 'provider') as SimNode['nodeType'],
         circuitState: health?.circuitState ?? 'closed',
         consecutiveFailures: health?.consecutiveFailures ?? 0,
         lastError: health?.lastError ?? null,
-        host: (isTask || isFile) ? undefined : ((n.data.host as string) || 'nco'),
+        host: (isTask || isFile || isTeam || isOrg) ? undefined : ((n.data.host as string) || 'nco'),
         failedLast24h: (n.data.failedLast24h as number) ?? agent?.failedLast24h ?? 0,
         recentDone: isTask ? !!(n.data.recentDone) : undefined,
         provider: isTask ? (n.data.provider as string | undefined) : undefined,
@@ -556,6 +579,11 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
         since: (n.data.since as string | null) ?? null,
         taskId: (n.data.taskId as string | null) ?? null,
         isStale: !!n.data.isStale,
+        teamWorkflow: isTeam ? (n.data.workflow as SimNode['teamWorkflow']) : undefined,
+        teamMembers: isTeam ? ((n.data.members as string[]) ?? []) : undefined,
+        teamColor: isTeam ? ((n.data.color as string | null) ?? null) : undefined,
+        teamCount: isOrg ? ((n.data.teamCount as number) ?? 0) : undefined,
+        orgId: isTeam ? ((n.data.organizationId as string | null) ?? null) : undefined,
       };
     });
 
@@ -575,11 +603,12 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
           source: e.source,
           target: e.target,
           strength: isSelEdge ? 0.6 : isTaskEdge ? 0.4
+            : (et === 'ax' || et === 'team') ? 0.35
             : (src?.nodeType === 'nco-session' || tgt?.nodeType === 'nco-session') ? 0.8
             : (src?.nodeType === 'session' || tgt?.nodeType === 'session') ? 0.5
             : Math.min((e.style?.strokeWidth ?? 1) / 5, 0.5),
           active: src?.status === 'working' || tgt?.status === 'working',
-          edgeType: (et === 'task' || et === 'file' || et === 'session' || et === 'fleet')
+          edgeType: (et === 'task' || et === 'file' || et === 'session' || et === 'fleet' || et === 'ax' || et === 'team')
             ? et as SimLink['edgeType']
             : (src?.nodeType === 'task' || tgt?.nodeType === 'task' ? 'task'
               : src?.nodeType === 'file' || tgt?.nodeType === 'file' ? 'file'
@@ -596,17 +625,24 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
       const alpha = sim.alpha();
       if (alpha < 0.005) return; // 안정 시 비활성 → 무한 확산 방지
       // 호스트별 무게중심 + 동적 반경 계산 (모든 노드 포함)
+      // org 그룹(회사+팀)도 클러스터로 편입 — 그룹 영역끼리 겹침 방지 (가독성)
+      const clusterKeyOf = (n: SimNode): string | null =>
+        n.host ? n.host
+        : n.nodeType === 'org' ? `orggrp:${n.id.replace(/^org:/, '')}`
+        : n.nodeType === 'team' ? `orggrp:${n.orgId ?? 'none'}`
+        : null;
       const hostCentroids = new Map<string, { x: number; y: number; count: number; nodes: SimNode[]; radius: number }>();
       simNodes.forEach(n => {
-        if (!n.host) return;
-        const entry = hostCentroids.get(n.host);
+        const key = clusterKeyOf(n);
+        if (!key) return;
+        const entry = hostCentroids.get(key);
         if (entry) {
           entry.x += (n.x ?? 0);
           entry.y += (n.y ?? 0);
           entry.count++;
           entry.nodes.push(n);
         } else {
-          hostCentroids.set(n.host, { x: n.x ?? 0, y: n.y ?? 0, count: 1, nodes: [n], radius: 0 });
+          hostCentroids.set(key, { x: n.x ?? 0, y: n.y ?? 0, count: 1, nodes: [n], radius: 0 });
         }
       });
       hostCentroids.forEach(v => { v.x /= v.count; v.y /= v.count; });
@@ -668,6 +704,9 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
       const tgtN = nodeById.get(tgtId);
       if (srcN?.nodeType === 'task' || tgtN?.nodeType === 'task') return 55;
       if (srcN?.nodeType === 'file' || tgtN?.nodeType === 'file') return 40;
+      // 회사 ↔ 팀: 조직 계층 간격 / 팀 ↔ 멤버: 멤버십 간격
+      if (d.edgeType === 'ax') return 110;
+      if (d.edgeType === 'team') return 130;
       if (srcId.startsWith('fleet:') || tgtId.startsWith('fleet:')) return 55;
       // session ↔ provider: 중간 거리 (세션이 클러스터 중심에 위치하도록)
       if (srcN?.nodeType === 'session' || tgtN?.nodeType === 'session') return 60;
@@ -833,15 +872,41 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
       // 드래그 체인 팔로우: 드래그 중이면 각 그룹 노드에 순차 인력 적용
       if (dragLeader.active && dragGroup.length > 0) {
         dragGroup.forEach((n, i) => {
-          const targetX = dragLeader.x + dragOffsets[i].dx;
-          const targetY = dragLeader.y + dragOffsets[i].dy;
+          let targetX = 0;
+          let targetY = 0;
+          
+          if (i === 0) {
+            // 첫 번째 노드는 드래그 리더를 직접 따름
+            targetX = dragLeader.x + dragOffsets[0].dx;
+            targetY = dragLeader.y + dragOffsets[0].dy;
+          } else {
+            // 이후 노드는 체인 앞자리 노드(i-1)의 실시간 위치를 기준으로 상대 오프셋만큼 따름
+            const prevNode = dragGroup[i - 1];
+            const relOffsetX = dragOffsets[i].dx - dragOffsets[i - 1].dx;
+            const relOffsetY = dragOffsets[i].dy - dragOffsets[i - 1].dy;
+            targetX = (prevNode.x ?? 0) + relOffsetX;
+            targetY = (prevNode.y ?? 0) + relOffsetY;
+          }
+          
           const dx = targetX - (n.x ?? 0);
           const dy = targetY - (n.y ?? 0);
-          // 지수 감쇠: i=0→0.48, i=1→0.25, i=2→0.13, i=3→0.07, i=4+→0.04
-          // 선형 대비 훨씬 강한 "뱀 꼬리" 지연 효과
-          const followF = Math.max(0.04, 0.48 * Math.pow(0.52, i));
-          n.vx = (n.vx ?? 0) + dx * followF;
-          n.vy = (n.vy ?? 0) + dy * followF;
+          const dist = Math.hypot(dx, dy) || 1;
+          
+          // 지수 감쇠 지연 계수: 체인의 앞단에서 뒷단으로 갈수록 인장 계수를 줄여서 시차 지연을 극대화
+          const k = Math.max(0.04, 0.45 * Math.pow(0.65, i));
+          
+          // 가감속 탄성 완화 곡선 (Ease curve):
+          // - 가까울 때 (dist < 50): 충격을 완화하고 부드럽게 감속(soft-settle)하기 위해 거리에 비례하여 탄성을 1.6승 감쇠 (흔들림/진동 방지)
+          // - 멀어질 때 (dist >= 50): 드래그를 빠르게 따라잡도록 탄성을 비선형으로 점진 가속 (찢어짐 방지)
+          const easePower = dist < 50
+            ? Math.pow(dist / 50, 1.6)
+            : 1.0 + (dist - 50) * 0.008;
+            
+          if (dist > 1.5) {
+            const f = dist * k * easePower;
+            n.vx = (n.vx ?? 0) + (dx / dist) * f;
+            n.vy = (n.vy ?? 0) + (dy / dist) * f;
+          }
         });
       }
     };
@@ -912,13 +977,16 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
         .id(d => d.id).distance(linkDistanceFn).strength(d => d.strength + 0.08))
       .force('charge', d3.forceManyBody<SimNode>().strength(n =>
         n.nodeType === 'task' ? -80 : n.nodeType === 'file' ? -50 :
-        n.nodeType === 'session' ? -10 : -180 // session 반발 최소 (프로바이더 센터 유지)
+        n.nodeType === 'session' ? -10 :
+        n.nodeType === 'team' ? -240 : n.nodeType === 'org' ? -300 : -180 // session 반발 최소 (프로바이더 센터 유지)
       ).distanceMax(250))
       // forceCenter 제거: clusterGravity + centerRing + boundary가 배치 담당
       // forceCenter는 매 틱마다 전체 노드 중심을 이동시켜 클릭 시 몰림 유발
       .force('collision', d3.forceCollide<SimNode>(n =>
         n.nodeType === 'task' ? TASK_NODE_R + 4 : n.nodeType === 'file' ? FILE_NODE_R + 3 :
         n.nodeType === 'session' ? SESSION_NODE_R + 4 :
+        n.nodeType === 'team' ? Math.max(TEAM_NODE_W, TEAM_NODE_H) / 2 + 8 :
+        n.nodeType === 'org' ? ORG_NODE_R + 8 :
         n.id.startsWith('mirror:') ? NODE_R * 0.7 + 3 : NODE_R + 6
       ).strength(0.7))
       .force('float', floatForce)
@@ -953,25 +1021,32 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
       .attr('stroke', d =>
         d.edgeType === 'task' ? '#29B6F699' :
         d.edgeType === 'file' ? '#4CAF5077' :
+        d.edgeType === 'ax' ? '#a78bfa77' :
+        d.edgeType === 'team' ? (d.active ? '#8b5cf6cc' : '#8b5cf655') :
         d.active ? '#29B6F6aa' : '#283848'
       )
       .attr('stroke-width', d =>
         d.edgeType === 'task' ? 1.2 :
         d.edgeType === 'file' ? 0.8 :
+        d.edgeType === 'ax' ? 2 :
+        d.edgeType === 'team' ? 1.4 :
         d.active ? (d.strength * 5 + 2) : (d.strength * 3 + 0.7)
       )
       .attr('stroke-dasharray', d =>
         d.edgeType === 'task' ? '5,3' :
         d.edgeType === 'file' ? '2,4' :
+        d.edgeType === 'ax' ? 'none' :
+        d.edgeType === 'team' ? (d.active ? '6,3' : '2,3') :
         d.active ? '6,4' : '3,5'
       )
       .attr('marker-end', d =>
-        d.edgeType === 'task' || d.edgeType === 'file' ? 'none' :
+        d.edgeType === 'task' || d.edgeType === 'file' || d.edgeType === 'ax' || d.edgeType === 'team' ? 'none' :
         d.active ? 'url(#arrow-active)' : 'url(#arrow-idle)'
       )
       .attr('class', d =>
         d.edgeType === 'task' || d.edgeType === 'file' ? 'edge-active' :
-        d.active ? 'edge-active comm-active' : ''
+        d.edgeType === 'team' && d.active ? 'edge-active comm-active' :
+        d.active && d.edgeType !== 'ax' && d.edgeType !== 'team' ? 'edge-active comm-active' : ''
       );
 
     // ── 노드 그룹 ────────────────────────────────────────────────
@@ -1008,9 +1083,65 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
         // 클릭 시 alpha spike 방지: fx/fy 핀 + alphaTarget 부스트를 실제 drag 이동 시로 지연
         dragStarted = false;
         // d.fx/fy는 실제 드래그 시작 시 설정 (클릭만으로 핀→해제 사이클 방지)
-        if (d.host) {
+        
+        let others: SimNode[] = [];
+        
+        if (d.nodeType === 'org') {
+          const orgRawId = d.id.replace(/^org:/, '');
+          const teamNodes = simNodes.filter(n => n.nodeType === 'team' && n.orgId === orgRawId);
+          const memberRefs = new Set<string>();
+          teamNodes.forEach(t => {
+            if (t.teamMembers) {
+              t.teamMembers.forEach(m => memberRefs.add(m));
+            }
+          });
+          others = simNodes.filter(n => {
+            if (n.id === d.id) return false;
+            if (n.nodeType === 'team' && n.orgId === orgRawId) return true;
+            const rawId = n.id.replace(/^(provider|session|nco-session):/, '');
+            if (memberRefs.has(n.id) || memberRefs.has(rawId)) return true;
+            return false;
+          });
+        } else if (d.nodeType === 'team') {
+          others = simNodes.filter(n => {
+            if (n.id === d.id) return false;
+            if (n.nodeType === 'org' && n.id === `org:${d.orgId}`) return true;
+            const rawId = n.id.replace(/^(provider|session|nco-session):/, '');
+            if (d.teamMembers && (d.teamMembers.includes(n.id) || d.teamMembers.includes(rawId))) return true;
+            return false;
+          });
+        } else if (d.nodeType === 'provider' || d.nodeType === 'session' || d.nodeType === 'nco-session') {
+          const rawId = d.id.replace(/^(provider|session|nco-session):/, '');
+          const parentTeams = simNodes.filter(n => 
+            n.nodeType === 'team' && 
+            n.teamMembers && 
+            (n.teamMembers.includes(d.id) || n.teamMembers.includes(rawId))
+          );
+          
+          if (parentTeams.length > 0) {
+            const teamIds = new Set(parentTeams.map(t => t.id));
+            const orgIds = new Set(parentTeams.map(t => `org:${t.orgId}`));
+            const coMembers = new Set<string>();
+            parentTeams.forEach(t => {
+              if (t.teamMembers) {
+                t.teamMembers.forEach(m => coMembers.add(m));
+              }
+            });
+            others = simNodes.filter(n => {
+              if (n.id === d.id) return false;
+              if (teamIds.has(n.id)) return true;
+              if (orgIds.has(n.id)) return true;
+              const nRawId = n.id.replace(/^(provider|session|nco-session):/, '');
+              if (coMembers.has(n.id) || coMembers.has(nRawId)) return true;
+              return false;
+            });
+          } else if (d.host) {
+            others = simNodes.filter(n => n.host === d.host && n.id !== d.id);
+          }
+        }
+
+        if (others.length > 0) {
           // 드래그 리더 기준 거리순 정렬 → 가까운 노드가 먼저 따라옴
-          const others = simNodes.filter(n => n.host === d.host && n.id !== d.id);
           others.sort((a, b) => {
             const da = Math.hypot((a.x ?? 0) - (d.x ?? 0), (a.y ?? 0) - (d.y ?? 0));
             const db = Math.hypot((b.x ?? 0) - (d.x ?? 0), (b.y ?? 0) - (d.y ?? 0));
@@ -1081,6 +1212,8 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
     const providerSel = nodeSel.filter(d => d.nodeType === 'provider');
     const taskSel = nodeSel.filter(d => d.nodeType === 'task');
     const fileSel = nodeSel.filter(d => d.nodeType === 'file');
+    const teamSel = nodeSel.filter(d => d.nodeType === 'team');
+    const orgSel = nodeSel.filter(d => d.nodeType === 'org');
 
     // ── v3: 세션 노드 — 미니멀 점 / 호스트 = 큰 원 ──────────────────
     sessionSel.each(function(d) {
@@ -1235,6 +1368,134 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
         .attr('r', FILE_NODE_R)
         .attr('fill', '#4CAF5099')
         .attr('stroke', '#4CAF5044').attr('stroke-width', 0.3);
+    });
+
+    // ── 팀 노드 — 라운드 사각형 + 워크플로우 5단계 스테이지 바 ──────────
+    teamSel.each(function(d) {
+      const el = d3.select(this);
+      const c = d.teamColor || '#8b5cf6';
+      const working = d.status === 'working';
+      const isSel = selectedId === d.id;
+      const hw = TEAM_NODE_W / 2, hh = TEAM_NODE_H / 2;
+
+      // 선택 링
+      if (isSel) {
+        el.append('rect').attr('class', 'select-ring')
+          .attr('x', -hw - 5).attr('y', -hh - 5)
+          .attr('width', TEAM_NODE_W + 10).attr('height', TEAM_NODE_H + 10)
+          .attr('rx', 10).attr('fill', 'none')
+          .attr('stroke', SELECT_COLOR).attr('stroke-width', 2)
+          .attr('stroke-opacity', 0.8).attr('filter', 'url(#glow-strong)');
+      }
+      // working 글로우 링
+      if (working) {
+        el.append('rect').attr('class', 'pulse-ring')
+          .attr('x', -hw - 3).attr('y', -hh - 3)
+          .attr('width', TEAM_NODE_W + 6).attr('height', TEAM_NODE_H + 6)
+          .attr('rx', 9).attr('fill', 'none')
+          .attr('stroke', c).attr('stroke-width', 1.2);
+      }
+      // 본체
+      el.append('rect').attr('class', 'node-body')
+        .attr('x', -hw).attr('y', -hh)
+        .attr('width', TEAM_NODE_W).attr('height', TEAM_NODE_H)
+        .attr('rx', 7)
+        .attr('fill', '#0d0d20')
+        .attr('stroke', c + (working ? 'ee' : '88'))
+        .attr('stroke-width', working ? 2 : 1.2);
+      // 팀명
+      el.append('text').attr('text-anchor', 'middle')
+        .attr('y', -hh + 12).attr('font-size', '7px').attr('font-weight', '700')
+        .attr('fill', c + 'ee').attr('font-family', "'JetBrains Mono', monospace")
+        .text(d.label.length > 13 ? d.label.slice(0, 12) + '…' : d.label);
+      // 멤버 수
+      el.append('text').attr('text-anchor', 'middle')
+        .attr('y', -hh + 20).attr('font-size', '4.5px')
+        .attr('fill', '#8899aa99').attr('font-family', "'JetBrains Mono', monospace")
+        .text(`👥 ${d.teamMembers?.length ?? 0} members`);
+      // 워크플로우 스테이지 바 (5칸: 토론→설계→구현→리뷰→검증)
+      const segW = (TEAM_NODE_W - 14) / TEAM_STAGES.length;
+      const segY = hh - 17;
+      TEAM_STAGES.forEach((stage, si) => {
+        const st = d.teamWorkflow?.[stage];
+        // 색 규칙: 진행중=시안 > 실패만=적색 > 성공+실패 혼재=주황 > 성공=녹색
+        const segColor = !st ? '#33415566'
+          : st.running > 0 ? '#22d3ee'
+          : st.failed > 0 && st.completed === 0 ? '#ef4444'
+          : st.failed > 0 && st.completed > 0 ? '#FFB74D'
+          : st.completed > 0 ? '#4CAF50'
+          : '#33415588';
+        const segX = -hw + 7 + si * segW;
+        const seg = el.append('rect')
+          .attr('x', segX).attr('y', segY)
+          .attr('width', segW - 2).attr('height', 5)
+          .attr('rx', 1.5)
+          .attr('fill', segColor)
+          .attr('opacity', st && st.running > 0 ? 1 : 0.75);
+        // running 단계 펄스 애니메이션
+        if (st && st.running > 0) {
+          seg.append('animate')
+            .attr('attributeName', 'opacity')
+            .attr('values', '1;0.4;1').attr('dur', '1.2s')
+            .attr('repeatCount', 'indefinite');
+        }
+        // 단계 라벨
+        el.append('text')
+          .attr('x', segX + (segW - 2) / 2).attr('y', segY + 11)
+          .attr('text-anchor', 'middle').attr('font-size', '3.8px')
+          .attr('fill', st && (st.running + st.completed + st.failed + st.pending) > 0 ? segColor : '#556')
+          .attr('font-family', "'JetBrains Mono', monospace")
+          .text(TEAM_STAGE_LABEL[stage]);
+      });
+      // 진행 중 태스크 (하단 외부)
+      if (d.currentTask) {
+        const t = d.currentTask.trim().replace(/\s+/g, ' ');
+        el.append('text').attr('class', 'task-text')
+          .attr('text-anchor', 'middle').attr('y', hh + 9)
+          .attr('font-size', '5px').attr('fill', '#22d3ee99')
+          .attr('font-family', "'JetBrains Mono', monospace")
+          .text(t.slice(0, 24) + (t.length > 24 ? '…' : ''));
+      }
+      // 신규 등장 버스트
+      if (!existingMap.has(d.id)) {
+        setTimeout(() => emitBurst(d.x ?? 0, d.y ?? 0, 14, c), 150);
+      }
+    });
+
+    // ── 회사(AX그룹) 노드 — 대형 원 + 팀 수 뱃지 ────────────────────
+    orgSel.each(function(d) {
+      const el = d3.select(this);
+      const c = '#a78bfa';
+      const isSel = selectedId === d.id;
+      if (isSel) {
+        el.append('circle').attr('class', 'select-ring')
+          .attr('r', ORG_NODE_R + 6).attr('fill', 'none')
+          .attr('stroke', SELECT_COLOR).attr('stroke-width', 2)
+          .attr('stroke-opacity', 0.8).attr('filter', 'url(#glow-strong)');
+      }
+      // 이중 링 (조직 표현)
+      el.append('circle')
+        .attr('r', ORG_NODE_R + 4).attr('fill', 'none')
+        .attr('stroke', c + '33').attr('stroke-width', 1)
+        .attr('stroke-dasharray', '4,3');
+      el.append('circle').attr('class', 'node-body')
+        .attr('r', ORG_NODE_R)
+        .attr('fill', '#100a24')
+        .attr('stroke', c + 'aa').attr('stroke-width', 1.6);
+      // 회사명
+      el.append('text').attr('text-anchor', 'middle').attr('dominant-baseline', 'middle')
+        .attr('dy', -4).attr('font-size', '7.5px').attr('font-weight', '700')
+        .attr('fill', c + 'ee').attr('font-family', "'JetBrains Mono', monospace")
+        .text(d.label.length > 10 ? d.label.slice(0, 9) + '…' : d.label);
+      // 팀 수 뱃지
+      el.append('text').attr('text-anchor', 'middle').attr('dominant-baseline', 'middle')
+        .attr('dy', 8).attr('font-size', '5px')
+        .attr('fill', '#8899aacc').attr('font-family', "'JetBrains Mono', monospace")
+        .text(`${d.teamCount ?? 0} teams`);
+      // 신규 등장 버스트
+      if (!existingMap.has(d.id)) {
+        setTimeout(() => emitBurst(d.x ?? 0, d.y ?? 0, 16, c), 150);
+      }
     });
 
     // ── v3.1: Provider 노드 — 로고 + 이름 + 상태 ──────────────────
@@ -1435,6 +1696,44 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
           .attr('font-weight', hasWorking ? '700' : '400')
           .attr('opacity', 0.7)
           .text(`${hostName}${agentCount > 0 ? ` ·${agentCount}` : ''}${statusText}`);
+      });
+
+      // ── 회사(AX그룹) 그룹 영역 — 호스트 헐과 동일한 원형 영역으로 org+팀 묶음 표시 ──
+      const orgNodes = simNodes.filter(n => n.nodeType === 'org');
+      orgNodes.forEach(orgNode => {
+        const orgRawId = orgNode.id.replace(/^org:/, '');
+        const memberTeams = simNodes.filter(n => n.nodeType === 'team' && n.orgId === orgRawId);
+        const groupNodes = [orgNode, ...memberTeams];
+        const xs = groupNodes.map(n => n.x ?? 0);
+        const ys = groupNodes.map(n => n.y ?? 0);
+        const cx = xs.reduce((a, b) => a + b, 0) / xs.length;
+        const cy = ys.reduce((a, b) => a + b, 0) / ys.length;
+        // 팀 노드는 사각형이 크므로 여유 패딩
+        const pad = 70;
+        const rx = Math.max(...xs.map(x => Math.abs(x - cx))) + pad;
+        const ry = Math.max(...ys.map(y => Math.abs(y - cy))) + pad;
+        const minR = 90;
+        const color = '#a78bfa';
+        const hasWorking = memberTeams.some(n => n.status === 'working');
+
+        hullGroup.append('ellipse')
+          .attr('cx', cx).attr('cy', cy)
+          .attr('rx', Math.max(rx, minR)).attr('ry', Math.max(ry, minR))
+          .attr('fill', color).attr('fill-opacity', hasWorking ? 0.07 : 0.04)
+          .attr('stroke', color).attr('stroke-width', hasWorking ? 1.2 : 0.7)
+          .attr('stroke-opacity', hasWorking ? 0.45 : 0.2)
+          .attr('stroke-dasharray', hasWorking ? '0' : '6,4');
+
+        const workingCount = memberTeams.filter(n => n.status === 'working').length;
+        hullGroup.append('text')
+          .attr('x', cx).attr('y', cy - Math.max(ry, minR) - 6)
+          .attr('text-anchor', 'middle')
+          .attr('font-size', '9px')
+          .attr('fill', color)
+          .attr('font-family', "'JetBrains Mono', monospace")
+          .attr('font-weight', hasWorking ? '700' : '400')
+          .attr('opacity', 0.8)
+          .text(`◉ ${orgNode.label} ·${memberTeams.length}팀${workingCount > 0 ? ` ▶${workingCount}` : ''}`);
       });
 
       // 신경망 시냅스 연결: 로컬 ↔ 원격 호스트 간 데이터 통신 시각화
@@ -2160,6 +2459,53 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
               <div style={{ fontSize: 7.5, color: '#8a9aaa', background: '#100d00', borderRadius: 4, padding: '5px 8px' }}>
                 <div>담당: <span style={{ color: '#FFB74Daa' }}>{hoverNode.provider ?? ''}</span></div>
               </div>
+            </div>
+          ) : hoverNode.nodeType === 'team' ? (
+            /* 팀 노드 툴팁 — 멤버 + 워크플로우 단계별 카운트 */
+            <div>
+              <div style={{ display: 'flex', alignItems: 'center', gap: 6, marginBottom: 8 }}>
+                <span style={{ fontSize: 14, color: hoverNode.teamColor || '#8b5cf6' }}>▣</span>
+                <div>
+                  <div style={{ color: hoverNode.teamColor || '#8b5cf6', fontWeight: 700, fontSize: 11 }}>{hoverNode.label}</div>
+                  <div style={{ color: '#6a7a8a', fontSize: 8 }}>TEAM {hoverNode.status === 'working' ? '· ▶ working' : '· idle'}</div>
+                </div>
+              </div>
+              <div style={{ fontSize: 8, color: '#8a9aaa', marginBottom: 6 }}>
+                멤버: {(hoverNode.teamMembers ?? []).join(', ') || '(없음)'}
+              </div>
+              {hoverNode.currentTask && (
+                <div style={{ fontSize: 8, color: '#22d3eeaa', marginBottom: 6, wordBreak: 'break-all' }}>
+                  ▶ {hoverNode.currentTask.slice(0, 80)}
+                </div>
+              )}
+              <table style={{ fontSize: 7.5, color: '#8a9aaa', width: '100%', borderCollapse: 'collapse' }}>
+                <tbody>
+                  {TEAM_STAGES.map(stage => {
+                    const st = hoverNode.teamWorkflow?.[stage];
+                    return (
+                      <tr key={stage}>
+                        <td style={{ padding: '1px 4px', color: '#aab' }}>{TEAM_STAGE_LABEL[stage]}</td>
+                        <td style={{ padding: '1px 4px', color: st && st.running > 0 ? '#22d3ee' : '#556' }}>▶{st?.running ?? 0}</td>
+                        <td style={{ padding: '1px 4px', color: st && st.completed > 0 ? '#4CAF50' : '#556' }}>✓{st?.completed ?? 0}</td>
+                        <td style={{ padding: '1px 4px', color: st && st.failed > 0 ? '#ef4444' : '#556' }}>✗{st?.failed ?? 0}</td>
+                        <td style={{ padding: '1px 4px', color: '#556' }}>⏸{st?.pending ?? 0}</td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+            </div>
+          ) : hoverNode.nodeType === 'org' ? (
+            /* 회사(AX그룹) 노드 툴팁 */
+            <div>
+              <div style={{ display: 'flex', alignItems: 'center', gap: 6, marginBottom: 6 }}>
+                <span style={{ fontSize: 15, color: '#a78bfa' }}>◉</span>
+                <div>
+                  <div style={{ color: '#a78bfa', fontWeight: 700, fontSize: 11 }}>{hoverNode.label}</div>
+                  <div style={{ color: '#6a7a8a', fontSize: 8 }}>COMPANY · AX GROUP</div>
+                </div>
+              </div>
+              <div style={{ fontSize: 8.5, color: '#8a9aaa' }}>소속 팀 {hoverNode.teamCount ?? 0}개</div>
             </div>
           ) : hoverNode.nodeType === 'task' ? (
             /* 태스크 노드 툴팁 (세포분열 버블) */

@@ -26,7 +26,66 @@ export interface SessionNodeData extends Record<string, unknown> {
 export interface TeamNodeData extends Record<string, unknown> {
   label: string;
   members: string[];
-  activeTask?: string;
+  activeTask?: string | null;
+  organizationId?: string | null;
+  color?: string | null;
+  workflow?: TeamWorkflow;
+  status?: 'working' | 'idle';
+}
+
+/** 회사(AX그룹) 노드 데이터 — type: 'nova-ax' */
+export interface CompanyNodeData extends Record<string, unknown> {
+  label: string;
+  teamCount: number;
+  activeTeams: number;
+}
+
+/** 팀 워크플로우 단계별 태스크 상태 집계 */
+export interface TeamStageCount {
+  pending: number;
+  running: number;
+  completed: number;
+  failed: number;
+}
+
+export interface TeamWorkflow {
+  discussion: TeamStageCount;
+  design: TeamStageCount;
+  implementation: TeamStageCount;
+  review: TeamStageCount;
+  verification: TeamStageCount;
+}
+
+export interface TeamMemberEntry {
+  type: 'provider' | 'session' | 'nco-session';
+  ref: string;
+}
+
+/** GET /api/teams 응답 항목 */
+export interface TeamEntry {
+  id: string;
+  organizationId: string | null;
+  name: string;
+  slug: string;
+  description?: string | null;
+  color?: string | null;
+  lead?: string | null;      // 팀 리더 워커 모델 (예: mlx)
+  charter?: string | null;   // 상시 임무 — team-runner가 일일 자동 디스패치
+  createdAt?: string;
+  updatedAt?: string;
+  members: TeamMemberEntry[];
+  workflow: TeamWorkflow;
+  activeTask: string | null;
+  status: 'working' | 'idle';
+}
+
+/** GET /api/organizations 응답 항목 */
+export interface OrganizationEntry {
+  id: string;
+  name: string;
+  slug: string;
+  teamCount: number;
+  manager?: string | null;   // 조직 관리 주체 (두뇌 세션)
 }
 
 export interface CollabEdgeData extends Record<string, unknown> {
@@ -59,7 +118,7 @@ export interface GraphNode {
   id: string;
   type: 'provider' | 'session' | 'nco-session' | 'team' | 'nova-ax' | 'task' | 'file';
   position: { x: number; y: number };
-  data: ProviderNodeData | SessionNodeData | TeamNodeData | TaskNodeData | FileNodeData;
+  data: ProviderNodeData | SessionNodeData | TeamNodeData | CompanyNodeData | TaskNodeData | FileNodeData;
 }
 
 export interface GraphEdge {
@@ -117,6 +176,7 @@ export interface TaskEntry {
   duration_ms?: number;
   project?: string;
   spawned_by_cli?: string | null;
+  team_id?: string | null;
 }
 
 export const STATUS_COLOR: Record<string, string> = {

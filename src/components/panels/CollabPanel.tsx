@@ -8,6 +8,8 @@ export interface CollabRealtimeEvent {
   timestamp: string;
   id?: string;
   sessionId?: string;
+  collaborationId?: string;
+  collabSessionId?: string;
   topic?: string;
   title?: string;
   round?: number;
@@ -199,7 +201,7 @@ function mergeCollaborationState(base: CollaborationSummary[], events: CollabRea
     .sort((a, b) => eventMs(a.timestamp) - eventMs(b.timestamp));
 
   for (const event of ordered) {
-    const id = event.id;
+    const id = event.collaborationId ?? event.id;
     if (!id) continue;
     const current = map.get(id) ?? {
       id,
@@ -272,13 +274,13 @@ function buildFeedItems(events: CollabRealtimeEvent[], discussions: DiscussionVi
       }
 
       const detail = [
-        event.title ?? event.id ?? 'collab',
+        event.title ?? event.collaborationId ?? event.id ?? 'collab',
         typeof event.participantCount === 'number' ? `${event.participantCount} participants` : '',
         event.contentPreview ? trimText(event.contentPreview, 42) : '',
         event.resultPreview ? trimText(event.resultPreview, 42) : '',
       ].filter(Boolean).join(' · ');
       return {
-        key: `${event.type}:${event.id ?? index}:${event.timestamp}`,
+        key: `${event.type}:${event.collaborationId ?? event.id ?? index}:${event.timestamp}`,
         label: event.type.replace('collab:', 'collab/'),
         detail,
         tone: '#FFB74D',
