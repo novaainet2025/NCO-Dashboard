@@ -1,7 +1,9 @@
 import { useState, useMemo, useCallback, useEffect, useRef } from 'react';
+import { Routes, Route, useNavigate, useLocation } from 'react-router-dom';
 import './App.css';
 
 import { useNCOGraph, parseNcoTs } from './hooks/useNCOGraph';
+import WorkReportsPage from './pages/WorkReportsPage';
 import type { FleetHost, FleetAgent } from './hooks/useNCOGraph';
 import { PhysicsGraph } from './components/canvas/PhysicsGraph';
 import type { CollabRealtimeEvent } from './components/panels/CollabPanel';
@@ -69,6 +71,10 @@ function AgentToastWatcher({ agents, tasks }: { agents: import('./types').AgentE
 }
 
 export default function App() {
+  const navigate = useNavigate();
+  const location = useLocation();
+  const isWorkReports = location.pathname === '/work-reports';
+
   const { graphData, agents, tasks, sessions, mlxLatency, heatmap, isMessages, fleetData, ncoHealth, connected, liveActivities, projects, memoryOverview, contextNotes, sessionStatusMap, teams, organizations, refresh, fleetRefresh } = useNCOGraph();
   const [selectedNodeId, setSelectedNodeId] = useState<string | null>(null);
   const [showTeamModal, setShowTeamModal] = useState(false);
@@ -1213,6 +1219,28 @@ export default function App() {
       {/* TopBar */}
       <div className="top-bar">
         <span className="top-bar-title">NCO MESH</span>
+        
+        {/* Toggle Segment */}
+        <div style={{ display: 'flex', background: '#12122a', borderRadius: 4, padding: 2, marginLeft: 8 }}>
+          <button 
+            onClick={() => navigate('/')}
+            style={{ 
+              background: !isWorkReports ? '#2a2a4e' : 'transparent', 
+              border: 'none', borderRadius: 3, color: !isWorkReports ? '#fff' : '#667',
+              fontSize: 9, padding: '2px 8px', cursor: 'pointer', fontFamily: "'JetBrains Mono', monospace"
+            }}
+          >Graph</button>
+          <button 
+            onClick={() => navigate('/work-reports')}
+            style={{ 
+              background: isWorkReports ? '#2a2a4e' : 'transparent', 
+              border: 'none', borderRadius: 3, color: isWorkReports ? '#fff' : '#667',
+              fontSize: 9, padding: '2px 8px', cursor: 'pointer', fontFamily: "'JetBrains Mono', monospace",
+              marginLeft: 2
+            }}
+          >업무보고</button>
+        </div>
+
         {/* 에이전트 (로컬+원격) */}
         <span className="top-bar-stat" title={`로컬: ${agents.length} / 원격: ${globalFleetStats.total - agents.length}`}>
           에이전트{' '}
@@ -1507,7 +1535,9 @@ export default function App() {
       </div>
 
       {/* Main — 레이아웃은 항상 100%, 스케일은 CSS 변수로 내부 요소에만 적용 */}
-      <div className="main-layout">
+      <Routes>
+        <Route path="/" element={
+          <div className="main-layout">
         <div className="graph-wrap" style={{ position: 'relative' }}>
           {/* 우상단 — 이 Mac 통합 메모리 사용량 */}
           <div style={{ position: 'absolute', top: 14, right: 14, zIndex: 11, pointerEvents: 'none' }}>
@@ -1616,6 +1646,9 @@ export default function App() {
           />
         </div>
       </div>
+        } />
+        <Route path="/work-reports" element={<WorkReportsPage />} />
+      </Routes>
 
       {/* ── 팀 / 회사(AX그룹) 생성 모달 ── */}
       {showTeamModal && (

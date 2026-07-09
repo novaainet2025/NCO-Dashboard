@@ -77,6 +77,8 @@ export interface TeamEntry {
   workflow: TeamWorkflow;
   activeTask: string | null;
   status: 'working' | 'idle';
+  isAlwaysOn?: boolean;
+  isActive?: boolean;
 }
 
 /** GET /api/organizations 응답 항목 */
@@ -86,6 +88,8 @@ export interface OrganizationEntry {
   slug: string;
   teamCount: number;
   manager?: string | null;   // 조직 관리 주체 (두뇌 세션)
+  isAlwaysOn?: boolean;
+  isActive?: boolean;
 }
 
 export interface CollabEdgeData extends Record<string, unknown> {

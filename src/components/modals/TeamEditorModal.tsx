@@ -18,6 +18,8 @@ export function TeamEditorModal({ agents, sessions, organizations, onClose, onCr
   const [description, setDescription] = useState('');
   const [organizationId, setOrganizationId] = useState('');
   const [color, setColor] = useState(COLOR_PRESETS[0]);
+  const [isAlwaysOn, setIsAlwaysOn] = useState(true);
+  const [isActive, setIsActive] = useState(true);
   const [selectedMembers, setSelectedMembers] = useState<Map<string, TeamMemberEntry>>(new Map());
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState('');
@@ -46,6 +48,8 @@ export function TeamEditorModal({ agents, sessions, organizations, onClose, onCr
           description: description.trim() || undefined,
           organizationId: organizationId || undefined,
           color,
+          isAlwaysOn,
+          isActive,
           members: [...selectedMembers.values()],
         }),
       });
@@ -90,6 +94,30 @@ export function TeamEditorModal({ agents, sessions, organizations, onClose, onCr
               border: color === c ? '2px solid #fff' : '2px solid transparent',
             }} />
           ))}
+        </div>
+
+        <label style={labelStyle}>작업 유형 *</label>
+        <div style={{ display: 'flex', gap: 12, marginBottom: 10, fontSize: 10, color: '#a78bfa' }}>
+          <label style={{ display: 'flex', alignItems: 'center', gap: 4, cursor: 'pointer' }}>
+            <input type="radio" checked={isAlwaysOn} onChange={() => setIsAlwaysOn(true)} />
+            상시 작업
+          </label>
+          <label style={{ display: 'flex', alignItems: 'center', gap: 4, cursor: 'pointer' }}>
+            <input type="radio" checked={!isAlwaysOn} onChange={() => setIsAlwaysOn(false)} />
+            일회성 작업
+          </label>
+        </div>
+
+        <label style={labelStyle}>상태 *</label>
+        <div style={{ display: 'flex', gap: 12, marginBottom: 10, fontSize: 10, color: '#a78bfa' }}>
+          <label style={{ display: 'flex', alignItems: 'center', gap: 4, cursor: 'pointer' }}>
+            <input type="radio" checked={isActive} onChange={() => setIsActive(true)} />
+            활성
+          </label>
+          <label style={{ display: 'flex', alignItems: 'center', gap: 4, cursor: 'pointer' }}>
+            <input type="radio" checked={!isActive} onChange={() => setIsActive(false)} />
+            비활성
+          </label>
         </div>
 
         <label style={labelStyle}>멤버 — 프로바이더</label>

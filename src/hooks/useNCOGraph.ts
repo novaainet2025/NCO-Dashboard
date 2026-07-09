@@ -463,6 +463,8 @@ export function useNCOGraph() {
               // 리밋 단일 신호: statusline과 동일하게 gate.available===false 사용
               // (status=error뿐 아니라 gate로 리밋된 idle 프로바이더도 표시 — 표면 간 일치)
               limited: (agent as unknown as { gate?: { available?: boolean } }).gate?.available === false,
+              cooldownUntil: (agent as unknown as { gate?: { cooldownUntil?: string | null } }).gate?.cooldownUntil ?? null,
+              gateReason: (agent as unknown as { gate?: { reason?: string | null } }).gate?.reason ?? null,
             },
           };
         });

@@ -116,6 +116,20 @@ function getRemoteTaskSummary(d: any): string {
   return `[${provider}] ${slicedPrompt}${elapsedStr}`;
 }
 
+// 리밋 해제 카운트다운: "13:07 해제 ·27m" (해제 시각 + 남은 시간)
+function fmtCooldown(until: string | null | undefined): string {
+  if (!until) return '';
+  const t = Date.parse(until);
+  if (Number.isNaN(t)) return '';
+  const ms = t - Date.now();
+  if (ms <= 0) return '해제 대기'; // cooldown 경과 — 다음 probe에서 풀림
+  const d = new Date(t);
+  const clock = `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
+  const mins = Math.ceil(ms / 60000);
+  const rel = mins < 60 ? `${mins}m` : `${Math.floor(mins / 60)}h${mins % 60 ? `${mins % 60}m` : ''}`;
+  return `${clock} 해제 ·${rel}`;
+}
+
 // 경과 시간 계산 함수 (예: 3m, 45s)
 function getElapsedTime(since: string | null | undefined): string {
   if (!since) return '';
@@ -128,6 +142,14 @@ function getElapsedTime(since: string | null | undefined): string {
   return `${hours}h`;
 }
 
+function getHostGroupKey(host: string): string {
+  return `host:${host.toLowerCase()}`;
+}
+
+function getOrgGroupKey(orgId: string): string {
+  return orgId.startsWith('org:') ? orgId : `org:${orgId}`;
+}
+
 // ── 타입 ─────────────────────────────────────────────────────────
 interface SimNode extends d3.SimulationNodeDatum {
   id: string;
@@ -135,6 +157,8 @@ interface SimNode extends d3.SimulationNodeDatum {
   role: string;
   status: string;
   limited?: boolean;   // gate.available===false (statusline과 동일한 리밋 단일신호)
+  cooldownUntil?: string | null; // gate.cooldownUntil — 리밋/서킷 해제 예정 시각
+  gateReason?: string | null;    // gate.reason — 'quota'(진짜 리밋) | 'generic'(오류성 쿨다운)
   score: number;
   enabled: boolean;
   taskCount: number;
@@ -143,7 +167,7 @@ interface SimNode extends d3.SimulationNodeDatum {
   p95LatencyMs: number;
   currentTask: string | null;
   pendingCount: number;   // 대기 중 태스크 수
-  nodeType: 'provider' | 'session' | 'nco-session' | 'task' | 'file' | 'team' | 'org';
+  nodeType: 'provider' | 'session' | 'nco-session' | 'task' | 'file' | 'team' | 'org' | 'group-badge';
   circuitState?: 'closed' | 'half-open' | 'open'; // CircuitBreaker
   consecutiveFailures: number; // 연속 실패 횟수
   lastError: string | null;    // 마지막 오류 메시지
@@ -165,6 +189,15 @@ interface SimNode extends d3.SimulationNodeDatum {
   teamColor?: string | null;
   teamCount?: number;   // org: 소속 팀 수
   orgId?: string | null; // team: 소속 회사
+  workingMemberIds?: string[];
+  workingMemberNames?: string[];
+  workingTeamLabel?: string | null;
+  groupKey?: string;
+  groupKind?: 'host' | 'org';
+  memberCount?: number;
+  workingCount?: number;
+  idleCount?: number;
+  errorCount?: number;
 }
 
 interface SimLink extends d3.SimulationLinkDatum<SimNode> {
@@ -172,6 +205,105 @@ interface SimLink extends d3.SimulationLinkDatum<SimNode> {
   strength: number;
   active: boolean;  // 한쪽이라도 working이면 true
   edgeType?: 'task' | 'file' | 'session' | 'fleet' | 'ax' | 'team';
+}
+
+interface HullDatum {
+  key: string;
+  groupKey: string;
+  kind: 'host' | 'org';
+  color: string;
+  name: string;
+  cx: number;
+  cy: number;
+  rx: number;
+  ry: number;
+  labelY: number;
+  labelText: string;
+  isCollapsed: boolean;
+  fillOpacity: number;
+  strokeWidth: number;
+  strokeOpacity: number;
+  strokeDasharray: string;
+  labelOpacity: number;
+  fontWeight: '400' | '700';
+  memberCount: number;
+  workingCount: number;
+  idleCount: number;
+  errorCount: number;
+}
+
+interface GroupStatusSummary {
+  memberCount: number;
+  workingCount: number;
+  idleCount: number;
+  errorCount: number;
+  hasWorking: boolean;
+  hasError: boolean;
+}
+
+function summarizeStatuses(statuses: string[]): GroupStatusSummary {
+  const workingCount = statuses.filter(status => status === 'working').length;
+  const idleCount = statuses.filter(status => status === 'idle').length;
+  const errorCount = statuses.filter(status => status === 'error').length;
+  return {
+    memberCount: statuses.length,
+    workingCount,
+    idleCount,
+    errorCount,
+    hasWorking: workingCount > 0,
+    hasError: errorCount > 0,
+  };
+}
+
+function summarizeGroupStatus(groupNodes: SimNode[]): GroupStatusSummary {
+  return summarizeStatuses(groupNodes.map(getEffectiveNodeStatus));
+}
+
+function getGroupStatusSuffix(summary: GroupStatusSummary): string {
+  if (summary.hasError) return ' ⚠';
+  if (summary.hasWorking) return ` ▶${summary.workingCount}`;
+  return '';
+}
+
+function hasWorkingMembers(node: Pick<SimNode, 'nodeType' | 'workingMemberIds'>): boolean {
+  return node.nodeType === 'team' && (node.workingMemberIds?.length ?? 0) > 0;
+}
+
+function isEffectivelyWorking(node: Pick<SimNode, 'nodeType' | 'status' | 'workingMemberIds'>): boolean {
+  return node.status === 'working' || hasWorkingMembers(node);
+}
+
+function getEffectiveNodeStatus(node: SimNode): string {
+  return isEffectivelyWorking(node) ? 'working' : node.status;
+}
+
+interface WorkingTeamMeta {
+  workingMemberIds: string[];
+  workingMemberNames: string[];
+}
+
+function formatWorkingMemberLabel(names: string[]): string {
+  if (names.length === 0) return '';
+  const visible = names.slice(0, 3).join(',');
+  return `⚡ ${visible}${names.length > 3 ? '+…' : ''}`;
+}
+
+interface HullSynapseDatum {
+  key: string;
+  pathD: string;
+  color: string;
+  width: number;
+  opacity: number;
+  dasharray: string;
+  className: string;
+  glow: boolean;
+  glowWidth: number;
+  glowOpacity: number;
+  pulse: boolean;
+  pulseX: number;
+  pulseY: number;
+  pulseR: number;
+  pulseOpacity: number;
 }
 
 // CircuitBreaker 색상
@@ -208,6 +340,11 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
   const [hoverPos, setHoverPos] = useState({ x: 0, y: 0 });
   const [dims, setDims] = useState({ w: 800, h: 600 });
   const [showHelp, setShowHelp] = useState(false);
+  const [collapsedGroups, setCollapsedGroups] = useState<Set<string>>(() => {
+    const stored = localStorage.getItem('nco-graph-collapsed');
+    return stored ? new Set(JSON.parse(stored)) : new Set();
+  });
+  const collapsedGroupCentersRef = useRef<Map<string, { x: number; y: number }>>(new Map());
 
   // "?" 키로 단축키 도움말 토글
   useEffect(() => {
@@ -218,6 +355,26 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
     window.addEventListener('keydown', handler);
     return () => window.removeEventListener('keydown', handler);
   }, []);
+
+  // 그룹 collapse 상태 저장
+  useEffect(() => {
+    localStorage.setItem('nco-graph-collapsed', JSON.stringify([...collapsedGroups]));
+  }, [collapsedGroups]);
+
+  // 그룹 토글 함수
+  const toggleGroupCollapse = (groupId: string, center?: { x: number; y: number }) => {
+    setCollapsedGroups(prev => {
+      const next = new Set(prev);
+      if (next.has(groupId)) {
+        next.delete(groupId);
+        collapsedGroupCentersRef.current.delete(groupId);
+      } else {
+        if (center) collapsedGroupCentersRef.current.set(groupId, center);
+        next.add(groupId);
+      }
+      return next;
+    });
+  };
 
   const agentMap = useRef<Map<string, AgentEntry>>(new Map());
   useEffect(() => {
@@ -265,6 +422,61 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
     }
     return m;
   }, [tasks]);
+
+  const rawNodeId = useCallback((id: string) => id.replace(/^(provider|session|nco-session):/, ''), []);
+
+  const workingTeamMeta = useMemo(() => {
+    const liveAgentMap = new Map(agents.map(agent => [agent.id, agent]));
+    const effectiveStatusById = new Map<string, string>();
+    const labelById = new Map<string, string>();
+    const teamLabels = new Map<string, string>();
+    const teamMembersById = new Map<string, string[]>();
+
+    nodes.forEach(nd => {
+      const fallbackStatus = (nd.data.status as string | undefined) ?? 'online';
+      const agentStatus = liveAgentMap.get(nd.id)?.status;
+      effectiveStatusById.set(nd.id, agentStatus ?? fallbackStatus);
+      effectiveStatusById.set(rawNodeId(nd.id), agentStatus ?? fallbackStatus);
+      const label = (nd.data.label as string | undefined) ?? nd.id;
+      labelById.set(nd.id, label);
+      labelById.set(rawNodeId(nd.id), label);
+      if (nd.type === 'team') {
+        teamLabels.set(nd.id, label);
+        teamMembersById.set(nd.id, ((nd.data.members as string[]) ?? []));
+      }
+    });
+
+    const byTeamId = new Map<string, WorkingTeamMeta>();
+    const byMemberId = new Map<string, string[]>();
+    const firstTeamLabelByMemberId = new Map<string, string>();
+
+    teamMembersById.forEach((memberIds, teamId) => {
+      const memberEntries = memberIds
+        .map(memberId => ({
+          id: memberId,
+          rawId: rawNodeId(memberId),
+          status: effectiveStatusById.get(memberId) ?? effectiveStatusById.get(rawNodeId(memberId)) ?? 'online',
+          label: labelById.get(memberId) ?? labelById.get(rawNodeId(memberId)) ?? rawNodeId(memberId),
+        }))
+        .filter(member => member.status === 'working');
+      const workingMemberIds = memberEntries.map(member => member.id);
+      const workingMemberNames = memberEntries.map(member => member.label);
+      byTeamId.set(teamId, { workingMemberIds, workingMemberNames });
+
+      if (workingMemberIds.length === 0) return;
+      const teamLabel = teamLabels.get(teamId) ?? teamId;
+      memberEntries.forEach(member => {
+        const current = byMemberId.get(member.id) ?? byMemberId.get(member.rawId) ?? [];
+        const next = [...current, teamId];
+        byMemberId.set(member.id, next);
+        byMemberId.set(member.rawId, next);
+        if (!firstTeamLabelByMemberId.has(member.id)) firstTeamLabelByMemberId.set(member.id, teamLabel);
+        if (!firstTeamLabelByMemberId.has(member.rawId)) firstTeamLabelByMemberId.set(member.rawId, teamLabel);
+      });
+    });
+
+    return { byTeamId, byMemberId, firstTeamLabelByMemberId };
+  }, [agents, nodes, rawNodeId]);
 
   // 컨테이너 크기 추적
   useEffect(() => {
@@ -349,9 +561,17 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
         from { stroke-dashoffset: 12; }
         to   { stroke-dashoffset: 0; }
       }
+      @keyframes org-hull-dash-spin {
+        from { stroke-dashoffset: 0; }
+        to   { stroke-dashoffset: -36; }
+      }
       @keyframes pulse-soft {
         0%, 100% { opacity: 0.6; }
         50%      { opacity: 1.0; }
+      }
+      @keyframes team-stage-working-blink {
+        0%, 100% { opacity: 1; }
+        50%      { opacity: 0.4; }
       }
       @keyframes pulse-ring-expand {
         0%   { r: ${NODE_R + 2}; stroke-opacity: 0.6; }
@@ -410,6 +630,21 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
       }
       .node-error {
         animation: red-glow-pulse 1.8s ease-in-out infinite;
+      }
+      .org-hull-working {
+        animation: org-hull-dash-spin 2s linear infinite;
+      }
+      .team-card-working {
+        animation: cyan-pulse-glow 1.8s ease-in-out infinite;
+      }
+      .team-stage-working {
+        animation: team-stage-working-blink 1.2s ease-in-out infinite;
+      }
+      .team-collapse-toggle {
+        transition: opacity 0.2s ease;
+      }
+      .team-collapse-toggle:hover {
+        opacity: 0.7;
       }
     `);
 
@@ -473,6 +708,8 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
 
     // 그룹 헐(hull) 레이어 — 노드 아래에 배경으로 렌더
     const hullGroup = g.append('g').attr('class', 'hulls');
+    const hullClusterLayer = hullGroup.append('g').attr('class', 'hull-clusters');
+    const hullSynapseLayer = hullGroup.append('g').attr('class', 'hull-synapses');
 
     const simNodes: SimNode[] = nodes.map((n, i) => {
       const existing = existingMap.get(n.id);
@@ -543,12 +780,19 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
       const agentTaskList = tasksByAgent.get(n.id) ?? [];
       const pendingCount = agentTaskList.filter(t => t.status === 'pending').length;
       const health = agent?.health as any;
+      const baseStatus = agent?.status ?? (n.data.status as string ?? 'online');
+      const workingTeam = isTeam ? workingTeamMeta.byTeamId.get(n.id) : null;
+      const effectiveStatus = isTeam && ((workingTeam?.workingMemberIds.length ?? 0) > 0 || baseStatus === 'working')
+        ? 'working'
+        : baseStatus;
       return {
         id: n.id,
         label: n.data.label as string ?? n.id,
         role: (n.data.role as string) ?? (isSession ? 'Session' : isTask ? 'Task' : isFile ? 'File' : isTeam ? 'Team' : isOrg ? 'Company' : 'Agent'),
-        status: agent?.status ?? (n.data.status as string ?? 'online'),
+        status: effectiveStatus,
         limited: ((agent as any)?.gate?.available === false) || (n.data.limited as boolean ?? false),
+        cooldownUntil: (agent as any)?.gate?.cooldownUntil ?? (n.data.cooldownUntil as string | null) ?? null,
+        gateReason: (agent as any)?.gate?.reason ?? (n.data.gateReason as string | null) ?? null,
         score: (n.data.score as number) ?? 0,
         enabled: n.data.enabled !== false,
         taskCount: (n.data.taskCount as number) ?? 0,
@@ -584,37 +828,216 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
         teamColor: isTeam ? ((n.data.color as string | null) ?? null) : undefined,
         teamCount: isOrg ? ((n.data.teamCount as number) ?? 0) : undefined,
         orgId: isTeam ? ((n.data.organizationId as string | null) ?? null) : undefined,
+        workingMemberIds: isTeam ? (workingTeam?.workingMemberIds ?? []) : undefined,
+        workingMemberNames: isTeam ? (workingTeam?.workingMemberNames ?? []) : undefined,
+        workingTeamLabel: !isTeam && !isOrg && !isTask && !isFile
+          ? (workingTeamMeta.firstTeamLabelByMemberId.get(n.id) ?? workingTeamMeta.firstTeamLabelByMemberId.get(rawNodeId(n.id)) ?? null)
+          : undefined,
       };
     });
-
-    const nodeById = new Map(simNodes.map(n => [n.id, n]));
-
-    const simLinks: SimLink[] = edges
-      .filter(e => nodeById.has(e.source) && nodeById.has(e.target))
-      .map(e => {
-        const src = nodeById.get(e.source);
-        const tgt = nodeById.get(e.target);
-        const et = e.data?.type as string | undefined;
-        // sel-task/sel-proj 엣지: 강한 탄성 (부모 근처 유지)
-        const isSelEdge = e.id.startsWith('sel-task-e:') || e.id.startsWith('sel-proj-e:');
-        const isTaskEdge = src?.nodeType === 'task' || tgt?.nodeType === 'task';
-        return {
-          id: e.id,
-          source: e.source,
-          target: e.target,
-          strength: isSelEdge ? 0.6 : isTaskEdge ? 0.4
-            : (et === 'ax' || et === 'team') ? 0.35
-            : (src?.nodeType === 'nco-session' || tgt?.nodeType === 'nco-session') ? 0.8
-            : (src?.nodeType === 'session' || tgt?.nodeType === 'session') ? 0.5
-            : Math.min((e.style?.strokeWidth ?? 1) / 5, 0.5),
-          active: src?.status === 'working' || tgt?.status === 'working',
-          edgeType: (et === 'task' || et === 'file' || et === 'session' || et === 'fleet' || et === 'ax' || et === 'team')
-            ? et as SimLink['edgeType']
-            : (src?.nodeType === 'task' || tgt?.nodeType === 'task' ? 'task'
-              : src?.nodeType === 'file' || tgt?.nodeType === 'file' ? 'file'
-              : undefined),
-        };
+    const teamMembersById = new Map<string, string[]>();
+    const teamIdsByOrg = new Map<string, string[]>();
+    nodes.forEach(nd => {
+      if (nd.type !== 'team') return;
+      const memberIds = ((nd.data.members as string[]) ?? []);
+      teamMembersById.set(nd.id, memberIds);
+      const orgId = (nd.data.organizationId as string | null) ?? null;
+      if (!orgId) return;
+      const existing = teamIdsByOrg.get(orgId) ?? [];
+      existing.push(nd.id);
+      teamIdsByOrg.set(orgId, existing);
+    });
+    const parentTeamsByMemberId = new Map<string, string[]>();
+    teamMembersById.forEach((memberIds, teamId) => {
+      memberIds.forEach(memberId => {
+        const existing = parentTeamsByMemberId.get(memberId) ?? [];
+        existing.push(teamId);
+        parentTeamsByMemberId.set(memberId, existing);
       });
+    });
+    const parentTeamsForNode = (nodeId: string) =>
+      parentTeamsByMemberId.get(nodeId) ?? parentTeamsByMemberId.get(rawNodeId(nodeId)) ?? [];
+    const isHostBackedNode = (node: SimNode) =>
+      node.nodeType !== 'team' && node.nodeType !== 'org' && node.nodeType !== 'task' && node.nodeType !== 'file';
+
+    const hiddenTeamsByOrg = new Set<string>();
+    teamIdsByOrg.forEach((teamIds, orgId) => {
+      if (!collapsedGroups.has(getOrgGroupKey(orgId))) return;
+      teamIds.forEach(teamId => hiddenTeamsByOrg.add(teamId));
+    });
+
+    // 필터링: 축소된 그룹의 멤버 노드 제외 + host/org 접힘은 합성 sim 노드로 치환
+    const visibleNodeIds = new Set<string>();
+    const allSimNodes = simNodes;  // 원본 reference 저장
+    const collapsedGroupNodeIds = new Map<string, Set<string>>();
+    const collapsedGroupByNodeId = new Map<string, string>();
+    const simNodeById = new Map(allSimNodes.map(n => [n.id, n]));
+    const markNodeCollapsedInto = (nodeId: string, groupKey: string) => {
+      collapsedGroupByNodeId.set(nodeId, groupKey);
+      const rawId = rawNodeId(nodeId);
+      collapsedGroupByNodeId.set(rawId, groupKey);
+      if (!collapsedGroupNodeIds.has(groupKey)) collapsedGroupNodeIds.set(groupKey, new Set());
+      collapsedGroupNodeIds.get(groupKey)!.add(nodeId);
+    };
+
+    allSimNodes.forEach(n => {
+      if (n.nodeType === 'team') {
+        if (hiddenTeamsByOrg.has(n.id)) {
+          markNodeCollapsedInto(n.id, getOrgGroupKey(n.orgId ?? ''));
+          return;
+        }
+        visibleNodeIds.add(n.id);
+        return;
+      }
+
+      if (n.nodeType === 'org') {
+        const orgGroupKey = getOrgGroupKey(n.id);
+        if (collapsedGroups.has(orgGroupKey)) {
+          markNodeCollapsedInto(n.id, orgGroupKey);
+          return;
+        }
+        visibleNodeIds.add(n.id);
+        return;
+      }
+
+      if (isHostBackedNode(n) && n.host && collapsedGroups.has(getHostGroupKey(n.host))) {
+        markNodeCollapsedInto(n.id, getHostGroupKey(n.host));
+        return;
+      }
+
+      const parentTeams = parentTeamsForNode(n.id);
+      const hiddenByCollapsedTeam = parentTeams.some(teamId => collapsedGroups.has(teamId));
+      if (hiddenByCollapsedTeam) {
+        return;
+      }
+
+      visibleNodeIds.add(n.id);
+    });
+
+    const collapsedGroupNodes: SimNode[] = [];
+    collapsedGroupNodeIds.forEach((nodeIds, groupKey) => {
+      const groupNodes = [...nodeIds]
+        .map(nodeId => simNodeById.get(nodeId))
+        .filter((node): node is SimNode => !!node);
+      if (groupNodes.length === 0) return;
+
+      const existing = existingMap.get(`grpnode:${groupKey}`);
+      const storedCenter = collapsedGroupCentersRef.current.get(groupKey);
+      const avgX = groupNodes.reduce((sum, node) => sum + (node.x ?? 0), 0) / groupNodes.length;
+      const avgY = groupNodes.reduce((sum, node) => sum + (node.y ?? 0), 0) / groupNodes.length;
+      const isHostGroup = groupKey.startsWith('host:');
+      const groupLabel = isHostGroup
+        ? groupKey.replace(/^host:/, '')
+        : (groupNodes.find(node => node.nodeType === 'org')?.label ?? groupKey.replace(/^org:/, ''));
+      const groupStatus = summarizeGroupStatus(groupNodes);
+      const host = isHostGroup ? groupKey.replace(/^host:/, '') : undefined;
+
+      collapsedGroupNodes.push({
+        id: `grpnode:${groupKey}`,
+        label: groupLabel,
+        role: isHostGroup ? 'Collapsed Host Group' : 'Collapsed Org Group',
+        status: groupStatus.hasError ? 'error' : groupStatus.hasWorking ? 'working' : 'online',
+        score: 0,
+        enabled: true,
+        taskCount: 0,
+        successRate: 0,
+        avgDurationMs: 0,
+        p95LatencyMs: 0,
+        currentTask: null,
+        pendingCount: 0,
+        nodeType: 'group-badge',
+        consecutiveFailures: 0,
+        lastError: null,
+        host,
+        failedLast24h: 0,
+        x: existing?.x ?? storedCenter?.x ?? avgX,
+        y: existing?.y ?? storedCenter?.y ?? avgY,
+        vx: existing?.vx ?? 0,
+        vy: existing?.vy ?? 0,
+        fx: undefined,
+        fy: undefined,
+        homeX: existing?.homeX ?? storedCenter?.x ?? avgX,
+        homeY: existing?.homeY ?? storedCenter?.y ?? avgY,
+        groupKey,
+        groupKind: isHostGroup ? 'host' : 'org',
+        memberCount: groupStatus.memberCount,
+        workingCount: groupStatus.workingCount,
+        idleCount: groupStatus.idleCount,
+        errorCount: groupStatus.errorCount,
+        teamColor: isHostGroup ? (HOST_COLOR_MAP[groupLabel] ?? '#5c6bc0') : '#a78bfa',
+      });
+    });
+
+    // 표시할 노드만 필터링 + 접힌 host/org 그룹 합성 노드 추가
+    const filteredSimNodes = simNodes.filter(n => visibleNodeIds.has(n.id));
+    filteredSimNodes.push(...collapsedGroupNodes);
+    const nodeById = new Map(filteredSimNodes.map(n => [n.id, n]));
+
+    const edgeTypePriority: Record<NonNullable<SimLink['edgeType']>, number> = {
+      task: 6,
+      file: 5,
+      team: 4,
+      ax: 3,
+      session: 2,
+      fleet: 1,
+    };
+    const reroutedLinkMap = new Map<string, SimLink>();
+    edges.forEach(e => {
+      const mappedSource = collapsedGroupByNodeId.get(e.source) ? `grpnode:${collapsedGroupByNodeId.get(e.source)}` : e.source;
+      const mappedTarget = collapsedGroupByNodeId.get(e.target) ? `grpnode:${collapsedGroupByNodeId.get(e.target)}` : e.target;
+      if (mappedSource === mappedTarget) return;
+      if (!nodeById.has(mappedSource) || !nodeById.has(mappedTarget)) return;
+
+      const src = nodeById.get(mappedSource);
+      const tgt = nodeById.get(mappedTarget);
+      const et = e.data?.type as string | undefined;
+      const isSelEdge = e.id.startsWith('sel-task-e:') || e.id.startsWith('sel-proj-e:');
+      const isTaskEdge = src?.nodeType === 'task' || tgt?.nodeType === 'task';
+      const nextEdgeType = (et === 'task' || et === 'file' || et === 'session' || et === 'fleet' || et === 'ax' || et === 'team')
+        ? et as SimLink['edgeType']
+        : (src?.nodeType === 'task' || tgt?.nodeType === 'task' ? 'task'
+          : src?.nodeType === 'file' || tgt?.nodeType === 'file' ? 'file'
+          : undefined);
+      const nextStrength = isSelEdge ? 0.6 : isTaskEdge ? 0.4
+        : (et === 'ax') ? 0.35
+        : (et === 'team') ? 0.02
+        : (src?.nodeType === 'nco-session' || tgt?.nodeType === 'nco-session') ? 0.8
+        : (src?.nodeType === 'session' || tgt?.nodeType === 'session') ? 0.5
+        : Math.min((e.style?.strokeWidth ?? 1) / 5, 0.5);
+      const isWorkingTeamEdge = nextEdgeType === 'team' && !!src && !!tgt && (() => {
+        const teamNode = src.nodeType === 'team' ? src : tgt.nodeType === 'team' ? tgt : null;
+        const memberNode = teamNode === src ? tgt : teamNode === tgt ? src : null;
+        if (!teamNode || !memberNode) return false;
+        const teamWorkingMembers = teamNode.workingMemberIds ?? [];
+        const memberRawId = rawNodeId(memberNode.id);
+        return isEffectivelyWorking(teamNode) && (
+          teamWorkingMembers.includes(memberNode.id) ||
+          teamWorkingMembers.includes(memberRawId)
+        );
+      })();
+      const isActiveLink = isWorkingTeamEdge || src?.status === 'working' || tgt?.status === 'working';
+
+      const dedupeKey = [mappedSource, mappedTarget].sort().join('::');
+      const existing = reroutedLinkMap.get(dedupeKey);
+      if (!existing) {
+        reroutedLinkMap.set(dedupeKey, {
+          id: `agg:${dedupeKey}`,
+          source: mappedSource,
+          target: mappedTarget,
+          strength: nextStrength,
+          active: isActiveLink,
+          edgeType: nextEdgeType,
+        });
+        return;
+      }
+
+      existing.active = existing.active || isActiveLink;
+      existing.strength = Math.max(existing.strength, nextStrength);
+      if (nextEdgeType && (!existing.edgeType || edgeTypePriority[nextEdgeType] > edgeTypePriority[existing.edgeType])) {
+        existing.edgeType = nextEdgeType;
+      }
+    });
+    const simLinks: SimLink[] = [...reroutedLinkMap.values()];
 
     // ── d3 force 시뮬레이션 ──────────────────────────────────────
     simRef.current?.stop();
@@ -628,11 +1051,12 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
       // org 그룹(회사+팀)도 클러스터로 편입 — 그룹 영역끼리 겹침 방지 (가독성)
       const clusterKeyOf = (n: SimNode): string | null =>
         n.host ? n.host
+        : n.nodeType === 'group-badge' && n.groupKind === 'org' ? `orggrp:${n.groupKey?.replace(/^org:/, '') ?? 'none'}`
         : n.nodeType === 'org' ? `orggrp:${n.id.replace(/^org:/, '')}`
         : n.nodeType === 'team' ? `orggrp:${n.orgId ?? 'none'}`
         : null;
       const hostCentroids = new Map<string, { x: number; y: number; count: number; nodes: SimNode[]; radius: number }>();
-      simNodes.forEach(n => {
+      filteredSimNodes.forEach(n => {
         const key = clusterKeyOf(n);
         if (!key) return;
         const entry = hostCentroids.get(key);
@@ -660,7 +1084,7 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
       });
 
       // 클러스터 중심 간 반발 — 동적 minDist = radiusA + radiusB + padding
-      const PADDING = 80;  // 최소 여백 (축소: 무한 확산 방지)
+      const PADDING = 180;  // 대폭 확장: 무한 확산 방지하면서 그룹 겹침 완전 방지
       const hosts = [...hostCentroids.keys()];
       for (let i = 0; i < hosts.length; i++) {
         for (let j = i + 1; j < hosts.length; j++) {
@@ -672,8 +1096,8 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
           const dist = Math.sqrt(dx * dx + dy * dy) || 1;
           if (dist < minDist) {
             const overlap = (minDist - dist) / minDist;
-            // alpha 비례 감쇠: 안정 시 force 자연 소멸
-            const strength = (0.06 + overlap * 0.12) * Math.min(alpha * 10, 1);
+            // alpha 비례 감쇠: 겹침이 클수록 반발력을 2~3배 높여 강하게 밀어냄
+            const strength = (0.2 + overlap * 0.4) * Math.min(alpha * 10, 1);
             const force = (minDist - dist) / dist * strength;
             const fx = dx * force;
             const fy = dy * force;
@@ -704,9 +1128,9 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
       const tgtN = nodeById.get(tgtId);
       if (srcN?.nodeType === 'task' || tgtN?.nodeType === 'task') return 55;
       if (srcN?.nodeType === 'file' || tgtN?.nodeType === 'file') return 40;
-      // 회사 ↔ 팀: 조직 계층 간격 / 팀 ↔ 멤버: 멤버십 간격
+      // 회사 ↔ 팀: 조직 계층 간격 / 팀 ↔ 멤버: 서로 다른 클러스터이므로 거리를 늘려 겹침 방지
       if (d.edgeType === 'ax') return 110;
-      if (d.edgeType === 'team') return 130;
+      if (d.edgeType === 'team') return 250;
       if (srcId.startsWith('fleet:') || tgtId.startsWith('fleet:')) return 55;
       // session ↔ provider: 중간 거리 (세션이 클러스터 중심에 위치하도록)
       if (srcN?.nodeType === 'session' || tgtN?.nodeType === 'session') return 60;
@@ -717,7 +1141,7 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
     const boundaryForce = () => {
       const cx = w / 2, cy = h / 2;
       const maxRadius = Math.min(w, h) * 0.42;
-      simNodes.forEach(n => {
+      filteredSimNodes.forEach(n => {
         const dx = (n.x ?? cx) - cx;
         const dy = (n.y ?? cy) - cy;
         const dist = Math.sqrt(dx * dx + dy * dy) || 1;
@@ -740,7 +1164,7 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
     // 탄성: velocity에 가산 → D3 physics가 자연스러운 탄성 + velocityDecay가 감쇠
     const floatForce = () => {
       const t = performance.now() / 1000;
-      simNodes.forEach((n, i) => {
+      filteredSimNodes.forEach((n, i) => {
         if (n.fx != null) return; // 드래그 중 스킵
         const isWorking = n.status === 'working';
         const amp = isWorking ? 0.18 : 0.06;     // 미세한 출렁임
@@ -778,7 +1202,7 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
       // ── 1) 호스트별 프로바이더-only 무게중심 + 전체 무게중심 ──
       const hostProvCenters = new Map<string, { x: number; y: number; count: number }>();
       const hostAllCenters = new Map<string, { x: number; y: number; count: number }>();
-      simNodes.forEach(n => {
+      filteredSimNodes.forEach(n => {
         if (!n.host) return;
         // 전체 무게중심
         const all = hostAllCenters.get(n.host);
@@ -795,7 +1219,7 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
       hostAllCenters.forEach(v => { v.x /= v.count; v.y /= v.count; });
 
       // ── 2) 세션 → 프로바이더 무게중심으로 강한 인력 (세션이 클러스터 중앙에 위치) ──
-      simNodes.forEach(n => {
+      filteredSimNodes.forEach(n => {
         if (!n.host) return;
         if (n.nodeType === 'session') {
           // 세션 → 같은 호스트 프로바이더들의 무게중심으로 이동
@@ -831,7 +1255,7 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
       });
 
       // ── 3) 클러스터 응집: 같은 host 노드 → 클러스터 전체 무게중심 ──
-      simNodes.forEach(n => {
+      filteredSimNodes.forEach(n => {
         if (!n.host) return;
         const cc = hostAllCenters.get(n.host);
         if (!cc) return;
@@ -847,7 +1271,7 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
 
       // ── 4) 멀티세션 호스트: 세션끼리 응집 (kangnote, subnote) ──
       const hostSessions = new Map<string, SimNode[]>();
-      simNodes.forEach(n => {
+      filteredSimNodes.forEach(n => {
         if (n.nodeType !== 'session') return;
         if (!n.host) return;
         if (!hostSessions.has(n.host)) hostSessions.set(n.host, []);
@@ -918,14 +1342,14 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
       const cx = w / 2, cy = h / 2;
       const ringR = Math.min(w, h) * 0.42;
       const remoteHostList = [...new Set(
-        simNodes.filter(nd => nd.host && !['nco', 'nova-macstudio', ''].includes(nd.host))
+        filteredSimNodes.filter(nd => nd.host && !['nco', 'nova-macstudio', ''].includes(nd.host))
           .map(nd => nd.host!)
       )].sort();
 
       // 원격 호스트별 노드 수 계산 → 각도를 노드 수에 비례 배분
       const hostNodeCounts = new Map<string, number>();
       remoteHostList.forEach(host => {
-        hostNodeCounts.set(host, simNodes.filter(n => n.host === host).length);
+        hostNodeCounts.set(host, filteredSimNodes.filter(n => n.host === host).length);
       });
       const totalRemoteNodes = [...hostNodeCounts.values()].reduce((a, b) => a + b, 0) || 1;
 
@@ -948,7 +1372,7 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
         currentAngle += arcSpan + MIN_GAP_RAD;
       });
 
-      simNodes.forEach(nd => {
+      filteredSimNodes.forEach(nd => {
         const isLocalN = !nd.host || nd.host === 'nco' || nd.host === 'nova-macstudio';
         if (isLocalN) {
           const dx = cx - (nd.x ?? 0);
@@ -972,12 +1396,13 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
       });
     };
 
-    const sim = d3.forceSimulation<SimNode, SimLink>(simNodes)
+    const sim = d3.forceSimulation<SimNode, SimLink>(filteredSimNodes)
       .force('link', d3.forceLink<SimNode, SimLink>(simLinks)
         .id(d => d.id).distance(linkDistanceFn).strength(d => d.strength + 0.08))
       .force('charge', d3.forceManyBody<SimNode>().strength(n =>
         n.nodeType === 'task' ? -80 : n.nodeType === 'file' ? -50 :
         n.nodeType === 'session' ? -10 :
+        n.nodeType === 'group-badge' ? -260 :
         n.nodeType === 'team' ? -240 : n.nodeType === 'org' ? -300 : -180 // session 반발 최소 (프로바이더 센터 유지)
       ).distanceMax(250))
       // forceCenter 제거: clusterGravity + centerRing + boundary가 배치 담당
@@ -985,6 +1410,7 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
       .force('collision', d3.forceCollide<SimNode>(n =>
         n.nodeType === 'task' ? TASK_NODE_R + 4 : n.nodeType === 'file' ? FILE_NODE_R + 3 :
         n.nodeType === 'session' ? SESSION_NODE_R + 4 :
+        n.nodeType === 'group-badge' ? HOST_NODE_R + 8 :
         n.nodeType === 'team' ? Math.max(TEAM_NODE_W, TEAM_NODE_H) / 2 + 8 :
         n.nodeType === 'org' ? ORG_NODE_R + 8 :
         n.id.startsWith('mirror:') ? NODE_R * 0.7 + 3 : NODE_R + 6
@@ -1022,15 +1448,15 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
         d.edgeType === 'task' ? '#29B6F699' :
         d.edgeType === 'file' ? '#4CAF5077' :
         d.edgeType === 'ax' ? '#a78bfa77' :
-        d.edgeType === 'team' ? (d.active ? '#8b5cf6cc' : '#8b5cf655') :
+        d.edgeType === 'team' ? (d.active ? '#22d3eecc' : '#8b5cf655') :
         d.active ? '#29B6F6aa' : '#283848'
       )
       .attr('stroke-width', d =>
         d.edgeType === 'task' ? 1.2 :
         d.edgeType === 'file' ? 0.8 :
         d.edgeType === 'ax' ? 2 :
-        d.edgeType === 'team' ? 1.4 :
-        d.active ? (d.strength * 5 + 2) : (d.strength * 3 + 0.7)
+        d.edgeType === 'team' ? (d.active ? 2.1 : 1.4) :
+        d.active ? (d.strength * 5 + 2) : Math.max(d.strength * 3 + 0.7, 0.8)
       )
       .attr('stroke-dasharray', d =>
         d.edgeType === 'task' ? '5,3' :
@@ -1043,6 +1469,7 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
         d.edgeType === 'task' || d.edgeType === 'file' || d.edgeType === 'ax' || d.edgeType === 'team' ? 'none' :
         d.active ? 'url(#arrow-active)' : 'url(#arrow-idle)'
       )
+      .attr('stroke-opacity', d => d.active ? 1 : 0.25)
       .attr('class', d =>
         d.edgeType === 'task' || d.edgeType === 'file' ? 'edge-active' :
         d.edgeType === 'team' && d.active ? 'edge-active comm-active' :
@@ -1052,7 +1479,7 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
     // ── 노드 그룹 ────────────────────────────────────────────────
     const nodeSel = g.append('g').attr('class', 'nodes')
       .selectAll<SVGGElement, SimNode>('g')
-      .data(simNodes, d => d.id)
+      .data(filteredSimNodes, d => d.id)
       .join('g')
       .attr('cursor', 'pointer')
       .attr('data-node-id', d => d.id)
@@ -1088,14 +1515,14 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
         
         if (d.nodeType === 'org') {
           const orgRawId = d.id.replace(/^org:/, '');
-          const teamNodes = simNodes.filter(n => n.nodeType === 'team' && n.orgId === orgRawId);
+          const teamNodes = filteredSimNodes.filter(n => n.nodeType === 'team' && n.orgId === orgRawId);
           const memberRefs = new Set<string>();
           teamNodes.forEach(t => {
             if (t.teamMembers) {
               t.teamMembers.forEach(m => memberRefs.add(m));
             }
           });
-          others = simNodes.filter(n => {
+          others = filteredSimNodes.filter(n => {
             if (n.id === d.id) return false;
             if (n.nodeType === 'team' && n.orgId === orgRawId) return true;
             const rawId = n.id.replace(/^(provider|session|nco-session):/, '');
@@ -1103,7 +1530,7 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
             return false;
           });
         } else if (d.nodeType === 'team') {
-          others = simNodes.filter(n => {
+          others = filteredSimNodes.filter(n => {
             if (n.id === d.id) return false;
             if (n.nodeType === 'org' && n.id === `org:${d.orgId}`) return true;
             const rawId = n.id.replace(/^(provider|session|nco-session):/, '');
@@ -1112,12 +1539,12 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
           });
         } else if (d.nodeType === 'provider' || d.nodeType === 'session' || d.nodeType === 'nco-session') {
           const rawId = d.id.replace(/^(provider|session|nco-session):/, '');
-          const parentTeams = simNodes.filter(n => 
-            n.nodeType === 'team' && 
-            n.teamMembers && 
+          const parentTeams = filteredSimNodes.filter(n =>
+            n.nodeType === 'team' &&
+            n.teamMembers &&
             (n.teamMembers.includes(d.id) || n.teamMembers.includes(rawId))
           );
-          
+
           if (parentTeams.length > 0) {
             const teamIds = new Set(parentTeams.map(t => t.id));
             const orgIds = new Set(parentTeams.map(t => `org:${t.orgId}`));
@@ -1127,7 +1554,7 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
                 t.teamMembers.forEach(m => coMembers.add(m));
               }
             });
-            others = simNodes.filter(n => {
+            others = filteredSimNodes.filter(n => {
               if (n.id === d.id) return false;
               if (teamIds.has(n.id)) return true;
               if (orgIds.has(n.id)) return true;
@@ -1136,7 +1563,7 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
               return false;
             });
           } else if (d.host) {
-            others = simNodes.filter(n => n.host === d.host && n.id !== d.id);
+            others = filteredSimNodes.filter(n => n.host === d.host && n.id !== d.id);
           }
         }
 
@@ -1214,6 +1641,7 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
     const fileSel = nodeSel.filter(d => d.nodeType === 'file');
     const teamSel = nodeSel.filter(d => d.nodeType === 'team');
     const orgSel = nodeSel.filter(d => d.nodeType === 'org');
+    const groupBadgeSel = nodeSel.filter(d => d.nodeType === 'group-badge');
 
     // ── v3: 세션 노드 — 미니멀 점 / 호스트 = 큰 원 ──────────────────
     sessionSel.each(function(d) {
@@ -1374,9 +1802,10 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
     teamSel.each(function(d) {
       const el = d3.select(this);
       const c = d.teamColor || '#8b5cf6';
-      const working = d.status === 'working';
+      const working = isEffectivelyWorking(d);
       const isSel = selectedId === d.id;
       const hw = TEAM_NODE_W / 2, hh = TEAM_NODE_H / 2;
+      const isCollapsed = collapsedGroups.has(d.id);
 
       // 선택 링
       if (isSel) {
@@ -1396,18 +1825,47 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
           .attr('stroke', c).attr('stroke-width', 1.2);
       }
       // 본체
-      el.append('rect').attr('class', 'node-body')
+      el.append('rect')
+        .attr('class', working ? 'node-body team-card-working node-working' : 'node-body')
         .attr('x', -hw).attr('y', -hh)
         .attr('width', TEAM_NODE_W).attr('height', TEAM_NODE_H)
         .attr('rx', 7)
         .attr('fill', '#0d0d20')
         .attr('stroke', c + (working ? 'ee' : '88'))
         .attr('stroke-width', working ? 2 : 1.2);
-      // 팀명
+      if (working) {
+        el.append('text').attr('class', 'team-working-micro-label')
+          .attr('text-anchor', 'middle')
+          .attr('y', -hh - 6)
+          .attr('font-size', '5px')
+          .attr('font-weight', '700')
+          .attr('fill', '#22d3ee')
+          .attr('font-family', "'JetBrains Mono', monospace")
+          .text('▶ 작업중');
+        el.append('text').attr('class', 'team-provider-micro-label')
+          .attr('text-anchor', 'middle')
+          .attr('y', hh - 4)
+          .attr('font-size', '5px')
+          .attr('fill', '#22d3ee')
+          .attr('font-family', "'JetBrains Mono', monospace")
+          .text(formatWorkingMemberLabel(d.workingMemberNames ?? []));
+      }
+      // 팀명 + 축소/확장 화살표
+      const chevron = isCollapsed ? '▶' : '▼';
       el.append('text').attr('text-anchor', 'middle')
         .attr('y', -hh + 12).attr('font-size', '7px').attr('font-weight', '700')
         .attr('fill', c + 'ee').attr('font-family', "'JetBrains Mono', monospace")
-        .text(d.label.length > 13 ? d.label.slice(0, 12) + '…' : d.label);
+        .attr('class', 'team-collapse-toggle')
+        .attr('cursor', 'pointer')
+        .style('pointer-events', 'auto')
+        .text(`${chevron} ${d.label.length > 11 ? d.label.slice(0, 10) + '…' : d.label}`);
+
+      // 축소/확장 토글 클릭 핸들러
+      el.select('text.team-collapse-toggle').on('pointerdown', (event) => {
+        event.preventDefault();
+        event.stopPropagation();
+        toggleGroupCollapse(d.id);
+      });
       // 멤버 수
       el.append('text').attr('text-anchor', 'middle')
         .attr('y', -hh + 20).attr('font-size', '4.5px')
@@ -1427,18 +1885,12 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
           : '#33415588';
         const segX = -hw + 7 + si * segW;
         const seg = el.append('rect')
+          .attr('class', st && st.running > 0 ? 'team-stage-working' : null)
           .attr('x', segX).attr('y', segY)
           .attr('width', segW - 2).attr('height', 5)
           .attr('rx', 1.5)
           .attr('fill', segColor)
           .attr('opacity', st && st.running > 0 ? 1 : 0.75);
-        // running 단계 펄스 애니메이션
-        if (st && st.running > 0) {
-          seg.append('animate')
-            .attr('attributeName', 'opacity')
-            .attr('values', '1;0.4;1').attr('dur', '1.2s')
-            .attr('repeatCount', 'indefinite');
-        }
         // 단계 라벨
         el.append('text')
           .attr('x', segX + (segW - 2) / 2).attr('y', segY + 11)
@@ -1498,6 +1950,107 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
       }
     });
 
+    groupBadgeSel.each(function(d) {
+      const el = d3.select(this);
+      const c = d.teamColor || '#5c6bc0';
+      const isSel = selectedId === d.id;
+      const hasError = (d.errorCount ?? 0) > 0;
+      const hasWorking = (d.workingCount ?? 0) > 0;
+      const badgeText = `▶ ${d.label} ·${d.memberCount ?? 0}${getGroupStatusSuffix({
+        memberCount: d.memberCount ?? 0,
+        workingCount: d.workingCount ?? 0,
+        idleCount: d.idleCount ?? 0,
+        errorCount: d.errorCount ?? 0,
+        hasWorking,
+        hasError,
+      })}`;
+      const secondaryText = hasWorking ? `작업중 ${d.workingCount ?? 0}` : `대기 ${d.idleCount ?? 0}`;
+      const secondaryColor = hasWorking ? STATUS_COLOR.working : '#8899aa99';
+      const strokeColor = hasError ? STATUS_COLOR.error : hasWorking ? STATUS_COLOR.working : c;
+
+      if (isSel) {
+        el.append('circle').attr('class', 'select-ring')
+          .attr('r', HOST_NODE_R + 6).attr('fill', 'none')
+          .attr('stroke', SELECT_COLOR).attr('stroke-width', 2)
+          .attr('stroke-opacity', 0.8).attr('filter', 'url(#glow-strong)');
+      }
+
+      if (hasWorking && !hasError) {
+        el.append('circle').attr('class', 'group-badge-pulse pulse-ring')
+          .attr('r', HOST_NODE_R + 4)
+          .attr('fill', 'none')
+          .attr('stroke', STATUS_COLOR.working)
+          .attr('stroke-width', 1.2);
+      }
+
+      if (hasError) {
+        el.append('circle').attr('class', 'group-badge-ring node-error')
+          .attr('r', HOST_NODE_R + 4)
+          .attr('fill', 'none')
+          .attr('stroke', STATUS_COLOR.error)
+          .attr('stroke-width', 2);
+      }
+
+      el.append('circle').attr('class', 'node-body')
+        .attr('r', HOST_NODE_R)
+        .attr('fill', c)
+        .attr('fill-opacity', 0.15)
+        .attr('stroke', strokeColor)
+        .attr('stroke-width', hasError ? 2.5 : hasWorking ? 2.2 : 1.5)
+        .classed('node-working', hasWorking && !hasError)
+        .classed('node-error', hasError);
+
+      el.append('text')
+        .attr('text-anchor', 'middle')
+        .attr('dominant-baseline', 'middle')
+        .attr('dy', -2)
+        .attr('font-size', '9px')
+        .attr('fill', c)
+        .attr('font-family', "'JetBrains Mono', monospace")
+        .attr('class', 'group-badge-toggle')
+        .attr('cursor', 'pointer')
+        .style('pointer-events', 'auto')
+        .text(badgeText);
+
+      el.append('text')
+        .attr('text-anchor', 'middle')
+        .attr('y', HOST_NODE_R + 9)
+        .attr('font-size', '4.5px')
+        .attr('fill', secondaryColor)
+        .attr('font-family', "'JetBrains Mono', monospace")
+        .attr('class', 'group-badge-subtext')
+        .attr('cursor', 'pointer')
+        .style('pointer-events', 'auto')
+        .text(secondaryText);
+
+      const dragTracker = { startX: 0, startY: 0, isDragging: false };
+      const handleBadgePointerDown = (event: any) => {
+        event.preventDefault();
+        event.stopPropagation();
+        dragTracker.startX = event.clientX;
+        dragTracker.startY = event.clientY;
+        dragTracker.isDragging = false;
+      };
+      const handleBadgePointerUp = (event: any) => {
+        event.preventDefault();
+        event.stopPropagation();
+        const dist = Math.sqrt(
+          Math.pow(event.clientX - dragTracker.startX, 2) +
+          Math.pow(event.clientY - dragTracker.startY, 2)
+        );
+        // 5px 이상 이동 = drag, 미만 = click으로 간주
+        if (dist < 5 && d.groupKey) {
+          toggleGroupCollapse(d.groupKey, { x: d.x ?? 0, y: d.y ?? 0 });
+        }
+      };
+      el.select('text.group-badge-toggle')
+        .on('pointerdown', handleBadgePointerDown)
+        .on('pointerup', handleBadgePointerUp);
+      el.select('text.group-badge-subtext')
+        .on('pointerdown', handleBadgePointerDown)
+        .on('pointerup', handleBadgePointerUp);
+    });
+
     // ── v3.1: Provider 노드 — 로고 + 이름 + 상태 ──────────────────
     providerSel.each(function(d) {
       const el = d3.select(this);
@@ -1548,6 +2101,7 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
           .attr('stroke', '#FFA726').attr('stroke-width', 1.2)
           .attr('stroke-dasharray', '2,2').attr('stroke-opacity', 0.85);
       }
+      // 리밋 해제 카운트다운 배지는 update effect에서 그린다 (agents 폴링마다 남은 시간 갱신 필요)
 
       // 로고 이미지 (축소 버전)
       const baseId = d.id.startsWith('fleet:') ? d.id.split(':').pop()!
@@ -1601,6 +2155,15 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
           .attr('font-family', "'JetBrains Mono', monospace")
           .text(taskText);
       }
+      if (d.status === 'working' && d.workingTeamLabel) {
+        el.append('text').attr('class', 'provider-team-micro-label')
+          .attr('text-anchor', 'middle')
+          .attr('dy', nodeR + (isMirror ? 18 : 28))
+          .attr('font-size', '4.5px')
+          .attr('fill', '#22d3ee')
+          .attr('font-family', "'JetBrains Mono', monospace")
+          .text(`→ ${d.workingTeamLabel}`);
+      }
     });
 
     // 호버 시 확대 (부드러운 스케일)
@@ -1644,96 +2207,282 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
 
       // 디바이스 그룹 헐 업데이트
       const hostGroups = new Map<string, SimNode[]>();
-      simNodes.forEach(n => {
+      allSimNodes.forEach(n => {
         if (!n.host) return;
         const key = n.host.toLowerCase();
         if (!hostGroups.has(key)) hostGroups.set(key, []);
         hostGroups.get(key)!.push(n);
       });
+      const visibleHullNodes = sim.nodes().filter(n => n.nodeType !== 'group-badge');
+      const visibleHostGroups = new Map<string, SimNode[]>();
+      visibleHullNodes.forEach(n => {
+        if (!n.host) return;
+        const key = n.host.toLowerCase();
+        if (!visibleHostGroups.has(key)) visibleHostGroups.set(key, []);
+        visibleHostGroups.get(key)!.push(n);
+      });
+      const orgGroups = new Map<string, SimNode[]>();
+      const simNodeById = new Map(allSimNodes.map(n => [n.id, n]));
+      allSimNodes.forEach(n => {
+        if (n.nodeType === 'org') {
+          orgGroups.set(n.id, [n]);
+          return;
+        }
+        if (n.nodeType === 'team' && n.orgId) {
+          const orgKey = getOrgGroupKey(n.orgId);
+          const current = orgGroups.get(orgKey) ?? [];
+          current.push(n);
+          orgGroups.set(orgKey, current);
+          return;
+        }
+        const parentTeams = parentTeamsForNode(n.id);
+        parentTeams.forEach(teamId => {
+          const teamNode = simNodeById.get(teamId);
+          const orgId = teamNode?.orgId;
+          if (!orgId) return;
+          const orgKey = getOrgGroupKey(orgId);
+          const current = orgGroups.get(orgKey) ?? [];
+          if (!current.some(node => node.id === n.id)) current.push(n);
+          orgGroups.set(orgKey, current);
+        });
+      });
+      const visibleOrgGroups = new Map<string, SimNode[]>();
+      visibleHullNodes.forEach(n => {
+        if (n.nodeType === 'org') {
+          visibleOrgGroups.set(n.id, [n]);
+          return;
+        }
+        if (n.nodeType === 'team' && n.orgId) {
+          const orgKey = getOrgGroupKey(n.orgId);
+          const current = visibleOrgGroups.get(orgKey) ?? [];
+          current.push(n);
+          visibleOrgGroups.set(orgKey, current);
+          return;
+        }
+        const parentTeams = parentTeamsForNode(n.id);
+        parentTeams.forEach(teamId => {
+          const teamNode = simNodeById.get(teamId);
+          const orgId = teamNode?.orgId;
+          if (!orgId) return;
+          const orgKey = getOrgGroupKey(orgId);
+          const current = visibleOrgGroups.get(orgKey) ?? [];
+          if (!current.some(node => node.id === n.id)) current.push(n);
+          visibleOrgGroups.set(orgKey, current);
+        });
+      });
       // IS-연결 호스트 Set — isMessages 변경 시 useEffect에서 갱신됨 (tick마다 재계산 불필요)
       const isConnectedHosts = isConnectedHostsRef.current;
 
       // v3.1: 연한 반투명 배경 원 + 호스트 라벨 + cross-PC 연결선
-      hullGroup.selectAll('*').remove();
       const validHullKeys = [...hostGroups.keys()].filter(k => k && k !== 'nco' && k !== 'cli');
       const hullCentroids = new Map<string, { x: number; y: number }>();
+      const hullData: HullDatum[] = [];
 
       hostGroups.forEach((groupNodes, hostName) => {
         if (groupNodes.length < 1 || hostName === 'nco' || hostName === 'cli') return;
-        const xs = groupNodes.map(n => n.x ?? 0);
-        const ys = groupNodes.map(n => n.y ?? 0);
+        const groupKey = getHostGroupKey(hostName);
+        const isCollapsed = collapsedGroups.has(groupKey);
+        const collapsedNode = nodeById.get(`grpnode:${groupKey}`);
+        const visibleGroupNodes = visibleHostGroups.get(hostName) ?? [];
+        if (isCollapsed && collapsedNode) {
+          hullCentroids.set(hostName, { x: collapsedNode.x ?? 0, y: collapsedNode.y ?? 0 });
+        } else if (visibleGroupNodes.length > 0) {
+          const xs = visibleGroupNodes.map(n => n.x ?? 0);
+          const ys = visibleGroupNodes.map(n => n.y ?? 0);
+          const cx = xs.reduce((a, b) => a + b, 0) / xs.length;
+          const cy = ys.reduce((a, b) => a + b, 0) / ys.length;
+          hullCentroids.set(hostName, { x: cx, y: cy });
+        }
+        const hasWorking = groupNodes.some(n => n.status === 'working');
+        const hasError = groupNodes.some(n => n.status === 'error');
+        const workingCount = groupNodes.filter(n => n.status === 'working').length;
+        const idleCount = groupNodes.filter(n => n.status === 'idle' || n.status === 'online').length;
+        const errorCount = groupNodes.filter(n => n.status === 'error').length;
+        if (visibleGroupNodes.length < 1) return;
+        const xs = visibleGroupNodes.map(n => n.x ?? 0);
+        const ys = visibleGroupNodes.map(n => n.y ?? 0);
         const cx = xs.reduce((a, b) => a + b, 0) / xs.length;
         const cy = ys.reduce((a, b) => a + b, 0) / ys.length;
-        hullCentroids.set(hostName, { x: cx, y: cy });
-        const pad = groupNodes.length > 10 ? 30 : 50;
+        const pad = visibleGroupNodes.length > 10 ? 30 : 50;
         const rx = Math.max(...xs.map(x => Math.abs(x - cx))) + pad;
         const ry = Math.max(...ys.map(y => Math.abs(y - cy))) + pad;
         const minR = 50;
         const color = HOST_COLOR_MAP[hostName] ?? '#5c6bc0';
-        const provNodes = groupNodes.filter(n => n.nodeType === 'provider');
-        const hasWorking = provNodes.some(n => n.status === 'working');
-        const hasError = provNodes.some(n => n.status === 'error');
-
-        // 반투명 배경 원
-        hullGroup.append('ellipse')
-          .attr('cx', cx).attr('cy', cy)
-          .attr('rx', Math.max(rx, minR)).attr('ry', Math.max(ry, minR))
-          .attr('fill', color).attr('fill-opacity', hasWorking ? 0.08 : 0.04)
-          .attr('stroke', color).attr('stroke-width', hasWorking ? 1.2 : 0.6)
-          .attr('stroke-opacity', hasWorking ? 0.4 : 0.15)
-          .attr('stroke-dasharray', hasWorking ? '0' : '4,4');
-
-        // 호스트 라벨
-        const agentCount = provNodes.length;
-        const workingCount = provNodes.filter(n => n.status === 'working').length;
         const statusText = hasError ? ' ⚠' : workingCount > 0 ? ` ▶${workingCount}` : '';
-        hullGroup.append('text')
-          .attr('x', cx).attr('y', cy - Math.max(ry, minR) - 6)
-          .attr('text-anchor', 'middle')
-          .attr('font-size', '9px')
-          .attr('fill', color)
-          .attr('font-family', "'JetBrains Mono', monospace")
-          .attr('font-weight', hasWorking ? '700' : '400')
-          .attr('opacity', 0.7)
-          .text(`${hostName}${agentCount > 0 ? ` ·${agentCount}` : ''}${statusText}`);
+        hullData.push({
+          key: groupKey,
+          groupKey,
+          kind: 'host',
+          color,
+          name: hostName,
+          cx,
+          cy,
+          rx: Math.max(rx, minR),
+          ry: Math.max(ry, minR),
+          labelY: cy - Math.max(ry, minR) - 6,
+          labelText: `▼ ${hostName} ·${groupNodes.length}${statusText}`,
+          isCollapsed,
+          fillOpacity: hasWorking ? 0.08 : 0.04,
+          strokeWidth: hasWorking ? 1.2 : 0.6,
+          strokeOpacity: hasWorking ? 0.4 : 0.15,
+          strokeDasharray: hasWorking ? '0' : '4,4',
+          labelOpacity: 0.7,
+          fontWeight: hasWorking ? '700' : '400',
+          memberCount: groupNodes.length,
+          workingCount,
+          idleCount,
+          errorCount,
+        });
       });
 
       // ── 회사(AX그룹) 그룹 영역 — 호스트 헐과 동일한 원형 영역으로 org+팀 묶음 표시 ──
-      const orgNodes = simNodes.filter(n => n.nodeType === 'org');
+      const orgNodes = allSimNodes.filter(n => n.nodeType === 'org');
       orgNodes.forEach(orgNode => {
-        const orgRawId = orgNode.id.replace(/^org:/, '');
-        const memberTeams = simNodes.filter(n => n.nodeType === 'team' && n.orgId === orgRawId);
-        const groupNodes = [orgNode, ...memberTeams];
-        const xs = groupNodes.map(n => n.x ?? 0);
-        const ys = groupNodes.map(n => n.y ?? 0);
+        const groupKey = getOrgGroupKey(orgNode.id);
+        const groupNodes = orgGroups.get(groupKey) ?? [orgNode];
+        const visibleGroupNodes = visibleOrgGroups.get(groupKey) ?? [];
+        const isCollapsed = collapsedGroups.has(groupKey);
+        const color = '#a78bfa';
+        const workingMemberIds = new Set<string>();
+        const workingTeamIds = new Set<string>();
+        groupNodes.forEach(node => {
+          if (node.nodeType !== 'team') return;
+          const memberIds = node.workingMemberIds ?? [];
+          if (memberIds.length === 0) return;
+          workingTeamIds.add(node.id);
+          memberIds.forEach(memberId => workingMemberIds.add(rawNodeId(memberId)));
+        });
+        const hasWorking = workingMemberIds.size > 0;
+        const workingCount = workingTeamIds.size;
+        const idleCount = groupNodes.filter(n => n.status === 'idle' || n.status === 'online').length;
+        const errorCount = groupNodes.filter(n => n.status === 'error').length;
+        if (visibleGroupNodes.length < 1) return;
+        const xs = visibleGroupNodes.map(n => n.x ?? 0);
+        const ys = visibleGroupNodes.map(n => n.y ?? 0);
         const cx = xs.reduce((a, b) => a + b, 0) / xs.length;
         const cy = ys.reduce((a, b) => a + b, 0) / ys.length;
-        // 팀 노드는 사각형이 크므로 여유 패딩
         const pad = 70;
         const rx = Math.max(...xs.map(x => Math.abs(x - cx))) + pad;
         const ry = Math.max(...ys.map(y => Math.abs(y - cy))) + pad;
         const minR = 90;
-        const color = '#a78bfa';
-        const hasWorking = memberTeams.some(n => n.status === 'working');
+        hullData.push({
+          key: groupKey,
+          groupKey,
+          kind: 'org',
+          color,
+          name: orgNode.label,
+          cx,
+          cy,
+          rx: Math.max(rx, minR),
+          ry: Math.max(ry, minR),
+          labelY: cy - Math.max(ry, minR) - (workingCount > 0 ? 14 : 6),
+          labelText: `▼ ${orgNode.label} ·${groupNodes.length}${workingCount > 0 ? ` ▶${workingCount}` : ''}`,
+          isCollapsed,
+          fillOpacity: hasWorking ? 0.07 : 0.04,
+          strokeWidth: hasWorking ? 1.2 : 0.7,
+          strokeOpacity: hasWorking ? 0.6 : 0.2,
+          strokeDasharray: hasWorking ? '12,6' : '6,4',
+          labelOpacity: 0.8,
+          fontWeight: hasWorking ? '700' : '400',
+          memberCount: groupNodes.length,
+          workingCount,
+          idleCount,
+          errorCount,
+        });
+      });
 
-        hullGroup.append('ellipse')
-          .attr('cx', cx).attr('cy', cy)
-          .attr('rx', Math.max(rx, minR)).attr('ry', Math.max(ry, minR))
-          .attr('fill', color).attr('fill-opacity', hasWorking ? 0.07 : 0.04)
-          .attr('stroke', color).attr('stroke-width', hasWorking ? 1.2 : 0.7)
-          .attr('stroke-opacity', hasWorking ? 0.45 : 0.2)
-          .attr('stroke-dasharray', hasWorking ? '0' : '6,4');
+      const hullSelection = hullClusterLayer.selectAll<SVGGElement, HullDatum>('g.hull-item')
+        .data(hullData, d => d.key)
+        .join(
+          enter => {
+            const hullEnter = enter.append('g').attr('class', 'hull-item');
+            hullEnter.append('ellipse').attr('class', 'hull-ellipse');
+            hullEnter.append('rect')
+              .attr('class', 'hull-label-hitbox')
+              .attr('fill', 'transparent')
+              .attr('rx', 4)
+              .attr('ry', 4)
+              .attr('cursor', 'pointer')
+              .style('pointer-events', 'all')
+              .on('pointerdown', (event, d) => {
+                event.preventDefault();
+                event.stopPropagation();
+                toggleGroupCollapse(d.groupKey, { x: d.cx, y: d.cy });
+              });
+            hullEnter.append('text')
+              .attr('class', 'hull-label')
+              .attr('text-anchor', 'middle')
+              .attr('font-size', '9px')
+              .attr('font-family', "'JetBrains Mono', monospace")
+              .attr('cursor', 'pointer')
+              .style('pointer-events', 'auto')
+              .on('pointerdown', (event, d) => {
+                event.preventDefault();
+                event.stopPropagation();
+                toggleGroupCollapse(d.groupKey, { x: d.cx, y: d.cy });
+              });
+            hullEnter.append('text')
+              .attr('class', 'hull-working-label')
+              .attr('text-anchor', 'middle')
+              .attr('font-size', '9px')
+              .attr('font-family', "'JetBrains Mono', monospace")
+              .attr('fill', '#22d3ee');
+            return hullEnter;
+          },
+          update => update,
+          exit => exit.remove(),
+        );
 
-        const workingCount = memberTeams.filter(n => n.status === 'working').length;
-        hullGroup.append('text')
-          .attr('x', cx).attr('y', cy - Math.max(ry, minR) - 6)
-          .attr('text-anchor', 'middle')
-          .attr('font-size', '9px')
-          .attr('fill', color)
-          .attr('font-family', "'JetBrains Mono', monospace")
-          .attr('font-weight', hasWorking ? '700' : '400')
-          .attr('opacity', 0.8)
-          .text(`◉ ${orgNode.label} ·${memberTeams.length}팀${workingCount > 0 ? ` ▶${workingCount}` : ''}`);
+      hullSelection.each(function(d) {
+        const hull = d3.select(this);
+        const labelVisible = !d.isCollapsed;
+
+        hull.select<SVGEllipseElement>('ellipse.hull-ellipse')
+          .attr('cx', d.cx)
+          .attr('cy', d.cy)
+          .attr('rx', d.rx)
+          .attr('ry', d.ry)
+          .attr('fill', d.color)
+          .attr('fill-opacity', d.fillOpacity)
+          .attr('stroke', d.color)
+          .attr('stroke-width', d.strokeWidth)
+          .attr('stroke-opacity', d.strokeOpacity)
+          .attr('stroke-dasharray', d.strokeDasharray)
+          .attr('stroke-dashoffset', 0)
+          .classed('org-hull-working', d.kind === 'org' && d.workingCount > 0)
+          .style('display', labelVisible ? 'inline' : 'none');
+
+        const label = hull.select<SVGTextElement>('text.hull-label')
+          .attr('x', d.cx)
+          .attr('y', d.labelY)
+          .attr('fill', d.color)
+          .attr('font-weight', d.fontWeight)
+          .attr('opacity', d.labelOpacity)
+          .text(d.labelText)
+          .style('display', labelVisible ? 'inline' : 'none');
+
+        hull.select<SVGTextElement>('text.hull-working-label')
+          .attr('x', d.cx)
+          .attr('y', d.labelY + 11)
+          .text(d.kind === 'org' && d.workingCount > 0 ? `⚡작업중 ${d.workingCount}팀` : '')
+          .style('display', labelVisible && d.kind === 'org' && d.workingCount > 0 ? 'inline' : 'none');
+
+        const labelRect = hull.select<SVGRectElement>('rect.hull-label-hitbox')
+          .style('display', labelVisible ? 'inline' : 'none');
+
+        if (labelVisible) {
+          const labelNode = label.node();
+          if (labelNode) {
+            const bbox = labelNode.getBBox();
+            const padX = 8;
+            const padY = 6;
+            labelRect
+              .attr('x', bbox.x - padX)
+              .attr('y', bbox.y - padY)
+              .attr('width', bbox.width + padX * 2)
+              .attr('height', bbox.height + padY * 2);
+          }
+        }
       });
 
       // 신경망 시냅스 연결: 로컬 ↔ 원격 호스트 간 데이터 통신 시각화
@@ -1741,7 +2490,7 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
         ?? { x: w / 2, y: h / 2 };
       // 로컬 센터가 없으면 nco 그룹 중심 사용
       if (!hullCentroids.has('nova-macstudio') && !hullCentroids.has('nco')) {
-        const ncoNodes = simNodes.filter(n => !n.host || n.host === 'nco' || n.host === 'nova-macstudio');
+        const ncoNodes = filteredSimNodes.filter(n => !n.host || n.host === 'nco' || n.host === 'nova-macstudio');
         if (ncoNodes.length > 0) {
           localCenter.x = ncoNodes.reduce((s, n) => s + (n.x ?? 0), 0) / ncoNodes.length;
           localCenter.y = ncoNodes.reduce((s, n) => s + (n.y ?? 0), 0) / ncoNodes.length;
@@ -1749,12 +2498,13 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
       }
 
       // 각 원격 호스트 → 로컬 중심 간 시냅스 연결
+      const synapseData: HullSynapseDatum[] = [];
       validHullKeys.forEach(hostName => {
         if (hostName === 'nova-macstudio' || hostName === 'nco') return;
         const rc = hullCentroids.get(hostName);
         if (!rc) return;
         const isConn = isConnectedHosts.has(hostName);
-        const remoteProvs = simNodes.filter(n => n.host === hostName && n.nodeType === 'provider');
+        const remoteProvs = filteredSimNodes.filter(n => n.host === hostName && n.nodeType === 'provider');
         const hasWorking = remoteProvs.some(n => n.status === 'working');
 
         // 시냅스 본선: 로컬 센터 ↔ 원격 센터
@@ -1771,39 +2521,25 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
         const synapseColor = hasWorking ? '#29B6F6' : isConn ? '#66BB6A' : '#5c6bc044';
         const synapseWidth = hasWorking ? 2.0 : isConn ? 1.2 : 0.5;
         const synapseOpacity = hasWorking ? 0.6 : isConn ? 0.35 : 0.12;
-
-        // 메인 시냅스 경로
-        const synapsePath = hullGroup.append('path')
-          .attr('d', pathD)
-          .attr('fill', 'none')
-          .attr('stroke', synapseColor)
-          .attr('stroke-width', synapseWidth)
-          .attr('stroke-opacity', synapseOpacity)
-          .attr('stroke-dasharray', hasWorking ? '8,4' : isConn ? '6,6' : '3,8');
-
-        if (hasWorking || isConn) {
-          synapsePath.attr('class', hasWorking ? 'comm-active' : 'edge-active');
-          // 글로우 더블 라인
-          hullGroup.append('path')
-            .attr('d', pathD)
-            .attr('fill', 'none')
-            .attr('stroke', synapseColor)
-            .attr('stroke-width', synapseWidth + 3)
-            .attr('stroke-opacity', 0.08)
-            .attr('filter', 'url(#glow-working)');
-        }
-
-        // 데이터 펄스: 시냅스 경로 중점에 pulse dot 표시 (tick마다 위치 업데이트만)
-        if (isConn) {
-          const pulseX = (localCenter.x + rc.x) / 2 + nx * 0.5;
-          const pulseY = (localCenter.y + rc.y) / 2 + ny * 0.5;
-          hullGroup.append('circle')
-            .attr('cx', pulseX).attr('cy', pulseY)
-            .attr('r', hasWorking ? 3 : 2)
-            .attr('fill', synapseColor)
-            .attr('opacity', hasWorking ? 0.8 : 0.4)
-            .attr('class', 'pulse-soft');
-        }
+        const pulseX = (localCenter.x + rc.x) / 2 + nx * 0.5;
+        const pulseY = (localCenter.y + rc.y) / 2 + ny * 0.5;
+        synapseData.push({
+          key: `local:${hostName}`,
+          pathD,
+          color: synapseColor,
+          width: synapseWidth,
+          opacity: synapseOpacity,
+          dasharray: hasWorking ? '8,4' : isConn ? '6,6' : '3,8',
+          className: hasWorking ? 'comm-active' : isConn ? 'edge-active' : '',
+          glow: hasWorking || isConn,
+          glowWidth: synapseWidth + 3,
+          glowOpacity: 0.08,
+          pulse: isConn,
+          pulseX,
+          pulseY,
+          pulseR: hasWorking ? 3 : 2,
+          pulseOpacity: hasWorking ? 0.8 : 0.4,
+        });
       });
 
       // 원격 ↔ 원격 간 메시 연결 (모든 원격 호스트 쌍)
@@ -1824,26 +2560,69 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
           const color = bothConn ? '#66BB6A' : eitherConn ? '#5c6bc0' : '#ffffff';
           const sw = bothConn ? 1.0 : eitherConn ? 0.6 : 0.3;
           const op = bothConn ? 0.3 : eitherConn ? 0.15 : 0.06;
-          const synPath = hullGroup.append('path')
-            .attr('d', pathD)
-            .attr('fill', 'none')
-            .attr('stroke', color)
-            .attr('stroke-width', sw)
-            .attr('stroke-opacity', op)
-            .attr('stroke-dasharray', bothConn ? '6,4' : '3,6');
-          if (bothConn) {
-            synPath.attr('class', 'edge-active');
-            // 글로우
-            hullGroup.append('path')
-              .attr('d', pathD)
-              .attr('fill', 'none')
-              .attr('stroke', color)
-              .attr('stroke-width', sw + 2)
-              .attr('stroke-opacity', 0.06)
-              .attr('filter', 'url(#glow-working)');
-          }
+          synapseData.push({
+            key: `remote:${ka}:${kb}`,
+            pathD,
+            color,
+            width: sw,
+            opacity: op,
+            dasharray: bothConn ? '6,4' : '3,6',
+            className: bothConn ? 'edge-active' : '',
+            glow: bothConn,
+            glowWidth: sw + 2,
+            glowOpacity: 0.06,
+            pulse: false,
+            pulseX: 0,
+            pulseY: 0,
+            pulseR: 0,
+            pulseOpacity: 0,
+          });
         }
       }
+
+      const synapseSelection = hullSynapseLayer.selectAll<SVGGElement, HullSynapseDatum>('g.hull-synapse')
+        .data(synapseData, d => d.key)
+        .join(
+          enter => {
+            const synapseEnter = enter.append('g').attr('class', 'hull-synapse');
+            synapseEnter.append('path').attr('class', 'synapse-main');
+            synapseEnter.append('path').attr('class', 'synapse-glow');
+            synapseEnter.append('circle').attr('class', 'synapse-pulse');
+            return synapseEnter;
+          },
+          update => update,
+          exit => exit.remove(),
+        );
+
+      synapseSelection.each(function(d) {
+        const synapse = d3.select(this);
+        synapse.select<SVGPathElement>('path.synapse-main')
+          .attr('class', d.className ? `synapse-main ${d.className}` : 'synapse-main')
+          .attr('d', d.pathD)
+          .attr('fill', 'none')
+          .attr('stroke', d.color)
+          .attr('stroke-width', d.width)
+          .attr('stroke-opacity', d.opacity)
+          .attr('stroke-dasharray', d.dasharray);
+
+        synapse.select<SVGPathElement>('path.synapse-glow')
+          .attr('d', d.pathD)
+          .attr('fill', 'none')
+          .attr('stroke', d.color)
+          .attr('stroke-width', d.glowWidth)
+          .attr('stroke-opacity', d.glowOpacity)
+          .attr('filter', 'url(#glow-working)')
+          .style('display', d.glow ? 'inline' : 'none');
+
+        synapse.select<SVGCircleElement>('circle.synapse-pulse')
+          .attr('class', d.pulse ? 'synapse-pulse pulse-soft' : 'synapse-pulse')
+          .attr('cx', d.pulseX)
+          .attr('cy', d.pulseY)
+          .attr('r', d.pulseR)
+          .attr('fill', d.color)
+          .attr('opacity', d.pulseOpacity)
+          .style('display', d.pulse ? 'inline' : 'none');
+      });
     });
 
     // fitAll 함수 — 외부에서도 호출 가능
@@ -1867,7 +2646,7 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
 
     return () => { sim.stop(); };
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [nodeIdKey, dims.w, dims.h]);
+  }, [nodeIdKey, dims.w, dims.h, collapsedGroups]);
 
   // ── 에이전트 상태 실시간 업데이트 ──────────────────────────────
   // nodes prop → nodeDataMap (fleet 노드 포함 최신 상태)
@@ -1893,6 +2672,10 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
         n.circuitState = health?.circuitState ?? 'closed';
         n.consecutiveFailures = health?.consecutiveFailures ?? 0;
         n.lastError = health?.lastError ?? null;
+        const gate = (agent as any).gate;
+        n.limited = gate?.available === false;
+        n.cooldownUntil = gate?.cooldownUntil ?? null;
+        n.gateReason = gate?.reason ?? null;
         n.avgDurationMs = agent.avgDurationMs ?? n.avgDurationMs;
         n.p95LatencyMs = agent.p95LatencyMs ?? n.p95LatencyMs;
         const agentTasks = tasksByAgent.get(n.id) ?? [];
@@ -1907,7 +2690,23 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
           if (nd.since !== undefined) n.since = nd.since as string | null;
           if (nd.taskId !== undefined) n.taskId = nd.taskId as string | null;
           if (nd.isStale !== undefined) n.isStale = nd.isStale as boolean;
+          if (nd.limited !== undefined) n.limited = nd.limited as boolean;
+          if (nd.cooldownUntil !== undefined) n.cooldownUntil = nd.cooldownUntil as string | null;
+          if (nd.gateReason !== undefined) n.gateReason = nd.gateReason as string | null;
         }
+      }
+
+      if (n.nodeType === 'team') {
+        n.workingMemberIds = workingTeamMeta.byTeamId.get(n.id)?.workingMemberIds ?? [];
+        n.workingMemberNames = workingTeamMeta.byTeamId.get(n.id)?.workingMemberNames ?? [];
+        const baseStatus = agentMap.current.get(n.id)?.status
+          ?? (nodeDataMap.get(n.id)?.status as string | undefined)
+          ?? n.status;
+        n.status = baseStatus === 'working' || hasWorkingMembers(n) ? 'working' : baseStatus;
+      } else if (n.nodeType === 'provider' || n.nodeType === 'session' || n.nodeType === 'nco-session') {
+        n.workingTeamLabel = workingTeamMeta.firstTeamLabelByMemberId.get(n.id)
+          ?? workingTeamMeta.firstTeamLabelByMemberId.get(rawNodeId(n.id))
+          ?? null;
       }
     });
 
@@ -2015,12 +2814,199 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
           `);
       }
 
+      // 리밋 해제 카운트다운 배지 — 차단(gated) 프로바이더 노드 위에 해제 시각 상시 표시.
+      // agents 폴링마다 재계산되어 남은 시간이 자동 갱신. quota=빨강(진짜 리밋), generic=앰버(오류성 쿨다운).
+      el.selectAll('.cooldown-badge').remove();
+      if (isProv && d.limited) {
+        const cd = fmtCooldown(d.cooldownUntil);
+        const badgeText = cd ? `⛔ ${cd}` : '⛔ 리밋';
+        const isQuota = d.gateReason === 'quota';
+        const bc = isQuota ? '#ef4444' : '#FFA726';
+        const bw = Array.from(badgeText).reduce((w, ch) => w + (/[가-힣⛔]/.test(ch) ? 7.2 : 4.2), 0) + 12;
+        const bNodeR = d.id.startsWith('mirror:') ? NODE_R * 0.7 : NODE_R;
+        const by = -bNodeR - 14;
+        const badge = el.append('g').attr('class', 'cooldown-badge');
+        badge.append('rect')
+          .attr('x', -bw / 2).attr('y', by - 7)
+          .attr('width', bw).attr('height', 14)
+          .attr('rx', 7)
+          .attr('fill', '#0a0a18').attr('fill-opacity', 0.92)
+          .attr('stroke', bc).attr('stroke-width', 1.2)
+          .attr('filter', 'url(#glow-strong)');
+        badge.append('text')
+          .attr('text-anchor', 'middle').attr('dominant-baseline', 'middle')
+          .attr('y', by + 0.5)
+          .attr('font-size', '6.5px').attr('font-weight', '700')
+          .attr('fill', bc)
+          .attr('font-family', "'JetBrains Mono', monospace")
+          .text(badgeText);
+      }
+
+      if (d.nodeType === 'team') {
+        const providerText = formatWorkingMemberLabel(d.workingMemberNames ?? []);
+        const teamWorking = isEffectivelyWorking(d);
+        el.select<SVGRectElement>('rect.node-body')
+          .attr('class', teamWorking ? 'node-body team-card-working node-working' : 'node-body')
+          .attr('stroke', (d.teamColor || '#8b5cf6') + (teamWorking ? 'ee' : '88'))
+          .attr('stroke-width', teamWorking ? 2 : 1.2);
+        el.selectAll('.pulse-ring').attr('stroke', teamWorking ? (d.teamColor || '#8b5cf6') : 'none');
+        let workingLabel = el.select<SVGTextElement>('text.team-working-micro-label');
+        if (teamWorking) {
+          if (workingLabel.empty()) {
+            workingLabel = el.append('text').attr('class', 'team-working-micro-label')
+              .attr('text-anchor', 'middle')
+              .attr('y', -(TEAM_NODE_H / 2) - 6)
+              .attr('font-size', '5px')
+              .attr('font-weight', '700')
+              .attr('fill', '#22d3ee')
+              .attr('font-family', "'JetBrains Mono', monospace");
+          }
+          workingLabel.text('▶ 작업중').style('display', 'block');
+        } else {
+          workingLabel.remove();
+        }
+        let providerLabel = el.select<SVGTextElement>('text.team-provider-micro-label');
+        if (teamWorking && providerText) {
+          if (providerLabel.empty()) {
+            providerLabel = el.append('text').attr('class', 'team-provider-micro-label')
+              .attr('text-anchor', 'middle')
+              .attr('y', TEAM_NODE_H / 2 - 4)
+              .attr('font-size', '5px')
+              .attr('fill', '#22d3ee')
+              .attr('font-family', "'JetBrains Mono', monospace");
+          }
+          providerLabel.text(providerText).style('display', 'block');
+        } else {
+          providerLabel.remove();
+        }
+      }
+
+      if (isProv) {
+        let teamLabel = el.select<SVGTextElement>('text.provider-team-micro-label');
+        if (d.status === 'working' && d.workingTeamLabel) {
+          if (teamLabel.empty()) {
+            const nodeR = d.id.startsWith('mirror:') ? NODE_R * 0.7 : NODE_R;
+            teamLabel = el.append('text').attr('class', 'provider-team-micro-label')
+              .attr('text-anchor', 'middle')
+              .attr('dy', nodeR + (d.id.startsWith('mirror:') ? 18 : 28))
+              .attr('font-size', '4.5px')
+              .attr('fill', '#22d3ee')
+              .attr('font-family', "'JetBrains Mono', monospace");
+          }
+          teamLabel.text(`→ ${d.workingTeamLabel}`).style('display', 'block');
+        } else {
+          teamLabel.remove();
+        }
+      }
+
       // 선택/비교 링
       el.select<SVGCircleElement>('circle.select-ring')
         .attr('stroke', isSelected ? SELECT_COLOR : 'none')
         .attr('filter', isSelected ? 'url(#glow-strong)' : '');
       el.select<SVGCircleElement>('circle.compare-ring')
         .attr('stroke', compareId === d.id ? '#FFB74D' : 'none');
+    });
+
+    const effectiveStatusById = new Map<string, string>();
+    nodes.forEach(nd => {
+      const agent = agentMap.current.get(nd.id);
+      const fallbackStatus = (nd.data.status as string | undefined) ?? 'online';
+      effectiveStatusById.set(nd.id, agent?.status ?? fallbackStatus);
+    });
+
+    const hostMemberIdsByGroup = new Map<string, string[]>();
+    nodes.forEach(nd => {
+      const host = (nd.data.host as string | undefined)?.toLowerCase();
+      if (!host) return;
+      const groupKey = getHostGroupKey(host);
+      const current = hostMemberIdsByGroup.get(groupKey) ?? [];
+      current.push(nd.id);
+      hostMemberIdsByGroup.set(groupKey, current);
+    });
+
+    const orgMemberIdsByGroup = new Map<string, Set<string>>();
+    nodes.forEach(nd => {
+      if (nd.type === 'nova-ax') {
+        const groupKey = getOrgGroupKey(nd.id);
+        const current = orgMemberIdsByGroup.get(groupKey) ?? new Set<string>();
+        current.add(nd.id);
+        orgMemberIdsByGroup.set(groupKey, current);
+        return;
+      }
+
+      if (nd.type !== 'team') return;
+      const orgId = (nd.data.organizationId as string | null) ?? null;
+      if (!orgId) return;
+      const groupKey = getOrgGroupKey(orgId);
+      const current = orgMemberIdsByGroup.get(groupKey) ?? new Set<string>();
+      current.add(nd.id);
+      (((nd.data.members as string[]) ?? [])).forEach((memberId: string) => current.add(memberId));
+      orgMemberIdsByGroup.set(groupKey, current);
+    });
+
+    gRef.current.selectAll<SVGGElement, SimNode>('.nodes g').filter(d => d.nodeType === 'group-badge').each(function(d) {
+      const el = d3.select(this);
+      const c = d.teamColor || '#5c6bc0';
+      const memberIds = d.groupKind === 'host'
+        ? (hostMemberIdsByGroup.get(d.groupKey ?? '') ?? [])
+        : [...(orgMemberIdsByGroup.get(d.groupKey ?? '') ?? new Set<string>())];
+      const summary = summarizeStatuses(memberIds.map(id => {
+        const baseStatus = effectiveStatusById.get(id) ?? 'online';
+        const teamWorkingMemberIds = workingTeamMeta.byTeamId.get(id)?.workingMemberIds ?? [];
+        return baseStatus === 'working' || teamWorkingMemberIds.length > 0 ? 'working' : baseStatus;
+      }));
+      const hasError = summary.hasError;
+      const hasWorking = summary.hasWorking;
+      const strokeColor = hasError ? STATUS_COLOR.error : hasWorking ? STATUS_COLOR.working : c;
+      const badgeText = `▶ ${d.label} ·${summary.memberCount}${getGroupStatusSuffix(summary)}`;
+      const secondaryText = hasWorking ? `작업중 ${summary.workingCount}` : `대기 ${summary.idleCount}`;
+
+      d.memberCount = summary.memberCount;
+      d.workingCount = summary.workingCount;
+      d.idleCount = summary.idleCount;
+      d.errorCount = summary.errorCount;
+      d.status = hasError ? 'error' : hasWorking ? 'working' : 'online';
+
+      el.select('.node-body')
+        .attr('stroke', strokeColor)
+        .attr('stroke-width', hasError ? 2.5 : hasWorking ? 2.2 : 1.5)
+        .classed('node-working', hasWorking && !hasError)
+        .classed('node-error', hasError);
+
+      let pulseRing = el.select<SVGCircleElement>('.group-badge-pulse');
+      if (hasWorking && !hasError) {
+        if (pulseRing.empty()) {
+          el.insert('circle', '.node-body')
+            .attr('class', 'group-badge-pulse pulse-ring')
+            .attr('r', HOST_NODE_R + 4)
+            .attr('fill', 'none')
+            .attr('stroke-width', 1.2);
+          pulseRing = el.select<SVGCircleElement>('.group-badge-pulse');
+        }
+        pulseRing.attr('stroke', STATUS_COLOR.working);
+      } else {
+        pulseRing.remove();
+      }
+
+      let errorRing = el.select<SVGCircleElement>('.group-badge-ring');
+      if (hasError) {
+        if (errorRing.empty()) {
+          el.insert('circle', '.node-body')
+            .attr('class', 'group-badge-ring node-error')
+            .attr('r', HOST_NODE_R + 4)
+            .attr('fill', 'none')
+            .attr('stroke-width', 2);
+          errorRing = el.select<SVGCircleElement>('.group-badge-ring');
+        }
+        errorRing.attr('stroke', STATUS_COLOR.error).classed('node-error', true);
+      } else {
+        errorRing.remove();
+      }
+
+      el.select<SVGTextElement>('text.group-badge-toggle').text(badgeText);
+      el.select<SVGTextElement>('text.group-badge-subtext')
+        .text(secondaryText)
+        .attr('fill', hasWorking ? STATUS_COLOR.working : '#8899aa99');
     });
 
     // Session node status dot + IS active badge update
@@ -2102,9 +3088,19 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
       const tgtId = (d.target as SimNode).id;
       const srcWorking = nodeStatusMap.get(srcId) === 'working';
       const tgtWorking = nodeStatusMap.get(tgtId) === 'working';
-      const active = srcWorking || tgtWorking;
-      // task/file 엣지는 상태 업데이트 스킵
       const et = (d as any).edgeType;
+      const teamNode = (d.source as SimNode).nodeType === 'team' ? d.source as SimNode
+        : (d.target as SimNode).nodeType === 'team' ? d.target as SimNode
+        : null;
+      const memberNode = teamNode === d.source ? d.target as SimNode
+        : teamNode === d.target ? d.source as SimNode
+        : null;
+      const teamEdgeForcedActive = et === 'team' && !!teamNode && !!memberNode && (
+        (teamNode.workingMemberIds ?? []).includes(memberNode.id) ||
+        (teamNode.workingMemberIds ?? []).includes(rawNodeId(memberNode.id))
+      );
+      const active = teamEdgeForcedActive || srcWorking || tgtWorking;
+      // task/file 엣지는 상태 업데이트 스킵
       if (et === 'task' || et === 'file') return;
       const isSelectedEdge = selectedId && (srcId === selectedId || tgtId === selectedId);
       const isSessionProvEdge = d.id.startsWith('sess-prov-e:');
@@ -2121,9 +3117,9 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
         const isRecentComm = isDirectComm || isActiveSender;
         d3.select(this)
           .attr('stroke', isRecentComm ? '#26C6DA' : active ? '#29B6F6aa' : '#ffffff44')
-          .attr('stroke-width', isRecentComm ? 2.0 : active ? 1.0 : 0.4)
+          .attr('stroke-width', isRecentComm ? 2.0 : active ? 1.0 : 0.8)
           .attr('stroke-dasharray', isRecentComm ? '6,3' : '3,5')
-          .attr('stroke-opacity', edgeFade * (isRecentComm ? 0.9 : 0.5))
+          .attr('stroke-opacity', Math.max(edgeFade * (isRecentComm ? 0.9 : 0.5), 0.25))
           .classed('comm-active', isRecentComm)
           .classed('edge-active', false);
         return;
@@ -2133,22 +3129,33 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
       if (isSessionProvEdge) {
         d3.select(this)
           .attr('stroke', active ? '#29B6F6cc' : '#ffffff33')
-          .attr('stroke-width', active ? 1.5 : 0.4)
+          .attr('stroke-width', active ? 1.5 : 0.8)
           .attr('stroke-dasharray', active ? '4,3' : '3,5')
-          .attr('stroke-opacity', edgeFade)
+          .attr('stroke-opacity', Math.max(edgeFade, 0.25))
           .classed('comm-active', active)
           .classed('edge-active', false);
         return;
       }
 
+      if (et === 'team') {
+        d3.select(this)
+          .attr('stroke', active ? '#22d3eecc' : '#8b5cf655')
+          .attr('stroke-width', active ? 2.1 : 1.4)
+          .attr('stroke-dasharray', active ? '6,3' : '2,3')
+          .attr('stroke-opacity', Math.max(edgeFade, active ? 1 : 0.35))
+          .classed('edge-active', active)
+          .classed('comm-active', active);
+        return;
+      }
+
       // 일반 엣지
       const c = isSelectedEdge ? SELECT_COLOR + 'cc' : active ? '#29B6F6cc' : '#ffffff22';
-      const sw = isSelectedEdge ? 1.5 : active ? 1.0 : 0.25;
+      const sw = isSelectedEdge ? 1.5 : active ? 1.0 : 0.8;
       d3.select(this)
         .attr('stroke', c)
         .attr('stroke-width', sw)
         .attr('stroke-dasharray', active ? '4,3' : isSelectedEdge ? '0' : '2,4')
-        .attr('stroke-opacity', edgeFade)
+        .attr('stroke-opacity', Math.max(edgeFade, 0.25))
         .attr('marker-end', 'none')
         .classed('edge-active', active)
         .classed('comm-active', active);
@@ -2158,6 +3165,7 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
     const activeFleetLinks = sim.force<d3.ForceLink<SimNode, SimLink>>('link')?.links().filter(l => {
       const src = l.source as SimNode;
       const tgt = l.target as SimNode;
+      const srcStatus = nodeStatusMap.get(src.id) ?? src.status;
       const tgtStatus = nodeStatusMap.get(tgt.id) ?? tgt.status;
       // fleet-e:(호스트→원격 미러) + sess-prov-e:(세션→로컬 프로바이더): target이 working이면 파티클
       // e-task-(working 프로바이더→태스크 노드): source가 working이면 파티클
@@ -2165,8 +3173,15 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
       if (!tgt) return false;
       if (l.id.startsWith('fleet-e:') || l.id.startsWith('sess-prov-e:')) return tgtStatus === 'working';
       if (l.id.startsWith('e-task-')) {
-        const srcStatus = nodeStatusMap.get(src.id) ?? src.status;
         return srcStatus === 'working';
+      }
+      if (l.edgeType === 'team') {
+        const teamNode = src.nodeType === 'team' ? src : tgt.nodeType === 'team' ? tgt : null;
+        const memberNode = teamNode === src ? tgt : teamNode === tgt ? src : null;
+        return !!teamNode && !!memberNode && isEffectivelyWorking(teamNode) && (
+          (teamNode.workingMemberIds ?? []).includes(memberNode.id) ||
+          (teamNode.workingMemberIds ?? []).includes(rawNodeId(memberNode.id))
+        );
       }
       return false;
     }) ?? [];
@@ -2200,7 +3215,7 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
       .append('mpath')
       .attr('href', d => `#path-${d.linkId}`);
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [agents, selectedId, compareId, tasksByAgent, nodeDataMap]);
+  }, [agents, selectedId, compareId, tasksByAgent, nodeDataMap, nodes, rawNodeId, workingTeamMeta]);
 
   // ── 검색 하이라이트: searchQuery 변화 시 노드 opacity 조정 ──────
   useEffect(() => {
@@ -2458,6 +3473,21 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
               </div>
               <div style={{ fontSize: 7.5, color: '#8a9aaa', background: '#100d00', borderRadius: 4, padding: '5px 8px' }}>
                 <div>담당: <span style={{ color: '#FFB74Daa' }}>{hoverNode.provider ?? ''}</span></div>
+              </div>
+            </div>
+          ) : hoverNode.nodeType === 'group-badge' ? (
+            <div>
+              <div style={{ display: 'flex', alignItems: 'center', gap: 6, marginBottom: 6 }}>
+                <span style={{ fontSize: 15, color: hoverNode.teamColor || '#5c6bc0' }}>◉</span>
+                <div>
+                  <div style={{ color: hoverNode.teamColor || '#5c6bc0', fontWeight: 700, fontSize: 11 }}>{hoverNode.label}</div>
+                  <div style={{ color: '#6a7a8a', fontSize: 8 }}>
+                    {hoverNode.groupKind === 'host' ? 'COLLAPSED HOST GROUP' : 'COLLAPSED ORG GROUP'}
+                  </div>
+                </div>
+              </div>
+              <div style={{ fontSize: 8.5, color: '#8a9aaa' }}>
+                멤버 {hoverNode.memberCount ?? 0}개{(hoverNode.workingCount ?? 0) > 0 ? ` · working ${(hoverNode.workingCount ?? 0)}개` : ''}
               </div>
             </div>
           ) : hoverNode.nodeType === 'team' ? (
