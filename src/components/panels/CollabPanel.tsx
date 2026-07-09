@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { parseNcoTs } from '../../hooks/useNCOGraph';
+import { SectionToggle, SectionBody } from './Collapsible';
 
 const POLL_MS = 30_000;
 
@@ -319,7 +320,15 @@ export function CollabPanel({ events = [] }: CollabPanelProps) {
   const [redisConnected, setRedisConnected] = useState<boolean | null>(null);
   const [loadError, setLoadError] = useState<string | null>(null);
   const [lastLoadedAt, setLastLoadedAt] = useState<string | null>(null);
-  const [collapsed, setCollapsed] = useState(false);
+  // Set-based collapse state to match RightPanel's collapsedSections pattern
+  // (extensible to multiple sub-sections; currently a single 'collab' key).
+  const [collapsedSections, setCollapsedSections] = useState<Set<string>>(new Set());
+  const collapsed = collapsedSections.has('collab');
+  const toggleSection = (name: string) => setCollapsedSections((prev) => {
+    const next = new Set(prev);
+    if (next.has(name)) next.delete(name); else next.add(name);
+    return next;
+  });
 
   useEffect(() => {
     let cancelled = false;
@@ -385,26 +394,16 @@ export function CollabPanel({ events = [] }: CollabPanelProps) {
   return (
     <div style={{ padding: '8px 12px', borderBottom: '1px solid #12122a', flexShrink: 0 }}>
       <div style={{ display: 'flex', alignItems: 'center', marginBottom: collapsed ? 0 : 6, gap: 5 }}>
-        <span
-          style={{
-            color: '#5a6a7a',
-            fontSize: 7,
-            transition: 'transform 0.2s',
-            display: 'inline-block',
-            transform: collapsed ? 'rotate(-90deg)' : 'rotate(0deg)',
-            cursor: 'pointer',
-          }}
-          onClick={() => setCollapsed((value) => !value)}
+        <SectionToggle
+          collapsed={collapsed}
+          onToggle={() => toggleSection('collab')}
+          label={`협업 섹션 ${collapsed ? '펼치기' : '접기'}`}
         >
-          ▼
-        </span>
-        <div
-          style={{ color: '#5a6a7a', fontSize: 8, letterSpacing: 1.5, flex: 1, cursor: 'pointer' }}
-          onClick={() => setCollapsed((value) => !value)}
-        >
-          COLLABORATION
-          <span style={{ color: '#6a7a8a' }}> ({activeDiscussions.length} active · {openCollabCount} open)</span>
-        </div>
+          <span style={{ color: '#5a6a7a', fontSize: 8, letterSpacing: 1.5 }}>
+            COLLABORATION
+            <span style={{ color: '#6a7a8a' }}> ({activeDiscussions.length} active · {openCollabCount} open)</span>
+          </span>
+        </SectionToggle>
         {redisConnected !== null && (
           <span style={{
             fontSize: 6.5,
@@ -419,7 +418,7 @@ export function CollabPanel({ events = [] }: CollabPanelProps) {
         )}
       </div>
 
-      {!collapsed && (
+      <SectionBody collapsed={collapsed}>
         <>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: 6, marginBottom: 6 }}>
             <div style={{ padding: '6px 7px', borderRadius: 4, background: '#08081a', border: '1px solid #26C6DA22' }}>
@@ -534,7 +533,7 @@ export function CollabPanel({ events = [] }: CollabPanelProps) {
             {loadError ?? `REST sync ${lastLoadedAt ? relativeTime(lastLoadedAt) : '--'} · 30s`}
           </div>
         </>
-      )}
+      </SectionBody>
     </div>
   );
 }

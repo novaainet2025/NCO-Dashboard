@@ -5,6 +5,7 @@ import type { HeatmapEntry, InterSessionMessage, FleetData, ProjectEntry, Activi
 import { parseNcoTs, useAgentTimeline } from '../../hooks/useNCOGraph';
 import { CollabPanel, type CollabRealtimeEvent } from './CollabPanel';
 import { SparklineChart } from './SparklineChart';
+import { SectionToggle, SectionBody } from './Collapsible';
 
 interface AgentMemStats { total: number; semantic_count: number; avg_importance: number; indexLoaded: boolean; latest?: string; total_accesses: number }
 interface AgentEvolStats { suggestedTone: string; suggestedFocus: string; successRate: number; avgDurationMs: number; totalTasks: number }
@@ -1410,9 +1411,14 @@ export function RightPanel({ agents, tasks, sessions, heatmap, isMessages, fleet
 
       {/* ── 리더보드 ── */}
       <div style={{ padding: '8px 12px', borderBottom: '1px solid #12122a', flexShrink: 0 }}>
-        <div style={{ display: 'flex', alignItems: 'center', marginBottom: collapsedSections.has('leaderboard') ? 0 : 6, cursor: 'pointer' }} onClick={() => toggleSection('leaderboard')}>
-          <span style={{ color: '#5a6a7a', fontSize: 7, marginRight: 4, transition: 'transform 0.2s', display: 'inline-block', transform: collapsedSections.has('leaderboard') ? 'rotate(-90deg)' : 'rotate(0deg)' }}>▼</span>
-          <div style={{ color: '#5a6a7a', fontSize: 8, letterSpacing: 1.5, flex: 1 }}>LEADERBOARD</div>
+        <div style={{ display: 'flex', alignItems: 'center', marginBottom: collapsedSections.has('leaderboard') ? 0 : 6 }}>
+          <SectionToggle
+            collapsed={collapsedSections.has('leaderboard')}
+            onToggle={() => toggleSection('leaderboard')}
+            label={`리더보드 섹션 ${collapsedSections.has('leaderboard') ? '펼치기' : '접기'}`}
+          >
+            <span style={{ color: '#5a6a7a', fontSize: 8, letterSpacing: 1.5 }}>LEADERBOARD</span>
+          </SectionToggle>
           {memoryOverview && memoryOverview.totalMemories > 0 && (
             <span title={`${memoryOverview.totalAgents}개 에이전트 ${memoryOverview.totalMemories}개 기억`} style={{
               fontSize: 7, padding: '1px 5px', borderRadius: 8,
@@ -1421,7 +1427,7 @@ export function RightPanel({ agents, tasks, sessions, heatmap, isMessages, fleet
             }}>🧠 {memoryOverview.totalMemories}</span>
           )}
         </div>
-        {!collapsedSections.has('leaderboard') && <div style={{ overflowY: 'auto', maxHeight: 170 }}>
+        <SectionBody collapsed={collapsedSections.has('leaderboard')}><div style={{ overflowY: 'auto', maxHeight: 170 }}>
           {sortedAgents.slice(0, 10).map((agent, i) => {
             const color = STATUS_COLOR[agent.status ?? 'offline'] ?? '#333';
             const isSelected = selectedNodeId === agent.id;
@@ -1488,7 +1494,7 @@ export function RightPanel({ agents, tasks, sessions, heatmap, isMessages, fleet
               </div>
             );
           })}
-        </div>}
+        </div></SectionBody>
       </div>
 
       {/* ── 24h 실패 히트맵 (nova-macstudio-claude-2 제안) ── */}
@@ -1496,18 +1502,23 @@ export function RightPanel({ agents, tasks, sessions, heatmap, isMessages, fleet
         const nowHour = new Date().getUTCHours();  // 백엔드 SQLite는 UTC 기준 → getUTCHours 사용
         return (
           <div style={{ padding: '8px 12px', borderBottom: '1px solid #12122a', flexShrink: 0 }}>
-            <div style={{ display: 'flex', alignItems: 'center', marginBottom: collapsedSections.has('heatmap') ? 0 : 6, cursor: 'pointer' }} onClick={() => toggleSection('heatmap')}>
-              <span style={{ color: '#5a6a7a', fontSize: 7, marginRight: 4, transition: 'transform 0.2s', display: 'inline-block', transform: collapsedSections.has('heatmap') ? 'rotate(-90deg)' : 'rotate(0deg)' }}>▼</span>
-              <div style={{ color: '#5a6a7a', fontSize: 8, letterSpacing: 1.5, flex: 1 }}>
-                FAILURE HEATMAP <span style={{ color: '#556677', fontSize: 7 }}>24h</span>
-                <span style={{ color: '#334455', fontSize: 6, marginLeft: 4, letterSpacing: 0.5 }}>UTC</span>
-              </div>
+            <div style={{ display: 'flex', alignItems: 'center', marginBottom: collapsedSections.has('heatmap') ? 0 : 6 }}>
+              <SectionToggle
+                collapsed={collapsedSections.has('heatmap')}
+                onToggle={() => toggleSection('heatmap')}
+                label={`실패 히트맵 섹션 ${collapsedSections.has('heatmap') ? '펼치기' : '접기'}`}
+              >
+                <span style={{ color: '#5a6a7a', fontSize: 8, letterSpacing: 1.5 }}>
+                  FAILURE HEATMAP <span style={{ color: '#556677', fontSize: 7 }}>24h</span>
+                  <span style={{ color: '#334455', fontSize: 6, marginLeft: 4, letterSpacing: 0.5 }}>UTC</span>
+                </span>
+              </SectionToggle>
               {/* 현재 시각 표시 — UTC 기준 */}
               <div style={{ color: '#29B6F666', fontSize: 7, fontFamily: "'JetBrains Mono', monospace" }}>
                 ▼{String(nowHour).padStart(2,'0')}h<span style={{ fontSize: 6, color: '#29B6F644', marginLeft: 1 }}>UTC</span>
               </div>
             </div>
-            {!collapsedSections.has('heatmap') && <>{/* 시간 축 — 3시간 단위 레이블, 현재 시간대 강조 */}
+            <SectionBody collapsed={collapsedSections.has('heatmap')}><>{/* 시간 축 — 3시간 단위 레이블, 현재 시간대 강조 */}
             <div style={{ display: 'flex', alignItems: 'center', marginBottom: 3, paddingLeft: 57 }}>
               {Array.from({ length: 24 }, (_, h) => {
                 const isNow = h === nowHour;
@@ -1566,7 +1577,7 @@ export function RightPanel({ agents, tasks, sessions, heatmap, isMessages, fleet
                 </div>
               );
             })}
-          </>}
+          </></SectionBody>
           </div>
         );
       })()}
@@ -1578,16 +1589,21 @@ export function RightPanel({ agents, tasks, sessions, heatmap, isMessages, fleet
         const maxTotal = Math.max(...sorted.map(a => a.total), 1);
         return (
           <div style={{ padding: '8px 12px', borderBottom: '1px solid #12122a', flexShrink: 0 }}>
-            <div style={{ display: 'flex', alignItems: 'center', marginBottom: collapsedSections.has('memory') ? 0 : 5, cursor: 'pointer' }} onClick={() => toggleSection('memory')}>
-              <span style={{ color: '#5a6a7a', fontSize: 7, marginRight: 4, transition: 'transform 0.2s', display: 'inline-block', transform: collapsedSections.has('memory') ? 'rotate(-90deg)' : 'rotate(0deg)' }}>▼</span>
-              <div style={{ color: '#5a6a7a', fontSize: 8, letterSpacing: 1.5, flex: 1 }}>
-                MEMORY STATS <span style={{ color: '#AB47BC66', fontSize: 6.5 }}>HNSW</span>
-              </div>
+            <div style={{ display: 'flex', alignItems: 'center', marginBottom: collapsedSections.has('memory') ? 0 : 5 }}>
+              <SectionToggle
+                collapsed={collapsedSections.has('memory')}
+                onToggle={() => toggleSection('memory')}
+                label={`메모리 통계 섹션 ${collapsedSections.has('memory') ? '펼치기' : '접기'}`}
+              >
+                <span style={{ color: '#5a6a7a', fontSize: 8, letterSpacing: 1.5 }}>
+                  MEMORY STATS <span style={{ color: '#AB47BC66', fontSize: 6.5 }}>HNSW</span>
+                </span>
+              </SectionToggle>
               <span style={{ color: '#AB47BC55', fontSize: 6.5 }}>
                 총 {memoryOverview.totalMemories}개 · {sorted.length}에이전트
               </span>
             </div>
-            {!collapsedSections.has('memory') && <div style={{ display: 'flex', flexDirection: 'column', gap: 2.5 }}>
+            <SectionBody collapsed={collapsedSections.has('memory')}><div style={{ display: 'flex', flexDirection: 'column', gap: 2.5 }}>
               {sorted.slice(0, 8).map(a => {
                 const semanticRatio = a.total > 0 ? a.semantic_count / a.total : 0;
                 const importanceWidth = Math.min((a.avg_importance / 5) * 100, 100);
@@ -1653,8 +1669,8 @@ export function RightPanel({ agents, tasks, sessions, heatmap, isMessages, fleet
                   </div>
                 );
               })}
-            </div>}
-            {!collapsedSections.has('memory') && <>{/* Legend */}
+            </div></SectionBody>
+            <SectionBody collapsed={collapsedSections.has('memory')}><>{/* Legend */}
             <div style={{ display: 'flex', gap: 8, marginTop: 4 }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: 2 }}>
                 <div style={{ width: 8, height: 4, background: '#AB47BC', borderRadius: 1 }} />
@@ -1669,7 +1685,7 @@ export function RightPanel({ agents, tasks, sessions, heatmap, isMessages, fleet
                 <span style={{ fontSize: 5.5, color: '#5a6a7a' }}>중요도 높음</span>
               </div>
             </div>
-          </>}
+          </></SectionBody>
           </div>
         );
       })()}
@@ -1692,13 +1708,18 @@ export function RightPanel({ agents, tasks, sessions, heatmap, isMessages, fleet
         return (
           <div style={{ padding: '8px 12px', borderBottom: '1px solid #12122a', flexShrink: 0 }}>
             <div style={{ display: 'flex', alignItems: 'center', marginBottom: collapsedSections.has('trend') ? 0 : 5 }}>
-              <span style={{ color: '#5a6a7a', fontSize: 7, marginRight: 4, transition: 'transform 0.2s', display: 'inline-block', transform: collapsedSections.has('trend') ? 'rotate(-90deg)' : 'rotate(0deg)', cursor: 'pointer' }} onClick={() => toggleSection('trend')}>▼</span>
-              <div style={{ color: '#5a6a7a', fontSize: 8, letterSpacing: 1.5, flex: 1, cursor: 'pointer' }} onClick={() => toggleSection('trend')}>
-                SESSION LOG <span style={{ color: '#4a5a6a', fontSize: 6.5 }}>최근 {notes.length}세션</span>
-              </div>
+              <SectionToggle
+                collapsed={collapsedSections.has('trend')}
+                onToggle={() => toggleSection('trend')}
+                label={`세션 로그 섹션 ${collapsedSections.has('trend') ? '펼치기' : '접기'}`}
+              >
+                <span style={{ color: '#5a6a7a', fontSize: 8, letterSpacing: 1.5 }}>
+                  SESSION LOG <span style={{ color: '#4a5a6a', fontSize: 6.5 }}>최근 {notes.length}세션</span>
+                </span>
+              </SectionToggle>
               {scoredCount > 0 && <span style={{ color: '#FFD70055', fontSize: 6.5 }}>개선점수</span>}
             </div>
-            {!collapsedSections.has('trend') && <div style={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
+            <SectionBody collapsed={collapsedSections.has('trend')}><div style={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
               {withPct.map((n, i) => {
                 const pct = n.pct;
                 const barColor = pct == null ? '#334' : pct >= 80 ? '#66BB6A' : pct >= 60 ? '#FFB74D' : '#EF5350';
@@ -1720,7 +1741,7 @@ export function RightPanel({ agents, tasks, sessions, heatmap, isMessages, fleet
                   </div>
                 );
               })}
-            </div>}
+            </div></SectionBody>
           </div>
         );
       })()}
@@ -1728,10 +1749,15 @@ export function RightPanel({ agents, tasks, sessions, heatmap, isMessages, fleet
       {/* ── 태스크 타임라인 ── */}
       <div style={{ padding: '8px 12px', flexShrink: 0, display: 'flex', flexDirection: 'column' }}>
         <div style={{ display: 'flex', alignItems: 'center', marginBottom: collapsedSections.has('tasks') ? 0 : 3, gap: 3 }}>
-          <span style={{ color: '#5a6a7a', fontSize: 7, marginRight: 2, transition: 'transform 0.2s', display: 'inline-block', transform: collapsedSections.has('tasks') ? 'rotate(-90deg)' : 'rotate(0deg)', cursor: 'pointer' }} onClick={() => toggleSection('tasks')}>▼</span>
-          <div style={{ color: '#5a6a7a', fontSize: 8, letterSpacing: 1.5, flex: 1, cursor: 'pointer' }} onClick={() => toggleSection('tasks')}>
-            {selectedAgent ? `${selectedAgent.name.toUpperCase()} TASKS` : 'RECENT TASKS'}
-          </div>
+          <SectionToggle
+            collapsed={collapsedSections.has('tasks')}
+            onToggle={() => toggleSection('tasks')}
+            label={`태스크 타임라인 섹션 ${collapsedSections.has('tasks') ? '펼치기' : '접기'}`}
+          >
+            <span style={{ color: '#5a6a7a', fontSize: 8, letterSpacing: 1.5 }}>
+              {selectedAgent ? `${selectedAgent.name.toUpperCase()} TASKS` : 'RECENT TASKS'}
+            </span>
+          </SectionToggle>
           {/* Export 버튼 (nova-macstudio-claude-2 제안 #2) */}
           {(() => {
             const exportList = selectedAgent
@@ -1770,7 +1796,7 @@ export function RightPanel({ agents, tasks, sessions, heatmap, isMessages, fleet
             );
           })}
         </div>
-        {!collapsedSections.has('tasks') && <>{/* 모드 필터 탭 (nova-macstudio-claude-2 제안 #3) */}
+        <SectionBody collapsed={collapsedSections.has('tasks')}><>{/* 모드 필터 탭 (nova-macstudio-claude-2 제안 #3) */}
         {(() => {
           const baseTasks = selectedAgent
             ? [...agentTasks.running, ...agentTasks.pending, ...agentTasks.completed, ...agentTasks.failed]
@@ -1961,17 +1987,22 @@ export function RightPanel({ agents, tasks, sessions, heatmap, isMessages, fleet
             <div style={{ color: '#5a6a7a', fontSize: 8, textAlign: 'center', marginTop: 20 }}>태스크 없음</div>
           )}
         </div>
-        </>}
+        </></SectionBody>
       </div>
 
       {/* ── 프로젝트 현황 ── */}
       {projects.length > 0 && (
         <div style={{ padding: '8px 12px', borderTop: '1px solid #12122a', flexShrink: 0 }}>
           <div style={{ display: 'flex', alignItems: 'center', marginBottom: collapsedSections.has('projects') ? 0 : 5, gap: 6 }}>
-            <span style={{ color: '#5a6a7a', fontSize: 7, marginRight: 2, transition: 'transform 0.2s', display: 'inline-block', transform: collapsedSections.has('projects') ? 'rotate(-90deg)' : 'rotate(0deg)', cursor: 'pointer' }} onClick={() => toggleSection('projects')}>▼</span>
-            <div style={{ color: '#5a6a7a', fontSize: 8, letterSpacing: 1.5, flex: 1, cursor: 'pointer' }} onClick={() => toggleSection('projects')}>
-              PROJECTS <span style={{ color: '#6a7a8a' }}>({projects.length})</span>
-            </div>
+            <SectionToggle
+              collapsed={collapsedSections.has('projects')}
+              onToggle={() => toggleSection('projects')}
+              label={`프로젝트 현황 섹션 ${collapsedSections.has('projects') ? '펼치기' : '접기'}`}
+            >
+              <span style={{ color: '#5a6a7a', fontSize: 8, letterSpacing: 1.5 }}>
+                PROJECTS <span style={{ color: '#6a7a8a' }}>({projects.length})</span>
+              </span>
+            </SectionToggle>
             {(() => {
               const running = projects.filter(p => p.running > 0).length;
               if (!running) return null;
@@ -1982,7 +2013,7 @@ export function RightPanel({ agents, tasks, sessions, heatmap, isMessages, fleet
               );
             })()}
           </div>
-          {!collapsedSections.has('projects') && <>{/* 라이브 활동 요약 (현재 작업 중인 세션) */}
+          <SectionBody collapsed={collapsedSections.has('projects')}><>{/* 라이브 활동 요약 (현재 작업 중인 세션) */}
           {Object.keys(liveActivities).length > 0 && (
             <div style={{ marginBottom: 6 }}>
               {Object.entries(liveActivities).slice(0, 4).map(([session, acts]) => {
@@ -2061,7 +2092,7 @@ export function RightPanel({ agents, tasks, sessions, heatmap, isMessages, fleet
               );
             })}
           </div>
-        </>}
+        </></SectionBody>
         </div>
       )}
 
@@ -2085,10 +2116,15 @@ export function RightPanel({ agents, tasks, sessions, heatmap, isMessages, fleet
         return (
           <div style={{ padding: '8px 12px', borderTop: '1px solid #12122a', flexShrink: 0 }}>
             <div style={{ display: 'flex', alignItems: 'center', marginBottom: collapsedSections.has('sessions') ? 0 : 5, gap: 6 }}>
-              <span style={{ color: '#5a6a7a', fontSize: 7, marginRight: 2, transition: 'transform 0.2s', display: 'inline-block', transform: collapsedSections.has('sessions') ? 'rotate(-90deg)' : 'rotate(0deg)', cursor: 'pointer' }} onClick={() => toggleSection('sessions')}>▼</span>
-              <div style={{ color: '#5a6a7a', fontSize: 8, letterSpacing: 1.5, flex: 1, cursor: 'pointer' }} onClick={() => toggleSection('sessions')}>
-                SESSIONS <span style={{ color: '#6a7a8a' }}>({sessions.length})</span>
-              </div>
+              <SectionToggle
+                collapsed={collapsedSections.has('sessions')}
+                onToggle={() => toggleSection('sessions')}
+                label={`세션 목록 섹션 ${collapsedSections.has('sessions') ? '펼치기' : '접기'}`}
+              >
+                <span style={{ color: '#5a6a7a', fontSize: 8, letterSpacing: 1.5 }}>
+                  SESSIONS <span style={{ color: '#6a7a8a' }}>({sessions.length})</span>
+                </span>
+              </SectionToggle>
               {humanSessions.length > 0 && (
                 <span style={{ fontSize: 7, color: '#66BB6A88', background: '#66BB6A12', border: '1px solid #66BB6A22', borderRadius: 3, padding: '0 4px' }}>
                   👤{humanSessions.length}
@@ -2100,7 +2136,7 @@ export function RightPanel({ agents, tasks, sessions, heatmap, isMessages, fleet
                 </span>
               )}
             </div>
-            {!collapsedSections.has('sessions') && <div style={{ overflowY: 'auto', maxHeight: 110 }}>
+            <SectionBody collapsed={collapsedSections.has('sessions')}><div style={{ overflowY: 'auto', maxHeight: 110 }}>
               {sortedSessions.slice(0, 12).map(s => {
                 const isNco = s.isNco;
                 const dotColor = isNco ? '#29B6F6' : '#66BB6A';
@@ -2154,7 +2190,7 @@ export function RightPanel({ agents, tasks, sessions, heatmap, isMessages, fleet
                 );
               })}
               {sessions.length === 0 && <div style={{ fontSize: 8, color: '#5a6a7a' }}>세션 없음</div>}
-            </div>}
+            </div></SectionBody>
           </div>
         );
       })()}
@@ -2199,17 +2235,22 @@ export function RightPanel({ agents, tasks, sessions, heatmap, isMessages, fleet
         return (
           <div style={{ padding: '8px 12px', borderTop: '1px solid #12122a', flexShrink: 0 }}>
             <div style={{ display: 'flex', alignItems: 'center', marginBottom: collapsedSections.has('fleet-feed') ? 0 : 5 }}>
-              <span style={{ color: '#5a6a7a', fontSize: 7, marginRight: 4, transition: 'transform 0.2s', display: 'inline-block', transform: collapsedSections.has('fleet-feed') ? 'rotate(-90deg)' : 'rotate(0deg)', cursor: 'pointer' }} onClick={() => toggleSection('fleet-feed')}>▼</span>
-              <div style={{ color: '#5a6a7a', fontSize: 8, letterSpacing: 1.5, flex: 1, cursor: 'pointer' }} onClick={() => toggleSection('fleet-feed')}>
-                FLEET STATUS <span style={{ color: '#6a7a8a' }}>({peers.length}개 피어)</span>
-              </div>
+              <SectionToggle
+                collapsed={collapsedSections.has('fleet-feed')}
+                onToggle={() => toggleSection('fleet-feed')}
+                label={`플릿 상태 섹션 ${collapsedSections.has('fleet-feed') ? '펼치기' : '접기'}`}
+              >
+                <span style={{ color: '#5a6a7a', fontSize: 8, letterSpacing: 1.5 }}>
+                  FLEET STATUS <span style={{ color: '#6a7a8a' }}>({peers.length}개 피어)</span>
+                </span>
+              </SectionToggle>
               {peers.filter(([,i]) => extractWorking(i.text).length > 0).length > 0 && (
                 <span style={{ fontSize: 6.5, color: '#29B6F6', background: '#29B6F614', border: '1px solid #29B6F630', borderRadius: 3, padding: '0 4px' }}>
                   ▶ {peers.filter(([,i]) => extractWorking(i.text).length > 0).length}작업중
                 </span>
               )}
             </div>
-            {!collapsedSections.has('fleet-feed') && <><div style={{ overflowY: 'auto', maxHeight: 160 }}>
+            <SectionBody collapsed={collapsedSections.has('fleet-feed')}><><div style={{ overflowY: 'auto', maxHeight: 160 }}>
               {peers.map(([from, info]) => {
                 const working = extractWorking(info.text);
                 const hasError = /error|openclaw|failed/i.test(info.text);
@@ -2397,7 +2438,7 @@ export function RightPanel({ agents, tasks, sessions, heatmap, isMessages, fleet
                 })}
               </div>
             </div>
-          </>}
+          </></SectionBody>
           </div>
         );
       })()}
@@ -2410,10 +2451,17 @@ export function RightPanel({ agents, tasks, sessions, heatmap, isMessages, fleet
           <div style={{ marginTop: 8 }}>
             <div style={{
               fontSize: 7.5, fontWeight: 700, color: '#5a6a7a', letterSpacing: '0.08em',
-              textTransform: 'uppercase', marginBottom: collapsedSections.has('remote-fleet') ? 0 : 4, display: 'flex', alignItems: 'center', gap: 6, cursor: 'pointer',
-            }} onClick={() => toggleSection('remote-fleet')}>
-              <span style={{ fontSize: 7, transition: 'transform 0.2s', display: 'inline-block', transform: collapsedSections.has('remote-fleet') ? 'rotate(-90deg)' : 'rotate(0deg)' }}>▼</span>
-              REMOTE FLEET
+              textTransform: 'uppercase', marginBottom: collapsedSections.has('remote-fleet') ? 0 : 4, display: 'flex', alignItems: 'center', gap: 6,
+            }}>
+              <SectionToggle
+                collapsed={collapsedSections.has('remote-fleet')}
+                onToggle={() => toggleSection('remote-fleet')}
+                label={`리모트 플릿 섹션 ${collapsedSections.has('remote-fleet') ? '펼치기' : '접기'}`}
+                arrowSize={7}
+                style={{ flex: '0 0 auto', fontSize: 7.5, fontWeight: 700, letterSpacing: '0.08em', textTransform: 'uppercase', gap: 6 }}
+              >
+                REMOTE FLEET
+              </SectionToggle>
               <span style={{ fontSize: 6.5, color: '#29B6F6', background: '#29B6F614', borderRadius: 3, padding: '0 4px' }}>
                 {fleetData.hosts.length}PC · {totalAgents}에이전트
               </span>
@@ -2432,7 +2480,7 @@ export function RightPanel({ agents, tasks, sessions, heatmap, isMessages, fleet
                 title="원격 PC에 fleet-status-request 브로드캐스트"
               >↺</button>
             </div>
-            {!collapsedSections.has('remote-fleet') && <>{/* ── 호스트별 요약 테이블 (nova-macstudio-claude-2 제안) ── */}
+            <SectionBody collapsed={collapsedSections.has('remote-fleet')}><>{/* ── 호스트별 요약 테이블 (nova-macstudio-claude-2 제안) ── */}
             <div style={{
               background: '#06060e', border: '1px solid #12122a', borderRadius: 4,
               marginBottom: 6, overflow: 'hidden',
@@ -2533,7 +2581,7 @@ export function RightPanel({ agents, tasks, sessions, heatmap, isMessages, fleet
                 </div>
               );
             })}
-          </>}
+          </></SectionBody>
           </div>
         );
       })()}
