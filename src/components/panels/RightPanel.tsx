@@ -156,6 +156,12 @@ export function RightPanel({ agents, tasks, sessions, heatmap, isMessages, fleet
     return teams.find(t => `team:${t.id}` === selectedNodeId) ?? null;
   }, [selectedNodeId, teams]);
 
+  // 조직(회사) 노드 선택 (org:* 접두사)
+  const selectedOrg = useMemo(() => {
+    if (!selectedNodeId?.startsWith('org:')) return null;
+    return organizations.find(o => `org:${o.id}` === selectedNodeId) ?? null;
+  }, [selectedNodeId, organizations]);
+
   // 팀 태스크 연결 UI 상태 — 최근 태스크를 팀 워크플로우에 연결 (R6)
   const [attachTaskId, setAttachTaskId] = useState('');
   const [attaching, setAttaching] = useState(false);
@@ -280,7 +286,17 @@ export function RightPanel({ agents, tasks, sessions, heatmap, isMessages, fleet
   };
 
   const ALL_SECTIONS = ['leaderboard', 'heatmap', 'memory', 'trend', 'tasks', 'projects', 'sessions', 'fleet-feed', 'remote-fleet'] as const;
-  const [collapsedSections, setCollapsedSections] = useState<Set<string>>(() => new Set(['heatmap', 'memory']));
+  const [collapsedSections, setCollapsedSections] = useState<Set<string>>(() => {
+    try {
+      const saved = localStorage.getItem('nco-panel-collapsed-sections');
+      return saved ? new Set(JSON.parse(saved)) : new Set(['heatmap', 'memory']);
+    } catch {
+      return new Set(['heatmap', 'memory']);
+    }
+  });
+  useEffect(() => {
+    try { localStorage.setItem('nco-panel-collapsed-sections', JSON.stringify(Array.from(collapsedSections))); } catch {}
+  }, [collapsedSections]);
   const toggleSection = (name: string) => setCollapsedSections(prev => {
     const next = new Set(prev);
     if (next.has(name)) next.delete(name); else next.add(name);
@@ -465,6 +481,8 @@ export function RightPanel({ agents, tasks, sessions, heatmap, isMessages, fleet
           )}
         </div>
       )}
+
+
 
       {/* ── 원격 Fleet 노드 선택 패널 ── */}
       {selectedFleetInfo && !selectedAgent && (
@@ -1027,6 +1045,61 @@ export function RightPanel({ agents, tasks, sessions, heatmap, isMessages, fleet
             </div>
           )}
         </div>
+      ) : selectedOrg ? (
+        /* ── 회사(조직) 노드 선택 패널 ── */
+        <div style={{ padding: '12px 14px', borderBottom: '1px solid #12122a', background: '#0a0a1a', flexShrink: 0 }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 8 }}>
+            <span style={{ fontSize: 16 }}>🏢</span>
+            <div style={{ flex: 1, minWidth: 0 }}>
+              <div style={{ color: '#E0E0E0', fontSize: 11, fontWeight: 700 }}>{selectedOrg.name}</div>
+              <div style={{ color: '#5a6a7a', fontSize: 8 }}>ORG · {selectedOrg.id}</div>
+            </div>
+            <div style={{ display: 'flex', gap: 4 }}>
+              <div style={{ padding: '2px 6px', borderRadius: 3, fontSize: 7, background: selectedOrg.isAlwaysOn ? '#66BB6A22' : '#FFB74D22', color: selectedOrg.isAlwaysOn ? '#66BB6A' : '#FFB74D' }}>
+                {selectedOrg.isAlwaysOn ? '상시 운영' : '일회성 조직'}
+              </div>
+              <div style={{ padding: '2px 6px', borderRadius: 3, fontSize: 7, background: selectedOrg.isActive ? '#29B6F622' : '#EF535022', color: selectedOrg.isActive ? '#29B6F6' : '#EF5350' }}>
+                {selectedOrg.isActive ? '활성' : '비활성'}
+              </div>
+            </div>
+          </div>
+
+          <div style={{ display: 'flex', gap: 6, marginBottom: 8, fontSize: 7.5, color: '#8898aa' }}>
+            <span>관리: {selectedOrg.manager ?? '—'}</span>
+            <span>·</span>
+            <span>산하 팀: {selectedOrg.teamCount}개</span>
+          </div>
+
+          {/* 조직 액션 버튼 */}
+          <div style={{ display: 'flex', gap: 6, marginTop: 12, borderTop: '1px solid #1a1a3e', paddingTop: 8 }}>
+            <button
+              onClick={async () => {
+                if (!confirm(`회사 "${selectedOrg.name}" 상태를 변경하시겠습니까?`)) return;
+                try {
+                  await fetch(`/api/organizations/${selectedOrg.id}`, {
+                    method: 'PATCH',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ isActive: !selectedOrg.isActive })
+                  });
+                } catch (e) { alert('오류: ' + String(e)); }
+              }}
+              style={{ flex: 1, padding: '4px', fontSize: 8, background: '#1a1a3e', color: '#a78bfa', border: '1px solid #2a2a5a', borderRadius: 3, cursor: 'pointer' }}
+            >
+              상태 토글
+            </button>
+            <button
+              onClick={async () => {
+                if (!confirm(`회사 "${selectedOrg.name}" 삭제하시겠습니까?`)) return;
+                try {
+                  await fetch(`/api/organizations/${selectedOrg.id}`, { method: 'DELETE' });
+                } catch (e) { alert('삭제 오류: ' + String(e)); }
+              }}
+              style={{ flex: 1, padding: '4px', fontSize: 8, background: '#3f0f1f', color: '#f87171', border: '1px solid #5f1f2f', borderRadius: 3, cursor: 'pointer' }}
+            >
+              회사 삭제
+            </button>
+          </div>
+        </div>
       ) : selectedTeam ? (
         /* ── 팀 노드 선택 패널 — 멤버 + 워크플로우 파이프라인 ── */
         <div style={{ padding: '10px 12px', borderBottom: '1px solid #12122a', flexShrink: 0 }}>
@@ -1050,6 +1123,15 @@ export function RightPanel({ agents, tasks, sessions, heatmap, isMessages, fleet
             }}>
               {selectedTeam.status}
             </div>
+          </div>
+
+          <div style={{ display: 'flex', gap: 6, marginBottom: 8 }}>
+            <span style={{ fontSize: 7.5, color: selectedTeam.isAlwaysOn ? '#a78bfa' : '#94a3b8', background: '#12122a', padding: '2px 6px', borderRadius: 3 }}>
+              {selectedTeam.isAlwaysOn ? '🔁 상시 작업' : '📌 일회성 작업'}
+            </span>
+            <span style={{ fontSize: 7.5, color: selectedTeam.isActive ? '#4ade80' : '#f87171', background: '#12122a', padding: '2px 6px', borderRadius: 3 }}>
+              {selectedTeam.isActive ? '✅ 활성' : '❌ 비활성'}
+            </span>
           </div>
 
           {selectedTeam.description && (
