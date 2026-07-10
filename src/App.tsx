@@ -697,8 +697,11 @@ export default function App() {
     // 보내는 경우 existingIds 스킵 때문에 신선한 fleet report status가 반영되지 않던 버그 수정.
     // finalNodes 단계에서 id 매칭으로 status만 덮어쓴다 (키는 소문자 정규화).
     const fleetAgentStatusOverride = new Map<string, FleetAgent['status']>();
-    // fresh(비 stale) host의 working 에이전트 목록 → 해당 host 세션 노드 working 유도용
+    // fresh(비 stale) host의 working 에이전트 목록 → 해당 host 세션 노드 working 유도용 (폴백)
     const fleetHostWorkingAgents = new Map<string, FleetAgent[]>();
+    // 1순위 소스: 백엔드가 host별로 직접 보고한 세션 working 상태 (구버전 기기는 빈 배열)
+    type FleetHostSession = { name: string; working: boolean; lastToolTs: number; currentTool: string | null };
+    const fleetHostWorkingSessions = new Map<string, FleetHostSession[]>();
 
     // 유효 fleet 호스트 인덱스 재계산
     validFleetHostList.forEach((host, hi) => {
@@ -728,8 +731,15 @@ export default function App() {
         );
       });
       if (!isStale) {
-        const workingAgents = host.agents.filter(a => a.status === 'working');
-        if (workingAgents.length > 0) fleetHostWorkingAgents.set(host.host.toLowerCase(), workingAgents);
+        const hostSessions = (host as { sessions?: FleetHostSession[] }).sessions ?? [];
+        if (hostSessions.length > 0) {
+          // sessions 필드 존재 → 1순위 소스로 사용 (working 항목만), 에이전트 기반 폴백은 억제
+          fleetHostWorkingSessions.set(host.host.toLowerCase(), hostSessions.filter(s => s.working));
+        } else {
+          // sessions 비어있음(구버전 기기) → 기존 에이전트 working 기반 폴백 유지
+          const workingAgents = host.agents.filter(a => a.status === 'working');
+          if (workingAgents.length > 0) fleetHostWorkingAgents.set(host.host.toLowerCase(), workingAgents);
+        }
       }
       if (!existingIds.has(hostNodeId)) {
         fleetNodes.push({
@@ -1209,6 +1219,23 @@ export default function App() {
       if (!src) return false;
       return src === sessionLabel || `${hostKey}-${src}` === sessionLabel || src === `${hostKey}-${sessionLabel}`;
     };
+    // 1순위: 백엔드 세션 working 보고 → 해당 host 세션 노드에 직접 매칭 (label==name 또는 host- prefix 차이 폴백)
+    fleetHostWorkingSessions.forEach((workingSessions, hostKey) => {
+      const hostSessionNodes = adjustedNodes.filter(n => {
+        if (n.type !== 'session' || !n.id.startsWith('session:')) return false;
+        const sHost = ((n.data.host as string | null) ?? '').toLowerCase();
+        const sLabel = ((n.data.label as string) ?? '').toLowerCase();
+        return sHost === hostKey || sLabel.startsWith(`${hostKey}-`);
+      });
+      workingSessions.forEach(ws => {
+        const wsName = ws.name.trim().toLowerCase();
+        const match = hostSessionNodes.find(n => {
+          const sLabel = ((n.data.label as string) ?? '').toLowerCase();
+          return sLabel === wsName || sLabel === `${hostKey}-${wsName}` || `${hostKey}-${sLabel}` === wsName;
+        });
+        if (match) fleetSessionWorkingOverride.set(match.id, ws.currentTool);
+      });
+    });
     fleetHostWorkingAgents.forEach((workingAgents, hostKey) => {
       const hostSessions = adjustedNodes.filter(n => {
         if (n.type !== 'session' || !n.id.startsWith('session:')) return false;
