@@ -426,8 +426,8 @@ export function useNCOGraph() {
         }
 
         // sticky window 병합 — 깜빡임 안정화: 이번에 working이면 타임스탬프 갱신,
-        // 최근 STICKY_MS 내에 working이었던 프로바이더는 계속 working으로 유지.
-        const STICKY_MS = 5000;
+        // 도구 호출 간 생성 침묵 브리지 — 한 번 working이면 45초 유지.
+        const STICKY_MS = 45000;
         const nowMs = Date.now();
         const sticky = workingStickyRef.current;
         for (const p of workingProviders) sticky.set(p, nowMs);

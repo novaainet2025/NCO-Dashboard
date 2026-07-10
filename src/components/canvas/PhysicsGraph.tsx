@@ -1674,7 +1674,7 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
       .alphaTarget(0.003)      // 완전 정지 않고 미세 활성 유지 (부유 효과)
       .velocityDecay(0.7);
     if (hasReusedNodePositions) {
-      sim.alpha(0.06);
+      sim.alpha(0.025);
     }
     simRef.current = sim;
 
@@ -2639,11 +2639,11 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
             rx: Math.max(rx, minR),
             ry: Math.max(ry, minR),
             labelY: cy - Math.max(ry, minR) - 6,
-            labelText: `▼ ${hostName} ·${memberCount}`,
+            labelText: `▼ ${hostName} ·${memberCount}${workingCount > 0 ? ` ▶${workingCount}` : ''}`,
             isCollapsed,
             fillOpacity: 0.03,
             strokeWidth: 1,
-            strokeOpacity: 0.22,
+            strokeOpacity: hasWorking ? 0.6 : 0.22,
             strokeDasharray: '10,6',
             labelOpacity: hasError ? 0.82 : hasWorking ? 0.78 : 0.72,
             fontWeight: hasWorking ? '700' : '400',

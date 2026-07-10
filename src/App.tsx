@@ -693,6 +693,13 @@ export default function App() {
 
     // validFleetHostList (215줄에 정의) 재사용 — 중복 필터 제거
 
+    // fleet 실측 status 오버라이드: 백엔드 graphData가 이미 fleet:<host>:<agent> 노드를
+    // 보내는 경우 existingIds 스킵 때문에 신선한 fleet report status가 반영되지 않던 버그 수정.
+    // finalNodes 단계에서 id 매칭으로 status만 덮어쓴다 (키는 소문자 정규화).
+    const fleetAgentStatusOverride = new Map<string, FleetAgent['status']>();
+    // fresh(비 stale) host의 working 에이전트 목록 → 해당 host 세션 노드 working 유도용
+    const fleetHostWorkingAgents = new Map<string, FleetAgent[]>();
+
     // 유효 fleet 호스트 인덱스 재계산
     validFleetHostList.forEach((host, hi) => {
       // 호스트 노드 배치: 로컬 클러스터 주변에 부채꼴 배치
@@ -712,6 +719,18 @@ export default function App() {
       const staleLabel = isStale
         ? ` ⏱${displayStaleSec >= 3600 ? `${Math.floor(displayStaleSec / 3600)}h` : `${Math.floor(displayStaleSec / 60)}m`}`
         : '';
+      // 백엔드 제공 노드 포함 전체 fleet 에이전트의 신선 status 기록
+      // (stale 보고의 working/error는 신뢰하지 않음 — idle로 강등)
+      host.agents.forEach(agent => {
+        fleetAgentStatusOverride.set(
+          `fleet:${host.host}:${agent.id}`.toLowerCase(),
+          isStale ? 'idle' : agent.status,
+        );
+      });
+      if (!isStale) {
+        const workingAgents = host.agents.filter(a => a.status === 'working');
+        if (workingAgents.length > 0) fleetHostWorkingAgents.set(host.host.toLowerCase(), workingAgents);
+      }
       if (!existingIds.has(hostNodeId)) {
         fleetNodes.push({
           id: hostNodeId,
@@ -1180,6 +1199,46 @@ export default function App() {
       });
     });
 
+    // fleet working → 세션 노드 상태 유도: fresh host에 working 에이전트가 있으면
+    // 해당 host 소속 세션 노드도 working 표시. stale host는 fleetHostWorkingTask에
+    // 아예 들어오지 않으므로 절대 working 유도되지 않는다.
+    const fleetSessionWorkingOverride = new Map<string, string | null>(); // session node id → working agent currentTask
+    const isActiveFleetTask = (status: string) => ['running', 'assigned', 'streaming'].includes(status);
+    const matchesSpawnedSession = (spawnedByCli: string | null | undefined, hostKey: string, sessionLabel: string) => {
+      const src = spawnedByCli?.trim().toLowerCase();
+      if (!src) return false;
+      return src === sessionLabel || `${hostKey}-${src}` === sessionLabel || src === `${hostKey}-${sessionLabel}`;
+    };
+    fleetHostWorkingAgents.forEach((workingAgents, hostKey) => {
+      const hostSessions = adjustedNodes.filter(n => {
+        if (n.type !== 'session' || !n.id.startsWith('session:')) return false;
+        const sHost = ((n.data.host as string | null) ?? '').toLowerCase();
+        const sLabel = ((n.data.label as string) ?? '').toLowerCase();
+        return sHost === hostKey || sLabel.startsWith(`${hostKey}-`);
+      });
+      if (hostSessions.length === 1) {
+        // host 세션이 정확히 1개 → 그 세션이 working
+        fleetSessionWorkingOverride.set(hostSessions[0].id, workingAgents[0]?.currentTask ?? null);
+      } else if (hostSessions.length > 1) {
+        // 세션 2개+ → 활성 태스크의 spawned_by_cli가 세션 label과 일치하는 것만
+        hostSessions.forEach(sn => {
+          const sLabel = ((sn.data.label as string) ?? '').toLowerCase();
+          const matchingTask = tasks.find(t =>
+            isActiveFleetTask(t.status) &&
+            matchesSpawnedSession(t.spawned_by_cli, hostKey, sLabel)
+          );
+          if (!matchingTask) return;
+          const matchedWorkingAgent = workingAgents.find(agent =>
+            agent.id.toLowerCase() === matchingTask.assigned_to.trim().toLowerCase()
+          );
+          fleetSessionWorkingOverride.set(
+            sn.id,
+            matchedWorkingAgent?.currentTask ?? workingAgents[0]?.currentTask ?? null,
+          );
+        });
+      }
+    });
+
     const finalNodes = ([localHostNode, ...adjustedNodes, ...fleetNodes, ...mirrorNodes, ...taskNodes, ...fileNodes] as typeof graphData.nodes).map(n => {
       if (n.type === 'session' || n.type === 'nco-session') {
         const label = (n.data.label as string ?? '').toLowerCase();
@@ -1194,7 +1253,17 @@ export default function App() {
         // IS 상태 텍스트를 currentTask에 주입 (세션 노드에 작업 내용 표시)
         const currentTask = isStatus?.lastMessage && isStatus.lastMessage !== '' ?
           isStatus.lastMessage : (n.data.currentTask as string | null);
+        // fleet report 실측 working 유도 (fresh host 한정)
+        if (fleetSessionWorkingOverride.has(n.id)) {
+          const fleetTask = fleetSessionWorkingOverride.get(n.id) ?? null;
+          return { ...n, data: { ...n.data, status: 'working', currentTask: fleetTask ?? currentTask } } as typeof n;
+        }
         return { ...n, data: { ...n.data, status: effectiveStatus, currentTask } } as typeof n;
+      }
+      // fleet 에이전트 노드: 백엔드 제공분 포함, 신선한 fleet report status로 덮어쓰기
+      const fleetStatus = fleetAgentStatusOverride.get(n.id.toLowerCase());
+      if (fleetStatus !== undefined && n.data.status !== fleetStatus) {
+        return { ...n, data: { ...n.data, status: fleetStatus } } as typeof n;
       }
       return n;
     });
