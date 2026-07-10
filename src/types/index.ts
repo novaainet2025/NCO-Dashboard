@@ -95,7 +95,7 @@ export interface OrganizationEntry {
 export interface CollabEdgeData extends Record<string, unknown> {
   collaborationCount: number;
   lastCollabAt?: string;
-  type?: 'team' | 'session' | 'ax' | 'task' | 'file';
+  type?: 'team' | 'session' | 'ax' | 'task' | 'file' | 'session-use';
 }
 
 // API 응답 타입
@@ -190,4 +190,3 @@ export const STATUS_COLOR: Record<string, string> = {
   offline: '#37474F',
   error: '#ef4444',
 };
-

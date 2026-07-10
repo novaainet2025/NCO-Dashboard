@@ -1139,7 +1139,7 @@ export default function App() {
         source,
         target: provider,
         animated: true,
-        data: ({ collaborationCount: 1, type: 'session-use' as const, ...(label ? { label } : {}) } as unknown) as typeof graphData.edges[number]['data'],
+        data: { collaborationCount: 1, type: 'session-use', ...(label ? { label } : {}) },
         style: { strokeWidth: 1.5, opacity: 0.9 },
       });
     });

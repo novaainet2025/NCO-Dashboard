@@ -213,6 +213,17 @@ interface SimLink extends d3.SimulationLinkDatum<SimNode> {
   label?: string;
 }
 
+interface DragSpringDepth1Entry {
+  edge: SimLink;
+  node: SimNode;
+}
+
+interface DragSpringDepth2Entry {
+  edge: SimLink;
+  node: SimNode;
+  parent: SimNode;
+}
+
 interface HullDatum {
   key: string;
   groupKey: string;
@@ -1094,12 +1105,14 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
 
     // ── d3 force 시뮬레이션 ──────────────────────────────────────
     simRef.current?.stop();
+    let sepTick = 0;
 
     // 클러스터(host) 간 반발력 — 동적 반경 기반으로 클러스터 겹침 방지
     const isLocalHost = (h: string | undefined) => isLocalHostId(h);
     const clusterSeparation = () => {
       const alpha = sim.alpha();
       const lowAlphaMode = alpha < 0.005;
+      if (lowAlphaMode && ++sepTick % 5 !== 0) return;
       // 호스트별 무게중심 + 동적 반경 계산 (모든 노드 포함)
       // org 그룹(회사+팀)도 클러스터로 편입 — 그룹 영역끼리 겹침 방지 (가독성)
       // 세션의 host가 그 세션 하나만의 고유값(원격 피어: host===자기 세션명)이면 host를 그대로 키로 써서
@@ -1170,7 +1183,7 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
           if (dist < minDist) {
             const overlap = (minDist - dist) / minDist;
             // alpha 비례 감쇠: 겹침이 클수록 반발력을 2~3배 높여 강하게 밀어냄
-            const strength = (0.2 + overlap * 0.4) * (lowAlphaMode ? 0.25 : Math.min(alpha * 10, 1));
+            const strength = (0.2 + overlap * 0.4) * (lowAlphaMode ? 0.12 : Math.min(alpha * 10, 1));
             const force = (minDist - dist) / dist * strength;
             const fx = dx * force;
             const fy = dy * force;
@@ -1213,6 +1226,15 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
       }
       return 160; // provider ↔ provider: 넉넉한 간격
     };
+    const linkStrengthFn = (d: SimLink) => {
+      const sourceId = typeof d.source === 'object' ? d.source.id : String(d.source);
+      const targetId = typeof d.target === 'object' ? d.target.id : String(d.target);
+      const leaderBoost = dragLeader.active && dragLeader.leaderId
+        && (sourceId === dragLeader.leaderId || targetId === dragLeader.leaderId)
+        ? 0.5
+        : 0;
+      return d.strength + 0.08 + leaderBoost;
+    };
 
     // 경계 제한 force — 노드가 중심에서 maxRadius 이상 벗어나면 선형 복귀력 적용
     const boundaryForce = () => {
@@ -1235,6 +1257,80 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
     let dragGroup: SimNode[] = [];
     let dragOffsets: Array<{ dx: number; dy: number }> = [];
     const dragLeader = { active: false, x: 0, y: 0, leaderId: null as string | null };
+    const dragSpringDepth1 = new Map<string, DragSpringDepth1Entry>();
+    const dragSpringDepth2 = new Map<string, DragSpringDepth2Entry>();
+
+    const resolveLinkNodes = (link: SimLink): { source: SimNode | undefined; target: SimNode | undefined } => {
+      const source = typeof link.source === 'object' ? link.source : nodeById.get(String(link.source));
+      const target = typeof link.target === 'object' ? link.target : nodeById.get(String(link.target));
+      return { source, target };
+    };
+
+    const rebuildDragSpringMaps = (leaderId: string) => {
+      dragSpringDepth1.clear();
+      dragSpringDepth2.clear();
+
+      const adjacency = new Map<string, Array<{ edge: SimLink; other: SimNode }>>();
+      simLinks.forEach(link => {
+        const { source, target } = resolveLinkNodes(link);
+        if (!source || !target) return;
+        const sourceAdj = adjacency.get(source.id);
+        if (sourceAdj) sourceAdj.push({ edge: link, other: target });
+        else adjacency.set(source.id, [{ edge: link, other: target }]);
+        const targetAdj = adjacency.get(target.id);
+        if (targetAdj) targetAdj.push({ edge: link, other: source });
+        else adjacency.set(target.id, [{ edge: link, other: source }]);
+      });
+
+      const depth1NodeIds = new Set<string>();
+      const leaderEdges = adjacency.get(leaderId) ?? [];
+      leaderEdges.forEach(({ edge, other }) => {
+        if (other.id === leaderId) return;
+        dragSpringDepth1.set(edge.id, { edge, node: other });
+        depth1NodeIds.add(other.id);
+      });
+
+      leaderEdges.forEach(({ other: parent }) => {
+        const parentEdges = adjacency.get(parent.id) ?? [];
+        parentEdges.forEach(({ edge, other }) => {
+          if (other.id === leaderId || depth1NodeIds.has(other.id)) return;
+          dragSpringDepth2.set(`${parent.id}:${edge.id}:${other.id}`, { edge, node: other, parent });
+        });
+      });
+    };
+
+    const dragSpringForce = () => {
+      if (!dragLeader.active || !dragLeader.leaderId) return;
+
+      const applySpring = (
+        anchorX: number,
+        anchorY: number,
+        node: SimNode,
+        rest: number,
+        coefficient: number,
+        cap: number,
+      ) => {
+        if (node.fx != null) return;
+        const dx = anchorX - (node.x ?? anchorX);
+        const dy = anchorY - (node.y ?? anchorY);
+        const len = Math.hypot(dx, dy) || 1;
+        if (len <= rest) return;
+        const pull = Math.min((len - rest) * coefficient, cap);
+        node.vx = (node.vx ?? 0) + (dx / len) * pull;
+        node.vy = (node.vy ?? 0) + (dy / len) * pull;
+      };
+
+      dragSpringDepth1.forEach(({ edge, node }) => {
+        const rest = linkDistanceFn(edge) * 1.0;
+        applySpring(dragLeader.x, dragLeader.y, node, rest, 0.18, 4.5);
+      });
+
+      dragSpringDepth2.forEach(({ edge, node, parent }) => {
+        if (parent.x == null || parent.y == null) return;
+        const rest = linkDistanceFn(edge) * 1.0;
+        applySpring(parent.x, parent.y, node, rest, 0.09, 2.2);
+      });
+    };
 
     // ── 부유 출렁임 force (brownian drift) ─────────────────────────
     // 각 노드에 sin/cos 기반 미세 속도를 주입하여 물 위를 떠다니는 느낌
@@ -1338,7 +1434,8 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
               dirY = 0;
               dirDist = 1;
             }
-            const targetDist = provCenter.ringRadius + SESSION_NODE_R + 24;
+            const effectiveRing = Math.max(provCenter.ringRadius, 40);
+            const targetDist = effectiveRing + SESSION_NODE_R + 24;
             const targetX = provCenter.x + (dirX / dirDist) * targetDist;
             const targetY = provCenter.y + (dirY / dirDist) * targetDist;
             const dx = targetX - curX;
@@ -1549,15 +1646,7 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
 
     const sim = d3.forceSimulation<SimNode, SimLink>(filteredSimNodes)
       .force('link', d3.forceLink<SimNode, SimLink>(simLinks)
-        .id(d => d.id).distance(linkDistanceFn).strength(d => {
-          const sourceId = typeof d.source === 'object' ? d.source.id : String(d.source);
-          const targetId = typeof d.target === 'object' ? d.target.id : String(d.target);
-          const leaderBoost = dragLeader.active && dragLeader.leaderId
-            && (sourceId === dragLeader.leaderId || targetId === dragLeader.leaderId)
-            ? 0.5
-            : 0;
-          return d.strength + 0.08 + leaderBoost;
-        }))
+        .id(d => d.id).distance(linkDistanceFn).strength(linkStrengthFn))
       .force('charge', d3.forceManyBody<SimNode>().strength(n =>
         n.nodeType === 'task' ? -80 : n.nodeType === 'file' ? -50 :
         n.nodeType === 'session' ? -10 :
@@ -1580,6 +1669,7 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
       .force('centerRing', centerRingForce)
       .force('localSessionSeparation', localSessionSeparationForce)
       .force('boundary', boundaryForce)
+      .force('zz-drag-spring', dragSpringForce)
       .alphaDecay(0.015)       // 느린 감쇠 → 출렁임 유지
       .alphaTarget(0.003)      // 완전 정지 않고 미세 활성 유지 (부유 효과)
       .velocityDecay(0.7);
@@ -1745,8 +1835,10 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
         if (!dragStarted) {
           dragStarted = true;
           d.fx = d.x; d.fy = d.y; // 첫 이동 시 현재 위치에 핀
+          rebuildDragSpringMaps(d.id);
+          (sim.force('link') as d3.ForceLink<SimNode, SimLink>).strength(linkStrengthFn);
           if (!event.active) {
-            sim.alphaTarget(0.05).restart();
+            sim.alphaTarget(0.12).restart();
             sim.velocityDecay(0.6);
           }
         }
@@ -1765,6 +1857,9 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
       .on('end', (event, d) => {
         dragLeader.active = false;
         dragLeader.leaderId = null;
+        dragSpringDepth1.clear();
+        dragSpringDepth2.clear();
+        (sim.force('link') as d3.ForceLink<SimNode, SimLink>).strength(linkStrengthFn);
         // 드롭 시 팝콘 버스트 (실제 드래그했을 때만)
         if (dragStarted) {
           const sc = STATUS_COLOR[d.status] ?? '#29B6F6';
