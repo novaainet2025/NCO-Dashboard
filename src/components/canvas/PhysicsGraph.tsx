@@ -150,6 +150,10 @@ function getOrgGroupKey(orgId: string): string {
   return orgId.startsWith('org:') ? orgId : `org:${orgId}`;
 }
 
+function isLocalHostId(host: string | undefined | null): boolean {
+  return !host || host === 'nco' || host === 'nova-macstudio';
+}
+
 // ── 타입 ─────────────────────────────────────────────────────────
 interface SimNode extends d3.SimulationNodeDatum {
   id: string;
@@ -205,6 +209,8 @@ interface SimLink extends d3.SimulationLinkDatum<SimNode> {
   strength: number;
   active: boolean;  // 한쪽이라도 working이면 true
   edgeType?: 'task' | 'file' | 'session' | 'fleet' | 'ax' | 'team';
+  isSessionUse?: boolean;
+  label?: string;
 }
 
 interface HullDatum {
@@ -265,16 +271,12 @@ function getGroupStatusSuffix(summary: GroupStatusSummary): string {
   return '';
 }
 
-function hasWorkingMembers(node: Pick<SimNode, 'nodeType' | 'workingMemberIds'>): boolean {
-  return node.nodeType === 'team' && (node.workingMemberIds?.length ?? 0) > 0;
-}
-
-function isEffectivelyWorking(node: Pick<SimNode, 'nodeType' | 'status' | 'workingMemberIds'>): boolean {
-  return node.status === 'working' || hasWorkingMembers(node);
+function isEffectivelyWorking(node: Pick<SimNode, 'status'>): boolean {
+  return node.status === 'working';
 }
 
 function getEffectiveNodeStatus(node: SimNode): string {
-  return isEffectivelyWorking(node) ? 'working' : node.status;
+  return node.status;
 }
 
 interface WorkingTeamMeta {
@@ -345,6 +347,9 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
     return stored ? new Set(JSON.parse(stored)) : new Set();
   });
   const collapsedGroupCentersRef = useRef<Map<string, { x: number; y: number }>>(new Map());
+  // hull 라벨 hitbox 크기 캐시 — getBBox()는 강제 동기 리플로우를 유발해 비싸므로,
+  // 라벨 텍스트가 바뀔 때만 재계산한다(세션 헐 추가로 헐 개수가 늘어 tick당 비용이 커졌었음).
+  const hullLabelBBoxCache = useRef<Map<string, { text: string; width: number; height: number; offsetX: number; offsetY: number }>>(new Map());
 
   // "?" 키로 단축키 도움말 토글
   useEffect(() => {
@@ -546,6 +551,16 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
       .attr('orient', 'auto')
       .append('path').attr('d', 'M0,-4L8,0L0,4').attr('fill', '#29B6F6aa');
 
+    defs.append('marker')
+      .attr('id', 'arrow-sess-use')
+      .attr('viewBox', '0 -3 6 6')
+      .attr('refX', NODE_R + 7)
+      .attr('refY', 0)
+      .attr('markerWidth', 4)
+      .attr('markerHeight', 4)
+      .attr('orient', 'auto')
+      .append('path').attr('d', 'M0,-3L6,0L0,3Z').attr('fill', '#29B6F6CC');
+
     // working 전용 강화 glow 필터
     const glowWork = defs.append('filter').attr('id', 'glow-working').attr('x', '-60%').attr('y', '-60%').attr('width', '220%').attr('height', '220%');
     glowWork.append('feGaussianBlur').attr('stdDeviation', '6').attr('result', 'blur');
@@ -721,7 +736,7 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
       const isOrg = n.type === 'nova-ax';
       // 로컬/원격 호스트 판정 + 중앙/링 배치
       const localHost = props.localHost ?? nodes.find(m => m.type === 'nco-session')?.data?.host as string ?? 'nco';
-      const isLocalHost = (h: string) => h === localHost || h === 'nova-macstudio' || h === 'nco' || !h;
+      const isLocalHost = (h: string) => h === localHost || isLocalHostId(h);
       const remoteHosts = [...new Set(
         nodes.filter(m => m.data?.host && !isLocalHost(m.data.host as string))
           .map(m => m.data!.host as string)
@@ -762,7 +777,7 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
         if (isSession) {
           const idx = localSessionNodes.indexOf(n);
           angle = (idx / Math.max(localSessionNodes.length, 1)) * 2 * Math.PI - Math.PI / 2;
-          defaultR = 60;
+          defaultR = Math.max(140, Math.min(240, 110 + localSessionNodes.length * 20));
         } else {
           angle = (localProvIdx / localProvCount) * 2 * Math.PI;
           defaultR = 180;
@@ -782,9 +797,7 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
       const health = agent?.health as any;
       const baseStatus = agent?.status ?? (n.data.status as string ?? 'online');
       const workingTeam = isTeam ? workingTeamMeta.byTeamId.get(n.id) : null;
-      const effectiveStatus = isTeam && ((workingTeam?.workingMemberIds.length ?? 0) > 0 || baseStatus === 'working')
-        ? 'working'
-        : baseStatus;
+      const effectiveStatus = baseStatus;
       return {
         id: n.id,
         label: n.data.label as string ?? n.id,
@@ -835,6 +848,7 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
           : undefined,
       };
     });
+    const hasReusedNodePositions = simNodes.some(n => existingMap.has(n.id));
     const teamMembersById = new Map<string, string[]>();
     const teamIdsByOrg = new Map<string, string[]>();
     nodes.forEach(nd => {
@@ -857,8 +871,31 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
     });
     const parentTeamsForNode = (nodeId: string) =>
       parentTeamsByMemberId.get(nodeId) ?? parentTeamsByMemberId.get(rawNodeId(nodeId)) ?? [];
-    const isHostBackedNode = (node: SimNode) =>
-      node.nodeType !== 'team' && node.nodeType !== 'org' && node.nodeType !== 'task' && node.nodeType !== 'file';
+    // provider와 세션 모두 접기(collapse) 대상이지만, 세션의 접기 키는 host 공유 여부에 따라 다르다:
+    // host가 그 세션 하나에만 유일하면(원격 피어) provider와 동일한 host: 키를 써서 자신의
+    // mirror/fleet 프로바이더와 함께 한 배지로 접히고, host를 여러 세션이 공유하면(로컬 기기)
+    // 세션별 고유 키(sess-hull:id)를 써서 다른 세션과 절대 같은 배지로 묶이지 않는다.
+    const isCollapsibleNode = (node: SimNode) =>
+      node.nodeType === 'provider' || node.nodeType === 'session' || node.nodeType === 'nco-session';
+    const sessionHostCounts = new Map<string, number>();
+    simNodes.forEach(n => {
+      if ((n.nodeType === 'session' || n.nodeType === 'nco-session') && n.host
+        && !n.id.startsWith('host:') && !n.id.startsWith('fleet:')) {
+        sessionHostCounts.set(n.host, (sessionHostCounts.get(n.host) ?? 0) + 1);
+      }
+    });
+    const collapseKeyOf = (n: SimNode): string | null => {
+      if (n.nodeType === 'provider') return n.host ? getHostGroupKey(n.host) : null;
+      if (n.id.startsWith('host:') || n.id.startsWith('fleet:')) return n.host ? getHostGroupKey(n.host) : null;
+      if (!n.host) return null;
+      return (sessionHostCounts.get(n.host) ?? 0) <= 1 ? getHostGroupKey(n.host) : `sess-hull:${n.id}`;
+    };
+    // host를 2개 이상 세션이 공유하면(로컬 기기의 claude-N들) 각 세션을 원격 피어와
+    // 동일한 독립 시각 단위로 취급한다 — 프로바이더 허브로 모으지 않고 자기 홈 위치 유지.
+    const isSharedHostSession = (n: SimNode) =>
+      (n.nodeType === 'session' || n.nodeType === 'nco-session') && !!n.host
+      && !n.id.startsWith('host:') && !n.id.startsWith('fleet:')
+      && (sessionHostCounts.get(n.host) ?? 0) >= 2;
 
     const hiddenTeamsByOrg = new Set<string>();
     teamIdsByOrg.forEach((teamIds, orgId) => {
@@ -900,9 +937,12 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
         return;
       }
 
-      if (isHostBackedNode(n) && n.host && collapsedGroups.has(getHostGroupKey(n.host))) {
-        markNodeCollapsedInto(n.id, getHostGroupKey(n.host));
-        return;
+      if (isCollapsibleNode(n)) {
+        const key = collapseKeyOf(n);
+        if (key && collapsedGroups.has(key)) {
+          markNodeCollapsedInto(n.id, key);
+          return;
+        }
       }
 
       const parentTeams = parentTeamsForNode(n.id);
@@ -926,16 +966,23 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
       const avgX = groupNodes.reduce((sum, node) => sum + (node.x ?? 0), 0) / groupNodes.length;
       const avgY = groupNodes.reduce((sum, node) => sum + (node.y ?? 0), 0) / groupNodes.length;
       const isHostGroup = groupKey.startsWith('host:');
+      const isSessionOnlyGroup = groupKey.startsWith('sess-hull:');
       const groupLabel = isHostGroup
         ? groupKey.replace(/^host:/, '')
-        : (groupNodes.find(node => node.nodeType === 'org')?.label ?? groupKey.replace(/^org:/, ''));
+        : isSessionOnlyGroup
+          ? (groupNodes.find(node => node.nodeType === 'session' || node.nodeType === 'nco-session')?.label ?? groupKey)
+          : (groupNodes.find(node => node.nodeType === 'org')?.label ?? groupKey.replace(/^org:/, ''));
       const groupStatus = summarizeGroupStatus(groupNodes);
-      const host = isHostGroup ? groupKey.replace(/^host:/, '') : undefined;
+      const host = isHostGroup
+        ? groupKey.replace(/^host:/, '')
+        : isSessionOnlyGroup
+          ? groupNodes.find(node => node.nodeType === 'session' || node.nodeType === 'nco-session')?.host
+          : undefined;
 
       collapsedGroupNodes.push({
         id: `grpnode:${groupKey}`,
         label: groupLabel,
-        role: isHostGroup ? 'Collapsed Host Group' : 'Collapsed Org Group',
+        role: isHostGroup ? 'Collapsed Host Group' : isSessionOnlyGroup ? 'Collapsed Session' : 'Collapsed Org Group',
         status: groupStatus.hasError ? 'error' : groupStatus.hasWorking ? 'working' : 'online',
         score: 0,
         enabled: true,
@@ -959,12 +1006,12 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
         homeX: existing?.homeX ?? storedCenter?.x ?? avgX,
         homeY: existing?.homeY ?? storedCenter?.y ?? avgY,
         groupKey,
-        groupKind: isHostGroup ? 'host' : 'org',
+        groupKind: isHostGroup || isSessionOnlyGroup ? 'host' : 'org',
         memberCount: groupStatus.memberCount,
         workingCount: groupStatus.workingCount,
         idleCount: groupStatus.idleCount,
         errorCount: groupStatus.errorCount,
-        teamColor: isHostGroup ? (HOST_COLOR_MAP[groupLabel] ?? '#5c6bc0') : '#a78bfa',
+        teamColor: isHostGroup || isSessionOnlyGroup ? (HOST_COLOR_MAP[(host ?? groupLabel).toLowerCase()] ?? '#29B6F6') : '#a78bfa',
       });
     });
 
@@ -991,6 +1038,8 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
       const src = nodeById.get(mappedSource);
       const tgt = nodeById.get(mappedTarget);
       const et = e.data?.type as string | undefined;
+      const edgeLabel = typeof e.data?.label === 'string' ? e.data.label : undefined;
+      const isSessionUse = et === 'session-use' || e.id.startsWith('e-sess-use:');
       const isSelEdge = e.id.startsWith('sel-task-e:') || e.id.startsWith('sel-proj-e:');
       const isTaskEdge = src?.nodeType === 'task' || tgt?.nodeType === 'task';
       const nextEdgeType = (et === 'task' || et === 'file' || et === 'session' || et === 'fleet' || et === 'ax' || et === 'team')
@@ -1027,12 +1076,16 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
           strength: nextStrength,
           active: isActiveLink,
           edgeType: nextEdgeType,
+          isSessionUse,
+          label: edgeLabel,
         });
         return;
       }
 
       existing.active = existing.active || isActiveLink;
       existing.strength = Math.max(existing.strength, nextStrength);
+      existing.isSessionUse = existing.isSessionUse || isSessionUse;
+      if (!existing.label && edgeLabel) existing.label = edgeLabel;
       if (nextEdgeType && (!existing.edgeType || edgeTypePriority[nextEdgeType] > edgeTypePriority[existing.edgeType])) {
         existing.edgeType = nextEdgeType;
       }
@@ -1043,14 +1096,25 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
     simRef.current?.stop();
 
     // 클러스터(host) 간 반발력 — 동적 반경 기반으로 클러스터 겹침 방지
-    const isLocalHost = (h: string | undefined) => !h || h === 'nco' || h === 'nova-macstudio';
+    const isLocalHost = (h: string | undefined) => isLocalHostId(h);
     const clusterSeparation = () => {
       const alpha = sim.alpha();
-      if (alpha < 0.005) return; // 안정 시 비활성 → 무한 확산 방지
+      const lowAlphaMode = alpha < 0.005;
       // 호스트별 무게중심 + 동적 반경 계산 (모든 노드 포함)
       // org 그룹(회사+팀)도 클러스터로 편입 — 그룹 영역끼리 겹침 방지 (가독성)
+      // 세션의 host가 그 세션 하나만의 고유값(원격 피어: host===자기 세션명)이면 host를 그대로 키로 써서
+      // mirror:/fleet: 프로바이더 사본과 같은 클러스터로 묶여 헐 안에 함께 들어온다.
+      // host를 여러 세션이 공유하면(로컬 기기 등) 세션마다 `sess:id`로 쪼개 서로 겹치지 않게 한다.
+      const sessionHostCounts = new Map<string, number>();
+      filteredSimNodes.forEach(n => {
+        if ((n.nodeType === 'session' || n.nodeType === 'nco-session') && n.host) {
+          sessionHostCounts.set(n.host, (sessionHostCounts.get(n.host) ?? 0) + 1);
+        }
+      });
       const clusterKeyOf = (n: SimNode): string | null =>
-        n.host ? n.host
+        (n.nodeType === 'session' || n.nodeType === 'nco-session')
+          ? (n.host && (sessionHostCounts.get(n.host) ?? 0) <= 1 ? n.host : `sess:${n.id}`)
+        : n.host ? n.host
         : n.nodeType === 'group-badge' && n.groupKind === 'org' ? `orggrp:${n.groupKey?.replace(/^org:/, '') ?? 'none'}`
         : n.nodeType === 'org' ? `orggrp:${n.id.replace(/^org:/, '')}`
         : n.nodeType === 'team' ? `orggrp:${n.orgId ?? 'none'}`
@@ -1072,7 +1136,7 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
       hostCentroids.forEach(v => { v.x /= v.count; v.y /= v.count; });
 
       // 각 클러스터의 실제 반경 계산 (centroid → 가장 먼 노드 거리)
-      hostCentroids.forEach(cluster => {
+      hostCentroids.forEach((cluster, key) => {
         let maxR = 0;
         cluster.nodes.forEach(n => {
           const dx = (n.x ?? 0) - cluster.x;
@@ -1080,11 +1144,20 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
           const r = Math.sqrt(dx * dx + dy * dy);
           if (r > maxR) maxR = r;
         });
-        cluster.radius = Math.max(maxR, 40); // 최소 반경 40px
+        let pad = 55;
+        let minR = 80;
+        if (key.startsWith('orggrp:')) {
+          pad = 70;
+          minR = 90;
+        } else if (key.startsWith('sess:')) {
+          pad = cluster.nodes.length > 6 ? 30 : 45;
+          minR = 52;
+        }
+        cluster.radius = Math.max(maxR + pad, minR);
       });
 
       // 클러스터 중심 간 반발 — 동적 minDist = radiusA + radiusB + padding
-      const PADDING = 180;  // 대폭 확장: 무한 확산 방지하면서 그룹 겹침 완전 방지
+      const PADDING = 40;  // 반경에 렌더 pad 포함됨 — 헐 가장자리끼리 40px 여유
       const hosts = [...hostCentroids.keys()];
       for (let i = 0; i < hosts.length; i++) {
         for (let j = i + 1; j < hosts.length; j++) {
@@ -1097,7 +1170,7 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
           if (dist < minDist) {
             const overlap = (minDist - dist) / minDist;
             // alpha 비례 감쇠: 겹침이 클수록 반발력을 2~3배 높여 강하게 밀어냄
-            const strength = (0.2 + overlap * 0.4) * Math.min(alpha * 10, 1);
+            const strength = (0.2 + overlap * 0.4) * (lowAlphaMode ? 0.25 : Math.min(alpha * 10, 1));
             const force = (minDist - dist) / dist * strength;
             const fx = dx * force;
             const fy = dy * force;
@@ -1106,7 +1179,7 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
           }
           // 최대 거리 제한: 클러스터 간 거리가 maxDist 초과 시 서로 끌어당김
           const MAX_DIST = Math.max(minDist * 2.5, 400);
-          if (dist > MAX_DIST) {
+          if (!lowAlphaMode && !dragLeader.active && dist > MAX_DIST) {
             const pull = (dist - MAX_DIST) / dist * 0.03 * Math.min(alpha * 10, 1);
             const px = dx * pull;
             const py = dy * pull;
@@ -1132,15 +1205,19 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
       if (d.edgeType === 'ax') return 110;
       if (d.edgeType === 'team') return 250;
       if (srcId.startsWith('fleet:') || tgtId.startsWith('fleet:')) return 55;
-      // session ↔ provider: 중간 거리 (세션이 클러스터 중심에 위치하도록)
-      if (srcN?.nodeType === 'session' || tgtN?.nodeType === 'session') return 60;
+      // session ↔ provider: 중간 거리 (세션이 클러스터 중심에 위치하도록).
+      // 공유 host 세션(로컬 claude-N)은 허브에 붙지 않도록 길게 늘린다.
+      if (srcN?.nodeType === 'session' || tgtN?.nodeType === 'session') {
+        const sess = srcN?.nodeType === 'session' ? srcN : tgtN!;
+        return isSharedHostSession(sess) ? 170 : 60;
+      }
       return 160; // provider ↔ provider: 넉넉한 간격
     };
 
     // 경계 제한 force — 노드가 중심에서 maxRadius 이상 벗어나면 선형 복귀력 적용
     const boundaryForce = () => {
       const cx = w / 2, cy = h / 2;
-      const maxRadius = Math.min(w, h) * 0.42;
+      const maxRadius = Math.min(w, h) * 0.48;
       filteredSimNodes.forEach(n => {
         const dx = (n.x ?? cx) - cx;
         const dy = (n.y ?? cy) - cy;
@@ -1157,19 +1234,21 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
     // 드래그 체인 팔로우용 공유 상태
     let dragGroup: SimNode[] = [];
     let dragOffsets: Array<{ dx: number; dy: number }> = [];
-    const dragLeader = { active: false, x: 0, y: 0 };
+    const dragLeader = { active: false, x: 0, y: 0, leaderId: null as string | null };
 
     // ── 부유 출렁임 force (brownian drift) ─────────────────────────
     // 각 노드에 sin/cos 기반 미세 속도를 주입하여 물 위를 떠다니는 느낌
     // 탄성: velocity에 가산 → D3 physics가 자연스러운 탄성 + velocityDecay가 감쇠
     const floatForce = () => {
       const t = performance.now() / 1000;
+      const dragGroupIds = dragLeader.active ? new Set(dragGroup.map(n => n.id)) : null;
       filteredSimNodes.forEach((n, i) => {
         if (n.fx != null) return; // 드래그 중 스킵
         const isWorking = n.status === 'working';
-        const amp = isWorking ? 0.18 : 0.06;     // 미세한 출렁임
+        const baseAmp = isWorking ? 0.18 : 0.06; // 미세한 출렁임
         const spd = isWorking ? 1.2 : 0.35;      // working: 빠른 출렁임
         const ph = i * 1.618;                     // 황금비 위상차
+        const amp = dragLeader.active && !dragGroupIds?.has(n.id) ? baseAmp * 0.5 : baseAmp;
         const vx = Math.sin(t * spd + ph) * amp + Math.cos(t * spd * 0.6 + ph * 2.3) * amp * 0.4;
         const vy = Math.cos(t * spd * 0.7 + ph + 1.2) * amp + Math.sin(t * spd * 0.4 + ph * 1.9) * amp * 0.35;
         n.vx = (n.vx ?? 0) + vx;
@@ -1200,7 +1279,7 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
     // 같은 host 그룹 내 인력 (세션 중심 배치 + 클러스터 응집)
     const clusterGravity = () => {
       // ── 1) 호스트별 프로바이더-only 무게중심 + 전체 무게중심 ──
-      const hostProvCenters = new Map<string, { x: number; y: number; count: number }>();
+      const hostProvCenters = new Map<string, { x: number; y: number; count: number; ringRadius: number }>();
       const hostAllCenters = new Map<string, { x: number; y: number; count: number }>();
       filteredSimNodes.forEach(n => {
         if (!n.host) return;
@@ -1212,25 +1291,65 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
         if (n.nodeType === 'provider') {
           const prov = hostProvCenters.get(n.host);
           if (prov) { prov.x += (n.x ?? 0); prov.y += (n.y ?? 0); prov.count++; }
-          else hostProvCenters.set(n.host, { x: n.x ?? 0, y: n.y ?? 0, count: 1 });
+          else hostProvCenters.set(n.host, { x: n.x ?? 0, y: n.y ?? 0, count: 1, ringRadius: 0 });
         }
       });
       hostProvCenters.forEach(v => { v.x /= v.count; v.y /= v.count; });
+      filteredSimNodes.forEach(n => {
+        if (!n.host || n.nodeType !== 'provider') return;
+        const prov = hostProvCenters.get(n.host);
+        if (!prov) return;
+        const dx = (n.x ?? 0) - prov.x;
+        const dy = (n.y ?? 0) - prov.y;
+        const dist = Math.sqrt(dx * dx + dy * dy);
+        if (dist > prov.ringRadius) prov.ringRadius = dist;
+      });
       hostAllCenters.forEach(v => { v.x /= v.count; v.y /= v.count; });
 
       // ── 2) 세션 → 프로바이더 무게중심으로 강한 인력 (세션이 클러스터 중앙에 위치) ──
       filteredSimNodes.forEach(n => {
         if (!n.host) return;
         if (n.nodeType === 'session') {
+          if (isSharedHostSession(n)) {
+            // 로컬 멀티세션(claude-N 공유 host): 프로바이더 허브로 모으지 않고
+            // 링 배치 홈 위치로 복귀 — 세션별 가이드 원이 겹치지 않게 유지
+            const hx = n.homeX ?? (n.x ?? 0);
+            const hy = n.homeY ?? (n.y ?? 0);
+            const dx = hx - (n.x ?? 0);
+            const dy = hy - (n.y ?? 0);
+            const dist = Math.sqrt(dx * dx + dy * dy) || 1;
+            if (dist > 8) {
+              const f = Math.min(dist * 0.03, 2.5);
+              n.vx = (n.vx ?? 0) + (dx / dist) * f;
+              n.vy = (n.vy ?? 0) + (dy / dist) * f;
+            }
+            return;
+          }
           // 세션 → 같은 호스트 프로바이더들의 무게중심으로 이동
           const provCenter = hostProvCenters.get(n.host);
           if (provCenter && provCenter.count > 0) {
-            const dx = provCenter.x - (n.x ?? 0);
-            const dy = provCenter.y - (n.y ?? 0);
+            const curX = n.x ?? 0;
+            const curY = n.y ?? 0;
+            let dirX = curX - provCenter.x;
+            let dirY = curY - provCenter.y;
+            let dirDist = Math.sqrt(dirX * dirX + dirY * dirY);
+            if (dirDist < 1e-3) {
+              dirX = 1;
+              dirY = 0;
+              dirDist = 1;
+            }
+            const targetDist = provCenter.ringRadius + SESSION_NODE_R + 24;
+            const targetX = provCenter.x + (dirX / dirDist) * targetDist;
+            const targetY = provCenter.y + (dirY / dirDist) * targetDist;
+            const dx = targetX - curX;
+            const dy = targetY - curY;
             const dist = Math.sqrt(dx * dx + dy * dy) || 1;
-            if (dist > 5) {
-              // 매우 강한 인력: 세션이 프로바이더 클러스터 정중앙에 위치
-              const f = Math.min(dist * 0.08, 6.0);
+            if (dist > 2) {
+              // 링 외곽 목표점으로 유도하되, 이미 바깥이면 미세 조정만 유지
+              const outsideAlready = dirDist >= targetDist;
+              const gain = outsideAlready ? 0.02 : 0.08;
+              const maxForce = outsideAlready ? 1.2 : 6.0;
+              const f = Math.min(dist * gain, maxForce);
               n.vx = (n.vx ?? 0) + (dx / dist) * f;
               n.vy = (n.vy ?? 0) + (dy / dist) * f;
             }
@@ -1255,8 +1374,9 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
       });
 
       // ── 3) 클러스터 응집: 같은 host 노드 → 클러스터 전체 무게중심 ──
+      // 공유 host 세션은 제외 — 허브 방향 응집이 세션 분리를 되돌리기 때문
       filteredSimNodes.forEach(n => {
-        if (!n.host) return;
+        if (!n.host || isSharedHostSession(n)) return;
         const cc = hostAllCenters.get(n.host);
         if (!cc) return;
         const dx = cc.x - (n.x ?? 0);
@@ -1269,29 +1389,9 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
         }
       });
 
-      // ── 4) 멀티세션 호스트: 세션끼리 응집 (kangnote, subnote) ──
-      const hostSessions = new Map<string, SimNode[]>();
-      filteredSimNodes.forEach(n => {
-        if (n.nodeType !== 'session') return;
-        if (!n.host) return;
-        if (!hostSessions.has(n.host)) hostSessions.set(n.host, []);
-        hostSessions.get(n.host)!.push(n);
-      });
-      hostSessions.forEach((sessions) => {
-        if (sessions.length < 2) return;
-        const cx = sessions.reduce((s, n) => s + (n.x ?? 0), 0) / sessions.length;
-        const cy = sessions.reduce((s, n) => s + (n.y ?? 0), 0) / sessions.length;
-        sessions.forEach(n => {
-          const dx = cx - (n.x ?? 0);
-          const dy = cy - (n.y ?? 0);
-          const dist = Math.sqrt(dx * dx + dy * dy) || 1;
-          if (dist > 10) {
-            const f = Math.min(dist * 0.015, 0.8);
-            n.vx = (n.vx ?? 0) + (dx / dist) * f;
-            n.vy = (n.vy ?? 0) + (dy / dist) * f;
-          }
-        });
-      });
+      // ── 4) (제거) 멀티세션 호스트 세션 간 응집 — 세션은 항상 개별 그룹 원으로
+      // 분리 표시하므로 뭉치는 힘을 주지 않는다. 반발은 clusterSeparation의
+      // sess:별 클러스터가 담당한다.
 
       // 드래그 체인 팔로우: 드래그 중이면 각 그룹 노드에 순차 인력 적용
       if (dragLeader.active && dragGroup.length > 0) {
@@ -1396,9 +1496,68 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
       });
     };
 
+    const localSessionSeparationForce = () => {
+      if (dragLeader.active) return; // 드래그 중엔 슬롯 복귀력이 리더 이동과 경합하지 않도록 정지
+      const alpha = sim.alpha();
+      if (alpha < 0.002) return;
+
+      const cx = w / 2;
+      const cy = h / 2;
+      const localSessions = filteredSimNodes.filter(
+        (nd): nd is SimNode =>
+          (nd.nodeType === 'session' || nd.nodeType === 'nco-session') && isLocalHostId(nd.host)
+      );
+      if (localSessions.length < 2) return;
+
+      const slotRadius = Math.max(
+        165,
+        Math.min(Math.min(w, h) * 0.28, 120 + localSessions.length * 26)
+      );
+      const minDist = 140;
+
+      localSessions.forEach((node, idx) => {
+        const angle = (idx / localSessions.length) * 2 * Math.PI - Math.PI / 2;
+        const targetX = cx + Math.cos(angle) * slotRadius;
+        const targetY = cy + Math.sin(angle) * slotRadius;
+        const dx = targetX - (node.x ?? cx);
+        const dy = targetY - (node.y ?? cy);
+        const dist = Math.hypot(dx, dy) || 1;
+        const pull = Math.min(dist * 0.0012, 0.18) * Math.min(alpha * 8, 1);
+        node.vx = (node.vx ?? 0) + dx * pull;
+        node.vy = (node.vy ?? 0) + dy * pull;
+      });
+
+      for (let i = 0; i < localSessions.length; i++) {
+        for (let j = i + 1; j < localSessions.length; j++) {
+          const a = localSessions[i];
+          const b = localSessions[j];
+          const dx = (b.x ?? cx) - (a.x ?? cx);
+          const dy = (b.y ?? cy) - (a.y ?? cy);
+          const dist = Math.hypot(dx, dy) || 1;
+          if (dist >= minDist) continue;
+          const overlap = minDist - dist;
+          const push = (overlap / dist) * 0.08 * Math.min(alpha * 10, 1);
+          const fx = dx * push;
+          const fy = dy * push;
+          a.vx = (a.vx ?? 0) - fx;
+          a.vy = (a.vy ?? 0) - fy;
+          b.vx = (b.vx ?? 0) + fx;
+          b.vy = (b.vy ?? 0) + fy;
+        }
+      }
+    };
+
     const sim = d3.forceSimulation<SimNode, SimLink>(filteredSimNodes)
       .force('link', d3.forceLink<SimNode, SimLink>(simLinks)
-        .id(d => d.id).distance(linkDistanceFn).strength(d => d.strength + 0.08))
+        .id(d => d.id).distance(linkDistanceFn).strength(d => {
+          const sourceId = typeof d.source === 'object' ? d.source.id : String(d.source);
+          const targetId = typeof d.target === 'object' ? d.target.id : String(d.target);
+          const leaderBoost = dragLeader.active && dragLeader.leaderId
+            && (sourceId === dragLeader.leaderId || targetId === dragLeader.leaderId)
+            ? 0.5
+            : 0;
+          return d.strength + 0.08 + leaderBoost;
+        }))
       .force('charge', d3.forceManyBody<SimNode>().strength(n =>
         n.nodeType === 'task' ? -80 : n.nodeType === 'file' ? -50 :
         n.nodeType === 'session' ? -10 :
@@ -1419,10 +1578,14 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
       .force('clusterSep', clusterSeparation)
       .force('clusterGravity', clusterGravity)
       .force('centerRing', centerRingForce)
+      .force('localSessionSeparation', localSessionSeparationForce)
       .force('boundary', boundaryForce)
       .alphaDecay(0.015)       // 느린 감쇠 → 출렁임 유지
       .alphaTarget(0.003)      // 완전 정지 않고 미세 활성 유지 (부유 효과)
       .velocityDecay(0.7);
+    if (hasReusedNodePositions) {
+      sim.alpha(0.06);
+    }
     simRef.current = sim;
 
     // 배경 클릭 → 선택 해제 / 더블클릭 → fitAll
@@ -1466,6 +1629,7 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
         d.active ? '6,4' : '3,5'
       )
       .attr('marker-end', d =>
+        d.isSessionUse ? 'url(#arrow-sess-use)' :
         d.edgeType === 'task' || d.edgeType === 'file' || d.edgeType === 'ax' || d.edgeType === 'team' ? 'none' :
         d.active ? 'url(#arrow-active)' : 'url(#arrow-idle)'
       )
@@ -1475,6 +1639,19 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
         d.edgeType === 'team' && d.active ? 'edge-active comm-active' :
         d.active && d.edgeType !== 'ax' && d.edgeType !== 'team' ? 'edge-active comm-active' : ''
       );
+    const sessionUseLabelSel = g.append('g').attr('class', 'session-use-edge-labels')
+      .attr('pointer-events', 'none')
+      .selectAll<SVGTextElement, SimLink>('text')
+      .data(simLinks.filter(link => link.isSessionUse && !!link.label), d => d.id)
+      .join('text')
+      .attr('text-anchor', 'middle')
+      .attr('dominant-baseline', 'middle')
+      .attr('font-size', '9px')
+      .attr('font-family', "'JetBrains Mono', monospace")
+      .attr('fill', '#29B6F6')
+      .attr('opacity', 0.75)
+      .style('pointer-events', 'none')
+      .text(d => d.label ?? '');
 
     // ── 노드 그룹 ────────────────────────────────────────────────
     const nodeSel = g.append('g').attr('class', 'nodes')
@@ -1510,6 +1687,10 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
         // 클릭 시 alpha spike 방지: fx/fy 핀 + alphaTarget 부스트를 실제 drag 이동 시로 지연
         dragStarted = false;
         // d.fx/fy는 실제 드래그 시작 시 설정 (클릭만으로 핀→해제 사이클 방지)
+        dragLeader.active = true;
+        dragLeader.x = d.x ?? 0;
+        dragLeader.y = d.y ?? 0;
+        dragLeader.leaderId = d.id;
         
         let others: SimNode[] = [];
         
@@ -1538,33 +1719,7 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
             return false;
           });
         } else if (d.nodeType === 'provider' || d.nodeType === 'session' || d.nodeType === 'nco-session') {
-          const rawId = d.id.replace(/^(provider|session|nco-session):/, '');
-          const parentTeams = filteredSimNodes.filter(n =>
-            n.nodeType === 'team' &&
-            n.teamMembers &&
-            (n.teamMembers.includes(d.id) || n.teamMembers.includes(rawId))
-          );
-
-          if (parentTeams.length > 0) {
-            const teamIds = new Set(parentTeams.map(t => t.id));
-            const orgIds = new Set(parentTeams.map(t => `org:${t.orgId}`));
-            const coMembers = new Set<string>();
-            parentTeams.forEach(t => {
-              if (t.teamMembers) {
-                t.teamMembers.forEach(m => coMembers.add(m));
-              }
-            });
-            others = filteredSimNodes.filter(n => {
-              if (n.id === d.id) return false;
-              if (teamIds.has(n.id)) return true;
-              if (orgIds.has(n.id)) return true;
-              const nRawId = n.id.replace(/^(provider|session|nco-session):/, '');
-              if (coMembers.has(n.id) || coMembers.has(nRawId)) return true;
-              return false;
-            });
-          } else if (d.host) {
-            others = filteredSimNodes.filter(n => n.host === d.host && n.id !== d.id);
-          }
+          others = [];
         }
 
         if (others.length > 0) {
@@ -1581,12 +1736,8 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
           }));
           // 그룹 노드는 fx/fy 해제 → physics 시뮬이 속도(velocity)로 따라오게 함
           dragGroup.forEach(n => { n.fx = null; n.fy = null; });
-          dragLeader.active = true;
-          dragLeader.x = d.x ?? 0;
-          dragLeader.y = d.y ?? 0;
         } else {
           dragGroup = []; dragOffsets = [];
-          dragLeader.active = false;
         }
       })
       .on('drag', (event, d) => {
@@ -1595,8 +1746,8 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
           dragStarted = true;
           d.fx = d.x; d.fy = d.y; // 첫 이동 시 현재 위치에 핀
           if (!event.active) {
-            sim.alphaTarget(0.3).restart();
-            sim.velocityDecay(0.45);
+            sim.alphaTarget(0.05).restart();
+            sim.velocityDecay(0.6);
           }
         }
         d.fx = event.x; d.fy = event.y;
@@ -1613,6 +1764,7 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
       })
       .on('end', (event, d) => {
         dragLeader.active = false;
+        dragLeader.leaderId = null;
         // 드롭 시 팝콘 버스트 (실제 드래그했을 때만)
         if (dragStarted) {
           const sc = STATUS_COLOR[d.status] ?? '#29B6F6';
@@ -1620,7 +1772,7 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
         }
         if (!event.active && dragStarted) {
           sim.velocityDecay(0.7);
-          sim.alphaTarget(0.05);
+          sim.alphaTarget(0.02);
           setTimeout(() => { sim.alphaTarget(0.003); }, 800);
         }
         if (dragStarted) {
@@ -2177,6 +2329,83 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
           .attr('transform', `translate(${(d as SimNode).x ?? 0},${(d as SimNode).y ?? 0})`);
       });
 
+    // ── 세션 사용중 프로바이더 미니 배지 (B안 시각 보완) ─────────────
+    // data.type==='session-use' 엣지(source=session:<이름>, target=<프로바이더id>)를
+    // 세션 노드 우하단의 로고 미니 아이콘으로 표시한다. sim 노드가 아닌 순수 렌더
+    // 장식이라 물리에 영향이 없고, tick에서 세션 위치를 따라 이동한다.
+    interface SessionUseBadgeDatum {
+      key: string;
+      sessionId: string;
+      logo: string | null;
+      fallback: string;
+      index: number;
+    }
+    const sessionUseBySession = new Map<string, string[]>();
+    edges.forEach(e => {
+      const isSessionUse = (e.data?.type as string | undefined) === 'session-use' || e.id.startsWith('e-sess-use:');
+      if (!isSessionUse) return;
+      const list = sessionUseBySession.get(e.source) ?? [];
+      if (!list.includes(e.target)) list.push(e.target);
+      sessionUseBySession.set(e.source, list);
+    });
+    const sessionUseBadges: SessionUseBadgeDatum[] = [];
+    sessionUseBySession.forEach((providerIds, sessionId) => {
+      const sessNode = nodeById.get(sessionId);
+      if (!sessNode || (sessNode.nodeType !== 'session' && sessNode.nodeType !== 'nco-session')) return;
+      providerIds.forEach((pid, i) => {
+        const baseId = pid.startsWith('fleet:') ? pid.split(':').pop()! : pid.replace(/^provider:/, '');
+        sessionUseBadges.push({
+          key: `${sessionId}::${pid}`,
+          sessionId,
+          logo: PROVIDER_LOGO[baseId] ?? null,
+          fallback: baseId.slice(0, 2).toUpperCase(),
+          index: i,
+        });
+      });
+    });
+    // 세션 반경 바깥 우하단(약 13px)에 첫 배지, 여러 개면 가로로 나란히
+    const SESS_USE_BADGE_DX = 16;
+    const SESS_USE_BADGE_DY = 16;
+    const SESS_USE_BADGE_STEP = 12; // 지름 11px + 간격 1px
+    const sessionUseBadgeSel = g.append('g').attr('class', 'session-use-badges')
+      .attr('pointer-events', 'none')
+      .selectAll<SVGGElement, SessionUseBadgeDatum>('g.session-use-badge')
+      .data(sessionUseBadges, d => d.key)
+      .join(enter => {
+        const el = enter.append('g').attr('class', 'session-use-badge');
+        el.append('circle')
+          .attr('r', 5.5)
+          .attr('fill', '#0d1520')
+          .attr('stroke', '#29B6F655')
+          .attr('stroke-width', 0.8);
+        el.each(function (d) {
+          const badge = d3.select(this);
+          if (d.logo) {
+            badge.append('image')
+              .attr('href', d.logo)
+              .attr('width', 9).attr('height', 9)
+              .attr('x', -4.5).attr('y', -4.5)
+              .style('filter', 'invert(1) opacity(0.85)');
+          } else {
+            badge.append('text')
+              .attr('text-anchor', 'middle').attr('dominant-baseline', 'middle')
+              .attr('font-size', '5px').attr('font-weight', '700')
+              .attr('fill', '#9fc3dd').attr('font-family', "'JetBrains Mono', monospace")
+              .text(d.fallback);
+          }
+        });
+        return el;
+      });
+    const updateSessionUseBadges = () => {
+      sessionUseBadgeSel.attr('transform', d => {
+        const sess = nodeById.get(d.sessionId);
+        const sx = sess && Number.isFinite(sess.x) ? sess.x! : 0;
+        const sy = sess && Number.isFinite(sess.y) ? sess.y! : 0;
+        return `translate(${sx + SESS_USE_BADGE_DX + d.index * SESS_USE_BADGE_STEP},${sy + SESS_USE_BADGE_DY})`;
+      });
+    };
+    updateSessionUseBadges();
+
     // ── tick ────────────────────────────────────────────────────
     sim.on('tick', () => {
       // 엣지 path: task/file은 커브, 나머지는 직선
@@ -2199,16 +2428,22 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
         }
         return `M ${sx} ${sy} L ${tx} ${ty}`;
       });
+      sessionUseLabelSel
+        .attr('x', d => (((d.source as SimNode).x ?? 0) + ((d.target as SimNode).x ?? 0)) / 2)
+        .attr('y', d => ((((d.source as SimNode).y ?? 0) + ((d.target as SimNode).y ?? 0)) / 2) - 6);
       nodeSel.attr('transform', d => {
         const x = Number.isFinite(d.x) ? d.x : 0;
         const y = Number.isFinite(d.y) ? d.y : 0;
         return `translate(${x},${y})`;
       });
+      updateSessionUseBadges();
 
       // 디바이스 그룹 헐 업데이트
+      // 세션(session/nco-session)은 host 헐(경계)에도 포함하지 않는다 — 항상 개별 노드로 표시.
+      const isSessionNode = (n: SimNode) => n.nodeType === 'session' || n.nodeType === 'nco-session';
       const hostGroups = new Map<string, SimNode[]>();
       allSimNodes.forEach(n => {
-        if (!n.host) return;
+        if (!n.host || isSessionNode(n)) return;
         const key = n.host.toLowerCase();
         if (!hostGroups.has(key)) hostGroups.set(key, []);
         hostGroups.get(key)!.push(n);
@@ -2216,7 +2451,7 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
       const visibleHullNodes = sim.nodes().filter(n => n.nodeType !== 'group-badge');
       const visibleHostGroups = new Map<string, SimNode[]>();
       visibleHullNodes.forEach(n => {
-        if (!n.host) return;
+        if (!n.host || isSessionNode(n)) return;
         const key = n.host.toLowerCase();
         if (!visibleHostGroups.has(key)) visibleHostGroups.set(key, []);
         visibleHostGroups.get(key)!.push(n);
@@ -2284,6 +2519,8 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
         const isCollapsed = collapsedGroups.has(groupKey);
         const collapsedNode = nodeById.get(`grpnode:${groupKey}`);
         const visibleGroupNodes = visibleHostGroups.get(hostName) ?? [];
+        const groupStatuses = groupNodes.map(n => getEffectiveNodeStatus(n));
+        const { memberCount, workingCount, idleCount, errorCount, hasWorking, hasError } = summarizeStatuses(groupStatuses);
         if (isCollapsed && collapsedNode) {
           hullCentroids.set(hostName, { x: collapsedNode.x ?? 0, y: collapsedNode.y ?? 0 });
         } else if (visibleGroupNodes.length > 0) {
@@ -2292,48 +2529,119 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
           const cx = xs.reduce((a, b) => a + b, 0) / xs.length;
           const cy = ys.reduce((a, b) => a + b, 0) / ys.length;
           hullCentroids.set(hostName, { x: cx, y: cy });
+          const pad = 55;
+          const rx = Math.max(...xs.map(x => Math.abs(x - cx))) + pad;
+          const ry = Math.max(...ys.map(y => Math.abs(y - cy))) + pad;
+          const minR = 80;
+          hullData.push({
+            key: groupKey,
+            groupKey,
+            kind: 'host',
+            color: HOST_COLOR_MAP[hostName] ?? '#29B6F6',
+            name: hostName,
+            cx,
+            cy,
+            rx: Math.max(rx, minR),
+            ry: Math.max(ry, minR),
+            labelY: cy - Math.max(ry, minR) - 6,
+            labelText: `▼ ${hostName} ·${memberCount}`,
+            isCollapsed,
+            fillOpacity: 0.03,
+            strokeWidth: 1,
+            strokeOpacity: 0.22,
+            strokeDasharray: '10,6',
+            labelOpacity: hasError ? 0.82 : hasWorking ? 0.78 : 0.72,
+            fontWeight: hasWorking ? '700' : '400',
+            memberCount,
+            workingCount,
+            idleCount,
+            errorCount,
+          });
         }
-        const hasWorking = groupNodes.some(n => n.status === 'working');
-        const hasError = groupNodes.some(n => n.status === 'error');
-        const workingCount = groupNodes.filter(n => n.status === 'working').length;
-        const idleCount = groupNodes.filter(n => n.status === 'idle' || n.status === 'online').length;
-        const errorCount = groupNodes.filter(n => n.status === 'error').length;
-        if (visibleGroupNodes.length < 1) return;
-        const xs = visibleGroupNodes.map(n => n.x ?? 0);
-        const ys = visibleGroupNodes.map(n => n.y ?? 0);
-        const cx = xs.reduce((a, b) => a + b, 0) / xs.length;
-        const cy = ys.reduce((a, b) => a + b, 0) / ys.length;
-        const pad = visibleGroupNodes.length > 10 ? 30 : 50;
-        const rx = Math.max(...xs.map(x => Math.abs(x - cx))) + pad;
-        const ry = Math.max(...ys.map(y => Math.abs(y - cy))) + pad;
-        const minR = 50;
-        const color = HOST_COLOR_MAP[hostName] ?? '#5c6bc0';
-        const statusText = hasError ? ' ⚠' : workingCount > 0 ? ` ▶${workingCount}` : '';
-        hullData.push({
-          key: groupKey,
-          groupKey,
-          kind: 'host',
-          color,
-          name: hostName,
-          cx,
-          cy,
-          rx: Math.max(rx, minR),
-          ry: Math.max(ry, minR),
-          labelY: cy - Math.max(ry, minR) - 6,
-          labelText: `▼ ${hostName} ·${groupNodes.length}${statusText}`,
-          isCollapsed,
-          fillOpacity: hasWorking ? 0.08 : 0.04,
-          strokeWidth: hasWorking ? 1.2 : 0.6,
-          strokeOpacity: hasWorking ? 0.4 : 0.15,
-          strokeDasharray: hasWorking ? '0' : '4,4',
-          labelOpacity: 0.7,
-          fontWeight: hasWorking ? '700' : '400',
-          memberCount: groupNodes.length,
-          workingCount,
-          idleCount,
-          errorCount,
-        });
       });
+
+      // ── 세션별 개별 그룹 원 — 세션 하나당 정확히 1개, 다른 세션과 절대 공유하지 않는다.
+      // org/team 헐과 동일한 방식: 세션 노드 + 그 세션에 속한 멤버(원격이면 mirror:/fleet:
+      // 프로바이더 사본, 로컬이면 file: 활동 노드)의 바운딩 박스로 반경을 계산해
+      // 멤버 아이콘들이 원 안에 실제로 들어오게 한다. host:/fleet: 앵커 자체는 세션이 아니므로 제외.
+      // tick마다 도는 함수이므로 세션×전체노드 O(n²) 스캔을 피하고 한 번의 순회로 미리 인덱싱한다.
+      const nodesByHostLower = new Map<string, SimNode[]>();
+      const fileNodesBySessionKey = new Map<string, SimNode[]>();
+      visibleHullNodes.forEach(n => {
+        if (n.host) {
+          const hk = n.host.toLowerCase();
+          if (!nodesByHostLower.has(hk)) nodesByHostLower.set(hk, []);
+          nodesByHostLower.get(hk)!.push(n);
+        }
+        if (n.nodeType === 'file') {
+          const rest = n.id.slice('file:'.length);
+          const idx = rest.indexOf(':');
+          if (idx !== -1) {
+            const sessKey = rest.slice(0, idx);
+            if (!fileNodesBySessionKey.has(sessKey)) fileNodesBySessionKey.set(sessKey, []);
+            fileNodesBySessionKey.get(sessKey)!.push(n);
+          }
+        }
+      });
+      // 세션 host가 그 세션 하나에만 유일한지 집계 — collapseKeyOf(위 필터링 단계)와 동일한 판정을
+      // 여기서도 반복해, 헐 클릭 시 넘기는 groupKey가 실제 접기 로직이 인식하는 키와 일치하게 한다.
+      const sessionCountByHost = new Map<string, number>();
+      visibleHullNodes.forEach(n => {
+        if (isSessionNode(n) && n.host && !n.id.startsWith('host:') && !n.id.startsWith('fleet:')) {
+          const hk = n.host.toLowerCase();
+          sessionCountByHost.set(hk, (sessionCountByHost.get(hk) ?? 0) + 1);
+        }
+      });
+      visibleHullNodes
+        .filter(n => isSessionNode(n) && !n.id.startsWith('host:') && !n.id.startsWith('fleet:'))
+        .forEach(sessionNode => {
+          const rawId = sessionNode.id.replace(/^session:/, '');
+          const label = sessionNode.label.toLowerCase();
+          const hostMembers = (nodesByHostLower.get(label) ?? []).filter(n => n.id !== sessionNode.id);
+          const fileMembers = fileNodesBySessionKey.get(rawId) ?? fileNodesBySessionKey.get(sessionNode.label) ?? [];
+          const memberNodes = [sessionNode, ...hostMembers, ...fileMembers];
+          const sessionHostKey = (sessionNode.host ?? '').toLowerCase();
+          const collapseGroupKey = (sessionNode.host && (sessionCountByHost.get(sessionHostKey) ?? 0) <= 1)
+            ? getHostGroupKey(sessionNode.host)
+            : `sess-hull:${sessionNode.id}`;
+          const xs = memberNodes.map(n => n.x ?? 0);
+          const ys = memberNodes.map(n => n.y ?? 0);
+          const cx = xs.reduce((a, b) => a + b, 0) / xs.length;
+          const cy = ys.reduce((a, b) => a + b, 0) / ys.length;
+          const pad = memberNodes.length > 6 ? 30 : 45;
+          const rx = Math.max(...xs.map(x => Math.abs(x - cx))) + pad;
+          const ry = Math.max(...ys.map(y => Math.abs(y - cy))) + pad;
+          const minR = 52;
+          const hasWorking = memberNodes.some(n => n.status === 'working');
+          const hasError = memberNodes.some(n => n.status === 'error');
+          const workingCount = memberNodes.filter(n => n.status === 'working').length;
+          const idleCount = memberNodes.filter(n => n.status === 'idle' || n.status === 'online').length;
+          const errorCount = memberNodes.filter(n => n.status === 'error').length;
+          hullData.push({
+            key: collapseGroupKey,
+            groupKey: collapseGroupKey,
+            kind: 'host',
+            color: HOST_COLOR_MAP[(sessionNode.host ?? '').toLowerCase()] ?? '#29B6F6',
+            name: sessionNode.label,
+            cx,
+            cy,
+            rx: Math.max(rx, minR),
+            ry: Math.max(ry, minR),
+            labelY: cy - Math.max(ry, minR) - 6,
+            labelText: `○ ${sessionNode.label} ·${memberNodes.length}`,
+            isCollapsed: false,
+            fillOpacity: hasWorking ? 0.08 : 0.06,
+            strokeWidth: hasWorking ? 1.2 : 0.8,
+            strokeOpacity: hasError ? 0.5 : hasWorking ? 0.45 : 0.3,
+            strokeDasharray: hasWorking ? '0' : '4,4',
+            labelOpacity: 0.7,
+            fontWeight: hasWorking ? '700' : '400',
+            memberCount: memberNodes.length,
+            workingCount,
+            idleCount,
+            errorCount,
+          });
+        });
 
       // ── 회사(AX그룹) 그룹 영역 — 호스트 헐과 동일한 원형 영역으로 org+팀 묶음 표시 ──
       const orgNodes = allSimNodes.filter(n => n.nodeType === 'org');
@@ -2343,17 +2651,9 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
         const visibleGroupNodes = visibleOrgGroups.get(groupKey) ?? [];
         const isCollapsed = collapsedGroups.has(groupKey);
         const color = '#a78bfa';
-        const workingMemberIds = new Set<string>();
-        const workingTeamIds = new Set<string>();
-        groupNodes.forEach(node => {
-          if (node.nodeType !== 'team') return;
-          const memberIds = node.workingMemberIds ?? [];
-          if (memberIds.length === 0) return;
-          workingTeamIds.add(node.id);
-          memberIds.forEach(memberId => workingMemberIds.add(rawNodeId(memberId)));
-        });
-        const hasWorking = workingMemberIds.size > 0;
-        const workingCount = workingTeamIds.size;
+        const teamNodes = groupNodes.filter((node): node is SimNode => node.nodeType === 'team');
+        const workingCount = teamNodes.filter(node => getEffectiveNodeStatus(node) === 'working').length;
+        const hasWorking = workingCount > 0;
         const idleCount = groupNodes.filter(n => n.status === 'idle' || n.status === 'online').length;
         const errorCount = groupNodes.filter(n => n.status === 'error').length;
         if (visibleGroupNodes.length < 1) return;
@@ -2471,17 +2771,28 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
           .style('display', labelVisible ? 'inline' : 'none');
 
         if (labelVisible) {
-          const labelNode = label.node();
-          if (labelNode) {
-            const bbox = labelNode.getBBox();
-            const padX = 8;
-            const padY = 6;
-            labelRect
-              .attr('x', bbox.x - padX)
-              .attr('y', bbox.y - padY)
-              .attr('width', bbox.width + padX * 2)
-              .attr('height', bbox.height + padY * 2);
+          // getBBox()는 강제 리플로우를 유발 — 라벨 텍스트가 이전 tick과 동일하면
+          // 캐시된 크기/오프셋을 현재 cx/labelY에 재적용해 재계산을 건너뛴다.
+          const cached = hullLabelBBoxCache.current.get(d.key);
+          let width: number, height: number, offsetX: number, offsetY: number;
+          if (cached && cached.text === d.labelText) {
+            ({ width, height, offsetX, offsetY } = cached);
+          } else {
+            const labelNode = label.node();
+            const bbox = labelNode ? labelNode.getBBox() : { x: 0, y: 0, width: 0, height: 0 };
+            width = bbox.width;
+            height = bbox.height;
+            offsetX = bbox.x - d.cx;
+            offsetY = bbox.y - d.labelY;
+            hullLabelBBoxCache.current.set(d.key, { text: d.labelText, width, height, offsetX, offsetY });
           }
+          const padX = 8;
+          const padY = 6;
+          labelRect
+            .attr('x', d.cx + offsetX - padX)
+            .attr('y', d.labelY + offsetY - padY)
+            .attr('width', width + padX * 2)
+            .attr('height', height + padY * 2);
         }
       });
 
@@ -2702,7 +3013,7 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
         const baseStatus = agentMap.current.get(n.id)?.status
           ?? (nodeDataMap.get(n.id)?.status as string | undefined)
           ?? n.status;
-        n.status = baseStatus === 'working' || hasWorkingMembers(n) ? 'working' : baseStatus;
+        n.status = baseStatus;
       } else if (n.nodeType === 'provider' || n.nodeType === 'session' || n.nodeType === 'nco-session') {
         n.workingTeamLabel = workingTeamMeta.firstTeamLabelByMemberId.get(n.id)
           ?? workingTeamMeta.firstTeamLabelByMemberId.get(rawNodeId(n.id))
@@ -2914,11 +3225,21 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
       effectiveStatusById.set(nd.id, agent?.status ?? fallbackStatus);
     });
 
+    // 세션 host가 그 세션 하나에만 유일하면(원격 피어) provider와 같은 host: 배지에 집계되고,
+    // 여러 세션이 공유하면(로컬 기기) 세션별 sess-hull: 배지로 따로 집계된다 — collapseKeyOf와 동일 규칙.
+    const sessionCountByHostForBadge = new Map<string, number>();
+    nodes.forEach(nd => {
+      if (nd.type !== 'session' && nd.type !== 'nco-session') return;
+      const h = (nd.data.host as string | undefined)?.toLowerCase();
+      if (h) sessionCountByHostForBadge.set(h, (sessionCountByHostForBadge.get(h) ?? 0) + 1);
+    });
     const hostMemberIdsByGroup = new Map<string, string[]>();
     nodes.forEach(nd => {
       const host = (nd.data.host as string | undefined)?.toLowerCase();
       if (!host) return;
-      const groupKey = getHostGroupKey(host);
+      const groupKey = (nd.type === 'session' || nd.type === 'nco-session')
+        ? ((sessionCountByHostForBadge.get(host) ?? 0) <= 1 ? getHostGroupKey(host) : `sess-hull:${nd.id}`)
+        : getHostGroupKey(host);
       const current = hostMemberIdsByGroup.get(groupKey) ?? [];
       current.push(nd.id);
       hostMemberIdsByGroup.set(groupKey, current);
@@ -2950,11 +3271,7 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
       const memberIds = d.groupKind === 'host'
         ? (hostMemberIdsByGroup.get(d.groupKey ?? '') ?? [])
         : [...(orgMemberIdsByGroup.get(d.groupKey ?? '') ?? new Set<string>())];
-      const summary = summarizeStatuses(memberIds.map(id => {
-        const baseStatus = effectiveStatusById.get(id) ?? 'online';
-        const teamWorkingMemberIds = workingTeamMeta.byTeamId.get(id)?.workingMemberIds ?? [];
-        return baseStatus === 'working' || teamWorkingMemberIds.length > 0 ? 'working' : baseStatus;
-      }));
+      const summary = summarizeStatuses(memberIds.map(id => effectiveStatusById.get(id) ?? 'online'));
       const hasError = summary.hasError;
       const hasWorking = summary.hasWorking;
       const strokeColor = hasError ? STATUS_COLOR.error : hasWorking ? STATUS_COLOR.working : c;
@@ -3215,7 +3532,7 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
       .append('mpath')
       .attr('href', d => `#path-${d.linkId}`);
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [agents, selectedId, compareId, tasksByAgent, nodeDataMap, nodes, rawNodeId, workingTeamMeta]);
+  }, [agents, compareId, edges, nodeDataMap, nodes, rawNodeId, selectedId, tasksByAgent, workingTeamMeta]);
 
   // ── 검색 하이라이트: searchQuery 변화 시 노드 opacity 조정 ──────
   useEffect(() => {

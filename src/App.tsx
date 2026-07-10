@@ -470,6 +470,7 @@ export default function App() {
     // - 로컬 provider: host → localHostname
     // - 로컬 session(non-fleet): host 유지
     // - 원격 session(in fleet): 나중에 위치 재조정
+    const localHostnamePrefix = `${localHostname.toLowerCase()}-`;
     const baseNodes = graphData.nodes
       // nco-session 노드(NCO 프로바이더 데몬 IS 세션)는 프로바이더 노드와 1:1 중복 → 필터링
       // fleet:cli:claude-code는 로컬 claude-code 프로바이더와 중복 → 필터링
@@ -500,6 +501,15 @@ export default function App() {
       if (n.type === 'session' && n.data.host === 'nco') {
         return { ...n, data: { ...n.data, host: localHostname } } as typeof n;
       }
+      // '<LOCAL_HOSTNAME>-*' 로 시작하는 로컬 모니터 세션 host는 원격으로 오인되므로
+      // 기존 cli/nco 패턴과 동일하게 로컬 호스트 hull로 재귀속
+      if (
+        n.type === 'session' &&
+        typeof n.data.host === 'string' &&
+        n.data.host.toLowerCase().startsWith(localHostnamePrefix)
+      ) {
+        return { ...n, data: { ...n.data, host: localHostname } } as typeof n;
+      }
       // 중복이 아닌 bare 'claude-N' 세션: host가 이름 그대로라 단독 hull을 만드므로
       // 이 NCO의 로컬 mesh 세션으로 귀속
       if (n.type === 'session' && /^claude-\d+$/.test((n.data.host as string) ?? '')) {
@@ -515,7 +525,14 @@ export default function App() {
       const h = (n.data.host as string | null)?.toLowerCase();
       // bare 'claude-N'은 mesh 내부 이름(NCO_NAME, device prefix 없음)이 host로 흘러든 것 —
       // 실제 원격 머신이 아니므로 원격 호스트 파생 금지 (mirror 11개짜리 유령 hull 방지)
-      if (h && h !== 'nco' && h !== 'cli' && h !== localHostname.toLowerCase() && !/^claude-\d+$/.test(h)) {
+      if (
+        h &&
+        h !== 'nco' &&
+        h !== 'cli' &&
+        h !== localHostname.toLowerCase() &&
+        !h.startsWith(localHostnamePrefix) &&
+        !/^claude-\d+$/.test(h)
+      ) {
         sessionDerivedHosts.add(h);
       }
     });
@@ -593,6 +610,14 @@ export default function App() {
     });
 
     // 파일 활동 노드 (실시간 도구 활동 기반)
+    // 세션 노드가 있으면 그 세션에 붙인다 — claude-code 허브에 붙이면 세션이 멀리
+    // 분리됐을 때 세션 가이드 원이 허브까지 늘어나는 왜곡이 생긴다.
+    const sessionNodeByName = new Map<string, typeof graphData.nodes[number]>();
+    baseNodes.forEach(n => {
+      if (n.type === 'session' || n.type === 'nco-session') {
+        sessionNodeByName.set((n.data.label as string) ?? n.id.replace(/^session:/, ''), n);
+      }
+    });
     const fileNodes: typeof graphData.nodes = [];
     const fileEdges: typeof graphData.edges = [];
     const seenFiles = new Set<string>();
@@ -604,21 +629,24 @@ export default function App() {
         seenFiles.add(fileKey);
         const fileName = act.file.split('/').pop() ?? act.file;
         const fileNodeId = `file:${act.session}:${fileName}`;
-        const provPos = providerPosMap.get('claude-code') ?? { x: provCx, y: provCy };
+        const sessNode = sessionNodeByName.get(act.session);
+        const anchorPos = sessNode?.position
+          ?? providerPosMap.get('claude-code')
+          ?? { x: provCx, y: provCy };
         const angle = (fileIdx / Math.max(seenFiles.size + 1, 1)) * Math.PI * 2;
         fileIdx++;
         fileNodes.push({
           id: fileNodeId,
           type: 'file' as const,
           position: {
-            x: provPos.x + Math.cos(angle) * 65,
-            y: provPos.y + Math.sin(angle) * 65,
+            x: anchorPos.x + Math.cos(angle) * 65,
+            y: anchorPos.y + Math.sin(angle) * 65,
           },
           data: { label: fileName, file: act.file, tool: act.tool, session: act.session },
         });
         fileEdges.push({
           id: `e-file-${fileNodeId}`,
-          source: 'claude-code',
+          source: sessNode?.id ?? 'claude-code',
           target: fileNodeId,
           animated: true,
           data: { collaborationCount: 1, type: 'file' as const },
@@ -1084,6 +1112,37 @@ export default function App() {
         hostWorkingProviders.get(hostKey)!.add(provider);
       }
     });
+    const sessionUseEdges: typeof graphData.edges = [];
+    const sessionUseSeen = new Set<string>();
+    const sessionNodeIds = new Set(baseNodes.filter(n => n.type === 'session').map(n => n.id));
+    const providerNodeIds = new Set(baseNodes.filter(n => n.type === 'provider').map(n => n.id));
+    tasks.forEach(t => {
+      if (!['running', 'assigned', 'streaming'].includes(t.status)) return;
+      const provider = t.assigned_to?.trim();
+      const sessionName = t.spawned_by_cli?.trim();
+      const label = (t.prompt ?? '').replace(/\s+/g, ' ').slice(0, 28);
+      if (!provider || !sessionName) return;
+      const directSource = `session:${sessionName}`;
+      const prefixedSource = `session:${LOCAL_HOSTNAME}-${sessionName}`;
+      const source = sessionNodeIds.has(directSource)
+        ? directSource
+        : sessionNodeIds.has(prefixedSource)
+          ? prefixedSource
+          : null;
+      if (!source || !providerNodeIds.has(provider)) return;
+      const matchedSessionName = source.slice('session:'.length);
+      const edgeId = `e-sess-use:${matchedSessionName}:${provider}`;
+      if (sessionUseSeen.has(edgeId)) return;
+      sessionUseSeen.add(edgeId);
+      sessionUseEdges.push({
+        id: edgeId,
+        source,
+        target: provider,
+        animated: true,
+        data: ({ collaborationCount: 1, type: 'session-use' as const, ...(label ? { label } : {}) } as unknown) as typeof graphData.edges[number]['data'],
+        style: { strokeWidth: 1.5, opacity: 0.9 },
+      });
+    });
     const mirrorNodes: typeof graphData.nodes = [];
     const mirrorEdges: typeof graphData.edges = [];
     combinedRemoteHosts.forEach(remoteHost => {
@@ -1208,7 +1267,7 @@ export default function App() {
     return {
       ...graphData,
       nodes: [...finalNodes, ...selTaskNodes, ...selProjectNodes],
-      edges: [...cleanedEdges, ...fleetEdges, ...localSessionEdgesFleet, ...mirrorEdges, ...isEdges, ...taskEdges, ...fileEdges, ...selTaskEdges, ...selProjectEdges],
+      edges: [...cleanedEdges, ...fleetEdges, ...localSessionEdgesFleet, ...mirrorEdges, ...isEdges, ...sessionUseEdges, ...taskEdges, ...fileEdges, ...selTaskEdges, ...selProjectEdges],
     };
   }, [graphData, augmentedFleetData, tasks, projects, liveActivities, isMessages, sessions, selectedNodeId, sessionStatusMap]);
 
