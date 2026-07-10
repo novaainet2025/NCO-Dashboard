@@ -1106,6 +1106,7 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
     // ── d3 force 시뮬레이션 ──────────────────────────────────────
     simRef.current?.stop();
     let sepTick = 0;
+    let adaptiveMaxRadius = 0;
 
     // 클러스터(host) 간 반발력 — 동적 반경 기반으로 클러스터 겹침 방지
     const isLocalHost = (h: string | undefined) => isLocalHostId(h);
@@ -1168,6 +1169,8 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
         }
         cluster.radius = Math.max(maxR + pad, minR);
       });
+      const sumR2 = [...hostCentroids.values()].reduce((s, c) => s + c.radius * c.radius, 0);
+      adaptiveMaxRadius = Math.sqrt(sumR2 / 0.5);
 
       // 클러스터 중심 간 반발 — 동적 minDist = radiusA + radiusB + padding
       const PADDING = 40;  // 반경에 렌더 pad 포함됨 — 헐 가장자리끼리 40px 여유
@@ -1239,7 +1242,8 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
     // 경계 제한 force — 노드가 중심에서 maxRadius 이상 벗어나면 선형 복귀력 적용
     const boundaryForce = () => {
       const cx = w / 2, cy = h / 2;
-      const maxRadius = Math.min(w, h) * 0.48;
+      // 클러스터 총면적 기반 적응 — 세션 증가 시 경계가 함께 커져 압축전쟁 방지
+      const maxRadius = Math.max(Math.min(w, h) * 0.48, adaptiveMaxRadius);
       filteredSimNodes.forEach(n => {
         const dx = (n.x ?? cx) - cx;
         const dy = (n.y ?? cy) - cy;
