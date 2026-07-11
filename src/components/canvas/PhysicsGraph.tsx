@@ -1350,6 +1350,7 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
     let dragGroup: SimNode[] = [];
     let dragOffsets: Array<{ dx: number; dy: number }> = [];
     const dragLeader = { active: false, x: 0, y: 0, leaderId: null as string | null };
+    const dragStartPos = { x: 0, y: 0 };
     const dragSpringDepth1 = new Map<string, DragSpringDepth1Entry>();
     const dragSpringDepth2 = new Map<string, DragSpringDepth2Entry>();
     const dragSpringAnchoredNodeIds = new Set<string>();
@@ -1410,6 +1411,66 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
       });
     };
 
+    // ── 드래그 결합 위계 (사용자 스펙 2026-07-11) ─────────────────────
+    // ① 자기 그룹(같은 클러스터) 최우선·최강 ② 리더와 엣지로 연결된 그룹 중간
+    // ③ 그룹 내 개별 연결 노드 추가 가중 → 무관 0. 혼자 끌리는 노드 금지.
+    const dragCoupling = new Map<string, { k: number; ratio: number; ox: number; oy: number; dx: number; dy: number }>();
+    const dragCoupledIds = new Set<string>();
+    const K_OWN_GROUP = 0.30;
+    const K_LINKED_GROUP = 0.08;
+    const K_DIRECT_BONUS = 0.10;
+    // 결합용 그룹키 = 시각 헐 기준(세션 개별원이 아니라 기기/조직 헐 소속).
+    // 사용자 스펙의 "그룹"은 화면의 원이므로, sess: 분할키 대신 host/orggrp로 통일.
+    const couplingGroupOf = (n: SimNode): string | null => {
+      if (n.nodeType === 'team') return `orggrp:${n.orgId ?? 'none'}`;
+      if (n.nodeType === 'org') return `orggrp:${n.id.replace(/^org:/, '')}`;
+      if (n.host) return `host:${n.host.toLowerCase()}`;
+      return clusterKeyOf(n);
+    };
+    const buildDragCoupling = (leader: SimNode) => {
+      dragCoupling.clear();
+      dragCoupledIds.clear();
+      const leaderCluster = couplingGroupOf(leader);
+      // 리더의 직접 연결(모든 타입 — 위계가 의미를 부여하므로 화이트리스트 불필요)
+      const directIds = new Set<string>();
+      const linkedClusters = new Set<string>();
+      simLinks.forEach(link => {
+        const { source, target } = resolveLinkNodes(link);
+        if (!source || !target) return;
+        const other = source.id === leader.id ? target : target.id === leader.id ? source : null;
+        if (!other) return;
+        directIds.add(other.id);
+        const ck = couplingGroupOf(other);
+        if (ck && ck !== leaderCluster) linkedClusters.add(ck);
+      });
+      filteredSimNodes.forEach(n => {
+        if (n.id === leader.id) return;
+        const ck = couplingGroupOf(n);
+        let k = 0;
+        let ratio = 1; // 리더 델타 추종 비율 — ①full ②partial
+        if (leaderCluster && ck === leaderCluster) { k = K_OWN_GROUP; ratio = 1; }        // ①
+        else if (ck && linkedClusters.has(ck)) { k = 0.15; ratio = 0.35; }                // ② 부분 추종
+        if (directIds.has(n.id) && k > 0 && ratio === 1) k += K_DIRECT_BONUS;             // ③
+        if (k <= 0) return;
+        dragCoupling.set(n.id, { k, ratio, ox: n.x ?? 0, oy: n.y ?? 0, dx: (n.x ?? 0) - (leader.x ?? 0), dy: (n.y ?? 0) - (leader.y ?? 0) });
+        dragCoupledIds.add(n.id);
+      });
+    };
+    const dragCouplingForce = () => {
+      if (!dragLeader.active || dragCoupling.size === 0) return;
+      const ddx = dragLeader.x - dragStartPos.x;
+      const ddy = dragLeader.y - dragStartPos.y;
+      dragCoupling.forEach((c, id) => {
+        const n = nodeById.get(id);
+        if (!n || n.fx != null) return;
+        // ①(ratio 1): 리더+초기오프셋 유지 = 그룹 대형 그대로 이동
+        // ②(ratio 0.35): 원위치+델타×비율 = 그룹이 부분적으로만 딸려오다 릴리즈 후 복귀
+        const tx = c.ratio === 1 ? dragLeader.x + c.dx : c.ox + ddx * c.ratio;
+        const ty = c.ratio === 1 ? dragLeader.y + c.dy : c.oy + ddy * c.ratio;
+        n.vx = (n.vx ?? 0) + (tx - (n.x ?? tx)) * c.k;
+        n.vy = (n.vy ?? 0) + (ty - (n.y ?? ty)) * c.k;
+      });
+    };
     const dragSpringForce = () => {
       if (!dragLeader.active || !dragLeader.leaderId) return;
 
@@ -1581,7 +1642,7 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
       slotTargetsRef.current.forEach((target, nodeId) => {
         const node = nodeById.get(nodeId);
         if (!node || node.fx != null) return;
-        if (dragLeader.active && (dragSpringAnchoredNodeIds.has(nodeId) || dragGroup.some(g => g.id === nodeId))) return;
+        if (dragLeader.active && dragCoupledIds.has(nodeId)) return;
         node.vx = (node.vx ?? 0) - 0.04 * ((node.x ?? target.x) - target.x);
         node.vy = (node.vy ?? 0) - 0.04 * ((node.y ?? target.y) - target.y);
       });
@@ -1637,8 +1698,7 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
       // collision 제거 — 슬롯 기하가 간격을 보장. 링 간격<충돌반경합 조합에서
       // 정착점에서도 힘이 영점화되지 않아 모든 킥마다 전역이 재배열되던 마지막 엔진 (T1).
       .force('slotAnchor', slotAnchorForce)
-      .force('dragChain', dragChainForce)
-      .force('zz-drag-spring', dragSpringForce)
+      .force('dragCoupling', dragCouplingForce)
       .alphaDecay(0.015)
       .alphaTarget(0)
       .velocityDecay(0.7);
@@ -1779,6 +1839,8 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
         dragLeader.x = d.x ?? 0;
         dragLeader.y = d.y ?? 0;
         dragLeader.leaderId = d.id;
+        dragStartPos.x = d.x ?? 0;
+        dragStartPos.y = d.y ?? 0;
         
         let others: SimNode[] = [];
         
@@ -1836,7 +1898,7 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
         if (!dragStarted) {
           dragStarted = true;
           d.fx = d.x; d.fy = d.y; // 첫 이동 시 현재 위치에 핀
-          rebuildDragSpringMaps(d.id);
+          buildDragCoupling(d);
           // d3-drag의 move 이벤트에서 event.active는 항상 >=1 — 조건 걸면 영원히 재점화 안 됨.
           // idle=완전정지 설계에서는 드래그 시작 시 무조건 sim을 깨워야 스프링·충돌이 산다.
           sim.alphaTarget(0.12).restart();
@@ -1857,6 +1919,11 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
       .on('end', (event, d) => {
         dragLeader.active = false;
         dragLeader.leaderId = null;
+        // v3 질서 우선: 릴리즈 시 어떤 슬롯 타겟도 이동하지 않는다.
+        // 드래그는 위계적 탄성 인터랙션이고, 배치 소유권은 항상 패커에 있다 —
+        // 놓으면 전원이 정위치로 복귀하므로 화면 질서가 조작으로 무너질 수 없다.
+        dragCoupling.clear();
+        dragCoupledIds.clear();
         dragSpringDepth1.clear();
         dragSpringDepth2.clear();
         // 드롭 시 팝콘 버스트 (실제 드래그했을 때만)
@@ -1872,24 +1939,7 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
           sim.alpha(0.3).restart();
         }
         if (dragStarted) {
-          const slotCenter = slotCentersRef.current.get(d.id);
-          if (slotCenter) {
-            // 클램프 없이 드롭 지점 그대로 — 슬롯 반경으로 절단하면 릴리즈 후
-            // 수백 px 자동 귀환(스냅백)이 일어난다. 사용자의 배치 의사를 존중.
-            const clamped = {
-              x: (event.x ?? d.x ?? slotCenter.x) - slotCenter.x,
-              y: (event.y ?? d.y ?? slotCenter.y) - slotCenter.y,
-            };
-            d.slotOffsetX = clamped.x;
-            d.slotOffsetY = clamped.y;
-            // 타겟도 드롭 위치로 즉시 갱신 — 안 하면 정착 킥이 리더를 옛 타겟으로 되돌린다(스냅백)
-            slotTargetsRef.current.set(d.id, {
-              x: slotCenter.x + clamped.x,
-              y: slotCenter.y + clamped.y,
-              r: slotCenter.r,
-            });
-          }
-          d.fx = null; d.fy = null; // 실제 드래그했을 때만 핀 해제
+          d.fx = null; d.fy = null; // 핀 해제 → 리더도 슬롯 정위치로 우아하게 복귀
         }
         dragGroup = []; dragOffsets = [];
         dragStarted = false;
