@@ -1418,25 +1418,6 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
       });
     };
 
-    // ── 부유 출렁임 force (brownian drift) ─────────────────────────
-    // 각 노드에 sin/cos 기반 미세 속도를 주입하여 물 위를 떠다니는 느낌
-    // 탄성: velocity에 가산 → D3 physics가 자연스러운 탄성 + velocityDecay가 감쇠
-    const floatForce = () => {
-      const t = performance.now() / 1000;
-      const dragGroupIds = dragLeader.active ? new Set(dragGroup.map(n => n.id)) : null;
-      filteredSimNodes.forEach((n, i) => {
-        if (n.fx != null) return; // 드래그 중 스킵
-        const isWorking = n.status === 'working';
-        const baseAmp = isWorking ? 0.18 : 0.06; // 미세한 출렁임
-        const spd = isWorking ? 1.2 : 0.35;      // working: 빠른 출렁임
-        const ph = i * 1.618;                     // 황금비 위상차
-        const amp = dragLeader.active && !dragGroupIds?.has(n.id) ? baseAmp * 0.5 : baseAmp;
-        const vx = Math.sin(t * spd + ph) * amp + Math.cos(t * spd * 0.6 + ph * 2.3) * amp * 0.4;
-        const vy = Math.cos(t * spd * 0.7 + ph + 1.2) * amp + Math.sin(t * spd * 0.4 + ph * 1.9) * amp * 0.35;
-        n.vx = (n.vx ?? 0) + vx;
-        n.vy = (n.vy ?? 0) + vy;
-      });
-    };
     const slotAnchorParents = new Map<string, string>();
     simLinks.forEach(link => {
       const { source, target } = resolveLinkNodes(link);
@@ -1636,7 +1617,6 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
         n.nodeType === 'org' ? ORG_NODE_R + 8 :
         n.id.startsWith('mirror:') ? NODE_R * 0.7 + 3 : NODE_R + 6
       ).strength(0.7))
-      .force('float', floatForce)
       .force('slotAnchor', slotAnchorForce)
       .force('dragChain', dragChainForce)
       .force('zz-drag-spring', dragSpringForce)
@@ -1742,6 +1722,29 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
         setHoverPos({ x: sx, y: sy });
       })
       .on('mouseleave', () => setHoverId(null));
+    const nodeScaleById = new Map<string, number>();
+    const getNodeWobble = (node: SimNode, index: number, t: number) => {
+      if (node.fx != null) return { wx: 0, wy: 0 };
+      const amp = node.status === 'working' ? 7.0 : 3.0;
+      const spd = node.status === 'working' ? 1.2 : 0.35;
+      const ph = index * 1.618;
+      return {
+        wx: Math.sin(t * spd + ph) * amp + Math.cos(t * spd * 0.6 + ph * 2.3) * amp * 0.4,
+        wy: Math.cos(t * spd * 0.7 + ph + 1.2) * amp + Math.sin(t * spd * 0.4 + ph * 1.9) * amp * 0.35,
+      };
+    };
+    const renderNodeTransforms = (t = performance.now() / 1000) => {
+      nodeSel.attr('transform', (d, i) => {
+        const x = typeof d.x === 'number' && Number.isFinite(d.x) ? d.x : 0;
+        const y = typeof d.y === 'number' && Number.isFinite(d.y) ? d.y : 0;
+        const { wx, wy } = getNodeWobble(d, i, t);
+        const scale = nodeScaleById.get(d.id) ?? 1;
+        return scale === 1
+          ? `translate(${x + wx},${y + wy})`
+          : `translate(${x + wx},${y + wy}) scale(${scale})`;
+      });
+    };
+    renderNodeTransforms();
 
     // 드래그 — 리더 즉시 이동 + 그룹 노드 순차 체인 팔로우
     let dragStarted = false; // 실제 이동이 발생했는지 (클릭과 드래그 구분)
@@ -1820,7 +1823,7 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
         // 리더 위치 갱신 → dragChain force가 나머지를 순차 끌어당김
         dragLeader.x = event.x;
         dragLeader.y = event.y;
-        nodeSel.filter(n => n.id === d.id).attr('transform', `translate(${event.x},${event.y})`);
+        renderNodeTransforms();
         // 드래그 스파크 파티클 (5프레임마다 1회)
         if (Math.random() < 0.2) {
           const sc = STATUS_COLOR[d.status] ?? '#29B6F6';
@@ -2403,12 +2406,12 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
     // 호버 시 확대 (부드러운 스케일)
     providerSel
       .on('mouseover.hover', function(_event, d) {
-        d3.select(this).transition().duration(150)
-          .attr('transform', `translate(${(d as SimNode).x ?? 0},${(d as SimNode).y ?? 0}) scale(1.3)`);
+        nodeScaleById.set(d.id, 1.3);
+        renderNodeTransforms();
       })
       .on('mouseout.hover', function(_event, d) {
-        d3.select(this).transition().duration(150)
-          .attr('transform', `translate(${(d as SimNode).x ?? 0},${(d as SimNode).y ?? 0})`);
+        nodeScaleById.delete(d.id);
+        renderNodeTransforms();
       });
 
     // ── 세션 사용중 프로바이더 미니 배지 (B안 시각 보완) ─────────────
@@ -2513,11 +2516,7 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
       sessionUseLabelSel
         .attr('x', d => (((d.source as SimNode).x ?? 0) + ((d.target as SimNode).x ?? 0)) / 2)
         .attr('y', d => ((((d.source as SimNode).y ?? 0) + ((d.target as SimNode).y ?? 0)) / 2) - 6);
-      nodeSel.attr('transform', d => {
-        const x = Number.isFinite(d.x) ? d.x : 0;
-        const y = Number.isFinite(d.y) ? d.y : 0;
-        return `translate(${x},${y})`;
-      });
+      renderNodeTransforms();
       updateSessionUseBadges();
 
       // 디바이스 그룹 헐 업데이트
@@ -3044,7 +3043,19 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
     // 초기 fitView
     setTimeout(doFitAll, 2200);
 
-    return () => { sim.stop(); };
+    let floatFrame = 0;
+    const animateNodeFloat = () => {
+      if (!document.hidden) {
+        renderNodeTransforms(performance.now() / 1000);
+      }
+      floatFrame = requestAnimationFrame(animateNodeFloat);
+    };
+    floatFrame = requestAnimationFrame(animateNodeFloat);
+
+    return () => {
+      cancelAnimationFrame(floatFrame);
+      sim.stop();
+    };
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [structKey, dims.w, dims.h, collapsedGroups]);
 
