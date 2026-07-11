@@ -290,6 +290,21 @@ function getEffectiveNodeStatus(node: SimNode): string {
   return node.status;
 }
 
+function hasRunningWorkflowStage(workflow: SimNode['teamWorkflow'] | undefined): boolean {
+  if (!workflow) return false;
+  return Object.values(workflow).some(stage => !!stage && stage.running > 0);
+}
+
+function deriveTeamStatus(
+  baseStatus: string,
+  workflow: SimNode['teamWorkflow'] | undefined,
+  activeTask: unknown,
+): string {
+  return (baseStatus === 'working' || hasRunningWorkflowStage(workflow) || !!activeTask)
+    ? 'working'
+    : baseStatus;
+}
+
 interface WorkingTeamMeta {
   workingMemberIds: string[];
   workingMemberNames: string[];
@@ -808,7 +823,11 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
       const health = agent?.health as any;
       const baseStatus = agent?.status ?? (n.data.status as string ?? 'online');
       const workingTeam = isTeam ? workingTeamMeta.byTeamId.get(n.id) : null;
-      const effectiveStatus = baseStatus;
+      const teamWorkflow = isTeam ? (n.data.workflow as SimNode['teamWorkflow']) : undefined;
+      const activeTask = isTeam ? (n.data.activeTask ?? agent?.currentTask ?? n.data.currentTask) : undefined;
+      const effectiveStatus = isTeam
+        ? deriveTeamStatus(baseStatus, teamWorkflow, activeTask)
+        : baseStatus;
       return {
         id: n.id,
         label: n.data.label as string ?? n.id,
@@ -847,7 +866,7 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
         since: (n.data.since as string | null) ?? null,
         taskId: (n.data.taskId as string | null) ?? null,
         isStale: !!n.data.isStale,
-        teamWorkflow: isTeam ? (n.data.workflow as SimNode['teamWorkflow']) : undefined,
+        teamWorkflow,
         teamMembers: isTeam ? ((n.data.members as string[]) ?? []) : undefined,
         teamColor: isTeam ? ((n.data.color as string | null) ?? null) : undefined,
         teamCount: isOrg ? ((n.data.teamCount as number) ?? 0) : undefined,
@@ -871,6 +890,14 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
       const existing = teamIdsByOrg.get(orgId) ?? [];
       existing.push(nd.id);
       teamIdsByOrg.set(orgId, existing);
+    });
+    teamIdsByOrg.forEach((teamIds, orgId) => {
+      if (!teamIds.some(teamId => simNodes.find(n => n.id === teamId)?.status === 'working')) return;
+      simNodes.forEach(n => {
+        if (n.nodeType === 'org' && (n.id === orgId || n.id === getOrgGroupKey(orgId))) {
+          n.status = 'working';
+        }
+      });
     });
     const parentTeamsByMemberId = new Map<string, string[]>();
     teamMembersById.forEach((memberIds, teamId) => {
@@ -2071,6 +2098,7 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
           .attr('rx', 9).attr('fill', 'none')
           .attr('stroke', c).attr('stroke-width', 1.2);
       }
+      el.attr('filter', working ? 'url(#glow-working)' : null);
       // 본체
       el.append('rect')
         .attr('class', working ? 'node-body team-card-working node-working' : 'node-body')
@@ -2078,8 +2106,8 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
         .attr('width', TEAM_NODE_W).attr('height', TEAM_NODE_H)
         .attr('rx', 7)
         .attr('fill', '#0d0d20')
-        .attr('stroke', c + (working ? 'ee' : '88'))
-        .attr('stroke-width', working ? 2 : 1.2);
+        .attr('stroke', working ? '#FFD54F' : c + '88')
+        .attr('stroke-width', working ? 2.5 : 1.2);
       if (working) {
         el.append('text').attr('class', 'team-working-micro-label')
           .attr('text-anchor', 'middle')
@@ -2166,6 +2194,7 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
       const el = d3.select(this);
       const c = '#a78bfa';
       const isSel = selectedId === d.id;
+      const working = isEffectivelyWorking(d);
       if (isSel) {
         el.append('circle').attr('class', 'select-ring')
           .attr('r', ORG_NODE_R + 6).attr('fill', 'none')
@@ -2177,10 +2206,11 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
         .attr('r', ORG_NODE_R + 4).attr('fill', 'none')
         .attr('stroke', c + '33').attr('stroke-width', 1)
         .attr('stroke-dasharray', '4,3');
+      el.attr('filter', working ? 'url(#glow-working)' : null);
       el.append('circle').attr('class', 'node-body')
         .attr('r', ORG_NODE_R)
         .attr('fill', '#100a24')
-        .attr('stroke', c + 'aa').attr('stroke-width', 1.6);
+        .attr('stroke', working ? '#FFD54F' : c + 'aa').attr('stroke-width', working ? 2.5 : 1.6);
       // 회사명
       el.append('text').attr('text-anchor', 'middle').attr('dominant-baseline', 'middle')
         .attr('dy', -4).attr('font-size', '7.5px').attr('font-weight', '700')
@@ -3108,12 +3138,29 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
         const baseStatus = agentMap.current.get(n.id)?.status
           ?? (nodeDataMap.get(n.id)?.status as string | undefined)
           ?? n.status;
-        n.status = baseStatus;
+        n.status = deriveTeamStatus(baseStatus, n.teamWorkflow, n.currentTask);
       } else if (n.nodeType === 'provider' || n.nodeType === 'session' || n.nodeType === 'nco-session') {
         n.workingTeamLabel = workingTeamMeta.firstTeamLabelByMemberId.get(n.id)
           ?? workingTeamMeta.firstTeamLabelByMemberId.get(rawNodeId(n.id))
           ?? null;
       }
+    });
+    const teamIdsByOrg = new Map<string, string[]>();
+    nodes.forEach(nd => {
+      if (nd.type !== 'team') return;
+      const orgId = (nd.data.organizationId as string | null) ?? null;
+      if (!orgId) return;
+      const existing = teamIdsByOrg.get(orgId) ?? [];
+      existing.push(nd.id);
+      teamIdsByOrg.set(orgId, existing);
+    });
+    sim.nodes().forEach(n => {
+      if (n.nodeType !== 'org') return;
+      const orgId = n.id.startsWith('org:') ? n.id.slice(4) : n.id;
+      if (!teamIdsByOrg.get(orgId)?.some(teamId => sim.nodes().find(teamNode => teamNode.id === teamId)?.status === 'working')) {
+        return;
+      }
+      n.status = 'working';
     });
 
     // v3: 노드 상태 + 선택 하이라이트 업데이트
@@ -3251,10 +3298,11 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
       if (d.nodeType === 'team') {
         const providerText = formatWorkingMemberLabel(d.workingMemberNames ?? []);
         const teamWorking = isEffectivelyWorking(d);
+        el.attr('filter', teamWorking ? 'url(#glow-working)' : null);
         el.select<SVGRectElement>('rect.node-body')
           .attr('class', teamWorking ? 'node-body team-card-working node-working' : 'node-body')
-          .attr('stroke', (d.teamColor || '#8b5cf6') + (teamWorking ? 'ee' : '88'))
-          .attr('stroke-width', teamWorking ? 2 : 1.2);
+          .attr('stroke', teamWorking ? '#FFD54F' : `${d.teamColor || '#8b5cf6'}88`)
+          .attr('stroke-width', teamWorking ? 2.5 : 1.2);
         el.selectAll('.pulse-ring').attr('stroke', teamWorking ? (d.teamColor || '#8b5cf6') : 'none');
         let workingLabel = el.select<SVGTextElement>('text.team-working-micro-label');
         if (teamWorking) {
@@ -3287,6 +3335,14 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
         }
       }
 
+      if (d.nodeType === 'org') {
+        const orgWorking = isEffectivelyWorking(d);
+        el.attr('filter', orgWorking ? 'url(#glow-working)' : null);
+        el.select<SVGCircleElement>('circle.node-body')
+          .attr('stroke', orgWorking ? '#FFD54F' : '#a78bfa' + 'aa')
+          .attr('stroke-width', orgWorking ? 2.5 : 1.6);
+      }
+
       if (isProv) {
         let teamLabel = el.select<SVGTextElement>('text.provider-team-micro-label');
         if (d.status === 'working' && d.workingTeamLabel) {
@@ -3317,7 +3373,25 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
     nodes.forEach(nd => {
       const agent = agentMap.current.get(nd.id);
       const fallbackStatus = (nd.data.status as string | undefined) ?? 'online';
-      effectiveStatusById.set(nd.id, agent?.status ?? fallbackStatus);
+      const effectiveStatus = nd.type === 'team'
+        ? deriveTeamStatus(
+            agent?.status ?? fallbackStatus,
+            nd.data.workflow as SimNode['teamWorkflow'] | undefined,
+            nd.data.activeTask ?? nd.data.currentTask,
+          )
+        : agent?.status ?? fallbackStatus;
+      effectiveStatusById.set(nd.id, effectiveStatus);
+      effectiveStatusById.set(rawNodeId(nd.id), effectiveStatus);
+    });
+
+    nodes.forEach(nd => {
+      if (nd.type !== 'team') return;
+      const orgId = (nd.data.organizationId as string | null) ?? null;
+      if (!orgId) return;
+      if (effectiveStatusById.get(nd.id) === 'working') {
+        effectiveStatusById.set(getOrgGroupKey(orgId), 'working');
+        effectiveStatusById.set(orgId, 'working');
+      }
     });
 
     // 세션 host가 그 세션 하나에만 유일하면(원격 피어) provider와 같은 host: 배지에 집계되고,
