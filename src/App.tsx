@@ -702,6 +702,23 @@ export default function App() {
     // 1순위 소스: 백엔드가 host별로 직접 보고한 세션 working 상태 (구버전 기기는 빈 배열)
     type FleetHostSession = { name: string; working: boolean; lastToolTs: number; currentTool: string | null };
     const fleetHostWorkingSessions = new Map<string, FleetHostSession[]>();
+    const getFleetHostSessionsMeta = (host: FleetHost) => {
+      const hostWithSessions = host as FleetHost & {
+        sessions?: FleetHostSession[];
+        sessionsCapable?: boolean;
+      };
+      const sessionsValue = hostWithSessions.sessions;
+      // 1순위: 백엔드가 명시적으로 노출한 sessionsCapable(boolean, 커밋 f3e07e4).
+      // 하위호환: 필드가 없는 구버전 응답만 기존 Array 추정으로 폴백.
+      const sessionsCapable =
+        typeof hostWithSessions.sessionsCapable === 'boolean'
+          ? hostWithSessions.sessionsCapable === true
+          : Array.isArray(sessionsValue);
+      return {
+        sessionsCapable,
+        hostSessions: Array.isArray(sessionsValue) ? sessionsValue : ([] as FleetHostSession[]),
+      };
+    };
 
     // 유효 fleet 호스트 인덱스 재계산
     validFleetHostList.forEach((host, hi) => {
@@ -730,13 +747,13 @@ export default function App() {
           isStale ? 'idle' : agent.status,
         );
       });
+      const { sessionsCapable, hostSessions } = getFleetHostSessionsMeta(host);
       if (!isStale) {
-        const hostSessions = (host as { sessions?: FleetHostSession[] }).sessions ?? [];
-        if (hostSessions.length > 0) {
-          // sessions 필드 존재 → 1순위 소스로 사용 (working 항목만), 에이전트 기반 폴백은 억제
+        if (sessionsCapable) {
+          // sessions 배열이 존재하는 신버전 기기만 host 세션 보고를 1순위 소스로 사용
           fleetHostWorkingSessions.set(host.host.toLowerCase(), hostSessions.filter(s => s.working));
         } else {
-          // sessions 비어있음(구버전 기기) → 기존 에이전트 working 기반 폴백 유지
+          // 구버전 기기(sessions 미지원)만 에이전트 working 기반 폴백 허용
           const workingAgents = host.agents.filter(a => a.status === 'working');
           if (workingAgents.length > 0) fleetHostWorkingAgents.set(host.host.toLowerCase(), workingAgents);
         }
@@ -747,7 +764,7 @@ export default function App() {
           type: 'session' as const,
           position: { x: hostX, y: hostY },
           data: {
-            label: host.host.toLowerCase() + staleLabel,
+            label: host.host.toLowerCase() + (sessionsCapable ? '' : ' ⚠구버전') + staleLabel,
             role: 'Remote Host',
             host: host.host.toLowerCase(),  // ← hull 그룹핑 키 (소문자 정규화)
             status: isStale ? 'idle' : host.agents.some(a => a.status === 'working') ? 'working' : 'online',
@@ -756,7 +773,8 @@ export default function App() {
             taskCount: host.agents.length,
             successRate: Math.round((host.agents.filter(a => a.status !== 'error').length / Math.max(host.agents.length, 1)) * 100),
             avgDurationMs: 0,
-            currentTask: host.agents.find(a => a.currentTask)?.currentTask ?? null,
+            currentTask: sessionsCapable ? (host.agents.find(a => a.currentTask)?.currentTask ?? null) : '세션 작업표시 미지원 — nco 업데이트 필요',
+            sessionsCapable,
             isStale: isStale,
           },
         });
@@ -829,15 +847,19 @@ export default function App() {
     // 유효 agent는 없지만 세션이 있는 원격 호스트도 중심 다이아몬드 노드 생성
     // (fleet API 미보고 호스트 포함 — kangnote/subnote 등)
     const validFleetHostNames = new Set(validFleetHostList.map(h => h.host.toLowerCase()));
-    const sessionOnlyHosts: Array<{ host: string; agents: typeof validFleetHostList[number]['agents']; ts?: string; staleSeconds?: number | null }> = [
-      ...augmentedFleetData.hosts.filter(h =>
-        !/claude-\d/.test(h.host) && !validFleetHostNames.has(h.host.toLowerCase())
-      ),
-    ];
+    const sessionOnlyHosts: Array<{ host: string; agents: typeof validFleetHostList[number]['agents']; ts?: string; staleSeconds?: number | null; sessionsCapable: boolean }> = augmentedFleetData.hosts
+      .filter(h => !/claude-\d/.test(h.host) && !validFleetHostNames.has(h.host.toLowerCase()))
+      .map(h => ({
+        host: h.host,
+        agents: h.agents,
+        ts: h.ts,
+        staleSeconds: (h as { staleSeconds?: number | null }).staleSeconds,
+        sessionsCapable: getFleetHostSessionsMeta(h).sessionsCapable,
+      }));
     // session 데이터에서 파생된 호스트 중 fleet API에 없는 것도 추가
     sessionDerivedHosts.forEach(hostName => {
       if (!validFleetHostNames.has(hostName) && !sessionOnlyHosts.find(h => h.host.toLowerCase() === hostName)) {
-        sessionOnlyHosts.push({ host: hostName, agents: [] });
+        sessionOnlyHosts.push({ host: hostName, agents: [], sessionsCapable: false });
       }
     });
     const sessionOnlyCount = validFleetHostList.length;
@@ -857,11 +879,17 @@ export default function App() {
         type: 'session' as const,
         position: { x: hostX, y: hostY },
         data: {
-          label: host.host.toLowerCase() + staleLabel,
+          label: host.host.toLowerCase() + (host.sessionsCapable ? '' : ' ⚠구버전') + staleLabel,
           role: 'Remote Host',
           host: host.host.toLowerCase(),
           status: isStale ? 'idle' : 'online',
-          score: 0, enabled: true, taskCount: 0, successRate: 0, avgDurationMs: 0, currentTask: null,
+          score: 0,
+          enabled: true,
+          taskCount: 0,
+          successRate: 0,
+          avgDurationMs: 0,
+          currentTask: host.sessionsCapable ? null : '세션 작업표시 미지원 — nco 업데이트 필요',
+          sessionsCapable: host.sessionsCapable,
           isStale: isStale,
         },
       });
