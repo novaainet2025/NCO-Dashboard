@@ -1366,9 +1366,20 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
       dragSpringAnchoredNodeIds.clear();
 
       const adjacency = new Map<string, Array<{ edge: SimLink; other: SimNode }>>();
+      // 견인 화이트리스트: 시각 관계선과 물리 견인선을 구분한다.
+      // 허용 = 세션↔허브(session), 실사용(session-use), 팀-멤버(team), 태스크/파일 부속.
+      // 제외 = 무타입 프로바이더 협업선(codex를 끌면 mlx·opencode…가 딸려오던 원인),
+      //        host:/fleet: 앵커선(기기 다이아몬드가 끌려오던 원인), mirror/ax/IS 상태선.
+      // team 엣지는 스프링 견인에서 제외 — 팀 전체 이동은 팀카드 드래그(dragChain) 전용.
+      // 스프링에 두면 프로바이더를 끌 때 팀 동료들이 딸려온다 (T1: codex→mlx 94px).
+      const TOWABLE = new Set(['session', 'session-use', 'task', 'file']);
       simLinks.forEach(link => {
         const { source, target } = resolveLinkNodes(link);
         if (!source || !target) return;
+        const et = (link.edgeType ?? '') as string;
+        if (!TOWABLE.has(et)) return;
+        if (source.id.startsWith('host:') || source.id.startsWith('fleet:')
+          || target.id.startsWith('host:') || target.id.startsWith('fleet:')) return;
         const sourceAdj = adjacency.get(source.id);
         if (sourceAdj) sourceAdj.push({ edge: link, other: target });
         else adjacency.set(source.id, [{ edge: link, other: target }]);
@@ -1414,8 +1425,9 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
         const dx = anchorX - (node.x ?? anchorX);
         const dy = anchorY - (node.y ?? anchorY);
         const len = Math.hypot(dx, dy) || 1;
-        if (len <= rest) return;
-        const pull = Math.min((len - rest) * coefficient, cap);
+        const slack = rest * 0.4; // 짧은 여유 후 바로 연속 추종 — "왈칵" 대신 찐득한 팔로우
+        if (len <= slack) return;
+        const pull = Math.min((len - slack) * coefficient, cap + len * 0.004);
         node.vx = (node.vx ?? 0) + (dx / len) * pull;
         node.vy = (node.vy ?? 0) + (dy / len) * pull;
       };
