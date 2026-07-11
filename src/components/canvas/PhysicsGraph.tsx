@@ -404,6 +404,7 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
   const svgRef = useRef<SVGSVGElement>(null);
   const simRef = useRef<d3.Simulation<SimNode, SimLink> | null>(null);
   const gRef = useRef<d3.Selection<SVGGElement, unknown, null, undefined> | null>(null);
+  const zoomKRef = useRef(1);
   const [hoverId, setHoverId] = useState<string | null>(null);
   const [hoverPos, setHoverPos] = useState({ x: 0, y: 0 });
   const [dims, setDims] = useState({ w: 800, h: 600 });
@@ -482,6 +483,9 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
       .join('|');
     const edgeKey = edges
       .filter(e => !isVolatileNodeId(e.source) && !isVolatileNodeId(e.target))
+      // session-use는 태스크 실행 동안만 존재하는 상태 장식 — 구조로 취급하면
+      // 태스크 시작/종료마다 리팩+전량 스냅이 발화해 화면 전체가 순간이동한다 (T1).
+      .filter(e => (e.data?.type as string) !== 'session-use' && !e.id.startsWith('e-sess-use:'))
       .map(e => `${e.source}->${e.target}:${e.data?.type ?? ''}`)
       .sort()
       .join('|');
@@ -579,7 +583,10 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
     // 줌/팬
     const zoom = d3.zoom<SVGSVGElement, unknown>()
       .scaleExtent([0.05, 5])
-      .on('zoom', (event) => { g.attr('transform', event.transform); });
+      .on('zoom', (event) => {
+        zoomKRef.current = event.transform.k;
+        g.attr('transform', event.transform);
+      });
     svg.call(zoom);
 
     const g = svg.append('g');
@@ -1334,7 +1341,7 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
       const targetId = typeof d.target === 'object' ? d.target.id : String(d.target);
       const leaderBoost = dragLeader.active && dragLeader.leaderId
         && (sourceId === dragLeader.leaderId || targetId === dragLeader.leaderId)
-        ? 0.5
+        ? 0.65
         : 0;
       return d.strength + 0.08 + leaderBoost;
     };
@@ -1345,6 +1352,7 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
     const dragLeader = { active: false, x: 0, y: 0, leaderId: null as string | null };
     const dragSpringDepth1 = new Map<string, DragSpringDepth1Entry>();
     const dragSpringDepth2 = new Map<string, DragSpringDepth2Entry>();
+    const dragSpringAnchoredNodeIds = new Set<string>();
 
     const resolveLinkNodes = (link: SimLink): { source: SimNode | undefined; target: SimNode | undefined } => {
       const source = typeof link.source === 'object' ? link.source : nodeById.get(String(link.source));
@@ -1355,6 +1363,7 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
     const rebuildDragSpringMaps = (leaderId: string) => {
       dragSpringDepth1.clear();
       dragSpringDepth2.clear();
+      dragSpringAnchoredNodeIds.clear();
 
       const adjacency = new Map<string, Array<{ edge: SimLink; other: SimNode }>>();
       simLinks.forEach(link => {
@@ -1374,13 +1383,18 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
         if (other.id === leaderId) return;
         dragSpringDepth1.set(edge.id, { edge, node: other });
         depth1NodeIds.add(other.id);
+        dragSpringAnchoredNodeIds.add(other.id);
       });
 
       leaderEdges.forEach(({ other: parent }) => {
         const parentEdges = adjacency.get(parent.id) ?? [];
+        // 허브(연결 8+) 비확장 — claude-code 같은 허브가 depth1이 되면 그래프 전체가
+        // depth2로 빨려 들어가 무관 노드 대량 이동을 만든다 (T1: 프로바이더 78노드 176~197px).
+        if (parentEdges.length >= 8) return;
         parentEdges.forEach(({ edge, other }) => {
           if (other.id === leaderId || depth1NodeIds.has(other.id)) return;
           dragSpringDepth2.set(`${parent.id}:${edge.id}:${other.id}`, { edge, node: other, parent });
+          dragSpringAnchoredNodeIds.add(other.id);
         });
       });
     };
@@ -1408,13 +1422,13 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
 
       dragSpringDepth1.forEach(({ edge, node }) => {
         const rest = linkDistanceFn(edge) * 1.0;
-        applySpring(dragLeader.x, dragLeader.y, node, rest, 0.18, 4.5);
+        applySpring(dragLeader.x, dragLeader.y, node, rest, 0.16, 4.5);
       });
 
       dragSpringDepth2.forEach(({ edge, node, parent }) => {
         if (parent.x == null || parent.y == null) return;
         const rest = linkDistanceFn(edge) * 1.0;
-        applySpring(parent.x, parent.y, node, rest, 0.09, 2.2);
+        applySpring(parent.x, parent.y, node, rest, 0.08, 2.2);
       });
     };
 
@@ -1535,13 +1549,15 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
     });
     slotTargetsRef.current = nextSlotTargets;
     slotCentersRef.current = nextSlotCenters;
-    if (structChanged) {
+    // 스냅은 멱등(타겟이면 no-op)이므로 항상 수행 — structChanged 게이트를 걸면
+    // StrictMode 이중마운트/HMR에서 효과#2가 위치를 prop 기본값으로 재구성한 채
+    // 스냅만 건너뛰어 "타겟에서 수백 px 어긋난 동결"이 초기상태가 된다 (T1 xray).
+    {
       nextSlotTargets.forEach((target, nodeId) => {
         const node = nodeById.get(nodeId);
         if (!node || node.fx != null) return;
-        const dx = (node.x ?? target.x) - target.x;
-        const dy = (node.y ?? target.y) - target.y;
-        if (Math.hypot(dx, dy) < target.r) return;
+        // 관용치 없이 전량 정밀 스냅 — 잔차가 남으면 다음 킥마다 슬롯 스프링이
+        // 미완 수렴을 재개해 "드래그 중 다른 로직이 개입하는" 전역 뒤섞임이 된다 (T1 실측 78노드).
         node.x = target.x;
         node.y = target.y;
         node.vx = 0;
@@ -1553,6 +1569,7 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
       slotTargetsRef.current.forEach((target, nodeId) => {
         const node = nodeById.get(nodeId);
         if (!node || node.fx != null) return;
+        if (dragLeader.active && (dragSpringAnchoredNodeIds.has(nodeId) || dragGroup.some(g => g.id === nodeId))) return;
         node.vx = (node.vx ?? 0) - 0.04 * ((node.x ?? target.x) - target.x);
         node.vy = (node.vy ?? 0) - 0.04 * ((node.y ?? target.y) - target.y);
       });
@@ -1601,22 +1618,12 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
     };
 
     const sim = d3.forceSimulation<SimNode, SimLink>(filteredSimNodes)
+      // link force는 id→노드객체 해석용으로만 유지(강도 0) — 인장은 슬롯·드래그스프링이 담당.
+      // 전역 인장이 살아있으면 킥마다 전 노드가 서로 끌려 "다른 로직이 개입하는" 뒤섞임 발생.
       .force('link', d3.forceLink<SimNode, SimLink>(simLinks)
-        .id(d => d.id).distance(linkDistanceFn).strength(linkStrengthFn))
-      .force('charge', d3.forceManyBody<SimNode>().strength(n =>
-        n.nodeType === 'task' ? -40 : n.nodeType === 'file' ? -25 :
-        (n.nodeType === 'session' || n.nodeType === 'nco-session') ? -5 :
-        n.nodeType === 'group-badge' ? -130 :
-        n.nodeType === 'team' ? -120 : n.nodeType === 'org' ? -150 : -90
-      ).distanceMax(250))
-      .force('collision', d3.forceCollide<SimNode>(n =>
-        n.nodeType === 'task' ? TASK_NODE_R + 4 : n.nodeType === 'file' ? FILE_NODE_R + 3 :
-        (n.nodeType === 'session' || n.nodeType === 'nco-session') ? SESSION_NODE_R + 4 :
-        n.nodeType === 'group-badge' ? HOST_NODE_R + 8 :
-        n.nodeType === 'team' ? Math.max(TEAM_NODE_W, TEAM_NODE_H) / 2 + 8 :
-        n.nodeType === 'org' ? ORG_NODE_R + 8 :
-        n.id.startsWith('mirror:') ? NODE_R * 0.7 + 3 : NODE_R + 6
-      ).strength(0.7))
+        .id(d => d.id).distance(linkDistanceFn).strength(0))
+      // collision 제거 — 슬롯 기하가 간격을 보장. 링 간격<충돌반경합 조합에서
+      // 정착점에서도 힘이 영점화되지 않아 모든 킥마다 전역이 재배열되던 마지막 엔진 (T1).
       .force('slotAnchor', slotAnchorForce)
       .force('dragChain', dragChainForce)
       .force('zz-drag-spring', dragSpringForce)
@@ -1738,10 +1745,13 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
         const x = typeof d.x === 'number' && Number.isFinite(d.x) ? d.x : 0;
         const y = typeof d.y === 'number' && Number.isFinite(d.y) ? d.y : 0;
         const { wx, wy } = getNodeWobble(d, i, t);
+        const k = Math.min(Math.max(zoomKRef.current, 0.2), 3);
+        const offsetX = wx / k;
+        const offsetY = wy / k;
         const scale = nodeScaleById.get(d.id) ?? 1;
         return scale === 1
-          ? `translate(${x + wx},${y + wy})`
-          : `translate(${x + wx},${y + wy}) scale(${scale})`;
+          ? `translate(${x + offsetX},${y + offsetY})`
+          : `translate(${x + offsetX},${y + offsetY}) scale(${scale})`;
       });
     };
     renderNodeTransforms();
@@ -1785,6 +1795,9 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
             return false;
           });
         } else if (d.nodeType === 'provider' || d.nodeType === 'session' || d.nodeType === 'nco-session') {
+          // 세션·프로바이더 드래그는 스프링(직접 연결)만 사용한다.
+          // parentTeams 승계(조직도 체인)를 여기서 발동하면 팀 동료 전체가 강체로
+          // 끌려가 무관 노드 대량 이동을 만든다 (T1: opencode/codex ~190px 시그니처).
           others = [];
         }
 
@@ -1812,11 +1825,10 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
           dragStarted = true;
           d.fx = d.x; d.fy = d.y; // 첫 이동 시 현재 위치에 핀
           rebuildDragSpringMaps(d.id);
-          (sim.force('link') as d3.ForceLink<SimNode, SimLink>).strength(linkStrengthFn);
-          if (!event.active) {
-            sim.alphaTarget(0.12).restart();
-            sim.velocityDecay(0.6);
-          }
+          // d3-drag의 move 이벤트에서 event.active는 항상 >=1 — 조건 걸면 영원히 재점화 안 됨.
+          // idle=완전정지 설계에서는 드래그 시작 시 무조건 sim을 깨워야 스프링·충돌이 산다.
+          sim.alphaTarget(0.12).restart();
+          sim.velocityDecay(0.6);
         }
         d.fx = event.x; d.fy = event.y;
         d.x = event.x; d.y = event.y;
@@ -1835,7 +1847,6 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
         dragLeader.leaderId = null;
         dragSpringDepth1.clear();
         dragSpringDepth2.clear();
-        (sim.force('link') as d3.ForceLink<SimNode, SimLink>).strength(linkStrengthFn);
         // 드롭 시 팝콘 버스트 (실제 드래그했을 때만)
         if (dragStarted) {
           const sc = STATUS_COLOR[d.status] ?? '#29B6F6';
@@ -1843,20 +1854,28 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
         }
         if (!event.active && dragStarted) {
           sim.velocityDecay(0.7);
-          sim.alphaTarget(0.02);
-          setTimeout(() => { sim.alphaTarget(0); }, 800);
+          // 드롭 후 정착 킥: 끌려온 이웃들이 슬롯으로 복귀·충돌 해소를 마칠 에너지.
+          // (0.02 잔열로는 수백 px 복귀 전에 식어 겹침이 잔류했음 — T1 실측)
+          sim.alphaTarget(0);
+          sim.alpha(0.3).restart();
         }
         if (dragStarted) {
           const slotCenter = slotCentersRef.current.get(d.id);
           if (slotCenter) {
-            const maxOffset = Math.max(0, slotCenter.r - nodeRadiusForSlot(d) - 6);
-            const clamped = clampOffset(
-              (event.x ?? d.x ?? slotCenter.x) - slotCenter.x,
-              (event.y ?? d.y ?? slotCenter.y) - slotCenter.y,
-              maxOffset,
-            );
+            // 클램프 없이 드롭 지점 그대로 — 슬롯 반경으로 절단하면 릴리즈 후
+            // 수백 px 자동 귀환(스냅백)이 일어난다. 사용자의 배치 의사를 존중.
+            const clamped = {
+              x: (event.x ?? d.x ?? slotCenter.x) - slotCenter.x,
+              y: (event.y ?? d.y ?? slotCenter.y) - slotCenter.y,
+            };
             d.slotOffsetX = clamped.x;
             d.slotOffsetY = clamped.y;
+            // 타겟도 드롭 위치로 즉시 갱신 — 안 하면 정착 킥이 리더를 옛 타겟으로 되돌린다(스냅백)
+            slotTargetsRef.current.set(d.id, {
+              x: slotCenter.x + clamped.x,
+              y: slotCenter.y + clamped.y,
+              r: slotCenter.r,
+            });
           }
           d.fx = null; d.fy = null; // 실제 드래그했을 때만 핀 해제
         }
