@@ -954,14 +954,17 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
       if (n.nodeType === 'provider') return n.host ? getHostGroupKey(n.host) : null;
       if (n.id.startsWith('host:') || n.id.startsWith('fleet:')) return n.host ? getHostGroupKey(n.host) : null;
       if (!n.host) return null;
-      return (sessionHostCounts.get(n.host) ?? 0) <= 1 ? getHostGroupKey(n.host) : `sess-hull:${n.id}`;
+      // [2026-07-12 claude-2] cli 세션은 host 접힘에 삼키지 않고 항상 독립 sess-hull 유닛.
+      // 기존 '단일 세션(<=1)은 host 배지로 흡수' 규칙 탓에 snt/subnote처럼 세션이 1개뿐인
+      // 원격 host를 접으면 cli 노드가 사라졌음(사용자: 축소해도 cli노드는 표시돼야 한다).
+      return `sess-hull:${n.id}`;
     };
-    // host를 2개 이상 세션이 공유하면(로컬 기기의 claude-N들) 각 세션을 원격 피어와
-    // 동일한 독립 시각 단위로 취급한다 — 프로바이더 허브로 모으지 않고 자기 홈 위치 유지.
+    // host를 가진 모든 세션을 원격 피어와 동일한 독립 시각 단위로 취급한다
+    // — 프로바이더 허브로 모으지 않고 자기 홈 위치 유지.
     const isSharedHostSession = (n: SimNode) =>
       (n.nodeType === 'session' || n.nodeType === 'nco-session') && !!n.host
       && !n.id.startsWith('host:') && !n.id.startsWith('fleet:')
-      && (sessionHostCounts.get(n.host) ?? 0) >= 2;
+      && (sessionHostCounts.get(n.host) ?? 0) >= 1;
 
     const hiddenTeamsByOrg = new Set<string>();
     teamIdsByOrg.forEach((teamIds, orgId) => {
@@ -1177,16 +1180,11 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
       // org 그룹(회사+팀)도 클러스터로 편입 — 그룹 영역끼리 겹침 방지 (가독성)
       // 세션의 host가 그 세션 하나만의 고유값(원격 피어: host===자기 세션명)이면 host를 그대로 키로 써서
       // mirror:/fleet: 프로바이더 사본과 같은 클러스터로 묶여 헐 안에 함께 들어온다.
-      // host를 여러 세션이 공유하면(로컬 기기 등) 세션마다 `sess:id`로 쪼개 서로 겹치지 않게 한다.
-      const sessionHostCounts = new Map<string, number>();
-      filteredSimNodes.forEach(n => {
-        if ((n.nodeType === 'session' || n.nodeType === 'nco-session') && n.host) {
-          sessionHostCounts.set(n.host, (sessionHostCounts.get(n.host) ?? 0) + 1);
-        }
-      });
+      // [2026-07-12 claude-2] 모든 cli 세션은 자기 `sess:id` 클러스터 — host 클러스터에 흡수하지 않아
+      // 분리력이 세션을 host 배지 밖으로 밀어내 접힘 상태에서도 항상 보인다 (collapseKeyOf와 동일 원칙).
       const clusterKeyOf = (n: SimNode): string | null =>
         (n.nodeType === 'session' || n.nodeType === 'nco-session')
-          ? (n.host && (sessionHostCounts.get(n.host) ?? 0) <= 1 ? n.host : `sess:${n.id}`)
+          ? `sess:${n.id}`
         : n.host ? n.host
         : n.nodeType === 'group-badge' && n.groupKind === 'org' ? `orggrp:${n.groupKey?.replace(/^org:/, '') ?? 'none'}`
         : n.nodeType === 'org' ? `orggrp:${n.id.replace(/^org:/, '')}`
@@ -2849,15 +2847,7 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
           }
         }
       });
-      // 세션 host가 그 세션 하나에만 유일한지 집계 — collapseKeyOf(위 필터링 단계)와 동일한 판정을
-      // 여기서도 반복해, 헐 클릭 시 넘기는 groupKey가 실제 접기 로직이 인식하는 키와 일치하게 한다.
-      const sessionCountByHost = new Map<string, number>();
-      visibleHullNodes.forEach(n => {
-        if (isSessionNode(n) && n.host && !n.id.startsWith('host:') && !n.id.startsWith('fleet:')) {
-          const hk = n.host.toLowerCase();
-          sessionCountByHost.set(hk, (sessionCountByHost.get(hk) ?? 0) + 1);
-        }
-      });
+      // 세션 헐 groupKey는 collapseKeyOf와 동일하게 항상 sess-hull:<id> — host 접힘과 독립 (2026-07-12 claude-2)
       visibleHullNodes
         .filter(n => isSessionNode(n) && !n.id.startsWith('host:') && !n.id.startsWith('fleet:'))
         .forEach(sessionNode => {
@@ -2866,10 +2856,7 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
           const hostMembers = (nodesByHostLower.get(label) ?? []).filter(n => n.id !== sessionNode.id);
           const fileMembers = fileNodesBySessionKey.get(rawId) ?? fileNodesBySessionKey.get(sessionNode.label) ?? [];
           const memberNodes = [sessionNode, ...hostMembers, ...fileMembers];
-          const sessionHostKey = (sessionNode.host ?? '').toLowerCase();
-          const collapseGroupKey = (sessionNode.host && (sessionCountByHost.get(sessionHostKey) ?? 0) <= 1)
-            ? getHostGroupKey(sessionNode.host)
-            : `sess-hull:${sessionNode.id}`;
+          const collapseGroupKey = `sess-hull:${sessionNode.id}`;
           const xs = memberNodes.map(n => n.x ?? 0);
           const ys = memberNodes.map(n => n.y ?? 0);
           const cx = xs.reduce((a, b) => a + b, 0) / xs.length;
@@ -3563,20 +3550,13 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
       }
     });
 
-    // 세션 host가 그 세션 하나에만 유일하면(원격 피어) provider와 같은 host: 배지에 집계되고,
-    // 여러 세션이 공유하면(로컬 기기) 세션별 sess-hull: 배지로 따로 집계된다 — collapseKeyOf와 동일 규칙.
-    const sessionCountByHostForBadge = new Map<string, number>();
-    nodes.forEach(nd => {
-      if (nd.type !== 'session' && nd.type !== 'nco-session') return;
-      const h = (nd.data.host as string | undefined)?.toLowerCase();
-      if (h) sessionCountByHostForBadge.set(h, (sessionCountByHostForBadge.get(h) ?? 0) + 1);
-    });
+    // 세션은 항상 세션별 sess-hull: 배지로 집계 — host 배지에 흡수하지 않음 (collapseKeyOf와 동일 규칙, 2026-07-12 claude-2)
     const hostMemberIdsByGroup = new Map<string, string[]>();
     nodes.forEach(nd => {
       const host = (nd.data.host as string | undefined)?.toLowerCase();
       if (!host) return;
       const groupKey = (nd.type === 'session' || nd.type === 'nco-session')
-        ? ((sessionCountByHostForBadge.get(host) ?? 0) <= 1 ? getHostGroupKey(host) : `sess-hull:${nd.id}`)
+        ? `sess-hull:${nd.id}`
         : getHostGroupKey(host);
       const current = hostMemberIdsByGroup.get(groupKey) ?? [];
       current.push(nd.id);
