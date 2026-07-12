@@ -2365,15 +2365,16 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
 
       if (hasWorking && !hasError) {
         el.append('circle').attr('class', 'group-badge-pulse pulse-ring')
-          .attr('r', HOST_NODE_R + 4)
+          .attr('r', HOST_NODE_R + 7)
           .attr('fill', 'none')
           .attr('stroke', STATUS_COLOR.working)
           .attr('stroke-width', 1.2);
       }
 
-      if (hasError) {
-        // 비례 링(2026-07-12): 소속 노드 중 '에러 비율'만큼만 빨강, 나머지는 파랑.
-        // 전체 빨강이라 모두 에러처럼 보이던 문제 해소 — 링이 에러 비중을 정량 표시.
+      {
+        // 비례 링 상시화(2026-07-12 claude-2): 기존엔 hasError일 때만 그려 '에러 없는 host(snt/subnote)는
+        // 단일 링, kangnote만 이중 링'으로 보이는 비대칭 발생(사용자 지적). 모든 host가 프로바이더
+        // 상태 비율 링을 상시 표시한다 — 빨강=에러, 시안=작업중, 파랑=정상(대기) 비율.
         const ringR = HOST_NODE_R + 4;
         const circ = 2 * Math.PI * ringR;
         const total = Math.max(
@@ -2382,17 +2383,30 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
           1,
         );
         const errFrac = Math.min((d.errorCount ?? 0) / total, 1);
+        const workFrac = Math.min((d.workingCount ?? 0) / total, Math.max(1 - errFrac, 0));
         const redLen = circ * errFrac;
-        // 파랑 베이스 링(정상 비율)
+        const cyanLen = circ * workFrac;
+        // 파랑 베이스 링(정상/대기 비율)
         el.append('circle').attr('class', 'group-badge-ring')
           .attr('r', ringR).attr('fill', 'none')
-          .attr('stroke', '#3b82f6').attr('stroke-width', 2).attr('stroke-opacity', 0.7);
+          .attr('stroke', '#3b82f6').attr('stroke-width', 2).attr('stroke-opacity', hasError ? 0.7 : 0.55);
+        // 시안 작업중 비율 아크(에러 아크 다음 위치에서 시작)
+        if (cyanLen > 0.5) {
+          el.append('circle').attr('class', 'group-badge-ring-working')
+            .attr('r', ringR).attr('fill', 'none')
+            .attr('stroke', STATUS_COLOR.working).attr('stroke-width', 2.5)
+            .attr('stroke-dasharray', `${cyanLen.toFixed(2)} ${(circ - cyanLen).toFixed(2)}`)
+            .attr('stroke-dashoffset', (-redLen).toFixed(2))
+            .attr('transform', 'rotate(-90)');
+        }
         // 빨강 에러 비율 아크(12시 시작, 시계방향)
-        el.append('circle').attr('class', 'group-badge-ring-error')
-          .attr('r', ringR).attr('fill', 'none')
-          .attr('stroke', STATUS_COLOR.error).attr('stroke-width', 2.5)
-          .attr('stroke-dasharray', `${redLen.toFixed(2)} ${(circ - redLen).toFixed(2)}`)
-          .attr('transform', 'rotate(-90)');
+        if (redLen > 0.5) {
+          el.append('circle').attr('class', 'group-badge-ring-error')
+            .attr('r', ringR).attr('fill', 'none')
+            .attr('stroke', STATUS_COLOR.error).attr('stroke-width', 2.5)
+            .attr('stroke-dasharray', `${redLen.toFixed(2)} ${(circ - redLen).toFixed(2)}`)
+            .attr('transform', 'rotate(-90)');
+        }
       }
 
       el.append('circle').attr('class', 'node-body')
@@ -3629,23 +3643,38 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
         pulseRing.remove();
       }
 
-      // 비례 에러 링 갱신: 소속 노드 중 에러 비율만큼만 빨강, 나머지 파랑 (remove+redraw로 dasharray 최신화)
+      // 비례 링 상시화(2026-07-12 claude-2): 갱신 패스도 create 패스와 동일 —
+      // 모든 host가 프로바이더 상태 비율 링을 상시 표시(빨강=에러, 시안=작업중, 파랑=정상).
+      // 기존엔 hasError일 때만 그려 에러 없는 host(snt/subnote)가 링 없이 비대칭으로 보였음(사용자 지적).
       el.select('.group-badge-ring').remove();
+      el.select('.group-badge-ring-working').remove();
       el.select('.group-badge-ring-error').remove();
-      if (hasError) {
+      {
         const ringR = HOST_NODE_R + 4;
         const circ = 2 * Math.PI * ringR;
         const total = Math.max(summary.memberCount, summary.errorCount + summary.workingCount + summary.idleCount, 1);
         const errFrac = Math.min(summary.errorCount / total, 1);
+        const workFrac = Math.min(summary.workingCount / total, Math.max(1 - errFrac, 0));
         const redLen = circ * errFrac;
+        const cyanLen = circ * workFrac;
         el.insert('circle', '.node-body').attr('class', 'group-badge-ring')
           .attr('r', ringR).attr('fill', 'none')
-          .attr('stroke', '#3b82f6').attr('stroke-width', 2).attr('stroke-opacity', 0.7);
-        el.insert('circle', '.node-body').attr('class', 'group-badge-ring-error')
-          .attr('r', ringR).attr('fill', 'none')
-          .attr('stroke', STATUS_COLOR.error).attr('stroke-width', 2.5)
-          .attr('stroke-dasharray', `${redLen.toFixed(2)} ${(circ - redLen).toFixed(2)}`)
-          .attr('transform', 'rotate(-90)');
+          .attr('stroke', '#3b82f6').attr('stroke-width', 2).attr('stroke-opacity', hasError ? 0.7 : 0.55);
+        if (cyanLen > 0.5) {
+          el.insert('circle', '.node-body').attr('class', 'group-badge-ring-working')
+            .attr('r', ringR).attr('fill', 'none')
+            .attr('stroke', STATUS_COLOR.working).attr('stroke-width', 2.5)
+            .attr('stroke-dasharray', `${cyanLen.toFixed(2)} ${(circ - cyanLen).toFixed(2)}`)
+            .attr('stroke-dashoffset', (-redLen).toFixed(2))
+            .attr('transform', 'rotate(-90)');
+        }
+        if (redLen > 0.5) {
+          el.insert('circle', '.node-body').attr('class', 'group-badge-ring-error')
+            .attr('r', ringR).attr('fill', 'none')
+            .attr('stroke', STATUS_COLOR.error).attr('stroke-width', 2.5)
+            .attr('stroke-dasharray', `${redLen.toFixed(2)} ${(circ - redLen).toFixed(2)}`)
+            .attr('transform', 'rotate(-90)');
+        }
       }
 
       el.select<SVGTextElement>('text.group-badge-toggle').text(badgeText);
