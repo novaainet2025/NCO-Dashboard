@@ -471,6 +471,28 @@ export default function App() {
     // - 로컬 session(non-fleet): host 유지
     // - 원격 session(in fleet): 나중에 위치 재조정
     const localHostnamePrefix = `${localHostname.toLowerCase()}-`;
+
+    // non-NCO 원격 피어 판정 (2026-07-12): cli-2(nova-cli) 등을 이 맥 대시보드에서 숨긴다.
+    // 진짜 NCO CLI 호스트는 <host>-claude-N 세션을 가진다(로컬 nova-macstudio-claude-N, 원격 kangnote-claude-N).
+    // cli-2는 그런 세션이 없는 bare 이름 → non-NCO 원격 피어로 판정. (fleetData 유무와 무관하게 견고)
+    // ※ validFleetHostList는 IS-메시지 합성 agent를 포함해 cli-2를 NCO로 오판하므로 쓰지 않음.
+    const ncoSessionHosts = new Set<string>();
+    graphData.nodes.forEach(n => {
+      if (n.type === 'session' || n.type === 'nco-session') {
+        const m = (((n.data?.label as string) ?? (n.data?.host as string)) ?? '').match(/^(.+?)-claude-\d+/);
+        if (m) ncoSessionHosts.add(m[1].toLowerCase());
+      }
+    });
+    const isHiddenRemotePeer = (host: string): boolean => {
+      const h = (host ?? '').toLowerCase();
+      if (!h) return false;
+      const isLocal = h === localHostname.toLowerCase() || h.startsWith(localHostnamePrefix)
+        || h === 'cli' || h === 'nco' || /^claude-\d+$/.test(h);
+      if (isLocal) return false;              // 로컬로 귀속되는 세션 유지
+      if (ncoSessionHosts.has(h)) return false; // <host>-claude-N 세션 보유 = 진짜 NCO 호스트(kangnote 등) 유지
+      return true;                            // 비로컬 + non-NCO → 숨김(cli-2 등)
+    };
+
     const baseNodes = graphData.nodes
       // nco-session 노드(NCO 프로바이더 데몬 IS 세션)는 프로바이더 노드와 1:1 중복 → 필터링
       // fleet:cli:claude-code는 로컬 claude-code 프로바이더와 중복 → 필터링
@@ -812,6 +834,13 @@ export default function App() {
             isStale: isStale,
             since: agent.since ?? null,
             taskId: agent.taskId ?? null,
+            // 원격 리밋/서킷 상세 매핑 (2026-07-12): push의 enriched 필드를 노드에 반영해 대시보드가
+            // 로컬 프로바이더와 동일하게 리밋(해제 대기)·circuitState를 표시. stale 보고의 리밋은 불신.
+            limited: !isStale && (((agent as any).limited === true) || ((agent as any).gate?.available === false)),
+            circuitState: ((agent as any).circuitState as 'closed' | 'half-open' | 'open' | undefined) ?? 'closed',
+            cooldownUntil: (agent as any).gate?.cooldownUntil ?? null,
+            gateReason: (agent as any).gate?.reason ?? null,
+            lastError: (agent as any).lastError ?? null,
           },
         });
 
@@ -1388,10 +1417,26 @@ export default function App() {
       }
     }
 
+    const _allNodes = [...finalNodes, ...selTaskNodes, ...selProjectNodes];
+    const _allEdges = [...cleanedEdges, ...fleetEdges, ...localSessionEdgesFleet, ...mirrorEdges, ...isEdges, ...sessionUseEdges, ...taskEdges, ...fileEdges, ...selTaskEdges, ...selProjectEdges];
+    // non-NCO 원격 피어(cli/cli-2 등)의 모든 노드(세션 host + 합성 provider 클러스터 포함) + 참조 엣지 제거 (dangling 방지)
+    const _hiddenIds = new Set(
+      _allNodes.filter(n => {
+        if (isHiddenRemotePeer((n.data?.host as string) ?? '')) return true;
+        // nova-cli 피어 세션(label 'cli'/'cli-2'…)은 host가 로컬로 remap돼도 label로 식별해 숨김.
+        // (NCO 작동 없는 외부 제품 세션 — org:org_nova-cli/team:cli-*는 프로젝트 구조라 유지)
+        if (n.type === 'session' && /^cli(-\d+)?$/.test(String((n.data?.label as string) ?? '').toLowerCase())) return true;
+        return false;
+      }).map(n => n.id)
+    );
+    if (_hiddenIds.size === 0) {
+      return { ...graphData, nodes: _allNodes, edges: _allEdges };
+    }
+    const _eid = (v: unknown): string => typeof v === 'string' ? v : ((v as { id?: string })?.id ?? '');
     return {
       ...graphData,
-      nodes: [...finalNodes, ...selTaskNodes, ...selProjectNodes],
-      edges: [...cleanedEdges, ...fleetEdges, ...localSessionEdgesFleet, ...mirrorEdges, ...isEdges, ...sessionUseEdges, ...taskEdges, ...fileEdges, ...selTaskEdges, ...selProjectEdges],
+      nodes: _allNodes.filter(n => !_hiddenIds.has(n.id)),
+      edges: _allEdges.filter(e => !_hiddenIds.has(_eid(e.source)) && !_hiddenIds.has(_eid(e.target))),
     };
   }, [graphData, augmentedFleetData, tasks, projects, liveActivities, isMessages, sessions, selectedNodeId, sessionStatusMap]);
 
