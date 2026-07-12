@@ -962,6 +962,9 @@ export default function App() {
       const r = 55 + (idx % 2) * 20;
       return {
         ...n,
+        // anchorKnown: fleet host 위치를 실제로 아는가 — 모르면(fleet report 아직 없음) 로컬중앙 fallback에
+        // 심어지는데, 이후 host가 나타나면 PhysicsGraph가 1회 재앵커한다 (stale 중앙매몰 방지, 2026-07-12 claude-2)
+        data: { ...n.data, anchorKnown: fleetHostPos.has(host.toLowerCase()) },
         position: { x: fp.x + Math.cos(angle) * r, y: fp.y + Math.sin(angle) * r },
       };
     });

@@ -187,6 +187,7 @@ interface SimNode extends d3.SimulationNodeDatum {
   since?: string | null;
   taskId?: string | null;
   isStale?: boolean;
+  anchorKnown?: boolean; // 원격 세션: fleet host 앵커 위치를 아는 상태로 심어졌는가 (재앵커 1회 판단용)
   // 팀/회사(AX그룹) 노드 전용
   teamWorkflow?: Record<string, { pending: number; running: number; completed: number; failed: number }>;
   teamMembers?: string[];
@@ -846,6 +847,12 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
       const effectiveStatus = isTeam
         ? deriveTeamStatus(baseStatus, teamWorkflow, activeTask, workingTeam?.workingMemberIds.length ?? 0)
         : baseStatus;
+      // [재앵커 2026-07-12 claude-2] 원격 세션이 fleet host를 모른 채(예: snt fleet report 시작 전)
+      // 로컬 중앙 fallback에 심어진 뒤 위치보존(existing?.x)으로 영영 중앙 blob에 매몰되는 문제 —
+      // host 앵커가 '처음 알려진' 전이(anchorKnown false→true) 순간 1회만 App seed(host 옆)로 점프.
+      const anchorKnown = (n.data.anchorKnown as boolean | undefined) ?? false;
+      const reAnchor = isSession && anchorKnown && !!existing && !(existing as SimNode).anchorKnown
+        && n.position?.x != null && n.position?.y != null;
       return {
         id: n.id,
         label: n.data.label as string ?? n.id,
@@ -873,14 +880,15 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
         fullPrompt: isTask ? (n.data.fullPrompt as string | undefined) : undefined,
         cwd: isSession ? (n.data.cwd as string | undefined) : undefined,
         connectedSince: isSession ? (n.data.connectedSince as string | undefined) : undefined,
-        x: existing?.x ?? n.position.x ?? (Math.cos(angle) * defaultR + w / 2),
-        y: existing?.y ?? n.position.y ?? (Math.sin(angle) * defaultR + h / 2),
-        vx: existing?.vx ?? 0,
-        vy: existing?.vy ?? 0,
+        x: reAnchor ? n.position.x : (existing?.x ?? n.position.x ?? (Math.cos(angle) * defaultR + w / 2)),
+        y: reAnchor ? n.position.y : (existing?.y ?? n.position.y ?? (Math.sin(angle) * defaultR + h / 2)),
+        vx: reAnchor ? 0 : (existing?.vx ?? 0),
+        vy: reAnchor ? 0 : (existing?.vy ?? 0),
         fx: undefined,
         fy: undefined,
-        homeX: existing?.homeX ?? n.position.x ?? (Math.cos(angle) * defaultR + w / 2),
-        homeY: existing?.homeY ?? n.position.y ?? (Math.sin(angle) * defaultR + h / 2),
+        homeX: reAnchor ? n.position.x : (existing?.homeX ?? n.position.x ?? (Math.cos(angle) * defaultR + w / 2)),
+        homeY: reAnchor ? n.position.y : (existing?.homeY ?? n.position.y ?? (Math.sin(angle) * defaultR + h / 2)),
+        anchorKnown: anchorKnown || !!(existing as SimNode | undefined)?.anchorKnown,
         since: (n.data.since as string | null) ?? null,
         taskId: (n.data.taskId as string | null) ?? null,
         isStale: !!n.data.isStale,
@@ -1534,6 +1542,38 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
         const dist = Math.sqrt(dx * dx + dy * dy) || 1;
         if (dist > 20) {
           const f = Math.min(dist * 0.008, 0.8);
+          n.vx = (n.vx ?? 0) + (dx / dist) * f;
+          n.vy = (n.vy ?? 0) + (dy / dist) * f;
+        }
+      });
+
+      // ── 3b) org(회사) 클러스터 응집: team 노드 → orgId별 무게중심 (2026-07-12) ──
+      // team 노드는 host가 없어 위 host-기반 gravity(2·3)가 전부 건너뛴다 → 다수 팀이 charge
+      // 반발만 받아 수평으로 과확산(관측: 26팀 x폭 2800px). 그 거대 반경이 clusterSeparation을
+      // 통해 세션 등 다른 그룹을 멀리 밀어내 "그룹이 멀리 생성" 증상을 만든다.
+      // orgId별 centroid로 팀 수 비례 반경(~팀많을수록 넉넉) 안에 모아 org 클러스터를 컴팩트화.
+      const orgCentroids = new Map<string, { x: number; y: number; count: number }>();
+      filteredSimNodes.forEach(n => {
+        const oid = n.nodeType === 'team' ? (n.orgId ?? null)
+          : n.nodeType === 'org' ? n.id.replace(/^org:/, '')
+          : null;
+        if (!oid) return;
+        const c = orgCentroids.get(oid);
+        if (c) { c.x += (n.x ?? 0); c.y += (n.y ?? 0); c.count++; }
+        else orgCentroids.set(oid, { x: n.x ?? 0, y: n.y ?? 0, count: 1 });
+      });
+      orgCentroids.forEach(v => { v.x /= v.count; v.y /= v.count; });
+      filteredSimNodes.forEach(n => {
+        if (n.nodeType !== 'team' || !n.orgId) return;  // org 노드는 중심 역할, team만 응집
+        const c = orgCentroids.get(n.orgId);
+        if (!c) return;
+        // 목표 반경: 팀 수에 비례(겹침 방지) — 26팀≈346px vs 기존 확산 ~1400px
+        const teamClusterR = Math.max(160, 60 + c.count * 11);
+        const dx = c.x - (n.x ?? 0);
+        const dy = c.y - (n.y ?? 0);
+        const dist = Math.sqrt(dx * dx + dy * dy) || 1;
+        if (dist > teamClusterR) {
+          const f = Math.min((dist - teamClusterR) * 0.05, 3.0);
           n.vx = (n.vx ?? 0) + (dx / dist) * f;
           n.vy = (n.vy ?? 0) + (dy / dist) * f;
         }
