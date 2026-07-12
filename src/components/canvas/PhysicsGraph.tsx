@@ -299,8 +299,9 @@ function deriveTeamStatus(
   baseStatus: string,
   workflow: SimNode['teamWorkflow'] | undefined,
   activeTask: unknown,
+  workingMemberCount: number = 0,
 ): string {
-  return (baseStatus === 'working' || hasRunningWorkflowStage(workflow) || !!activeTask)
+  return (baseStatus === 'working' || hasRunningWorkflowStage(workflow) || !!activeTask || workingMemberCount > 0)
     ? 'working'
     : baseStatus;
 }
@@ -458,6 +459,16 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
 
   const workingTeamMeta = useMemo(() => {
     const liveAgentMap = new Map(agents.map(agent => [agent.id, agent]));
+    // 착시 제거(2026-07-12): 팀이 실제로 running/assigned/streaming 태스크를 가진 경우에만
+    // '작업중'으로 인정한다. team-runner는 로컬 LLM 락으로 순차 실행되므로 실제 동시 작업 팀은
+    // 보통 0~2개인데, 멤버 프로바이더(mlx·claude-code 등)가 다른 팀 작업이나 CLI 세션으로
+    // working이면 그 프로바이더가 속한 모든 팀이 동시 점등되어 병렬 착시를 만든다.
+    const ACTIVE_TASK_STATUSES = new Set(['running', 'assigned', 'streaming', 'in_progress']);
+    const activeTeamIds = new Set(
+      tasks
+        .filter(t => t.team_id && ACTIVE_TASK_STATUSES.has(t.status))
+        .map(t => t.team_id as string),
+    );
     const effectiveStatusById = new Map<string, string>();
     const labelById = new Map<string, string>();
     const teamLabels = new Map<string, string>();
@@ -482,6 +493,13 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
     const firstTeamLabelByMemberId = new Map<string, string>();
 
     teamMembersById.forEach((memberIds, teamId) => {
+      // 그 팀에 실제 활성 태스크가 없으면 working 멤버를 집계하지 않는다(착시 제거).
+      // → deriveTeamStatus의 workingMemberCount=0 이 되어 팀이 점등되지 않고,
+      //    ⚡멤버 라벨·org '작업중 N팀' 집계도 실제 실행 팀만 반영한다.
+      if (!activeTeamIds.has(teamId)) {
+        byTeamId.set(teamId, { workingMemberIds: [], workingMemberNames: [] });
+        return;
+      }
       const memberEntries = memberIds
         .map(memberId => ({
           id: memberId,
@@ -507,7 +525,7 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
     });
 
     return { byTeamId, byMemberId, firstTeamLabelByMemberId };
-  }, [agents, nodes, rawNodeId]);
+  }, [agents, nodes, rawNodeId, tasks]);
 
   // 컨테이너 크기 추적
   useEffect(() => {
@@ -826,7 +844,7 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
       const teamWorkflow = isTeam ? (n.data.workflow as SimNode['teamWorkflow']) : undefined;
       const activeTask = isTeam ? (n.data.activeTask ?? agent?.currentTask ?? n.data.currentTask) : undefined;
       const effectiveStatus = isTeam
-        ? deriveTeamStatus(baseStatus, teamWorkflow, activeTask)
+        ? deriveTeamStatus(baseStatus, teamWorkflow, activeTask, workingTeam?.workingMemberIds.length ?? 0)
         : baseStatus;
       return {
         id: n.id,
@@ -892,10 +910,12 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
       teamIdsByOrg.set(orgId, existing);
     });
     teamIdsByOrg.forEach((teamIds, orgId) => {
-      if (!teamIds.some(teamId => simNodes.find(n => n.id === teamId)?.status === 'working')) return;
+      const workingTeamCount = teamIds.filter(teamId => simNodes.find(n => n.id === teamId)?.status === 'working').length;
+      if (workingTeamCount === 0) return;
       simNodes.forEach(n => {
         if (n.nodeType === 'org' && (n.id === orgId || n.id === getOrgGroupKey(orgId))) {
           n.status = 'working';
+          n.workingCount = workingTeamCount;
         }
       });
     });
@@ -1102,7 +1122,12 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
           teamWorkingMembers.includes(memberRawId)
         );
       })();
-      const isActiveLink = isWorkingTeamEdge || src?.status === 'working' || tgt?.status === 'working';
+      // 착시 제거(2026-07-12): 팀 멤버십 엣지는 프로바이더 끝점이 '다른 팀' 작업으로 working이어도
+      // 밝아지면 안 된다(idle 팀으로 빛이 뻗는 엣지-레벨 착시). 그 팀이 실제로 그 멤버와 작업 중인
+      // 경우(isWorkingTeamEdge, active 태스크 게이트됨)만 활성. 세션·태스크 엣지는 끝점 working 유지.
+      const isActiveLink = nextEdgeType === 'team'
+        ? isWorkingTeamEdge
+        : (src?.status === 'working' || tgt?.status === 'working');
 
       const dedupeKey = [mappedSource, mappedTarget].sort().join('::');
       const existing = reroutedLinkMap.get(dedupeKey);
@@ -1363,12 +1388,13 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
     // 각 노드에 sin/cos 기반 미세 속도를 주입하여 물 위를 떠다니는 느낌
     // 탄성: velocity에 가산 → D3 physics가 자연스러운 탄성 + velocityDecay가 감쇠
     const floatForce = () => {
+      // 정착(냉각) 중 물흐르듯 부드러운 부유. alphaTarget(0)로 sim이 rest에서 멈추면 자동으로 정지(떨림 없음).
       const t = performance.now() / 1000;
       const dragGroupIds = dragLeader.active ? new Set(dragGroup.map(n => n.id)) : null;
       filteredSimNodes.forEach((n, i) => {
         if (n.fx != null) return; // 드래그 중 스킵
         const isWorking = n.status === 'working';
-        const baseAmp = isWorking ? 0.18 : 0.06; // 미세한 출렁임
+        const baseAmp = isWorking ? 0.10 : 0.015; // 미세한 출렁임 (2026-07-12: idle 떨림 축소 0.06→0.015, working 0.18→0.10 — 은은한 float 유지)
         const spd = isWorking ? 1.2 : 0.35;      // working: 빠른 출렁임
         const ph = i * 1.618;                     // 황금비 위상차
         const amp = dragLeader.active && !dragGroupIds?.has(n.id) ? baseAmp * 0.5 : baseAmp;
@@ -1671,6 +1697,33 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
       }
     };
 
+    // 정착 dead-zone (2026-07-12): 거의 멈춘 노드의 잔여 속도를 0으로 스냅.
+    // 저알파에서 boundary/overlap/cluster 힘이 균형점을 왕복하는 미세 진동(=한계진동,
+    // 줌 확대 시 증폭)을 제거한다. "움직일 땐 안 떨리고 멈출 때 떨린다" 증상의 근본 해법.
+    // 드래그 중엔 완전 비활성 → 물리 전파 100% 보존. 큰 속도(이동/드래그)는 건드리지 않음.
+    // 한계진동(limit-cycle) 제거: collision(0.7)·boundary 등 alpha-무관 힘이 평형점을
+    // 오버슈트→방향반전→왕복하며 떨림을 만든다. directed 이동(드래그 팔로우/레이아웃)은
+    // 방향이 일관되고, 진동은 매 tick 방향이 반전된다 → 반전+저속을 감지해 정지 스냅.
+    // 드래그 중에도 작동(리더 노드만 제외) → "드래그 중 속도 낮아지면 떨림"까지 해결.
+    // 속도 저역통과(EMA) 필터 — 떨림 제거 + 부드러운 흐름 보존의 표준 신호처리 공식.
+    // 고주파 떨림(collision/boundary가 매 tick ±로 왕복)은 이동평균에서 상쇄되어 사라지고,
+    // 저주파 흐름/커브(floatForce·정착·드래그 팔로우)는 그대로 통과(부드러운 지연만).
+    // 속도를 0으로 끊지 않으므로 덜컹거림(뚝뚝뚝) 없음. sim은 계속 돌아 드래그 정상.
+    const smoothVel = new Map<string, { vx: number; vy: number }>();
+    const SMOOTH_A = 0.08; // 저역통과 계수(0~1). 작을수록 더 부드럽고 떨림 억제 강함
+    const velLowPass = () => {
+      filteredSimNodes.forEach(n => {
+        const rvx = n.vx ?? 0, rvy = n.vy ?? 0;
+        if (n.fx != null) { smoothVel.set(n.id, { vx: rvx, vy: rvy }); return; } // 드래그 리더 제외
+        const s = smoothVel.get(n.id);
+        if (!s) { smoothVel.set(n.id, { vx: rvx, vy: rvy }); return; }
+        const sx = SMOOTH_A * rvx + (1 - SMOOTH_A) * s.vx;
+        const sy = SMOOTH_A * rvy + (1 - SMOOTH_A) * s.vy;
+        smoothVel.set(n.id, { vx: sx, vy: sy });
+        n.vx = sx; n.vy = sy;
+      });
+    };
+
     const sim = d3.forceSimulation<SimNode, SimLink>(filteredSimNodes)
       .force('link', d3.forceLink<SimNode, SimLink>(simLinks)
         .id(d => d.id).distance(linkDistanceFn).strength(linkStrengthFn))
@@ -1689,7 +1742,7 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
         n.nodeType === 'team' ? Math.max(TEAM_NODE_W, TEAM_NODE_H) / 2 + 8 :
         n.nodeType === 'org' ? ORG_NODE_R + 8 :
         n.id.startsWith('mirror:') ? NODE_R * 0.7 + 3 : NODE_R + 6
-      ).strength(0.7))
+      ).strength(0.3))  // 0.7→0.3: 밀집 노드 간 collision 오버슈트(떨림 주범) 완화 (2026-07-12)
       .force('float', floatForce)
       .force('clusterSep', clusterSeparation)
       .force('clusterGravity', clusterGravity)
@@ -1697,9 +1750,10 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
       .force('localSessionSeparation', localSessionSeparationForce)
       .force('boundary', boundaryForce)
       .force('zz-drag-spring', dragSpringForce)
-      .alphaDecay(0.015)       // 느린 감쇠 → 출렁임 유지
-      .alphaTarget(0.003)      // 완전 정지 않고 미세 활성 유지 (부유 효과)
-      .velocityDecay(0.7);
+      .force('zzz-lowpass', velLowPass)  // 마지막 등록 — 모든 힘 적용 후 속도 저역통과(떨림 제거)
+      .alphaDecay(0.015)       // 느린 감쇠 → 물흐르듯 부드럽게 정착
+      .alphaTarget(0.003)      // sim 상시 가동(커스텀 드래그 전파가 running sim 필요 — 절대 alphaMin 0.001 밑 금지). 떨림은 collision/boundary 약화로 근원 제거
+      .velocityDecay(0.9);  // 과감쇠(over-damped): 오버슈트 없이 물처럼 부드럽게 정착 → 떨림(underdamped 진동) 제거 (2026-07-12: 0.7→0.9)
     if (hasReusedNodePositions) {
       sim.alpha(0.06);
     }
@@ -1893,9 +1947,8 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
           emitBurst(event.x, event.y, 12, sc);
         }
         if (!event.active && dragStarted) {
-          sim.velocityDecay(0.7);
-          sim.alphaTarget(0.02);
-          setTimeout(() => { sim.alphaTarget(0.003); }, 800);
+          sim.velocityDecay(0.9);
+          sim.alphaTarget(0.003);  // 드래그 종료 → 상시 가동값으로 복귀(정지 안 함, 드래그 재작동 보장)
         }
         if (dragStarted) {
           d.fx = null; d.fy = null; // 실제 드래그했을 때만 핀 해제
@@ -2207,10 +2260,27 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
         .attr('stroke', c + '33').attr('stroke-width', 1)
         .attr('stroke-dasharray', '4,3');
       el.attr('filter', working ? 'url(#glow-working)' : null);
+      // working 시 시안 펄스 링 — 회사 단위 작업을 확실하게 표시
+      if (working) {
+        el.append('circle').attr('class', 'pulse-ring')
+          .attr('r', ORG_NODE_R + 7).attr('fill', 'none')
+          .attr('stroke', STATUS_COLOR.working).attr('stroke-width', 2);
+      }
       el.append('circle').attr('class', 'node-body')
+        .classed('node-working', working)
         .attr('r', ORG_NODE_R)
         .attr('fill', '#100a24')
-        .attr('stroke', working ? '#FFD54F' : c + 'aa').attr('stroke-width', working ? 2.5 : 1.6);
+        .attr('stroke', working ? STATUS_COLOR.working : c + 'aa').attr('stroke-width', working ? 3 : 1.6);
+      // working 시 상단 "▶ N팀 작업중" 배지
+      if (working) {
+        el.append('text').attr('class', 'org-working-label')
+          .attr('text-anchor', 'middle')
+          .attr('y', -ORG_NODE_R - 6)
+          .attr('font-size', '6px').attr('font-weight', '700')
+          .attr('fill', STATUS_COLOR.working)
+          .attr('font-family', "'JetBrains Mono', monospace")
+          .text(`▶ ${d.workingCount ?? 0}팀 작업중`);
+      }
       // 회사명
       el.append('text').attr('text-anchor', 'middle').attr('dominant-baseline', 'middle')
         .attr('dy', -4).attr('font-size', '7.5px').attr('font-weight', '700')
@@ -2243,7 +2313,8 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
       })}`;
       const secondaryText = hasWorking ? `작업중 ${d.workingCount ?? 0}` : `대기 ${d.idleCount ?? 0}`;
       const secondaryColor = hasWorking ? STATUS_COLOR.working : '#8899aa99';
-      const strokeColor = hasError ? STATUS_COLOR.error : hasWorking ? STATUS_COLOR.working : c;
+      // 에러여도 body 전체를 빨강으로 칠하지 않는다 — 에러 비중은 비례 링이 표시. body는 파랑.
+      const strokeColor = hasError ? '#3b82f6' : hasWorking ? STATUS_COLOR.working : c;
 
       if (isSel) {
         el.append('circle').attr('class', 'select-ring')
@@ -2261,11 +2332,27 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
       }
 
       if (hasError) {
-        el.append('circle').attr('class', 'group-badge-ring node-error')
-          .attr('r', HOST_NODE_R + 4)
-          .attr('fill', 'none')
-          .attr('stroke', STATUS_COLOR.error)
-          .attr('stroke-width', 2);
+        // 비례 링(2026-07-12): 소속 노드 중 '에러 비율'만큼만 빨강, 나머지는 파랑.
+        // 전체 빨강이라 모두 에러처럼 보이던 문제 해소 — 링이 에러 비중을 정량 표시.
+        const ringR = HOST_NODE_R + 4;
+        const circ = 2 * Math.PI * ringR;
+        const total = Math.max(
+          d.memberCount ?? 0,
+          (d.errorCount ?? 0) + (d.workingCount ?? 0) + (d.idleCount ?? 0),
+          1,
+        );
+        const errFrac = Math.min((d.errorCount ?? 0) / total, 1);
+        const redLen = circ * errFrac;
+        // 파랑 베이스 링(정상 비율)
+        el.append('circle').attr('class', 'group-badge-ring')
+          .attr('r', ringR).attr('fill', 'none')
+          .attr('stroke', '#3b82f6').attr('stroke-width', 2).attr('stroke-opacity', 0.7);
+        // 빨강 에러 비율 아크(12시 시작, 시계방향)
+        el.append('circle').attr('class', 'group-badge-ring-error')
+          .attr('r', ringR).attr('fill', 'none')
+          .attr('stroke', STATUS_COLOR.error).attr('stroke-width', 2.5)
+          .attr('stroke-dasharray', `${redLen.toFixed(2)} ${(circ - redLen).toFixed(2)}`)
+          .attr('transform', 'rotate(-90)');
       }
 
       el.append('circle').attr('class', 'node-body')
@@ -2275,7 +2362,7 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
         .attr('stroke', strokeColor)
         .attr('stroke-width', hasError ? 2.5 : hasWorking ? 2.2 : 1.5)
         .classed('node-working', hasWorking && !hasError)
-        .classed('node-error', hasError);
+        .classed('node-error', false); // body 전체 빨강 blink 금지 — 비례 링이 에러 표시
 
       el.append('text')
         .attr('text-anchor', 'middle')
@@ -3138,7 +3225,7 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
         const baseStatus = agentMap.current.get(n.id)?.status
           ?? (nodeDataMap.get(n.id)?.status as string | undefined)
           ?? n.status;
-        n.status = deriveTeamStatus(baseStatus, n.teamWorkflow, n.currentTask);
+        n.status = deriveTeamStatus(baseStatus, n.teamWorkflow, n.currentTask, n.workingMemberIds.length);
       } else if (n.nodeType === 'provider' || n.nodeType === 'session' || n.nodeType === 'nco-session') {
         n.workingTeamLabel = workingTeamMeta.firstTeamLabelByMemberId.get(n.id)
           ?? workingTeamMeta.firstTeamLabelByMemberId.get(rawNodeId(n.id))
@@ -3157,10 +3244,10 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
     sim.nodes().forEach(n => {
       if (n.nodeType !== 'org') return;
       const orgId = n.id.startsWith('org:') ? n.id.slice(4) : n.id;
-      if (!teamIdsByOrg.get(orgId)?.some(teamId => sim.nodes().find(teamNode => teamNode.id === teamId)?.status === 'working')) {
-        return;
-      }
-      n.status = 'working';
+      const workingTeamCount = (teamIdsByOrg.get(orgId) ?? [])
+        .filter(teamId => sim.nodes().find(teamNode => teamNode.id === teamId)?.status === 'working').length;
+      n.status = workingTeamCount > 0 ? 'working' : (agentMap.current.get(n.id)?.status ?? 'online');
+      n.workingCount = workingTeamCount;
     });
 
     // v3: 노드 상태 + 선택 하이라이트 업데이트
@@ -3339,8 +3426,35 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
         const orgWorking = isEffectivelyWorking(d);
         el.attr('filter', orgWorking ? 'url(#glow-working)' : null);
         el.select<SVGCircleElement>('circle.node-body')
-          .attr('stroke', orgWorking ? '#FFD54F' : '#a78bfa' + 'aa')
-          .attr('stroke-width', orgWorking ? 2.5 : 1.6);
+          .classed('node-working', orgWorking)
+          .attr('stroke', orgWorking ? STATUS_COLOR.working : '#a78bfa' + 'aa')
+          .attr('stroke-width', orgWorking ? 3 : 1.6);
+        // 시안 펄스 링 — 회사 단위 작업 표시
+        let orgPulse = el.select<SVGCircleElement>('circle.org-working-pulse');
+        if (orgWorking) {
+          if (orgPulse.empty()) {
+            el.append('circle').attr('class', 'pulse-ring org-working-pulse')
+              .attr('r', ORG_NODE_R + 7).attr('fill', 'none')
+              .attr('stroke', STATUS_COLOR.working).attr('stroke-width', 2);
+          }
+        } else {
+          orgPulse.remove();
+        }
+        // "▶ N팀 작업중" 배지
+        let orgLabel = el.select<SVGTextElement>('text.org-working-label');
+        if (orgWorking) {
+          if (orgLabel.empty()) {
+            orgLabel = el.append('text').attr('class', 'org-working-label')
+              .attr('text-anchor', 'middle')
+              .attr('y', -ORG_NODE_R - 6)
+              .attr('font-size', '6px').attr('font-weight', '700')
+              .attr('fill', STATUS_COLOR.working)
+              .attr('font-family', "'JetBrains Mono', monospace");
+          }
+          orgLabel.text(`▶ ${d.workingCount ?? 0}팀 작업중`).style('display', 'block');
+        } else {
+          orgLabel.remove();
+        }
       }
 
       if (isProv) {
@@ -3378,6 +3492,7 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
             agent?.status ?? fallbackStatus,
             nd.data.workflow as SimNode['teamWorkflow'] | undefined,
             nd.data.activeTask ?? nd.data.currentTask,
+            workingTeamMeta.byTeamId.get(nd.id)?.workingMemberIds.length ?? 0,
           )
         : agent?.status ?? fallbackStatus;
       effectiveStatusById.set(nd.id, effectiveStatus);
@@ -3443,7 +3558,7 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
       const summary = summarizeStatuses(memberIds.map(id => effectiveStatusById.get(id) ?? 'online'));
       const hasError = summary.hasError;
       const hasWorking = summary.hasWorking;
-      const strokeColor = hasError ? STATUS_COLOR.error : hasWorking ? STATUS_COLOR.working : c;
+      const strokeColor = hasError ? '#3b82f6' : hasWorking ? STATUS_COLOR.working : c; // 에러여도 body 파랑(비례 링이 에러 표시)
       const badgeText = `▶ ${d.label} ·${summary.memberCount}${getGroupStatusSuffix(summary)}`;
       const secondaryText = hasWorking ? `작업중 ${summary.workingCount}` : `대기 ${summary.idleCount}`;
 
@@ -3457,7 +3572,7 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
         .attr('stroke', strokeColor)
         .attr('stroke-width', hasError ? 2.5 : hasWorking ? 2.2 : 1.5)
         .classed('node-working', hasWorking && !hasError)
-        .classed('node-error', hasError);
+        .classed('node-error', false); // body 전체 빨강 blink 금지
 
       let pulseRing = el.select<SVGCircleElement>('.group-badge-pulse');
       if (hasWorking && !hasError) {
@@ -3474,19 +3589,23 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
         pulseRing.remove();
       }
 
-      let errorRing = el.select<SVGCircleElement>('.group-badge-ring');
+      // 비례 에러 링 갱신: 소속 노드 중 에러 비율만큼만 빨강, 나머지 파랑 (remove+redraw로 dasharray 최신화)
+      el.select('.group-badge-ring').remove();
+      el.select('.group-badge-ring-error').remove();
       if (hasError) {
-        if (errorRing.empty()) {
-          el.insert('circle', '.node-body')
-            .attr('class', 'group-badge-ring node-error')
-            .attr('r', HOST_NODE_R + 4)
-            .attr('fill', 'none')
-            .attr('stroke-width', 2);
-          errorRing = el.select<SVGCircleElement>('.group-badge-ring');
-        }
-        errorRing.attr('stroke', STATUS_COLOR.error).classed('node-error', true);
-      } else {
-        errorRing.remove();
+        const ringR = HOST_NODE_R + 4;
+        const circ = 2 * Math.PI * ringR;
+        const total = Math.max(summary.memberCount, summary.errorCount + summary.workingCount + summary.idleCount, 1);
+        const errFrac = Math.min(summary.errorCount / total, 1);
+        const redLen = circ * errFrac;
+        el.insert('circle', '.node-body').attr('class', 'group-badge-ring')
+          .attr('r', ringR).attr('fill', 'none')
+          .attr('stroke', '#3b82f6').attr('stroke-width', 2).attr('stroke-opacity', 0.7);
+        el.insert('circle', '.node-body').attr('class', 'group-badge-ring-error')
+          .attr('r', ringR).attr('fill', 'none')
+          .attr('stroke', STATUS_COLOR.error).attr('stroke-width', 2.5)
+          .attr('stroke-dasharray', `${redLen.toFixed(2)} ${(circ - redLen).toFixed(2)}`)
+          .attr('transform', 'rotate(-90)');
       }
 
       el.select<SVGTextElement>('text.group-badge-toggle').text(badgeText);
@@ -3585,7 +3704,11 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
         (teamNode.workingMemberIds ?? []).includes(memberNode.id) ||
         (teamNode.workingMemberIds ?? []).includes(rawNodeId(memberNode.id))
       );
-      const active = teamEdgeForcedActive || srcWorking || tgtWorking;
+      // 착시 제거(2026-07-12): 팀 엣지는 그 팀이 실제로 그 멤버와 작업 중일 때만 활성.
+      // 프로바이더 끝점이 다른 팀 작업으로 working인 것으로는 밝히지 않는다(구성부 line 1125와 동일).
+      const active = et === 'team'
+        ? teamEdgeForcedActive
+        : (srcWorking || tgtWorking);
       // task/file 엣지는 상태 업데이트 스킵
       if (et === 'task' || et === 'file') return;
       const isSelectedEdge = selectedId && (srcId === selectedId || tgtId === selectedId);
@@ -3851,17 +3974,20 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
         border: '1px solid #1a1a3a', borderRadius: 8, padding: '8px 12px',
         fontSize: 8.5, fontFamily: "'JetBrains Mono', monospace",
       }}>
+        {/* 실제 엣지 렌더와 일치(2026-07-12): 연결선은 모두 점선이며, 활성=밝은 시안(opacity 1),
+            대기=흐린 회색(opacity 0.25)으로 '밝기'로 구분된다. 이전 범례(작업중=실선, 대기=초록)는
+            실제와 불일치였다. */}
         {[
-          { color: '#29B6F6', label: '작업중', dash: false },
-          { color: '#66BB6A', label: '대기중', dash: true },
-        ].map(({ color, label, dash }) => (
+          { color: '#29B6F6', label: '작업중 연결', dash: true, opacity: 1 },
+          { color: '#5a6a80', label: '대기 연결', dash: true, opacity: 0.35 },
+        ].map(({ color, label, dash, opacity }) => (
           <div key={label} style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
             <svg width="28" height="8">
               <line x1="0" y1="4" x2="28" y2="4"
-                stroke={color} strokeWidth="1.5"
+                stroke={color} strokeWidth="1.5" strokeOpacity={opacity}
                 strokeDasharray={dash ? '4,3' : '0'} />
             </svg>
-            <span style={{ color }}>{label}</span>
+            <span style={{ color, opacity }}>{label}</span>
           </div>
         ))}
         <div style={{ color: '#7a8aaa', marginTop: 2, borderTop: '1px solid #2a2a4a', paddingTop: 4 }}>
