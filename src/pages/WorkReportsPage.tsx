@@ -49,15 +49,14 @@ export default function WorkReportsPage() {
   const [selectedReport, setSelectedReport] = useState<WorkReport | null>(null);
 
   useEffect(() => {
-    // 백엔드 GET /api/work-reports 는 (date, slot) 단건 조회 + camelCase 응답이라
+    // 백엔드 GET /api/work-reports/range 는 [from, to] 범위 조회 + camelCase 응답이라
     // 프론트 계약(스냅샷 배열 + snake_case)으로 경계에서 정규화한다.
-    // 7일 제출율 계산을 위해 currentDate 포함 최근 7일 × am/pm 을 병렬 조회 후 병합.
+    // 이전엔 7일 × am/pm 을 14개 fetch 로 팬아웃했으나, 단일 범위 요청으로 대체해
+    // 백엔드 이벤트 루프 점유·직렬화 비용을 크게 줄인다. (병목 분석 2026-07-23)
     // KST 고정 산술 — currentDate(YYYY-MM-DD)를 UTC 자정으로 앵커 후 일 단위 오프셋
-    const dates: string[] = [];
     const anchor = new Date(`${currentDate}T00:00:00Z`);
-    for (let i = 6; i >= 0; i--) {
-      dates.push(new Date(anchor.getTime() - i * 86_400_000).toISOString().slice(0, 10));
-    }
+    const fromDate = new Date(anchor.getTime() - 6 * 86_400_000).toISOString().slice(0, 10);
+    const toDate = currentDate;
     type ApiReport = Record<string, unknown>;
     const normalize = (r: ApiReport): WorkReport => ({
       id: String(r.id ?? ''),
@@ -85,26 +84,21 @@ export default function WorkReportsPage() {
       updated_at: (r.updatedAt as string | null) ?? null,
     });
     let cancelled = false;
-    Promise.all(
-      dates.flatMap(d => (['am', 'pm'] as const).map(slot =>
-        fetch(`http://localhost:6200/api/work-reports?date=${d}&slot=${slot}`)
-          .then(res => (res.ok ? res.json() : null))
-          .catch(() => null),
-      )),
-    ).then(results => {
-      if (cancelled) return;
-      const ok = results.filter(Boolean) as Array<{ reports?: ApiReport[] }>;
-      if (ok.length === 0) {
-        setError(true);
-        setPartialFail(0);
-        setReports([]);
-        return;
-      }
-      const merged = ok.flatMap(x => Array.isArray(x.reports) ? x.reports : []).map(normalize);
-      setReports(merged);
-      setError(false);
-      setPartialFail(results.length - ok.length); // 부분 실패 은닉 방지 (리뷰 Medium)
-    });
+    fetch(`http://localhost:6200/api/work-reports/range?from=${fromDate}&to=${toDate}`)
+      .then(res => (res.ok ? res.json() : null))
+      .catch(() => null)
+      .then((result: { reports?: ApiReport[] } | null) => {
+        if (cancelled) return;
+        if (!result || !Array.isArray(result.reports)) {
+          setError(true);
+          setPartialFail(0);
+          setReports([]);
+          return;
+        }
+        setReports(result.reports.map(normalize));
+        setError(false);
+        setPartialFail(0); // 단일 요청이라 부분 실패 개념 없음
+      });
     return () => { cancelled = true; };
   }, [currentDate]);
 

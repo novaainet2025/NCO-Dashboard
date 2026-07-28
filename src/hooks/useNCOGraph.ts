@@ -1,5 +1,27 @@
 import { useState, useEffect, useCallback, useRef } from 'react';
-import type { GraphResponse, AgentEntry, TaskEntry, SessionEntry, TeamEntry, OrganizationEntry } from '../types';
+import type { GraphResponse, AgentEntry, TaskEntry, SessionEntry, TeamEntry, OrganizationEntry, SubagentEntry } from '../types';
+
+export interface TeamScoreEntry {
+  teamId: string;
+  slug?: string;
+  name?: string;
+  organizationId?: string;
+  score: number;
+  grade: string;
+  completion: number;
+  n?: number;
+  maxN?: number;
+  sample?: '48h' | '7d' | 'all';
+}
+
+export interface OrganizationScoreEntry {
+  orgId: string;
+  name?: string;
+  score: number;
+  grade: string;
+  teams: number;
+  belowTarget?: Array<{ teamId: string; name: string; score: number; grade: string }>;
+}
 
 export interface HeatmapEntry {
   id: string;
@@ -7,8 +29,49 @@ export interface HeatmapEntry {
   total: number;
 }
 
-const POLL_INTERVAL = 5000;
+// 폴 주기(ms). WS(6201) 연결 실패 시 이 주기로 16개 엔드포인트를 배치 폴한다.
+// 5초는 백엔드(요청당 ~3s, 동시 16요청 시 9s+로 악화)를 포화시켜 그래프 렌더를 방해했다 →
+// 8초로 완화해 스파이크 간 백엔드 여유 확보(2026-07-25).
+const POLL_INTERVAL = 8000;
 const NCO_API = '/api';
+// 개별 fetch 타임아웃(ms). 백엔드가 특정 엔드포인트에서 응답 스트림을 닫지 않아
+// r.json()이 영원히 pending 되면 Promise.all이 통째로 hang → 그래프가 "연결 중"에 영구 정지하던
+// 근본 버그(2026-07-25 실측: graph 9s·agents 7s, 동시 16요청 시 전부 미완료)를 막는다.
+const FETCH_TIMEOUT = 12000;
+
+/**
+ * thunk 배열을 최대 `limit`개 동시 실행하고 결과를 "입력 순서 그대로" 반환한다.
+ * 기존 Promise.all(16)은 16요청(StrictMode 개발모드에선 32)을 한꺼번에 쏴서 백엔드
+ * (요청당 ~3s, 동시부하 시 9s+)를 포화시켰다 → agents 등이 타임아웃 폴백 → 카운터 0.
+ * 동시성을 제한하면 각 요청이 완주해 데이터가 실제로 채워진다.
+ */
+async function runPooled<T>(thunks: Array<() => Promise<T>>, limit: number): Promise<T[]> {
+  const results = new Array<T>(thunks.length);
+  let next = 0;
+  const worker = async () => {
+    while (next < thunks.length) {
+      const idx = next++;
+      results[idx] = await thunks[idx]();
+    }
+  };
+  await Promise.all(Array.from({ length: Math.min(limit, thunks.length) }, worker));
+  return results;
+}
+
+/** AbortController 타임아웃 + 실패 시 fallback 반환. 절대 reject/hang 하지 않는다. */
+async function fetchJson<T>(url: string, fallback: T, timeoutMs = FETCH_TIMEOUT): Promise<T> {
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), timeoutMs);
+  try {
+    const r = await fetch(url, { signal: ctrl.signal });
+    if (!r.ok) return fallback;
+    return (await r.json()) as T;
+  } catch {
+    return fallback;
+  } finally {
+    clearTimeout(timer);
+  }
+}
 
 /** SQLite UTC 타임스탬프("2026-07-01 04:26:45") → Date (UTC 기준 정확 파싱) */
 export function parseNcoTs(ts: string | null | undefined): number {
@@ -208,6 +271,7 @@ export function useNCOGraph() {
   const [graphData, setGraphData] = useState<GraphResponse>({ nodes: [], edges: [], updatedAt: '' });
   const [agents, setAgents] = useState<AgentEntry[]>([]);
   const [tasks, setTasks] = useState<TaskEntry[]>([]);
+  const [subagents, setSubagents] = useState<SubagentEntry[]>([]);
   const [sessions, setSessions] = useState<SessionEntry[]>([]);
   const [mlxLatency, setMlxLatency] = useState<MlxLatency | null>(null);
   const [heatmap, setHeatmap] = useState<HeatmapEntry[]>([]);
@@ -222,6 +286,8 @@ export function useNCOGraph() {
   const [contextNotes, setContextNotes] = useState<ContextNotes | null>(null);
   const [teams, setTeams] = useState<TeamEntry[]>([]);
   const [organizations, setOrganizations] = useState<OrganizationEntry[]>([]);
+  const [teamScores, setTeamScores] = useState<Record<string, TeamScoreEntry>>({});
+  const [organizationScores, setOrganizationScores] = useState<Record<string, OrganizationScoreEntry>>({});
   const wsRef = useRef<WebSocket | null>(null);
   const pollRef = useRef<ReturnType<typeof setInterval> | null>(null);
   const activityPollRef = useRef<ReturnType<typeof setInterval> | null>(null);
@@ -232,30 +298,78 @@ export function useNCOGraph() {
   const workingStickyRef = useRef<Map<string, number>>(new Map());
   const fleetAutoRefreshed = useRef(false);
   const latestHostTs = useRef<Map<string, string>>(new Map());
+  // 첫 그래프 렌더 완료 여부 — 크리티컬 패스 조기 fetch를 첫 로드에만 수행(폴 중복 방지)
+  const firstGraphLoadedRef = useRef(false);
 
   const fetchAll = useCallback(async () => {
     try {
-      const [graphRes, agentsRes, tasksRes, sessionsRes, mlxRes, heatmapRes, msgsRes, fleetRes, healthRes, activityRes, projectsRes, memOverviewRes, ctxNotesRes, isActivityRes, teamsRes, orgsRes] = await Promise.all([
-        fetch(`${NCO_API}/dashboard/graph`).then(r => r.json()).catch(() => ({ nodes: [], edges: [], updatedAt: '' })),
-        fetch(`${NCO_API}/agents`).then(r => r.json()).catch(() => ({ agents: [] })),
-        fetch(`${NCO_API}/tasks?limit=50`).then(r => r.json()).catch(() => ({ tasks: [] })),
-        fetch(`${NCO_API}/sessions`).then(r => r.json()).catch(() => ({ sessions: [] })),
-        fetch(`${NCO_API}/mlx/latency`).then(r => r.json()).catch(() => null),
-        fetch(`${NCO_API}/tasks/heatmap`).then(r => r.json()).catch(() => null),
-        fetch(`${NCO_API}/inter-session/messages`).then(r => r.json()).catch(() => null),
-        fetch(`${NCO_API}/fleet/agents`).then(r => r.json()).catch(() => null),
-        fetch('/health').then(r => r.json()).catch(() => null),
-        fetch(`${NCO_API}/activity`).then(r => r.json()).catch(() => null),
-        fetch(`${NCO_API}/projects?limit=20`).then(r => r.json()).catch(() => null),
-        fetch(`${NCO_API}/memory/overview`).then(r => r.json()).catch(() => null),
-        fetch(`${NCO_API}/dashboard/context-notes`).then(r => r.json()).catch(() => null),
-        fetch(`${NCO_API}/inter-session/activity`).then(r => r.json()).catch(() => null),
-        fetch(`${NCO_API}/teams`).then(r => r.json()).catch(() => null),
-        fetch(`${NCO_API}/organizations`).then(r => r.json()).catch(() => null),
-      ]);
+      // ── 크리티컬 패스: 그래프를 최우선으로 즉시 렌더 ──────────────────────
+      // 기존엔 16개 엔드포인트를 하나의 Promise.all로 묶어 "가장 느린 응답"이 끝나야
+      // 그래프가 떴다(백엔드 포화 시 사실상 무한 → "NCO 연결 중" 영구 정지).
+      // graph를 독립 fetch해 도착 즉시 raw 노드로 렌더하고, 보강(working/always-on)은
+      // 아래 배치가 끝난 뒤 갱신한다. setGraphData는 이미 노드가 있으면 덮지 않는다.
+      if (!firstGraphLoadedRef.current) {
+        fetchJson<GraphResponse>(`${NCO_API}/dashboard/graph`, { nodes: [], edges: [], updatedAt: '' })
+          .then(g => {
+            if (g?.nodes?.length) {
+              firstGraphLoadedRef.current = true;
+              setGraphData(prev => prev.nodes.length ? prev : g);
+            }
+          });
+      }
 
-      if (graphRes.nodes) setGraphData(graphRes);
-      if (agentsRes.agents) {
+      // 동시 4개로 제한해 백엔드 포화 방지. 순서는 아래 구조분해와 1:1 유지해야 한다.
+      // 앞쪽(그래프·에이전트·태스크·세션)이 먼저 실행돼 화면/카운터가 빨리 채워진다.
+      const [graphRes, agentsRes, tasksRes, sessionsRes, mlxRes, heatmapRes, msgsRes, fleetRes, healthRes, activityRes, projectsRes, memOverviewRes, ctxNotesRes, isActivityRes, teamsRes, orgsRes, subagentsRes] = await runPooled<any>([
+        () => fetchJson<any>(`${NCO_API}/dashboard/graph`, { nodes: [], edges: [], updatedAt: '' }),
+        () => fetchJson<any>(`${NCO_API}/agents`, { agents: [] }),
+        () => fetchJson<any>(`${NCO_API}/tasks?limit=50`, { tasks: [] }),
+        () => fetchJson<any>(`${NCO_API}/sessions`, { sessions: [] }),
+        () => fetchJson<any>(`${NCO_API}/mlx/latency`, null),
+        () => fetchJson<any>(`${NCO_API}/tasks/heatmap`, null),
+        () => fetchJson<any>(`${NCO_API}/inter-session/messages`, null),
+        () => fetchJson<any>(`${NCO_API}/fleet/agents`, null),
+        () => fetchJson<any>('/health', null),
+        () => fetchJson<any>(`${NCO_API}/activity`, null),
+        () => fetchJson<any>(`${NCO_API}/projects?limit=20`, null),
+        () => fetchJson<any>(`${NCO_API}/memory/overview`, null),
+        () => fetchJson<any>(`${NCO_API}/dashboard/context-notes`, null),
+        () => fetchJson<any>(`${NCO_API}/inter-session/activity`, null),
+        () => fetchJson<any>(`${NCO_API}/teams`, null),
+        () => fetchJson<any>(`${NCO_API}/organizations`, null),
+        () => fetchJson<any>(`${NCO_API}/subagents?includeRecentSeconds=300&limit=100`, { subagents: [] }),
+      ], 4);
+      // 빈 배열은 truthy → 타임아웃 폴백({nodes:[]})이 렌더된 그래프를 지워 "연결 중"으로
+      // 되돌리던 버그(2026-07-25). 실제로 노드가 있을 때만 갱신하고, 빈 응답은 무시(이전값 유지).
+      if (graphRes.nodes?.length) setGraphData(graphRes);
+
+      // subagents - 백엔드가 임시로 parentTaskSources 등을 줄 수 있으므로 정규화
+      const rawSubagents = subagentsRes.subagents || subagentsRes.subagentRuns || [];
+      if (rawSubagents.length > 0) {
+        setSubagents(rawSubagents.map((s: any) => ({
+          id: s.id,
+          parentTaskId: s.parentTaskId,
+          rootTaskId: s.rootTaskId,
+          parentProvider: s.parentProvider,
+          spawnedByCli: s.spawnedByCli,
+          externalAgentId: s.externalAgentId,
+          parentExternalAgentId: s.parentExternalAgentId,
+          name: s.name,
+          status: s.status,
+          promptSummary: s.promptSummary,
+          startedAt: s.startedAt,
+          updatedAt: s.updatedAt,
+          completedAt: s.completedAt,
+          source: s.source,
+          evidenceSource: s.evidenceSource
+        })));
+      } else if (subagentsRes.subagents?.length === 0 || subagentsRes.subagentRuns?.length === 0) {
+        // 명시적 빈 응답일 때 비우기
+        setSubagents([]);
+      }
+      // 빈 배열 폴백(타임아웃)이 실제 에이전트 목록을 지워 카운터가 0으로 깜빡이던 버그 방지.
+      // NCO는 항상 프로바이더 노드를 가지므로 빈 응답 = 실패 → 이전값 유지.
+      if (agentsRes.agents?.length) {
         // setAgents는 아래 working 상태 보강 후 호출 (중복 방지)
         // 에이전트 상태 전환 시 알림 (데스크탑 + AudioContext beep)
         for (const a of agentsRes.agents as AgentEntry[]) {
@@ -297,7 +411,7 @@ export function useNCOGraph() {
           Notification.requestPermission().catch(() => {});
         }
       }
-      if (tasksRes.tasks) {
+      if (tasksRes.tasks?.length) {
         // assigned_to → provider 매핑 + duration_ms 계산
         const mapped = (tasksRes.tasks as Record<string, unknown>[]).map((t) => {
           const createdMs = parseNcoTs(t.created_at as string);
@@ -311,7 +425,7 @@ export function useNCOGraph() {
         });
         setTasks(mapped.slice(0, 30) as TaskEntry[]);
       }
-      if (sessionsRes.sessions) {
+      if (sessionsRes.sessions?.length || sessionsRes.ncoSessions?.length) {
         // ncoSessions(프로바이더)와 sessions(인간) 합산 — isNco 플래그로 구분
         const human: SessionEntry[] = sessionsRes.sessions;
         const nco: SessionEntry[] = (sessionsRes.ncoSessions ?? []).map((s: SessionEntry) => ({ ...s, isNco: true }));
@@ -372,8 +486,9 @@ export function useNCOGraph() {
       }
       if (activityRes?.activities) setLiveActivities(activityRes.activities);
       if (projectsRes?.projects) setProjects(projectsRes.projects);
-      if (teamsRes?.teams) setTeams(teamsRes.teams);
-      if (orgsRes?.organizations) setOrganizations(orgsRes.organizations);
+      // 빈 배열 폴백이 팀/회사 목록을 지우지 않도록 length 가드 (teams 응답 66KB → 타임아웃 잦음)
+      if (teamsRes?.teams?.length) setTeams(teamsRes.teams);
+      if (orgsRes?.organizations?.length) setOrganizations(orgsRes.organizations);
       if (memOverviewRes?.byAgent) setMemoryOverview(memOverviewRes as MemoryOverview);
       if (ctxNotesRes?.improvementNotes) setContextNotes(ctxNotesRes as ContextNotes);
       if (healthRes?.runtime?.uptime != null) {
@@ -468,16 +583,45 @@ export function useNCOGraph() {
             },
           };
         });
-        // fleet 노드 working 상태 반영
+        // 상시임무(예약) 신호를 팀/조직 노드 data에 주입 — 그래프 타이머 아이콘 렌더용.
+        // teams/organizations API는 이미 fetch됨(isAlwaysOn 포함)이라 서버 그래프 재빌드 없이 프론트에서 병합한다.
+        const alwaysOnByNodeId = new Map<string, boolean>();
+        const scheduleByNodeId = new Map<string, string | null>();
+        const activeByNodeId = new Map<string, boolean>();
+        if (teamsRes?.teams) for (const t of teamsRes.teams as TeamEntry[]) {
+          alwaysOnByNodeId.set(`team:${t.id}`, t.isAlwaysOn === true);
+          scheduleByNodeId.set(`team:${t.id}`, t.schedule ?? null);
+          activeByNodeId.set(`team:${t.id}`, t.isActive !== false);
+        }
+        if (orgsRes?.organizations) for (const o of orgsRes.organizations as OrganizationEntry[]) {
+          alwaysOnByNodeId.set(`org:${o.id}`, o.isAlwaysOn === true);
+          scheduleByNodeId.set(`org:${o.id}`, o.schedule ?? null);
+          activeByNodeId.set(`org:${o.id}`, o.isActive !== false);
+        }
+        // fleet 노드 working 상태 반영 + 팀/조직 예약 신호 주입
         const finalNodes = mergedNodes.map((node: any) => {
-          if (!node.id.startsWith('fleet:')) return node;
-          const isFleetWorking = workingProviders.has(node.id);
-          if (isFleetWorking && node.data.status !== 'working') {
-            return { ...node, data: { ...node.data, status: 'working' } };
+          let out = node;
+          if (alwaysOnByNodeId.has(node.id)) {
+            out = {
+              ...out,
+              data: {
+                ...out.data,
+                isAlwaysOn: alwaysOnByNodeId.get(node.id),
+                schedule: scheduleByNodeId.get(node.id) ?? null,
+                isActive: activeByNodeId.get(node.id) ?? true,
+              },
+            };
           }
-          return node;
+          if (node.id.startsWith('fleet:')) {
+            const isFleetWorking = workingProviders.has(node.id);
+            if (isFleetWorking && out.data.status !== 'working') {
+              out = { ...out, data: { ...out.data, status: 'working' } };
+            }
+          }
+          return out;
         });
-        setGraphData({ ...graphRes, nodes: finalNodes });
+        // 빈 그래프로 덮어쓰기 금지 — 백엔드 타임아웃 시 이전 렌더 유지(깜빡임 방지)
+        if (finalNodes.length) setGraphData({ ...graphRes, nodes: finalNodes });
 
         // 에이전트 목록도 working 상태 보강 (RightPanel에서 사용)
         const enhancedAgents = (agentsRes.agents as AgentEntry[]).map(a => {
@@ -489,7 +633,7 @@ export function useNCOGraph() {
           return a;
         });
         setAgents(enhancedAgents);
-      } else if (agentsRes.agents) {
+      } else if (agentsRes.agents?.length) {
         setAgents(agentsRes.agents);
       }
     } catch (err) {
@@ -522,7 +666,8 @@ export function useNCOGraph() {
         ws.onmessage = (event) => {
           try {
             const msg = JSON.parse(event.data);
-            if (msg.type === 'task:started' || msg.type === 'task:completed' || msg.type === 'task:failed') {
+            if (msg.type === 'task:started' || msg.type === 'task:completed' || msg.type === 'task:failed' ||
+                (typeof msg.type === 'string' && msg.type.startsWith('subagent:'))) {
               // 태스크 이벤트 → 즉시 리프레시
               fetchAll();
             } else if (typeof msg.type === 'string' && (msg.type.startsWith('team:') || msg.type.startsWith('organization:'))) {
@@ -643,11 +788,12 @@ export function useNCOGraph() {
       setTimeout(fetchAll, 4000);
     }, 30 * 1000);
 
-    // activity 적응형 폴링: 활성 시 2초, 빈 응답 10회 연속 시 10초로 전환
+    // activity 적응형 폴링: 활성 시 4초, 빈 응답 10회 연속 시 12초로 전환
     // 빈 응답 3회 연속 시 stale 활동 기록을 클리어 (에이전트 idle 전환 후 잔상 방지)
+    // 2초→4초 완화: activity 엔드포인트도 백엔드 부하(요청당 ~2.5s)라 2초 폴은 상시 겹침 → 포화 가중.
     let emptyCount = 0;
-    const ACTIVITY_FAST = 2000;
-    const ACTIVITY_SLOW = 10000;
+    const ACTIVITY_FAST = 4000;
+    const ACTIVITY_SLOW = 12000;
     const EMPTY_CLEAR_THRESHOLD = 3;
     const pollActivity = () => {
       fetch(`${NCO_API}/activity`).then(r => r.json()).then(res => {
@@ -672,16 +818,49 @@ export function useNCOGraph() {
     };
     activityPollRef.current = setTimeout(pollActivity, ACTIVITY_FAST) as unknown as ReturnType<typeof setInterval>;
 
+    const refreshScores = () => {
+      Promise.all([
+        fetch(`${NCO_API}/teams/scores`).then(r => r.json()),
+        fetch(`${NCO_API}/org/scores`).then(r => r.json()),
+      ]).then(([teamResponse, organizationResponse]) => {
+        if (Array.isArray(teamResponse)) {
+          const scoreMap: Record<string, TeamScoreEntry> = {};
+          teamResponse.forEach((score: TeamScoreEntry) => {
+            if (score.teamId) scoreMap[score.teamId] = score;
+          });
+          setTeamScores(scoreMap);
+        }
+        if (Array.isArray(organizationResponse)) {
+          const scoreMap: Record<string, OrganizationScoreEntry> = {};
+          organizationResponse.forEach((score: OrganizationScoreEntry) => {
+            if (score.orgId) scoreMap[score.orgId] = score;
+          });
+          setOrganizationScores(scoreMap);
+        }
+      }).catch(() => {
+        // 조용히 이전값 유지
+      });
+    };
+    const scorePollTimer = setInterval(refreshScores, 30000);
+    // 초기 1회 즉시 호출
+    refreshScores();
+
     return () => {
       wsRef.current?.close();
       if (pollRef.current) clearInterval(pollRef.current);
       if (activityPollRef.current) clearTimeout(activityPollRef.current as unknown as ReturnType<typeof setTimeout>);
       if (wsReconnectRef.current) clearTimeout(wsReconnectRef.current);
       clearInterval(fleetTimer);
+      clearInterval(scorePollTimer);
     };
   }, [fetchAll]);
 
-  return { graphData, agents, tasks, sessions, mlxLatency, heatmap, isMessages, fleetData, ncoHealth, connected, liveActivities, projects, memoryOverview, contextNotes, sessionStatusMap, teams, organizations, refresh: fetchAll, fleetRefresh };
+  return {
+    graphData, agents, tasks, subagents, sessions, mlxLatency, heatmap, isMessages,
+    fleetData, ncoHealth, connected, liveActivities, projects, memoryOverview,
+    contextNotes, sessionStatusMap, teams, organizations, teamScores,
+    organizationScores, refresh: fetchAll, fleetRefresh,
+  };
 }
 
 export interface TimelinePoint {

@@ -4,6 +4,8 @@ import './App.css';
 
 import { useNCOGraph, parseNcoTs } from './hooks/useNCOGraph';
 import WorkReportsPage from './pages/WorkReportsPage';
+import GoalsPage from './pages/GoalsPage';
+import PerformancePage from './pages/PerformancePage';
 import type { FleetHost, FleetAgent } from './hooks/useNCOGraph';
 import { PhysicsGraph } from './components/canvas/PhysicsGraph';
 import type { CollabRealtimeEvent } from './components/panels/CollabPanel';
@@ -74,8 +76,15 @@ export default function App() {
   const navigate = useNavigate();
   const location = useLocation();
   const isWorkReports = location.pathname === '/work-reports';
+  const isGoals = location.pathname === '/goals';
+  const isPerformance = location.pathname === '/performance';
 
-  const { graphData, agents, tasks, sessions, mlxLatency, heatmap, isMessages, fleetData, ncoHealth, connected, liveActivities, projects, memoryOverview, contextNotes, sessionStatusMap, teams, organizations, refresh, fleetRefresh } = useNCOGraph();
+  const {
+    graphData, agents, tasks, subagents, sessions, mlxLatency, heatmap, isMessages,
+    fleetData, ncoHealth, connected, liveActivities, projects, memoryOverview,
+    contextNotes, sessionStatusMap, teams, organizations, teamScores,
+    organizationScores, refresh, fleetRefresh,
+  } = useNCOGraph();
   const [selectedNodeId, setSelectedNodeId] = useState<string | null>(null);
   const [showTeamModal, setShowTeamModal] = useState(false);
   const [showOrgModal, setShowOrgModal] = useState(false);
@@ -85,8 +94,12 @@ export default function App() {
   const [searchQuery, setSearchQuery] = useState('');
   const searchInputRef = useRef<HTMLInputElement>(null);
   const fitAllRef = useRef<(() => void) | null>(null);
+  const collapseAllGroupsRef = useRef<(() => void) | null>(null);
+  const expandAllGroupsRef = useRef<(() => void) | null>(null);
   const [showAlertSettings, setShowAlertSettings] = useState(false);
   const [panelWidth, setPanelWidth] = useState(() => Math.max(220, Math.min(700, parseInt(localStorage.getItem('nco-panel-width') ?? '300', 10))));
+  const [panelCollapsed, setPanelCollapsed] = useState(() => localStorage.getItem('nco-panel-collapsed') === '1');
+  const [panelDragging, setPanelDragging] = useState(false);
   const [collabEvents, setCollabEvents] = useState<CollabRealtimeEvent[]>([]);
   const [alertThresholds, setAlertThresholds] = useState<AlertThresholds>(() => {
     try { return { ...DEFAULT_THRESHOLDS, ...JSON.parse(localStorage.getItem(ALERT_LS_KEY) ?? '{}') }; }
@@ -200,15 +213,22 @@ export default function App() {
     try { localStorage.setItem('nco-panel-width', String(panelWidth)); } catch {}
   }, [panelWidth]);
 
+  // 패널 접힘 상태 저장
+  useEffect(() => {
+    try { localStorage.setItem('nco-panel-collapsed', panelCollapsed ? '1' : '0'); } catch {}
+  }, [panelCollapsed]);
+
   // 패널 드래그 핸들러
   const onPanelDragStart = useCallback((e: React.MouseEvent) => {
     e.preventDefault();
     const startX = e.clientX;
     const startW = panelWidth;
+    setPanelDragging(true);
     const onMove = (me: MouseEvent) => {
       setPanelWidth(Math.max(220, Math.min(700, startW + (startX - me.clientX))));
     };
     const onUp = () => {
+      setPanelDragging(false);
       document.removeEventListener('mousemove', onMove);
       document.removeEventListener('mouseup', onUp);
     };
@@ -593,11 +613,16 @@ export default function App() {
 
     const taskNodes: typeof graphData.nodes = [];
     const taskEdges: typeof graphData.edges = [];
+    const subagentTaskIds = new Set(
+      subagents.filter(subagent => subagent.source === 'nco-task').map(subagent => subagent.id)
+    );
     // 실행 중 태스크 + 최근 300초(5분) 내 완료 태스크 (잔상 확장)
     const now60 = Date.now() - 300_000;
     const runningTasksForGraph = tasks.filter(t =>
-      ['running', 'assigned', 'streaming'].includes(t.status) ||
-      (t.status === 'completed' && t.updated_at && parseNcoTs(t.updated_at) > now60)
+      !subagentTaskIds.has(t.id) && (
+        ['running', 'assigned', 'streaming'].includes(t.status) ||
+        (t.status === 'completed' && t.updated_at && parseNcoTs(t.updated_at) > now60)
+      )
     );
     runningTasksForGraph.slice(0, 12).forEach((t, ti) => {
       if (!t.assigned_to) return;
@@ -628,6 +653,83 @@ export default function App() {
         animated: isActive,
         data: { collaborationCount: 1, type: 'task' as const },
         style: { strokeWidth: isActive ? 1.2 : 0.5, opacity: isActive ? 1 : 0.4 },
+      });
+    });
+
+    // ── CLI 네이티브/NCO 자식 에이전트 노드 ─────────────────────
+    // API가 확인한 lifecycle만 표시한다. 부모 태스크가 그래프에 있으면 task→subagent,
+    // 중첩 CLI 에이전트면 parent subagent→child로 연결하고, 부모가 오래되어 빠졌으면
+    // 해당 프로바이더에만 폴백 연결한다.
+    const subagentNodes: typeof graphData.nodes = [];
+    const subagentEdges: typeof graphData.edges = [];
+    const subagentNodeIdByExternal = new Map<string, string>();
+    const graphTaskIds = new Set(taskNodes.map(node => node.id));
+    const orderedSubagents = [...subagents]
+      .sort((a, b) => {
+        const depthA = (a.externalAgentId?.match(/\//g) ?? []).length;
+        const depthB = (b.externalAgentId?.match(/\//g) ?? []).length;
+        return depthA - depthB || (a.startedAt ?? '').localeCompare(b.startedAt ?? '');
+      })
+      .slice(0, 40);
+
+    orderedSubagents.forEach((subagent, index) => {
+      const nodeId = `subagent:${subagent.source ?? 'native'}:${subagent.id}`;
+      const parentNativeNodeId = subagent.parentExternalAgentId
+        ? subagentNodeIdByExternal.get(subagent.parentExternalAgentId)
+        : undefined;
+      const parentTaskNodeId = `task:${subagent.parentTaskId}`;
+      const parentTaskNode = taskNodes.find(node => node.id === parentTaskNodeId);
+      const parentNativeNode = parentNativeNodeId
+        ? subagentNodes.find(node => node.id === parentNativeNodeId)
+        : undefined;
+      const providerId = subagent.parentProvider || subagent.spawnedByCli || 'codex';
+      const anchor = parentNativeNode?.position
+        ?? parentTaskNode?.position
+        ?? providerPosMap.get(providerId)
+        ?? providerPosMap.get('codex')
+        ?? { x: provCx, y: provCy };
+      const angle = ((index * 137.508) % 360) * Math.PI / 180;
+      const radius = parentNativeNode ? 44 : parentTaskNode ? 52 : 92;
+      const isActive = subagent.status === 'starting' || subagent.status === 'working';
+      const isTerminal = !isActive;
+      subagentNodes.push({
+        id: nodeId,
+        type: 'subagent' as const,
+        position: {
+          x: anchor.x + Math.cos(angle) * radius,
+          y: anchor.y + Math.sin(angle) * radius,
+        },
+        data: {
+          label: subagent.name || subagent.externalAgentId?.split('/').pop() || subagent.id,
+          provider: providerId,
+          status: subagent.status,
+          parentTaskId: subagent.parentTaskId,
+          externalAgentId: subagent.externalAgentId,
+          parentExternalAgentId: subagent.parentExternalAgentId,
+          promptSummary: subagent.promptSummary,
+          source: subagent.source ?? 'native',
+          spawnedByCli: subagent.spawnedByCli,
+          startedAt: subagent.startedAt,
+          updatedAt: subagent.updatedAt,
+          completedAt: subagent.completedAt,
+          recentDone: isTerminal,
+          fullPrompt: subagent.promptSummary ?? '',
+        },
+      });
+      if (subagent.externalAgentId) subagentNodeIdByExternal.set(subagent.externalAgentId, nodeId);
+
+      const source = parentNativeNodeId
+        ?? (graphTaskIds.has(parentTaskNodeId) ? parentTaskNodeId : providerId);
+      if (source === nodeId || (!providerPosMap.has(source) && !source.startsWith('task:') && !source.startsWith('subagent:'))) {
+        return;
+      }
+      subagentEdges.push({
+        id: `e-subagent-${subagent.source ?? 'native'}-${subagent.id}`,
+        source,
+        target: nodeId,
+        animated: isActive,
+        data: { collaborationCount: 1, type: 'subagent' as const },
+        style: { strokeWidth: isActive ? 1.4 : 0.6, opacity: isActive ? 1 : 0.42 },
       });
     });
 
@@ -700,8 +802,8 @@ export default function App() {
     if (!augmentedFleetData.hosts.length && sessionDerivedHosts.size === 0) {
       return {
         ...graphData,
-        nodes: [localHostNode, ...baseNodes, ...taskNodes, ...fileNodes],
-        edges: [...graphData.edges, ...localSessionEdges, ...taskEdges, ...fileEdges],
+        nodes: [localHostNode, ...baseNodes, ...taskNodes, ...subagentNodes, ...fileNodes],
+        edges: [...graphData.edges, ...localSessionEdges, ...taskEdges, ...subagentEdges, ...fileEdges],
       };
     }
 
@@ -1326,7 +1428,7 @@ export default function App() {
       }
     });
 
-    const finalNodes = ([localHostNode, ...adjustedNodes, ...fleetNodes, ...mirrorNodes, ...taskNodes, ...fileNodes] as typeof graphData.nodes).map(n => {
+    const finalNodes = ([localHostNode, ...adjustedNodes, ...fleetNodes, ...mirrorNodes, ...taskNodes, ...subagentNodes, ...fileNodes] as typeof graphData.nodes).map(n => {
       if (n.type === 'session' || n.type === 'nco-session') {
         const label = (n.data.label as string ?? '').toLowerCase();
         const isWorking = activeSessionIdSet.has(n.id) || activeSessionNames.has(label) || isActiveNames.has(label);
@@ -1361,7 +1463,8 @@ export default function App() {
     const selProjectNodes: typeof graphData.nodes = [];
     const selProjectEdges: typeof graphData.edges = [];
     if (selectedNodeId && !selectedNodeId.startsWith('task') && !selectedNodeId.startsWith('session') &&
-        !selectedNodeId.startsWith('host:') && !selectedNodeId.startsWith('fleet:') && !selectedNodeId.startsWith('file:')) {
+        !selectedNodeId.startsWith('host:') && !selectedNodeId.startsWith('fleet:') &&
+        !selectedNodeId.startsWith('file:') && !selectedNodeId.startsWith('subagent:')) {
       const provTasks = tasks.filter(t => (t.provider ?? t.assigned_to) === selectedNodeId).slice(0, 10);
       const provNode = finalNodes.find(n => n.id === selectedNodeId);
       if (provNode && provTasks.length > 0) {
@@ -1421,7 +1524,7 @@ export default function App() {
     }
 
     const _allNodes = [...finalNodes, ...selTaskNodes, ...selProjectNodes];
-    const _allEdges = [...cleanedEdges, ...fleetEdges, ...localSessionEdgesFleet, ...mirrorEdges, ...isEdges, ...sessionUseEdges, ...taskEdges, ...fileEdges, ...selTaskEdges, ...selProjectEdges];
+    const _allEdges = [...cleanedEdges, ...fleetEdges, ...localSessionEdgesFleet, ...mirrorEdges, ...isEdges, ...sessionUseEdges, ...taskEdges, ...subagentEdges, ...fileEdges, ...selTaskEdges, ...selProjectEdges];
     // non-NCO 원격 피어(cli/cli-2 등)의 모든 노드(세션 host + 합성 provider 클러스터 포함) + 참조 엣지 제거 (dangling 방지)
     const _hiddenIds = new Set(
       _allNodes.filter(n => {
@@ -1441,7 +1544,7 @@ export default function App() {
       nodes: _allNodes.filter(n => !_hiddenIds.has(n.id)),
       edges: _allEdges.filter(e => !_hiddenIds.has(_eid(e.source)) && !_hiddenIds.has(_eid(e.target))),
     };
-  }, [graphData, augmentedFleetData, tasks, projects, liveActivities, isMessages, sessions, selectedNodeId, sessionStatusMap]);
+  }, [graphData, augmentedFleetData, tasks, subagents, projects, liveActivities, isMessages, sessions, selectedNodeId, sessionStatusMap]);
 
   return (
     <ToastProvider>
@@ -1453,23 +1556,41 @@ export default function App() {
         
         {/* Toggle Segment */}
         <div style={{ display: 'flex', background: '#12122a', borderRadius: 4, padding: 2, marginLeft: 8 }}>
-          <button 
+          <button
             onClick={() => navigate('/')}
-            style={{ 
-              background: !isWorkReports ? '#2a2a4e' : 'transparent', 
-              border: 'none', borderRadius: 3, color: !isWorkReports ? '#fff' : '#667',
+            style={{
+              background: (!isWorkReports && !isGoals && !isPerformance) ? '#2a2a4e' : 'transparent',
+              border: 'none', borderRadius: 3, color: (!isWorkReports && !isGoals && !isPerformance) ? '#fff' : '#667',
               fontSize: 9, padding: '2px 8px', cursor: 'pointer', fontFamily: "'JetBrains Mono', monospace"
             }}
           >Graph</button>
-          <button 
+          <button
             onClick={() => navigate('/work-reports')}
-            style={{ 
-              background: isWorkReports ? '#2a2a4e' : 'transparent', 
+            style={{
+              background: isWorkReports ? '#2a2a4e' : 'transparent',
               border: 'none', borderRadius: 3, color: isWorkReports ? '#fff' : '#667',
               fontSize: 9, padding: '2px 8px', cursor: 'pointer', fontFamily: "'JetBrains Mono', monospace",
               marginLeft: 2
             }}
           >업무보고</button>
+          <button
+            onClick={() => navigate('/goals')}
+            style={{
+              background: isGoals ? '#2a2a4e' : 'transparent',
+              border: 'none', borderRadius: 3, color: isGoals ? '#fff' : '#667',
+              fontSize: 9, padding: '2px 8px', cursor: 'pointer', fontFamily: "'JetBrains Mono', monospace",
+              marginLeft: 2
+            }}
+          >목표설정</button>
+          <button
+            onClick={() => navigate('/performance')}
+            style={{
+              background: isPerformance ? '#2a2a4e' : 'transparent',
+              border: 'none', borderRadius: 3, color: isPerformance ? '#fff' : '#667',
+              fontSize: 9, padding: '2px 8px', cursor: 'pointer', fontFamily: "'JetBrains Mono', monospace",
+              marginLeft: 2
+            }}
+          >성과보고</button>
         </div>
 
         {/* 에이전트 (로컬+원격) */}
@@ -1680,6 +1801,23 @@ export default function App() {
           className="refresh-btn"
           style={{ marginRight: 2 }}
         >⊡ fit</button>
+        <button
+          onClick={() => {
+            collapseAllGroupsRef.current?.();
+            window.setTimeout(() => fitAllRef.current?.(), 350);
+          }}
+          title="그래프의 모든 그룹 노드를 한 번에 접기"
+          aria-label="그래프 그룹 노드 일괄 접기"
+          className="refresh-btn"
+          style={{ marginLeft: 0, marginRight: 2 }}
+        >⊟ 그룹 접기</button>
+        <button
+          onClick={() => expandAllGroupsRef.current?.()}
+          title="그래프의 모든 그룹 노드를 한 번에 펼치기"
+          aria-label="그래프 그룹 노드 일괄 펼치기"
+          className="refresh-btn"
+          style={{ marginLeft: 0, marginRight: 2 }}
+        >⊞ 그룹 펼치기</button>
         <button onClick={refresh} className="refresh-btn">↺ 새로고침</button>
 
         {/* 알람 뱃지 + 설정 (nova-macstudio-claude-2 제안 #1) */}
@@ -1839,9 +1977,13 @@ export default function App() {
               onCompare={onCompare}
               searchQuery={searchQuery}
               fitAllRef={fitAllRef}
+              collapseAllGroupsRef={collapseAllGroupsRef}
+              expandAllGroupsRef={expandAllGroupsRef}
               liveActivities={liveActivities}
               isMessages={isMessages}
               sessionStatusMap={sessionStatusMap}
+              teamScores={teamScores}
+              organizationScores={organizationScores}
             />
           ) : (
             <div className="loading-overlay">
@@ -1850,14 +1992,28 @@ export default function App() {
           )}
         </div>
 
-        {/* 패널 리사이즈 핸들 */}
-        <div
-          className="panel-resize-handle"
-          onMouseDown={onPanelDragStart}
-          title="드래그하여 패널 너비 조절"
-        />
+        {/* 패널 리사이즈 핸들 (접힘 시 숨김) */}
+        {!panelCollapsed && (
+          <div
+            className="panel-resize-handle"
+            onMouseDown={onPanelDragStart}
+            title="드래그하여 패널 너비 조절"
+          />
+        )}
 
-        <div style={{ width: panelWidth, flexShrink: 0, height: '100%', overflow: 'hidden', display: 'flex' }}>
+        {/* 패널 접기/펼치기 토글 */}
+        <button
+          type="button"
+          className="panel-collapse-toggle"
+          onClick={() => setPanelCollapsed(v => !v)}
+          title={panelCollapsed ? '패널 펼치기' : '패널 접기'}
+          aria-label={panelCollapsed ? '오른쪽 패널 펼치기' : '오른쪽 패널 접기'}
+          aria-expanded={!panelCollapsed}
+        >
+          {panelCollapsed ? '«' : '»'}
+        </button>
+
+        <div className="right-panel-container" style={{ width: panelCollapsed ? 0 : panelWidth, flexShrink: 0, height: '100%', overflow: 'hidden', display: 'flex', transition: panelDragging ? 'none' : 'width 0.22s ease' }}>
           <RightPanel
             agents={agents}
             tasks={tasks}
@@ -1879,6 +2035,8 @@ export default function App() {
       </div>
         } />
         <Route path="/work-reports" element={<WorkReportsPage />} />
+        <Route path="/goals" element={<GoalsPage />} />
+        <Route path="/performance" element={<PerformancePage />} />
       </Routes>
 
       {/* ── 팀 / 회사(AX그룹) 생성 모달 ── */}

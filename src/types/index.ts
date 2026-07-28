@@ -31,6 +31,9 @@ export interface TeamNodeData extends Record<string, unknown> {
   color?: string | null;
   workflow?: TeamWorkflow;
   status?: 'working' | 'idle';
+  score?: number;
+  grade?: string;
+  completion?: number;
 }
 
 /** 회사(AX그룹) 노드 데이터 — type: 'nova-ax' */
@@ -71,6 +74,7 @@ export interface TeamEntry {
   color?: string | null;
   lead?: string | null;      // 팀 리더 워커 모델 (예: mlx)
   charter?: string | null;   // 상시 임무 — team-runner가 일일 자동 디스패치
+  schedule?: string | null;  // 실제 실행 예약 cron(5-field). null이면 예약 없음
   createdAt?: string;
   updatedAt?: string;
   members: TeamMemberEntry[];
@@ -79,6 +83,9 @@ export interface TeamEntry {
   status: 'working' | 'idle';
   isAlwaysOn?: boolean;
   isActive?: boolean;
+  score?: number;
+  grade?: string;
+  completion?: number;
 }
 
 /** GET /api/organizations 응답 항목 */
@@ -88,6 +95,7 @@ export interface OrganizationEntry {
   slug: string;
   teamCount: number;
   manager?: string | null;   // 조직 관리 주체 (두뇌 세션)
+  schedule?: string | null;  // 실제 실행 예약 cron(5-field). null이면 예약 없음
   isAlwaysOn?: boolean;
   isActive?: boolean;
 }
@@ -95,7 +103,7 @@ export interface OrganizationEntry {
 export interface CollabEdgeData extends Record<string, unknown> {
   collaborationCount: number;
   lastCollabAt?: string;
-  type?: 'team' | 'session' | 'ax' | 'task' | 'file' | 'session-use';
+  type?: 'team' | 'session' | 'ax' | 'task' | 'subagent' | 'file' | 'session-use';
 }
 
 // API 응답 타입
@@ -118,11 +126,41 @@ export interface FileNodeData extends Record<string, unknown> {
   session: string;
 }
 
+export interface SubagentNodeData extends Record<string, unknown> {
+  label: string;
+  provider: string;
+  status: string;
+  parentTaskId?: string;
+  externalAgentId?: string;
+  parentExternalAgentId?: string;
+  promptSummary?: string;
+  source?: string;
+  durationMs?: number;
+}
+
+export interface SubagentEntry {
+  id: string;
+  parentTaskId: string;
+  rootTaskId?: string;
+  parentProvider: string;
+  spawnedByCli?: string | null;
+  externalAgentId?: string;
+  parentExternalAgentId?: string;
+  name?: string;
+  status: string;
+  promptSummary?: string;
+  startedAt?: string;
+  updatedAt?: string;
+  completedAt?: string;
+  source?: string;
+  evidenceSource?: string;
+}
+
 export interface GraphNode {
   id: string;
-  type: 'provider' | 'session' | 'nco-session' | 'team' | 'nova-ax' | 'task' | 'file';
+  type: 'provider' | 'session' | 'nco-session' | 'team' | 'nova-ax' | 'task' | 'file' | 'subagent';
   position: { x: number; y: number };
-  data: ProviderNodeData | SessionNodeData | TeamNodeData | CompanyNodeData | TaskNodeData | FileNodeData;
+  data: ProviderNodeData | SessionNodeData | TeamNodeData | CompanyNodeData | TaskNodeData | FileNodeData | SubagentNodeData;
 }
 
 export interface GraphEdge {
@@ -171,7 +209,7 @@ export interface TaskEntry {
   prompt: string;
   provider: string;
   assigned_to: string;
-  status: 'pending' | 'running' | 'completed' | 'failed' | 'assigned' | 'queued' | 'streaming';
+  status: 'pending' | 'running' | 'completed' | 'failed' | 'cancelled' | 'assigned' | 'queued' | 'streaming';
   response?: string;
   error?: string;
   created_at: string;
@@ -180,6 +218,8 @@ export interface TaskEntry {
   duration_ms?: number;
   project?: string;
   spawned_by_cli?: string | null;
+  parent_task_id?: string | null;
+  delegated_from?: string | null;
   team_id?: string | null;
 }
 
