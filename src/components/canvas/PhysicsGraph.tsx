@@ -226,7 +226,7 @@ interface SimNode extends d3.SimulationNodeDatum {
   isStale?: boolean;
   anchorKnown?: boolean; // 원격 세션: fleet host 앵커 위치를 아는 상태로 심어졌는가 (재앵커 1회 판단용)
   // 팀/회사(AX그룹) 노드 전용
-  teamWorkflow?: Record<string, { pending: number; running: number; completed: number; failed: number }>;
+  teamWorkflow?: Record<string, { pending: number; running: number; completed: number; failed: number; skipped?: number }>;
   teamMembers?: string[];
   teamColor?: string | null;
   teamCount?: number;   // org: 소속 팀 수
@@ -2680,6 +2680,7 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
           : st.failed > 0 && st.completed === 0 ? '#ef4444'
           : st.failed > 0 && st.completed > 0 ? '#FFB74D'
           : st.completed > 0 ? '#4CAF50'
+          : (st.skipped ?? 0) > 0 ? '#94a3b8'
           : '#33415588';
         const segX = -hw + 7 + si * segW;
         const seg = el.append('rect')
@@ -2689,11 +2690,14 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
           .attr('rx', 1.5)
           .attr('fill', segColor)
           .attr('opacity', st && st.running > 0 ? 1 : 0.75);
+        seg.append('title').text(
+          `${TEAM_STAGE_LABEL[stage]} · 진행 ${st?.running ?? 0} · 완료 ${st?.completed ?? 0} · 실패 ${st?.failed ?? 0} · 대기 ${st?.pending ?? 0} · 스킵 ${st?.skipped ?? 0}`,
+        );
         // 단계 라벨
         el.append('text')
           .attr('x', segX + (segW - 2) / 2).attr('y', segY + 11)
           .attr('text-anchor', 'middle').attr('font-size', '3.8px')
-          .attr('fill', st && (st.running + st.completed + st.failed + st.pending) > 0 ? segColor : '#556')
+          .attr('fill', st && (st.running + st.completed + st.failed + st.pending + (st.skipped ?? 0)) > 0 ? segColor : '#556')
           .attr('font-family', "'JetBrains Mono', monospace")
           .text(TEAM_STAGE_LABEL[stage]);
       });
@@ -4736,6 +4740,7 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
                         <td style={{ padding: '1px 4px', color: st && st.completed > 0 ? '#4CAF50' : '#556' }}>✓{st?.completed ?? 0}</td>
                         <td style={{ padding: '1px 4px', color: st && st.failed > 0 ? '#ef4444' : '#556' }}>✗{st?.failed ?? 0}</td>
                         <td style={{ padding: '1px 4px', color: '#556' }}>⏸{st?.pending ?? 0}</td>
+                        <td style={{ padding: '1px 4px', color: st && (st.skipped ?? 0) > 0 ? '#94a3b8' : '#556' }}>↷{st?.skipped ?? 0}</td>
                       </tr>
                     );
                   })}

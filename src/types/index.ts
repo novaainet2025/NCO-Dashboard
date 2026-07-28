@@ -49,6 +49,7 @@ export interface TeamStageCount {
   running: number;
   completed: number;
   failed: number;
+  skipped: number;
 }
 
 export interface TeamWorkflow {

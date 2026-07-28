@@ -185,7 +185,17 @@ export function RightPanel({ agents, tasks, sessions, heatmap, isMessages, fleet
     tasks.filter(t => !t.team_id).slice(0, 15),
   [tasks]);
   // 이 팀에 연결된 태스크 — 전용 API 사용 (전역 recency window에 밀려도 항상 표시)
-  interface TeamTaskRow { id: string; status: string | null; assigned_to: string | null; prompt: string; stage: string; created_at: string | null }
+  interface TeamTaskRow {
+    id: string;
+    status: string | null;
+    assigned_to: string | null;
+    prompt: string;
+    stage: string;
+    created_at: string | null;
+    required?: boolean;
+    skip_reason?: string | null;
+    workflow_run_id?: string | null;
+  }
   const [teamTasks, setTeamTasks] = useState<TeamTaskRow[]>([]);
   useEffect(() => {
     if (!selectedTeam) { setTeamTasks([]); return; }
@@ -1193,12 +1203,13 @@ export function RightPanel({ agents, tasks, sessions, heatmap, isMessages, fleet
             <div style={{ color: '#3a4a5a', fontSize: 6.5, letterSpacing: 1, marginBottom: 3 }}>WORKFLOW</div>
             {([['discussion', '토론'], ['design', '설계'], ['implementation', '구현'], ['review', '리뷰'], ['verification', '검증']] as const).map(([stage, label], si) => {
               const st = selectedTeam.workflow?.[stage];
-              const total = st ? st.pending + st.running + st.completed + st.failed : 0;
+              const total = st ? st.pending + st.running + st.completed + st.failed + (st.skipped ?? 0) : 0;
               const stColor = !st || total === 0 ? '#334155'
                 : st.running > 0 ? '#22d3ee'
                 : st.failed > 0 && st.completed === 0 ? '#ef4444'
                 : st.failed > 0 && st.completed > 0 ? '#FFB74D'
-                : st.completed > 0 ? '#4CAF50' : '#334155';
+                : st.completed > 0 ? '#4CAF50'
+                : (st.skipped ?? 0) > 0 ? '#94a3b8' : '#334155';
               return (
                 <div key={stage} style={{ display: 'flex', alignItems: 'center', gap: 5, padding: '2px 0', fontSize: 7.5 }}>
                   <span style={{ color: '#445', width: 8 }}>{si + 1}</span>
@@ -1210,10 +1221,11 @@ export function RightPanel({ agents, tasks, sessions, heatmap, isMessages, fleet
                       {st.running > 0 && <span style={{ color: '#22d3ee' }}>▶{st.running} </span>}
                       {st.completed > 0 && <span style={{ color: '#4CAF50' }}>✓{st.completed} </span>}
                       {st.failed > 0 && <span style={{ color: '#ef4444' }}>✗{st.failed} </span>}
+                      {(st.skipped ?? 0) > 0 && <span style={{ color: '#94a3b8' }}>↷{st.skipped} </span>}
                       {st.pending > 0 && <span style={{ color: '#667' }}>⏸{st.pending}</span>}
                     </span>
                   ) : (
-                    <span style={{ color: '#334', marginLeft: 'auto' }}>—</span>
+                    <span style={{ color: '#455166', marginLeft: 'auto' }}>미실행</span>
                   )}
                 </div>
               );
@@ -1228,14 +1240,14 @@ export function RightPanel({ agents, tasks, sessions, heatmap, isMessages, fleet
                 const stageLabel: Record<string, string> = { discussion: '토론', design: '설계', implementation: '구현', review: '리뷰', verification: '검증' };
                 return (
                   <div key={t.id} style={{ display: 'flex', alignItems: 'center', gap: 4, fontSize: 7, padding: '1px 0' }}>
-                    <span style={{ color: t.status === 'completed' ? '#4CAF50' : (t.status === 'failed' || t.status === 'timed_out') ? '#ef4444' : '#22d3ee', flexShrink: 0 }}>
-                      {t.status === 'completed' ? '✓' : (t.status === 'failed' || t.status === 'timed_out') ? '✗' : '▶'}
+                    <span style={{ color: t.status === 'completed' ? '#4CAF50' : t.status === 'skipped' ? '#94a3b8' : (t.status === 'failed' || t.status === 'timed_out') ? '#ef4444' : '#22d3ee', flexShrink: 0 }}>
+                      {t.status === 'completed' ? '✓' : t.status === 'skipped' ? '↷' : (t.status === 'failed' || t.status === 'timed_out') ? '✗' : '▶'}
                     </span>
                     <span style={{ color: '#667', background: '#08081a', borderRadius: 2, padding: '0 3px', flexShrink: 0 }}>
-                      {stageLabel[t.stage] ?? t.stage}
+                      {stageLabel[t.stage] ?? t.stage}{t.required ? ' · 필수' : ''}
                     </span>
                     <span style={{ color: '#7a8a9a', overflow: 'hidden', whiteSpace: 'nowrap', textOverflow: 'ellipsis' }}>
-                      {(t.prompt ?? '').slice(0, 38)}
+                      {(t.skip_reason || t.prompt || '').slice(0, 38)}
                     </span>
                     {t.assigned_to && <span style={{ color: '#556', marginLeft: 'auto', flexShrink: 0 }}>{t.assigned_to}</span>}
                   </div>
