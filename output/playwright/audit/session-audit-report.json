@@ -1,0 +1,5252 @@
+{
+  "url": "http://127.0.0.1:5173/",
+  "tag": "session",
+  "at": "2026-07-30T11:54:39.622Z",
+  "steps": [
+    {
+      "name": "01-initial-desktop",
+      "note": "기본 시작 뷰포트 (1512x945)",
+      "png": "/Users/nova-ai/project/nco-dashboard/output/playwright/audit/session-01-initial-desktop.png",
+      "viewport": {
+        "w": 1512,
+        "h": 945
+      },
+      "boxes": {
+        "dock": {
+          "x": 1047.1,
+          "y": 54,
+          "w": 130.9,
+          "h": 26,
+          "right": 1178,
+          "bottom": 80
+        },
+        "topbar": {
+          "x": 0,
+          "y": 0,
+          "w": 1512,
+          "h": 42,
+          "right": 1512,
+          "bottom": 42
+        },
+        "rightPanel": {
+          "x": 1212,
+          "y": 42,
+          "w": 300,
+          "h": 903,
+          "right": 1512,
+          "bottom": 945
+        }
+      },
+      "overlaps": [],
+      "clipped": [
+        {
+          "tag": "div",
+          "cls": null,
+          "text": "[회사] nco-self개선 회사 / [대상 팀] Orchestrator",
+          "scrollW": 379,
+          "clientW": 192
+        },
+        {
+          "tag": "div",
+          "cls": null,
+          "text": "[회사] nco-self개선 회사 / 대상 팀: team_gov-engi",
+          "scrollW": 379,
+          "clientW": 192
+        }
+      ],
+      "offscreen": [
+        {
+          "tag": "button",
+          "label": "세션 목록 섹션 접기",
+          "rect": {
+            "x": 1225,
+            "y": 978.8,
+            "w": 275,
+            "h": 9,
+            "right": 1500,
+            "bottom": 987.8
+          }
+        }
+      ],
+      "tiny": [
+        {
+          "label": "Graph",
+          "w": 43,
+          "h": 14
+        },
+        {
+          "label": "업무보고",
+          "w": 47.1,
+          "h": 15
+        },
+        {
+          "label": "목표설정",
+          "w": 47.1,
+          "h": 15
+        },
+        {
+          "label": "성과보고",
+          "w": 47.1,
+          "h": 15
+        },
+        {
+          "label": "⟳ fleet",
+          "w": 50.5,
+          "h": 15
+        },
+        {
+          "label": "⚙",
+          "w": 19.4,
+          "h": 14
+        },
+        {
+          "label": "▸ HUD",
+          "w": 36,
+          "h": 16
+        },
+        {
+          "label": "▸ LIVE",
+          "w": 40.8,
+          "h": 16
+        },
+        {
+          "label": "▸ MEM",
+          "w": 36,
+          "h": 16
+        }
+      ],
+      "contrastWorst": [
+        {
+          "text": "⟳ fleet",
+          "color": "rgb(68, 68, 85)",
+          "fontSize": 9,
+          "ratio": 2.06
+        },
+        {
+          "text": "⊡ fit",
+          "color": "rgb(85, 85, 85)",
+          "fontSize": 10,
+          "ratio": 2.63
+        },
+        {
+          "text": "⏱",
+          "color": "rgb(85, 85, 102)",
+          "fontSize": 10,
+          "ratio": 2.69
+        },
+        {
+          "text": "100%",
+          "color": "rgb(74, 90, 106)",
+          "fontSize": 7,
+          "ratio": 2.79
+        },
+        {
+          "text": "실행 중인 하위 에이전트 없음",
+          "color": "rgb(74, 90, 106)",
+          "fontSize": 7,
+          "ratio": 2.84
+        },
+        {
+          "text": "활성 락 없음",
+          "color": "rgb(74, 90, 106)",
+          "fontSize": 7.5,
+          "ratio": 2.84
+        },
+        {
+          "text": "9분 전",
+          "color": "rgb(74, 90, 106)",
+          "fontSize": 6.2,
+          "ratio": 2.84
+        },
+        {
+          "text": "노드를 클릭하면 상세 정보가 표시됩니다",
+          "color": "rgb(74, 90, 106)",
+          "fontSize": 9,
+          "ratio": 2.84
+        },
+        {
+          "text": "업무보고",
+          "color": "rgb(102, 102, 119)",
+          "fontSize": 9,
+          "ratio": 3.26
+        },
+        {
+          "text": "▼ 전체 접기",
+          "color": "rgb(90, 106, 122)",
+          "fontSize": 7,
+          "ratio": 3.56
+        },
+        {
+          "text": "SUBAGENT",
+          "color": "rgb(90, 106, 122)",
+          "fontSize": 6,
+          "ratio": 3.56
+        },
+        {
+          "text": "ACTIVE DISCUSSIONS",
+          "color": "rgb(90, 106, 122)",
+          "fontSize": 6.5,
+          "ratio": 3.56
+        },
+        {
+          "text": "▼",
+          "color": "rgb(90, 106, 122)",
+          "fontSize": 7,
+          "ratio": 3.63
+        },
+        {
+          "text": "ROUTE LEGEND",
+          "color": "rgb(90, 106, 122)",
+          "fontSize": 6.5,
+          "ratio": 3.63
+        }
+      ],
+      "contrastBelow4_5": 17,
+      "contrastBelow3": 8,
+      "minFontSize": 6,
+      "fontUnder9": 24,
+      "graphNodes": 0,
+      "svgTextCount": 0
+    },
+    {
+      "name": "02-groups-collapsed",
+      "note": "그룹 접기 후 fit",
+      "png": "/Users/nova-ai/project/nco-dashboard/output/playwright/audit/session-02-groups-collapsed.png",
+      "viewport": {
+        "w": 1512,
+        "h": 945
+      },
+      "boxes": {
+        "dock": {
+          "x": 1047.1,
+          "y": 54,
+          "w": 130.9,
+          "h": 26,
+          "right": 1178,
+          "bottom": 80
+        },
+        "topbar": {
+          "x": 0,
+          "y": 0,
+          "w": 1512,
+          "h": 42,
+          "right": 1512,
+          "bottom": 42
+        },
+        "rightPanel": {
+          "x": 1212,
+          "y": 42,
+          "w": 300,
+          "h": 903,
+          "right": 1512,
+          "bottom": 945
+        }
+      },
+      "overlaps": [],
+      "clipped": [
+        {
+          "tag": "div",
+          "cls": null,
+          "text": "[회사] nco-self개선 회사 / [대상 팀] Orchestrator",
+          "scrollW": 379,
+          "clientW": 192
+        },
+        {
+          "tag": "div",
+          "cls": null,
+          "text": "[회사] nco-self개선 회사 / 대상 팀: team_gov-engi",
+          "scrollW": 379,
+          "clientW": 192
+        }
+      ],
+      "offscreen": [
+        {
+          "tag": "button",
+          "label": "세션 목록 섹션 접기",
+          "rect": {
+            "x": 1225,
+            "y": 978.8,
+            "w": 275,
+            "h": 9,
+            "right": 1500,
+            "bottom": 987.8
+          }
+        }
+      ],
+      "tiny": [
+        {
+          "label": "Graph",
+          "w": 43,
+          "h": 14
+        },
+        {
+          "label": "업무보고",
+          "w": 47.1,
+          "h": 15
+        },
+        {
+          "label": "목표설정",
+          "w": 47.1,
+          "h": 15
+        },
+        {
+          "label": "성과보고",
+          "w": 47.1,
+          "h": 15
+        },
+        {
+          "label": "⟳ fleet",
+          "w": 50.5,
+          "h": 15
+        },
+        {
+          "label": "⚙",
+          "w": 19.4,
+          "h": 14
+        },
+        {
+          "label": "▸ HUD",
+          "w": 36,
+          "h": 16
+        },
+        {
+          "label": "▸ LIVE",
+          "w": 40.8,
+          "h": 16
+        },
+        {
+          "label": "▸ MEM",
+          "w": 36,
+          "h": 16
+        }
+      ],
+      "contrastWorst": [
+        {
+          "text": "⟳ fleet",
+          "color": "rgb(68, 68, 85)",
+          "fontSize": 9,
+          "ratio": 2.06
+        },
+        {
+          "text": "⊡ fit",
+          "color": "rgb(85, 85, 85)",
+          "fontSize": 10,
+          "ratio": 2.63
+        },
+        {
+          "text": "⏱",
+          "color": "rgb(85, 85, 102)",
+          "fontSize": 10,
+          "ratio": 2.69
+        },
+        {
+          "text": "100%",
+          "color": "rgb(74, 90, 106)",
+          "fontSize": 7,
+          "ratio": 2.79
+        },
+        {
+          "text": "실행 중인 하위 에이전트 없음",
+          "color": "rgb(74, 90, 106)",
+          "fontSize": 7,
+          "ratio": 2.84
+        },
+        {
+          "text": "활성 락 없음",
+          "color": "rgb(74, 90, 106)",
+          "fontSize": 7.5,
+          "ratio": 2.84
+        },
+        {
+          "text": "9분 전",
+          "color": "rgb(74, 90, 106)",
+          "fontSize": 6.2,
+          "ratio": 2.84
+        },
+        {
+          "text": "노드를 클릭하면 상세 정보가 표시됩니다",
+          "color": "rgb(74, 90, 106)",
+          "fontSize": 9,
+          "ratio": 2.84
+        },
+        {
+          "text": "업무보고",
+          "color": "rgb(102, 102, 119)",
+          "fontSize": 9,
+          "ratio": 3.26
+        },
+        {
+          "text": "▼ 전체 접기",
+          "color": "rgb(90, 106, 122)",
+          "fontSize": 7,
+          "ratio": 3.56
+        },
+        {
+          "text": "SUBAGENT",
+          "color": "rgb(90, 106, 122)",
+          "fontSize": 6,
+          "ratio": 3.56
+        },
+        {
+          "text": "ACTIVE DISCUSSIONS",
+          "color": "rgb(90, 106, 122)",
+          "fontSize": 6.5,
+          "ratio": 3.56
+        },
+        {
+          "text": "▼",
+          "color": "rgb(90, 106, 122)",
+          "fontSize": 7,
+          "ratio": 3.63
+        },
+        {
+          "text": "ROUTE LEGEND",
+          "color": "rgb(90, 106, 122)",
+          "fontSize": 6.5,
+          "ratio": 3.63
+        }
+      ],
+      "contrastBelow4_5": 17,
+      "contrastBelow3": 8,
+      "minFontSize": 6,
+      "fontUnder9": 24,
+      "graphNodes": 0,
+      "svgTextCount": 0
+    },
+    {
+      "name": "03-groups-expanded",
+      "note": "그룹 펼치기 후 fit",
+      "png": "/Users/nova-ai/project/nco-dashboard/output/playwright/audit/session-03-groups-expanded.png",
+      "viewport": {
+        "w": 1512,
+        "h": 945
+      },
+      "boxes": {
+        "dock": {
+          "x": 1047.1,
+          "y": 54,
+          "w": 130.9,
+          "h": 26,
+          "right": 1178,
+          "bottom": 80
+        },
+        "topbar": {
+          "x": 0,
+          "y": 0,
+          "w": 1512,
+          "h": 42,
+          "right": 1512,
+          "bottom": 42
+        },
+        "rightPanel": {
+          "x": 1212,
+          "y": 42,
+          "w": 300,
+          "h": 903,
+          "right": 1512,
+          "bottom": 945
+        }
+      },
+      "overlaps": [],
+      "clipped": [
+        {
+          "tag": "div",
+          "cls": null,
+          "text": "[회사] nco-self개선 회사 / [대상 팀] Orchestrator",
+          "scrollW": 379,
+          "clientW": 192
+        },
+        {
+          "tag": "div",
+          "cls": null,
+          "text": "[회사] nco-self개선 회사 / 대상 팀: team_gov-engi",
+          "scrollW": 379,
+          "clientW": 192
+        }
+      ],
+      "offscreen": [
+        {
+          "tag": "button",
+          "label": "세션 목록 섹션 접기",
+          "rect": {
+            "x": 1225,
+            "y": 978.8,
+            "w": 275,
+            "h": 9,
+            "right": 1500,
+            "bottom": 987.8
+          }
+        }
+      ],
+      "tiny": [
+        {
+          "label": "Graph",
+          "w": 43,
+          "h": 14
+        },
+        {
+          "label": "업무보고",
+          "w": 47.1,
+          "h": 15
+        },
+        {
+          "label": "목표설정",
+          "w": 47.1,
+          "h": 15
+        },
+        {
+          "label": "성과보고",
+          "w": 47.1,
+          "h": 15
+        },
+        {
+          "label": "⟳ fleet",
+          "w": 50.5,
+          "h": 15
+        },
+        {
+          "label": "⚙",
+          "w": 19.4,
+          "h": 14
+        },
+        {
+          "label": "▸ HUD",
+          "w": 36,
+          "h": 16
+        },
+        {
+          "label": "▸ LIVE",
+          "w": 40.8,
+          "h": 16
+        },
+        {
+          "label": "▸ MEM",
+          "w": 36,
+          "h": 16
+        }
+      ],
+      "contrastWorst": [
+        {
+          "text": "⟳ fleet",
+          "color": "rgb(68, 68, 85)",
+          "fontSize": 9,
+          "ratio": 2.06
+        },
+        {
+          "text": "⊡ fit",
+          "color": "rgb(85, 85, 85)",
+          "fontSize": 10,
+          "ratio": 2.63
+        },
+        {
+          "text": "⏱",
+          "color": "rgb(85, 85, 102)",
+          "fontSize": 10,
+          "ratio": 2.69
+        },
+        {
+          "text": "100%",
+          "color": "rgb(74, 90, 106)",
+          "fontSize": 7,
+          "ratio": 2.79
+        },
+        {
+          "text": "실행 중인 하위 에이전트 없음",
+          "color": "rgb(74, 90, 106)",
+          "fontSize": 7,
+          "ratio": 2.84
+        },
+        {
+          "text": "활성 락 없음",
+          "color": "rgb(74, 90, 106)",
+          "fontSize": 7.5,
+          "ratio": 2.84
+        },
+        {
+          "text": "9분 전",
+          "color": "rgb(74, 90, 106)",
+          "fontSize": 6.2,
+          "ratio": 2.84
+        },
+        {
+          "text": "노드를 클릭하면 상세 정보가 표시됩니다",
+          "color": "rgb(74, 90, 106)",
+          "fontSize": 9,
+          "ratio": 2.84
+        },
+        {
+          "text": "업무보고",
+          "color": "rgb(102, 102, 119)",
+          "fontSize": 9,
+          "ratio": 3.26
+        },
+        {
+          "text": "▼ 전체 접기",
+          "color": "rgb(90, 106, 122)",
+          "fontSize": 7,
+          "ratio": 3.56
+        },
+        {
+          "text": "SUBAGENT",
+          "color": "rgb(90, 106, 122)",
+          "fontSize": 6,
+          "ratio": 3.56
+        },
+        {
+          "text": "ACTIVE DISCUSSIONS",
+          "color": "rgb(90, 106, 122)",
+          "fontSize": 6.5,
+          "ratio": 3.56
+        },
+        {
+          "text": "▼",
+          "color": "rgb(90, 106, 122)",
+          "fontSize": 7,
+          "ratio": 3.63
+        },
+        {
+          "text": "ROUTE LEGEND",
+          "color": "rgb(90, 106, 122)",
+          "fontSize": 6.5,
+          "ratio": 3.63
+        }
+      ],
+      "contrastBelow4_5": 17,
+      "contrastBelow3": 8,
+      "minFontSize": 6,
+      "fontUnder9": 24,
+      "graphNodes": 0,
+      "svgTextCount": 0
+    },
+    {
+      "name": "03b-hud-open",
+      "note": "HUD 펼침 (레이아웃 슬라이더 노출)",
+      "png": "/Users/nova-ai/project/nco-dashboard/output/playwright/audit/session-03b-hud-open.png",
+      "viewport": {
+        "w": 1512,
+        "h": 945
+      },
+      "boxes": {
+        "dock": {
+          "x": 1047.1,
+          "y": 54,
+          "w": 130.9,
+          "h": 26,
+          "right": 1178,
+          "bottom": 80
+        },
+        "hud": {
+          "x": 340,
+          "y": 56,
+          "w": 156,
+          "h": 144.4,
+          "right": 496,
+          "bottom": 200.4
+        },
+        "legend": {
+          "x": 340,
+          "y": 56,
+          "w": 156,
+          "h": 52.4,
+          "right": 496,
+          "bottom": 108.4
+        },
+        "layout": {
+          "x": 340,
+          "y": 114.4,
+          "w": 156,
+          "h": 86,
+          "right": 496,
+          "bottom": 200.4
+        },
+        "topbar": {
+          "x": 0,
+          "y": 0,
+          "w": 1512,
+          "h": 42,
+          "right": 1512,
+          "bottom": 42
+        },
+        "rightPanel": {
+          "x": 1212,
+          "y": 42,
+          "w": 300,
+          "h": 903,
+          "right": 1512,
+          "bottom": 945
+        }
+      },
+      "overlaps": [],
+      "clipped": [
+        {
+          "tag": "div",
+          "cls": null,
+          "text": "[회사] nco-self개선 회사 / [대상 팀] Orchestrator",
+          "scrollW": 379,
+          "clientW": 192
+        },
+        {
+          "tag": "div",
+          "cls": null,
+          "text": "[회사] nco-self개선 회사 / 대상 팀: team_gov-engi",
+          "scrollW": 379,
+          "clientW": 192
+        }
+      ],
+      "offscreen": [
+        {
+          "tag": "button",
+          "label": "세션 목록 섹션 접기",
+          "rect": {
+            "x": 1225,
+            "y": 978.8,
+            "w": 275,
+            "h": 9,
+            "right": 1500,
+            "bottom": 987.8
+          }
+        }
+      ],
+      "tiny": [
+        {
+          "label": "Graph",
+          "w": 43,
+          "h": 14
+        },
+        {
+          "label": "업무보고",
+          "w": 47.1,
+          "h": 15
+        },
+        {
+          "label": "목표설정",
+          "w": 47.1,
+          "h": 15
+        },
+        {
+          "label": "성과보고",
+          "w": 47.1,
+          "h": 15
+        },
+        {
+          "label": "⟳ fleet",
+          "w": 50.5,
+          "h": 15
+        },
+        {
+          "label": "⚙",
+          "w": 19.4,
+          "h": 14
+        },
+        {
+          "label": "▾ HUD",
+          "w": 36,
+          "h": 16
+        },
+        {
+          "label": "▸ LIVE",
+          "w": 40.8,
+          "h": 16
+        },
+        {
+          "label": "▸ MEM",
+          "w": 36,
+          "h": 16
+        },
+        {
+          "label": "그래프 노드 간격",
+          "w": 63,
+          "h": 12
+        },
+        {
+          "label": "그래프 움직임 세기",
+          "w": 63,
+          "h": 12
+        },
+        {
+          "label": "그래프 크기",
+          "w": 63,
+          "h": 12
+        }
+      ],
+      "contrastWorst": [
+        {
+          "text": "⟳ fleet",
+          "color": "rgb(68, 68, 85)",
+          "fontSize": 9,
+          "ratio": 2.06
+        },
+        {
+          "text": "⊡ fit",
+          "color": "rgb(85, 85, 85)",
+          "fontSize": 10,
+          "ratio": 2.63
+        },
+        {
+          "text": "⏱",
+          "color": "rgb(85, 85, 102)",
+          "fontSize": 10,
+          "ratio": 2.69
+        },
+        {
+          "text": "100%",
+          "color": "rgb(74, 90, 106)",
+          "fontSize": 7,
+          "ratio": 2.79
+        },
+        {
+          "text": "실행 중인 하위 에이전트 없음",
+          "color": "rgb(74, 90, 106)",
+          "fontSize": 7,
+          "ratio": 2.84
+        },
+        {
+          "text": "활성 락 없음",
+          "color": "rgb(74, 90, 106)",
+          "fontSize": 7.5,
+          "ratio": 2.84
+        },
+        {
+          "text": "9분 전",
+          "color": "rgb(74, 90, 106)",
+          "fontSize": 6.2,
+          "ratio": 2.84
+        },
+        {
+          "text": "노드를 클릭하면 상세 정보가 표시됩니다",
+          "color": "rgb(74, 90, 106)",
+          "fontSize": 9,
+          "ratio": 2.84
+        },
+        {
+          "text": "업무보고",
+          "color": "rgb(102, 102, 119)",
+          "fontSize": 9,
+          "ratio": 3.26
+        },
+        {
+          "text": "▼ 전체 접기",
+          "color": "rgb(90, 106, 122)",
+          "fontSize": 7,
+          "ratio": 3.56
+        },
+        {
+          "text": "SUBAGENT",
+          "color": "rgb(90, 106, 122)",
+          "fontSize": 6,
+          "ratio": 3.56
+        },
+        {
+          "text": "ACTIVE DISCUSSIONS",
+          "color": "rgb(90, 106, 122)",
+          "fontSize": 6.5,
+          "ratio": 3.56
+        },
+        {
+          "text": "▼",
+          "color": "rgb(90, 106, 122)",
+          "fontSize": 7,
+          "ratio": 3.63
+        },
+        {
+          "text": "ROUTE LEGEND",
+          "color": "rgb(90, 106, 122)",
+          "fontSize": 6.5,
+          "ratio": 3.63
+        }
+      ],
+      "contrastBelow4_5": 17,
+      "contrastBelow3": 8,
+      "minFontSize": 6,
+      "fontUnder9": 28,
+      "graphNodes": 0,
+      "svgTextCount": 0
+    },
+    {
+      "name": "04-spacing-75",
+      "note": "간격 75%",
+      "png": "/Users/nova-ai/project/nco-dashboard/output/playwright/audit/session-04-spacing-75.png",
+      "viewport": {
+        "w": 1512,
+        "h": 945
+      },
+      "boxes": {
+        "dock": {
+          "x": 1047.1,
+          "y": 54,
+          "w": 130.9,
+          "h": 26,
+          "right": 1178,
+          "bottom": 80
+        },
+        "hud": {
+          "x": 340,
+          "y": 56,
+          "w": 156,
+          "h": 144.4,
+          "right": 496,
+          "bottom": 200.4
+        },
+        "legend": {
+          "x": 340,
+          "y": 56,
+          "w": 156,
+          "h": 52.4,
+          "right": 496,
+          "bottom": 108.4
+        },
+        "layout": {
+          "x": 340,
+          "y": 114.4,
+          "w": 156,
+          "h": 86,
+          "right": 496,
+          "bottom": 200.4
+        },
+        "topbar": {
+          "x": 0,
+          "y": 0,
+          "w": 1512,
+          "h": 42,
+          "right": 1512,
+          "bottom": 42
+        },
+        "rightPanel": {
+          "x": 1212,
+          "y": 42,
+          "w": 300,
+          "h": 903,
+          "right": 1512,
+          "bottom": 945
+        }
+      },
+      "overlaps": [],
+      "clipped": [
+        {
+          "tag": "div",
+          "cls": null,
+          "text": "[회사] nco-self개선 회사 / [대상 팀] Orchestrator",
+          "scrollW": 379,
+          "clientW": 192
+        },
+        {
+          "tag": "div",
+          "cls": null,
+          "text": "[회사] nco-self개선 회사 / 대상 팀: team_gov-engi",
+          "scrollW": 379,
+          "clientW": 192
+        }
+      ],
+      "offscreen": [
+        {
+          "tag": "button",
+          "label": "세션 목록 섹션 접기",
+          "rect": {
+            "x": 1225,
+            "y": 978.8,
+            "w": 275,
+            "h": 9,
+            "right": 1500,
+            "bottom": 987.8
+          }
+        }
+      ],
+      "tiny": [
+        {
+          "label": "Graph",
+          "w": 43,
+          "h": 14
+        },
+        {
+          "label": "업무보고",
+          "w": 47.1,
+          "h": 15
+        },
+        {
+          "label": "목표설정",
+          "w": 47.1,
+          "h": 15
+        },
+        {
+          "label": "성과보고",
+          "w": 47.1,
+          "h": 15
+        },
+        {
+          "label": "⟳ fleet",
+          "w": 50.5,
+          "h": 15
+        },
+        {
+          "label": "⚙",
+          "w": 19.4,
+          "h": 14
+        },
+        {
+          "label": "▾ HUD",
+          "w": 36,
+          "h": 16
+        },
+        {
+          "label": "▸ LIVE",
+          "w": 40.8,
+          "h": 16
+        },
+        {
+          "label": "▸ MEM",
+          "w": 36,
+          "h": 16
+        },
+        {
+          "label": "그래프 노드 간격",
+          "w": 63,
+          "h": 12
+        },
+        {
+          "label": "그래프 움직임 세기",
+          "w": 63,
+          "h": 12
+        },
+        {
+          "label": "그래프 크기",
+          "w": 63,
+          "h": 12
+        }
+      ],
+      "contrastWorst": [
+        {
+          "text": "⟳ fleet",
+          "color": "rgb(68, 68, 85)",
+          "fontSize": 9,
+          "ratio": 2.06
+        },
+        {
+          "text": "⊡ fit",
+          "color": "rgb(85, 85, 85)",
+          "fontSize": 10,
+          "ratio": 2.63
+        },
+        {
+          "text": "⏱",
+          "color": "rgb(85, 85, 102)",
+          "fontSize": 10,
+          "ratio": 2.69
+        },
+        {
+          "text": "100%",
+          "color": "rgb(74, 90, 106)",
+          "fontSize": 7,
+          "ratio": 2.79
+        },
+        {
+          "text": "실행 중인 하위 에이전트 없음",
+          "color": "rgb(74, 90, 106)",
+          "fontSize": 7,
+          "ratio": 2.84
+        },
+        {
+          "text": "활성 락 없음",
+          "color": "rgb(74, 90, 106)",
+          "fontSize": 7.5,
+          "ratio": 2.84
+        },
+        {
+          "text": "9분 전",
+          "color": "rgb(74, 90, 106)",
+          "fontSize": 6.2,
+          "ratio": 2.84
+        },
+        {
+          "text": "노드를 클릭하면 상세 정보가 표시됩니다",
+          "color": "rgb(74, 90, 106)",
+          "fontSize": 9,
+          "ratio": 2.84
+        },
+        {
+          "text": "업무보고",
+          "color": "rgb(102, 102, 119)",
+          "fontSize": 9,
+          "ratio": 3.26
+        },
+        {
+          "text": "▼ 전체 접기",
+          "color": "rgb(90, 106, 122)",
+          "fontSize": 7,
+          "ratio": 3.56
+        },
+        {
+          "text": "SUBAGENT",
+          "color": "rgb(90, 106, 122)",
+          "fontSize": 6,
+          "ratio": 3.56
+        },
+        {
+          "text": "ACTIVE DISCUSSIONS",
+          "color": "rgb(90, 106, 122)",
+          "fontSize": 6.5,
+          "ratio": 3.56
+        },
+        {
+          "text": "▼",
+          "color": "rgb(90, 106, 122)",
+          "fontSize": 7,
+          "ratio": 3.63
+        },
+        {
+          "text": "ROUTE LEGEND",
+          "color": "rgb(90, 106, 122)",
+          "fontSize": 6.5,
+          "ratio": 3.63
+        }
+      ],
+      "contrastBelow4_5": 17,
+      "contrastBelow3": 8,
+      "minFontSize": 6,
+      "fontUnder9": 28,
+      "graphNodes": 0,
+      "svgTextCount": 0
+    },
+    {
+      "name": "05-spacing-180",
+      "note": "간격 180%",
+      "png": "/Users/nova-ai/project/nco-dashboard/output/playwright/audit/session-05-spacing-180.png",
+      "viewport": {
+        "w": 1512,
+        "h": 945
+      },
+      "boxes": {
+        "dock": {
+          "x": 1047.1,
+          "y": 54,
+          "w": 130.9,
+          "h": 26,
+          "right": 1178,
+          "bottom": 80
+        },
+        "hud": {
+          "x": 340,
+          "y": 56,
+          "w": 156,
+          "h": 144.4,
+          "right": 496,
+          "bottom": 200.4
+        },
+        "legend": {
+          "x": 340,
+          "y": 56,
+          "w": 156,
+          "h": 52.4,
+          "right": 496,
+          "bottom": 108.4
+        },
+        "layout": {
+          "x": 340,
+          "y": 114.4,
+          "w": 156,
+          "h": 86,
+          "right": 496,
+          "bottom": 200.4
+        },
+        "topbar": {
+          "x": 0,
+          "y": 0,
+          "w": 1512,
+          "h": 42,
+          "right": 1512,
+          "bottom": 42
+        },
+        "rightPanel": {
+          "x": 1212,
+          "y": 42,
+          "w": 300,
+          "h": 903,
+          "right": 1512,
+          "bottom": 945
+        }
+      },
+      "overlaps": [],
+      "clipped": [
+        {
+          "tag": "div",
+          "cls": null,
+          "text": "[회사] nco-self개선 회사 / [대상 팀] Orchestrator",
+          "scrollW": 379,
+          "clientW": 192
+        },
+        {
+          "tag": "div",
+          "cls": null,
+          "text": "[회사] nco-self개선 회사 / 대상 팀: team_gov-engi",
+          "scrollW": 379,
+          "clientW": 192
+        }
+      ],
+      "offscreen": [
+        {
+          "tag": "button",
+          "label": "세션 목록 섹션 접기",
+          "rect": {
+            "x": 1225,
+            "y": 978.8,
+            "w": 275,
+            "h": 9,
+            "right": 1500,
+            "bottom": 987.8
+          }
+        }
+      ],
+      "tiny": [
+        {
+          "label": "Graph",
+          "w": 43,
+          "h": 14
+        },
+        {
+          "label": "업무보고",
+          "w": 47.1,
+          "h": 15
+        },
+        {
+          "label": "목표설정",
+          "w": 47.1,
+          "h": 15
+        },
+        {
+          "label": "성과보고",
+          "w": 47.1,
+          "h": 15
+        },
+        {
+          "label": "⟳ fleet",
+          "w": 50.5,
+          "h": 15
+        },
+        {
+          "label": "⚙",
+          "w": 19.4,
+          "h": 14
+        },
+        {
+          "label": "▾ HUD",
+          "w": 36,
+          "h": 16
+        },
+        {
+          "label": "▸ LIVE",
+          "w": 40.8,
+          "h": 16
+        },
+        {
+          "label": "▸ MEM",
+          "w": 36,
+          "h": 16
+        },
+        {
+          "label": "그래프 노드 간격",
+          "w": 63,
+          "h": 12
+        },
+        {
+          "label": "그래프 움직임 세기",
+          "w": 63,
+          "h": 12
+        },
+        {
+          "label": "그래프 크기",
+          "w": 63,
+          "h": 12
+        }
+      ],
+      "contrastWorst": [
+        {
+          "text": "⟳ fleet",
+          "color": "rgb(68, 68, 85)",
+          "fontSize": 9,
+          "ratio": 2.06
+        },
+        {
+          "text": "⊡ fit",
+          "color": "rgb(85, 85, 85)",
+          "fontSize": 10,
+          "ratio": 2.63
+        },
+        {
+          "text": "⏱",
+          "color": "rgb(85, 85, 102)",
+          "fontSize": 10,
+          "ratio": 2.69
+        },
+        {
+          "text": "100%",
+          "color": "rgb(74, 90, 106)",
+          "fontSize": 7,
+          "ratio": 2.79
+        },
+        {
+          "text": "실행 중인 하위 에이전트 없음",
+          "color": "rgb(74, 90, 106)",
+          "fontSize": 7,
+          "ratio": 2.84
+        },
+        {
+          "text": "활성 락 없음",
+          "color": "rgb(74, 90, 106)",
+          "fontSize": 7.5,
+          "ratio": 2.84
+        },
+        {
+          "text": "9분 전",
+          "color": "rgb(74, 90, 106)",
+          "fontSize": 6.2,
+          "ratio": 2.84
+        },
+        {
+          "text": "노드를 클릭하면 상세 정보가 표시됩니다",
+          "color": "rgb(74, 90, 106)",
+          "fontSize": 9,
+          "ratio": 2.84
+        },
+        {
+          "text": "업무보고",
+          "color": "rgb(102, 102, 119)",
+          "fontSize": 9,
+          "ratio": 3.26
+        },
+        {
+          "text": "▼ 전체 접기",
+          "color": "rgb(90, 106, 122)",
+          "fontSize": 7,
+          "ratio": 3.56
+        },
+        {
+          "text": "SUBAGENT",
+          "color": "rgb(90, 106, 122)",
+          "fontSize": 6,
+          "ratio": 3.56
+        },
+        {
+          "text": "ACTIVE DISCUSSIONS",
+          "color": "rgb(90, 106, 122)",
+          "fontSize": 6.5,
+          "ratio": 3.56
+        },
+        {
+          "text": "▼",
+          "color": "rgb(90, 106, 122)",
+          "fontSize": 7,
+          "ratio": 3.63
+        },
+        {
+          "text": "ROUTE LEGEND",
+          "color": "rgb(90, 106, 122)",
+          "fontSize": 6.5,
+          "ratio": 3.63
+        }
+      ],
+      "contrastBelow4_5": 17,
+      "contrastBelow3": 8,
+      "minFontSize": 6,
+      "fontUnder9": 28,
+      "graphNodes": 1,
+      "svgTextCount": 101
+    },
+    {
+      "name": "06-overlays-all-open",
+      "note": "HUD+LIVE+MEM 동시 펼침 (최대 과밀)",
+      "png": "/Users/nova-ai/project/nco-dashboard/output/playwright/audit/session-06-overlays-all-open.png",
+      "viewport": {
+        "w": 1512,
+        "h": 945
+      },
+      "boxes": {
+        "dock": {
+          "x": 819.1,
+          "y": 54,
+          "w": 130.9,
+          "h": 26,
+          "right": 950,
+          "bottom": 80
+        },
+        "hud": {
+          "x": 340,
+          "y": 262,
+          "w": 156,
+          "h": 208.8,
+          "right": 496,
+          "bottom": 470.8
+        },
+        "ticker": {
+          "x": 270,
+          "y": 931,
+          "w": 874,
+          "h": 0,
+          "right": 1144,
+          "bottom": 931
+        },
+        "memory": {
+          "x": 968,
+          "y": 56,
+          "w": 210,
+          "h": 248,
+          "right": 1178,
+          "bottom": 304
+        },
+        "legend": {
+          "x": 340,
+          "y": 262,
+          "w": 156,
+          "h": 52.4,
+          "right": 496,
+          "bottom": 314.4
+        },
+        "layout": {
+          "x": 340,
+          "y": 384.8,
+          "w": 156,
+          "h": 86,
+          "right": 496,
+          "bottom": 470.8
+        },
+        "topbar": {
+          "x": 0,
+          "y": 0,
+          "w": 1512,
+          "h": 42,
+          "right": 1512,
+          "bottom": 42
+        },
+        "rightPanel": {
+          "x": 1212,
+          "y": 42,
+          "w": 300,
+          "h": 903,
+          "right": 1512,
+          "bottom": 945
+        }
+      },
+      "overlaps": [],
+      "clipped": [
+        {
+          "tag": "div",
+          "cls": null,
+          "text": "answer: 4건 모두 제 작업 아닙니다 (재확인, T1). ## 근거",
+          "scrollW": 278,
+          "clientW": 246
+        },
+        {
+          "tag": "div",
+          "cls": null,
+          "text": "answer: 워크트리 제거는 이미 완료됐고(06:08:36Z), 권고하",
+          "scrollW": 292,
+          "clientW": 246
+        },
+        {
+          "tag": "div",
+          "cls": null,
+          "text": "answer: 워크트리 제거는 이미 완료됐고(06:08:36Z), 권고하",
+          "scrollW": 292,
+          "clientW": 246
+        },
+        {
+          "tag": "div",
+          "cls": null,
+          "text": "[ANSWER from claude-1] 제 작업 아닙니다 — 삭제 전 ",
+          "scrollW": 280,
+          "clientW": 246
+        },
+        {
+          "tag": "div",
+          "cls": null,
+          "text": "status: NCO 워크트리 /Users/nova-ai/orca/wor",
+          "scrollW": 252,
+          "clientW": 246
+        },
+        {
+          "tag": "div",
+          "cls": null,
+          "text": "status: NCO 워크트리 /Users/nova-ai/orca/wor",
+          "scrollW": 252,
+          "clientW": 246
+        },
+        {
+          "tag": "div",
+          "cls": null,
+          "text": "[ANSWER from claude-1] 두 질문에 사실만 답합니다. #",
+          "scrollW": 261,
+          "clientW": 246
+        },
+        {
+          "tag": "div",
+          "cls": null,
+          "text": "done: nothing-to-commit (nova-use) — 대상 ",
+          "scrollW": 261,
+          "clientW": 246
+        },
+        {
+          "tag": "div",
+          "cls": null,
+          "text": "[회사] nco-self개선 회사 / [대상 팀] Orchestrator",
+          "scrollW": 379,
+          "clientW": 192
+        },
+        {
+          "tag": "div",
+          "cls": null,
+          "text": "[회사] nco-self개선 회사 / 대상 팀: team_gov-engi",
+          "scrollW": 379,
+          "clientW": 192
+        },
+        {
+          "tag": "span",
+          "cls": null,
+          "text": "▶ [컨텍스트]\nNova-AX 최고 검증 지휘관의 정기 감사 지시다",
+          "scrollW": 179,
+          "clientW": 103
+        },
+        {
+          "tag": "span",
+          "cls": null,
+          "text": "▶ [컨텍스트]\nNova-AX 최고 검증 지휘관의 정기 감사 지시다",
+          "scrollW": 179,
+          "clientW": 79
+        },
+        {
+          "tag": "span",
+          "cls": null,
+          "text": "Hermes Agent (Codex gpt-5.6-terra)",
+          "scrollW": 173,
+          "clientW": 103
+        },
+        {
+          "tag": "span",
+          "cls": null,
+          "text": "✗ 7분 전 · [팀 상시 임무 — 기능·정보구조 설계팀] (텍스트만 응",
+          "scrollW": 238,
+          "clientW": 103
+        },
+        {
+          "tag": "span",
+          "cls": null,
+          "text": "▶ [컨텍스트]\nNova-AX 최고 검증 지휘관의 정기 감사 지시다",
+          "scrollW": 179,
+          "clientW": 103
+        },
+        {
+          "tag": "span",
+          "cls": null,
+          "text": "3156",
+          "scrollW": 16,
+          "clientW": 14
+        },
+        {
+          "tag": "span",
+          "cls": null,
+          "text": "2133",
+          "scrollW": 16,
+          "clientW": 14
+        },
+        {
+          "tag": "span",
+          "cls": null,
+          "text": "1325",
+          "scrollW": 16,
+          "clientW": 14
+        },
+        {
+          "tag": "span",
+          "cls": null,
+          "text": "1199",
+          "scrollW": 16,
+          "clientW": 14
+        },
+        {
+          "tag": "span",
+          "cls": null,
+          "text": "1101",
+          "scrollW": 16,
+          "clientW": 14
+        },
+        {
+          "tag": "div",
+          "cls": null,
+          "text": "[컨텍스트] Nova-AX 최고 검증 지휘관의 정기 감사 지시다. 회사=",
+          "scrollW": 428,
+          "clientW": 275
+        },
+        {
+          "tag": "div",
+          "cls": null,
+          "text": "[컨텍스트] Nova-AX 최고 검증 지휘관의 정기 감사 지시다. 회사=",
+          "scrollW": 422,
+          "clientW": 275
+        },
+        {
+          "tag": "div",
+          "cls": null,
+          "text": "[컨텍스트] Nova-AX 최고 검증 지휘관의 정기 감사 지시다. 회사=",
+          "scrollW": 422,
+          "clientW": 275
+        },
+        {
+          "tag": "div",
+          "cls": null,
+          "text": "[컨텍스트] Nova-AX 최고 검증 지휘관의 정기 감사 지시다. 회사=",
+          "scrollW": 417,
+          "clientW": 275
+        },
+        {
+          "tag": "div",
+          "cls": null,
+          "text": "[컨텍스트] Nova-AX 최고 검증 지휘관의 정기 감사 지시다. 회사=",
+          "scrollW": 422,
+          "clientW": 275
+        },
+        {
+          "tag": "div",
+          "cls": null,
+          "text": "[컨텍스트] Nova-AX 최고 검증 지휘관의 정기 감사 지시다. 회사=",
+          "scrollW": 422,
+          "clientW": 275
+        },
+        {
+          "tag": "div",
+          "cls": null,
+          "text": "[컨텍스트] Nova-AX 최고 검증 지휘관의 정기 감사 지시다. 회사=",
+          "scrollW": 422,
+          "clientW": 275
+        },
+        {
+          "tag": "div",
+          "cls": null,
+          "text": "[컨텍스트] Nova-AX 최고 검증 지휘관의 정기 감사 지시다. 회사=",
+          "scrollW": 430,
+          "clientW": 275
+        },
+        {
+          "tag": "div",
+          "cls": null,
+          "text": "[컨텍스트] Nova-AX 최고 검증 지휘관의 정기 감사 지시다. 회사=",
+          "scrollW": 417,
+          "clientW": 275
+        },
+        {
+          "tag": "div",
+          "cls": null,
+          "text": "[팀 상시 임무 — AI 상호작용 설계팀] (텍스트만 응답, 도구/커맨드",
+          "scrollW": 456,
+          "clientW": 275
+        },
+        {
+          "tag": "div",
+          "cls": null,
+          "text": "[팀 상시 임무 — 기능·정보구조 설계팀] (텍스트만 응답, 도구/커맨드",
+          "scrollW": 463,
+          "clientW": 275
+        },
+        {
+          "tag": "div",
+          "cls": null,
+          "text": "[회사] nco-self개선 회사 / [대상 팀] Orchestrator",
+          "scrollW": 394,
+          "clientW": 275
+        },
+        {
+          "tag": "div",
+          "cls": null,
+          "text": "[회사] nco-self개선 회사 / 대상 팀: team_gov-engi",
+          "scrollW": 394,
+          "clientW": 275
+        },
+        {
+          "tag": "div",
+          "cls": null,
+          "text": "[팀 상시 임무 — 기능·정보구조 설계팀] (텍스트만 응답, 도구/커맨드",
+          "scrollW": 463,
+          "clientW": 275
+        },
+        {
+          "tag": "div",
+          "cls": null,
+          "text": "[컨텍스트] Nova-AX 최고 검증 지휘관의 반시드 교정 지시다. 회사",
+          "scrollW": 424,
+          "clientW": 275
+        },
+        {
+          "tag": "div",
+          "cls": null,
+          "text": "[컨텍스트] Nova-AX 최고 검증 지휘관의 반시드 교정 지시다. 회사",
+          "scrollW": 426,
+          "clientW": 275
+        },
+        {
+          "tag": "div",
+          "cls": null,
+          "text": "[컨텍스트] Nova-AX 최고 검증 지휘관의 반시드 교정 지시다. 회사",
+          "scrollW": 426,
+          "clientW": 275
+        },
+        {
+          "tag": "div",
+          "cls": null,
+          "text": "[컨텍스트] Nova-AX 최고 검증 지휘관의 반시드 교정 지시다. 회사",
+          "scrollW": 432,
+          "clientW": 275
+        },
+        {
+          "tag": "div",
+          "cls": null,
+          "text": "[컨텍스트] Nova-AX 최고 검증 지휘관의 정기 감사 지시다. 회사=",
+          "scrollW": 450,
+          "clientW": 275
+        },
+        {
+          "tag": "div",
+          "cls": null,
+          "text": "[컨텍스트] Nova-AX 최고 검증 지휘관의 정기 감사 지시다. 회사=",
+          "scrollW": 442,
+          "clientW": 275
+        },
+        {
+          "tag": "div",
+          "cls": null,
+          "text": "[컨텍스트] Nova-AX 최고 검증 지휘관의 반시드 교정 지시다. 회사",
+          "scrollW": 440,
+          "clientW": 275
+        },
+        {
+          "tag": "div",
+          "cls": null,
+          "text": "[컨텍스트] Nova-AX 최고 검증 지휘관의 정기 감사 지시다. 회사=",
+          "scrollW": 452,
+          "clientW": 275
+        },
+        {
+          "tag": "div",
+          "cls": null,
+          "text": "[컨텍스트] Nova-AX 최고 검증 지휘관의 반시드 교정 지시다. 회사",
+          "scrollW": 424,
+          "clientW": 275
+        },
+        {
+          "tag": "div",
+          "cls": null,
+          "text": "[컨텍스트] Nova-AX 최고 검증 지휘관의 정기 감사 지시다. 회사=",
+          "scrollW": 422,
+          "clientW": 275
+        },
+        {
+          "tag": "div",
+          "cls": null,
+          "text": "[컨텍스트] Nova-AX 최고 검증 지휘관의 정기 감사 지시다. 회사=",
+          "scrollW": 422,
+          "clientW": 275
+        },
+        {
+          "tag": "div",
+          "cls": null,
+          "text": "[컨텍스트] Nova-AX 최고 검증 지휘관의 정기 감사 지시다. 회사=",
+          "scrollW": 422,
+          "clientW": 275
+        },
+        {
+          "tag": "div",
+          "cls": null,
+          "text": "[컨텍스트] Nova-AX 최고 검증 지휘관의 정기 감사 지시다. 회사=",
+          "scrollW": 417,
+          "clientW": 275
+        },
+        {
+          "tag": "div",
+          "cls": null,
+          "text": "[컨텍스트] Nova-AX 최고 검증 지휘관의 정기 감사 지시다. 회사=",
+          "scrollW": 422,
+          "clientW": 275
+        },
+        {
+          "tag": "span",
+          "cls": null,
+          "text": "nco.db 2>&1; echo \"=== impl files ===\"; ",
+          "scrollW": 181,
+          "clientW": 139
+        },
+        {
+          "tag": "span",
+          "cls": null,
+          "text": "cursor-agent, ollama, claude-code+3",
+          "scrollW": 137,
+          "clientW": 80
+        },
+        {
+          "tag": "span",
+          "cls": null,
+          "text": "claude-code, cursor-agent, hermes+3",
+          "scrollW": 137,
+          "clientW": 80
+        },
+        {
+          "tag": "span",
+          "cls": null,
+          "text": "cursor-agent, claude-code, ollama+3",
+          "scrollW": 137,
+          "clientW": 80
+        },
+        {
+          "tag": "div",
+          "cls": null,
+          "text": "4건 모두 제 작업 아닙니다 (재확인, T1).\n\n## 근거\n- 제 워크",
+          "scrollW": 353,
+          "clientW": 263
+        },
+        {
+          "tag": "div",
+          "cls": null,
+          "text": "워크트리 제거는 이미 완료됐고(06:08:36Z), 권고하신 보존 조치는",
+          "scrollW": 402,
+          "clientW": 263
+        },
+        {
+          "tag": "div",
+          "cls": null,
+          "text": "question: claude-6. 지휘자님 위임 2건이 failed 로",
+          "scrollW": 372,
+          "clientW": 263
+        },
+        {
+          "tag": "div",
+          "cls": null,
+          "text": "claude-3. [판정 J — 검증기준 1을 배포 없이 닫았습니다. 커",
+          "scrollW": 373,
+          "clientW": 263
+        },
+        {
+          "tag": "div",
+          "cls": null,
+          "text": "error: claude-7. [제 직전 완료 보고 보정 — 수정은 맞지",
+          "scrollW": 392,
+          "clientW": 263
+        },
+        {
+          "tag": "div",
+          "cls": null,
+          "text": "question: claude-4. 대기 중인 두 건에 새 데이터가 나왔",
+          "scrollW": 372,
+          "clientW": 263
+        },
+        {
+          "tag": "div",
+          "cls": null,
+          "text": "error: [지휘자 정정] vm-recipe 건 — 제 판정이 두 번 ",
+          "scrollW": 363,
+          "clientW": 263
+        },
+        {
+          "tag": "div",
+          "cls": null,
+          "text": "{\"host\": \"nova-macstudio\", \"agents\": [{\"",
+          "scrollW": 321,
+          "clientW": 263
+        },
+        {
+          "tag": "span",
+          "cls": null,
+          "text": "4건 모두 제 작업 아닙니다 (재확인, T1). ## 근거 - 제 워크트",
+          "scrollW": 270,
+          "clientW": 171
+        },
+        {
+          "tag": "span",
+          "cls": null,
+          "text": "워크트리 제거는 이미 완료됐고(06:08:36Z), 권고하신 보존 조치는",
+          "scrollW": 293,
+          "clientW": 171
+        },
+        {
+          "tag": "span",
+          "cls": null,
+          "text": "워크트리 제거는 이미 완료됐고(06:08:36Z), 권고하신 보존 조치는",
+          "scrollW": 293,
+          "clientW": 171
+        },
+        {
+          "tag": "span",
+          "cls": null,
+          "text": "[ANSWER from claude-1] 제 작업 아닙니다 — 삭제 전 ",
+          "scrollW": 268,
+          "clientW": 171
+        },
+        {
+          "tag": "span",
+          "cls": null,
+          "text": "NCO 워크트리 /Users/nova-ai/orca/workspaces/",
+          "scrollW": 253,
+          "clientW": 169
+        },
+        {
+          "tag": "span",
+          "cls": null,
+          "text": "NCO 워크트리 /Users/nova-ai/orca/workspaces/",
+          "scrollW": 253,
+          "clientW": 169
+        },
+        {
+          "tag": "span",
+          "cls": null,
+          "text": "[ANSWER from claude-1] 두 질문에 사실만 답합니다. #",
+          "scrollW": 253,
+          "clientW": 171
+        },
+        {
+          "tag": "span",
+          "cls": null,
+          "text": "nothing-to-commit (nova-use) — 대상 오인입니다.",
+          "scrollW": 260,
+          "clientW": 169
+        }
+      ],
+      "offscreen": [
+        {
+          "tag": "button",
+          "label": "리더보드 섹션 접기",
+          "rect": {
+            "x": 1225,
+            "y": 1228.3,
+            "w": 233,
+            "h": 9,
+            "right": 1458,
+            "bottom": 1237.3
+          }
+        },
+        {
+          "tag": "button",
+          "label": "실패 히트맵 섹션 펼치기",
+          "rect": {
+            "x": 1225,
+            "y": 1433.8,
+            "w": 244.5,
+            "h": 9,
+            "right": 1469.5,
+            "bottom": 1442.8
+          }
+        },
+        {
+          "tag": "button",
+          "label": "메모리 통계 섹션 펼치기",
+          "rect": {
+            "x": 1225,
+            "y": 1459.8,
+            "w": 206.1,
+            "h": 9,
+            "right": 1431.1,
+            "bottom": 1468.8
+          }
+        },
+        {
+          "tag": "button",
+          "label": "세션 로그 섹션 접기",
+          "rect": {
+            "x": 1225,
+            "y": 1485.8,
+            "w": 275,
+            "h": 9,
+            "right": 1500,
+            "bottom": 1494.8
+          }
+        },
+        {
+          "tag": "button",
+          "label": "태스크 타임라인 섹션 접기",
+          "rect": {
+            "x": 1225,
+            "y": 1577.3,
+            "w": 123.3,
+            "h": 9,
+            "right": 1348.3,
+            "bottom": 1586.3
+          }
+        },
+        {
+          "tag": "button",
+          "label": "CSV↓",
+          "rect": {
+            "x": 1351.3,
+            "y": 1575.8,
+            "w": 27.3,
+            "h": 12,
+            "right": 1378.6,
+            "bottom": 1587.8
+          }
+        },
+        {
+          "tag": "button",
+          "label": "JSON↓",
+          "rect": {
+            "x": 1380.6,
+            "y": 1575.8,
+            "w": 31.2,
+            "h": 12,
+            "right": 1411.8,
+            "bottom": 1587.8
+          }
+        },
+        {
+          "tag": "button",
+          "label": "전체",
+          "rect": {
+            "x": 1414.8,
+            "y": 1574.8,
+            "w": 26.1,
+            "h": 14,
+            "right": 1440.9,
+            "bottom": 1588.8
+          }
+        },
+        {
+          "tag": "button",
+          "label": "▶",
+          "rect": {
+            "x": 1443.9,
+            "y": 1575.8,
+            "w": 18.1,
+            "h": 12,
+            "right": 1462,
+            "bottom": 1587.8
+          }
+        },
+        {
+          "tag": "button",
+          "label": "✗",
+          "rect": {
+            "x": 1465,
+            "y": 1575.8,
+            "w": 16.2,
+            "h": 12,
+            "right": 1481.2,
+            "bottom": 1587.8
+          }
+        },
+        {
+          "tag": "button",
+          "label": "✓",
+          "rect": {
+            "x": 1484.2,
+            "y": 1575.8,
+            "w": 15.8,
+            "h": 12,
+            "right": 1500,
+            "bottom": 1587.8
+          }
+        },
+        {
+          "tag": "button",
+          "label": "ALL",
+          "rect": {
+            "x": 1225,
+            "y": 1591.8,
+            "w": 21.7,
+            "h": 12,
+            "right": 1246.7,
+            "bottom": 1603.8
+          }
+        },
+        {
+          "tag": "button",
+          "label": "discussion",
+          "rect": {
+            "x": 1249.7,
+            "y": 1591.8,
+            "w": 49,
+            "h": 12,
+            "right": 1298.7,
+            "bottom": 1603.8
+          }
+        },
+        {
+          "tag": "button",
+          "label": "task",
+          "rect": {
+            "x": 1301.7,
+            "y": 1591.8,
+            "w": 25.6,
+            "h": 12,
+            "right": 1327.3,
+            "bottom": 1603.8
+          }
+        },
+        {
+          "tag": "button",
+          "label": "프로젝트 현황 섹션 접기",
+          "rect": {
+            "x": 1225,
+            "y": 1906.3,
+            "w": 232.4,
+            "h": 9,
+            "right": 1457.4,
+            "bottom": 1915.3
+          }
+        },
+        {
+          "tag": "button",
+          "label": "세션 목록 섹션 접기",
+          "rect": {
+            "x": 1225,
+            "y": 2180.3,
+            "w": 216.6,
+            "h": 9,
+            "right": 1441.6,
+            "bottom": 2189.3
+          }
+        },
+        {
+          "tag": "button",
+          "label": "플릿 상태 섹션 접기",
+          "rect": {
+            "x": 1225,
+            "y": 2323.8,
+            "w": 275,
+            "h": 9,
+            "right": 1500,
+            "bottom": 2332.8
+          }
+        }
+      ],
+      "tiny": [
+        {
+          "label": "Graph",
+          "w": 43,
+          "h": 14
+        },
+        {
+          "label": "업무보고",
+          "w": 47.1,
+          "h": 15
+        },
+        {
+          "label": "목표설정",
+          "w": 47.1,
+          "h": 15
+        },
+        {
+          "label": "성과보고",
+          "w": 47.1,
+          "h": 15
+        },
+        {
+          "label": "⚠ 7",
+          "w": 30.2,
+          "h": 14
+        },
+        {
+          "label": "▾ HUD",
+          "w": 36,
+          "h": 16
+        },
+        {
+          "label": "▾ LIVE",
+          "w": 40.8,
+          "h": 16
+        },
+        {
+          "label": "▾ MEM",
+          "w": 36,
+          "h": 16
+        },
+        {
+          "label": "그래프 노드 간격",
+          "w": 63,
+          "h": 12
+        },
+        {
+          "label": "그래프 움직임 세기",
+          "w": 63,
+          "h": 12
+        },
+        {
+          "label": "그래프 크기",
+          "w": 63,
+          "h": 12
+        }
+      ],
+      "contrastWorst": [
+        {
+          "text": "00",
+          "color": "rgb(30, 30, 46)",
+          "fontSize": 6,
+          "ratio": 1.23
+        },
+        {
+          "text": "·",
+          "color": "rgb(58, 58, 94)",
+          "fontSize": 7,
+          "ratio": 1.84
+        },
+        {
+          "text": "UTC",
+          "color": "rgb(51, 68, 85)",
+          "fontSize": 6,
+          "ratio": 2.02
+        },
+        {
+          "text": "⟳ fleet",
+          "color": "rgb(68, 68, 85)",
+          "fontSize": 9,
+          "ratio": 2.06
+        },
+        {
+          "text": "○",
+          "color": "rgb(68, 68, 68)",
+          "fontSize": 8,
+          "ratio": 2.07
+        },
+        {
+          "text": "ALL",
+          "color": "rgb(136, 153, 170)",
+          "fontSize": 6.5,
+          "ratio": 2.17
+        },
+        {
+          "text": "7. 30.",
+          "color": "rgb(58, 74, 90)",
+          "fontSize": 6,
+          "ratio": 2.22
+        },
+        {
+          "text": "—",
+          "color": "rgb(58, 74, 90)",
+          "fontSize": 6.5,
+          "ratio": 2.22
+        },
+        {
+          "text": "최근 8건",
+          "color": "rgb(58, 74, 90)",
+          "fontSize": 7,
+          "ratio": 2.22
+        },
+        {
+          "text": "15:11",
+          "color": "rgb(58, 74, 90)",
+          "fontSize": 6,
+          "ratio": 2.22
+        },
+        {
+          "text": "⊡ fit",
+          "color": "rgb(85, 85, 85)",
+          "fontSize": 10,
+          "ratio": 2.63
+        },
+        {
+          "text": "✗ 7분 전 · [팀 상시 임무 — 기능·정보구",
+          "color": "rgb(68, 85, 102)",
+          "fontSize": 6.5,
+          "ratio": 2.63
+        },
+        {
+          "text": "⏱",
+          "color": "rgb(85, 85, 102)",
+          "fontSize": 10,
+          "ratio": 2.69
+        },
+        {
+          "text": "100%",
+          "color": "rgb(74, 90, 106)",
+          "fontSize": 7,
+          "ratio": 2.79
+        }
+      ],
+      "contrastBelow4_5": 50,
+      "contrastBelow3": 19,
+      "minFontSize": 5.5,
+      "fontUnder9": 131,
+      "graphNodes": 1,
+      "svgTextCount": 123
+    },
+    {
+      "name": "07-right-panel-collapsed",
+      "note": "우측 패널 접힘",
+      "png": "/Users/nova-ai/project/nco-dashboard/output/playwright/audit/session-07-right-panel-collapsed.png",
+      "viewport": {
+        "w": 1512,
+        "h": 945
+      },
+      "boxes": {
+        "dock": {
+          "x": 1124.1,
+          "y": 54,
+          "w": 130.9,
+          "h": 26,
+          "right": 1255,
+          "bottom": 80
+        },
+        "hud": {
+          "x": 340,
+          "y": 262,
+          "w": 156,
+          "h": 208.8,
+          "right": 496,
+          "bottom": 470.8
+        },
+        "ticker": {
+          "x": 270,
+          "y": 931,
+          "w": 1179,
+          "h": 0,
+          "right": 1449,
+          "bottom": 931
+        },
+        "memory": {
+          "x": 1273,
+          "y": 56,
+          "w": 210,
+          "h": 248,
+          "right": 1483,
+          "bottom": 304
+        },
+        "legend": {
+          "x": 340,
+          "y": 262,
+          "w": 156,
+          "h": 52.4,
+          "right": 496,
+          "bottom": 314.4
+        },
+        "layout": {
+          "x": 340,
+          "y": 384.8,
+          "w": 156,
+          "h": 86,
+          "right": 496,
+          "bottom": 470.8
+        },
+        "topbar": {
+          "x": 0,
+          "y": 0,
+          "w": 1512,
+          "h": 42,
+          "right": 1512,
+          "bottom": 42
+        },
+        "rightPanel": {
+          "x": 1512,
+          "y": 42,
+          "w": 0,
+          "h": 903,
+          "right": 1512,
+          "bottom": 945
+        }
+      },
+      "overlaps": [],
+      "clipped": [
+        {
+          "tag": "span",
+          "cls": null,
+          "text": "discussion/active",
+          "scrollW": 66,
+          "clientW": 48
+        },
+        {
+          "tag": "span",
+          "cls": null,
+          "text": "discussion/active",
+          "scrollW": 66,
+          "clientW": 48
+        },
+        {
+          "tag": "span",
+          "cls": null,
+          "text": "discussion/completed",
+          "scrollW": 78,
+          "clientW": 48
+        },
+        {
+          "tag": "span",
+          "cls": null,
+          "text": "discussion/completed",
+          "scrollW": 78,
+          "clientW": 48
+        },
+        {
+          "tag": "span",
+          "cls": null,
+          "text": "collab/closed",
+          "scrollW": 51,
+          "clientW": 48
+        },
+        {
+          "tag": "span",
+          "cls": null,
+          "text": "discussion/completed",
+          "scrollW": 78,
+          "clientW": 48
+        },
+        {
+          "tag": "span",
+          "cls": null,
+          "text": "collab/closed",
+          "scrollW": 51,
+          "clientW": 48
+        },
+        {
+          "tag": "span",
+          "cls": null,
+          "text": "collab/closed",
+          "scrollW": 51,
+          "clientW": 48
+        },
+        {
+          "tag": "span",
+          "cls": null,
+          "text": "collab/closed",
+          "scrollW": 51,
+          "clientW": 48
+        },
+        {
+          "tag": "span",
+          "cls": null,
+          "text": "3156",
+          "scrollW": 16,
+          "clientW": 14
+        },
+        {
+          "tag": "span",
+          "cls": null,
+          "text": "2133",
+          "scrollW": 16,
+          "clientW": 14
+        },
+        {
+          "tag": "span",
+          "cls": null,
+          "text": "1325",
+          "scrollW": 16,
+          "clientW": 14
+        },
+        {
+          "tag": "span",
+          "cls": null,
+          "text": "1199",
+          "scrollW": 16,
+          "clientW": 14
+        },
+        {
+          "tag": "span",
+          "cls": null,
+          "text": "1101",
+          "scrollW": 16,
+          "clientW": 14
+        },
+        {
+          "tag": "div",
+          "cls": null,
+          "text": "[컨텍스트] Nova-AX 최고 검증 지휘관의 정기 감사 지시다. 회사=",
+          "scrollW": 428,
+          "clientW": 16
+        },
+        {
+          "tag": "div",
+          "cls": null,
+          "text": "[컨텍스트] Nova-AX 최고 검증 지휘관의 정기 감사 지시다. 회사=",
+          "scrollW": 422,
+          "clientW": 16
+        },
+        {
+          "tag": "div",
+          "cls": null,
+          "text": "[컨텍스트] Nova-AX 최고 검증 지휘관의 정기 감사 지시다. 회사=",
+          "scrollW": 422,
+          "clientW": 16
+        },
+        {
+          "tag": "div",
+          "cls": null,
+          "text": "[컨텍스트] Nova-AX 최고 검증 지휘관의 정기 감사 지시다. 회사=",
+          "scrollW": 417,
+          "clientW": 16
+        },
+        {
+          "tag": "div",
+          "cls": null,
+          "text": "[컨텍스트] Nova-AX 최고 검증 지휘관의 정기 감사 지시다. 회사=",
+          "scrollW": 422,
+          "clientW": 16
+        },
+        {
+          "tag": "div",
+          "cls": null,
+          "text": "[컨텍스트] Nova-AX 최고 검증 지휘관의 정기 감사 지시다. 회사=",
+          "scrollW": 422,
+          "clientW": 16
+        },
+        {
+          "tag": "div",
+          "cls": null,
+          "text": "[컨텍스트] Nova-AX 최고 검증 지휘관의 정기 감사 지시다. 회사=",
+          "scrollW": 422,
+          "clientW": 16
+        },
+        {
+          "tag": "div",
+          "cls": null,
+          "text": "[컨텍스트] Nova-AX 최고 검증 지휘관의 정기 감사 지시다. 회사=",
+          "scrollW": 430,
+          "clientW": 16
+        },
+        {
+          "tag": "div",
+          "cls": null,
+          "text": "[컨텍스트] Nova-AX 최고 검증 지휘관의 정기 감사 지시다. 회사=",
+          "scrollW": 417,
+          "clientW": 16
+        },
+        {
+          "tag": "div",
+          "cls": null,
+          "text": "[팀 상시 임무 — AI 상호작용 설계팀] (텍스트만 응답, 도구/커맨드",
+          "scrollW": 456,
+          "clientW": 16
+        },
+        {
+          "tag": "div",
+          "cls": null,
+          "text": "[팀 상시 임무 — 기능·정보구조 설계팀] (텍스트만 응답, 도구/커맨드",
+          "scrollW": 463,
+          "clientW": 16
+        },
+        {
+          "tag": "div",
+          "cls": null,
+          "text": "[회사] nco-self개선 회사 / [대상 팀] Orchestrator",
+          "scrollW": 394,
+          "clientW": 16
+        },
+        {
+          "tag": "div",
+          "cls": null,
+          "text": "이 파일의 타입 오류를 고쳐라",
+          "scrollW": 112,
+          "clientW": 16
+        },
+        {
+          "tag": "div",
+          "cls": null,
+          "text": "[회사] nco-self개선 회사 / 대상 팀: team_gov-engi",
+          "scrollW": 394,
+          "clientW": 16
+        },
+        {
+          "tag": "div",
+          "cls": null,
+          "text": "[팀 상시 임무 — 기능·정보구조 설계팀] (텍스트만 응답, 도구/커맨드",
+          "scrollW": 463,
+          "clientW": 16
+        },
+        {
+          "tag": "div",
+          "cls": null,
+          "text": "[컨텍스트] Nova-AX 최고 검증 지휘관의 반시드 교정 지시다. 회사",
+          "scrollW": 424,
+          "clientW": 16
+        },
+        {
+          "tag": "div",
+          "cls": null,
+          "text": "[컨텍스트] Nova-AX 최고 검증 지휘관의 반시드 교정 지시다. 회사",
+          "scrollW": 426,
+          "clientW": 16
+        },
+        {
+          "tag": "div",
+          "cls": null,
+          "text": "[컨텍스트] Nova-AX 최고 검증 지휘관의 반시드 교정 지시다. 회사",
+          "scrollW": 426,
+          "clientW": 16
+        },
+        {
+          "tag": "div",
+          "cls": null,
+          "text": "[컨텍스트] Nova-AX 최고 검증 지휘관의 반시드 교정 지시다. 회사",
+          "scrollW": 432,
+          "clientW": 16
+        },
+        {
+          "tag": "div",
+          "cls": null,
+          "text": "ping",
+          "scrollW": 34,
+          "clientW": 16
+        },
+        {
+          "tag": "div",
+          "cls": null,
+          "text": "[컨텍스트] Nova-AX 최고 검증 지휘관의 정기 감사 지시다. 회사=",
+          "scrollW": 450,
+          "clientW": 16
+        },
+        {
+          "tag": "div",
+          "cls": null,
+          "text": "[컨텍스트] Nova-AX 최고 검증 지휘관의 정기 감사 지시다. 회사=",
+          "scrollW": 442,
+          "clientW": 16
+        },
+        {
+          "tag": "div",
+          "cls": null,
+          "text": "[컨텍스트] Nova-AX 최고 검증 지휘관의 반시드 교정 지시다. 회사",
+          "scrollW": 440,
+          "clientW": 16
+        },
+        {
+          "tag": "div",
+          "cls": null,
+          "text": "[컨텍스트] Nova-AX 최고 검증 지휘관의 정기 감사 지시다. 회사=",
+          "scrollW": 452,
+          "clientW": 16
+        },
+        {
+          "tag": "div",
+          "cls": null,
+          "text": "[컨텍스트] Nova-AX 최고 검증 지휘관의 반시드 교정 지시다. 회사",
+          "scrollW": 424,
+          "clientW": 16
+        },
+        {
+          "tag": "div",
+          "cls": null,
+          "text": "[컨텍스트] Nova-AX 최고 검증 지휘관의 정기 감사 지시다. 회사=",
+          "scrollW": 422,
+          "clientW": 16
+        },
+        {
+          "tag": "div",
+          "cls": null,
+          "text": "[컨텍스트] Nova-AX 최고 검증 지휘관의 정기 감사 지시다. 회사=",
+          "scrollW": 422,
+          "clientW": 16
+        },
+        {
+          "tag": "div",
+          "cls": null,
+          "text": "[컨텍스트] Nova-AX 최고 검증 지휘관의 정기 감사 지시다. 회사=",
+          "scrollW": 422,
+          "clientW": 16
+        },
+        {
+          "tag": "div",
+          "cls": null,
+          "text": "[컨텍스트] Nova-AX 최고 검증 지휘관의 정기 감사 지시다. 회사=",
+          "scrollW": 417,
+          "clientW": 16
+        },
+        {
+          "tag": "div",
+          "cls": null,
+          "text": "[컨텍스트] Nova-AX 최고 검증 지휘관의 정기 감사 지시다. 회사=",
+          "scrollW": 422,
+          "clientW": 16
+        },
+        {
+          "tag": "div",
+          "cls": null,
+          "text": "4건 모두 제 작업 아닙니다 (재확인, T1).\n\n## 근거\n- 제 워크",
+          "scrollW": 353,
+          "clientW": 9
+        },
+        {
+          "tag": "div",
+          "cls": null,
+          "text": "워크트리 제거는 이미 완료됐고(06:08:36Z), 권고하신 보존 조치는",
+          "scrollW": 402,
+          "clientW": 9
+        },
+        {
+          "tag": "div",
+          "cls": null,
+          "text": "question: claude-6. 지휘자님 위임 2건이 failed 로",
+          "scrollW": 372,
+          "clientW": 9
+        },
+        {
+          "tag": "div",
+          "cls": null,
+          "text": "claude-3. [판정 J — 검증기준 1을 배포 없이 닫았습니다. 커",
+          "scrollW": 373,
+          "clientW": 9
+        },
+        {
+          "tag": "div",
+          "cls": null,
+          "text": "error: claude-7. [제 직전 완료 보고 보정 — 수정은 맞지",
+          "scrollW": 392,
+          "clientW": 9
+        },
+        {
+          "tag": "div",
+          "cls": null,
+          "text": "question: claude-4. 대기 중인 두 건에 새 데이터가 나왔",
+          "scrollW": 372,
+          "clientW": 9
+        },
+        {
+          "tag": "div",
+          "cls": null,
+          "text": "error: [지휘자 정정] vm-recipe 건 — 제 판정이 두 번 ",
+          "scrollW": 363,
+          "clientW": 9
+        },
+        {
+          "tag": "div",
+          "cls": null,
+          "text": "{\"host\": \"nova-macstudio\", \"agents\": [{\"",
+          "scrollW": 321,
+          "clientW": 9
+        }
+      ],
+      "offscreen": [
+        {
+          "tag": "button",
+          "label": "A−",
+          "rect": {
+            "x": 1523,
+            "y": 59.6,
+            "w": 22.8,
+            "h": 14.8,
+            "right": 1545.8,
+            "bottom": 74.4
+          }
+        },
+        {
+          "tag": "button",
+          "label": "A+",
+          "rect": {
+            "x": 1581.8,
+            "y": 59.6,
+            "w": 22.8,
+            "h": 14.8,
+            "right": 1604.6,
+            "bottom": 74.4
+          }
+        },
+        {
+          "tag": "button",
+          "label": "reset",
+          "rect": {
+            "x": 1608.6,
+            "y": 61,
+            "w": 31,
+            "h": 12,
+            "right": 1639.6,
+            "bottom": 73
+          }
+        },
+        {
+          "tag": "button",
+          "label": "▼ 전체 접기",
+          "rect": {
+            "x": 1647.6,
+            "y": 45,
+            "w": 20.1,
+            "h": 44,
+            "right": 1667.7,
+            "bottom": 89
+          }
+        },
+        {
+          "tag": "button",
+          "label": "통신 관제 접기",
+          "rect": {
+            "x": 1525,
+            "y": 101,
+            "w": 0,
+            "h": 27,
+            "right": 1525,
+            "bottom": 128
+          }
+        },
+        {
+          "tag": "button",
+          "label": "협업 섹션 접기",
+          "rect": {
+            "x": 1525,
+            "y": 1740,
+            "w": 0,
+            "h": 27,
+            "right": 1525,
+            "bottom": 1767
+          }
+        },
+        {
+          "tag": "button",
+          "label": "리더보드 섹션 접기",
+          "rect": {
+            "x": 1525,
+            "y": 3141.5,
+            "w": 0,
+            "h": 9,
+            "right": 1525,
+            "bottom": 3150.5
+          }
+        },
+        {
+          "tag": "button",
+          "label": "실패 히트맵 섹션 펼치기",
+          "rect": {
+            "x": 1525,
+            "y": 3351,
+            "w": 0,
+            "h": 27,
+            "right": 1525,
+            "bottom": 3378
+          }
+        },
+        {
+          "tag": "button",
+          "label": "메모리 통계 섹션 펼치기",
+          "rect": {
+            "x": 1525,
+            "y": 3401.5,
+            "w": 0,
+            "h": 27,
+            "right": 1525,
+            "bottom": 3428.5
+          }
+        },
+        {
+          "tag": "button",
+          "label": "세션 로그 섹션 접기",
+          "rect": {
+            "x": 1525,
+            "y": 3452,
+            "w": 0,
+            "h": 27,
+            "right": 1525,
+            "bottom": 3479
+          }
+        },
+        {
+          "tag": "button",
+          "label": "태스크 타임라인 섹션 접기",
+          "rect": {
+            "x": 1525,
+            "y": 3561,
+            "w": 0,
+            "h": 18,
+            "right": 1525,
+            "bottom": 3579
+          }
+        },
+        {
+          "tag": "button",
+          "label": "CSV↓",
+          "rect": {
+            "x": 1528,
+            "y": 3564,
+            "w": 27.3,
+            "h": 12,
+            "right": 1555.3,
+            "bottom": 3576
+          }
+        },
+        {
+          "tag": "button",
+          "label": "JSON↓",
+          "rect": {
+            "x": 1557.3,
+            "y": 3564,
+            "w": 31.2,
+            "h": 12,
+            "right": 1588.5,
+            "bottom": 3576
+          }
+        },
+        {
+          "tag": "button",
+          "label": "전체",
+          "rect": {
+            "x": 1591.5,
+            "y": 3559,
+            "w": 20.1,
+            "h": 22,
+            "right": 1611.5,
+            "bottom": 3581
+          }
+        },
+        {
+          "tag": "button",
+          "label": "▶",
+          "rect": {
+            "x": 1614.5,
+            "y": 3564,
+            "w": 18.1,
+            "h": 12,
+            "right": 1632.6,
+            "bottom": 3576
+          }
+        },
+        {
+          "tag": "button",
+          "label": "✗",
+          "rect": {
+            "x": 1635.6,
+            "y": 3564,
+            "w": 16.2,
+            "h": 12,
+            "right": 1651.8,
+            "bottom": 3576
+          }
+        },
+        {
+          "tag": "button",
+          "label": "✓",
+          "rect": {
+            "x": 1654.8,
+            "y": 3564,
+            "w": 15.8,
+            "h": 12,
+            "right": 1670.7,
+            "bottom": 3576
+          }
+        },
+        {
+          "tag": "button",
+          "label": "ALL",
+          "rect": {
+            "x": 1525,
+            "y": 3584,
+            "w": 21.7,
+            "h": 12,
+            "right": 1546.7,
+            "bottom": 3596
+          }
+        },
+        {
+          "tag": "button",
+          "label": "discussion",
+          "rect": {
+            "x": 1525,
+            "y": 3599,
+            "w": 49,
+            "h": 12,
+            "right": 1574,
+            "bottom": 3611
+          }
+        },
+        {
+          "tag": "button",
+          "label": "task",
+          "rect": {
+            "x": 1525,
+            "y": 3614,
+            "w": 25.6,
+            "h": 12,
+            "right": 1550.6,
+            "bottom": 3626
+          }
+        },
+        {
+          "tag": "button",
+          "label": "프로젝트 현황 섹션 접기",
+          "rect": {
+            "x": 1525,
+            "y": 3936,
+            "w": 0,
+            "h": 18,
+            "right": 1525,
+            "bottom": 3954
+          }
+        },
+        {
+          "tag": "button",
+          "label": "세션 목록 섹션 접기",
+          "rect": {
+            "x": 1525,
+            "y": 4226,
+            "w": 0,
+            "h": 18,
+            "right": 1525,
+            "bottom": 4244
+          }
+        },
+        {
+          "tag": "button",
+          "label": "플릿 상태 섹션 접기",
+          "rect": {
+            "x": 1525,
+            "y": 4378,
+            "w": 0,
+            "h": 36,
+            "right": 1525,
+            "bottom": 4414
+          }
+        }
+      ],
+      "tiny": [
+        {
+          "label": "Graph",
+          "w": 43,
+          "h": 14
+        },
+        {
+          "label": "업무보고",
+          "w": 47.1,
+          "h": 15
+        },
+        {
+          "label": "목표설정",
+          "w": 47.1,
+          "h": 15
+        },
+        {
+          "label": "성과보고",
+          "w": 47.1,
+          "h": 15
+        },
+        {
+          "label": "⚠ 7",
+          "w": 30.2,
+          "h": 14
+        },
+        {
+          "label": "▾ HUD",
+          "w": 36,
+          "h": 16
+        },
+        {
+          "label": "▾ LIVE",
+          "w": 40.8,
+          "h": 16
+        },
+        {
+          "label": "▾ MEM",
+          "w": 36,
+          "h": 16
+        },
+        {
+          "label": "그래프 노드 간격",
+          "w": 63,
+          "h": 12
+        },
+        {
+          "label": "그래프 움직임 세기",
+          "w": 63,
+          "h": 12
+        },
+        {
+          "label": "그래프 크기",
+          "w": 63,
+          "h": 12
+        }
+      ],
+      "contrastWorst": [
+        {
+          "text": "00",
+          "color": "rgb(30, 30, 46)",
+          "fontSize": 6,
+          "ratio": 1.23
+        },
+        {
+          "text": "·",
+          "color": "rgb(58, 58, 94)",
+          "fontSize": 7,
+          "ratio": 1.84
+        },
+        {
+          "text": "UTC",
+          "color": "rgb(51, 68, 85)",
+          "fontSize": 6,
+          "ratio": 2.02
+        },
+        {
+          "text": "⟳ fleet",
+          "color": "rgb(68, 68, 85)",
+          "fontSize": 9,
+          "ratio": 2.06
+        },
+        {
+          "text": "○",
+          "color": "rgb(68, 68, 68)",
+          "fontSize": 8,
+          "ratio": 2.07
+        },
+        {
+          "text": "ALL",
+          "color": "rgb(136, 153, 170)",
+          "fontSize": 6.5,
+          "ratio": 2.17
+        },
+        {
+          "text": "7. 30.",
+          "color": "rgb(58, 74, 90)",
+          "fontSize": 6,
+          "ratio": 2.22
+        },
+        {
+          "text": "—",
+          "color": "rgb(58, 74, 90)",
+          "fontSize": 6.5,
+          "ratio": 2.22
+        },
+        {
+          "text": "최근 8건",
+          "color": "rgb(58, 74, 90)",
+          "fontSize": 7,
+          "ratio": 2.22
+        },
+        {
+          "text": "15:11",
+          "color": "rgb(58, 74, 90)",
+          "fontSize": 6,
+          "ratio": 2.22
+        },
+        {
+          "text": "⊡ fit",
+          "color": "rgb(85, 85, 85)",
+          "fontSize": 10,
+          "ratio": 2.63
+        },
+        {
+          "text": "✗ 7분 전 · [팀 상시 임무 — 기능·정보구",
+          "color": "rgb(68, 85, 102)",
+          "fontSize": 6.5,
+          "ratio": 2.63
+        },
+        {
+          "text": "⏱",
+          "color": "rgb(85, 85, 102)",
+          "fontSize": 10,
+          "ratio": 2.69
+        },
+        {
+          "text": "100%",
+          "color": "rgb(74, 90, 106)",
+          "fontSize": 7,
+          "ratio": 2.79
+        }
+      ],
+      "contrastBelow4_5": 50,
+      "contrastBelow3": 19,
+      "minFontSize": 5.5,
+      "fontUnder9": 131,
+      "graphNodes": 1,
+      "svgTextCount": 120
+    },
+    {
+      "name": "09-tablet-1024",
+      "note": "태블릿 1024x768",
+      "png": "/Users/nova-ai/project/nco-dashboard/output/playwright/audit/session-09-tablet-1024.png",
+      "viewport": {
+        "w": 1024,
+        "h": 768
+      },
+      "boxes": {
+        "dock": {
+          "x": 351.1,
+          "y": 54,
+          "w": 130.9,
+          "h": 26,
+          "right": 482,
+          "bottom": 80
+        },
+        "hud": {
+          "x": 340,
+          "y": 262,
+          "w": 156,
+          "h": 208.8,
+          "right": 496,
+          "bottom": 470.8
+        },
+        "ticker": {
+          "x": 270,
+          "y": 754,
+          "w": 406,
+          "h": 0,
+          "right": 676,
+          "bottom": 754
+        },
+        "memory": {
+          "x": 500,
+          "y": 56,
+          "w": 210,
+          "h": 248,
+          "right": 710,
+          "bottom": 304
+        },
+        "legend": {
+          "x": 340,
+          "y": 262,
+          "w": 156,
+          "h": 52.4,
+          "right": 496,
+          "bottom": 314.4
+        },
+        "layout": {
+          "x": 340,
+          "y": 384.8,
+          "w": 156,
+          "h": 86,
+          "right": 496,
+          "bottom": 470.8
+        },
+        "topbar": {
+          "x": 0,
+          "y": 0,
+          "w": 1024,
+          "h": 42,
+          "right": 1024,
+          "bottom": 42
+        },
+        "rightPanel": {
+          "x": 744,
+          "y": 42,
+          "w": 280,
+          "h": 726,
+          "right": 1024,
+          "bottom": 768
+        }
+      },
+      "overlaps": [],
+      "clipped": [
+        {
+          "tag": "div",
+          "cls": null,
+          "text": "answer: 4건 모두 제 작업 아닙니다 (재확인, T1). ## 근거",
+          "scrollW": 278,
+          "clientW": 226
+        },
+        {
+          "tag": "div",
+          "cls": null,
+          "text": "answer: 워크트리 제거는 이미 완료됐고(06:08:36Z), 권고하",
+          "scrollW": 292,
+          "clientW": 226
+        },
+        {
+          "tag": "div",
+          "cls": null,
+          "text": "answer: 워크트리 제거는 이미 완료됐고(06:08:36Z), 권고하",
+          "scrollW": 292,
+          "clientW": 226
+        },
+        {
+          "tag": "div",
+          "cls": null,
+          "text": "[ANSWER from claude-1] 제 작업 아닙니다 — 삭제 전 ",
+          "scrollW": 280,
+          "clientW": 226
+        },
+        {
+          "tag": "div",
+          "cls": null,
+          "text": "status: NCO 워크트리 /Users/nova-ai/orca/wor",
+          "scrollW": 252,
+          "clientW": 226
+        },
+        {
+          "tag": "div",
+          "cls": null,
+          "text": "status: NCO 워크트리 /Users/nova-ai/orca/wor",
+          "scrollW": 252,
+          "clientW": 226
+        },
+        {
+          "tag": "div",
+          "cls": null,
+          "text": "[ANSWER from claude-1] 두 질문에 사실만 답합니다. #",
+          "scrollW": 261,
+          "clientW": 226
+        },
+        {
+          "tag": "div",
+          "cls": null,
+          "text": "done: nothing-to-commit (nova-use) — 대상 ",
+          "scrollW": 261,
+          "clientW": 226
+        },
+        {
+          "tag": "span",
+          "cls": null,
+          "text": "[회사 워크플로우 필수 토론] nco-self개선 회사\n[목표] [HR ",
+          "scrollW": 227,
+          "clientW": 214
+        },
+        {
+          "tag": "span",
+          "cls": null,
+          "text": "[회사 워크플로우 필수 토론] nco-self개선 회사\n[목표] [HR ",
+          "scrollW": 227,
+          "clientW": 214
+        },
+        {
+          "tag": "span",
+          "cls": null,
+          "text": "[회사] nco-self개선 회사 / [대상 팀] Orchestrator",
+          "scrollW": 206,
+          "clientW": 188
+        },
+        {
+          "tag": "span",
+          "cls": null,
+          "text": "[회사] nco-self개선 회사 / 대상 팀: team_gov-engi",
+          "scrollW": 206,
+          "clientW": 188
+        },
+        {
+          "tag": "div",
+          "cls": null,
+          "text": "위임 전 게이트 확인을 의무화할까? 찬성/반대 한 단어로만. · 0%",
+          "scrollW": 197,
+          "clientW": 184
+        },
+        {
+          "tag": "div",
+          "cls": null,
+          "text": "NCO 위임에서 게이트 우선 확인이 필요한가? 한 문장으로. · 0%",
+          "scrollW": 193,
+          "clientW": 184
+        },
+        {
+          "tag": "div",
+          "cls": null,
+          "text": "[회사] nco-self개선 회사 / [대상 팀] Orchestrator",
+          "scrollW": 379,
+          "clientW": 172
+        },
+        {
+          "tag": "div",
+          "cls": null,
+          "text": "[회사] nco-self개선 회사 / 대상 팀: team_gov-engi",
+          "scrollW": 379,
+          "clientW": 172
+        },
+        {
+          "tag": "span",
+          "cls": null,
+          "text": "▶ [컨텍스트]\nNova-AX 최고 검증 지휘관의 정기 감사 지시다",
+          "scrollW": 179,
+          "clientW": 83
+        },
+        {
+          "tag": "span",
+          "cls": null,
+          "text": "▶ [컨텍스트]\nNova-AX 최고 검증 지휘관의 정기 감사 지시다",
+          "scrollW": 179,
+          "clientW": 59
+        },
+        {
+          "tag": "span",
+          "cls": null,
+          "text": "Hermes Agent (Codex gpt-5.6-terra)",
+          "scrollW": 173,
+          "clientW": 83
+        },
+        {
+          "tag": "span",
+          "cls": null,
+          "text": "✗ 8분 전 · [팀 상시 임무 — 기능·정보구조 설계팀] (텍스트만 응",
+          "scrollW": 238,
+          "clientW": 83
+        },
+        {
+          "tag": "span",
+          "cls": null,
+          "text": "Anti-Gravity (AGY)",
+          "scrollW": 92,
+          "clientW": 88
+        },
+        {
+          "tag": "span",
+          "cls": null,
+          "text": "▶ [컨텍스트]\nNova-AX 최고 검증 지휘관의 정기 감사 지시다",
+          "scrollW": 179,
+          "clientW": 83
+        },
+        {
+          "tag": "span",
+          "cls": null,
+          "text": "3156",
+          "scrollW": 16,
+          "clientW": 14
+        },
+        {
+          "tag": "span",
+          "cls": null,
+          "text": "2133",
+          "scrollW": 16,
+          "clientW": 14
+        },
+        {
+          "tag": "span",
+          "cls": null,
+          "text": "1325",
+          "scrollW": 16,
+          "clientW": 14
+        },
+        {
+          "tag": "span",
+          "cls": null,
+          "text": "1199",
+          "scrollW": 16,
+          "clientW": 14
+        },
+        {
+          "tag": "span",
+          "cls": null,
+          "text": "1101",
+          "scrollW": 16,
+          "clientW": 14
+        },
+        {
+          "tag": "div",
+          "cls": null,
+          "text": "[컨텍스트] Nova-AX 최고 검증 지휘관의 정기 감사 지시다. 회사=",
+          "scrollW": 428,
+          "clientW": 255
+        },
+        {
+          "tag": "div",
+          "cls": null,
+          "text": "[컨텍스트] Nova-AX 최고 검증 지휘관의 정기 감사 지시다. 회사=",
+          "scrollW": 422,
+          "clientW": 255
+        },
+        {
+          "tag": "div",
+          "cls": null,
+          "text": "[컨텍스트] Nova-AX 최고 검증 지휘관의 정기 감사 지시다. 회사=",
+          "scrollW": 422,
+          "clientW": 255
+        },
+        {
+          "tag": "div",
+          "cls": null,
+          "text": "[컨텍스트] Nova-AX 최고 검증 지휘관의 정기 감사 지시다. 회사=",
+          "scrollW": 417,
+          "clientW": 255
+        },
+        {
+          "tag": "div",
+          "cls": null,
+          "text": "[컨텍스트] Nova-AX 최고 검증 지휘관의 정기 감사 지시다. 회사=",
+          "scrollW": 422,
+          "clientW": 255
+        },
+        {
+          "tag": "div",
+          "cls": null,
+          "text": "[컨텍스트] Nova-AX 최고 검증 지휘관의 정기 감사 지시다. 회사=",
+          "scrollW": 422,
+          "clientW": 255
+        },
+        {
+          "tag": "div",
+          "cls": null,
+          "text": "[컨텍스트] Nova-AX 최고 검증 지휘관의 정기 감사 지시다. 회사=",
+          "scrollW": 422,
+          "clientW": 255
+        },
+        {
+          "tag": "div",
+          "cls": null,
+          "text": "[컨텍스트] Nova-AX 최고 검증 지휘관의 정기 감사 지시다. 회사=",
+          "scrollW": 430,
+          "clientW": 255
+        },
+        {
+          "tag": "div",
+          "cls": null,
+          "text": "[컨텍스트] Nova-AX 최고 검증 지휘관의 정기 감사 지시다. 회사=",
+          "scrollW": 417,
+          "clientW": 255
+        },
+        {
+          "tag": "div",
+          "cls": null,
+          "text": "[팀 상시 임무 — AI 상호작용 설계팀] (텍스트만 응답, 도구/커맨드",
+          "scrollW": 456,
+          "clientW": 255
+        },
+        {
+          "tag": "div",
+          "cls": null,
+          "text": "[팀 상시 임무 — 기능·정보구조 설계팀] (텍스트만 응답, 도구/커맨드",
+          "scrollW": 463,
+          "clientW": 255
+        },
+        {
+          "tag": "div",
+          "cls": null,
+          "text": "[회사] nco-self개선 회사 / [대상 팀] Orchestrator",
+          "scrollW": 394,
+          "clientW": 255
+        },
+        {
+          "tag": "div",
+          "cls": null,
+          "text": "[회사] nco-self개선 회사 / 대상 팀: team_gov-engi",
+          "scrollW": 394,
+          "clientW": 255
+        },
+        {
+          "tag": "div",
+          "cls": null,
+          "text": "[팀 상시 임무 — 기능·정보구조 설계팀] (텍스트만 응답, 도구/커맨드",
+          "scrollW": 463,
+          "clientW": 255
+        },
+        {
+          "tag": "div",
+          "cls": null,
+          "text": "[컨텍스트] Nova-AX 최고 검증 지휘관의 반시드 교정 지시다. 회사",
+          "scrollW": 424,
+          "clientW": 255
+        },
+        {
+          "tag": "div",
+          "cls": null,
+          "text": "[컨텍스트] Nova-AX 최고 검증 지휘관의 반시드 교정 지시다. 회사",
+          "scrollW": 426,
+          "clientW": 255
+        },
+        {
+          "tag": "div",
+          "cls": null,
+          "text": "[컨텍스트] Nova-AX 최고 검증 지휘관의 반시드 교정 지시다. 회사",
+          "scrollW": 426,
+          "clientW": 255
+        },
+        {
+          "tag": "div",
+          "cls": null,
+          "text": "[컨텍스트] Nova-AX 최고 검증 지휘관의 반시드 교정 지시다. 회사",
+          "scrollW": 432,
+          "clientW": 255
+        },
+        {
+          "tag": "div",
+          "cls": null,
+          "text": "[컨텍스트] Nova-AX 최고 검증 지휘관의 정기 감사 지시다. 회사=",
+          "scrollW": 450,
+          "clientW": 255
+        },
+        {
+          "tag": "div",
+          "cls": null,
+          "text": "[컨텍스트] Nova-AX 최고 검증 지휘관의 정기 감사 지시다. 회사=",
+          "scrollW": 442,
+          "clientW": 255
+        },
+        {
+          "tag": "div",
+          "cls": null,
+          "text": "[컨텍스트] Nova-AX 최고 검증 지휘관의 반시드 교정 지시다. 회사",
+          "scrollW": 440,
+          "clientW": 255
+        },
+        {
+          "tag": "div",
+          "cls": null,
+          "text": "[컨텍스트] Nova-AX 최고 검증 지휘관의 정기 감사 지시다. 회사=",
+          "scrollW": 452,
+          "clientW": 255
+        },
+        {
+          "tag": "div",
+          "cls": null,
+          "text": "[컨텍스트] Nova-AX 최고 검증 지휘관의 반시드 교정 지시다. 회사",
+          "scrollW": 424,
+          "clientW": 255
+        },
+        {
+          "tag": "div",
+          "cls": null,
+          "text": "[컨텍스트] Nova-AX 최고 검증 지휘관의 정기 감사 지시다. 회사=",
+          "scrollW": 422,
+          "clientW": 255
+        },
+        {
+          "tag": "div",
+          "cls": null,
+          "text": "[컨텍스트] Nova-AX 최고 검증 지휘관의 정기 감사 지시다. 회사=",
+          "scrollW": 422,
+          "clientW": 255
+        },
+        {
+          "tag": "div",
+          "cls": null,
+          "text": "[컨텍스트] Nova-AX 최고 검증 지휘관의 정기 감사 지시다. 회사=",
+          "scrollW": 422,
+          "clientW": 255
+        },
+        {
+          "tag": "div",
+          "cls": null,
+          "text": "[컨텍스트] Nova-AX 최고 검증 지휘관의 정기 감사 지시다. 회사=",
+          "scrollW": 417,
+          "clientW": 255
+        },
+        {
+          "tag": "div",
+          "cls": null,
+          "text": "[컨텍스트] Nova-AX 최고 검증 지휘관의 정기 감사 지시다. 회사=",
+          "scrollW": 422,
+          "clientW": 255
+        },
+        {
+          "tag": "span",
+          "cls": null,
+          "text": "nova-ax.db \"SELECT evidence_summary_json",
+          "scrollW": 290,
+          "clientW": 119
+        },
+        {
+          "tag": "span",
+          "cls": null,
+          "text": "cursor-agent, ollama, claude-code+3",
+          "scrollW": 137,
+          "clientW": 80
+        },
+        {
+          "tag": "span",
+          "cls": null,
+          "text": "claude-code, cursor-agent, hermes+3",
+          "scrollW": 137,
+          "clientW": 80
+        },
+        {
+          "tag": "span",
+          "cls": null,
+          "text": "cursor-agent, claude-code, ollama+3",
+          "scrollW": 137,
+          "clientW": 80
+        },
+        {
+          "tag": "div",
+          "cls": null,
+          "text": "4건 모두 제 작업 아닙니다 (재확인, T1).\n\n## 근거\n- 제 워크",
+          "scrollW": 353,
+          "clientW": 243
+        },
+        {
+          "tag": "div",
+          "cls": null,
+          "text": "워크트리 제거는 이미 완료됐고(06:08:36Z), 권고하신 보존 조치는",
+          "scrollW": 402,
+          "clientW": 243
+        },
+        {
+          "tag": "div",
+          "cls": null,
+          "text": "question: claude-6. 지휘자님 위임 2건이 failed 로",
+          "scrollW": 372,
+          "clientW": 243
+        },
+        {
+          "tag": "div",
+          "cls": null,
+          "text": "claude-3. [판정 J — 검증기준 1을 배포 없이 닫았습니다. 커",
+          "scrollW": 373,
+          "clientW": 243
+        },
+        {
+          "tag": "div",
+          "cls": null,
+          "text": "error: claude-7. [제 직전 완료 보고 보정 — 수정은 맞지",
+          "scrollW": 392,
+          "clientW": 243
+        },
+        {
+          "tag": "div",
+          "cls": null,
+          "text": "question: claude-4. 대기 중인 두 건에 새 데이터가 나왔",
+          "scrollW": 372,
+          "clientW": 243
+        },
+        {
+          "tag": "div",
+          "cls": null,
+          "text": "error: [지휘자 정정] vm-recipe 건 — 제 판정이 두 번 ",
+          "scrollW": 363,
+          "clientW": 243
+        },
+        {
+          "tag": "div",
+          "cls": null,
+          "text": "{\"host\": \"nova-macstudio\", \"agents\": [{\"",
+          "scrollW": 321,
+          "clientW": 243
+        },
+        {
+          "tag": "span",
+          "cls": null,
+          "text": "4건 모두 제 작업 아닙니다 (재확인, T1). ## 근거 - 제 워크트",
+          "scrollW": 270,
+          "clientW": 151
+        },
+        {
+          "tag": "span",
+          "cls": null,
+          "text": "워크트리 제거는 이미 완료됐고(06:08:36Z), 권고하신 보존 조치는",
+          "scrollW": 293,
+          "clientW": 151
+        },
+        {
+          "tag": "span",
+          "cls": null,
+          "text": "워크트리 제거는 이미 완료됐고(06:08:36Z), 권고하신 보존 조치는",
+          "scrollW": 293,
+          "clientW": 151
+        },
+        {
+          "tag": "span",
+          "cls": null,
+          "text": "[ANSWER from claude-1] 제 작업 아닙니다 — 삭제 전 ",
+          "scrollW": 268,
+          "clientW": 151
+        },
+        {
+          "tag": "span",
+          "cls": null,
+          "text": "NCO 워크트리 /Users/nova-ai/orca/workspaces/",
+          "scrollW": 253,
+          "clientW": 149
+        },
+        {
+          "tag": "span",
+          "cls": null,
+          "text": "NCO 워크트리 /Users/nova-ai/orca/workspaces/",
+          "scrollW": 253,
+          "clientW": 149
+        },
+        {
+          "tag": "span",
+          "cls": null,
+          "text": "[ANSWER from claude-1] 두 질문에 사실만 답합니다. #",
+          "scrollW": 253,
+          "clientW": 151
+        },
+        {
+          "tag": "span",
+          "cls": null,
+          "text": "nothing-to-commit (nova-use) — 대상 오인입니다.",
+          "scrollW": 260,
+          "clientW": 149
+        }
+      ],
+      "offscreen": [
+        {
+          "tag": "button",
+          "label": "그래프 그룹 노드 일괄 펼치기",
+          "rect": {
+            "x": 1012.7,
+            "y": 10,
+            "w": 83.3,
+            "h": 21,
+            "right": 1096,
+            "bottom": 31
+          }
+        },
+        {
+          "tag": "button",
+          "label": "↺ 새로고침",
+          "rect": {
+            "x": 1100,
+            "y": 10,
+            "w": 68.6,
+            "h": 21,
+            "right": 1168.6,
+            "bottom": 31
+          }
+        },
+        {
+          "tag": "button",
+          "label": "⚠ 7",
+          "rect": {
+            "x": 1172.6,
+            "y": 14.5,
+            "w": 30.2,
+            "h": 14,
+            "right": 1202.8,
+            "bottom": 28.5
+          }
+        },
+        {
+          "tag": "button",
+          "label": "통신 관제 접기",
+          "rect": {
+            "x": 757,
+            "y": -1350.2,
+            "w": 224.4,
+            "h": 18,
+            "right": 981.4,
+            "bottom": -1332.2
+          }
+        },
+        {
+          "tag": "button",
+          "label": "협업 섹션 접기",
+          "rect": {
+            "x": 757,
+            "y": -814.2,
+            "w": 208.8,
+            "h": 18,
+            "right": 965.8,
+            "bottom": -796.2
+          }
+        },
+        {
+          "tag": "button",
+          "label": "리더보드 섹션 접기",
+          "rect": {
+            "x": 757,
+            "y": -177.7,
+            "w": 213,
+            "h": 9,
+            "right": 970,
+            "bottom": -168.7
+          }
+        },
+        {
+          "tag": "button",
+          "label": "세션 목록 섹션 접기",
+          "rect": {
+            "x": 757,
+            "y": 774.3,
+            "w": 196.6,
+            "h": 9,
+            "right": 953.6,
+            "bottom": 783.3
+          }
+        },
+        {
+          "tag": "button",
+          "label": "플릿 상태 섹션 접기",
+          "rect": {
+            "x": 757,
+            "y": 917.8,
+            "w": 255,
+            "h": 9,
+            "right": 1012,
+            "bottom": 926.8
+          }
+        }
+      ],
+      "tiny": [
+        {
+          "label": "Graph",
+          "w": 43,
+          "h": 14
+        },
+        {
+          "label": "업무보고",
+          "w": 47.1,
+          "h": 15
+        },
+        {
+          "label": "목표설정",
+          "w": 47.1,
+          "h": 15
+        },
+        {
+          "label": "성과보고",
+          "w": 47.1,
+          "h": 15
+        },
+        {
+          "label": "⚠ 7",
+          "w": 30.2,
+          "h": 14
+        },
+        {
+          "label": "▾ HUD",
+          "w": 36,
+          "h": 16
+        },
+        {
+          "label": "▾ LIVE",
+          "w": 40.8,
+          "h": 16
+        },
+        {
+          "label": "▾ MEM",
+          "w": 36,
+          "h": 16
+        },
+        {
+          "label": "그래프 노드 간격",
+          "w": 63,
+          "h": 12
+        },
+        {
+          "label": "그래프 움직임 세기",
+          "w": 63,
+          "h": 12
+        },
+        {
+          "label": "그래프 크기",
+          "w": 63,
+          "h": 12
+        }
+      ],
+      "contrastWorst": [
+        {
+          "text": "00",
+          "color": "rgb(30, 30, 46)",
+          "fontSize": 6,
+          "ratio": 1.23
+        },
+        {
+          "text": "·",
+          "color": "rgb(58, 58, 94)",
+          "fontSize": 7,
+          "ratio": 1.84
+        },
+        {
+          "text": "UTC",
+          "color": "rgb(51, 68, 85)",
+          "fontSize": 6,
+          "ratio": 2.02
+        },
+        {
+          "text": "⟳ fleet",
+          "color": "rgb(68, 68, 85)",
+          "fontSize": 9,
+          "ratio": 2.06
+        },
+        {
+          "text": "○",
+          "color": "rgb(68, 68, 68)",
+          "fontSize": 8,
+          "ratio": 2.07
+        },
+        {
+          "text": "ALL",
+          "color": "rgb(136, 153, 170)",
+          "fontSize": 6.5,
+          "ratio": 2.17
+        },
+        {
+          "text": "7. 30.",
+          "color": "rgb(58, 74, 90)",
+          "fontSize": 6,
+          "ratio": 2.22
+        },
+        {
+          "text": "—",
+          "color": "rgb(58, 74, 90)",
+          "fontSize": 6.5,
+          "ratio": 2.22
+        },
+        {
+          "text": "최근 8건",
+          "color": "rgb(58, 74, 90)",
+          "fontSize": 7,
+          "ratio": 2.22
+        },
+        {
+          "text": "15:11",
+          "color": "rgb(58, 74, 90)",
+          "fontSize": 6,
+          "ratio": 2.22
+        },
+        {
+          "text": "⊡ fit",
+          "color": "rgb(85, 85, 85)",
+          "fontSize": 10,
+          "ratio": 2.63
+        },
+        {
+          "text": "✗ 8분 전 · [팀 상시 임무 — 기능·정보구",
+          "color": "rgb(68, 85, 102)",
+          "fontSize": 6.5,
+          "ratio": 2.63
+        },
+        {
+          "text": "⏱",
+          "color": "rgb(85, 85, 102)",
+          "fontSize": 10,
+          "ratio": 2.69
+        },
+        {
+          "text": "100%",
+          "color": "rgb(74, 90, 106)",
+          "fontSize": 7,
+          "ratio": 2.79
+        }
+      ],
+      "contrastBelow4_5": 50,
+      "contrastBelow3": 19,
+      "minFontSize": 5.5,
+      "fontUnder9": 131,
+      "graphNodes": 1,
+      "svgTextCount": 123
+    },
+    {
+      "name": "10-mobile-390",
+      "note": "모바일 390x844",
+      "png": "/Users/nova-ai/project/nco-dashboard/output/playwright/audit/session-10-mobile-390.png",
+      "viewport": {
+        "w": 390,
+        "h": 844
+      },
+      "boxes": {
+        "dock": {
+          "x": 5.1,
+          "y": 88,
+          "w": 130.9,
+          "h": 26,
+          "right": 136,
+          "bottom": 114
+        },
+        "hud": {
+          "x": 14,
+          "y": 262,
+          "w": 156,
+          "h": 208.8,
+          "right": 170,
+          "bottom": 470.8
+        },
+        "ticker": {
+          "x": 14,
+          "y": 830,
+          "w": 88,
+          "h": 0,
+          "right": 102,
+          "bottom": 830
+        },
+        "memory": {
+          "x": -40.4,
+          "y": 56,
+          "w": 176.4,
+          "h": 208.3,
+          "right": 136,
+          "bottom": 264.3
+        },
+        "legend": {
+          "x": 14,
+          "y": 262,
+          "w": 156,
+          "h": 52.4,
+          "right": 170,
+          "bottom": 314.4
+        },
+        "layout": {
+          "x": 14,
+          "y": 384.8,
+          "w": 156,
+          "h": 86,
+          "right": 170,
+          "bottom": 470.8
+        },
+        "topbar": {
+          "x": 0,
+          "y": 0,
+          "w": 390,
+          "h": 42,
+          "right": 390,
+          "bottom": 42
+        },
+        "rightPanel": {
+          "x": 170,
+          "y": 42,
+          "w": 220,
+          "h": 802,
+          "right": 390,
+          "bottom": 844
+        }
+      },
+      "overlaps": [
+        {
+          "a": "dock",
+          "b": "memory",
+          "area": 3403
+        },
+        {
+          "a": "hud",
+          "b": "memory",
+          "area": 281
+        },
+        {
+          "a": "memory",
+          "b": "legend",
+          "area": 281
+        }
+      ],
+      "clipped": [
+        {
+          "tag": "div",
+          "cls": null,
+          "text": "answer: 4건 모두 제 작업 아닙니다 (재확인, T1). ## 근거",
+          "scrollW": 278,
+          "clientW": 166
+        },
+        {
+          "tag": "div",
+          "cls": null,
+          "text": "answer: 워크트리 제거는 이미 완료됐고(06:08:36Z), 권고하",
+          "scrollW": 292,
+          "clientW": 166
+        },
+        {
+          "tag": "div",
+          "cls": null,
+          "text": "answer: 워크트리 제거는 이미 완료됐고(06:08:36Z), 권고하",
+          "scrollW": 292,
+          "clientW": 166
+        },
+        {
+          "tag": "div",
+          "cls": null,
+          "text": "[ANSWER from claude-1] 제 작업 아닙니다 — 삭제 전 ",
+          "scrollW": 280,
+          "clientW": 166
+        },
+        {
+          "tag": "div",
+          "cls": null,
+          "text": "status: NCO 워크트리 /Users/nova-ai/orca/wor",
+          "scrollW": 252,
+          "clientW": 166
+        },
+        {
+          "tag": "div",
+          "cls": null,
+          "text": "status: NCO 워크트리 /Users/nova-ai/orca/wor",
+          "scrollW": 252,
+          "clientW": 166
+        },
+        {
+          "tag": "div",
+          "cls": null,
+          "text": "[ANSWER from claude-1] 두 질문에 사실만 답합니다. #",
+          "scrollW": 261,
+          "clientW": 166
+        },
+        {
+          "tag": "div",
+          "cls": null,
+          "text": "done: nothing-to-commit (nova-use) — 대상 ",
+          "scrollW": 261,
+          "clientW": 166
+        },
+        {
+          "tag": "span",
+          "cls": null,
+          "text": "위임 전 게이트 확인을 의무화할까? 찬성/반대 한 단어로만.",
+          "scrollW": 194,
+          "clientW": 154
+        },
+        {
+          "tag": "span",
+          "cls": null,
+          "text": "NCO 위임에서 게이트 우선 확인이 필요한가? 한 문장으로.",
+          "scrollW": 190,
+          "clientW": 154
+        },
+        {
+          "tag": "span",
+          "cls": null,
+          "text": "[회사 워크플로우 필수 토론] nco-self개선 회사\n[목표] [HR ",
+          "scrollW": 227,
+          "clientW": 154
+        },
+        {
+          "tag": "span",
+          "cls": null,
+          "text": "[회사 워크플로우 필수 토론] nco-self개선 회사\n[목표] [HR ",
+          "scrollW": 227,
+          "clientW": 154
+        },
+        {
+          "tag": "span",
+          "cls": null,
+          "text": "위임 전 게이트 확인을 의무화할까? 찬성/반대 한 단어로만.",
+          "scrollW": 181,
+          "clientW": 128
+        },
+        {
+          "tag": "span",
+          "cls": null,
+          "text": "NCO 위임에서 게이트 우선 확인이 필요한가? 한 문장으로.",
+          "scrollW": 178,
+          "clientW": 128
+        },
+        {
+          "tag": "span",
+          "cls": null,
+          "text": "[회사] nco-self개선 회사 / [대상 팀] Orchestrator",
+          "scrollW": 206,
+          "clientW": 128
+        },
+        {
+          "tag": "span",
+          "cls": null,
+          "text": "[회사] nco-self개선 회사 / 대상 팀: team_gov-engi",
+          "scrollW": 206,
+          "clientW": 128
+        },
+        {
+          "tag": "div",
+          "cls": null,
+          "text": "위임 전 게이트 확인을 의무화할까? 찬성/반대 한 단어로만. · 0%",
+          "scrollW": 197,
+          "clientW": 124
+        },
+        {
+          "tag": "div",
+          "cls": null,
+          "text": "NCO 위임에서 게이트 우선 확인이 필요한가? 한 문장으로. · 0%",
+          "scrollW": 193,
+          "clientW": 124
+        },
+        {
+          "tag": "div",
+          "cls": null,
+          "text": "[회사] nco-self개선 회사 / [대상 팀] Orchestrator",
+          "scrollW": 379,
+          "clientW": 112
+        },
+        {
+          "tag": "div",
+          "cls": null,
+          "text": "[회사] nco-self개선 회사 / 대상 팀: team_gov-engi",
+          "scrollW": 379,
+          "clientW": 112
+        },
+        {
+          "tag": "div",
+          "cls": null,
+          "text": "검증: collab 생명주기 · 1 contrib · 0 votes",
+          "scrollW": 162,
+          "clientW": 139
+        },
+        {
+          "tag": "div",
+          "cls": null,
+          "text": "검증: collab 생명주기 · 0 contrib · 0 votes",
+          "scrollW": 162,
+          "clientW": 142
+        },
+        {
+          "tag": "div",
+          "cls": null,
+          "text": "[verify] vote roundtrip · 1 contrib · 1 ",
+          "scrollW": 184,
+          "clientW": 139
+        },
+        {
+          "tag": "div",
+          "cls": null,
+          "text": "[verify] vote-args test · 1 contrib · 0 ",
+          "scrollW": 184,
+          "clientW": 139
+        },
+        {
+          "tag": "div",
+          "cls": null,
+          "text": "[verify] close-result test · 0 contrib ·",
+          "scrollW": 196,
+          "clientW": 139
+        },
+        {
+          "tag": "span",
+          "cls": null,
+          "text": "Claude Code",
+          "scrollW": 56,
+          "clientW": 23
+        },
+        {
+          "tag": "span",
+          "cls": null,
+          "text": "▶ [컨텍스트]\nNova-AX 최고 검증 지휘관의 정기 감사 지시다",
+          "scrollW": 179,
+          "clientW": 23
+        },
+        {
+          "tag": "span",
+          "cls": null,
+          "text": "OpenCode",
+          "scrollW": 41,
+          "clientW": 28
+        },
+        {
+          "tag": "span",
+          "cls": null,
+          "text": "Hermes Agent (Codex gpt-5.6-terra)",
+          "scrollW": 173,
+          "clientW": 23
+        },
+        {
+          "tag": "span",
+          "cls": null,
+          "text": "✗ 8분 전 · [팀 상시 임무 — 기능·정보구조 설계팀] (텍스트만 응",
+          "scrollW": 238,
+          "clientW": 23
+        },
+        {
+          "tag": "span",
+          "cls": null,
+          "text": "Anti-Gravity (AGY)",
+          "scrollW": 92,
+          "clientW": 28
+        },
+        {
+          "tag": "span",
+          "cls": null,
+          "text": "Codex CLI",
+          "scrollW": 46,
+          "clientW": 23
+        },
+        {
+          "tag": "span",
+          "cls": null,
+          "text": "Cursor Agent",
+          "scrollW": 61,
+          "clientW": 23
+        },
+        {
+          "tag": "span",
+          "cls": null,
+          "text": "▶ [컨텍스트]\nNova-AX 최고 검증 지휘관의 정기 감사 지시다",
+          "scrollW": 179,
+          "clientW": 23
+        },
+        {
+          "tag": "span",
+          "cls": null,
+          "text": "3156",
+          "scrollW": 16,
+          "clientW": 14
+        },
+        {
+          "tag": "span",
+          "cls": null,
+          "text": "2133",
+          "scrollW": 16,
+          "clientW": 14
+        },
+        {
+          "tag": "span",
+          "cls": null,
+          "text": "1325",
+          "scrollW": 16,
+          "clientW": 14
+        },
+        {
+          "tag": "span",
+          "cls": null,
+          "text": "1199",
+          "scrollW": 16,
+          "clientW": 14
+        },
+        {
+          "tag": "span",
+          "cls": null,
+          "text": "1101",
+          "scrollW": 16,
+          "clientW": 14
+        },
+        {
+          "tag": "div",
+          "cls": null,
+          "text": "[컨텍스트] Nova-AX 최고 검증 지휘관의 정기 감사 지시다. 회사=",
+          "scrollW": 428,
+          "clientW": 195
+        },
+        {
+          "tag": "div",
+          "cls": null,
+          "text": "[컨텍스트] Nova-AX 최고 검증 지휘관의 정기 감사 지시다. 회사=",
+          "scrollW": 422,
+          "clientW": 195
+        },
+        {
+          "tag": "div",
+          "cls": null,
+          "text": "[컨텍스트] Nova-AX 최고 검증 지휘관의 정기 감사 지시다. 회사=",
+          "scrollW": 422,
+          "clientW": 195
+        },
+        {
+          "tag": "div",
+          "cls": null,
+          "text": "[컨텍스트] Nova-AX 최고 검증 지휘관의 정기 감사 지시다. 회사=",
+          "scrollW": 417,
+          "clientW": 195
+        },
+        {
+          "tag": "div",
+          "cls": null,
+          "text": "[컨텍스트] Nova-AX 최고 검증 지휘관의 정기 감사 지시다. 회사=",
+          "scrollW": 422,
+          "clientW": 195
+        },
+        {
+          "tag": "div",
+          "cls": null,
+          "text": "[컨텍스트] Nova-AX 최고 검증 지휘관의 정기 감사 지시다. 회사=",
+          "scrollW": 422,
+          "clientW": 195
+        },
+        {
+          "tag": "div",
+          "cls": null,
+          "text": "[컨텍스트] Nova-AX 최고 검증 지휘관의 정기 감사 지시다. 회사=",
+          "scrollW": 422,
+          "clientW": 195
+        },
+        {
+          "tag": "div",
+          "cls": null,
+          "text": "[컨텍스트] Nova-AX 최고 검증 지휘관의 정기 감사 지시다. 회사=",
+          "scrollW": 430,
+          "clientW": 195
+        },
+        {
+          "tag": "div",
+          "cls": null,
+          "text": "[컨텍스트] Nova-AX 최고 검증 지휘관의 정기 감사 지시다. 회사=",
+          "scrollW": 417,
+          "clientW": 195
+        },
+        {
+          "tag": "div",
+          "cls": null,
+          "text": "[팀 상시 임무 — AI 상호작용 설계팀] (텍스트만 응답, 도구/커맨드",
+          "scrollW": 456,
+          "clientW": 195
+        },
+        {
+          "tag": "div",
+          "cls": null,
+          "text": "[팀 상시 임무 — 기능·정보구조 설계팀] (텍스트만 응답, 도구/커맨드",
+          "scrollW": 463,
+          "clientW": 195
+        },
+        {
+          "tag": "span",
+          "cls": null,
+          "text": "discussion-engine",
+          "scrollW": 82,
+          "clientW": 49
+        },
+        {
+          "tag": "div",
+          "cls": null,
+          "text": "[회사] nco-self개선 회사 / [대상 팀] Orchestrator",
+          "scrollW": 394,
+          "clientW": 195
+        },
+        {
+          "tag": "span",
+          "cls": null,
+          "text": "discussion-engine",
+          "scrollW": 82,
+          "clientW": 49
+        },
+        {
+          "tag": "div",
+          "cls": null,
+          "text": "[회사] nco-self개선 회사 / 대상 팀: team_gov-engi",
+          "scrollW": 394,
+          "clientW": 195
+        },
+        {
+          "tag": "div",
+          "cls": null,
+          "text": "[팀 상시 임무 — 기능·정보구조 설계팀] (텍스트만 응답, 도구/커맨드",
+          "scrollW": 463,
+          "clientW": 195
+        },
+        {
+          "tag": "div",
+          "cls": null,
+          "text": "[컨텍스트] Nova-AX 최고 검증 지휘관의 반시드 교정 지시다. 회사",
+          "scrollW": 424,
+          "clientW": 195
+        },
+        {
+          "tag": "div",
+          "cls": null,
+          "text": "[컨텍스트] Nova-AX 최고 검증 지휘관의 반시드 교정 지시다. 회사",
+          "scrollW": 426,
+          "clientW": 195
+        },
+        {
+          "tag": "div",
+          "cls": null,
+          "text": "[컨텍스트] Nova-AX 최고 검증 지휘관의 반시드 교정 지시다. 회사",
+          "scrollW": 426,
+          "clientW": 195
+        },
+        {
+          "tag": "div",
+          "cls": null,
+          "text": "[컨텍스트] Nova-AX 최고 검증 지휘관의 반시드 교정 지시다. 회사",
+          "scrollW": 432,
+          "clientW": 195
+        },
+        {
+          "tag": "span",
+          "cls": null,
+          "text": "discussion-engine",
+          "scrollW": 82,
+          "clientW": 49
+        },
+        {
+          "tag": "div",
+          "cls": null,
+          "text": "[컨텍스트] Nova-AX 최고 검증 지휘관의 정기 감사 지시다. 회사=",
+          "scrollW": 450,
+          "clientW": 195
+        },
+        {
+          "tag": "div",
+          "cls": null,
+          "text": "[컨텍스트] Nova-AX 최고 검증 지휘관의 정기 감사 지시다. 회사=",
+          "scrollW": 442,
+          "clientW": 195
+        },
+        {
+          "tag": "div",
+          "cls": null,
+          "text": "[컨텍스트] Nova-AX 최고 검증 지휘관의 반시드 교정 지시다. 회사",
+          "scrollW": 440,
+          "clientW": 195
+        },
+        {
+          "tag": "div",
+          "cls": null,
+          "text": "[컨텍스트] Nova-AX 최고 검증 지휘관의 정기 감사 지시다. 회사=",
+          "scrollW": 452,
+          "clientW": 195
+        },
+        {
+          "tag": "div",
+          "cls": null,
+          "text": "[컨텍스트] Nova-AX 최고 검증 지휘관의 반시드 교정 지시다. 회사",
+          "scrollW": 424,
+          "clientW": 195
+        },
+        {
+          "tag": "div",
+          "cls": null,
+          "text": "[컨텍스트] Nova-AX 최고 검증 지휘관의 정기 감사 지시다. 회사=",
+          "scrollW": 422,
+          "clientW": 195
+        },
+        {
+          "tag": "div",
+          "cls": null,
+          "text": "[컨텍스트] Nova-AX 최고 검증 지휘관의 정기 감사 지시다. 회사=",
+          "scrollW": 422,
+          "clientW": 195
+        },
+        {
+          "tag": "div",
+          "cls": null,
+          "text": "[컨텍스트] Nova-AX 최고 검증 지휘관의 정기 감사 지시다. 회사=",
+          "scrollW": 422,
+          "clientW": 195
+        },
+        {
+          "tag": "div",
+          "cls": null,
+          "text": "[컨텍스트] Nova-AX 최고 검증 지휘관의 정기 감사 지시다. 회사=",
+          "scrollW": 417,
+          "clientW": 195
+        },
+        {
+          "tag": "div",
+          "cls": null,
+          "text": "[컨텍스트] Nova-AX 최고 검증 지휘관의 정기 감사 지시다. 회사=",
+          "scrollW": 422,
+          "clientW": 195
+        },
+        {
+          "tag": "span",
+          "cls": null,
+          "text": "nova-ax.db \"SELECT evidence_summary_json",
+          "scrollW": 290,
+          "clientW": 59
+        },
+        {
+          "tag": "span",
+          "cls": null,
+          "text": "inter-session:inter-session",
+          "scrollW": 113,
+          "clientW": 63
+        },
+        {
+          "tag": "span",
+          "cls": null,
+          "text": "cursor-agent, ollama, claude-code+3",
+          "scrollW": 137,
+          "clientW": 80
+        },
+        {
+          "tag": "span",
+          "cls": null,
+          "text": "claude-code, cursor-agent, hermes+3",
+          "scrollW": 137,
+          "clientW": 80
+        },
+        {
+          "tag": "span",
+          "cls": null,
+          "text": "cursor-agent, claude-code, ollama+3",
+          "scrollW": 137,
+          "clientW": 80
+        },
+        {
+          "tag": "span",
+          "cls": null,
+          "text": "nova-macstudio-claude-1",
+          "scrollW": 110,
+          "clientW": 78
+        },
+        {
+          "tag": "span",
+          "cls": null,
+          "text": "nova-macstudio-claude-2",
+          "scrollW": 110,
+          "clientW": 95
+        },
+        {
+          "tag": "span",
+          "cls": null,
+          "text": "nova-macstudio-claude-3",
+          "scrollW": 110,
+          "clientW": 82
+        },
+        {
+          "tag": "span",
+          "cls": null,
+          "text": "nova-macstudio-claude-3-2",
+          "scrollW": 120,
+          "clientW": 103
+        },
+        {
+          "tag": "span",
+          "cls": null,
+          "text": "nova-macstudio-claude-5",
+          "scrollW": 110,
+          "clientW": 82
+        },
+        {
+          "tag": "span",
+          "cls": null,
+          "text": "nova-macstudio-claude-5-2",
+          "scrollW": 120,
+          "clientW": 82
+        },
+        {
+          "tag": "div",
+          "cls": null,
+          "text": "4건 모두 제 작업 아닙니다 (재확인, T1).\n\n## 근거\n- 제 워크",
+          "scrollW": 353,
+          "clientW": 183
+        },
+        {
+          "tag": "div",
+          "cls": null,
+          "text": "워크트리 제거는 이미 완료됐고(06:08:36Z), 권고하신 보존 조치는",
+          "scrollW": 402,
+          "clientW": 183
+        },
+        {
+          "tag": "div",
+          "cls": null,
+          "text": "question: claude-6. 지휘자님 위임 2건이 failed 로",
+          "scrollW": 372,
+          "clientW": 183
+        },
+        {
+          "tag": "div",
+          "cls": null,
+          "text": "claude-3. [판정 J — 검증기준 1을 배포 없이 닫았습니다. 커",
+          "scrollW": 373,
+          "clientW": 183
+        },
+        {
+          "tag": "div",
+          "cls": null,
+          "text": "error: claude-7. [제 직전 완료 보고 보정 — 수정은 맞지",
+          "scrollW": 392,
+          "clientW": 183
+        },
+        {
+          "tag": "div",
+          "cls": null,
+          "text": "question: claude-4. 대기 중인 두 건에 새 데이터가 나왔",
+          "scrollW": 372,
+          "clientW": 183
+        },
+        {
+          "tag": "div",
+          "cls": null,
+          "text": "error: [지휘자 정정] vm-recipe 건 — 제 판정이 두 번 ",
+          "scrollW": 363,
+          "clientW": 183
+        },
+        {
+          "tag": "div",
+          "cls": null,
+          "text": "{\"host\": \"nova-macstudio\", \"agents\": [{\"",
+          "scrollW": 321,
+          "clientW": 183
+        },
+        {
+          "tag": "span",
+          "cls": null,
+          "text": "4건 모두 제 작업 아닙니다 (재확인, T1). ## 근거 - 제 워크트",
+          "scrollW": 270,
+          "clientW": 91
+        },
+        {
+          "tag": "span",
+          "cls": null,
+          "text": "워크트리 제거는 이미 완료됐고(06:08:36Z), 권고하신 보존 조치는",
+          "scrollW": 293,
+          "clientW": 91
+        },
+        {
+          "tag": "span",
+          "cls": null,
+          "text": "워크트리 제거는 이미 완료됐고(06:08:36Z), 권고하신 보존 조치는",
+          "scrollW": 293,
+          "clientW": 91
+        },
+        {
+          "tag": "span",
+          "cls": null,
+          "text": "[ANSWER from claude-1] 제 작업 아닙니다 — 삭제 전 ",
+          "scrollW": 268,
+          "clientW": 91
+        },
+        {
+          "tag": "span",
+          "cls": null,
+          "text": "NCO 워크트리 /Users/nova-ai/orca/workspaces/",
+          "scrollW": 253,
+          "clientW": 89
+        },
+        {
+          "tag": "span",
+          "cls": null,
+          "text": "NCO 워크트리 /Users/nova-ai/orca/workspaces/",
+          "scrollW": 253,
+          "clientW": 89
+        },
+        {
+          "tag": "span",
+          "cls": null,
+          "text": "[ANSWER from claude-1] 두 질문에 사실만 답합니다. #",
+          "scrollW": 253,
+          "clientW": 91
+        },
+        {
+          "tag": "span",
+          "cls": null,
+          "text": "nothing-to-commit (nova-use) — 대상 오인입니다.",
+          "scrollW": 260,
+          "clientW": 89
+        }
+      ],
+      "offscreen": [
+        {
+          "tag": "button",
+          "label": "⟳ fleet",
+          "rect": {
+            "x": 501.6,
+            "y": 8,
+            "w": 39,
+            "h": 25,
+            "right": 540.6,
+            "bottom": 33
+          }
+        },
+        {
+          "tag": "button",
+          "label": "+ 팀",
+          "rect": {
+            "x": 749.7,
+            "y": 10,
+            "w": 42.7,
+            "h": 21,
+            "right": 792.3,
+            "bottom": 31
+          }
+        },
+        {
+          "tag": "button",
+          "label": "+ 회사",
+          "rect": {
+            "x": 796.3,
+            "y": 10,
+            "w": 51.3,
+            "h": 21,
+            "right": 847.6,
+            "bottom": 31
+          }
+        },
+        {
+          "tag": "button",
+          "label": "⊡ fit",
+          "rect": {
+            "x": 851.6,
+            "y": 10.5,
+            "w": 52,
+            "h": 20,
+            "right": 903.7,
+            "bottom": 30.5
+          }
+        },
+        {
+          "tag": "button",
+          "label": "그래프 그룹 노드 일괄 접기",
+          "rect": {
+            "x": 907.7,
+            "y": 10,
+            "w": 74.6,
+            "h": 21,
+            "right": 982.3,
+            "bottom": 31
+          }
+        },
+        {
+          "tag": "button",
+          "label": "그래프 그룹 노드 일괄 펼치기",
+          "rect": {
+            "x": 986.3,
+            "y": 10,
+            "w": 83.3,
+            "h": 21,
+            "right": 1069.6,
+            "bottom": 31
+          }
+        },
+        {
+          "tag": "button",
+          "label": "↺ 새로고침",
+          "rect": {
+            "x": 1073.6,
+            "y": 10,
+            "w": 68.6,
+            "h": 21,
+            "right": 1142.2,
+            "bottom": 31
+          }
+        },
+        {
+          "tag": "button",
+          "label": "⚠ 7",
+          "rect": {
+            "x": 1146.2,
+            "y": 13.5,
+            "w": 30.2,
+            "h": 14,
+            "right": 1176.4,
+            "bottom": 27.5
+          }
+        },
+        {
+          "tag": "button",
+          "label": "통신 관제 접기",
+          "rect": {
+            "x": 183,
+            "y": -1350.2,
+            "w": 164.4,
+            "h": 18,
+            "right": 347.4,
+            "bottom": -1332.2
+          }
+        },
+        {
+          "tag": "button",
+          "label": "협업 섹션 접기",
+          "rect": {
+            "x": 183,
+            "y": -814.2,
+            "w": 148.8,
+            "h": 18,
+            "right": 331.8,
+            "bottom": -796.2
+          }
+        },
+        {
+          "tag": "button",
+          "label": "리더보드 섹션 접기",
+          "rect": {
+            "x": 183,
+            "y": -177.7,
+            "w": 153,
+            "h": 9,
+            "right": 336,
+            "bottom": -168.7
+          }
+        },
+        {
+          "tag": "button",
+          "label": "플릿 상태 섹션 접기",
+          "rect": {
+            "x": 183,
+            "y": 921.8,
+            "w": 195,
+            "h": 9,
+            "right": 378,
+            "bottom": 930.8
+          }
+        }
+      ],
+      "tiny": [
+        {
+          "label": "Graph",
+          "w": 43,
+          "h": 14
+        },
+        {
+          "label": "업무보고",
+          "w": 47.1,
+          "h": 15
+        },
+        {
+          "label": "목표설정",
+          "w": 47.1,
+          "h": 15
+        },
+        {
+          "label": "성과보고",
+          "w": 47.1,
+          "h": 15
+        },
+        {
+          "label": "⚠ 7",
+          "w": 30.2,
+          "h": 14
+        },
+        {
+          "label": "▾ HUD",
+          "w": 36,
+          "h": 16
+        },
+        {
+          "label": "▾ LIVE",
+          "w": 40.8,
+          "h": 16
+        },
+        {
+          "label": "▾ MEM",
+          "w": 36,
+          "h": 16
+        },
+        {
+          "label": "그래프 노드 간격",
+          "w": 63,
+          "h": 12
+        },
+        {
+          "label": "그래프 움직임 세기",
+          "w": 63,
+          "h": 12
+        },
+        {
+          "label": "그래프 크기",
+          "w": 63,
+          "h": 12
+        }
+      ],
+      "contrastWorst": [
+        {
+          "text": "00",
+          "color": "rgb(30, 30, 46)",
+          "fontSize": 6,
+          "ratio": 1.23
+        },
+        {
+          "text": "·",
+          "color": "rgb(58, 58, 94)",
+          "fontSize": 7,
+          "ratio": 1.84
+        },
+        {
+          "text": "UTC",
+          "color": "rgb(51, 68, 85)",
+          "fontSize": 6,
+          "ratio": 2.02
+        },
+        {
+          "text": "⟳ fleet",
+          "color": "rgb(68, 68, 85)",
+          "fontSize": 9,
+          "ratio": 2.06
+        },
+        {
+          "text": "○",
+          "color": "rgb(68, 68, 68)",
+          "fontSize": 8,
+          "ratio": 2.07
+        },
+        {
+          "text": "ALL",
+          "color": "rgb(136, 153, 170)",
+          "fontSize": 6.5,
+          "ratio": 2.17
+        },
+        {
+          "text": "7. 30.",
+          "color": "rgb(58, 74, 90)",
+          "fontSize": 6,
+          "ratio": 2.22
+        },
+        {
+          "text": "—",
+          "color": "rgb(58, 74, 90)",
+          "fontSize": 6.5,
+          "ratio": 2.22
+        },
+        {
+          "text": "최근 8건",
+          "color": "rgb(58, 74, 90)",
+          "fontSize": 7,
+          "ratio": 2.22
+        },
+        {
+          "text": "15:11",
+          "color": "rgb(58, 74, 90)",
+          "fontSize": 6,
+          "ratio": 2.22
+        },
+        {
+          "text": "⊡ fit",
+          "color": "rgb(85, 85, 85)",
+          "fontSize": 10,
+          "ratio": 2.63
+        },
+        {
+          "text": "✗ 8분 전 · [팀 상시 임무 — 기능·정보구",
+          "color": "rgb(68, 85, 102)",
+          "fontSize": 6.5,
+          "ratio": 2.63
+        },
+        {
+          "text": "⏱",
+          "color": "rgb(85, 85, 102)",
+          "fontSize": 10,
+          "ratio": 2.69
+        },
+        {
+          "text": "100%",
+          "color": "rgb(74, 90, 106)",
+          "fontSize": 7,
+          "ratio": 2.79
+        }
+      ],
+      "contrastBelow4_5": 50,
+      "contrastBelow3": 19,
+      "minFontSize": 5.5,
+      "fontUnder9": 131,
+      "graphNodes": 1,
+      "svgTextCount": 123
+    }
+  ],
+  "consoleErrors": [
+    {
+      "where": "console",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    }
+  ],
+  "keyboard": {
+    "stops": 26,
+    "withoutVisibleFocusRing": 0,
+    "offscreenStops": 0,
+    "order": [
+      {
+        "tag": "button",
+        "label": "A−",
+        "outline": "auto 1px rgb(0, 95, 204)",
+        "boxShadow": null,
+        "visible": true
+      },
+      {
+        "tag": "button",
+        "label": "A+",
+        "outline": "auto 1px rgb(0, 95, 204)",
+        "boxShadow": null,
+        "visible": true
+      },
+      {
+        "tag": "button",
+        "label": "reset",
+        "outline": "auto 1px rgb(0, 95, 204)",
+        "boxShadow": null,
+        "visible": true
+      },
+      {
+        "tag": "button",
+        "label": "▼ 전체 접기",
+        "outline": "auto 1px rgb(0, 95, 204)",
+        "boxShadow": null,
+        "visible": true
+      },
+      {
+        "tag": "button",
+        "label": "통신 관제 접기",
+        "outline": "auto 1px rgb(0, 95, 204)",
+        "boxShadow": null,
+        "visible": true
+      },
+      {
+        "tag": "button",
+        "label": "협업 섹션 접기",
+        "outline": "auto 1px rgb(0, 95, 204)",
+        "boxShadow": null,
+        "visible": true
+      },
+      {
+        "tag": "button",
+        "label": "리더보드 섹션 접기",
+        "outline": "auto 1px rgb(0, 95, 204)",
+        "boxShadow": null,
+        "visible": true
+      },
+      {
+        "tag": "div",
+        "label": "1👑Claude Code▶ [컨텍스트]\nNova-",
+        "outline": "auto 1px rgb(0, 95, 204)",
+        "boxShadow": null,
+        "visible": true
+      },
+      {
+        "tag": "button",
+        "label": "실패 히트맵 섹션 펼치기",
+        "outline": "auto 1px rgb(0, 95, 204)",
+        "boxShadow": null,
+        "visible": true
+      },
+      {
+        "tag": "button",
+        "label": "메모리 통계 섹션 펼치기",
+        "outline": "auto 1px rgb(0, 95, 204)",
+        "boxShadow": null,
+        "visible": true
+      },
+      {
+        "tag": "button",
+        "label": "세션 로그 섹션 접기",
+        "outline": "auto 1px rgb(0, 95, 204)",
+        "boxShadow": null,
+        "visible": true
+      },
+      {
+        "tag": "button",
+        "label": "태스크 타임라인 섹션 접기",
+        "outline": "auto 1px rgb(0, 95, 204)",
+        "boxShadow": null,
+        "visible": true
+      },
+      {
+        "tag": "button",
+        "label": "CSV↓",
+        "outline": "auto 1px rgb(0, 95, 204)",
+        "boxShadow": null,
+        "visible": true
+      },
+      {
+        "tag": "button",
+        "label": "JSON↓",
+        "outline": "auto 1px rgb(0, 95, 204)",
+        "boxShadow": null,
+        "visible": true
+      },
+      {
+        "tag": "button",
+        "label": "전체",
+        "outline": "auto 1px rgb(0, 95, 204)",
+        "boxShadow": null,
+        "visible": true
+      },
+      {
+        "tag": "button",
+        "label": "▶",
+        "outline": "auto 3px rgb(74, 90, 106)",
+        "boxShadow": null,
+        "visible": true
+      },
+      {
+        "tag": "button",
+        "label": "✗",
+        "outline": "auto 1px rgb(0, 95, 204)",
+        "boxShadow": null,
+        "visible": true
+      },
+      {
+        "tag": "button",
+        "label": "✓",
+        "outline": "auto 1px rgb(2, 95, 201)",
+        "boxShadow": null,
+        "visible": true
+      },
+      {
+        "tag": "button",
+        "label": "ALL",
+        "outline": "auto 1px rgb(0, 95, 204)",
+        "boxShadow": null,
+        "visible": true
+      },
+      {
+        "tag": "button",
+        "label": "discussion",
+        "outline": "auto 1px rgb(0, 95, 204)",
+        "boxShadow": null,
+        "visible": true
+      },
+      {
+        "tag": "button",
+        "label": "task",
+        "outline": "auto 1px rgb(0, 95, 204)",
+        "boxShadow": null,
+        "visible": true
+      },
+      {
+        "tag": "div",
+        "label": "⊙cursor-agent방금assigned▼[컨텍스",
+        "outline": "auto 1px rgb(0, 95, 204)",
+        "boxShadow": null,
+        "visible": true
+      },
+      {
+        "tag": "button",
+        "label": "프로젝트 현황 섹션 접기",
+        "outline": "auto 1px rgb(0, 95, 204)",
+        "boxShadow": null,
+        "visible": true
+      },
+      {
+        "tag": "div",
+        "label": "[컨텍스트] Nova-AX81%방금✓66▶10⏳16",
+        "outline": "auto 1px rgb(0, 95, 204)",
+        "boxShadow": null,
+        "visible": true
+      },
+      {
+        "tag": "button",
+        "label": "세션 목록 섹션 접기",
+        "outline": "auto 1px rgb(0, 95, 204)",
+        "boxShadow": null,
+        "visible": true
+      },
+      {
+        "tag": "div",
+        "label": "nova-nova-macstudio-claude-1",
+        "outline": "auto 1px rgb(0, 95, 204)",
+        "boxShadow": null,
+        "visible": true
+      }
+    ]
+  },
+  "totals": {
+    "overlaps": 3,
+    "clipped": 304,
+    "offscreen": 66,
+    "tinyTargets": 107,
+    "consoleErrors": 1
+  }
+}

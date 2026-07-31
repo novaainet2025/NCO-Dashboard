@@ -1,0 +1,235 @@
+- generic [ref=e3]:
+  - generic [ref=e4]:
+    - generic [ref=e5]: NCO MESH
+    - generic [ref=e6]:
+      - button "Graph" [ref=e7] [cursor=pointer]
+      - button "업무보고" [ref=e8] [cursor=pointer]
+      - button "목표설정" [ref=e9] [cursor=pointer]
+      - button "성과보고" [ref=e10] [cursor=pointer]
+    - 'generic "로컬: 9 / 원격: 0" [ref=e11]': 에이전트 9
+    - generic [ref=e12]: 세션 5
+    - 'generic "inter-session 연결 피어: codex-nova-safety, nova-macstudio-claude-4-2, nova-macstudio-claude-3, nova-macstudio-claude-7, nova-macstudio-claude-6, nova-macstudio-claude-99, nova-macstudio-claude-1, nova-macstudio-claude-4, nova-macstudio-codex-1, antigravity, codex-triad, nova-macstudio-claude-2, codex-browser-use-port" [ref=e13]': IS 13
+    - generic [ref=e14]: 작업중 2
+    - generic [ref=e15]: 태스크 2
+    - generic [ref=e16]:
+      - generic [ref=e17]: UP
+      - generic [ref=e18]: 1m
+      - generic [ref=e19]: ·
+      - generic [ref=e20]: 9/9↑
+      - generic [ref=e21]: ·
+      - generic [ref=e22]: 100%
+      - generic [ref=e23]: 27✓
+    - button "⟳ fleet" [ref=e24] [cursor=pointer]
+    - generic [ref=e25]: 100%
+    - generic [ref=e29]: ⏱ 오전 2:15:50
+    - generic [ref=e30]: 업데이트 오전 2:15:36
+    - button "+ 팀" [ref=e31] [cursor=pointer]
+    - button "+ 회사" [ref=e32] [cursor=pointer]
+    - button "⊡ fit" [ref=e33] [cursor=pointer]
+    - button "↺ 새로고침" [ref=e34] [cursor=pointer]
+    - button "⚠ 3" [ref=e36] [cursor=pointer]
+    - generic "WebSocket 연결" [ref=e37]
+  - generic [ref=e38]:
+    - generic [ref=e39]:
+      - heading "📊 성과 보고" [level=1] [ref=e40]
+      - generic [ref=e41]: 최근 14일 태스크 지표 + 현재 활성 목표 KPI + 반성·개선 기록
+    - combobox [ref=e43]:
+      - option "NOVA AX그룹"
+      - option "SNS 블로그 회사"
+      - option "NOVA CLI 회사" [selected]
+      - option "nco-self개선 회사"
+      - option "리서치 컴퍼니 (Research Co.)"
+      - option "Computer Use 회사"
+      - option "Technology Porting Company"
+      - option "지식 다이어트 컴퍼니 (Knowledge Diet Co.)"
+      - option "NCO Triad Ultra Performance Company"
+      - option "NCO Web Scraping Company"
+      - option "NCO AI Governance and Public Administration Company"
+      - option "NCO Executive Command and Orchestration Company"
+      - option "NCO Expert Engineering Company"
+      - option "NCO Independent Assurance and Safety Company"
+      - option "NCO Learning and Evolution Company"
+      - option "SNS 블로그 홍보팀"
+      - option "콘텐츠 기획팀"
+      - option "품질 검수팀"
+      - option "CLI UI/UX 디자인팀"
+      - option "CLI 검증/QA팀"
+      - option "CLI 코어 개발팀"
+      - option "자가학습팀"
+      - option "자가개선팀"
+      - option "중복에러방지팀"
+      - option "Analytics Lead (analytics-lead)"
+      - option "Autonomy Controller (autonomy-controller)"
+      - option "Chief Financial Officer (cfo)"
+      - option "Collaboration Agent (ax-collab)"
+      - option "Discussion Lead (ax-discuss)"
+      - option "Governance Officer (governance-officer)"
+      - option "Legal Counsel (legal-counsel)"
+      - option "Sales Director (sales-director)"
+      - option "Security Agent (ax-security)"
+      - option "Team Lifecycle HR Director"
+      - option "Docs & Spec Agent (ax-docs)"
+      - option "Git Manager (ax-git)"
+      - option "Infrastructure Engineer (infra-engineer)"
+      - option "Marketing Lead (marketing-lead)"
+      - option "Research Agent (ax-research)"
+      - option "Support Lead (support-lead)"
+      - option "보안 전문가 Expert (ax-expert-보안-전문가)"
+      - option "리서치 기획·전략팀"
+      - option "탐색·수집팀 (Discovery)"
+      - option "분석·추론팀 (Analysis)"
+      - option "검증·팩트체크팀 (Verify)"
+      - option "집필·리포팅팀 (Report)"
+      - option "시각화·미디어팀 (Viz)"
+      - option "고품질 검수팀"
+      - option "Computer Use 제어 코디네이터팀"
+      - option "Computer Use 안전·감사팀"
+      - option "Computer Use 요청·대기·보고팀"
+      - option "01 Source Discovery"
+      - option "02 Safety and License"
+      - option "03 Recovery Checkpoint"
+      - option "04 Baseline Benchmark"
+      - option "05 Upgrade Regression"
+      - option "06 Improvement Debate"
+      - option "07 Value Gate Report"
+      - option "08 Migration Implementation"
+      - option "09 Post-migration Verification"
+      - option "옵시디언 데이터위생부"
+      - option "지식·메모리 감사부"
+      - option "루프·하네스 감사부"
+      - option "프로바이더·설정 감사부"
+      - option "프롬프트·지시 감사부"
+      - option "Triad Build & Verify"
+      - option "Triad Command & Judge"
+      - option "Triad Experience Challenge"
+      - option "01 Intake Strategy and Compliance"
+      - option "02 Source Discovery and Mapping"
+      - option "03 Static Extraction Implementation"
+      - option "04 Dynamic Browser Implementation"
+      - option "05 Data Analysis and Normalization"
+      - option "06 Verification and Data Quality"
+      - option "07 Reporting and Delivery"
+      - option "HR Incubator 2026-W30"
+      - option "Build and Automation"
+      - option "Collaboration Mesh and Protocol"
+      - option "Constitution and Policy"
+      - option "Continuous Learning"
+      - option "Evaluation and Simulation"
+      - option "Evidence Audit and Compliance"
+      - option "Expert Council and Research"
+      - option "HR Capability and Lifecycle"
+      - option "Incident and Continuity Command"
+      - option "Independent Verification"
+      - option "Integration and Release"
+      - option "Knowledge and Memory Stewardship"
+      - option "Mission Intake and Portfolio"
+      - option "Orchestrator and Adaptive Routing"
+      - option "Platform Reliability and Operations"
+      - option "Red Team and Adversarial Review"
+      - option "Reliability and Resilience Review"
+      - option "Rights Ethics and Human Sovereignty"
+      - option "Security Privacy and Safety"
+      - option "Self-Improvement Laboratory"
+      - option "Skill Academy and Capability Transfer"
+      - option "Strategic Command"
+      - option "Systems Architecture"
+      - option "Transparency Appeals and Public Record"
+      - option "Treasury and Resource Stewardship"
+      - option "Quality and Hygiene"
+    - generic [ref=e44]:
+      - generic "태스크 성공률 × 0.6 + 활성 목표 달성률 × 0.4" [ref=e256]:
+        - generic [ref=e257]: 혼합 참고점수
+        - generic [ref=e258]: 60.45점
+        - generic [ref=e259]: 서로 다른 기간의 KPI를 60/40 혼합
+      - generic "completed / (completed + failed + timed_out + lease_expired)" [ref=e260]:
+        - generic [ref=e261]: 태스크 성공률 (14일·종료)
+        - generic [ref=e262]: 34.08%
+        - generic [ref=e263]: 완료 805 / 종료 2362
+      - generic [ref=e264]:
+        - generic [ref=e265]: 완료 / 실패 (종료)
+        - generic [ref=e266]: 805 / 1557
+        - generic [ref=e267]: 검산 분모 2362건
+      - generic "활성 목표별 min(현재값/목표값, 100)의 산술평균" [ref=e268]:
+        - generic [ref=e269]: 활성 목표 KPI 달성률
+        - generic [ref=e270]: 100%
+        - generic [ref=e271]: 활성 목표 3개 · KPI 1종
+      - generic [ref=e272]:
+        - generic [ref=e273]: 전체 태스크 (14일)
+        - generic [ref=e274]: "2378"
+        - generic [ref=e275]: 성공률 제외 16건
+    - generic [ref=e65]:
+      - generic [ref=e66]: 수치 검증·정의
+      - generic [ref=e67]:
+        - text: 태스크 성공률 = 완료 / (완료 + 실패 + 시간초과 + 실제 실행 후 lease 만료). 목표 달성률 = 성공률이 아니라
+        - code [ref=e68]: status=active
+        - text: 인 목표 KPI의 현재값/목표값 평균입니다.
+      - generic [ref=e69]: • 활성 목표 3개가 1개 KPI를 기간별로 반복 측정합니다.
+      - generic [ref=e70]: • 14일 태스크 성공률과 일·주·월 활성 목표 달성률은 집계 범위가 달라 직접 비교할 수 없습니다.
+      - generic [ref=e71]: • 낮은 태스크 성공률과 높은 목표 달성률이 동시에 존재합니다. 목표 KPI가 태스크 성공률이 아닌지 확인하십시오.
+      - generic [ref=e72]: "검산: 상태 합계 일치 · 종료 합계 일치"
+    - generic [ref=e73]:
+      - generic "일일" [ref=e74]:
+        - text: daily active_team_execution_coverage_pct · 100%/100% =
+        - generic [ref=e75]: 100%
+      - generic "월간" [ref=e76]:
+        - text: monthly active_team_execution_coverage_pct · 100%/100% =
+        - generic [ref=e77]: 100%
+      - generic "주간" [ref=e78]:
+        - text: weekly active_team_execution_coverage_pct · 100%/100% =
+        - generic [ref=e79]: 100%
+    - generic [ref=e80]:
+      - generic [ref=e81]: 성과보고 기록 · NOVA CLI 회사 · 2026-07-28 (기록 시 위 지표가 스냅샷으로 저장됩니다)
+      - textbox "반성 — 무엇이 목표에 미달했고 왜인가?" [ref=e82]
+      - textbox "개선 — 다음 기간에 무엇을 바꿔 목표에 도달할 것인가?" [ref=e83]
+      - button "성과보고 기록" [ref=e84] [cursor=pointer]
+    - generic [ref=e85]:
+      - generic [ref=e86]: 기록된 성과보고 (7)
+      - generic [ref=e87]:
+        - generic [ref=e88]:
+          - generic [ref=e89]: 2026-07-27 15:00:01
+          - generic [ref=e90]: daily 2026-07-28
+          - generic [ref=e91]: 성공률 100% · 목표달성 100%
+        - generic [ref=e92]: "반성 NOVA AX그룹: 목표 달성률 100%, 태스크 성공률 100%를 실제 저장 데이터로 점검했다."
+        - generic [ref=e93]: 개선 현재 흐름을 유지하고 다음 점검 때 동일한 근거를 재검증한다.
+      - generic [ref=e94]:
+        - generic [ref=e95]:
+          - generic [ref=e96]: 2026-07-26 15:00:01
+          - generic [ref=e97]: daily 2026-07-27
+          - generic [ref=e98]: 성공률 89.13% · 목표달성 100%
+        - generic [ref=e99]: "반성 NOVA AX그룹: 목표 달성률 100%, 태스크 성공률 89.13%를 실제 저장 데이터로 점검했다."
+        - generic [ref=e100]: 개선 최근 실패 5건의 원인을 복구하고 재발 방지 근거를 남긴다.
+      - generic [ref=e101]:
+        - generic [ref=e102]:
+          - generic [ref=e103]: 2026-07-26 15:00:01
+          - generic [ref=e104]: weekly 2026-W31
+          - generic [ref=e105]: 성공률 91.67% · 목표달성 100%
+        - generic [ref=e106]: "반성 NOVA AX그룹: 목표 달성률 100%, 태스크 성공률 91.67%를 실제 저장 데이터로 점검했다."
+        - generic [ref=e107]: 개선 최근 실패 5건의 원인을 복구하고 재발 방지 근거를 남긴다.
+      - generic [ref=e108]:
+        - generic [ref=e109]:
+          - generic [ref=e110]: 2026-07-26 08:58:09
+          - generic [ref=e111]: weekly 2026-W30
+          - generic [ref=e112]: 성공률 29.34% · 목표달성 100%
+        - generic [ref=e113]: "반성 NOVA AX그룹: 목표 달성률 100%, 태스크 성공률 29.34%를 실제 저장 데이터로 점검했다."
+        - generic [ref=e114]: 개선 최근 실패 679건의 원인을 복구하고 재발 방지 근거를 남긴다.
+      - generic [ref=e115]:
+        - generic [ref=e116]:
+          - generic [ref=e117]: 2026-07-26 08:58:09
+          - generic [ref=e118]: monthly 2026-07
+          - generic [ref=e119]: 성공률 37.42% · 목표달성 100%
+        - generic [ref=e120]: "반성 NOVA AX그룹: 목표 달성률 100%, 태스크 성공률 37.42%를 실제 저장 데이터로 점검했다."
+        - generic [ref=e121]: 개선 최근 실패 1333건의 원인을 복구하고 재발 방지 근거를 남긴다.
+      - generic [ref=e122]:
+        - generic [ref=e123]:
+          - generic [ref=e124]: 2026-07-26 08:58:08
+          - generic [ref=e125]: daily 2026-07-26
+          - generic [ref=e126]: 성공률 48.98% · 목표달성 100%
+        - generic [ref=e127]: "반성 NOVA AX그룹: 목표 달성률 100%, 태스크 성공률 48.98%를 실제 저장 데이터로 점검했다."
+        - generic [ref=e128]: 개선 최근 실패 25건의 원인을 복구하고 재발 방지 근거를 남긴다.
+      - generic [ref=e129]:
+        - generic [ref=e130]:
+          - generic [ref=e131]: 2026-07-23 11:57:34
+          - generic [ref=e132]: daily 2026-07-23
+          - generic [ref=e133]: 성공률 49% · 목표달성 0%
+        - generic [ref=e134]: 반성 일일 목표·성과보고 입력 누락 팀이 일부 발생했고, 조직 단위 집계·검증 타이밍이 팀별 완료와 어긋나는 경우가 있었다.
+        - generic [ref=e135]: 개선 조직 일일 마감 전 미입력 팀 자동 알림과 집계 체크리스트를 고정해 목표/성과보고 201 확인을 의무화한다.

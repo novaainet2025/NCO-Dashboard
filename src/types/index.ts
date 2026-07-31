@@ -104,7 +104,9 @@ export interface OrganizationEntry {
 export interface CollabEdgeData extends Record<string, unknown> {
   collaborationCount: number;
   lastCollabAt?: string;
-  type?: 'team' | 'session' | 'ax' | 'task' | 'subagent' | 'file' | 'session-use';
+  type?: 'team' | 'session' | 'ax' | 'task' | 'subagent' | 'file' | 'session-use' | 'mesh' | 'broadcast';
+  /** inter-session 메시지가 모든 수신자에게 전송된 broadcast인지 여부. */
+  isBroadcast?: boolean;
 }
 
 // API 응답 타입

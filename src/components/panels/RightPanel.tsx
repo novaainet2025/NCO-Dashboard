@@ -1,9 +1,10 @@
 import { useMemo, useState, useEffect, useCallback } from 'react';
 import { STATUS_COLOR } from '../../types';
-import type { AgentEntry, TaskEntry, SessionEntry, TeamEntry, OrganizationEntry } from '../../types';
-import type { HeatmapEntry, InterSessionMessage, FleetData, ProjectEntry, ActivityRecord, MemoryOverview, ContextNotes } from '../../hooks/useNCOGraph';
+import type { AgentEntry, TaskEntry, SessionEntry, TeamEntry, OrganizationEntry, SubagentEntry } from '../../types';
+import type { DashboardDataState, HeatmapEntry, InterSessionMessage, FleetData, ProjectEntry, ActivityRecord, MemoryOverview, ContextNotes, MeshSession } from '../../hooks/useNCOGraph';
 import { parseNcoTs, useAgentTimeline } from '../../hooks/useNCOGraph';
 import { CollabPanel, type CollabRealtimeEvent } from './CollabPanel';
+import { CommunicationPanel } from './CommunicationPanel';
 import { SparklineChart } from './SparklineChart';
 import { SectionToggle, SectionBody } from './Collapsible';
 
@@ -81,6 +82,10 @@ interface RightPanelProps {
   collabEvents?: CollabRealtimeEvent[];
   teams?: TeamEntry[];
   organizations?: OrganizationEntry[];
+  subagents?: SubagentEntry[];
+  meshSessions?: MeshSession[];
+  connected?: boolean;
+  dataState?: DashboardDataState;
 }
 
 // 태스크 CSV/JSON 내보내기 (nova-macstudio-claude-2 제안 #2)
@@ -120,7 +125,7 @@ function relativeTime(ts: string | undefined): string {
   return `${Math.floor(hr / 24)}일 전`;
 }
 
-export function RightPanel({ agents, tasks, sessions, heatmap, isMessages, fleetData, selectedNodeId, compareNodeId, projects = [], liveActivities = {}, memoryOverview = null, contextNotes = null, collabEvents = [], teams = [], organizations = [] }: RightPanelProps) {
+export function RightPanel({ agents, tasks, sessions, heatmap, isMessages, fleetData, selectedNodeId, compareNodeId, projects = [], liveActivities = {}, memoryOverview = null, contextNotes = null, collabEvents = [], teams = [], organizations = [], subagents = [], meshSessions = [], connected = false, dataState = 'checking' }: RightPanelProps) {
   const selectedAgent = selectedNodeId ? agents.find(a => a.id === selectedNodeId) : null;
   const compareAgent = compareNodeId ? agents.find(a => a.id === compareNodeId) : null;
 
@@ -316,14 +321,22 @@ export function RightPanel({ agents, tasks, sessions, heatmap, isMessages, fleet
   const allCollapsed = ALL_SECTIONS.every(s => collapsedSections.has(s));
   const toggleAll = () => setCollapsedSections(allCollapsed ? new Set() : new Set(ALL_SECTIONS));
 
-  // 텍스트 크기 배율 (0.7 ~ 1.4)
+  // 텍스트 크기 배율 — 6~8px 관제 텍스트가 실화면에서 읽히도록 기본 1.3배
+  const FONT_SCALE_KEY = 'nco-panel-font-scale';
+  const FONT_SCALE_DEFAULT = 1.3;
+  const FONT_SCALE_MIN = 0.7;
+  const FONT_SCALE_MAX = 2;
   const [fontScale, setFontScale] = useState(() => {
-    try { return parseFloat(localStorage.getItem('nco-panel-font-scale') ?? '1'); } catch { return 1; }
+    try {
+      const saved = parseFloat(localStorage.getItem(FONT_SCALE_KEY) ?? '');
+      // 이미 저장된 사용자 설정은 그대로 보존 — 값이 없을 때만 새 기본 배율 적용
+      return Number.isFinite(saved) && saved > 0 ? saved : FONT_SCALE_DEFAULT;
+    } catch { return FONT_SCALE_DEFAULT; }
   });
   useEffect(() => {
-    try { localStorage.setItem('nco-panel-font-scale', String(fontScale)); } catch {}
+    try { localStorage.setItem(FONT_SCALE_KEY, String(fontScale)); } catch {}
   }, [fontScale]);
-  const adjustFont = (delta: number) => setFontScale(prev => Math.round(Math.max(0.7, Math.min(1.4, prev + delta)) * 100) / 100);
+  const adjustFont = (delta: number) => setFontScale(prev => Math.round(Math.max(FONT_SCALE_MIN, Math.min(FONT_SCALE_MAX, prev + delta)) * 100) / 100);
   const [expandedTaskId, setExpandedTaskId] = useState<string | null>(null);
   const [rerunningId, setRerunningId] = useState<string | null>(null);
   const [taskFilter, setTaskFilter] = useState<'all' | 'running' | 'failed' | 'completed'>('all');
@@ -413,6 +426,13 @@ export function RightPanel({ agents, tasks, sessions, heatmap, isMessages, fleet
   }, [selectedNodeId, tasks]);
 
   const mono = "'JetBrains Mono', 'Fira Code', monospace";
+  // 툴바 버튼 공통 — 최소 24px 높이로 포인터 타깃 확보
+  const toolbarBtn: React.CSSProperties = {
+    background: 'none', border: '1px solid #1a1a3e', borderRadius: 3,
+    minHeight: 24, padding: '0 8px', cursor: 'pointer',
+    fontFamily: mono, lineHeight: 1.2,
+    display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
+  };
 
   return (
     <div className="right-panel-responsive" style={{
@@ -430,16 +450,26 @@ export function RightPanel({ agents, tasks, sessions, heatmap, isMessages, fleet
         background: '#08081a',
         /* 툴바는 스케일 밖 — 항상 기본 크기 유지 */
       }}>
-        <button onClick={() => adjustFont(-0.1)} title="텍스트 축소"
-          style={{ background: 'none', border: '1px solid #1a1a3e', color: '#6a7a8a', borderRadius: 3, padding: '1px 5px', fontSize: 9, cursor: 'pointer', fontFamily: mono, lineHeight: 1.2 }}>A−</button>
-        <span style={{ color: '#4a5a6a', fontSize: 7, minWidth: 28, textAlign: 'center' }}>{Math.round(fontScale * 100)}%</span>
-        <button onClick={() => adjustFont(0.1)} title="텍스트 확대"
-          style={{ background: 'none', border: '1px solid #1a1a3e', color: '#6a7a8a', borderRadius: 3, padding: '1px 5px', fontSize: 9, cursor: 'pointer', fontFamily: mono, lineHeight: 1.2 }}>A+</button>
-        <button onClick={() => setFontScale(1)} title="기본 크기"
-          style={{ background: 'none', border: '1px solid #1a1a3e', color: '#4a5a6a', borderRadius: 3, padding: '1px 4px', fontSize: 7, cursor: 'pointer', fontFamily: mono }}>reset</button>
+        <button onClick={() => adjustFont(-0.1)}
+          title="패널 텍스트 축소 (10%씩)" aria-label="패널 텍스트 축소"
+          style={{ ...toolbarBtn, color: '#6a7a8a', fontSize: 11 }}>A−</button>
+        <span title="현재 패널 읽기 배율" aria-live="polite"
+          style={{ color: '#8a9aaa', fontSize: 10, minWidth: 64, textAlign: 'center' }}>
+          읽기 {Math.round(fontScale * 100)}%
+        </span>
+        <button onClick={() => adjustFont(0.1)}
+          title="패널 텍스트 확대 (10%씩)" aria-label="패널 텍스트 확대"
+          style={{ ...toolbarBtn, color: '#6a7a8a', fontSize: 11 }}>A+</button>
+        <button onClick={() => setFontScale(FONT_SCALE_DEFAULT)}
+          title={`읽기 배율을 기본값 ${Math.round(FONT_SCALE_DEFAULT * 100)}%로 되돌리기`}
+          aria-label={`읽기 배율 기본값 ${Math.round(FONT_SCALE_DEFAULT * 100)}%로 재설정`}
+          style={{ ...toolbarBtn, color: '#6a7a8a', fontSize: 9 }}>reset</button>
         <div style={{ flex: 1 }} />
-        <button onClick={toggleAll} title={allCollapsed ? '전체 펼치기' : '전체 접기'}
-          style={{ background: 'none', border: '1px solid #1a1a3e', color: '#5a6a7a', borderRadius: 3, padding: '1px 6px', fontSize: 7, cursor: 'pointer', fontFamily: mono }}>
+        <button onClick={toggleAll}
+          title={allCollapsed ? '모든 섹션 펼치기' : '모든 섹션 접기'}
+          aria-label={allCollapsed ? '모든 섹션 펼치기' : '모든 섹션 접기'}
+          aria-expanded={!allCollapsed}
+          style={{ ...toolbarBtn, color: '#7a8a9a', fontSize: 9 }}>
           {allCollapsed ? '▶ 전체 펼치기' : '▼ 전체 접기'}
         </button>
       </div>
@@ -457,6 +487,13 @@ export function RightPanel({ agents, tasks, sessions, heatmap, isMessages, fleet
         overflowY: 'auto', overflowX: 'hidden',
       }}>
 
+      <CommunicationPanel
+        messages={isMessages}
+        meshSessions={meshSessions}
+        subagents={subagents}
+        liveConnected={connected}
+        dataState={dataState}
+      />
       <CollabPanel events={collabEvents} />
 
       {/* ── 로컬 호스트 노드 선택 패널 (host:*) ── */}

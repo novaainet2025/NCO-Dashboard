@@ -33,6 +33,8 @@ export interface HeatmapEntry {
 // 5초는 백엔드(요청당 ~3s, 동시 16요청 시 9s+로 악화)를 포화시켜 그래프 렌더를 방해했다 →
 // 8초로 완화해 스파이크 간 백엔드 여유 확보(2026-07-25).
 const POLL_INTERVAL = 8000;
+const WS_RECONNECT_MAX_MS = 30_000;
+const WS_WATCHDOG_INTERVAL = 15_000;
 const NCO_API = '/api';
 // 개별 fetch 타임아웃(ms). 백엔드가 특정 엔드포인트에서 응답 스트림을 닫지 않아
 // r.json()이 영원히 pending 되면 Promise.all이 통째로 hang → 그래프가 "연결 중"에 영구 정지하던
@@ -59,9 +61,11 @@ async function runPooled<T>(thunks: Array<() => Promise<T>>, limit: number): Pro
 }
 
 /** AbortController 타임아웃 + 실패 시 fallback 반환. 절대 reject/hang 하지 않는다. */
-async function fetchJson<T>(url: string, fallback: T, timeoutMs = FETCH_TIMEOUT): Promise<T> {
+async function fetchJson<T>(url: string, fallback: T, timeoutMs = FETCH_TIMEOUT, parentSignal?: AbortSignal): Promise<T> {
   const ctrl = new AbortController();
   const timer = setTimeout(() => ctrl.abort(), timeoutMs);
+  const abortFromParent = () => ctrl.abort();
+  parentSignal?.addEventListener('abort', abortFromParent, { once: true });
   try {
     const r = await fetch(url, { signal: ctrl.signal });
     if (!r.ok) return fallback;
@@ -70,7 +74,80 @@ async function fetchJson<T>(url: string, fallback: T, timeoutMs = FETCH_TIMEOUT)
     return fallback;
   } finally {
     clearTimeout(timer);
+    parentSignal?.removeEventListener('abort', abortFromParent);
   }
+}
+
+/** 선택 기능 endpoint가 이 NCO 버전에 없으면(404/410) 다음 폴부터 조용히 생략한다.
+ * 그래프와 무관한 부가 지표가 8초마다 오류·네트워크 부하를 만들지 않도록 한다. */
+async function fetchOptionalJson<T>(
+  url: string,
+  fallback: T,
+  unsupportedRef: { current: boolean },
+  timeoutMs = FETCH_TIMEOUT,
+  parentSignal?: AbortSignal,
+): Promise<T> {
+  if (unsupportedRef.current) return fallback;
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), timeoutMs);
+  const abortFromParent = () => ctrl.abort();
+  parentSignal?.addEventListener('abort', abortFromParent, { once: true });
+  try {
+    const response = await fetch(url, { signal: ctrl.signal });
+    if (response.status === 404 || response.status === 410) unsupportedRef.current = true;
+    if (!response.ok) return fallback;
+    return (await response.json()) as T;
+  } catch {
+    return fallback;
+  } finally {
+    clearTimeout(timer);
+    parentSignal?.removeEventListener('abort', abortFromParent);
+  }
+}
+
+/**
+ * 그래프는 화면의 크리티컬 패스이므로, HTTP 응답 실패와 "유효하지만 노드가 없는" 응답을 구분한다.
+ * 기존 fetchJson은 폴링의 fallback을 위해 실패를 빈 값으로 바꾸므로 이 구분을 만들 수 없다.
+ */
+async function fetchGraphSnapshot(parentSignal?: AbortSignal): Promise<{ graph: GraphResponse; received: boolean }> {
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), FETCH_TIMEOUT);
+  const abortFromParent = () => ctrl.abort();
+  parentSignal?.addEventListener('abort', abortFromParent, { once: true });
+  try {
+    const response = await fetch(`${NCO_API}/dashboard/graph`, { signal: ctrl.signal });
+    if (!response.ok) return { graph: { nodes: [], edges: [], updatedAt: '' }, received: false };
+    const graph = await response.json() as GraphResponse;
+    return {
+      graph: {
+        nodes: Array.isArray(graph?.nodes) ? graph.nodes : [],
+        edges: Array.isArray(graph?.edges) ? graph.edges : [],
+        updatedAt: graph?.updatedAt ?? '',
+      },
+      received: true,
+    };
+  } catch {
+    return { graph: { nodes: [], edges: [], updatedAt: '' }, received: false };
+  } finally {
+    clearTimeout(timer);
+    parentSignal?.removeEventListener('abort', abortFromParent);
+  }
+}
+
+/** D3 재시작을 피하기 위한 의미 있는 그래프 상태 서명. 수집 시각만 바뀐 응답은 무시한다. */
+function graphSignature(graph: GraphResponse): string {
+  const nodes = graph.nodes.map((node) => {
+    const data = node.data as Record<string, unknown>;
+    return [
+      node.id, node.type, data.label, data.status, data.currentTask, data.taskId, data.score,
+      data.activeTask, data.connectedSince, JSON.stringify(data.workflow ?? null),
+    ].map((value) => String(value ?? '')).join('\u001f');
+  }).join('\u001e');
+  const edges = graph.edges.map((edge) => [
+    edge.id, edge.source, edge.target, edge.animated, edge.data?.type,
+    edge.data?.collaborationCount, edge.data?.isBroadcast, edge.style?.strokeWidth, edge.style?.opacity,
+  ].map((value) => String(value ?? '')).join('\u001f')).join('\u001e');
+  return `${nodes}\u001d${edges}`;
 }
 
 /** SQLite UTC 타임스탬프("2026-07-01 04:26:45") → Date (UTC 기준 정확 파싱) */
@@ -98,6 +175,22 @@ export interface InterSessionMessage {
   to: string;
   text: string;
   ts: string;
+}
+
+/** GET /api/mesh/sessions — CLI mesh heartbeat의 원천 응답. */
+export interface MeshSession {
+  sessionId: string;
+  agentId: string;
+  pid?: number;
+  status: string;
+  workMode?: string;
+  currentWork?: string;
+  currentFiles?: string[];
+  branch?: string;
+  collaborators?: string[];
+  startedAt?: string;
+  lastHeartbeat?: string;
+  messageQueue?: unknown[];
 }
 
 export interface FleetAgent {
@@ -128,6 +221,9 @@ export interface NcoHealth {
   agentsOnline: number;
   providerCount: number;
 }
+
+/** 그래프의 수신 상태. WS 연결 여부와 별개로 REST 스냅샷을 실제 받았는지 UI에 전달한다. */
+export type DashboardDataState = 'checking' | 'ready' | 'empty' | 'unavailable';
 
 export interface ActivityRecord {
   session: string;
@@ -277,9 +373,11 @@ export function useNCOGraph() {
   const [heatmap, setHeatmap] = useState<HeatmapEntry[]>([]);
   const [sessionStatusMap, setSessionStatusMap] = useState<Map<string, SessionStatus>>(new Map());
   const [isMessages, setIsMessages] = useState<InterSessionMessage[]>([]);
+  const [meshSessions, setMeshSessions] = useState<MeshSession[]>([]);
   const [fleetData, setFleetData] = useState<FleetData>({ hosts: [], totalAgents: 0, hostCount: 0, updatedAt: '' });
   const [ncoHealth, setNcoHealth] = useState<NcoHealth | null>(null);
   const [connected, setConnected] = useState(false);
+  const [dataState, setDataState] = useState<DashboardDataState>('checking');
   const [liveActivities, setLiveActivities] = useState<Record<string, ActivityRecord[]>>({});
   const [projects, setProjects] = useState<ProjectEntry[]>([]);
   const [memoryOverview, setMemoryOverview] = useState<MemoryOverview | null>(null);
@@ -300,48 +398,111 @@ export function useNCOGraph() {
   const latestHostTs = useRef<Map<string, string>>(new Map());
   // 첫 그래프 렌더 완료 여부 — 크리티컬 패스 조기 fetch를 첫 로드에만 수행(폴 중복 방지)
   const firstGraphLoadedRef = useRef(false);
+  const mountedRef = useRef(false);
+  const fetchInFlightRef = useRef(false);
+  const fetchQueuedRef = useRef(false);
+  const fetchAbortRef = useRef<AbortController | null>(null);
+  const fetchAllRef = useRef<(() => Promise<void>) | null>(null);
+  const deferredFetchTimersRef = useRef<Set<number>>(new Set());
+  const graphSignatureRef = useRef('');
+  const mlxEndpointUnsupportedRef = useRef(false);
+
+  // React StrictMode는 state updater를 중복 호출할 수 있다. updater 안에서 ref를 갱신하면
+  // 첫 호출만 데이터를 반환하고 두 번째 호출은 이전(빈) 그래프를 반환할 수 있으므로,
+  // 비교·ref 갱신·commit을 한 번의 명시적 경로로 분리한다.
+  const commitGraph = useCallback((nextGraph: GraphResponse) => {
+    const signature = graphSignature(nextGraph);
+    if (graphSignatureRef.current === signature) return;
+    graphSignatureRef.current = signature;
+    setGraphData(nextGraph);
+  }, []);
+
+  const scheduleFetch = useCallback((delayMs = 0) => {
+    const timer = window.setTimeout(() => {
+      deferredFetchTimersRef.current.delete(timer);
+      void fetchAllRef.current?.();
+    }, delayMs);
+    deferredFetchTimersRef.current.add(timer);
+  }, []);
 
   const fetchAll = useCallback(async () => {
+    // WS 이벤트·주기 폴링·visibility 복귀가 겹쳐도 하나의 수집만 실행한다.
+    // 마지막 요청은 큐에 한 번만 남겨 최신 상태를 놓치지 않는다.
+    if (fetchInFlightRef.current) {
+      fetchQueuedRef.current = true;
+      return;
+    }
+    fetchInFlightRef.current = true;
+    const requestAbort = new AbortController();
+    let graphSnapshotUnavailable = false;
+    fetchAbortRef.current?.abort();
+    fetchAbortRef.current = requestAbort;
     try {
       // ── 크리티컬 패스: 그래프를 최우선으로 즉시 렌더 ──────────────────────
       // 기존엔 16개 엔드포인트를 하나의 Promise.all로 묶어 "가장 느린 응답"이 끝나야
       // 그래프가 떴다(백엔드 포화 시 사실상 무한 → "NCO 연결 중" 영구 정지).
       // graph를 독립 fetch해 도착 즉시 raw 노드로 렌더하고, 보강(working/always-on)은
       // 아래 배치가 끝난 뒤 갱신한다. setGraphData는 이미 노드가 있으면 덮지 않는다.
+      const graphSnapshotRequest = fetchGraphSnapshot(requestAbort.signal);
+      // 빈 화면을 오래 "연결 중"이라고만 보이지 않게 한다. HTTP 응답이 아예 없으면
+      // 현재 실행 중인 그래프를 보존하면서도 운영자가 즉시 재시도할 수 있는 상태로 전환한다.
+      void graphSnapshotRequest.then(({ graph, received }) => {
+        if (!mountedRef.current || requestAbort.signal.aborted) return;
+        setDataState(received ? (graph.nodes.length ? 'ready' : 'empty') : 'unavailable');
+      });
       if (!firstGraphLoadedRef.current) {
-        fetchJson<GraphResponse>(`${NCO_API}/dashboard/graph`, { nodes: [], edges: [], updatedAt: '' })
-          .then(g => {
-            if (g?.nodes?.length) {
-              firstGraphLoadedRef.current = true;
-              setGraphData(prev => prev.nodes.length ? prev : g);
-            }
-          });
+        void graphSnapshotRequest.then(({ graph: g }) => {
+          if (!mountedRef.current || requestAbort.signal.aborted || !g?.nodes?.length) return;
+          firstGraphLoadedRef.current = true;
+          commitGraph(g);
+        });
       }
 
-      // 동시 4개로 제한해 백엔드 포화 방지. 순서는 아래 구조분해와 1:1 유지해야 한다.
-      // 앞쪽(그래프·에이전트·태스크·세션)이 먼저 실행돼 화면/카운터가 빨리 채워진다.
-      const [graphRes, agentsRes, tasksRes, sessionsRes, mlxRes, heatmapRes, msgsRes, fleetRes, healthRes, activityRes, projectsRes, memOverviewRes, ctxNotesRes, isActivityRes, teamsRes, orgsRes, subagentsRes] = await runPooled<any>([
-        () => fetchJson<any>(`${NCO_API}/dashboard/graph`, { nodes: [], edges: [], updatedAt: '' }),
-        () => fetchJson<any>(`${NCO_API}/agents`, { agents: [] }),
-        () => fetchJson<any>(`${NCO_API}/tasks?limit=50`, { tasks: [] }),
-        () => fetchJson<any>(`${NCO_API}/sessions`, { sessions: [] }),
-        () => fetchJson<any>(`${NCO_API}/mlx/latency`, null),
-        () => fetchJson<any>(`${NCO_API}/tasks/heatmap`, null),
-        () => fetchJson<any>(`${NCO_API}/inter-session/messages`, null),
-        () => fetchJson<any>(`${NCO_API}/fleet/agents`, null),
-        () => fetchJson<any>('/health', null),
-        () => fetchJson<any>(`${NCO_API}/activity`, null),
-        () => fetchJson<any>(`${NCO_API}/projects?limit=20`, null),
-        () => fetchJson<any>(`${NCO_API}/memory/overview`, null),
-        () => fetchJson<any>(`${NCO_API}/dashboard/context-notes`, null),
-        () => fetchJson<any>(`${NCO_API}/inter-session/activity`, null),
-        () => fetchJson<any>(`${NCO_API}/teams`, null),
-        () => fetchJson<any>(`${NCO_API}/organizations`, null),
-        () => fetchJson<any>(`${NCO_API}/subagents?includeRecentSeconds=300&limit=100`, { subagents: [] }),
+      const graphSnapshot = await graphSnapshotRequest;
+      if (!mountedRef.current || requestAbort.signal.aborted) return;
+      const graphRes = graphSnapshot.graph;
+      // 그래프는 대시보드의 필수 snapshot이다. 여기서 실패했는데 부가 endpoint 17개까지
+      // 요청하면 장애 시 매 8초마다 서버와 콘솔을 불필요하게 포화시킨다.
+      if (!graphSnapshot.received) {
+        graphSnapshotUnavailable = true;
+        return;
+      }
+
+      // MLX provider가 그래프에 없으면 latency endpoint는 설치되지 않은 선택 기능이다.
+      // 첫 404도 남기지 않고 요청 자체를 생략하되, 실제 MLX provider가 보이는 배포에서는
+      // 기존 optional fetch·timeout·unsupported fallback을 그대로 사용한다.
+      const hasMlxProvider = graphRes.nodes.some(node =>
+        node.type === 'provider' && `${node.id} ${node.data.label}`.toLowerCase().includes('mlx'),
+      );
+
+      // 동시 4개로 제한해 백엔드 포화 방지. 그래프 수신이 확인된 뒤에만 보강 데이터를 수집한다.
+      const [agentsRes, tasksRes, sessionsRes, mlxRes, heatmapRes, msgsRes, fleetRes, healthRes, activityRes, projectsRes, memOverviewRes, ctxNotesRes, isActivityRes, teamsRes, orgsRes, subagentsRes, meshRes] = await runPooled<any>([
+        () => fetchJson<any>(`${NCO_API}/agents`, { agents: [] }, FETCH_TIMEOUT, requestAbort.signal),
+        () => fetchJson<any>(`${NCO_API}/tasks?limit=50`, { tasks: [] }, FETCH_TIMEOUT, requestAbort.signal),
+        () => fetchJson<any>(`${NCO_API}/sessions`, { sessions: [] }, FETCH_TIMEOUT, requestAbort.signal),
+        () => hasMlxProvider
+          ? fetchOptionalJson<any>(`${NCO_API}/mlx/latency`, null, mlxEndpointUnsupportedRef, FETCH_TIMEOUT, requestAbort.signal)
+          : Promise.resolve(null),
+        () => fetchJson<any>(`${NCO_API}/tasks/heatmap`, null, FETCH_TIMEOUT, requestAbort.signal),
+        () => fetchJson<any>(`${NCO_API}/inter-session/messages`, null, FETCH_TIMEOUT, requestAbort.signal),
+        () => fetchJson<any>(`${NCO_API}/fleet/agents`, null, FETCH_TIMEOUT, requestAbort.signal),
+        () => fetchJson<any>('/health', null, FETCH_TIMEOUT, requestAbort.signal),
+        () => fetchJson<any>(`${NCO_API}/activity`, null, FETCH_TIMEOUT, requestAbort.signal),
+        () => fetchJson<any>(`${NCO_API}/projects?limit=20`, null, FETCH_TIMEOUT, requestAbort.signal),
+        () => fetchJson<any>(`${NCO_API}/memory/overview`, null, FETCH_TIMEOUT, requestAbort.signal),
+        () => fetchJson<any>(`${NCO_API}/dashboard/context-notes`, null, FETCH_TIMEOUT, requestAbort.signal),
+        () => fetchJson<any>(`${NCO_API}/inter-session/activity`, null, FETCH_TIMEOUT, requestAbort.signal),
+        () => fetchJson<any>(`${NCO_API}/teams`, null, FETCH_TIMEOUT, requestAbort.signal),
+        () => fetchJson<any>(`${NCO_API}/organizations`, null, FETCH_TIMEOUT, requestAbort.signal),
+        () => fetchJson<any>(`${NCO_API}/subagents?includeRecentSeconds=300&limit=100`, { subagents: [] }, FETCH_TIMEOUT, requestAbort.signal),
+        () => fetchJson<any>(`${NCO_API}/mesh/sessions`, null, FETCH_TIMEOUT, requestAbort.signal),
       ], 4);
+      if (!mountedRef.current || requestAbort.signal.aborted) return;
       // 빈 배열은 truthy → 타임아웃 폴백({nodes:[]})이 렌더된 그래프를 지워 "연결 중"으로
       // 되돌리던 버그(2026-07-25). 실제로 노드가 있을 때만 갱신하고, 빈 응답은 무시(이전값 유지).
-      if (graphRes.nodes?.length) setGraphData(graphRes);
+      if (graphRes.nodes?.length) {
+        commitGraph(graphRes);
+      }
 
       // subagents - 백엔드가 임시로 parentTaskSources 등을 줄 수 있으므로 정규화
       const rawSubagents = subagentsRes.subagents || subagentsRes.subagentRuns || [];
@@ -463,6 +624,7 @@ export function useNCOGraph() {
         }
         setSessionStatusMap(statusMap);
       }
+      if (Array.isArray(meshRes?.sessions)) setMeshSessions(meshRes.sessions as MeshSession[]);
       if (fleetRes?.hosts) {
         setFleetData(prev => {
           const newHosts = (fleetRes.hosts as FleetHost[]).map(incomingHost => {
@@ -621,7 +783,10 @@ export function useNCOGraph() {
           return out;
         });
         // 빈 그래프로 덮어쓰기 금지 — 백엔드 타임아웃 시 이전 렌더 유지(깜빡임 방지)
-        if (finalNodes.length) setGraphData({ ...graphRes, nodes: finalNodes });
+        if (finalNodes.length) {
+          const nextGraph = { ...graphRes, nodes: finalNodes } as GraphResponse;
+          commitGraph(nextGraph);
+        }
 
         // 에이전트 목록도 working 상태 보강 (RightPanel에서 사용)
         const enhancedAgents = (agentsRes.agents as AgentEntry[]).map(a => {
@@ -637,33 +802,67 @@ export function useNCOGraph() {
         setAgents(agentsRes.agents);
       }
     } catch (err) {
-      console.warn('[NCO] fetch error', err);
+      if (!requestAbort.signal.aborted) console.warn('[NCO] fetch error', err);
+    } finally {
+      if (fetchAbortRef.current === requestAbort) fetchAbortRef.current = null;
+      fetchInFlightRef.current = false;
+      // 그래프 snapshot 자체가 실패한 경우 WS 이벤트가 남긴 즉시 재시도 큐를 비운다.
+      // 다음 정기 폴링/명시적 재시도만 허용해 장애 중 request storm을 만들지 않는다.
+      if (graphSnapshotUnavailable) {
+        fetchQueuedRef.current = false;
+      } else if (fetchQueuedRef.current && mountedRef.current) {
+        fetchQueuedRef.current = false;
+        queueMicrotask(() => { void fetchAllRef.current?.(); });
+      }
     }
-  }, []);
+  }, [commitGraph]);
+  fetchAllRef.current = fetchAll;
 
   // fleet 수동 갱신 (POST /api/fleet/refresh → 4초 후 fetchAll)
   const fleetRefresh = useCallback(async () => {
     try {
       await fetch(`${NCO_API}/fleet/refresh`, { method: 'POST' });
-      setTimeout(fetchAll, 4000);
+      scheduleFetch(4000);
     } catch {}
-  }, [fetchAll]);
+  }, [scheduleFetch]);
 
   // WebSocket 연결
   useEffect(() => {
+    mountedRef.current = true;
+    let reconnectAttempt = 0;
+    let disposed = false;
+    const startPolling = (intervalMs: number) => {
+      if (pollRef.current) clearInterval(pollRef.current);
+      pollRef.current = setInterval(() => {
+        if (document.visibilityState === 'visible') void fetchAll();
+      }, intervalMs);
+    };
+    const scheduleReconnect = () => {
+      if (disposed || !mountedRef.current || wsReconnectRef.current) return;
+      const baseDelay = Math.min(WS_RECONNECT_MAX_MS, 1000 * (2 ** Math.min(reconnectAttempt, 5)));
+      const jitter = Math.round(baseDelay * (0.1 + Math.random() * 0.15));
+      reconnectAttempt += 1;
+      wsReconnectRef.current = setTimeout(() => {
+        wsReconnectRef.current = null;
+        connect();
+      }, baseDelay + jitter);
+    };
     const connect = () => {
+      if (disposed || !mountedRef.current) return;
       try {
         const ws = new WebSocket(NCO_WS);
         wsRef.current = ws;
 
         ws.onopen = () => {
+          if (disposed || wsRef.current !== ws) return ws.close();
+          reconnectAttempt = 0;
           setConnected(true);
-          // WS 연결되면 폴링 간격 늘림
-          if (pollRef.current) clearInterval(pollRef.current);
-          pollRef.current = setInterval(fetchAll, POLL_INTERVAL * 3);
+          // WS가 열려도 정기 스냅샷은 유지한다. 이벤트 누락/half-open 시에도 화면이 멈추지 않는다.
+          startPolling(POLL_INTERVAL * 3);
         };
 
         ws.onmessage = (event) => {
+          if (disposed || wsRef.current !== ws) return;
           try {
             const msg = JSON.parse(event.data);
             if (msg.type === 'task:started' || msg.type === 'task:completed' || msg.type === 'task:failed' ||
@@ -745,47 +944,45 @@ export function useNCOGraph() {
               fetchAll();
             } else if (msg.type === 'activity:update') {
               // 도구 활동 이벤트 → activity만 빠르게 갱신
-              fetch(`${NCO_API}/activity`).then(r => r.json()).then(res => {
-                if (res?.activities) setLiveActivities(res.activities);
-              }).catch(() => {});
+              void fetchJson<any>(`${NCO_API}/activity`, null, 8_000).then(res => {
+                if (mountedRef.current && res?.activities) setLiveActivities(res.activities);
+              });
             }
           } catch {}
         };
 
         ws.onclose = () => {
+          if (disposed || !mountedRef.current || wsRef.current !== ws) return;
+          wsRef.current = null;
           setConnected(false);
-          // 폴백: 5초 폴링
-          if (pollRef.current) clearInterval(pollRef.current);
-          pollRef.current = setInterval(fetchAll, POLL_INTERVAL);
-          // 10초 후 재연결 시도 (ref로 추적 → unmount 시 취소 가능)
-          if (wsReconnectRef.current) clearTimeout(wsReconnectRef.current);
-          wsReconnectRef.current = setTimeout(connect, 10000);
+          // WS가 끊긴 동안에는 짧은 폴링 + capped exponential backoff로 계속 회복을 시도한다.
+          startPolling(POLL_INTERVAL);
+          scheduleReconnect();
         };
 
         ws.onerror = () => ws.close();
       } catch {
-        // WS 불가 시 폴링만
+        // WebSocket 생성 자체가 실패해도 REST 폴링과 재연결은 계속한다.
         setConnected(false);
-        if (pollRef.current) clearInterval(pollRef.current);
-        pollRef.current = setInterval(fetchAll, POLL_INTERVAL);
+        startPolling(POLL_INTERVAL);
+        scheduleReconnect();
       }
     };
 
     fetchAll();
     // 초기 로드 3초 후 fleet 자동 갱신 (1회만)
+    let autoFleetTimer: ReturnType<typeof setTimeout> | null = null;
     if (!fleetAutoRefreshed.current) {
       fleetAutoRefreshed.current = true;
-      setTimeout(() => {
-        fetch(`${NCO_API}/fleet/refresh`, { method: 'POST' }).catch(() => {});
-        setTimeout(fetchAll, 4000);
+      autoFleetTimer = setTimeout(() => {
+        void fleetRefresh();
       }, 3000);
     }
     connect();
 
     // fleet 30초마다 자동 갱신 (원격 PC 실시간 작업 상태 반영)
     const fleetTimer = setInterval(() => {
-      fetch(`${NCO_API}/fleet/refresh`, { method: 'POST' }).catch(() => {});
-      setTimeout(fetchAll, 4000);
+      if (document.visibilityState === 'visible') void fleetRefresh();
     }, 30 * 1000);
 
     // activity 적응형 폴링: 활성 시 4초, 빈 응답 10회 연속 시 12초로 전환
@@ -795,8 +992,10 @@ export function useNCOGraph() {
     const ACTIVITY_FAST = 4000;
     const ACTIVITY_SLOW = 12000;
     const EMPTY_CLEAR_THRESHOLD = 3;
-    const pollActivity = () => {
-      fetch(`${NCO_API}/activity`).then(r => r.json()).then(res => {
+    const pollActivity = async () => {
+      const res = await fetchJson<any>(`${NCO_API}/activity`, null, 8_000);
+      if (disposed || !mountedRef.current) return;
+      try {
         const acts = res?.activities ?? {};
         const hasActivity = Object.keys(acts).length > 0;
         if (hasActivity) {
@@ -812,17 +1011,18 @@ export function useNCOGraph() {
         // 빈 응답 10회 초과 → 10초 인터벌; 활성 있으면 2초 복귀
         const nextDelay = emptyCount > 10 ? ACTIVITY_SLOW : ACTIVITY_FAST;
         activityPollRef.current = setTimeout(pollActivity, nextDelay) as unknown as ReturnType<typeof setInterval>;
-      }).catch(() => {
+      } catch {
         activityPollRef.current = setTimeout(pollActivity, ACTIVITY_SLOW) as unknown as ReturnType<typeof setInterval>;
-      });
+      }
     };
     activityPollRef.current = setTimeout(pollActivity, ACTIVITY_FAST) as unknown as ReturnType<typeof setInterval>;
 
     const refreshScores = () => {
       Promise.all([
-        fetch(`${NCO_API}/teams/scores`).then(r => r.json()),
-        fetch(`${NCO_API}/org/scores`).then(r => r.json()),
+        fetchJson<any>(`${NCO_API}/teams/scores`, null, 8_000),
+        fetchJson<any>(`${NCO_API}/org/scores`, null, 8_000),
       ]).then(([teamResponse, organizationResponse]) => {
+        if (disposed || !mountedRef.current) return;
         if (Array.isArray(teamResponse)) {
           const scoreMap: Record<string, TeamScoreEntry> = {};
           teamResponse.forEach((score: TeamScoreEntry) => {
@@ -845,19 +1045,57 @@ export function useNCOGraph() {
     // 초기 1회 즉시 호출
     refreshScores();
 
+    const onVisibilityChange = () => {
+      if (document.visibilityState === 'visible') {
+        void fetchAll();
+        if (!wsRef.current || wsRef.current.readyState === WebSocket.CLOSED || wsRef.current.readyState === WebSocket.CLOSING) {
+          connect();
+        }
+      }
+    };
+    const onOnline = () => {
+      reconnectAttempt = 0;
+      void fetchAll();
+      if (!wsRef.current || wsRef.current.readyState !== WebSocket.OPEN) connect();
+    };
+    // REST health probe가 실패하면 OPEN으로 남은 WS도 half-open으로 취급해 재연결한다.
+    const wsWatchdogTimer = setInterval(() => {
+      if (document.visibilityState !== 'visible' || !navigator.onLine) return;
+      const ws = wsRef.current;
+      if (!ws || ws.readyState !== WebSocket.OPEN) {
+        connect();
+        return;
+      }
+      void fetchJson(`${NCO_API.replace('/api', '')}/health`, null, 4_000).then(health => {
+        if (!health && !disposed && wsRef.current === ws) ws.close();
+      });
+    }, WS_WATCHDOG_INTERVAL);
+    document.addEventListener('visibilitychange', onVisibilityChange);
+    window.addEventListener('online', onOnline);
+
     return () => {
+      disposed = true;
+      mountedRef.current = false;
+      document.removeEventListener('visibilitychange', onVisibilityChange);
+      window.removeEventListener('online', onOnline);
+      fetchAbortRef.current?.abort();
       wsRef.current?.close();
+      wsRef.current = null;
       if (pollRef.current) clearInterval(pollRef.current);
       if (activityPollRef.current) clearTimeout(activityPollRef.current as unknown as ReturnType<typeof setTimeout>);
       if (wsReconnectRef.current) clearTimeout(wsReconnectRef.current);
+      if (autoFleetTimer) clearTimeout(autoFleetTimer);
+      for (const timer of deferredFetchTimersRef.current) clearTimeout(timer);
+      deferredFetchTimersRef.current.clear();
       clearInterval(fleetTimer);
       clearInterval(scorePollTimer);
+      clearInterval(wsWatchdogTimer);
     };
-  }, [fetchAll]);
+  }, [fetchAll, fleetRefresh]);
 
   return {
-    graphData, agents, tasks, subagents, sessions, mlxLatency, heatmap, isMessages,
-    fleetData, ncoHealth, connected, liveActivities, projects, memoryOverview,
+    graphData, agents, tasks, subagents, sessions, mlxLatency, heatmap, isMessages, meshSessions,
+    fleetData, ncoHealth, connected, dataState, liveActivities, projects, memoryOverview,
     contextNotes, sessionStatusMap, teams, organizations, teamScores,
     organizationScores, refresh: fetchAll, fleetRefresh,
   };

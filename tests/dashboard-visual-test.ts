@@ -83,7 +83,7 @@ async function main() {
   }
 
   // 7. 빈 공간 클릭 → 선택 해제
-  await page.click('svg', { position: { x: 50, y: 50 } });
+  await page.click('.graph-wrap', { position: { x: 50, y: 50 }, force: true });
   await page.waitForTimeout(500);
 
   // 8. 10초 후 최종 스크린샷 (IS 응답 반영)

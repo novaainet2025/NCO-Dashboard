@@ -1,0 +1,2115 @@
+{
+  "url": "http://127.0.0.1:5173/",
+  "tag": "ux-refit-final",
+  "at": "2026-07-31T02:14:40.398Z",
+  "steps": [
+    {
+      "name": "01-initial-desktop",
+      "note": "기본 시작 뷰포트 (1512x945)",
+      "png": "/Users/nova-ai/project/nco-dashboard/output/playwright/continuation-20260731/ux-refit-final-01-initial-desktop.png",
+      "viewport": {
+        "w": 1512,
+        "h": 945
+      },
+      "boxes": {
+        "dock": {
+          "x": 936.9,
+          "y": 54,
+          "w": 229.1,
+          "h": 38,
+          "right": 1166,
+          "bottom": 92
+        },
+        "topbar": {
+          "x": 0,
+          "y": 0,
+          "w": 1512,
+          "h": 42,
+          "right": 1512,
+          "bottom": 42
+        },
+        "rightPanel": {
+          "x": 1212,
+          "y": 42,
+          "w": 300,
+          "h": 903,
+          "right": 1512,
+          "bottom": 945
+        }
+      },
+      "overlaps": [],
+      "clipped": [],
+      "offscreen": [],
+      "tiny": [
+        {
+          "label": "⚙",
+          "w": 19.4,
+          "h": 26
+        }
+      ],
+      "contrastWorst": [
+        {
+          "text": "⟳ fleet",
+          "color": "rgb(68, 68, 85)",
+          "fontSize": 9,
+          "ratio": 2.06
+        },
+        {
+          "text": "⊡ fit",
+          "color": "rgb(85, 85, 85)",
+          "fontSize": 10,
+          "ratio": 2.63
+        },
+        {
+          "text": "⏱",
+          "color": "rgb(85, 85, 102)",
+          "fontSize": 10,
+          "ratio": 2.69
+        },
+        {
+          "text": "100%",
+          "color": "rgb(74, 90, 106)",
+          "fontSize": 7,
+          "ratio": 2.79
+        },
+        {
+          "text": "실행 중인 하위 에이전트 없음",
+          "color": "rgb(74, 90, 106)",
+          "fontSize": 7,
+          "ratio": 2.84
+        },
+        {
+          "text": "활성 토론 없음",
+          "color": "rgb(74, 90, 106)",
+          "fontSize": 7.5,
+          "ratio": 2.84
+        },
+        {
+          "text": "REST sync -- · 30s",
+          "color": "rgb(74, 90, 106)",
+          "fontSize": 6.2,
+          "ratio": 2.84
+        },
+        {
+          "text": "노드를 클릭하면 상세 정보가 표시됩니다",
+          "color": "rgb(74, 90, 106)",
+          "fontSize": 9,
+          "ratio": 2.84
+        },
+        {
+          "text": "업무보고",
+          "color": "rgb(102, 102, 119)",
+          "fontSize": 9,
+          "ratio": 3.26
+        },
+        {
+          "text": "▼ 전체 접기",
+          "color": "rgb(90, 106, 122)",
+          "fontSize": 7,
+          "ratio": 3.56
+        },
+        {
+          "text": "SUBAGENT",
+          "color": "rgb(90, 106, 122)",
+          "fontSize": 6,
+          "ratio": 3.56
+        },
+        {
+          "text": "ACTIVE DISCUSSIONS",
+          "color": "rgb(90, 106, 122)",
+          "fontSize": 6.5,
+          "ratio": 3.56
+        },
+        {
+          "text": "▼",
+          "color": "rgb(90, 106, 122)",
+          "fontSize": 7,
+          "ratio": 3.63
+        },
+        {
+          "text": "ROUTE LEGEND",
+          "color": "rgb(90, 106, 122)",
+          "fontSize": 6.5,
+          "ratio": 3.63
+        }
+      ],
+      "contrastBelow4_5": 16,
+      "contrastBelow3": 8,
+      "minFontSize": 6,
+      "fontUnder9": 17,
+      "graphNodes": 0,
+      "svgTextCount": 0
+    },
+    {
+      "name": "02-groups-collapsed",
+      "note": "그룹 접기 후 fit",
+      "png": "/Users/nova-ai/project/nco-dashboard/output/playwright/continuation-20260731/ux-refit-final-02-groups-collapsed.png",
+      "viewport": {
+        "w": 1512,
+        "h": 945
+      },
+      "boxes": {
+        "dock": {
+          "x": 936.9,
+          "y": 54,
+          "w": 229.1,
+          "h": 38,
+          "right": 1166,
+          "bottom": 92
+        },
+        "topbar": {
+          "x": 0,
+          "y": 0,
+          "w": 1512,
+          "h": 42,
+          "right": 1512,
+          "bottom": 42
+        },
+        "rightPanel": {
+          "x": 1212,
+          "y": 42,
+          "w": 300,
+          "h": 903,
+          "right": 1512,
+          "bottom": 945
+        }
+      },
+      "overlaps": [],
+      "clipped": [],
+      "offscreen": [],
+      "tiny": [
+        {
+          "label": "⚙",
+          "w": 19.4,
+          "h": 26
+        }
+      ],
+      "contrastWorst": [
+        {
+          "text": "⟳ fleet",
+          "color": "rgb(68, 68, 85)",
+          "fontSize": 9,
+          "ratio": 2.06
+        },
+        {
+          "text": "⊡ fit",
+          "color": "rgb(85, 85, 85)",
+          "fontSize": 10,
+          "ratio": 2.63
+        },
+        {
+          "text": "⏱",
+          "color": "rgb(85, 85, 102)",
+          "fontSize": 10,
+          "ratio": 2.69
+        },
+        {
+          "text": "100%",
+          "color": "rgb(74, 90, 106)",
+          "fontSize": 7,
+          "ratio": 2.79
+        },
+        {
+          "text": "실행 중인 하위 에이전트 없음",
+          "color": "rgb(74, 90, 106)",
+          "fontSize": 7,
+          "ratio": 2.84
+        },
+        {
+          "text": "활성 토론 없음",
+          "color": "rgb(74, 90, 106)",
+          "fontSize": 7.5,
+          "ratio": 2.84
+        },
+        {
+          "text": "REST sync 방금 · 30s",
+          "color": "rgb(74, 90, 106)",
+          "fontSize": 6.2,
+          "ratio": 2.84
+        },
+        {
+          "text": "노드를 클릭하면 상세 정보가 표시됩니다",
+          "color": "rgb(74, 90, 106)",
+          "fontSize": 9,
+          "ratio": 2.84
+        },
+        {
+          "text": "업무보고",
+          "color": "rgb(102, 102, 119)",
+          "fontSize": 9,
+          "ratio": 3.26
+        },
+        {
+          "text": "▼ 전체 접기",
+          "color": "rgb(90, 106, 122)",
+          "fontSize": 7,
+          "ratio": 3.56
+        },
+        {
+          "text": "SUBAGENT",
+          "color": "rgb(90, 106, 122)",
+          "fontSize": 6,
+          "ratio": 3.56
+        },
+        {
+          "text": "ACTIVE DISCUSSIONS",
+          "color": "rgb(90, 106, 122)",
+          "fontSize": 6.5,
+          "ratio": 3.56
+        },
+        {
+          "text": "▼",
+          "color": "rgb(90, 106, 122)",
+          "fontSize": 7,
+          "ratio": 3.63
+        },
+        {
+          "text": "ROUTE LEGEND",
+          "color": "rgb(90, 106, 122)",
+          "fontSize": 6.5,
+          "ratio": 3.63
+        }
+      ],
+      "contrastBelow4_5": 16,
+      "contrastBelow3": 8,
+      "minFontSize": 6,
+      "fontUnder9": 17,
+      "graphNodes": 0,
+      "svgTextCount": 0
+    },
+    {
+      "name": "03-groups-expanded",
+      "note": "그룹 펼치기 후 fit",
+      "png": "/Users/nova-ai/project/nco-dashboard/output/playwright/continuation-20260731/ux-refit-final-03-groups-expanded.png",
+      "viewport": {
+        "w": 1512,
+        "h": 945
+      },
+      "boxes": {
+        "dock": {
+          "x": 936.9,
+          "y": 54,
+          "w": 229.1,
+          "h": 38,
+          "right": 1166,
+          "bottom": 92
+        },
+        "topbar": {
+          "x": 0,
+          "y": 0,
+          "w": 1512,
+          "h": 42,
+          "right": 1512,
+          "bottom": 42
+        },
+        "rightPanel": {
+          "x": 1212,
+          "y": 42,
+          "w": 300,
+          "h": 903,
+          "right": 1512,
+          "bottom": 945
+        }
+      },
+      "overlaps": [],
+      "clipped": [],
+      "offscreen": [],
+      "tiny": [
+        {
+          "label": "⚙",
+          "w": 19.4,
+          "h": 26
+        }
+      ],
+      "contrastWorst": [
+        {
+          "text": "⟳ fleet",
+          "color": "rgb(68, 68, 85)",
+          "fontSize": 9,
+          "ratio": 2.06
+        },
+        {
+          "text": "⊡ fit",
+          "color": "rgb(85, 85, 85)",
+          "fontSize": 10,
+          "ratio": 2.63
+        },
+        {
+          "text": "⏱",
+          "color": "rgb(85, 85, 102)",
+          "fontSize": 10,
+          "ratio": 2.69
+        },
+        {
+          "text": "100%",
+          "color": "rgb(74, 90, 106)",
+          "fontSize": 7,
+          "ratio": 2.79
+        },
+        {
+          "text": "실행 중인 하위 에이전트 없음",
+          "color": "rgb(74, 90, 106)",
+          "fontSize": 7,
+          "ratio": 2.84
+        },
+        {
+          "text": "활성 토론 없음",
+          "color": "rgb(74, 90, 106)",
+          "fontSize": 7.5,
+          "ratio": 2.84
+        },
+        {
+          "text": "REST sync 방금 · 30s",
+          "color": "rgb(74, 90, 106)",
+          "fontSize": 6.2,
+          "ratio": 2.84
+        },
+        {
+          "text": "노드를 클릭하면 상세 정보가 표시됩니다",
+          "color": "rgb(74, 90, 106)",
+          "fontSize": 9,
+          "ratio": 2.84
+        },
+        {
+          "text": "업무보고",
+          "color": "rgb(102, 102, 119)",
+          "fontSize": 9,
+          "ratio": 3.26
+        },
+        {
+          "text": "▼ 전체 접기",
+          "color": "rgb(90, 106, 122)",
+          "fontSize": 7,
+          "ratio": 3.56
+        },
+        {
+          "text": "SUBAGENT",
+          "color": "rgb(90, 106, 122)",
+          "fontSize": 6,
+          "ratio": 3.56
+        },
+        {
+          "text": "ACTIVE DISCUSSIONS",
+          "color": "rgb(90, 106, 122)",
+          "fontSize": 6.5,
+          "ratio": 3.56
+        },
+        {
+          "text": "▼",
+          "color": "rgb(90, 106, 122)",
+          "fontSize": 7,
+          "ratio": 3.63
+        },
+        {
+          "text": "ROUTE LEGEND",
+          "color": "rgb(90, 106, 122)",
+          "fontSize": 6.5,
+          "ratio": 3.63
+        }
+      ],
+      "contrastBelow4_5": 16,
+      "contrastBelow3": 8,
+      "minFontSize": 6,
+      "fontUnder9": 17,
+      "graphNodes": 0,
+      "svgTextCount": 0
+    },
+    {
+      "name": "03b-hud-open",
+      "note": "HUD 펼침 (레이아웃 슬라이더 노출)",
+      "png": "/Users/nova-ai/project/nco-dashboard/output/playwright/continuation-20260731/ux-refit-final-03b-hud-open.png",
+      "viewport": {
+        "w": 1512,
+        "h": 945
+      },
+      "boxes": {
+        "dock": {
+          "x": 936.9,
+          "y": 54,
+          "w": 229.1,
+          "h": 38,
+          "right": 1166,
+          "bottom": 92
+        },
+        "hud": {
+          "x": 340,
+          "y": 56,
+          "w": 156,
+          "h": 171.4,
+          "right": 496,
+          "bottom": 227.4
+        },
+        "legend": {
+          "x": 340,
+          "y": 56,
+          "w": 156,
+          "h": 52.4,
+          "right": 496,
+          "bottom": 108.4
+        },
+        "layout": {
+          "x": 340,
+          "y": 114.4,
+          "w": 156,
+          "h": 113,
+          "right": 496,
+          "bottom": 227.4
+        },
+        "topbar": {
+          "x": 0,
+          "y": 0,
+          "w": 1512,
+          "h": 42,
+          "right": 1512,
+          "bottom": 42
+        },
+        "rightPanel": {
+          "x": 1212,
+          "y": 42,
+          "w": 300,
+          "h": 903,
+          "right": 1512,
+          "bottom": 945
+        }
+      },
+      "overlaps": [],
+      "clipped": [],
+      "offscreen": [],
+      "tiny": [
+        {
+          "label": "⚙",
+          "w": 19.4,
+          "h": 26
+        }
+      ],
+      "contrastWorst": [
+        {
+          "text": "⟳ fleet",
+          "color": "rgb(68, 68, 85)",
+          "fontSize": 9,
+          "ratio": 2.06
+        },
+        {
+          "text": "⊡ fit",
+          "color": "rgb(85, 85, 85)",
+          "fontSize": 10,
+          "ratio": 2.63
+        },
+        {
+          "text": "⏱",
+          "color": "rgb(85, 85, 102)",
+          "fontSize": 10,
+          "ratio": 2.69
+        },
+        {
+          "text": "100%",
+          "color": "rgb(74, 90, 106)",
+          "fontSize": 7,
+          "ratio": 2.79
+        },
+        {
+          "text": "실행 중인 하위 에이전트 없음",
+          "color": "rgb(74, 90, 106)",
+          "fontSize": 7,
+          "ratio": 2.84
+        },
+        {
+          "text": "활성 토론 없음",
+          "color": "rgb(74, 90, 106)",
+          "fontSize": 7.5,
+          "ratio": 2.84
+        },
+        {
+          "text": "REST sync 방금 · 30s",
+          "color": "rgb(74, 90, 106)",
+          "fontSize": 6.2,
+          "ratio": 2.84
+        },
+        {
+          "text": "노드를 클릭하면 상세 정보가 표시됩니다",
+          "color": "rgb(74, 90, 106)",
+          "fontSize": 9,
+          "ratio": 2.84
+        },
+        {
+          "text": "업무보고",
+          "color": "rgb(102, 102, 119)",
+          "fontSize": 9,
+          "ratio": 3.26
+        },
+        {
+          "text": "▼ 전체 접기",
+          "color": "rgb(90, 106, 122)",
+          "fontSize": 7,
+          "ratio": 3.56
+        },
+        {
+          "text": "SUBAGENT",
+          "color": "rgb(90, 106, 122)",
+          "fontSize": 6,
+          "ratio": 3.56
+        },
+        {
+          "text": "ACTIVE DISCUSSIONS",
+          "color": "rgb(90, 106, 122)",
+          "fontSize": 6.5,
+          "ratio": 3.56
+        },
+        {
+          "text": "▼",
+          "color": "rgb(90, 106, 122)",
+          "fontSize": 7,
+          "ratio": 3.63
+        },
+        {
+          "text": "ROUTE LEGEND",
+          "color": "rgb(90, 106, 122)",
+          "fontSize": 6.5,
+          "ratio": 3.63
+        }
+      ],
+      "contrastBelow4_5": 16,
+      "contrastBelow3": 8,
+      "minFontSize": 6,
+      "fontUnder9": 20,
+      "graphNodes": 0,
+      "svgTextCount": 0
+    },
+    {
+      "name": "04-spacing-75",
+      "note": "간격 75%",
+      "png": "/Users/nova-ai/project/nco-dashboard/output/playwright/continuation-20260731/ux-refit-final-04-spacing-75.png",
+      "viewport": {
+        "w": 1512,
+        "h": 945
+      },
+      "boxes": {
+        "dock": {
+          "x": 936.9,
+          "y": 54,
+          "w": 229.1,
+          "h": 38,
+          "right": 1166,
+          "bottom": 92
+        },
+        "hud": {
+          "x": 340,
+          "y": 56,
+          "w": 156,
+          "h": 171.4,
+          "right": 496,
+          "bottom": 227.4
+        },
+        "legend": {
+          "x": 340,
+          "y": 56,
+          "w": 156,
+          "h": 52.4,
+          "right": 496,
+          "bottom": 108.4
+        },
+        "layout": {
+          "x": 340,
+          "y": 114.4,
+          "w": 156,
+          "h": 113,
+          "right": 496,
+          "bottom": 227.4
+        },
+        "topbar": {
+          "x": 0,
+          "y": 0,
+          "w": 1512,
+          "h": 42,
+          "right": 1512,
+          "bottom": 42
+        },
+        "rightPanel": {
+          "x": 1212,
+          "y": 42,
+          "w": 300,
+          "h": 903,
+          "right": 1512,
+          "bottom": 945
+        }
+      },
+      "overlaps": [],
+      "clipped": [],
+      "offscreen": [],
+      "tiny": [
+        {
+          "label": "⚙",
+          "w": 19.4,
+          "h": 26
+        }
+      ],
+      "contrastWorst": [
+        {
+          "text": "⟳ fleet",
+          "color": "rgb(68, 68, 85)",
+          "fontSize": 9,
+          "ratio": 2.06
+        },
+        {
+          "text": "⊡ fit",
+          "color": "rgb(85, 85, 85)",
+          "fontSize": 10,
+          "ratio": 2.63
+        },
+        {
+          "text": "⏱",
+          "color": "rgb(85, 85, 102)",
+          "fontSize": 10,
+          "ratio": 2.69
+        },
+        {
+          "text": "100%",
+          "color": "rgb(74, 90, 106)",
+          "fontSize": 7,
+          "ratio": 2.79
+        },
+        {
+          "text": "실행 중인 하위 에이전트 없음",
+          "color": "rgb(74, 90, 106)",
+          "fontSize": 7,
+          "ratio": 2.84
+        },
+        {
+          "text": "활성 토론 없음",
+          "color": "rgb(74, 90, 106)",
+          "fontSize": 7.5,
+          "ratio": 2.84
+        },
+        {
+          "text": "REST sync 방금 · 30s",
+          "color": "rgb(74, 90, 106)",
+          "fontSize": 6.2,
+          "ratio": 2.84
+        },
+        {
+          "text": "노드를 클릭하면 상세 정보가 표시됩니다",
+          "color": "rgb(74, 90, 106)",
+          "fontSize": 9,
+          "ratio": 2.84
+        },
+        {
+          "text": "업무보고",
+          "color": "rgb(102, 102, 119)",
+          "fontSize": 9,
+          "ratio": 3.26
+        },
+        {
+          "text": "▼ 전체 접기",
+          "color": "rgb(90, 106, 122)",
+          "fontSize": 7,
+          "ratio": 3.56
+        },
+        {
+          "text": "SUBAGENT",
+          "color": "rgb(90, 106, 122)",
+          "fontSize": 6,
+          "ratio": 3.56
+        },
+        {
+          "text": "ACTIVE DISCUSSIONS",
+          "color": "rgb(90, 106, 122)",
+          "fontSize": 6.5,
+          "ratio": 3.56
+        },
+        {
+          "text": "▼",
+          "color": "rgb(90, 106, 122)",
+          "fontSize": 7,
+          "ratio": 3.63
+        },
+        {
+          "text": "ROUTE LEGEND",
+          "color": "rgb(90, 106, 122)",
+          "fontSize": 6.5,
+          "ratio": 3.63
+        }
+      ],
+      "contrastBelow4_5": 16,
+      "contrastBelow3": 8,
+      "minFontSize": 6,
+      "fontUnder9": 20,
+      "graphNodes": 0,
+      "svgTextCount": 0
+    },
+    {
+      "name": "05-spacing-180",
+      "note": "간격 180%",
+      "png": "/Users/nova-ai/project/nco-dashboard/output/playwright/continuation-20260731/ux-refit-final-05-spacing-180.png",
+      "viewport": {
+        "w": 1512,
+        "h": 945
+      },
+      "boxes": {
+        "dock": {
+          "x": 936.9,
+          "y": 54,
+          "w": 229.1,
+          "h": 38,
+          "right": 1166,
+          "bottom": 92
+        },
+        "hud": {
+          "x": 340,
+          "y": 56,
+          "w": 156,
+          "h": 171.4,
+          "right": 496,
+          "bottom": 227.4
+        },
+        "legend": {
+          "x": 340,
+          "y": 56,
+          "w": 156,
+          "h": 52.4,
+          "right": 496,
+          "bottom": 108.4
+        },
+        "layout": {
+          "x": 340,
+          "y": 114.4,
+          "w": 156,
+          "h": 113,
+          "right": 496,
+          "bottom": 227.4
+        },
+        "topbar": {
+          "x": 0,
+          "y": 0,
+          "w": 1512,
+          "h": 42,
+          "right": 1512,
+          "bottom": 42
+        },
+        "rightPanel": {
+          "x": 1212,
+          "y": 42,
+          "w": 300,
+          "h": 903,
+          "right": 1512,
+          "bottom": 945
+        }
+      },
+      "overlaps": [],
+      "clipped": [],
+      "offscreen": [],
+      "tiny": [
+        {
+          "label": "⚙",
+          "w": 19.4,
+          "h": 26
+        }
+      ],
+      "contrastWorst": [
+        {
+          "text": "⟳ fleet",
+          "color": "rgb(68, 68, 85)",
+          "fontSize": 9,
+          "ratio": 2.06
+        },
+        {
+          "text": "⊡ fit",
+          "color": "rgb(85, 85, 85)",
+          "fontSize": 10,
+          "ratio": 2.63
+        },
+        {
+          "text": "⏱",
+          "color": "rgb(85, 85, 102)",
+          "fontSize": 10,
+          "ratio": 2.69
+        },
+        {
+          "text": "100%",
+          "color": "rgb(74, 90, 106)",
+          "fontSize": 7,
+          "ratio": 2.79
+        },
+        {
+          "text": "실행 중인 하위 에이전트 없음",
+          "color": "rgb(74, 90, 106)",
+          "fontSize": 7,
+          "ratio": 2.84
+        },
+        {
+          "text": "활성 토론 없음",
+          "color": "rgb(74, 90, 106)",
+          "fontSize": 7.5,
+          "ratio": 2.84
+        },
+        {
+          "text": "REST sync 방금 · 30s",
+          "color": "rgb(74, 90, 106)",
+          "fontSize": 6.2,
+          "ratio": 2.84
+        },
+        {
+          "text": "노드를 클릭하면 상세 정보가 표시됩니다",
+          "color": "rgb(74, 90, 106)",
+          "fontSize": 9,
+          "ratio": 2.84
+        },
+        {
+          "text": "업무보고",
+          "color": "rgb(102, 102, 119)",
+          "fontSize": 9,
+          "ratio": 3.26
+        },
+        {
+          "text": "▼ 전체 접기",
+          "color": "rgb(90, 106, 122)",
+          "fontSize": 7,
+          "ratio": 3.56
+        },
+        {
+          "text": "SUBAGENT",
+          "color": "rgb(90, 106, 122)",
+          "fontSize": 6,
+          "ratio": 3.56
+        },
+        {
+          "text": "ACTIVE DISCUSSIONS",
+          "color": "rgb(90, 106, 122)",
+          "fontSize": 6.5,
+          "ratio": 3.56
+        },
+        {
+          "text": "▼",
+          "color": "rgb(90, 106, 122)",
+          "fontSize": 7,
+          "ratio": 3.63
+        },
+        {
+          "text": "ROUTE LEGEND",
+          "color": "rgb(90, 106, 122)",
+          "fontSize": 6.5,
+          "ratio": 3.63
+        }
+      ],
+      "contrastBelow4_5": 16,
+      "contrastBelow3": 8,
+      "minFontSize": 6,
+      "fontUnder9": 20,
+      "graphNodes": 0,
+      "svgTextCount": 0
+    },
+    {
+      "name": "06-overlays-all-open",
+      "note": "HUD+LIVE+MEM 동시 펼침 (최대 과밀)",
+      "png": "/Users/nova-ai/project/nco-dashboard/output/playwright/continuation-20260731/ux-refit-final-06-overlays-all-open.png",
+      "viewport": {
+        "w": 1512,
+        "h": 945
+      },
+      "boxes": {
+        "dock": {
+          "x": 708.9,
+          "y": 54,
+          "w": 229.1,
+          "h": 38,
+          "right": 938,
+          "bottom": 92
+        },
+        "hud": {
+          "x": 340,
+          "y": 262,
+          "w": 156,
+          "h": 171.4,
+          "right": 496,
+          "bottom": 433.4
+        },
+        "ticker": {
+          "x": 270,
+          "y": 931,
+          "w": 862,
+          "h": 0,
+          "right": 1132,
+          "bottom": 931
+        },
+        "memory": {
+          "x": 956,
+          "y": 56,
+          "w": 210,
+          "h": 248,
+          "right": 1166,
+          "bottom": 304
+        },
+        "legend": {
+          "x": 340,
+          "y": 262,
+          "w": 156,
+          "h": 52.4,
+          "right": 496,
+          "bottom": 314.4
+        },
+        "layout": {
+          "x": 340,
+          "y": 320.4,
+          "w": 156,
+          "h": 113,
+          "right": 496,
+          "bottom": 433.4
+        },
+        "topbar": {
+          "x": 0,
+          "y": 0,
+          "w": 1512,
+          "h": 42,
+          "right": 1512,
+          "bottom": 42
+        },
+        "rightPanel": {
+          "x": 1212,
+          "y": 42,
+          "w": 300,
+          "h": 903,
+          "right": 1512,
+          "bottom": 945
+        }
+      },
+      "overlaps": [],
+      "clipped": [],
+      "offscreen": [],
+      "tiny": [
+        {
+          "label": "⚙",
+          "w": 19.4,
+          "h": 26
+        }
+      ],
+      "contrastWorst": [
+        {
+          "text": "⟳ fleet",
+          "color": "rgb(68, 68, 85)",
+          "fontSize": 9,
+          "ratio": 2.06
+        },
+        {
+          "text": "⊡ fit",
+          "color": "rgb(85, 85, 85)",
+          "fontSize": 10,
+          "ratio": 2.63
+        },
+        {
+          "text": "⏱",
+          "color": "rgb(85, 85, 102)",
+          "fontSize": 10,
+          "ratio": 2.69
+        },
+        {
+          "text": "100%",
+          "color": "rgb(74, 90, 106)",
+          "fontSize": 7,
+          "ratio": 2.79
+        },
+        {
+          "text": "실행 중인 하위 에이전트 없음",
+          "color": "rgb(74, 90, 106)",
+          "fontSize": 7,
+          "ratio": 2.84
+        },
+        {
+          "text": "활성 토론 없음",
+          "color": "rgb(74, 90, 106)",
+          "fontSize": 7.5,
+          "ratio": 2.84
+        },
+        {
+          "text": "REST sync 방금 · 30s",
+          "color": "rgb(74, 90, 106)",
+          "fontSize": 6.2,
+          "ratio": 2.84
+        },
+        {
+          "text": "노드를 클릭하면 상세 정보가 표시됩니다",
+          "color": "rgb(74, 90, 106)",
+          "fontSize": 9,
+          "ratio": 2.84
+        },
+        {
+          "text": "업무보고",
+          "color": "rgb(102, 102, 119)",
+          "fontSize": 9,
+          "ratio": 3.26
+        },
+        {
+          "text": "▼ 전체 접기",
+          "color": "rgb(90, 106, 122)",
+          "fontSize": 7,
+          "ratio": 3.56
+        },
+        {
+          "text": "SUBAGENT",
+          "color": "rgb(90, 106, 122)",
+          "fontSize": 6,
+          "ratio": 3.56
+        },
+        {
+          "text": "ACTIVE DISCUSSIONS",
+          "color": "rgb(90, 106, 122)",
+          "fontSize": 6.5,
+          "ratio": 3.56
+        },
+        {
+          "text": "▼",
+          "color": "rgb(90, 106, 122)",
+          "fontSize": 7,
+          "ratio": 3.63
+        },
+        {
+          "text": "ROUTE LEGEND",
+          "color": "rgb(90, 106, 122)",
+          "fontSize": 6.5,
+          "ratio": 3.63
+        }
+      ],
+      "contrastBelow4_5": 16,
+      "contrastBelow3": 8,
+      "minFontSize": 6,
+      "fontUnder9": 20,
+      "graphNodes": 0,
+      "svgTextCount": 0
+    },
+    {
+      "name": "07-right-panel-collapsed",
+      "note": "우측 패널 접힘",
+      "png": "/Users/nova-ai/project/nco-dashboard/output/playwright/continuation-20260731/ux-refit-final-07-right-panel-collapsed.png",
+      "viewport": {
+        "w": 1512,
+        "h": 945
+      },
+      "boxes": {
+        "dock": {
+          "x": 1013.9,
+          "y": 54,
+          "w": 229.1,
+          "h": 38,
+          "right": 1243,
+          "bottom": 92
+        },
+        "hud": {
+          "x": 340,
+          "y": 262,
+          "w": 156,
+          "h": 171.4,
+          "right": 496,
+          "bottom": 433.4
+        },
+        "ticker": {
+          "x": 270,
+          "y": 931,
+          "w": 1167,
+          "h": 0,
+          "right": 1437,
+          "bottom": 931
+        },
+        "memory": {
+          "x": 1261,
+          "y": 56,
+          "w": 210,
+          "h": 248,
+          "right": 1471,
+          "bottom": 304
+        },
+        "legend": {
+          "x": 340,
+          "y": 262,
+          "w": 156,
+          "h": 52.4,
+          "right": 496,
+          "bottom": 314.4
+        },
+        "layout": {
+          "x": 340,
+          "y": 320.4,
+          "w": 156,
+          "h": 113,
+          "right": 496,
+          "bottom": 433.4
+        },
+        "topbar": {
+          "x": 0,
+          "y": 0,
+          "w": 1512,
+          "h": 42,
+          "right": 1512,
+          "bottom": 42
+        },
+        "rightPanel": {
+          "x": 1512,
+          "y": 42,
+          "w": 0,
+          "h": 903,
+          "right": 1512,
+          "bottom": 945
+        }
+      },
+      "overlaps": [],
+      "clipped": [],
+      "offscreen": [
+        {
+          "tag": "button",
+          "label": "A−",
+          "rect": {
+            "x": 1523,
+            "y": 59.6,
+            "w": 22.8,
+            "h": 14.8,
+            "right": 1545.8,
+            "bottom": 74.4
+          }
+        },
+        {
+          "tag": "button",
+          "label": "A+",
+          "rect": {
+            "x": 1581.8,
+            "y": 59.6,
+            "w": 22.8,
+            "h": 14.8,
+            "right": 1604.6,
+            "bottom": 74.4
+          }
+        },
+        {
+          "tag": "button",
+          "label": "reset",
+          "rect": {
+            "x": 1608.6,
+            "y": 61,
+            "w": 31,
+            "h": 12,
+            "right": 1639.6,
+            "bottom": 73
+          }
+        },
+        {
+          "tag": "button",
+          "label": "▼ 전체 접기",
+          "rect": {
+            "x": 1647.6,
+            "y": 45,
+            "w": 20.1,
+            "h": 44,
+            "right": 1667.7,
+            "bottom": 89
+          }
+        },
+        {
+          "tag": "button",
+          "label": "통신 관제 접기",
+          "rect": {
+            "x": 1525,
+            "y": 101,
+            "w": 0,
+            "h": 27,
+            "right": 1525,
+            "bottom": 128
+          }
+        },
+        {
+          "tag": "button",
+          "label": "협업 섹션 접기",
+          "rect": {
+            "x": 1525,
+            "y": 647,
+            "w": 0,
+            "h": 27,
+            "right": 1525,
+            "bottom": 674
+          }
+        },
+        {
+          "tag": "button",
+          "label": "리더보드 섹션 접기",
+          "rect": {
+            "x": 1525,
+            "y": 1335,
+            "w": 0,
+            "h": 9,
+            "right": 1525,
+            "bottom": 1344
+          }
+        },
+        {
+          "tag": "button",
+          "label": "태스크 타임라인 섹션 접기",
+          "rect": {
+            "x": 1525,
+            "y": 1369,
+            "w": 0,
+            "h": 18,
+            "right": 1525,
+            "bottom": 1387
+          }
+        },
+        {
+          "tag": "button",
+          "label": "전체",
+          "rect": {
+            "x": 1528,
+            "y": 1367,
+            "w": 20.1,
+            "h": 22,
+            "right": 1548.1,
+            "bottom": 1389
+          }
+        },
+        {
+          "tag": "button",
+          "label": "▶",
+          "rect": {
+            "x": 1551.1,
+            "y": 1372,
+            "w": 18.1,
+            "h": 12,
+            "right": 1569.1,
+            "bottom": 1384
+          }
+        },
+        {
+          "tag": "button",
+          "label": "✗",
+          "rect": {
+            "x": 1572.1,
+            "y": 1372,
+            "w": 16.2,
+            "h": 12,
+            "right": 1588.3,
+            "bottom": 1384
+          }
+        },
+        {
+          "tag": "button",
+          "label": "✓",
+          "rect": {
+            "x": 1591.3,
+            "y": 1372,
+            "w": 15.8,
+            "h": 12,
+            "right": 1607.2,
+            "bottom": 1384
+          }
+        },
+        {
+          "tag": "button",
+          "label": "세션 목록 섹션 접기",
+          "rect": {
+            "x": 1525,
+            "y": 1474,
+            "w": 0,
+            "h": 18,
+            "right": 1525,
+            "bottom": 1492
+          }
+        }
+      ],
+      "tiny": [
+        {
+          "label": "⚙",
+          "w": 19.4,
+          "h": 26
+        }
+      ],
+      "contrastWorst": [
+        {
+          "text": "⟳ fleet",
+          "color": "rgb(68, 68, 85)",
+          "fontSize": 9,
+          "ratio": 2.06
+        },
+        {
+          "text": "⊡ fit",
+          "color": "rgb(85, 85, 85)",
+          "fontSize": 10,
+          "ratio": 2.63
+        },
+        {
+          "text": "⏱",
+          "color": "rgb(85, 85, 102)",
+          "fontSize": 10,
+          "ratio": 2.69
+        },
+        {
+          "text": "100%",
+          "color": "rgb(74, 90, 106)",
+          "fontSize": 7,
+          "ratio": 2.79
+        },
+        {
+          "text": "실행 중인 하위 에이전트 없음",
+          "color": "rgb(74, 90, 106)",
+          "fontSize": 7,
+          "ratio": 2.84
+        },
+        {
+          "text": "활성 토론 없음",
+          "color": "rgb(74, 90, 106)",
+          "fontSize": 7.5,
+          "ratio": 2.84
+        },
+        {
+          "text": "REST sync 방금 · 30s",
+          "color": "rgb(74, 90, 106)",
+          "fontSize": 6.2,
+          "ratio": 2.84
+        },
+        {
+          "text": "노드를 클릭하면 상세 정보가 표시됩니다",
+          "color": "rgb(74, 90, 106)",
+          "fontSize": 9,
+          "ratio": 2.84
+        },
+        {
+          "text": "업무보고",
+          "color": "rgb(102, 102, 119)",
+          "fontSize": 9,
+          "ratio": 3.26
+        },
+        {
+          "text": "▼ 전체 접기",
+          "color": "rgb(90, 106, 122)",
+          "fontSize": 7,
+          "ratio": 3.56
+        },
+        {
+          "text": "SUBAGENT",
+          "color": "rgb(90, 106, 122)",
+          "fontSize": 6,
+          "ratio": 3.56
+        },
+        {
+          "text": "ACTIVE DISCUSSIONS",
+          "color": "rgb(90, 106, 122)",
+          "fontSize": 6.5,
+          "ratio": 3.56
+        },
+        {
+          "text": "▼",
+          "color": "rgb(90, 106, 122)",
+          "fontSize": 7,
+          "ratio": 3.63
+        },
+        {
+          "text": "ROUTE LEGEND",
+          "color": "rgb(90, 106, 122)",
+          "fontSize": 6.5,
+          "ratio": 3.63
+        }
+      ],
+      "contrastBelow4_5": 16,
+      "contrastBelow3": 8,
+      "minFontSize": 6,
+      "fontUnder9": 20,
+      "graphNodes": 0,
+      "svgTextCount": 0
+    },
+    {
+      "name": "09-tablet-1024",
+      "note": "태블릿 1024x768",
+      "png": "/Users/nova-ai/project/nco-dashboard/output/playwright/continuation-20260731/ux-refit-final-09-tablet-1024.png",
+      "viewport": {
+        "w": 1024,
+        "h": 768
+      },
+      "boxes": {
+        "dock": {
+          "x": 240.9,
+          "y": 54,
+          "w": 229.1,
+          "h": 38,
+          "right": 470,
+          "bottom": 92
+        },
+        "hud": {
+          "x": 340,
+          "y": 262,
+          "w": 156,
+          "h": 171.4,
+          "right": 496,
+          "bottom": 433.4
+        },
+        "ticker": {
+          "x": 270,
+          "y": 754,
+          "w": 394,
+          "h": 0,
+          "right": 664,
+          "bottom": 754
+        },
+        "memory": {
+          "x": 488,
+          "y": 56,
+          "w": 210,
+          "h": 248,
+          "right": 698,
+          "bottom": 304
+        },
+        "legend": {
+          "x": 340,
+          "y": 262,
+          "w": 156,
+          "h": 52.4,
+          "right": 496,
+          "bottom": 314.4
+        },
+        "layout": {
+          "x": 340,
+          "y": 320.4,
+          "w": 156,
+          "h": 113,
+          "right": 496,
+          "bottom": 433.4
+        },
+        "topbar": {
+          "x": 0,
+          "y": 0,
+          "w": 1024,
+          "h": 42,
+          "right": 1024,
+          "bottom": 42
+        },
+        "rightPanel": {
+          "x": 744,
+          "y": 42,
+          "w": 280,
+          "h": 726,
+          "right": 1024,
+          "bottom": 768
+        }
+      },
+      "overlaps": [
+        {
+          "a": "hud",
+          "b": "memory",
+          "area": 336
+        },
+        {
+          "a": "memory",
+          "b": "legend",
+          "area": 336
+        }
+      ],
+      "clipped": [],
+      "offscreen": [],
+      "tiny": [
+        {
+          "label": "⚙",
+          "w": 19.4,
+          "h": 26
+        }
+      ],
+      "contrastWorst": [
+        {
+          "text": "⟳ fleet",
+          "color": "rgb(68, 68, 85)",
+          "fontSize": 9,
+          "ratio": 2.06
+        },
+        {
+          "text": "⊡ fit",
+          "color": "rgb(85, 85, 85)",
+          "fontSize": 9,
+          "ratio": 2.63
+        },
+        {
+          "text": "⏱",
+          "color": "rgb(85, 85, 102)",
+          "fontSize": 10,
+          "ratio": 2.69
+        },
+        {
+          "text": "100%",
+          "color": "rgb(74, 90, 106)",
+          "fontSize": 7,
+          "ratio": 2.79
+        },
+        {
+          "text": "실행 중인 하위 에이전트 없음",
+          "color": "rgb(74, 90, 106)",
+          "fontSize": 7,
+          "ratio": 2.84
+        },
+        {
+          "text": "활성 토론 없음",
+          "color": "rgb(74, 90, 106)",
+          "fontSize": 7.5,
+          "ratio": 2.84
+        },
+        {
+          "text": "REST sync 방금 · 30s",
+          "color": "rgb(74, 90, 106)",
+          "fontSize": 6.2,
+          "ratio": 2.84
+        },
+        {
+          "text": "노드를 클릭하면 상세 정보가 표시됩니다",
+          "color": "rgb(74, 90, 106)",
+          "fontSize": 9,
+          "ratio": 2.84
+        },
+        {
+          "text": "업무보고",
+          "color": "rgb(102, 102, 119)",
+          "fontSize": 9,
+          "ratio": 3.26
+        },
+        {
+          "text": "▼ 전체 접기",
+          "color": "rgb(90, 106, 122)",
+          "fontSize": 7,
+          "ratio": 3.56
+        },
+        {
+          "text": "SUBAGENT",
+          "color": "rgb(90, 106, 122)",
+          "fontSize": 6,
+          "ratio": 3.56
+        },
+        {
+          "text": "ACTIVE DISCUSSIONS",
+          "color": "rgb(90, 106, 122)",
+          "fontSize": 6.5,
+          "ratio": 3.56
+        },
+        {
+          "text": "▼",
+          "color": "rgb(90, 106, 122)",
+          "fontSize": 7,
+          "ratio": 3.63
+        },
+        {
+          "text": "ROUTE LEGEND",
+          "color": "rgb(90, 106, 122)",
+          "fontSize": 6.5,
+          "ratio": 3.63
+        }
+      ],
+      "contrastBelow4_5": 16,
+      "contrastBelow3": 8,
+      "minFontSize": 6,
+      "fontUnder9": 20,
+      "graphNodes": 0,
+      "svgTextCount": 0
+    },
+    {
+      "name": "10-mobile-390",
+      "note": "모바일 390x844",
+      "png": "/Users/nova-ai/project/nco-dashboard/output/playwright/continuation-20260731/ux-refit-final-10-mobile-390.png",
+      "viewport": {
+        "w": 390,
+        "h": 844
+      },
+      "boxes": {
+        "dock": {
+          "x": 14,
+          "y": 794,
+          "w": 229.1,
+          "h": 38,
+          "right": 243.1,
+          "bottom": 832
+        },
+        "hud": {
+          "x": 14,
+          "y": 260,
+          "w": 156,
+          "h": 171.4,
+          "right": 170,
+          "bottom": 431.4
+        },
+        "ticker": {
+          "x": 14,
+          "y": 830,
+          "w": 328,
+          "h": 0,
+          "right": 342,
+          "bottom": 830
+        },
+        "memory": {
+          "x": 199.6,
+          "y": 54,
+          "w": 176.4,
+          "h": 208.3,
+          "right": 376,
+          "bottom": 262.3
+        },
+        "legend": {
+          "x": 14,
+          "y": 260,
+          "w": 156,
+          "h": 52.4,
+          "right": 170,
+          "bottom": 312.4
+        },
+        "layout": {
+          "x": 14,
+          "y": 318.4,
+          "w": 156,
+          "h": 113,
+          "right": 170,
+          "bottom": 431.4
+        },
+        "topbar": {
+          "x": 0,
+          "y": 0,
+          "w": 390,
+          "h": 40,
+          "right": 390,
+          "bottom": 40
+        },
+        "rightPanel": {
+          "x": 54.6,
+          "y": 40,
+          "w": 335.4,
+          "h": 804,
+          "right": 390,
+          "bottom": 844
+        }
+      },
+      "overlaps": [
+        {
+          "a": "dock",
+          "b": "rightPanel",
+          "area": 7163
+        },
+        {
+          "a": "hud",
+          "b": "rightPanel",
+          "area": 19780
+        },
+        {
+          "a": "memory",
+          "b": "rightPanel",
+          "area": 36744
+        },
+        {
+          "a": "legend",
+          "b": "rightPanel",
+          "area": 6047
+        },
+        {
+          "a": "layout",
+          "b": "rightPanel",
+          "area": 13040
+        }
+      ],
+      "clipped": [],
+      "offscreen": [
+        {
+          "tag": "button",
+          "label": "⟳ fleet",
+          "rect": {
+            "x": 465.6,
+            "y": 6.5,
+            "w": 39,
+            "h": 26,
+            "right": 504.6,
+            "bottom": 32.5
+          }
+        },
+        {
+          "tag": "button",
+          "label": "+ 팀",
+          "rect": {
+            "x": 666.8,
+            "y": 6.5,
+            "w": 42.7,
+            "h": 26,
+            "right": 709.5,
+            "bottom": 32.5
+          }
+        },
+        {
+          "tag": "button",
+          "label": "+ 회사",
+          "rect": {
+            "x": 713.5,
+            "y": 6.5,
+            "w": 51.3,
+            "h": 26,
+            "right": 764.8,
+            "bottom": 32.5
+          }
+        },
+        {
+          "tag": "button",
+          "label": "⊡ fit",
+          "rect": {
+            "x": 768.8,
+            "y": 6.5,
+            "w": 52,
+            "h": 26,
+            "right": 820.8,
+            "bottom": 32.5
+          }
+        },
+        {
+          "tag": "button",
+          "label": "그래프 그룹 노드 일괄 접기",
+          "rect": {
+            "x": 824.8,
+            "y": 6.5,
+            "w": 74.6,
+            "h": 26,
+            "right": 899.5,
+            "bottom": 32.5
+          }
+        },
+        {
+          "tag": "button",
+          "label": "그래프 그룹 노드 일괄 펼치기",
+          "rect": {
+            "x": 903.5,
+            "y": 6.5,
+            "w": 83.3,
+            "h": 26,
+            "right": 986.8,
+            "bottom": 32.5
+          }
+        },
+        {
+          "tag": "button",
+          "label": "새로고침",
+          "rect": {
+            "x": 990.8,
+            "y": 6.5,
+            "w": 68.6,
+            "h": 26,
+            "right": 1059.4,
+            "bottom": 32.5
+          }
+        },
+        {
+          "tag": "button",
+          "label": "⚙",
+          "rect": {
+            "x": 1063.4,
+            "y": 6.5,
+            "w": 19.4,
+            "h": 26,
+            "right": 1082.8,
+            "bottom": 32.5
+          }
+        }
+      ],
+      "tiny": [
+        {
+          "label": "⚙",
+          "w": 19.4,
+          "h": 26
+        }
+      ],
+      "contrastWorst": [
+        {
+          "text": "⟳ fleet",
+          "color": "rgb(68, 68, 85)",
+          "fontSize": 9,
+          "ratio": 2.06
+        },
+        {
+          "text": "⊡ fit",
+          "color": "rgb(85, 85, 85)",
+          "fontSize": 10,
+          "ratio": 2.63
+        },
+        {
+          "text": "⏱",
+          "color": "rgb(85, 85, 102)",
+          "fontSize": 10,
+          "ratio": 2.69
+        },
+        {
+          "text": "100%",
+          "color": "rgb(74, 90, 106)",
+          "fontSize": 7,
+          "ratio": 2.79
+        },
+        {
+          "text": "실행 중인 하위 에이전트 없음",
+          "color": "rgb(74, 90, 106)",
+          "fontSize": 7,
+          "ratio": 2.84
+        },
+        {
+          "text": "활성 토론 없음",
+          "color": "rgb(74, 90, 106)",
+          "fontSize": 7.5,
+          "ratio": 2.84
+        },
+        {
+          "text": "REST sync 방금 · 30s",
+          "color": "rgb(74, 90, 106)",
+          "fontSize": 6.2,
+          "ratio": 2.84
+        },
+        {
+          "text": "노드를 클릭하면 상세 정보가 표시됩니다",
+          "color": "rgb(74, 90, 106)",
+          "fontSize": 9,
+          "ratio": 2.84
+        },
+        {
+          "text": "업무보고",
+          "color": "rgb(102, 102, 119)",
+          "fontSize": 9,
+          "ratio": 3.26
+        },
+        {
+          "text": "▼ 전체 접기",
+          "color": "rgb(90, 106, 122)",
+          "fontSize": 7,
+          "ratio": 3.56
+        },
+        {
+          "text": "SUBAGENT",
+          "color": "rgb(90, 106, 122)",
+          "fontSize": 6,
+          "ratio": 3.56
+        },
+        {
+          "text": "ACTIVE DISCUSSIONS",
+          "color": "rgb(90, 106, 122)",
+          "fontSize": 6.5,
+          "ratio": 3.56
+        },
+        {
+          "text": "▼",
+          "color": "rgb(90, 106, 122)",
+          "fontSize": 7,
+          "ratio": 3.63
+        },
+        {
+          "text": "ROUTE LEGEND",
+          "color": "rgb(90, 106, 122)",
+          "fontSize": 6.5,
+          "ratio": 3.63
+        }
+      ],
+      "contrastBelow4_5": 16,
+      "contrastBelow3": 8,
+      "minFontSize": 6,
+      "fontUnder9": 20,
+      "graphNodes": 0,
+      "svgTextCount": 0
+    }
+  ],
+  "consoleErrors": [
+    {
+      "where": "console",
+      "text": "Failed to load resource: the server responded with a status of 500 (Internal Server Error)"
+    },
+    {
+      "where": "console",
+      "text": "Failed to load resource: the server responded with a status of 500 (Internal Server Error)"
+    },
+    {
+      "where": "console",
+      "text": "Failed to load resource: the server responded with a status of 500 (Internal Server Error)"
+    },
+    {
+      "where": "console",
+      "text": "Failed to load resource: the server responded with a status of 500 (Internal Server Error)"
+    },
+    {
+      "where": "console",
+      "text": "Failed to load resource: the server responded with a status of 500 (Internal Server Error)"
+    },
+    {
+      "where": "console",
+      "text": "Failed to load resource: the server responded with a status of 500 (Internal Server Error)"
+    }
+  ],
+  "keyboard": {
+    "stops": 25,
+    "withoutVisibleFocusRing": 0,
+    "offscreenStops": 0,
+    "order": [
+      {
+        "tag": "button",
+        "label": "A−",
+        "outline": "auto 1px rgb(0, 95, 204)",
+        "boxShadow": null,
+        "visible": true
+      },
+      {
+        "tag": "button",
+        "label": "A+",
+        "outline": "auto 1px rgb(0, 95, 204)",
+        "boxShadow": null,
+        "visible": true
+      },
+      {
+        "tag": "button",
+        "label": "reset",
+        "outline": "auto 1px rgb(0, 95, 204)",
+        "boxShadow": null,
+        "visible": true
+      },
+      {
+        "tag": "button",
+        "label": "▼ 전체 접기",
+        "outline": "auto 1px rgb(0, 95, 204)",
+        "boxShadow": null,
+        "visible": true
+      },
+      {
+        "tag": "button",
+        "label": "통신 관제 접기",
+        "outline": "auto 1px rgb(0, 95, 204)",
+        "boxShadow": null,
+        "visible": true
+      },
+      {
+        "tag": "button",
+        "label": "협업 섹션 접기",
+        "outline": "auto 1px rgb(0, 95, 204)",
+        "boxShadow": null,
+        "visible": true
+      },
+      {
+        "tag": "button",
+        "label": "리더보드 섹션 접기",
+        "outline": "auto 1px rgb(0, 95, 204)",
+        "boxShadow": null,
+        "visible": true
+      },
+      {
+        "tag": "button",
+        "label": "태스크 타임라인 섹션 접기",
+        "outline": "auto 1px rgb(0, 95, 204)",
+        "boxShadow": null,
+        "visible": true
+      },
+      {
+        "tag": "button",
+        "label": "전체",
+        "outline": "auto 3px rgb(85, 85, 102)",
+        "boxShadow": null,
+        "visible": true
+      },
+      {
+        "tag": "button",
+        "label": "▶",
+        "outline": "auto 3px rgb(74, 90, 106)",
+        "boxShadow": null,
+        "visible": true
+      },
+      {
+        "tag": "button",
+        "label": "✗",
+        "outline": "auto 3px rgb(74, 90, 106)",
+        "boxShadow": null,
+        "visible": true
+      },
+      {
+        "tag": "button",
+        "label": "✓",
+        "outline": "auto 3px rgb(74, 90, 106)",
+        "boxShadow": null,
+        "visible": true
+      },
+      {
+        "tag": "button",
+        "label": "세션 목록 섹션 접기",
+        "outline": "auto 1px rgb(0, 95, 204)",
+        "boxShadow": null,
+        "visible": true
+      },
+      {
+        "tag": "button",
+        "label": "Graph",
+        "outline": "solid 2px rgb(167, 139, 250)",
+        "boxShadow": null,
+        "visible": true
+      },
+      {
+        "tag": "button",
+        "label": "업무보고",
+        "outline": "solid 2px rgb(167, 139, 250)",
+        "boxShadow": null,
+        "visible": true
+      },
+      {
+        "tag": "button",
+        "label": "목표설정",
+        "outline": "solid 2px rgb(167, 139, 250)",
+        "boxShadow": null,
+        "visible": true
+      },
+      {
+        "tag": "button",
+        "label": "성과보고",
+        "outline": "solid 2px rgb(167, 139, 250)",
+        "boxShadow": null,
+        "visible": true
+      },
+      {
+        "tag": "button",
+        "label": "⟳ fleet",
+        "outline": "solid 2px rgb(167, 139, 250)",
+        "boxShadow": null,
+        "visible": true
+      },
+      {
+        "tag": "button",
+        "label": "+ 팀",
+        "outline": "solid 2px rgb(167, 139, 250)",
+        "boxShadow": null,
+        "visible": true
+      },
+      {
+        "tag": "button",
+        "label": "+ 회사",
+        "outline": "solid 2px rgb(167, 139, 250)",
+        "boxShadow": null,
+        "visible": true
+      },
+      {
+        "tag": "button",
+        "label": "⊡ fit",
+        "outline": "solid 2px rgb(167, 139, 250)",
+        "boxShadow": null,
+        "visible": true
+      },
+      {
+        "tag": "button",
+        "label": "그래프 그룹 노드 일괄 접기",
+        "outline": "solid 2px rgb(167, 139, 250)",
+        "boxShadow": null,
+        "visible": true
+      },
+      {
+        "tag": "button",
+        "label": "그래프 그룹 노드 일괄 펼치기",
+        "outline": "solid 2px rgb(167, 139, 250)",
+        "boxShadow": null,
+        "visible": true
+      },
+      {
+        "tag": "button",
+        "label": "새로고침",
+        "outline": "solid 2px rgb(167, 139, 250)",
+        "boxShadow": null,
+        "visible": true
+      },
+      {
+        "tag": "button",
+        "label": "⚙",
+        "outline": "solid 3px rgb(68, 68, 85)",
+        "boxShadow": null,
+        "visible": true
+      }
+    ]
+  },
+  "totals": {
+    "overlaps": 7,
+    "clipped": 0,
+    "offscreen": 21,
+    "tinyTargets": 10,
+    "consoleErrors": 6
+  }
+}

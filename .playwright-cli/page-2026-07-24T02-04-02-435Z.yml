@@ -1,0 +1,1548 @@
+- generic [ref=e3]:
+  - generic [ref=e4]:
+    - generic [ref=e5]: NCO MESH
+    - generic [ref=e6]:
+      - button "Graph" [active] [ref=e7] [cursor=pointer]
+      - button "업무보고" [ref=e8] [cursor=pointer]
+      - button "목표설정" [ref=e9] [cursor=pointer]
+      - button "성과보고" [ref=e10] [cursor=pointer]
+    - 'generic "로컬: 9 / 원격: 0" [ref=e101]': 에이전트 9
+    - generic [ref=e12]: 세션 9
+    - 'generic "inter-session 연결 피어: nova-macstudio-claude-4, antigravity, codex-triad, nova-macstudio-claude-2, nova-macstudio-claude-6, nova-macstudio-claude-1, codex-browser-use-port, nova-macstudio-claude-3, nova-macstudio-claude-6-2, nova-macstudio-claude-7, nova-macstudio-claude-5, nova-macstudio-nova-1, nova-macstudio-nova-2" [ref=e102]': IS 13
+    - generic [ref=e13]: 작업중 2
+    - generic [ref=e14]: 태스크 0
+    - generic [ref=e103]:
+      - generic [ref=e104]: UP
+      - generic [ref=e105]: 3m
+      - generic [ref=e106]: ·
+      - generic [ref=e107]: 9/9↑
+      - generic [ref=e108]: ·
+      - generic [ref=e109]: 100%
+      - generic [ref=e110]: 30✓
+    - button "⟳ fleet" [ref=e15] [cursor=pointer]
+    - generic [ref=e111]: 100%
+    - generic [ref=e16]: ⏱ 오전 11:04:01
+    - generic [ref=e17]: 업데이트 오전 11:03:55
+    - button "+ 팀" [ref=e18] [cursor=pointer]
+    - button "+ 회사" [ref=e19] [cursor=pointer]
+    - button "⊡ fit" [ref=e20] [cursor=pointer]
+    - button "↺ 새로고침" [ref=e21] [cursor=pointer]
+    - button "⚠ 8" [ref=e115] [cursor=pointer]
+    - generic "WebSocket 연결" [ref=e100]
+  - generic [ref=e239]:
+    - generic [ref=e240]:
+      - generic [ref=e241]:
+        - generic [ref=e242]:
+          - generic [ref=e243]: ▤ 통합 메모리
+          - generic [ref=e244]: Apple M4 Max
+        - generic [ref=e245]:
+          - generic [ref=e246]: 78%
+          - generic [ref=e247]: 37.4 / 48.0 GB
+        - generic [ref=e250]:
+          - generic [ref=e251]:
+            - generic [ref=e252]: Wired
+            - generic [ref=e253]: 25.5G
+          - generic [ref=e254]:
+            - generic [ref=e255]: Active
+            - generic [ref=e256]: 5.2G
+          - generic [ref=e257]:
+            - generic [ref=e258]: Compressed
+            - generic [ref=e259]: 11.2G
+          - generic [ref=e260]:
+            - generic [ref=e261]: Free
+            - generic [ref=e262]: 10.6G
+        - generic [ref=e263]: "압력: warn · free 22%"
+        - generic [ref=e264]:
+          - generic [ref=e265]: ▸ 잡고 있는 프로세스 (RSS)
+          - generic [ref=e267]:
+            - generic [ref=e268]: ollama
+            - generic [ref=e269]: 20.2G
+          - generic [ref=e273]:
+            - generic [ref=e274]: Google Chrome Helper (Renderer)
+            - generic [ref=e275]: 4.7G
+          - generic [ref=e279]:
+            - generic [ref=e280]: claude
+            - generic [ref=e281]: 0.9G
+          - generic [ref=e285]:
+            - generic [ref=e286]: Google Chrome
+            - generic [ref=e287]: 0.6G
+          - generic [ref=e291]:
+            - generic [ref=e292]: Orca Helper (Renderer)
+            - generic [ref=e293]: 0.6G
+          - generic [ref=e297]:
+            - generic [ref=e298]: Google Chrome Helper
+            - generic [ref=e299]: 0.5G
+          - generic [ref=e303]:
+            - generic [ref=e304]: Electron
+            - generic [ref=e305]: 0.4G
+          - generic [ref=e309]:
+            - generic [ref=e310]: agy
+            - generic [ref=e311]: 0.3G
+      - generic:
+        - generic: ▶ WORKING NOW (2)
+        - generic:
+          - generic: Claude Code
+          - generic: 누락된 SEO 키워드 분석 및 최적화 중
+        - generic:
+          - generic: Ollama
+          - generic: 품질 검사 및 미달 항목 자동 복구 중
+      - generic [ref=e314]:
+        - img [ref=e315]:
+          - generic [ref=e316]:
+            - generic [ref=e619]:
+              - generic [ref=e620]: ▼ nova-macstudio ·9
+              - generic [ref=e624]: ▼ NOVA AX그룹 ·18
+              - generic [ref=e628]:
+                - generic [ref=e631] [cursor=pointer]: ▼ SNS 블로그 회사 ·5 ▶2
+                - generic [ref=e632]: ⚡작업중 2팀
+              - generic [ref=e633]: ▼ NOVA CLI 회사 ·4
+              - generic [ref=e637]: ▼ nco-self개선 회사 ·4
+              - generic [ref=e641]: ▼ 리서치 컴퍼니 (Research Co.) ·7
+              - generic [ref=e645]: ▼ Computer Use 회사 ·4
+              - generic [ref=e649]: ▼ Technology Porting Company ·10
+              - generic [ref=e653]: ▼ 지식 다이어트 컴퍼니 (Knowledge Diet Co.) ·7
+              - generic [ref=e657]: ▼ NCO Triad Ultra Performance Company ·4
+              - generic [ref=e661]: ▼ NCO Web Scraping Company ·8
+            - generic [ref=e851]:
+              - generic [ref=e852] [cursor=pointer]: nova-macstud
+              - generic [ref=e857] [cursor=pointer]:
+                - generic [ref=e860]: Claude Code
+                - generic [ref=e861]: 누락된 SEO 키워드 분석 및 최적화 중
+              - generic [ref=e862] [cursor=pointer]: OpenCode
+              - generic [ref=e866] [cursor=pointer]: Codex CLI
+              - generic [ref=e870] [cursor=pointer]: Cursor Age…
+              - generic [ref=e874] [cursor=pointer]:
+                - generic [ref=e877]: Ollama
+                - generic [ref=e878]: 품질 검사 및 미달 항목 자동 복구 중
+              - generic [ref=e879] [cursor=pointer]: Anti-Gravi…
+              - generic [ref=e883] [cursor=pointer]: Hermes Age…
+              - generic [ref=e887] [cursor=pointer]: Higgsfield…
+              - generic [ref=e891] [cursor=pointer]: NVIDIA NIM…
+              - generic [ref=e895] [cursor=pointer]:
+                - generic [ref=e898]: NOVA AX그룹
+                - generic [ref=e899]: 17 teams
+                - 'generic "📝 업무보고 마감: 매일 오전 11:30 · 오후 18:00 KST 다음 마감: 오늘 오전 11:30 KST 팀 작업 실행 예약이 아닙니다." [ref=e900]': 📝 보고 11:30
+              - generic [ref=e901] [cursor=pointer]:
+                - generic [ref=e905]: ▶ 2팀 작업중
+                - generic [ref=e906]: SNS 블로그 회사
+                - generic [ref=e907]: 4 teams
+                - 'generic "📝 업무보고 마감: 매일 오전 11:30 · 오후 18:00 KST 다음 마감: 오늘 오전 11:30 KST 팀 작업 실행 예약이 아닙니다." [ref=e908]': 📝 보고 11:30
+              - generic [ref=e909] [cursor=pointer]:
+                - generic [ref=e912]: NOVA CLI …
+                - generic [ref=e913]: 3 teams
+                - 'generic "📝 업무보고 마감: 매일 오전 11:30 · 오후 18:00 KST 다음 마감: 오늘 오전 11:30 KST 팀 작업 실행 예약이 아닙니다." [ref=e914]': 📝 보고 11:30
+              - generic [ref=e915] [cursor=pointer]:
+                - generic [ref=e918]: nco-self개…
+                - generic [ref=e919]: 3 teams
+                - 'generic "⏰ 실제 실행 예약: 매시 20분 (20 * * * *) 다음 실행: 오늘 11:20 (07/24)" [ref=e920]': ⌛ 오늘 11:20
+              - generic [ref=e921] [cursor=pointer]:
+                - generic [ref=e924]: 리서치 컴퍼니 (…
+                - generic [ref=e925]: 6 teams
+                - 'generic "📝 업무보고 마감: 매일 오전 11:30 · 오후 18:00 KST 다음 마감: 오늘 오전 11:30 KST 팀 작업 실행 예약이 아닙니다." [ref=e926]': 📝 보고 11:30
+              - generic [ref=e927] [cursor=pointer]:
+                - generic [ref=e930]: Computer …
+                - generic [ref=e931]: 3 teams
+              - generic [ref=e932] [cursor=pointer]:
+                - generic [ref=e935]: Technolog…
+                - generic [ref=e936]: 9 teams
+              - generic [ref=e937] [cursor=pointer]:
+                - generic [ref=e940]: 지식 다이어트 컴…
+                - generic [ref=e941]: 6 teams
+              - generic [ref=e942] [cursor=pointer]:
+                - generic [ref=e945]: NCO Triad…
+                - generic [ref=e946]: 3 teams
+              - generic [ref=e947] [cursor=pointer]:
+                - generic [ref=e950]: NCO Web S…
+                - generic [ref=e951]: 7 teams
+              - generic [ref=e952] [cursor=pointer]:
+                - generic [ref=e954]: ▼ SNS 블로그 홍보팀
+                - generic [ref=e955]: 👥 3 members
+                - 'generic "📝 업무보고 마감: 매일 오전 11:30 · 오후 18:00 KST 다음 마감: 오늘 오전 11:30 KST 팀 작업 실행 예약이 아닙니다." [ref=e956]': 📝
+                - 'generic "📝 업무보고 마감: 매일 오전 11:30 · 오후 18:00 KST 다음 마감: 오늘 오전 11:30 KST 팀 작업 실행 예약이 아닙니다." [ref=e957]': 📝보고 11:30
+                - generic [ref=e959]: 토론
+                - generic [ref=e961]: 설계
+                - generic [ref=e963]: 구현
+                - generic [ref=e965]: 리뷰
+                - generic [ref=e967]: 검증
+                - generic [ref=e970]: B 89.3
+              - generic [ref=e971] [cursor=pointer]:
+                - generic [ref=e974]: ▶ 작업중
+                - generic [ref=e975]: ▼ 콘텐츠 기획팀
+                - generic [ref=e976]: 👥 0 members
+                - 'generic "📝 업무보고 마감: 매일 오전 11:30 · 오후 18:00 KST 다음 마감: 오늘 오전 11:30 KST 팀 작업 실행 예약이 아닙니다." [ref=e977]': 📝
+                - 'generic "📝 업무보고 마감: 매일 오전 11:30 · 오후 18:00 KST 다음 마감: 오늘 오전 11:30 KST 팀 작업 실행 예약이 아닙니다." [ref=e978]': 📝보고 11:30
+                - generic [ref=e980]: 토론
+                - generic [ref=e982]: 설계
+                - generic [ref=e984]: 구현
+                - generic [ref=e986]: 리뷰
+                - generic [ref=e988]: 검증
+                - generic [ref=e991]: C 76.8
+              - generic [ref=e992] [cursor=pointer]:
+                - generic [ref=e995]: ▶ 작업중
+                - generic [ref=e996]: ▼ 품질 검수팀
+                - generic [ref=e997]: 👥 1 members
+                - 'generic "📝 업무보고 마감: 매일 오전 11:30 · 오후 18:00 KST 다음 마감: 오늘 오전 11:30 KST 팀 작업 실행 예약이 아닙니다." [ref=e998]': 📝
+                - 'generic "📝 업무보고 마감: 매일 오전 11:30 · 오후 18:00 KST 다음 마감: 오늘 오전 11:30 KST 팀 작업 실행 예약이 아닙니다." [ref=e999]': 📝보고 11:30
+                - generic [ref=e1001]: 토론
+                - generic [ref=e1003]: 설계
+                - generic [ref=e1005]: 구현
+                - generic [ref=e1007]: 리뷰
+                - generic [ref=e1009]: 검증
+                - generic [ref=e1012]: C 74
+              - generic [ref=e1013] [cursor=pointer]:
+                - generic [ref=e1015]: ▼ CLI UI/UX …
+                - generic [ref=e1016]: 👥 1 members
+                - 'generic "📝 업무보고 마감: 매일 오전 11:30 · 오후 18:00 KST 다음 마감: 오늘 오전 11:30 KST 팀 작업 실행 예약이 아닙니다." [ref=e1017]': 📝
+                - 'generic "📝 업무보고 마감: 매일 오전 11:30 · 오후 18:00 KST 다음 마감: 오늘 오전 11:30 KST 팀 작업 실행 예약이 아닙니다." [ref=e1018]': 📝보고 11:30
+                - generic [ref=e1020]: 토론
+                - generic [ref=e1022]: 설계
+                - generic [ref=e1024]: 구현
+                - generic [ref=e1026]: 리뷰
+                - generic [ref=e1028]: 검증
+                - generic [ref=e1031]: C 74
+              - generic [ref=e1032] [cursor=pointer]:
+                - generic [ref=e1034]: ▼ CLI 검증/QA팀
+                - generic [ref=e1035]: 👥 1 members
+                - 'generic "📝 업무보고 마감: 매일 오전 11:30 · 오후 18:00 KST 다음 마감: 오늘 오전 11:30 KST 팀 작업 실행 예약이 아닙니다." [ref=e1036]': 📝
+                - 'generic "📝 업무보고 마감: 매일 오전 11:30 · 오후 18:00 KST 다음 마감: 오늘 오전 11:30 KST 팀 작업 실행 예약이 아닙니다." [ref=e1037]': 📝보고 11:30
+                - generic [ref=e1039]: 토론
+                - generic [ref=e1041]: 설계
+                - generic [ref=e1043]: 구현
+                - generic [ref=e1045]: 리뷰
+                - generic [ref=e1047]: 검증
+                - generic [ref=e1049]: S 96.8
+              - generic [ref=e1050] [cursor=pointer]:
+                - generic [ref=e1052]: ▼ CLI 코어 개발팀
+                - generic [ref=e1053]: 👥 1 members
+                - 'generic "📝 업무보고 마감: 매일 오전 11:30 · 오후 18:00 KST 다음 마감: 오늘 오전 11:30 KST 팀 작업 실행 예약이 아닙니다." [ref=e1054]': 📝
+                - 'generic "📝 업무보고 마감: 매일 오전 11:30 · 오후 18:00 KST 다음 마감: 오늘 오전 11:30 KST 팀 작업 실행 예약이 아닙니다." [ref=e1055]': 📝보고 11:30
+                - generic [ref=e1057]: 토론
+                - generic [ref=e1059]: 설계
+                - generic [ref=e1061]: 구현
+                - generic [ref=e1063]: 리뷰
+                - generic [ref=e1065]: 검증
+                - generic [ref=e1068]: C 76.8
+              - generic [ref=e1069] [cursor=pointer]:
+                - generic [ref=e1071]: ▼ 자가학습팀
+                - generic [ref=e1072]: 👥 0 members
+                - 'generic "📝 업무보고 마감: 매일 오전 11:30 · 오후 18:00 KST 다음 마감: 오늘 오전 11:30 KST 팀 작업 실행 예약이 아닙니다." [ref=e1073]': 📝
+                - 'generic "📝 업무보고 마감: 매일 오전 11:30 · 오후 18:00 KST 다음 마감: 오늘 오전 11:30 KST 팀 작업 실행 예약이 아닙니다." [ref=e1074]': 📝보고 11:30
+                - generic [ref=e1076]: 토론
+                - generic [ref=e1078]: 설계
+                - generic [ref=e1080]: 구현
+                - generic [ref=e1082]: 리뷰
+                - generic [ref=e1084]: 검증
+                - generic [ref=e1087]: D 69.5
+              - generic [ref=e1088] [cursor=pointer]:
+                - generic [ref=e1090]: ▼ 자가개선팀
+                - generic [ref=e1091]: 👥 3 members
+                - 'generic "📝 업무보고 마감: 매일 오전 11:30 · 오후 18:00 KST 다음 마감: 오늘 오전 11:30 KST 팀 작업 실행 예약이 아닙니다." [ref=e1092]': 📝
+                - 'generic "📝 업무보고 마감: 매일 오전 11:30 · 오후 18:00 KST 다음 마감: 오늘 오전 11:30 KST 팀 작업 실행 예약이 아닙니다." [ref=e1093]': 📝보고 11:30
+                - generic [ref=e1095]: 토론
+                - generic [ref=e1097]: 설계
+                - generic [ref=e1099]: 구현
+                - generic [ref=e1101]: 리뷰
+                - generic [ref=e1103]: 검증
+                - generic [ref=e1106]: C 73.7
+              - generic [ref=e1107] [cursor=pointer]:
+                - generic [ref=e1109]: ▼ 중복에러방지팀
+                - generic [ref=e1110]: 👥 3 members
+                - 'generic "📝 업무보고 마감: 매일 오전 11:30 · 오후 18:00 KST 다음 마감: 오늘 오전 11:30 KST 팀 작업 실행 예약이 아닙니다." [ref=e1111]': 📝
+                - 'generic "📝 업무보고 마감: 매일 오전 11:30 · 오후 18:00 KST 다음 마감: 오늘 오전 11:30 KST 팀 작업 실행 예약이 아닙니다." [ref=e1112]': 📝보고 11:30
+                - generic [ref=e1114]: 토론
+                - generic [ref=e1116]: 설계
+                - generic [ref=e1118]: 구현
+                - generic [ref=e1120]: 리뷰
+                - generic [ref=e1122]: 검증
+                - generic [ref=e1125]: B 83.2
+              - generic [ref=e1126] [cursor=pointer]:
+                - generic [ref=e1128]: ▼ Analytics …
+                - generic [ref=e1129]: 👥 1 members
+                - 'generic "📝 업무보고 마감: 매일 오전 11:30 · 오후 18:00 KST 다음 마감: 오늘 오전 11:30 KST 팀 작업 실행 예약이 아닙니다." [ref=e1130]': 📝
+                - 'generic "📝 업무보고 마감: 매일 오전 11:30 · 오후 18:00 KST 다음 마감: 오늘 오전 11:30 KST 팀 작업 실행 예약이 아닙니다." [ref=e1131]': 📝보고 11:30
+                - generic [ref=e1133]: 토론
+                - generic [ref=e1135]: 설계
+                - generic [ref=e1137]: 구현
+                - generic [ref=e1139]: 리뷰
+                - generic [ref=e1141]: 검증
+                - generic [ref=e1144]: B 88.2
+              - generic [ref=e1145] [cursor=pointer]:
+                - generic [ref=e1147]: ▼ Autonomy C…
+                - generic [ref=e1148]: 👥 2 members
+                - 'generic "📝 업무보고 마감: 매일 오전 11:30 · 오후 18:00 KST 다음 마감: 오늘 오전 11:30 KST 팀 작업 실행 예약이 아닙니다." [ref=e1149]': 📝
+                - 'generic "📝 업무보고 마감: 매일 오전 11:30 · 오후 18:00 KST 다음 마감: 오늘 오전 11:30 KST 팀 작업 실행 예약이 아닙니다." [ref=e1150]': 📝보고 11:30
+                - generic [ref=e1152]: 토론
+                - generic [ref=e1154]: 설계
+                - generic [ref=e1156]: 구현
+                - generic [ref=e1158]: 리뷰
+                - generic [ref=e1160]: 검증
+                - generic [ref=e1163]: B 85.2
+              - generic [ref=e1164] [cursor=pointer]:
+                - generic [ref=e1166]: ▼ Chief Fina…
+                - generic [ref=e1167]: 👥 0 members
+                - 'generic "📝 업무보고 마감: 매일 오전 11:30 · 오후 18:00 KST 다음 마감: 오늘 오전 11:30 KST 팀 작업 실행 예약이 아닙니다." [ref=e1168]': 📝
+                - 'generic "📝 업무보고 마감: 매일 오전 11:30 · 오후 18:00 KST 다음 마감: 오늘 오전 11:30 KST 팀 작업 실행 예약이 아닙니다." [ref=e1169]': 📝보고 11:30
+                - generic [ref=e1171]: 토론
+                - generic [ref=e1173]: 설계
+                - generic [ref=e1175]: 구현
+                - generic [ref=e1177]: 리뷰
+                - generic [ref=e1179]: 검증
+                - generic [ref=e1182]: B 89.3
+              - generic [ref=e1183] [cursor=pointer]:
+                - generic [ref=e1185]: ▼ Collaborat…
+                - generic [ref=e1186]: 👥 2 members
+                - 'generic "📝 업무보고 마감: 매일 오전 11:30 · 오후 18:00 KST 다음 마감: 오늘 오전 11:30 KST 팀 작업 실행 예약이 아닙니다." [ref=e1187]': 📝
+                - 'generic "📝 업무보고 마감: 매일 오전 11:30 · 오후 18:00 KST 다음 마감: 오늘 오전 11:30 KST 팀 작업 실행 예약이 아닙니다." [ref=e1188]': 📝보고 11:30
+                - generic [ref=e1190]: 토론
+                - generic [ref=e1192]: 설계
+                - generic [ref=e1194]: 구현
+                - generic [ref=e1196]: 리뷰
+                - generic [ref=e1198]: 검증
+                - generic [ref=e1201]: B 88.2
+              - generic [ref=e1202] [cursor=pointer]:
+                - generic [ref=e1204]: ▼ Discussion…
+                - generic [ref=e1205]: 👥 2 members
+                - 'generic "📝 업무보고 마감: 매일 오전 11:30 · 오후 18:00 KST 다음 마감: 오늘 오전 11:30 KST 팀 작업 실행 예약이 아닙니다." [ref=e1206]': 📝
+                - 'generic "📝 업무보고 마감: 매일 오전 11:30 · 오후 18:00 KST 다음 마감: 오늘 오전 11:30 KST 팀 작업 실행 예약이 아닙니다." [ref=e1207]': 📝보고 11:30
+                - generic [ref=e1209]: 토론
+                - generic [ref=e1211]: 설계
+                - generic [ref=e1213]: 구현
+                - generic [ref=e1215]: 리뷰
+                - generic [ref=e1217]: 검증
+                - generic [ref=e1220]: D 64.9
+              - generic [ref=e1221] [cursor=pointer]:
+                - generic [ref=e1223]: ▼ Governance…
+                - generic [ref=e1224]: 👥 2 members
+                - 'generic "📝 업무보고 마감: 매일 오전 11:30 · 오후 18:00 KST 다음 마감: 오늘 오전 11:30 KST 팀 작업 실행 예약이 아닙니다." [ref=e1225]': 📝
+                - 'generic "📝 업무보고 마감: 매일 오전 11:30 · 오후 18:00 KST 다음 마감: 오늘 오전 11:30 KST 팀 작업 실행 예약이 아닙니다." [ref=e1226]': 📝보고 11:30
+                - generic [ref=e1228]: 토론
+                - generic [ref=e1230]: 설계
+                - generic [ref=e1232]: 구현
+                - generic [ref=e1234]: 리뷰
+                - generic [ref=e1236]: 검증
+                - generic [ref=e1239]: B 88.2
+              - generic [ref=e1240] [cursor=pointer]:
+                - generic [ref=e1242]: ▼ Legal Coun…
+                - generic [ref=e1243]: 👥 0 members
+                - 'generic "📝 업무보고 마감: 매일 오전 11:30 · 오후 18:00 KST 다음 마감: 오늘 오전 11:30 KST 팀 작업 실행 예약이 아닙니다." [ref=e1244]': 📝
+                - 'generic "📝 업무보고 마감: 매일 오전 11:30 · 오후 18:00 KST 다음 마감: 오늘 오전 11:30 KST 팀 작업 실행 예약이 아닙니다." [ref=e1245]': 📝보고 11:30
+                - generic [ref=e1247]: 토론
+                - generic [ref=e1249]: 설계
+                - generic [ref=e1251]: 구현
+                - generic [ref=e1253]: 리뷰
+                - generic [ref=e1255]: 검증
+                - generic [ref=e1258]: C 77.2
+              - generic [ref=e1259] [cursor=pointer]:
+                - generic [ref=e1261]: ▼ Sales Dire…
+                - generic [ref=e1262]: 👥 1 members
+                - 'generic "📝 업무보고 마감: 매일 오전 11:30 · 오후 18:00 KST 다음 마감: 오늘 오전 11:30 KST 팀 작업 실행 예약이 아닙니다." [ref=e1263]': 📝
+                - 'generic "📝 업무보고 마감: 매일 오전 11:30 · 오후 18:00 KST 다음 마감: 오늘 오전 11:30 KST 팀 작업 실행 예약이 아닙니다." [ref=e1264]': 📝보고 11:30
+                - generic [ref=e1266]: 토론
+                - generic [ref=e1268]: 설계
+                - generic [ref=e1270]: 구현
+                - generic [ref=e1272]: 리뷰
+                - generic [ref=e1274]: 검증
+                - generic [ref=e1277]: C 75.2
+              - generic [ref=e1278] [cursor=pointer]:
+                - generic [ref=e1280]: ▼ Security A…
+                - generic [ref=e1281]: 👥 2 members
+                - 'generic "📝 업무보고 마감: 매일 오전 11:30 · 오후 18:00 KST 다음 마감: 오늘 오전 11:30 KST 팀 작업 실행 예약이 아닙니다." [ref=e1282]': 📝
+                - 'generic "📝 업무보고 마감: 매일 오전 11:30 · 오후 18:00 KST 다음 마감: 오늘 오전 11:30 KST 팀 작업 실행 예약이 아닙니다." [ref=e1283]': 📝보고 11:30
+                - generic [ref=e1285]: 토론
+                - generic [ref=e1287]: 설계
+                - generic [ref=e1289]: 구현
+                - generic [ref=e1291]: 리뷰
+                - generic [ref=e1293]: 검증
+                - generic [ref=e1295]: A 91
+              - generic [ref=e1296] [cursor=pointer]:
+                - generic [ref=e1298]: ▼ Team Lifec…
+                - generic [ref=e1299]: 👥 1 members
+                - 'generic "⏰ 실제 실행 예약: 10분마다 (*/10 * * * *) 다음 실행: 오늘 11:10 (07/24)" [ref=e1300]': ⌛
+                - 'generic "⏰ 실제 실행 예약: 10분마다 (*/10 * * * *) 다음 실행: 오늘 11:10 (07/24)" [ref=e1301]': ⌛오늘 11:10
+                - generic [ref=e1303]: 토론
+                - generic [ref=e1305]: 설계
+                - generic [ref=e1307]: 구현
+                - generic [ref=e1309]: 리뷰
+                - generic [ref=e1311]: 검증
+                - generic [ref=e1314]: B 88.2
+              - generic [ref=e1315] [cursor=pointer]:
+                - generic [ref=e1317]: ▼ Docs & Spe…
+                - generic [ref=e1318]: 👥 0 members
+                - 'generic "📝 업무보고 마감: 매일 오전 11:30 · 오후 18:00 KST 다음 마감: 오늘 오전 11:30 KST 팀 작업 실행 예약이 아닙니다." [ref=e1319]': 📝
+                - 'generic "📝 업무보고 마감: 매일 오전 11:30 · 오후 18:00 KST 다음 마감: 오늘 오전 11:30 KST 팀 작업 실행 예약이 아닙니다." [ref=e1320]': 📝보고 11:30
+                - generic [ref=e1322]: 토론
+                - generic [ref=e1324]: 설계
+                - generic [ref=e1326]: 구현
+                - generic [ref=e1328]: 리뷰
+                - generic [ref=e1330]: 검증
+                - generic [ref=e1332]: A 91
+              - generic [ref=e1333] [cursor=pointer]:
+                - generic [ref=e1335]: ▼ Git Manage…
+                - generic [ref=e1336]: 👥 1 members
+                - 'generic "📝 업무보고 마감: 매일 오전 11:30 · 오후 18:00 KST 다음 마감: 오늘 오전 11:30 KST 팀 작업 실행 예약이 아닙니다." [ref=e1337]': 📝
+                - 'generic "📝 업무보고 마감: 매일 오전 11:30 · 오후 18:00 KST 다음 마감: 오늘 오전 11:30 KST 팀 작업 실행 예약이 아닙니다." [ref=e1338]': 📝보고 11:30
+                - generic [ref=e1340]: 토론
+                - generic [ref=e1342]: 설계
+                - generic [ref=e1344]: 구현
+                - generic [ref=e1346]: 리뷰
+                - generic [ref=e1348]: 검증
+                - generic [ref=e1350]: S 98
+              - generic [ref=e1351] [cursor=pointer]:
+                - generic [ref=e1353]: ▼ Infrastruc…
+                - generic [ref=e1354]: 👥 1 members
+                - 'generic "📝 업무보고 마감: 매일 오전 11:30 · 오후 18:00 KST 다음 마감: 오늘 오전 11:30 KST 팀 작업 실행 예약이 아닙니다." [ref=e1355]': 📝
+                - 'generic "📝 업무보고 마감: 매일 오전 11:30 · 오후 18:00 KST 다음 마감: 오늘 오전 11:30 KST 팀 작업 실행 예약이 아닙니다." [ref=e1356]': 📝보고 11:30
+                - generic [ref=e1358]: 토론
+                - generic [ref=e1360]: 설계
+                - generic [ref=e1362]: 구현
+                - generic [ref=e1364]: 리뷰
+                - generic [ref=e1366]: 검증
+                - generic [ref=e1368]: A 92.4
+              - generic [ref=e1369] [cursor=pointer]:
+                - generic [ref=e1371]: ▼ Marketing …
+                - generic [ref=e1372]: 👥 0 members
+                - 'generic "📝 업무보고 마감: 매일 오전 11:30 · 오후 18:00 KST 다음 마감: 오늘 오전 11:30 KST 팀 작업 실행 예약이 아닙니다." [ref=e1373]': 📝
+                - 'generic "📝 업무보고 마감: 매일 오전 11:30 · 오후 18:00 KST 다음 마감: 오늘 오전 11:30 KST 팀 작업 실행 예약이 아닙니다." [ref=e1374]': 📝보고 11:30
+                - generic [ref=e1376]: 토론
+                - generic [ref=e1378]: 설계
+                - generic [ref=e1380]: 구현
+                - generic [ref=e1382]: 리뷰
+                - generic [ref=e1384]: 검증
+                - generic [ref=e1387]: B 87.4
+              - generic [ref=e1388] [cursor=pointer]:
+                - generic [ref=e1390]: ▼ Research A…
+                - generic [ref=e1391]: 👥 0 members
+                - 'generic "📝 업무보고 마감: 매일 오전 11:30 · 오후 18:00 KST 다음 마감: 오늘 오전 11:30 KST 팀 작업 실행 예약이 아닙니다." [ref=e1392]': 📝
+                - 'generic "📝 업무보고 마감: 매일 오전 11:30 · 오후 18:00 KST 다음 마감: 오늘 오전 11:30 KST 팀 작업 실행 예약이 아닙니다." [ref=e1393]': 📝보고 11:30
+                - generic [ref=e1395]: 토론
+                - generic [ref=e1397]: 설계
+                - generic [ref=e1399]: 구현
+                - generic [ref=e1401]: 리뷰
+                - generic [ref=e1403]: 검증
+                - generic [ref=e1405]: A 93.5
+              - generic [ref=e1406] [cursor=pointer]:
+                - generic [ref=e1408]: ▼ Support Le…
+                - generic [ref=e1409]: 👥 1 members
+                - 'generic "📝 업무보고 마감: 매일 오전 11:30 · 오후 18:00 KST 다음 마감: 오늘 오전 11:30 KST 팀 작업 실행 예약이 아닙니다." [ref=e1410]': 📝
+                - 'generic "📝 업무보고 마감: 매일 오전 11:30 · 오후 18:00 KST 다음 마감: 오늘 오전 11:30 KST 팀 작업 실행 예약이 아닙니다." [ref=e1411]': 📝보고 11:30
+                - generic [ref=e1413]: 토론
+                - generic [ref=e1415]: 설계
+                - generic [ref=e1417]: 구현
+                - generic [ref=e1419]: 리뷰
+                - generic [ref=e1421]: 검증
+                - generic [ref=e1424]: C 72.5
+              - generic [ref=e1425] [cursor=pointer]:
+                - generic [ref=e1427]: ▼ 보안 전문가 Exp…
+                - generic [ref=e1428]: 👥 0 members
+                - 'generic "📝 업무보고 마감: 매일 오전 11:30 · 오후 18:00 KST 다음 마감: 오늘 오전 11:30 KST 팀 작업 실행 예약이 아닙니다." [ref=e1429]': 📝
+                - 'generic "📝 업무보고 마감: 매일 오전 11:30 · 오후 18:00 KST 다음 마감: 오늘 오전 11:30 KST 팀 작업 실행 예약이 아닙니다." [ref=e1430]': 📝보고 11:30
+                - generic [ref=e1432]: 토론
+                - generic [ref=e1434]: 설계
+                - generic [ref=e1436]: 구현
+                - generic [ref=e1438]: 리뷰
+                - generic [ref=e1440]: 검증
+                - generic [ref=e1442]: A 93
+              - generic [ref=e1443] [cursor=pointer]:
+                - generic [ref=e1445]: ▼ 리서치 기획·전략팀
+                - generic [ref=e1446]: 👥 3 members
+                - 'generic "📝 업무보고 마감: 매일 오전 11:30 · 오후 18:00 KST 다음 마감: 오늘 오전 11:30 KST 팀 작업 실행 예약이 아닙니다." [ref=e1447]': 📝
+                - 'generic "📝 업무보고 마감: 매일 오전 11:30 · 오후 18:00 KST 다음 마감: 오늘 오전 11:30 KST 팀 작업 실행 예약이 아닙니다." [ref=e1448]': 📝보고 11:30
+                - generic [ref=e1450]: 토론
+                - generic [ref=e1452]: 설계
+                - generic [ref=e1454]: 구현
+                - generic [ref=e1456]: 리뷰
+                - generic [ref=e1458]: 검증
+                - generic [ref=e1461]: C 71.2
+              - generic [ref=e1462] [cursor=pointer]:
+                - generic [ref=e1464]: ▼ 탐색·수집팀 (Di…
+                - generic [ref=e1465]: 👥 2 members
+                - 'generic "📝 업무보고 마감: 매일 오전 11:30 · 오후 18:00 KST 다음 마감: 오늘 오전 11:30 KST 팀 작업 실행 예약이 아닙니다." [ref=e1466]': 📝
+                - 'generic "📝 업무보고 마감: 매일 오전 11:30 · 오후 18:00 KST 다음 마감: 오늘 오전 11:30 KST 팀 작업 실행 예약이 아닙니다." [ref=e1467]': 📝보고 11:30
+                - generic [ref=e1469]: 토론
+                - generic [ref=e1471]: 설계
+                - generic [ref=e1473]: 구현
+                - generic [ref=e1475]: 리뷰
+                - generic [ref=e1477]: 검증
+                - generic [ref=e1479]: A 94.4
+              - generic [ref=e1480] [cursor=pointer]:
+                - generic [ref=e1482]: ▼ 분석·추론팀 (An…
+                - generic [ref=e1483]: 👥 3 members
+                - 'generic "📝 업무보고 마감: 매일 오전 11:30 · 오후 18:00 KST 다음 마감: 오늘 오전 11:30 KST 팀 작업 실행 예약이 아닙니다." [ref=e1484]': 📝
+                - 'generic "📝 업무보고 마감: 매일 오전 11:30 · 오후 18:00 KST 다음 마감: 오늘 오전 11:30 KST 팀 작업 실행 예약이 아닙니다." [ref=e1485]': 📝보고 11:30
+                - generic [ref=e1487]: 토론
+                - generic [ref=e1489]: 설계
+                - generic [ref=e1491]: 구현
+                - generic [ref=e1493]: 리뷰
+                - generic [ref=e1495]: 검증
+                - generic [ref=e1498]: C 70.7
+              - generic [ref=e1499] [cursor=pointer]:
+                - generic [ref=e1501]: ▼ 검증·팩트체크팀 (…
+                - generic [ref=e1502]: 👥 2 members
+                - 'generic "📝 업무보고 마감: 매일 오전 11:30 · 오후 18:00 KST 다음 마감: 오늘 오전 11:30 KST 팀 작업 실행 예약이 아닙니다." [ref=e1503]': 📝
+                - 'generic "📝 업무보고 마감: 매일 오전 11:30 · 오후 18:00 KST 다음 마감: 오늘 오전 11:30 KST 팀 작업 실행 예약이 아닙니다." [ref=e1504]': 📝보고 11:30
+                - generic [ref=e1506]: 토론
+                - generic [ref=e1508]: 설계
+                - generic [ref=e1510]: 구현
+                - generic [ref=e1512]: 리뷰
+                - generic [ref=e1514]: 검증
+                - generic [ref=e1517]: D 67.8
+              - generic [ref=e1518] [cursor=pointer]:
+                - generic [ref=e1520]: ▼ 집필·리포팅팀 (R…
+                - generic [ref=e1521]: 👥 3 members
+                - 'generic "📝 업무보고 마감: 매일 오전 11:30 · 오후 18:00 KST 다음 마감: 오늘 오전 11:30 KST 팀 작업 실행 예약이 아닙니다." [ref=e1522]': 📝
+                - 'generic "📝 업무보고 마감: 매일 오전 11:30 · 오후 18:00 KST 다음 마감: 오늘 오전 11:30 KST 팀 작업 실행 예약이 아닙니다." [ref=e1523]': 📝보고 11:30
+                - generic [ref=e1525]: 토론
+                - generic [ref=e1527]: 설계
+                - generic [ref=e1529]: 구현
+                - generic [ref=e1531]: 리뷰
+                - generic [ref=e1533]: 검증
+                - generic [ref=e1536]: C 74
+              - generic [ref=e1537] [cursor=pointer]:
+                - generic [ref=e1539]: ▼ 시각화·미디어팀 (…
+                - generic [ref=e1540]: 👥 2 members
+                - 'generic "📝 업무보고 마감: 매일 오전 11:30 · 오후 18:00 KST 다음 마감: 오늘 오전 11:30 KST 팀 작업 실행 예약이 아닙니다." [ref=e1541]': 📝
+                - 'generic "📝 업무보고 마감: 매일 오전 11:30 · 오후 18:00 KST 다음 마감: 오늘 오전 11:30 KST 팀 작업 실행 예약이 아닙니다." [ref=e1542]': 📝보고 11:30
+                - generic [ref=e1544]: 토론
+                - generic [ref=e1546]: 설계
+                - generic [ref=e1548]: 구현
+                - generic [ref=e1550]: 리뷰
+                - generic [ref=e1552]: 검증
+                - generic [ref=e1555]: B 83
+              - generic [ref=e1556] [cursor=pointer]:
+                - generic [ref=e1558]: ▼ 고품질 검수팀
+                - generic [ref=e1559]: 👥 3 members
+                - 'generic "📝 업무보고 마감: 매일 오전 11:30 · 오후 18:00 KST 다음 마감: 오늘 오전 11:30 KST 팀 작업 실행 예약이 아닙니다." [ref=e1560]': 📝
+                - 'generic "📝 업무보고 마감: 매일 오전 11:30 · 오후 18:00 KST 다음 마감: 오늘 오전 11:30 KST 팀 작업 실행 예약이 아닙니다." [ref=e1561]': 📝보고 11:30
+                - generic [ref=e1563]: 토론
+                - generic [ref=e1565]: 설계
+                - generic [ref=e1567]: 구현
+                - generic [ref=e1569]: 리뷰
+                - generic [ref=e1571]: 검증
+                - generic [ref=e1574]: B 84.1
+              - generic [ref=e1575] [cursor=pointer]:
+                - generic [ref=e1577]: ▼ Computer U…
+                - generic [ref=e1578]: 👥 1 members
+                - generic [ref=e1580]: 토론
+                - generic [ref=e1582]: 설계
+                - generic [ref=e1584]: 구현
+                - generic [ref=e1586]: 리뷰
+                - generic [ref=e1588]: 검증
+                - generic [ref=e1591]: F 50.6
+              - generic [ref=e1592] [cursor=pointer]:
+                - generic [ref=e1594]: ▼ Computer U…
+                - generic [ref=e1595]: 👥 1 members
+                - generic [ref=e1597]: 토론
+                - generic [ref=e1599]: 설계
+                - generic [ref=e1601]: 구현
+                - generic [ref=e1603]: 리뷰
+                - generic [ref=e1605]: 검증
+                - generic [ref=e1608]: B 83.2
+              - generic [ref=e1609] [cursor=pointer]:
+                - generic [ref=e1611]: ▼ Computer U…
+                - generic [ref=e1612]: 👥 1 members
+                - generic [ref=e1614]: 토론
+                - generic [ref=e1616]: 설계
+                - generic [ref=e1618]: 구현
+                - generic [ref=e1620]: 리뷰
+                - generic [ref=e1622]: 검증
+                - generic [ref=e1625]: C 77
+              - generic [ref=e1626] [cursor=pointer]:
+                - generic [ref=e1628]: ▼ 01 Source …
+                - generic [ref=e1629]: 👥 3 members
+                - generic [ref=e1631]: 토론
+                - generic [ref=e1633]: 설계
+                - generic [ref=e1635]: 구현
+                - generic [ref=e1637]: 리뷰
+                - generic [ref=e1639]: 검증
+                - generic [ref=e1642]: B 85.3
+              - generic [ref=e1643] [cursor=pointer]:
+                - generic [ref=e1645]: ▼ 02 Safety …
+                - generic [ref=e1646]: 👥 3 members
+                - generic [ref=e1648]: 토론
+                - generic [ref=e1650]: 설계
+                - generic [ref=e1652]: 구현
+                - generic [ref=e1654]: 리뷰
+                - generic [ref=e1656]: 검증
+                - generic [ref=e1659]: D 60.2
+              - generic [ref=e1660] [cursor=pointer]:
+                - generic [ref=e1662]: ▼ 03 Recover…
+                - generic [ref=e1663]: 👥 3 members
+                - generic [ref=e1665]: 토론
+                - generic [ref=e1667]: 설계
+                - generic [ref=e1669]: 구현
+                - generic [ref=e1671]: 리뷰
+                - generic [ref=e1673]: 검증
+                - generic [ref=e1675]: S 96.5
+              - generic [ref=e1676] [cursor=pointer]:
+                - generic [ref=e1678]: ▼ 04 Baselin…
+                - generic [ref=e1679]: 👥 3 members
+                - generic [ref=e1681]: 토론
+                - generic [ref=e1683]: 설계
+                - generic [ref=e1685]: 구현
+                - generic [ref=e1687]: 리뷰
+                - generic [ref=e1689]: 검증
+                - generic [ref=e1692]: B 86.8
+              - generic [ref=e1693] [cursor=pointer]:
+                - generic [ref=e1695]: ▼ 05 Upgrade…
+                - generic [ref=e1696]: 👥 3 members
+                - generic [ref=e1698]: 토론
+                - generic [ref=e1700]: 설계
+                - generic [ref=e1702]: 구현
+                - generic [ref=e1704]: 리뷰
+                - generic [ref=e1706]: 검증
+                - generic [ref=e1709]: D 64.7
+              - generic [ref=e1710] [cursor=pointer]:
+                - generic [ref=e1712]: ▼ 06 Improve…
+                - generic [ref=e1713]: 👥 3 members
+                - generic [ref=e1715]: 토론
+                - generic [ref=e1717]: 설계
+                - generic [ref=e1719]: 구현
+                - generic [ref=e1721]: 리뷰
+                - generic [ref=e1723]: 검증
+                - generic [ref=e1726]: D 60.2
+              - generic [ref=e1727] [cursor=pointer]:
+                - generic [ref=e1729]: ▼ 07 Value G…
+                - generic [ref=e1730]: 👥 3 members
+                - generic [ref=e1732]: 토론
+                - generic [ref=e1734]: 설계
+                - generic [ref=e1736]: 구현
+                - generic [ref=e1738]: 리뷰
+                - generic [ref=e1740]: 검증
+                - generic [ref=e1743]: B 80.2
+              - generic [ref=e1744] [cursor=pointer]:
+                - generic [ref=e1746]: ▼ 08 Migrati…
+                - generic [ref=e1747]: 👥 3 members
+                - generic [ref=e1749]: 토론
+                - generic [ref=e1751]: 설계
+                - generic [ref=e1753]: 구현
+                - generic [ref=e1755]: 리뷰
+                - generic [ref=e1757]: 검증
+                - generic [ref=e1760]: F 34.2
+              - generic [ref=e1761] [cursor=pointer]:
+                - generic [ref=e1763]: ▼ 09 Post-mi…
+                - generic [ref=e1764]: 👥 3 members
+                - generic [ref=e1766]: 토론
+                - generic [ref=e1768]: 설계
+                - generic [ref=e1770]: 구현
+                - generic [ref=e1772]: 리뷰
+                - generic [ref=e1774]: 검증
+                - generic [ref=e1776]: S 96
+              - generic [ref=e1777] [cursor=pointer]:
+                - generic [ref=e1779]: ▼ 옵시디언 데이터위생부
+                - generic [ref=e1780]: 👥 0 members
+                - generic [ref=e1782]: 토론
+                - generic [ref=e1784]: 설계
+                - generic [ref=e1786]: 구현
+                - generic [ref=e1788]: 리뷰
+                - generic [ref=e1790]: 검증
+                - generic [ref=e1793]: F 0
+              - generic [ref=e1794] [cursor=pointer]:
+                - generic [ref=e1796]: ▼ 지식·메모리 감사부
+                - generic [ref=e1797]: 👥 0 members
+                - generic [ref=e1799]: 토론
+                - generic [ref=e1801]: 설계
+                - generic [ref=e1803]: 구현
+                - generic [ref=e1805]: 리뷰
+                - generic [ref=e1807]: 검증
+                - generic [ref=e1810]: F 3.4
+              - generic [ref=e1811] [cursor=pointer]:
+                - generic [ref=e1813]: ▼ 루프·하네스 감사부
+                - generic [ref=e1814]: 👥 0 members
+                - generic [ref=e1816]: 토론
+                - generic [ref=e1818]: 설계
+                - generic [ref=e1820]: 구현
+                - generic [ref=e1822]: 리뷰
+                - generic [ref=e1824]: 검증
+                - generic [ref=e1827]: F 2.2
+              - generic [ref=e1828] [cursor=pointer]:
+                - generic [ref=e1830]: ▼ 프로바이더·설정 감…
+                - generic [ref=e1831]: 👥 0 members
+                - generic [ref=e1833]: 토론
+                - generic [ref=e1835]: 설계
+                - generic [ref=e1837]: 구현
+                - generic [ref=e1839]: 리뷰
+                - generic [ref=e1841]: 검증
+                - generic [ref=e1844]: F 0
+              - generic [ref=e1845] [cursor=pointer]:
+                - generic [ref=e1847]: ▼ 프롬프트·지시 감사부
+                - generic [ref=e1848]: 👥 0 members
+                - generic [ref=e1850]: 토론
+                - generic [ref=e1852]: 설계
+                - generic [ref=e1854]: 구현
+                - generic [ref=e1856]: 리뷰
+                - generic [ref=e1858]: 검증
+                - generic [ref=e1861]: F 0
+              - generic [ref=e1862] [cursor=pointer]:
+                - generic [ref=e1864]: ▼ Triad Buil…
+                - generic [ref=e1865]: 👥 2 members
+                - generic [ref=e1867]: 토론
+                - generic [ref=e1869]: 설계
+                - generic [ref=e1871]: 구현
+                - generic [ref=e1873]: 리뷰
+                - generic [ref=e1875]: 검증
+                - generic [ref=e1878]: F 50.6
+              - generic [ref=e1879] [cursor=pointer]:
+                - generic [ref=e1881]: ▼ Triad Comm…
+                - generic [ref=e1882]: 👥 2 members
+                - generic [ref=e1884]: 토론
+                - generic [ref=e1886]: 설계
+                - generic [ref=e1888]: 구현
+                - generic [ref=e1890]: 리뷰
+                - generic [ref=e1892]: 검증
+                - generic [ref=e1895]: F 50.6
+              - generic [ref=e1896] [cursor=pointer]:
+                - generic [ref=e1898]: ▼ Triad Expe…
+                - generic [ref=e1899]: 👥 2 members
+                - generic [ref=e1901]: 토론
+                - generic [ref=e1903]: 설계
+                - generic [ref=e1905]: 구현
+                - generic [ref=e1907]: 리뷰
+                - generic [ref=e1909]: 검증
+                - generic [ref=e1911]: S 95.6
+              - generic [ref=e1912] [cursor=pointer]:
+                - generic [ref=e1914]: ▼ 01 Intake …
+                - generic [ref=e1915]: 👥 2 members
+                - generic [ref=e1917]: 토론
+                - generic [ref=e1919]: 설계
+                - generic [ref=e1921]: 구현
+                - generic [ref=e1923]: 리뷰
+                - generic [ref=e1925]: 검증
+                - generic [ref=e1928]: D 59
+              - generic [ref=e1929] [cursor=pointer]:
+                - generic [ref=e1931]: ▼ 02 Source …
+                - generic [ref=e1932]: 👥 2 members
+                - generic [ref=e1934]: 토론
+                - generic [ref=e1936]: 설계
+                - generic [ref=e1938]: 구현
+                - generic [ref=e1940]: 리뷰
+                - generic [ref=e1942]: 검증
+                - generic [ref=e1944]: S 95
+              - generic [ref=e1945] [cursor=pointer]:
+                - generic [ref=e1947]: ▼ 03 Static …
+                - generic [ref=e1948]: 👥 2 members
+                - generic [ref=e1950]: 토론
+                - generic [ref=e1952]: 설계
+                - generic [ref=e1954]: 구현
+                - generic [ref=e1956]: 리뷰
+                - generic [ref=e1958]: 검증
+                - generic [ref=e1961]: F 44.7
+              - generic [ref=e1962] [cursor=pointer]:
+                - generic [ref=e1964]: ▼ 04 Dynamic…
+                - generic [ref=e1965]: 👥 2 members
+                - generic [ref=e1967]: 토론
+                - generic [ref=e1969]: 설계
+                - generic [ref=e1971]: 구현
+                - generic [ref=e1973]: 리뷰
+                - generic [ref=e1975]: 검증
+                - generic [ref=e1977]: S 95
+              - generic [ref=e1978] [cursor=pointer]:
+                - generic [ref=e1980]: ▼ 05 Data An…
+                - generic [ref=e1981]: 👥 2 members
+                - generic [ref=e1983]: 토론
+                - generic [ref=e1985]: 설계
+                - generic [ref=e1987]: 구현
+                - generic [ref=e1989]: 리뷰
+                - generic [ref=e1991]: 검증
+                - generic [ref=e1993]: S 95
+              - generic [ref=e1994] [cursor=pointer]:
+                - generic [ref=e1996]: ▼ 06 Verific…
+                - generic [ref=e1997]: 👥 2 members
+                - generic [ref=e1999]: 토론
+                - generic [ref=e2001]: 설계
+                - generic [ref=e2003]: 구현
+                - generic [ref=e2005]: 리뷰
+                - generic [ref=e2007]: 검증
+                - generic [ref=e2009]: S 95
+              - generic [ref=e2010] [cursor=pointer]:
+                - generic [ref=e2012]: ▼ 07 Reporti…
+                - generic [ref=e2013]: 👥 2 members
+                - generic [ref=e2015]: 토론
+                - generic [ref=e2017]: 설계
+                - generic [ref=e2019]: 구현
+                - generic [ref=e2021]: 리뷰
+                - generic [ref=e2023]: 검증
+                - generic [ref=e2026]: F 44.7
+              - generic [ref=e2027] [cursor=pointer]:
+                - generic [ref=e2029]: ▼ HR Incubat…
+                - generic [ref=e2030]: 👥 1 members
+                - generic [ref=e2032]: 토론
+                - generic [ref=e2034]: 설계
+                - generic [ref=e2036]: 구현
+                - generic [ref=e2038]: 리뷰
+                - generic [ref=e2040]: 검증
+                - generic [ref=e2042]: S 95
+        - generic:
+          - generic:
+            - generic: 🔧
+            - generic: claude-7
+            - generic: using TaskCreate
+            - generic: nova-use
+        - generic [ref=e2043]:
+          - generic [ref=e2044]: 작업중 연결
+          - generic [ref=e2047]: 대기 연결
+          - generic [ref=e2050]: arc = 성공률
+        - generic "단축키 도움말 (?)" [ref=e2051] [cursor=pointer]: "?"
+    - generic "드래그하여 패널 너비 조절" [ref=e2052]
+    - button "오른쪽 패널 접기" [expanded] [ref=e2053] [cursor=pointer]: »
+    - generic [ref=e2055]:
+      - generic [ref=e2056]:
+        - button "A−" [ref=e2057] [cursor=pointer]
+        - generic [ref=e2058]: 100%
+        - button "A+" [ref=e2059] [cursor=pointer]
+        - button "reset" [ref=e2060] [cursor=pointer]
+        - button "▼ 전체 접기" [ref=e2061] [cursor=pointer]
+      - generic [ref=e2063]:
+        - generic [ref=e2064]:
+          - button "협업 섹션 접기" [expanded] [ref=e2066] [cursor=pointer]:
+            - generic [ref=e2067]: ▼
+            - generic [ref=e2068]:
+              - text: COLLABORATION
+              - generic [ref=e2069]: (0 active · 0 open)
+          - generic [ref=e2071]:
+            - generic [ref=e2072]:
+              - generic [ref=e2073]:
+                - generic [ref=e2074]: ACTIVE DISCUSSIONS
+                - generic [ref=e2075]: "0"
+              - generic [ref=e2076]:
+                - generic [ref=e2077]: OPEN COLLABS
+                - generic [ref=e2078]: "0"
+            - generic [ref=e2079]:
+              - generic [ref=e2080]: ACTIVE DISCUSSIONS
+              - generic [ref=e2081]: 활성 토론 없음
+            - generic [ref=e2082]:
+              - generic [ref=e2083]: RECENT CONSENSUS
+              - generic [ref=e2084]: 합의 이력 없음
+            - generic [ref=e2085]:
+              - generic [ref=e2086]: ACTIVE LOCKS
+              - generic [ref=e2087]: 활성 락 없음
+            - generic [ref=e2088]:
+              - generic [ref=e2089]: RECENT ACTIVITY
+              - generic [ref=e2090]: 협업 이벤트 없음
+            - generic [ref=e2091]: REST sync -- · 30s
+        - generic [ref=e2092]: 노드를 클릭하면 상세 정보가 표시됩니다
+        - generic [ref=e2093]:
+          - generic [ref=e2094]:
+            - button "리더보드 섹션 접기" [expanded] [ref=e2095] [cursor=pointer]:
+              - generic [ref=e2096]: ▼
+              - generic [ref=e2097]: LEADERBOARD
+            - generic "9개 에이전트 6921개 기억" [ref=e2098]: 🧠 6921
+          - generic [ref=e2101]:
+            - generic [ref=e2102]:
+              - generic [ref=e2103]: "1"
+              - generic [ref=e2104]: 👑
+              - generic [ref=e2105]:
+                - generic [ref=e2106]: Claude Code
+                - generic [ref=e2107]: ▶ 누락된 SEO 키워드 분석 및 최적화 중
+              - generic "24h 실패 건수" [ref=e2110]: ✗69
+              - generic "P95 latency" [ref=e2111]: 53s
+              - generic [ref=e2112]: "95"
+            - generic [ref=e2113]:
+              - generic [ref=e2114]: "2"
+              - generic [ref=e2115]: 🏗️
+              - generic [ref=e2116]:
+                - generic [ref=e2117]: OpenCode
+                - generic [ref=e2118]: "✓ 1시간 전 · [Quality-gate reject: quality_rejected:"
+              - generic "24h 실패 건수" [ref=e2121]: ✗23
+              - generic "P95 latency" [ref=e2122]: 30s
+              - generic [ref=e2123]: "90"
+            - generic [ref=e2124]:
+              - generic [ref=e2125]: "3"
+              - generic [ref=e2126]: 🤖
+              - generic [ref=e2127]:
+                - generic [ref=e2128]: Ollama
+                - generic [ref=e2129]: ▶ 품질 검사 및 미달 항목 자동 복구 중
+              - generic "24h 실패 건수" [ref=e2132]: ✗11
+              - generic "P95 latency" [ref=e2133]: 46s
+              - generic [ref=e2134]: "88"
+            - generic [ref=e2135]:
+              - generic [ref=e2136]: "4"
+              - generic [ref=e2137]: 🧠
+              - generic [ref=e2138]: NVIDIA NIM API
+              - generic "24h 실패 건수" [ref=e2142]: ✗10
+              - generic "P95 latency" [ref=e2143]: 30s
+              - generic [ref=e2144]: "88"
+            - generic [ref=e2145]:
+              - generic [ref=e2146]: "5"
+              - generic [ref=e2147]: 🔧
+              - generic [ref=e2148]:
+                - generic [ref=e2149]: Hermes Agent (Codex gpt-5.6-terra)
+                - generic [ref=e2150]: "✓ 1시간 전 · [Quality-gate reject: quality_rejected:"
+              - generic "24h 실패 건수" [ref=e2153]: ✗15
+              - generic "P95 latency" [ref=e2154]: 30s
+              - generic [ref=e2155]: "86"
+            - generic [ref=e2156]:
+              - generic [ref=e2157]: "6"
+              - generic [ref=e2158]: 🎨
+              - generic [ref=e2159]:
+                - generic [ref=e2160]: Anti-Gravity (AGY)
+                - generic [ref=e2161]: "✓ 58분 전 · 매일 자가 분석 루틴: NCO 프로바이더 상태 점검, hook 동작 검증"
+              - generic "24h 실패 건수" [ref=e2164]: ✗13
+              - generic "P95 latency" [ref=e2165]: 30s
+              - generic [ref=e2166]: "85"
+            - generic [ref=e2167]:
+              - generic [ref=e2168]: "7"
+              - generic [ref=e2169]: ⚡
+              - generic [ref=e2170]:
+                - generic [ref=e2171]: Codex CLI
+                - generic [ref=e2172]: "✓ 1시간 전 · [업무보고 작성] 2026-07-24 오전 보고서를 작성하라. 팀: 07"
+              - generic "24h 실패 건수" [ref=e2175]: ✗30
+              - generic "P95 latency" [ref=e2176]: 30s
+              - generic [ref=e2177]: "83"
+            - generic [ref=e2178]:
+              - generic [ref=e2179]: "8"
+              - generic [ref=e2180]: 🔍
+              - generic [ref=e2181]:
+                - generic [ref=e2182]: Cursor Agent
+                - generic [ref=e2183]: "✓ 1시간 전 · [Quality-gate reject: quality_rejected:"
+              - generic "24h 실패 건수" [ref=e2186]: ✗11
+              - generic "P95 latency" [ref=e2187]: 30s
+              - generic [ref=e2188]: "78"
+            - generic [ref=e2189]:
+              - generic [ref=e2190]: "9"
+              - generic [ref=e2191]: 🎬
+              - generic [ref=e2192]: Higgsfield AI
+              - generic "P95 latency" [ref=e2196]: 30s
+              - generic [ref=e2197]: "70"
+        - generic [ref=e2198]:
+          - generic [ref=e2199]:
+            - button "실패 히트맵 섹션 펼치기" [ref=e2200] [cursor=pointer]:
+              - generic [ref=e2201]: ▼
+              - generic [ref=e2202]: FAILURE HEATMAP 24hUTC
+            - generic [ref=e2203]: ▼02hUTC
+          - generic [ref=e2204]:
+            - generic [ref=e2205]: "00"
+            - generic [ref=e2206]: ↓
+            - generic [ref=e2207]: "03"
+            - generic [ref=e2208]: "06"
+            - generic [ref=e2209]: "09"
+            - generic [ref=e2210]: "12"
+            - generic [ref=e2211]: "15"
+            - generic [ref=e2212]: "18"
+            - generic [ref=e2213]: "21"
+          - generic [ref=e2214]:
+            - generic [ref=e2215]: claude-
+            - generic [ref=e2241]: "69"
+          - generic [ref=e2242]:
+            - generic [ref=e2243]: codex
+            - generic [ref=e2269]: "30"
+          - generic [ref=e2270]:
+            - generic [ref=e2271]: opencod
+            - generic [ref=e2297]: "23"
+          - generic [ref=e2298]:
+            - generic [ref=e2299]: hermes
+            - generic [ref=e2325]: "15"
+          - generic [ref=e2326]:
+            - generic [ref=e2327]: agy
+            - generic [ref=e2353]: "13"
+          - generic [ref=e2354]:
+            - generic [ref=e2355]: cursor-
+            - generic [ref=e2381]: "11"
+          - generic [ref=e2382]:
+            - generic [ref=e2383]: ollama
+            - generic [ref=e2409]: "11"
+          - generic [ref=e2410]:
+            - generic [ref=e2411]: nvidia
+            - generic [ref=e2437]: "10"
+        - generic [ref=e2438]:
+          - generic [ref=e2439]:
+            - button "메모리 통계 섹션 펼치기" [ref=e2440] [cursor=pointer]:
+              - generic [ref=e2441]: ▼
+              - generic [ref=e2442]: MEMORY STATS HNSW
+            - generic [ref=e2443]: 총 6921개 · 9에이전트
+          - generic [ref=e2444]:
+            - generic [ref=e2445]:
+              - generic [ref=e2446]: codex
+              - generic [ref=e2450]: "2357"
+              - generic [ref=e2451]: 15%
+              - generic [ref=e2452]: ↑12974
+            - generic [ref=e2454]:
+              - generic [ref=e2455]: hermes
+              - generic [ref=e2459]: "1766"
+              - generic [ref=e2460]: 10%
+              - generic [ref=e2461]: ↑9305
+            - generic [ref=e2463]:
+              - generic [ref=e2464]: c-code
+              - generic [ref=e2468]: "729"
+              - generic [ref=e2469]: 8%
+              - generic [ref=e2470]: ↑4687
+            - generic [ref=e2472]:
+              - generic [ref=e2473]: c-agent
+              - generic [ref=e2477]: "614"
+              - generic [ref=e2478]: 26%
+              - generic [ref=e2479]: ↑3595
+            - generic [ref=e2481]:
+              - generic [ref=e2482]: opencod
+              - generic [ref=e2486]: "605"
+              - generic [ref=e2487]: 27%
+              - generic [ref=e2488]: ↑4160
+            - generic [ref=e2490]:
+              - generic [ref=e2491]: agy
+              - generic [ref=e2495]: "561"
+              - generic [ref=e2496]: 27%
+              - generic [ref=e2497]: ↑2899
+            - generic [ref=e2499]:
+              - generic [ref=e2500]: nvidia
+              - generic [ref=e2504]: "246"
+              - generic [ref=e2505]: 52%
+              - generic [ref=e2506]: ↑1915
+            - generic [ref=e2508]:
+              - generic [ref=e2509]: opencla
+              - generic [ref=e2513]: "34"
+              - generic [ref=e2514]: 91%
+              - generic [ref=e2515]: ↑145
+          - generic [ref=e2517]:
+            - generic [ref=e2518]: 기억
+            - generic [ref=e2521]: 시맨틱
+            - generic [ref=e2524]: 중요도 높음
+        - generic [ref=e2527]:
+          - button "세션 로그 섹션 접기" [expanded] [ref=e2529] [cursor=pointer]:
+            - generic [ref=e2530]: ▼
+            - generic [ref=e2531]:
+              - text: SESSION LOG
+              - generic [ref=e2532]: 최근 10세션
+          - generic [ref=e2535]:
+            - generic "tmp-2026-07-12-1839-m.md" [ref=e2536]:
+              - generic [ref=e2537]: 7. 12.
+              - generic [ref=e2540]: —
+            - generic "tmp-2026-07-12-1839-NG.md" [ref=e2541]:
+              - generic [ref=e2542]: 7. 12.
+              - generic [ref=e2545]: —
+            - generic "tmp-2026-07-12-1837-u60.md" [ref=e2546]:
+              - generic [ref=e2547]: 7. 12.
+              - generic [ref=e2550]: —
+            - generic "tmp-2026-07-12-1837-u100.md" [ref=e2551]:
+              - generic [ref=e2552]: 7. 12.
+              - generic [ref=e2555]: —
+            - generic "tmp-2026-07-12-1837-live.md" [ref=e2556]:
+              - generic [ref=e2557]: 7. 12.
+              - generic [ref=e2560]: —
+            - generic "tmp-2026-07-12-1215-LEAN.md" [ref=e2561]:
+              - generic [ref=e2562]: 7. 12.
+              - generic [ref=e2565]: —
+        - generic [ref=e2566]:
+          - generic [ref=e2567]:
+            - button "태스크 타임라인 섹션 접기" [expanded] [ref=e2568] [cursor=pointer]:
+              - generic [ref=e2569]: ▼
+              - generic [ref=e2570]: RECENT TASKS
+            - generic [ref=e2571]:
+              - button "CSV↓" [ref=e2572] [cursor=pointer]
+              - button "JSON↓" [ref=e2573] [cursor=pointer]
+            - button "전체" [ref=e2574] [cursor=pointer]
+            - button "▶" [ref=e2575] [cursor=pointer]
+            - button "✗" [ref=e2576] [cursor=pointer]
+            - button "✓" [ref=e2577] [cursor=pointer]
+          - generic [ref=e2579]:
+            - generic [ref=e2580]:
+              - button "ALL" [ref=e2581] [cursor=pointer]
+              - button "discussion" [ref=e2582] [cursor=pointer]
+              - button "task" [ref=e2583] [cursor=pointer]
+            - generic [ref=e2584]:
+              - generic [ref=e2585] [cursor=pointer]:
+                - generic [ref=e2586]:
+                  - generic [ref=e2587]: ✓
+                  - generic [ref=e2588]: agy
+                  - generic "2026-07-24 01:03:00" [ref=e2589]: 1시간 전
+                  - generic "소요시간" [ref=e2590]: 120.0s
+                  - generic [ref=e2591]: discussion
+                  - generic [ref=e2592]: completed
+                  - generic [ref=e2593]: ▼
+                - 'generic "매일 자가 분석 루틴: NCO 프로바이더 상태 점검, hook 동작 검증, mesh/inter-session 연결 확인, Obsidian 문서 최신화 여부 확인, 개선 필요 항목 리스트업하여 /tmp/nco-review-report.md에 저장" [ref=e2594]': "매일 자가 분석 루틴: NCO 프로바이더 상태 점검, hook 동작 검증, mesh/inter-session 연결 확인, Obsidian 문서"
+              - generic [ref=e2595] [cursor=pointer]:
+                - generic [ref=e2596]:
+                  - generic [ref=e2597]: ✓
+                  - generic [ref=e2598]: cursor-agent
+                  - generic "2026-07-24 00:47:13" [ref=e2599]: 1시간 전
+                  - generic "소요시간" [ref=e2600]: 96.0s
+                  - generic [ref=e2601]: completed
+                  - generic [ref=e2602]: ▼
+                - 'generic "[Quality-gate reject: quality_rejected: FORMAT_MISMATCH] [업무보고 작성] 2026-07-24 오전 보고서를 작성하라. 팀: Discussion Lead (ax-discuss) 조직 경로: nova-ax/ax-discuss 팀 상시 임무: NOVA AX그룹 역할 에이전트 ''Discussion Lead''(ax-discuss) 전담팀. 담당 영역: facilitation, consensus, minutes, decision-making. 기반 모델: claude-code+nvidia. NC" [ref=e2603]': "[Quality-gate reject: quality_rejected: FORMAT_MISMATCH] [업무보고 작성] 2026-07-24 오전"
+              - generic [ref=e2604] [cursor=pointer]:
+                - generic [ref=e2605]:
+                  - generic [ref=e2606]: ✓
+                  - generic [ref=e2607]: opencode
+                  - generic "2026-07-24 00:45:25" [ref=e2608]: 1시간 전
+                  - generic "소요시간" [ref=e2609]: 37.0s
+                  - generic [ref=e2610]: completed
+                  - generic [ref=e2611]: ▼
+                - 'generic "[Quality-gate reject: quality_rejected: FORMAT_MISMATCH] [Quality-gate reject: quality_rejected: FORMAT_MISMATCH] [Quality-gate reject: quality_rejected: FORMAT_MISMATCH] [업무보고 작성] 2026-07-24 오전 보고서를 작성하라. 팀: Computer Use 안전·감사팀 조직 경로: nova-ax/computer-use/computer-use-safety 팀 상시 임무: 화면·마우스·키보드를" [ref=e2612]': "[Quality-gate reject: quality_rejected: FORMAT_MISMATCH] [Quality-gate reject: q"
+              - generic [ref=e2613] [cursor=pointer]:
+                - generic [ref=e2614]:
+                  - generic [ref=e2615]: ✓
+                  - generic [ref=e2616]: opencode
+                  - generic "2026-07-24 00:44:43" [ref=e2617]: 1시간 전
+                  - generic "소요시간" [ref=e2618]: 42.0s
+                  - generic [ref=e2619]: completed
+                  - generic [ref=e2620]: ▼
+                - 'generic "[Quality-gate reject: quality_rejected: FORMAT_MISMATCH] [Quality-gate reject: quality_rejected: FORMAT_MISMATCH] [Quality-gate reject: quality_rejected: FORMAT_MISMATCH] [업무보고 작성] 2026-07-24 오전 보고서를 작성하라. 팀: Computer Use 안전·감사팀 조직 경로: nova-ax/computer-use/computer-use-safety 팀 상시 임무: 화면·마우스·키보드를" [ref=e2621]': "[Quality-gate reject: quality_rejected: FORMAT_MISMATCH] [Quality-gate reject: q"
+              - generic [ref=e2622] [cursor=pointer]:
+                - generic [ref=e2623]:
+                  - generic [ref=e2624]: ✓
+                  - generic [ref=e2625]: opencode
+                  - generic "2026-07-24 00:44:05" [ref=e2626]: 1시간 전
+                  - generic "소요시간" [ref=e2627]: 42.0s
+                  - generic [ref=e2628]: completed
+                  - generic [ref=e2629]: ▼
+                - 'generic "[Quality-gate reject: quality_rejected: FORMAT_MISMATCH] [Quality-gate reject: quality_rejected: FORMAT_MISMATCH] [Quality-gate reject: quality_rejected: FORMAT_MISMATCH] [업무보고 작성] 2026-07-24 오전 보고서를 작성하라. 팀: Support Lead (support-lead) 조직 경로: nova-ax/support-lead 팀 상시 임무: NOVA AX그룹 역할 에이전트 ''Supp" [ref=e2630]': "[Quality-gate reject: quality_rejected: FORMAT_MISMATCH] [Quality-gate reject: q"
+              - generic [ref=e2631] [cursor=pointer]:
+                - generic [ref=e2632]:
+                  - generic [ref=e2633]: ✓
+                  - generic [ref=e2634]: cursor-agent
+                  - generic "2026-07-24 00:44:00" [ref=e2635]: 1시간 전
+                  - generic "소요시간" [ref=e2636]: 75.0s
+                  - generic [ref=e2637]: completed
+                  - generic [ref=e2638]: ▼
+                - 'generic "[Quality-gate reject: quality_rejected: FORMAT_MISMATCH] [Quality-gate reject: quality_rejected: FORMAT_MISMATCH] [업무보고 작성] 2026-07-24 오전 보고서를 작성하라. 팀: 04 Dynamic Browser Implementation 조직 경로: nova-ax/technology-porting/web-scraping/web-scrape-04-dynamic-implementation 팀 상시 임무: 정적 추출이 부족한 허가된 Java" [ref=e2639]': "[Quality-gate reject: quality_rejected: FORMAT_MISMATCH] [Quality-gate reject: q"
+              - generic [ref=e2640] [cursor=pointer]:
+                - generic [ref=e2641]:
+                  - generic [ref=e2642]: ✓
+                  - generic [ref=e2643]: opencode
+                  - generic "2026-07-24 00:43:31" [ref=e2644]: 1시간 전
+                  - generic "소요시간" [ref=e2645]: 38.0s
+                  - generic [ref=e2646]: completed
+                  - generic [ref=e2647]: ▼
+                - 'generic "[Quality-gate reject: quality_rejected: FORMAT_MISMATCH] [Quality-gate reject: quality_rejected: FORMAT_MISMATCH] [Quality-gate reject: quality_rejected: FORMAT_MISMATCH] [업무보고 작성] 2026-07-24 오전 보고서를 작성하라. 팀: Support Lead (support-lead) 조직 경로: nova-ax/support-lead 팀 상시 임무: NOVA AX그룹 역할 에이전트 ''Supp" [ref=e2648]': "[Quality-gate reject: quality_rejected: FORMAT_MISMATCH] [Quality-gate reject: q"
+              - generic [ref=e2649] [cursor=pointer]:
+                - generic [ref=e2650]:
+                  - generic [ref=e2651]: ✓
+                  - generic [ref=e2652]: opencode
+                  - generic "2026-07-24 00:43:17" [ref=e2653]: 1시간 전
+                  - generic "소요시간" [ref=e2654]: 31.0s
+                  - generic [ref=e2655]: completed
+                  - generic [ref=e2656]: ▼
+                - 'generic "[Quality-gate reject: quality_rejected: FORMAT_MISMATCH] [Quality-gate reject: quality_rejected: FORMAT_MISMATCH] [Quality-gate reject: quality_rejected: FORMAT_MISMATCH] [업무보고 작성] 2026-07-24 오전 보고서를 작성하라. 팀: Sales Director (sales-director) 조직 경로: nova-ax/sales-director 팀 상시 임무: NOVA AX그룹 역할 에이전트" [ref=e2657]': "[Quality-gate reject: quality_rejected: FORMAT_MISMATCH] [Quality-gate reject: q"
+              - generic [ref=e2658] [cursor=pointer]:
+                - generic [ref=e2659]:
+                  - generic [ref=e2660]: ✓
+                  - generic [ref=e2661]: opencode
+                  - generic "2026-07-24 00:42:17" [ref=e2662]: 1시간 전
+                  - generic "소요시간" [ref=e2663]: 31.0s
+                  - generic [ref=e2664]: completed
+                  - generic [ref=e2665]: ▼
+                - 'generic "[Quality-gate reject: quality_rejected: FORMAT_MISMATCH] [Quality-gate reject: quality_rejected: FORMAT_MISMATCH] [Quality-gate reject: quality_rejected: FORMAT_MISMATCH] [업무보고 작성] 2026-07-24 오전 보고서를 작성하라. 팀: Support Lead (support-lead) 조직 경로: nova-ax/support-lead 팀 상시 임무: NOVA AX그룹 역할 에이전트 ''Supp" [ref=e2666]': "[Quality-gate reject: quality_rejected: FORMAT_MISMATCH] [Quality-gate reject: q"
+              - generic [ref=e2667] [cursor=pointer]:
+                - generic [ref=e2668]:
+                  - generic [ref=e2669]: ✓
+                  - generic [ref=e2670]: cursor-agent
+                  - generic "2026-07-24 00:42:13" [ref=e2671]: 1시간 전
+                  - generic "소요시간" [ref=e2672]: 78.0s
+                  - generic [ref=e2673]: completed
+                  - generic [ref=e2674]: ▼
+                - 'generic "[Quality-gate reject: quality_rejected: FORMAT_MISMATCH] [Quality-gate reject: quality_rejected: FORMAT_MISMATCH] [업무보고 작성] 2026-07-24 오전 보고서를 작성하라. 팀: 04 Dynamic Browser Implementation 조직 경로: nova-ax/technology-porting/web-scraping/web-scrape-04-dynamic-implementation 팀 상시 임무: 정적 추출이 부족한 허가된 Java" [ref=e2675]': "[Quality-gate reject: quality_rejected: FORMAT_MISMATCH] [Quality-gate reject: q"
+              - generic [ref=e2676] [cursor=pointer]:
+                - generic [ref=e2677]:
+                  - generic [ref=e2678]: ✓
+                  - generic [ref=e2679]: cursor-agent
+                  - generic "2026-07-24 00:40:57" [ref=e2680]: 1시간 전
+                  - generic "소요시간" [ref=e2681]: 93.0s
+                  - generic [ref=e2682]: completed
+                  - generic [ref=e2683]: ▼
+                - 'generic "[Quality-gate reject: quality_rejected: FORMAT_MISMATCH] [Quality-gate reject: quality_rejected: FORMAT_MISMATCH] [업무보고 작성] 2026-07-24 오전 보고서를 작성하라. 팀: 04 Dynamic Browser Implementation 조직 경로: nova-ax/technology-porting/web-scraping/web-scrape-04-dynamic-implementation 팀 상시 임무: 정적 추출이 부족한 허가된 Java" [ref=e2684]': "[Quality-gate reject: quality_rejected: FORMAT_MISMATCH] [Quality-gate reject: q"
+              - generic [ref=e2685] [cursor=pointer]:
+                - generic [ref=e2686]:
+                  - generic [ref=e2687]: ✓
+                  - generic [ref=e2688]: opencode
+                  - generic "2026-07-24 00:39:57" [ref=e2689]: 1시간 전
+                  - generic "소요시간" [ref=e2690]: 32.0s
+                  - generic [ref=e2691]: completed
+                  - generic [ref=e2692]: ▼
+                - 'generic "[Quality-gate reject: quality_rejected: FORMAT_MISMATCH] [Quality-gate reject: quality_rejected: FORMAT_MISMATCH] [Quality-gate reject: quality_rejected: FORMAT_MISMATCH] [업무보고 작성] 2026-07-24 오전 보고서를 작성하라. 팀: Governance Officer (governance-officer) 조직 경로: nova-ax/governance-officer 팀 상시 임무: NOVA" [ref=e2693]': "[Quality-gate reject: quality_rejected: FORMAT_MISMATCH] [Quality-gate reject: q"
+              - generic [ref=e2694] [cursor=pointer]:
+                - generic [ref=e2695]:
+                  - generic [ref=e2696]: ✓
+                  - generic [ref=e2697]: opencode
+                  - generic "2026-07-24 00:39:45" [ref=e2698]: 1시간 전
+                  - generic "소요시간" [ref=e2699]: 26.0s
+                  - generic [ref=e2700]: completed
+                  - generic [ref=e2701]: ▼
+                - 'generic "[Quality-gate reject: quality_rejected: FORMAT_MISMATCH] [Quality-gate reject: quality_rejected: FORMAT_MISMATCH] [Quality-gate reject: quality_rejected: FORMAT_MISMATCH] [업무보고 작성] 2026-07-24 오전 보고서를 작성하라. 팀: Sales Director (sales-director) 조직 경로: nova-ax/sales-director 팀 상시 임무: NOVA AX그룹 역할 에이전트" [ref=e2702]': "[Quality-gate reject: quality_rejected: FORMAT_MISMATCH] [Quality-gate reject: q"
+              - generic [ref=e2703] [cursor=pointer]:
+                - generic [ref=e2704]:
+                  - generic [ref=e2705]: ✓
+                  - generic [ref=e2706]: cursor-agent
+                  - generic "2026-07-24 00:38:38" [ref=e2707]: 1시간 전
+                  - generic "소요시간" [ref=e2708]: 100.0s
+                  - generic [ref=e2709]: completed
+                  - generic [ref=e2710]: ▼
+                - 'generic "[Quality-gate reject: quality_rejected: FORMAT_MISMATCH] [Quality-gate reject: quality_rejected: FORMAT_MISMATCH] [업무보고 작성] 2026-07-24 오전 보고서를 작성하라. 팀: 03 Recovery Checkpoint 조직 경로: nova-ax/technology-porting/tech-port-03-recovery-checkpoint 팀 상시 임무: 3단계 복구 지점 생성. dirty worktree와 사용자 변경을 먼저 식별해 보존" [ref=e2711]': "[Quality-gate reject: quality_rejected: FORMAT_MISMATCH] [Quality-gate reject: q"
+              - generic [ref=e2712] [cursor=pointer]:
+                - generic [ref=e2713]:
+                  - generic [ref=e2714]: ✓
+                  - generic [ref=e2715]: cursor-agent
+                  - generic "2026-07-24 00:37:53" [ref=e2716]: 1시간 전
+                  - generic "소요시간" [ref=e2717]: 94.0s
+                  - generic [ref=e2718]: completed
+                  - generic [ref=e2719]: ▼
+                - 'generic "[Quality-gate reject: quality_rejected: FORMAT_MISMATCH] [Quality-gate reject: quality_rejected: FORMAT_MISMATCH] [업무보고 작성] 2026-07-24 오전 보고서를 작성하라. 팀: Computer Use 요청·대기·보고팀 조직 경로: nova-ax/computer-use/computer-use-queue 팀 상시 임무: 화면·마우스·키보드를 직접 제어하거나 open-computer-use를 실행하지 않는다. 모든 프로바이더의 Compute" [ref=e2720]': "[Quality-gate reject: quality_rejected: FORMAT_MISMATCH] [Quality-gate reject: q"
+              - generic [ref=e2721] [cursor=pointer]:
+                - generic [ref=e2722]:
+                  - generic [ref=e2723]: ✓
+                  - generic [ref=e2724]: codex
+                  - generic "2026-07-24 00:37:14" [ref=e2725]: 1시간 전
+                  - generic "소요시간" [ref=e2726]: 1266.0s
+                  - generic [ref=e2727]: completed
+                  - generic [ref=e2728]: ▼
+                - 'generic "[업무보고 작성] 2026-07-24 오전 보고서를 작성하라. 팀: 07 Reporting and Delivery 조직 경로: nova-ax/technology-porting/web-scraping/web-scrape-07-report-delivery 팀 상시 임무: 검증된 필드 데이터와 출처·수집시각·제약·누락·갱신주기·삭제정책을 함께 전달한다. 원문 전체 재배포나 불필요한 개인정보 노출을 피하고, 실패·차단 사이트는 우회 성공으로 포장하지 않는다. [실데이터] [tasks] 최근 7일: 전체=6, 완료=2, 실패성=4, 진행=0" [ref=e2729]': "[업무보고 작성] 2026-07-24 오전 보고서를 작성하라. 팀: 07 Reporting and Delivery 조직 경로: nova-ax/t"
+              - generic [ref=e2730] [cursor=pointer]:
+                - generic [ref=e2731]:
+                  - generic [ref=e2732]: ✓
+                  - generic [ref=e2733]: opencode
+                  - generic "2026-07-24 00:36:44" [ref=e2734]: 1시간 전
+                  - generic "소요시간" [ref=e2735]: 54.0s
+                  - generic [ref=e2736]: completed
+                  - generic [ref=e2737]: ▼
+                - 'generic "[Quality-gate reject: quality_rejected: FORMAT_MISMATCH] [Quality-gate reject: quality_rejected: FORMAT_MISMATCH] [Quality-gate reject: quality_rejected: FORMAT_MISMATCH] [업무보고 작성] 2026-07-24 오전 보고서를 작성하라. 팀: Autonomy Controller (autonomy-controller) 조직 경로: nova-ax/autonomy-controller 팀 상시 임무: NO" [ref=e2738]': "[Quality-gate reject: quality_rejected: FORMAT_MISMATCH] [Quality-gate reject: q"
+              - generic [ref=e2739] [cursor=pointer]:
+                - generic [ref=e2740]:
+                  - generic [ref=e2741]: ✓
+                  - generic [ref=e2742]: codex
+                  - generic "2026-07-24 00:36:32" [ref=e2743]: 1시간 전
+                  - generic "소요시간" [ref=e2744]: 1162.0s
+                  - generic [ref=e2745]: completed
+                  - generic [ref=e2746]: ▼
+                - 'generic "[업무보고 작성] 2026-07-24 오전 보고서를 작성하라. 팀: 03 Static Extraction Implementation 조직 경로: nova-ax/technology-porting/web-scraping/web-scrape-03-static-implementation 팀 상시 임무: Scrapling Fetcher를 이용해 정적 페이지를 먼저 구현한다. CSS ::text/::attr 선택자, 명시적 필드, safe redirect, 시간·항목·출력 상한을 사용하고 쿠키·토큰·원문 전체를 저장하지 않는다. [실데이터]" [ref=e2747]': "[업무보고 작성] 2026-07-24 오전 보고서를 작성하라. 팀: 03 Static Extraction Implementation 조직 경로:"
+              - generic [ref=e2748] [cursor=pointer]:
+                - generic [ref=e2749]:
+                  - generic [ref=e2750]: ✓
+                  - generic [ref=e2751]: codex
+                  - generic "2026-07-24 00:36:26" [ref=e2752]: 1시간 전
+                  - generic "소요시간" [ref=e2753]: 1216.0s
+                  - generic [ref=e2754]: completed
+                  - generic [ref=e2755]: ▼
+                - 'generic "[업무보고 작성] 2026-07-24 오전 보고서를 작성하라. 팀: Triad Build & Verify 조직 경로: nco-triad-ultra/triad-build-verify 팀 상시 임무: 선언된 plannedPaths만 구현한다. 동시 작업은 격리 worktree 또는 서로 겹치지 않는 파일 소유권에서만 수행하고 빌드·테스트·행동 프로브 영수증을 남긴다. [실데이터] [tasks] 최근 7일: 전체=5, 완료=2, 실패성=3, 진행=0, 완료율=40.0% [agent_performance_summary] codex/code" [ref=e2756]': "[업무보고 작성] 2026-07-24 오전 보고서를 작성하라. 팀: Triad Build & Verify 조직 경로: nco-triad-ultr"
+              - generic [ref=e2757] [cursor=pointer]:
+                - generic [ref=e2758]:
+                  - generic [ref=e2759]: ✓
+                  - generic [ref=e2760]: codex
+                  - generic "2026-07-24 00:36:20" [ref=e2761]: 1시간 전
+                  - generic "소요시간" [ref=e2762]: 1099.0s
+                  - generic [ref=e2763]: completed
+                  - generic [ref=e2764]: ▼
+                - 'generic "[업무보고 작성] 2026-07-24 오전 보고서를 작성하라. 팀: 08 Migration Implementation 조직 경로: nova-ax/technology-porting/tech-port-08-migration-implementation 팀 상시 임무: 8단계 이식 작업. 직전 리포트의 PORT_DECISION: APPROVE가 없으면 코드·설정·DB를 변경하지 않는다. 승인 범위만 최소 변경으로 구현하고 사용자 기존 변경과 비밀정보를 보존한다. [실데이터] [tasks] 최근 7일: 전체=9, 완료=2, 실패성=7, 진행" [ref=e2765]': "[업무보고 작성] 2026-07-24 오전 보고서를 작성하라. 팀: 08 Migration Implementation 조직 경로: nova-ax"
+              - generic [ref=e2766] [cursor=pointer]:
+                - generic [ref=e2767]:
+                  - generic [ref=e2768]: ✓
+                  - generic [ref=e2769]: codex
+                  - generic "2026-07-24 00:36:14" [ref=e2770]: 1시간 전
+                  - generic "소요시간" [ref=e2771]: 1131.0s
+                  - generic [ref=e2772]: completed
+                  - generic [ref=e2773]: ▼
+                - 'generic "[업무보고 작성] 2026-07-24 오전 보고서를 작성하라. 팀: 07 Value Gate Report 조직 경로: nova-ax/technology-porting/tech-port-07-value-gate-report 팀 상시 임무: 7단계 가치판단 게이트. 안전, 복구 가능성, 기능·성능, 유지보수, 라이선스와 적합성을 종합한다. 첫 부분에 정확히 한 줄 PORT_DECISION: APPROVE 또는 PORT_DECISION: REJECT를 기록하며 증거 부족 시 기본값은 거부다. [실데이터] [tasks] 최근 7일: 전체=" [ref=e2774]': "[업무보고 작성] 2026-07-24 오전 보고서를 작성하라. 팀: 07 Value Gate Report 조직 경로: nova-ax/techno"
+              - generic [ref=e2775] [cursor=pointer]:
+                - generic [ref=e2776]:
+                  - generic [ref=e2777]: ✓
+                  - generic [ref=e2778]: codex
+                  - generic "2026-07-24 00:35:25" [ref=e2779]: 1시간 전
+                  - generic "소요시간" [ref=e2780]: 951.0s
+                  - generic [ref=e2781]: completed
+                  - generic [ref=e2782]: ▼
+                - 'generic "[업무보고 작성] 2026-07-24 오전 보고서를 작성하라. 팀: 05 Upgrade Regression 조직 경로: nova-ax/technology-porting/tech-port-05-upgrade-regression 팀 상시 임무: 5단계 후보 프로토타입 및 비교 측정. 주 작업트리에 바로 이식하지 않고 격리된 최소 프로토타입으로 기능, 정확도, 지연, 처리량, 자원과 오류율을 A/B 비교한다. 실패 케이스와 성능 저하도 함께 기록한다. [실데이터] [tasks] 최근 7일: 전체=10, 완료=6, 실패성=4, 진행=0," [ref=e2783]': "[업무보고 작성] 2026-07-24 오전 보고서를 작성하라. 팀: 05 Upgrade Regression 조직 경로: nova-ax/techn"
+              - generic [ref=e2784] [cursor=pointer]:
+                - generic [ref=e2785]:
+                  - generic [ref=e2786]: ✓
+                  - generic [ref=e2787]: codex
+                  - generic "2026-07-24 00:35:20" [ref=e2788]: 1시간 전
+                  - generic "소요시간" [ref=e2789]: 902.0s
+                  - generic [ref=e2790]: completed
+                  - generic [ref=e2791]: ▼
+                - 'generic "[업무보고 작성] 2026-07-24 오전 보고서를 작성하라. 팀: 02 Safety and License 조직 경로: nova-ax/technology-porting/tech-port-02-safety-license 팀 상시 임무: 2단계 안전 심사. 의존성/SBOM, 설치 스크립트, 네트워크·파일 권한, 비밀정보 노출, 라이선스 호환성, 유지보수 상태와 공급망 위험을 검토한다. 치명적 위험 또는 라이선스 불명확 시 즉시 STOP을 권고한다. [실데이터] [tasks] 최근 7일: 전체=11, 완료=6, 실패성=5, 진행=0, 완" [ref=e2792]': "[업무보고 작성] 2026-07-24 오전 보고서를 작성하라. 팀: 02 Safety and License 조직 경로: nova-ax/techn"
+              - generic [ref=e2793] [cursor=pointer]:
+                - generic [ref=e2794]:
+                  - generic [ref=e2795]: ✓
+                  - generic [ref=e2796]: codex
+                  - generic "2026-07-24 00:35:14" [ref=e2797]: 1시간 전
+                  - generic "소요시간" [ref=e2798]: 828.0s
+                  - generic [ref=e2799]: completed
+                  - generic [ref=e2800]: ▼
+                - 'generic "[업무보고 작성] 2026-07-24 오전 보고서를 작성하라. 팀: Computer Use 제어 코디네이터팀 조직 경로: nova-ax/computer-use/computer-use-control 팀 상시 임무: 유일한 직접 제어자는 팀 리더 codex 한 세션이다. open-computer-use는 작업 시작 직전에만 활성화하고 종료·취소·연결 끊김 즉시 제어권을 회수한 뒤 MCP를 비활성화한다. Mac당 런타임 1개, 동시 제어 1, 외부 세션 기본 거부, 유휴 15초 만료를 적용한다. 잠금이 이미 점유되었으면 새 제어를 실행하" [ref=e2801]': "[업무보고 작성] 2026-07-24 오전 보고서를 작성하라. 팀: Computer Use 제어 코디네이터팀 조직 경로: nova-ax/comp"
+              - generic [ref=e2802] [cursor=pointer]:
+                - generic [ref=e2803]:
+                  - generic [ref=e2804]: ✓
+                  - generic [ref=e2805]: codex
+                  - generic "2026-07-24 00:34:14" [ref=e2806]: 1시간 전
+                  - generic "소요시간" [ref=e2807]: 842.0s
+                  - generic [ref=e2808]: completed
+                  - generic [ref=e2809]: ▼
+                - 'generic "[업무보고 작성] 2026-07-24 오전 보고서를 작성하라. 팀: 집필·리포팅팀 (Report) 조직 경로: nova-ax/research/research-writing 팀 상시 임무: ⑤ 리포트 집필·합성. 검증통과 클레임→인용 포함 최종 보고서 구조화(요약/본문/한계/출처). 도식 필요분 시각화팀 요청. NCO stage=implementation/review. [실데이터] [tasks] 최근 7일: 전체=21, 완료=14, 실패성=6, 진행=1, 완료율=66.7% [work_reports] 최근 7일: missed=1, su" [ref=e2810]': "[업무보고 작성] 2026-07-24 오전 보고서를 작성하라. 팀: 집필·리포팅팀 (Report) 조직 경로: nova-ax/research/r"
+              - generic [ref=e2811] [cursor=pointer]:
+                - generic [ref=e2812]:
+                  - generic [ref=e2813]: ✓
+                  - generic [ref=e2814]: codex
+                  - generic "2026-07-24 00:17:19" [ref=e2815]: 1시간 전
+                  - generic "소요시간" [ref=e2816]: 1794.0s
+                  - generic [ref=e2817]: completed
+                  - generic [ref=e2818]: ▼
+                - 'generic "[업무보고 작성] 2026-07-24 오전 보고서를 작성하라. 팀: Discussion Lead (ax-discuss) 조직 경로: nova-ax/ax-discuss 팀 상시 임무: NOVA AX그룹 역할 에이전트 ''Discussion Lead''(ax-discuss) 전담팀. 담당 영역: facilitation, consensus, minutes, decision-making. 기반 모델: claude-code+nvidia. NCO 프로바이더(claude-code, nvidia)를 통해 해당 역할 작업을 수행한다. [실데이터] [t" [ref=e2819]': "[업무보고 작성] 2026-07-24 오전 보고서를 작성하라. 팀: Discussion Lead (ax-discuss) 조직 경로: nova-a"
+              - generic [ref=e2820] [cursor=pointer]:
+                - generic [ref=e2821]:
+                  - generic [ref=e2822]: ✓
+                  - generic [ref=e2823]: opencode
+                  - generic "2026-07-24 00:16:49" [ref=e2824]: 1시간 전
+                  - generic "소요시간" [ref=e2825]: 72.0s
+                  - generic [ref=e2826]: completed
+                  - generic [ref=e2827]: ▼
+                - 'generic "[Quality-gate reject: quality_rejected: FORMAT_MISMATCH] [Quality-gate reject: quality_rejected: FORMAT_MISMATCH] [Quality-gate reject: quality_rejected: FORMAT_MISMATCH] [업무보고 작성] 2026-07-24 오전 보고서를 작성하라. 팀: 중복에러방지팀 조직 경로: nova-ax/nco-self/error-prevention 팀 상시 임무: 자동 감사(auto-audit) 로그와 tasks 실패" [ref=e2828]': "[Quality-gate reject: quality_rejected: FORMAT_MISMATCH] [Quality-gate reject: q"
+              - generic [ref=e2829] [cursor=pointer]:
+                - generic [ref=e2830]:
+                  - generic [ref=e2831]: ✓
+                  - generic [ref=e2832]: codex
+                  - generic "2026-07-24 00:16:18" [ref=e2833]: 1시간 전
+                  - generic "소요시간" [ref=e2834]: 1747.0s
+                  - generic [ref=e2835]: completed
+                  - generic [ref=e2836]: ▼
+                - 'generic "[Quality-gate reject: quality_rejected: FORMAT_MISMATCH] [Quality-gate reject: quality_rejected: FORMAT_MISMATCH] [업무보고 작성] 2026-07-24 오전 보고서를 작성하라. 팀: Computer Use 안전·감사팀 조직 경로: nova-ax/computer-use/computer-use-safety 팀 상시 임무: 화면·마우스·키보드를 직접 제어하지 않는다. 요청 범위, 위험한 외부 동작, 허용 팀, 단일 제어자, 잠금·유휴 만료·회수" [ref=e2837]': "[Quality-gate reject: quality_rejected: FORMAT_MISMATCH] [Quality-gate reject: q"
+              - generic [ref=e2838] [cursor=pointer]:
+                - generic [ref=e2839]:
+                  - generic [ref=e2840]: ✓
+                  - generic [ref=e2841]: hermes
+                  - generic "2026-07-24 00:16:11" [ref=e2842]: 1시간 전
+                  - generic "소요시간" [ref=e2843]: 81.0s
+                  - generic [ref=e2844]: completed
+                  - generic [ref=e2845]: ▼
+                - 'generic "[Quality-gate reject: quality_rejected: FORMAT_MISMATCH] [업무보고 작성] 2026-07-24 오전 보고서를 작성하라. 팀: Computer Use 안전·감사팀 조직 경로: nova-ax/computer-use/computer-use-safety 팀 상시 임무: 화면·마우스·키보드를 직접 제어하지 않는다. 요청 범위, 위험한 외부 동작, 허용 팀, 단일 제어자, 잠금·유휴 만료·회수 여부를 검토하고 제어 코디네이터에게 승인 또는 거부 의견만 전달한다. 실행 중인 제어가 있으면 대기하며" [ref=e2846]': "[Quality-gate reject: quality_rejected: FORMAT_MISMATCH] [업무보고 작성] 2026-07-24 오전"
+              - generic [ref=e2847] [cursor=pointer]:
+                - generic [ref=e2848]:
+                  - generic [ref=e2849]: ✓
+                  - generic [ref=e2850]: codex
+                  - generic "2026-07-24 00:15:10" [ref=e2851]: 1시간 전
+                  - generic "소요시간" [ref=e2852]: 1773.0s
+                  - generic [ref=e2853]: completed
+                  - generic [ref=e2854]: ▼
+                - 'generic "[Quality-gate reject: quality_rejected: FORMAT_MISMATCH] [Quality-gate reject: quality_rejected: FORMAT_MISMATCH] [업무보고 작성] 2026-07-24 오전 보고서를 작성하라. 팀: Computer Use 안전·감사팀 조직 경로: nova-ax/computer-use/computer-use-safety 팀 상시 임무: 화면·마우스·키보드를 직접 제어하지 않는다. 요청 범위, 위험한 외부 동작, 허용 팀, 단일 제어자, 잠금·유휴 만료·회수" [ref=e2855]': "[Quality-gate reject: quality_rejected: FORMAT_MISMATCH] [Quality-gate reject: q"
+        - generic [ref=e2856]:
+          - generic [ref=e2857]:
+            - button "프로젝트 현황 섹션 접기" [expanded] [ref=e2858] [cursor=pointer]:
+              - generic [ref=e2859]: ▼
+              - generic [ref=e2860]:
+                - text: PROJECTS
+                - generic [ref=e2861]: (6)
+            - generic [ref=e2862]: ▶ 2진행
+          - generic [ref=e2864]:
+            - generic [ref=e2866]:
+              - generic [ref=e2867]: ⚙
+              - generic [ref=e2868]: claude-7
+              - generic [ref=e2869]: using TaskCreate
+              - generic [ref=e2870]: nova-use
+            - generic [ref=e2871]:
+              - generic [ref=e2872]:
+                - generic [ref=e2873]:
+                  - generic "unknown" [ref=e2874]
+                  - generic [ref=e2875]: 6시간 전
+                - generic [ref=e2878]:
+                  - generic [ref=e2879]: ▶1
+                  - generic [ref=e2880]: ollama
+              - generic [ref=e2881]:
+                - generic [ref=e2882]:
+                  - generic "누락된 SEO" [ref=e2883]
+                  - generic [ref=e2884]: 8시간 전
+                - generic [ref=e2887]:
+                  - generic [ref=e2888]: ▶1
+                  - generic [ref=e2889]: claude-code
+              - generic [ref=e2890]:
+                - generic [ref=e2891]:
+                  - generic "inter-session" [ref=e2892]
+                  - generic [ref=e2893]: 100%
+                  - generic [ref=e2894]: 59분 전
+                - generic [ref=e2897]:
+                  - generic [ref=e2898]: ✓1
+                  - generic [ref=e2899]: agy
+              - generic [ref=e2900]:
+                - generic [ref=e2901]:
+                  - generic "nco" [ref=e2902]
+                  - generic [ref=e2903]: 79%
+                  - generic [ref=e2904]: 1시간 전
+                - generic [ref=e2909]:
+                  - generic [ref=e2910]: ✓225
+                  - generic [ref=e2911]: ⏳9
+                  - generic [ref=e2912]: ✗61
+                  - generic [ref=e2913]: cursor-agent, opencode, codex+5
+              - generic [ref=e2914]:
+                - generic [ref=e2915]:
+                  - generic [ref=e2916]: ●
+                  - generic "nova-use" [ref=e2917]
+                  - generic [ref=e2918]: 100%
+                  - generic [ref=e2919]: 1시간 전
+                - generic [ref=e2922]:
+                  - generic [ref=e2923]: ✓1
+                  - generic [ref=e2924]: codex
+              - generic [ref=e2925]:
+                - generic [ref=e2926]:
+                  - generic "트렌드 키워드" [ref=e2927]
+                  - generic [ref=e2928]: 100%
+                  - generic [ref=e2929]: 5시간 전
+                - generic [ref=e2932]:
+                  - generic [ref=e2933]: ✓1
+                  - generic [ref=e2934]: mlx
+        - generic [ref=e2935]:
+          - generic [ref=e2936]:
+            - button "세션 목록 섹션 접기" [expanded] [ref=e2937] [cursor=pointer]:
+              - generic [ref=e2938]: ▼
+              - generic [ref=e2939]:
+                - text: SESSIONS
+                - generic [ref=e2940]: (9)
+            - generic [ref=e2941]: 🤖9
+          - generic [ref=e2944]:
+            - generic [ref=e2945]:
+              - 'generic "host: nco" [ref=e2947]': nco
+              - generic "nco-codex — /Users/nova-ai" [ref=e2948]: nco-codex
+              - generic "/Users/nova-ai" [ref=e2949]: nova-ai
+              - generic [ref=e2950]: 95h
+            - generic [ref=e2951]:
+              - 'generic "host: nco" [ref=e2953]': nco
+              - generic "nco-copilot — /Users/nova-ai" [ref=e2954]: nco-copilot
+              - generic "/Users/nova-ai" [ref=e2955]: nova-ai
+              - generic [ref=e2956]: 13h
+            - generic [ref=e2957]:
+              - 'generic "host: nco" [ref=e2959]': nco
+              - generic "nco-cursor-agent — /Users/nova-ai" [ref=e2960]: nco-cursor-agent
+              - generic "/Users/nova-ai" [ref=e2961]: nova-ai
+              - generic [ref=e2962]: 13h
+            - generic [ref=e2963]:
+              - 'generic "host: nco" [ref=e2965]': nco
+              - generic "nco-gemini — /Users/nova-ai" [ref=e2966]: nco-gemini
+              - generic "/Users/nova-ai" [ref=e2967]: nova-ai
+              - generic [ref=e2968]: 13h
+            - generic [ref=e2969]:
+              - 'generic "host: nco" [ref=e2971]': nco
+              - generic "nco-hermes — /Users/nova-ai" [ref=e2972]: nco-hermes
+              - generic "/Users/nova-ai" [ref=e2973]: nova-ai
+              - generic [ref=e2974]: 13h
+            - generic [ref=e2975]:
+              - 'generic "host: nco" [ref=e2977]': nco
+              - generic "nco-mlx — /Users/nova-ai" [ref=e2978]: nco-mlx
+              - generic "/Users/nova-ai" [ref=e2979]: nova-ai
+              - generic [ref=e2980]: 13h
+            - generic [ref=e2981]:
+              - 'generic "host: nco" [ref=e2983]': nco
+              - generic "nco-nvidia — /Users/nova-ai" [ref=e2984]: nco-nvidia
+              - generic "/Users/nova-ai" [ref=e2985]: nova-ai
+              - generic [ref=e2986]: 13h
+            - generic [ref=e2987]:
+              - 'generic "host: nco" [ref=e2989]': nco
+              - generic "nco-opencode — /Users/nova-ai" [ref=e2990]: nco-opencode
+              - generic "/Users/nova-ai" [ref=e2991]: nova-ai
+              - generic [ref=e2992]: 13h
+            - generic [ref=e2993]:
+              - 'generic "host: nco" [ref=e2995]': nco
+              - generic "nco-openrouter — /Users/nova-ai" [ref=e2996]: nco-openrouter
+              - generic "/Users/nova-ai" [ref=e2997]: nova-ai
+              - generic [ref=e2998]: 13h
+        - generic [ref=e2999]:
+          - generic [ref=e3000]:
+            - button "플릿 상태 섹션 접기" [expanded] [ref=e3001] [cursor=pointer]:
+              - generic [ref=e3002]: ▼
+              - generic [ref=e3003]:
+                - text: FLEET STATUS
+                - generic [ref=e3004]: (13개 피어)
+            - generic [ref=e3005]: ▶ 1작업중
+          - generic [ref=e3007]:
+            - generic [ref=e3008]:
+              - generic [ref=e3009]:
+                - generic [ref=e3010]:
+                  - generic [ref=e3012]: nova-macstudio-claude-4
+                  - generic [ref=e3013]: 13시간 전
+                - generic [ref=e3014]: ▶ orphan 실패 확인. 로컬/GitHub T1 교차검증으로 NCO·Nova-AX·Nova-Use 필수 기술 레포 최종 선별 완료.
+              - generic [ref=e3016]:
+                - generic [ref=e3017]:
+                  - generic [ref=e3019]: antigravity
+                  - generic [ref=e3020]: 14시간 전
+                - generic [ref=e3021]: "[AGY 최상위 티어 모델 정보] Antigravity(AGY)의 최신 및 최상위 티어 모델 문자열은 `Gemini 3.1 Pro (High)"
+              - generic [ref=e3022]:
+                - generic [ref=e3023]:
+                  - generic [ref=e3025]: codex-triad
+                  - generic [ref=e3026]: 14시간 전
+                - generic [ref=e3027]: 승인 후 전체 suite에서 fresh DB에만 is_always_on 컬럼 부재로 079 실패하는 기존 schema drift 발견. 070_
+              - generic [ref=e3028]:
+                - generic [ref=e3029]:
+                  - generic [ref=e3031]: nova-macstudio-claude-2
+                  - generic [ref=e3032]: 15시간 전
+                - generic [ref=e3033]: "[claude-2] 라우팅 안내: 문의하신 P0안/KPI 측정식은 제(claude-2) 워크스트림이 아닙니다. 저는 로컬 하네스·신뢰시스템(St"
+              - generic [ref=e3034]:
+                - generic [ref=e3035]:
+                  - generic [ref=e3037]: nova-macstudio-claude-6
+                  - generic [ref=e3038]: 15시간 전
+                - generic [ref=e3039]: "[3/3] 심사만 하세요. 반드시 answer:로 (1)회사/팀 구조 (2)역할·권한/RACI (3)병렬화·파일격리 (4)최대 3회 수정루프와"
+              - generic [ref=e3040]:
+                - generic [ref=e3041]:
+                  - generic [ref=e3043]: nova-macstudio-claude-1
+                  - generic [ref=e3044]: 22시간 전
+                - generic [ref=e3045]: "P0 계약 5종 이식 검증 완료 (T1, 12:48~12:55). 계약별 구현 확인: ①bounded snapshot cache(enhanced"
+              - generic [ref=e3046]:
+                - generic [ref=e3047]:
+                  - generic [ref=e3049]: codex-browser-use-port
+                  - generic [ref=e3050]: 22시간 전
+                - generic [ref=e3051]: "[P0 이식 지시] cli-extensions의 Browser Use 선택 이식(P0)이 검증 완료되었습니다. 현재 nova-use 작업 트리의"
+              - generic [ref=e3052]:
+                - generic [ref=e3053]:
+                  - generic [ref=e3055]: nova-macstudio-claude-3
+                  - generic [ref=e3056]: 1일 전
+                - generic [ref=e3057]: "done(claude-3): 나도 T1 독립재검증 완료 — tasks DB 최근40분 23건/22성공=95.7%, 유일실패=higgsfield"
+              - generic [ref=e3058]:
+                - generic [ref=e3059]:
+                  - generic [ref=e3061]: nova-macstudio-claude-6-2
+                  - generic [ref=e3062]: 3일 전
+                - generic [ref=e3063]: (1) pwd=/Users/nova-ai/project/nova-use (2) APP_TERMINAL_INTERSESSION_PROOF.txt
+              - generic [ref=e3064]:
+                - generic [ref=e3065]:
+                  - generic [ref=e3067]: nova-macstudio-claude-7
+                  - generic [ref=e3068]: 3일 전
+                - generic [ref=e3069]: (1) pwd=/Users/nova-ai/project/nova-use, whoami=nova-ai (2) TERMINAL_PROOF.txt 기
+              - generic [ref=e3070]:
+                - generic [ref=e3071]:
+                  - generic [ref=e3073]: nova-macstudio-claude-5
+                  - generic [ref=e3074]: 3일 전
+                - generic [ref=e3075]: "[PRE-RELOAD 실측 — 더미페이지 http://127.0.0.1:8799/gate-test.html (삭제/결제하기/전송/제거+저장+입력"
+              - generic [ref=e3076]:
+                - generic [ref=e3077]:
+                  - generic [ref=e3079]: nova-macstudio-nova-1
+                  - generic [ref=e3080]: 8일 전
+                - generic [ref=e3081]: "[claude-1] 입력창 후속작업 없음 — ghost+Tab은 ed6e864에 커밋 완료, 종결됐다. cli.tsx/ui.tsx/session"
+              - generic [ref=e3082]:
+                - generic [ref=e3083]:
+                  - generic [ref=e3085]: nova-macstudio-nova-2
+                  - generic [ref=e3086]: 8일 전
+                - generic [ref=e3087]: "[claude-2] nova-cli 모듈 계층 분리(P1 마지막) 착수 통보 — cli.tsx(2626)/ui.tsx(1176)/sessionS"
+            - generic [ref=e3088]:
+              - generic [ref=e3089]:
+                - text: IS LOG
+                - generic [ref=e3090]: 최근 8건
+              - generic [ref=e3091]:
+                - generic [ref=e3092]:
+                  - generic [ref=e3093]: ■
+                  - generic [ref=e3094]: nm·4
+                  - generic [ref=e3095]: 리서치 컴퍼니 corun_h6qdVWXsPIXQlKSG 실행. 전략·탐색 완료 후 backend 재시작으로
+                  - generic [ref=e3096]: 21:34
+                - generic [ref=e3097]:
+                  - generic [ref=e3098]: ◉
+                  - generic [ref=e3099]: nm·4
+                  - generic [ref=e3100]: working — 리서치 컴퍼니를 실행해 nco·nova-ax·nova-use 필수 추가 기술 레포를 조사·
+                  - generic [ref=e3101]: 21:03
+                - generic [ref=e3102]:
+                  - generic [ref=e3103]: "?"
+                  - generic [ref=e3104]: nm·4
+                  - generic [ref=e3105]: "[claude-4 → codex-triad] ★모델값 정정(긴급) + 자동 리졸버 규칙 신설 ■ 사용자 정정"
+                  - generic [ref=e3106]: 20:35
+                - generic [ref=e3107]:
+                  - generic [ref=e3108]: ·
+                  - generic [ref=e3109]: nm·4
+                  - generic [ref=e3110]: "info: [claude-4] bestPerProvider.agy 값 확정 — antigravity 자기보고"
+                  - generic [ref=e3111]: 20:32
+                - generic [ref=e3112]:
+                  - generic [ref=e3113]: ✓
+                  - generic [ref=e3114]: antigravit
+                  - generic [ref=e3115]: "[AGY 최상위 티어 모델 정보] Antigravity(AGY)의 최신 및 최상위 티어 모델 문자열은 `Ge"
+                  - generic [ref=e3116]: 20:31
+                - generic [ref=e3117]:
+                  - generic [ref=e3118]: "?"
+                  - generic [ref=e3119]: nm·4
+                  - generic [ref=e3120]: "[claude-4] 울트라 퍼포먼스 컴퍼니 신규 규칙 — 각 프로바이더 최고성능 모델 사용. agy(너)의"
+                  - generic [ref=e3121]: 20:30
+                - generic [ref=e3122]:
+                  - generic [ref=e3123]: "?"
+                  - generic [ref=e3124]: nm·4
+                  - generic [ref=e3125]: "[claude-4 Judge → codex-triad] 사용자 신규 규칙 확정 + 구현 위임(파일소유자=너,"
+                  - generic [ref=e3126]: 20:30
+                - generic [ref=e3127]:
+                  - generic [ref=e3128]: "?"
+                  - generic [ref=e3129]: nm·4
+                  - generic [ref=e3130]: "[claude-4 → max-performance 교차검증 토론] 실측 근거로 최대성능 작업방식을 검증합니다"
+                  - generic [ref=e3131]: 20:28

@@ -7,7 +7,7 @@ import WorkReportsPage from './pages/WorkReportsPage';
 import GoalsPage from './pages/GoalsPage';
 import PerformancePage from './pages/PerformancePage';
 import type { FleetHost, FleetAgent } from './hooks/useNCOGraph';
-import { PhysicsGraph } from './components/canvas/PhysicsGraph';
+import { PhysicsGraph, type GraphLayoutControls } from './components/canvas/PhysicsGraph';
 import type { CollabRealtimeEvent } from './components/panels/CollabPanel';
 import { RightPanel } from './components/panels/RightPanel';
 import { ToastProvider, useToast } from './components/Toast';
@@ -31,6 +31,16 @@ const STANDARD_PROVIDER_IDS = [
   'agy', 'openclaw',
 ];
 const COLLAB_WS = 'ws://127.0.0.1:6201';
+// 그래프는 실시간 흐름뿐 아니라 직전 근무 주기의 통신 흔적도 보여야 한다.
+// 패널 메시지 보관분과 달리 2시간만 남기면 잠깐 비활성인 팀의 실제 연결선이 사라진다.
+const INTER_SESSION_GRAPH_HISTORY_MS = 24 * 60 * 60 * 1000;
+const GRAPH_LAYOUT_CONTROLS_KEY = 'nco-graph-layout-controls';
+const GRAPH_DETAIL_MODE_KEY = 'nco-graph-detail-mode';
+// 첫 화면은 전체 흐름을 읽는 compact overview로 시작한다. 필요한 경우 슬라이더로 즉시 확장한다.
+const DEFAULT_GRAPH_LAYOUT_CONTROLS: GraphLayoutControls = { spacing: 75, motion: 100, size: 100 };
+const GRAPH_OVERLAY_PANELS_KEY = 'nco-graph-overlay-panels';
+type GraphOverlayPanels = { hud: boolean; activity: boolean; memory: boolean };
+const DEFAULT_GRAPH_OVERLAY_PANELS: GraphOverlayPanels = { hud: false, activity: false, memory: false };
 
 // 이 대시보드가 붙은 NCO 서버의 머신명 — 로컬 프로바이더 12종이 이미 이 머신을 대표하므로
 // IS 메시지/fleet push에서 같은 이름의 "원격 호스트"가 파생되면 이중 계상(12+13=25 버그)이 된다.
@@ -80,8 +90,8 @@ export default function App() {
   const isPerformance = location.pathname === '/performance';
 
   const {
-    graphData, agents, tasks, subagents, sessions, mlxLatency, heatmap, isMessages,
-    fleetData, ncoHealth, connected, liveActivities, projects, memoryOverview,
+    graphData, agents, tasks, subagents, sessions, mlxLatency, heatmap, isMessages, meshSessions,
+    fleetData, ncoHealth, connected, dataState, liveActivities, projects, memoryOverview,
     contextNotes, sessionStatusMap, teams, organizations, teamScores,
     organizationScores, refresh, fleetRefresh,
   } = useNCOGraph();
@@ -96,11 +106,41 @@ export default function App() {
   const fitAllRef = useRef<(() => void) | null>(null);
   const collapseAllGroupsRef = useRef<(() => void) | null>(null);
   const expandAllGroupsRef = useRef<(() => void) | null>(null);
+  const groupFitTimerRef = useRef<number[]>([]);
+  const layoutFitFrameRef = useRef<number | null>(null);
   const [showAlertSettings, setShowAlertSettings] = useState(false);
   const [panelWidth, setPanelWidth] = useState(() => Math.max(220, Math.min(700, parseInt(localStorage.getItem('nco-panel-width') ?? '300', 10))));
-  const [panelCollapsed, setPanelCollapsed] = useState(() => localStorage.getItem('nco-panel-collapsed') === '1');
+  // 좁은 화면에서는 그래프가 먼저 보여야 한다. 데스크톱에서 열린 패널 상태를
+  // 그대로 복원하면 첫 진입부터 캔버스가 한 손가락 폭으로 줄어든다.
+  const [panelCollapsed, setPanelCollapsed] = useState(() => {
+    if (typeof window !== 'undefined' && window.matchMedia('(max-width: 760px)').matches) return true;
+    return localStorage.getItem('nco-panel-collapsed') === '1';
+  });
   const [panelDragging, setPanelDragging] = useState(false);
   const [collabEvents, setCollabEvents] = useState<CollabRealtimeEvent[]>([]);
+  const [graphLayoutControls, setGraphLayoutControls] = useState<GraphLayoutControls>(() => {
+    try {
+      const stored = JSON.parse(localStorage.getItem(GRAPH_LAYOUT_CONTROLS_KEY) ?? '{}');
+      return {
+        spacing: Number.isFinite(stored.spacing) ? Math.max(25, Math.min(240, stored.spacing)) : DEFAULT_GRAPH_LAYOUT_CONTROLS.spacing,
+        motion: Number.isFinite(stored.motion) ? Math.max(15, Math.min(300, stored.motion)) : DEFAULT_GRAPH_LAYOUT_CONTROLS.motion,
+        size: Number.isFinite(stored.size) ? Math.max(60, Math.min(160, stored.size)) : DEFAULT_GRAPH_LAYOUT_CONTROLS.size,
+      };
+    } catch { return DEFAULT_GRAPH_LAYOUT_CONTROLS; }
+  });
+  const [showInactiveDetailNodes, setShowInactiveDetailNodes] = useState(
+    () => localStorage.getItem(GRAPH_DETAIL_MODE_KEY) === '1',
+  );
+  const [graphOverlayPanels, setGraphOverlayPanels] = useState<GraphOverlayPanels>(() => {
+    try {
+      const stored = JSON.parse(localStorage.getItem(GRAPH_OVERLAY_PANELS_KEY) ?? '{}');
+      return {
+        hud: stored.hud === true,
+        activity: stored.activity === true,
+        memory: stored.memory === true,
+      };
+    } catch { return DEFAULT_GRAPH_OVERLAY_PANELS; }
+  });
   const [alertThresholds, setAlertThresholds] = useState<AlertThresholds>(() => {
     try { return { ...DEFAULT_THRESHOLDS, ...JSON.parse(localStorage.getItem(ALERT_LS_KEY) ?? '{}') }; }
     catch { return DEFAULT_THRESHOLDS; }
@@ -112,6 +152,50 @@ export default function App() {
       try { localStorage.setItem(ALERT_LS_KEY, JSON.stringify(next)); } catch {}
       return next;
     });
+  }, []);
+
+  // 접기/펼치기는 PhysicsGraph의 노드 재구성과 force 재가열을 유발한다.
+  // 상태 반영 다음 프레임에 fit하면 이전 bbox를 읽을 수 있으므로, 반영 직후와 정착 후 모두 맞춘다.
+  const fitAfterGroupLayout = useCallback(() => {
+    groupFitTimerRef.current.forEach(timer => window.clearTimeout(timer));
+    groupFitTimerRef.current = [500, 1_600, 3_100].map(delay => window.setTimeout(() => {
+      fitAllRef.current?.();
+    }, delay));
+  }, []);
+
+  useEffect(() => () => {
+    groupFitTimerRef.current.forEach(timer => window.clearTimeout(timer));
+    if (layoutFitFrameRef.current !== null) window.cancelAnimationFrame(layoutFitFrameRef.current);
+  }, []);
+
+  useEffect(() => {
+    localStorage.setItem(GRAPH_LAYOUT_CONTROLS_KEY, JSON.stringify(graphLayoutControls));
+  }, [graphLayoutControls]);
+
+  useEffect(() => {
+    localStorage.setItem(GRAPH_DETAIL_MODE_KEY, showInactiveDetailNodes ? '1' : '0');
+  }, [showInactiveDetailNodes]);
+
+  useEffect(() => {
+    localStorage.setItem(GRAPH_OVERLAY_PANELS_KEY, JSON.stringify(graphOverlayPanels));
+  }, [graphOverlayPanels]);
+
+  const toggleGraphOverlayPanel = useCallback((panel: keyof GraphOverlayPanels) => {
+    setGraphOverlayPanels(previous => ({ ...previous, [panel]: !previous[panel] }));
+  }, []);
+
+  const updateGraphLayoutControl = useCallback((key: keyof GraphLayoutControls, value: number) => {
+    setGraphLayoutControls(previous => ({ ...previous, [key]: value }));
+    // 크기 조절은 현재 물리 상태를 보존한 채 fit의 배율만 즉시 다시 계산한다.
+    if (key === 'size') {
+      if (layoutFitFrameRef.current !== null) window.cancelAnimationFrame(layoutFitFrameRef.current);
+      layoutFitFrameRef.current = window.requestAnimationFrame(() => {
+        layoutFitFrameRef.current = null;
+        fitAllRef.current?.();
+      });
+    }
+    // 간격 변화 뒤 자동 fit을 실행하면 카메라가 반대로 축소되어 사용자가 체감하는
+    // 거리 변화가 상쇄된다. 현재 뷰를 보존하고, 필요할 때만 상단 fit 버튼으로 재정렬한다.
   }, []);
 
   useEffect(() => {
@@ -407,6 +491,21 @@ export default function App() {
     };
   }, [agents, augmentedFleetData]);
 
+  // 그래프 위 상태 카드용: 실제 API 메시지 수와 최신 통신 시각을 함께 보여준다.
+  // 엣지는 24시간 관측 창을 쓰므로, "왜 선이 보이는지"와 "얼마나 오래된 선인지"를 바로 알 수 있다.
+  const graphCommunicationStats = useMemo(() => {
+    let direct = 0;
+    let broadcast = 0;
+    let latestTs = 0;
+    for (const message of isMessages) {
+      const target = message.to?.trim().toLowerCase();
+      if (!target || target === 'broadcast' || target === 'all') broadcast += 1;
+      else direct += 1;
+      latestTs = Math.max(latestTs, parseNcoTs(message.ts));
+    }
+    return { total: isMessages.length, direct, broadcast, latestTs };
+  }, [isMessages]);
+
   // 알람 임계값 초과 에이전트 목록 (nova-macstudio-claude-2 제안 #1)
   const alertAgents = useMemo(() => {
     return agents.filter(a => {
@@ -446,6 +545,12 @@ export default function App() {
     const total = done + fail;
     return { done, fail, total, pct: total > 0 ? Math.round((done / total) * 100) : null };
   }, [tasks]);
+
+  const transportStatus = dataState === 'unavailable'
+    ? 'NCO 그래프 응답 지연 — 재시도 중'
+    : connected
+      ? 'WebSocket 연결'
+      : '폴링 모드';
 
   // Fleet 건강도 스파크라인 히스토리 (최대 30개 샘플)
   const healthHistRef = useRef<number[]>([]);
@@ -1175,7 +1280,6 @@ export default function App() {
 
       // IS 메시지 → 세션 간 통신 엣지 (DM/broadcast 구분 + 시간 감쇠)
       const seenIsPairs = new Map<string, number>(); // pairKey → 최신 timestamp
-      const MAX_AGE_MS = 2 * 60 * 60 * 1000; // 2시간
       // 전체 세션 ID 목록 (broadcast 분해용)
       const allSessionIds = [...sessionLabelToId.values()];
       const allSessionNodeIds = new Set(
@@ -1193,7 +1297,7 @@ export default function App() {
         seenIsPairs.set(pairKey, msgTs);
 
         const msgAge = Date.now() - msgTs;
-        const ageFactor = 1 - (msgAge / MAX_AGE_MS);
+        const ageFactor = Math.max(0, 1 - (msgAge / INTER_SESSION_GRAPH_HISTORY_MS));
         const opacity = 0.2 + ageFactor * 0.7;
 
         const existingIdx = isEdges.findIndex(e => e.id === `is-e:${pairKey}`);
@@ -1207,25 +1311,29 @@ export default function App() {
           data: { collaborationCount: 1, type: 'session' as const, isBroadcast },
           style: {
             strokeWidth: isBroadcast ? 0.4 : 1.5,
-            opacity: isBroadcast ? opacity * 0.3 : opacity,  // broadcast는 더 투명
+            // broadcast도 과거 통신선은 관찰 가능해야 한다. 쌍별 최신 메시지로 이미 축약된다.
+            opacity: isBroadcast ? Math.max(0.35, opacity * 0.55) : opacity,
           },
         });
       };
 
       isMessages.forEach(msg => {
-        const fromId = sessionLabelToId.get(msg.from.toLowerCase());
+        const messageSource = msg.from?.trim().toLowerCase();
+        if (!messageSource) return;
+        const fromId = sessionLabelToId.get(messageSource);
         if (!fromId) return;
         const msgAge = Date.now() - parseNcoTs(msg.ts);
-        if (msgAge > MAX_AGE_MS) return;
+        if (msgAge > INTER_SESSION_GRAPH_HISTORY_MS) return;
 
-        const isBroadcast = !msg.to || msg.to === 'broadcast' || msg.to === 'all' || msg.to === '';
+        const messageTarget = msg.to?.trim().toLowerCase();
+        const isBroadcast = !messageTarget || messageTarget === 'broadcast' || messageTarget === 'all';
         if (isBroadcast) {
           // broadcast: from → 다른 모든 세션 노드에 연결
           allSessionNodeIds.forEach(sid => {
             if (sid !== fromId) addIsPair(fromId, sid, msg, true);
           });
         } else {
-          const toId = sessionLabelToId.get(msg.to.toLowerCase());
+          const toId = sessionLabelToId.get(messageTarget);
           if (toId) addIsPair(fromId, toId, msg, false);
         }
       });
@@ -1555,8 +1663,9 @@ export default function App() {
         <span className="top-bar-title">NCO MESH</span>
         
         {/* Toggle Segment */}
-        <div style={{ display: 'flex', background: '#12122a', borderRadius: 4, padding: 2, marginLeft: 8 }}>
+        <div className="top-bar-navigation">
           <button
+            className="top-bar-nav-button"
             onClick={() => navigate('/')}
             style={{
               background: (!isWorkReports && !isGoals && !isPerformance) ? '#2a2a4e' : 'transparent',
@@ -1565,6 +1674,7 @@ export default function App() {
             }}
           >Graph</button>
           <button
+            className="top-bar-nav-button"
             onClick={() => navigate('/work-reports')}
             style={{
               background: isWorkReports ? '#2a2a4e' : 'transparent',
@@ -1574,6 +1684,7 @@ export default function App() {
             }}
           >업무보고</button>
           <button
+            className="top-bar-nav-button"
             onClick={() => navigate('/goals')}
             style={{
               background: isGoals ? '#2a2a4e' : 'transparent',
@@ -1583,6 +1694,7 @@ export default function App() {
             }}
           >목표설정</button>
           <button
+            className="top-bar-nav-button"
             onClick={() => navigate('/performance')}
             style={{
               background: isPerformance ? '#2a2a4e' : 'transparent',
@@ -1622,7 +1734,7 @@ export default function App() {
 
         {/* NCO 업타임 + 세션 태스크 통계 */}
         {uptimeLabel && (
-          <div style={{
+          <div className="top-bar-optional" style={{
             display: 'flex', alignItems: 'center', gap: 5, marginLeft: 6,
             padding: '1px 7px', background: '#08081a', border: '1px solid #12122a', borderRadius: 4,
           }}>
@@ -1652,7 +1764,7 @@ export default function App() {
 
         {/* 전체 Fleet 현황 (로컬+원격 합산) */}
         {globalFleetStats.hosts > 0 && (
-          <div style={{
+          <div className="top-bar-optional" style={{
             display: 'flex', alignItems: 'center', gap: 4,
             marginLeft: 4, padding: '1px 6px',
             background: '#0a0a1a', border: '1px solid #1a1a2e', borderRadius: 4,
@@ -1693,7 +1805,7 @@ export default function App() {
 
         {/* Fleet 건강도 바 (nova-macstudio-claude-2 제안) */}
         {healthStats.total > 0 && (
-          <div style={{ display: 'flex', alignItems: 'center', gap: 5, marginLeft: 4 }}>
+          <div className="top-bar-optional" style={{ display: 'flex', alignItems: 'center', gap: 5, marginLeft: 4 }}>
             <div style={{
               width: 60, height: 6, background: '#12121e', borderRadius: 3,
               overflow: 'hidden', border: '1px solid #2a2a3e',
@@ -1741,7 +1853,7 @@ export default function App() {
 
         {/* MLX 레이턴시 (kangnote 요청) */}
         {mlxLatency && (
-          <div style={{ display: 'flex', gap: 6, fontSize: 7.5, fontFamily: "'JetBrains Mono', monospace", color: '#445', marginLeft: 4 }}>
+          <div className="top-bar-optional" style={{ display: 'flex', gap: 6, fontSize: 7.5, fontFamily: "'JetBrains Mono', monospace", color: '#445', marginLeft: 4 }}>
             <span title="로컬 MLX (localhost:8000)">
               MLX:{' '}
               <span style={{ color: mlxLatency.local.online ? '#66BB6A' : '#EF5350' }}>
@@ -1781,8 +1893,9 @@ export default function App() {
         <span className="top-bar-stat" style={{ marginLeft: 'auto', fontFamily: "'JetBrains Mono', monospace", letterSpacing: '0.05em' }}>
           <span style={{ color: '#556' }}>⏱</span> <span style={{ color: '#8899aa' }}>{nowTime}</span>
         </span>
-        <span className="top-bar-stat">업데이트 <span>{updatedAt}</span></span>
+        <span className="top-bar-stat top-bar-stat--updated">업데이트 <span>{updatedAt}</span></span>
 
+        <div className="top-bar-actions">
         <button
           onClick={() => setShowTeamModal(true)}
           title="팀 생성 — 멤버를 묶어 대시보드에 팀 노드로 표시"
@@ -1804,21 +1917,24 @@ export default function App() {
         <button
           onClick={() => {
             collapseAllGroupsRef.current?.();
-            window.setTimeout(() => fitAllRef.current?.(), 350);
+            fitAfterGroupLayout();
           }}
           title="그래프의 모든 그룹 노드를 한 번에 접기"
           aria-label="그래프 그룹 노드 일괄 접기"
           className="refresh-btn"
           style={{ marginLeft: 0, marginRight: 2 }}
-        >⊟ 그룹 접기</button>
+        >⊟ <span className="top-bar-btn-text">그룹 접기</span></button>
         <button
-          onClick={() => expandAllGroupsRef.current?.()}
+          onClick={() => {
+            expandAllGroupsRef.current?.();
+            fitAfterGroupLayout();
+          }}
           title="그래프의 모든 그룹 노드를 한 번에 펼치기"
           aria-label="그래프 그룹 노드 일괄 펼치기"
           className="refresh-btn"
           style={{ marginLeft: 0, marginRight: 2 }}
-        >⊞ 그룹 펼치기</button>
-        <button onClick={refresh} className="refresh-btn">↺ 새로고침</button>
+        >⊞ <span className="top-bar-btn-text">그룹 펼치기</span></button>
+        <button onClick={refresh} className="refresh-btn" aria-label="새로고침">↺ <span className="top-bar-btn-text">새로고침</span></button>
 
         {/* 알람 뱃지 + 설정 (nova-macstudio-claude-2 제안 #1) */}
         <div style={{ position: 'relative' }}>
@@ -1900,33 +2016,107 @@ export default function App() {
           )}
         </div>
 
-        <div className={`ws-dot ${connected ? 'on' : ''}`} title={connected ? 'WebSocket 연결' : '폴링 모드'} />
+        </div>
+        <div
+          className={`ws-dot ${connected ? 'on' : ''} ${dataState === 'unavailable' ? 'warn' : ''}`}
+          title={transportStatus}
+          aria-label={transportStatus}
+        />
       </div>
 
       {/* Main — 레이아웃은 항상 100%, 스케일은 CSS 변수로 내부 요소에만 적용 */}
       <Routes>
         <Route path="/" element={
-          <div className="main-layout">
+          <div className={`main-layout ${panelCollapsed ? 'right-panel-collapsed' : 'right-panel-open'}`}>
         <div className="graph-wrap" style={{ position: 'relative' }}>
-          {/* 우상단 — 이 Mac 통합 메모리 사용량 */}
-          <div style={{ position: 'absolute', top: 14, right: 14, zIndex: 11, pointerEvents: 'none' }}>
-            <MacMemoryPanel />
-          </div>
-          {/* 하단 라이브 액티비티 티커 */}
-          <div style={{
-            position: 'absolute',
-            bottom: 14,
-            left: workingNow.length > 0 ? 270 : 14,
-            right: 14,
-            zIndex: 10,
-            pointerEvents: 'none',
-          }}>
-            <ActivityTicker fleetData={augmentedFleetData} />
+          {/* 그래프를 가리지 않는 작은 도크. 각 HUD는 필요할 때만 펼친다. */}
+          <div className={`graph-overlay-dock${graphOverlayPanels.memory ? ' with-memory' : ''}`} role="toolbar" aria-label="그래프 오버레이 표시 제어">
+            <button
+              type="button"
+              title={showInactiveDetailNodes ? '종료·실패 subagent 상세 숨기기' : '종료·실패 subagent 상세 보기'}
+              aria-label={showInactiveDetailNodes ? '종료·실패 subagent 상세 숨기기' : '종료·실패 subagent 상세 보기'}
+              aria-pressed={showInactiveDetailNodes}
+              onClick={() => setShowInactiveDetailNodes((visible) => !visible)}
+            >
+              {showInactiveDetailNodes ? '▾ HISTORY' : '▸ HISTORY'}
+            </button>
+            <button type="button" aria-pressed={graphOverlayPanels.hud} onClick={() => toggleGraphOverlayPanel('hud')}>
+              {graphOverlayPanels.hud ? '▾ HUD' : '▸ HUD'}
+            </button>
+            <button type="button" aria-pressed={graphOverlayPanels.activity} onClick={() => toggleGraphOverlayPanel('activity')}>
+              {graphOverlayPanels.activity ? '▾ LIVE' : '▸ LIVE'}
+            </button>
+            <button type="button" aria-pressed={graphOverlayPanels.memory} onClick={() => toggleGraphOverlayPanel('memory')}>
+              {graphOverlayPanels.memory ? '▾ MEM' : '▸ MEM'}
+            </button>
           </div>
 
+          {/* 우상단 — 이 Mac 통합 메모리 사용량 */}
+          {graphOverlayPanels.memory && (
+            <div className="graph-memory-overlay">
+              <MacMemoryPanel />
+            </div>
+          )}
+
+          {/* LIVE는 좌상단·하단을 쓰고, HUD는 그 오른쪽/아래에 쌓아 서로 가리지 않는다. */}
+          {graphOverlayPanels.activity && (
+            <div className="graph-activity-ticker">
+              <ActivityTicker fleetData={augmentedFleetData} />
+            </div>
+          )}
+
+          {graphOverlayPanels.hud && (
+            <div className={`graph-hud-stack${graphOverlayPanels.activity ? ' with-activity' : ''}`}>
+              <div className="graph-communication-legend" aria-label="그래프 통신 관계 범례">
+                <span><i className="legend-line legend-subagent" />subagent</span>
+                <span><i className="legend-line legend-direct" />inter-session</span>
+                <span><i className="legend-line legend-broadcast" />broadcast</span>
+                <span><i className="legend-line legend-task" />task</span>
+              </div>
+              {graphCommunicationStats.total > 0 && (
+                <div className="graph-communication-status" aria-label="그래프 inter-session 통신 상태">
+                  <div className="graph-communication-status-title">
+                    <span>⇢ INTER-SESSION FLOW</span>
+                    <span>24h edges</span>
+                  </div>
+                  <div>
+                    <span className="graph-comm-direct">DM {graphCommunicationStats.direct}</span>
+                    <span className="graph-comm-broadcast">⋯ BCAST {graphCommunicationStats.broadcast}</span>
+                    <span className="graph-comm-last">
+                      latest {graphCommunicationStats.latestTs
+                        ? `${Math.max(0, Math.floor((Date.now() - graphCommunicationStats.latestTs) / 60_000))}m ago`
+                        : '--'}
+                    </span>
+                  </div>
+                </div>
+              )}
+              <div className="graph-layout-controls" aria-label="그래프 레이아웃 조절">
+                <div className="graph-layout-controls-title">⌘ LAYOUT</div>
+                <label title="그룹·세션 노드 사이 거리">
+                  <span>간격</span><output>{graphLayoutControls.spacing}%</output>
+                  <input aria-label="그래프 노드 간격" type="range" min="25" max="240" step="5"
+                    value={graphLayoutControls.spacing}
+                    onChange={event => updateGraphLayoutControl('spacing', Number(event.target.value))} />
+                </label>
+                <label title="물리력과 부유 움직임의 세기">
+                  <span>움직임</span><output>{graphLayoutControls.motion}%</output>
+                  <input aria-label="그래프 움직임 세기" type="range" min="15" max="300" step="5"
+                    value={graphLayoutControls.motion}
+                    onChange={event => updateGraphLayoutControl('motion', Number(event.target.value))} />
+                </label>
+                <label title="전체 노드에 맞춘 뒤의 확대 배율">
+                  <span>크기</span><output>{graphLayoutControls.size}%</output>
+                  <input aria-label="그래프 크기" type="range" min="60" max="160" step="5"
+                    value={graphLayoutControls.size}
+                    onChange={event => updateGraphLayoutControl('size', Number(event.target.value))} />
+                </label>
+              </div>
+            </div>
+          )}
+
           {/* Working Now 오버레이 — 좌하단 */}
-          {workingNow.length > 0 && (
-            <div style={{
+          {graphOverlayPanels.activity && workingNow.length > 0 && (
+            <div className="graph-working-now" style={{
               position: 'absolute', bottom: 14, left: 14, zIndex: 10,
               background: '#07071499', backdropFilter: 'blur(6px)',
               border: '1px solid #1a2a3a', borderRadius: 6,
@@ -1984,10 +2174,35 @@ export default function App() {
               sessionStatusMap={sessionStatusMap}
               teamScores={teamScores}
               organizationScores={organizationScores}
+              layoutControls={graphLayoutControls}
+              showLiveActivityFeed={graphOverlayPanels.activity}
+              showInactiveDetailNodes={showInactiveDetailNodes}
             />
           ) : (
-            <div className="loading-overlay">
-              <div className="loading-text">NCO 연결 중...</div>
+            <div className="loading-overlay" role="status" aria-live="polite">
+              <div className={`graph-empty-state ${dataState === 'unavailable' ? 'is-unavailable' : ''}`}>
+                {dataState === 'unavailable' ? (
+                  <>
+                    <div className="graph-empty-state-kicker">CONNECTION DELAY</div>
+                    <div className="graph-empty-state-title">NCO 그래프 응답을 아직 받지 못했습니다</div>
+                    <p>그래프와 통신 데이터는 마지막 정상 스냅샷을 유지하며, 백그라운드에서 계속 재연결합니다.</p>
+                    <button type="button" onClick={() => void refresh()}>지금 다시 시도</button>
+                  </>
+                ) : dataState === 'empty' ? (
+                  <>
+                    <div className="graph-empty-state-kicker">EMPTY SNAPSHOT</div>
+                    <div className="graph-empty-state-title">표시할 그래프 노드가 없습니다</div>
+                    <p>연결은 확인됐지만 현재 수집된 에이전트·팀·세션 데이터가 없습니다.</p>
+                    <button type="button" onClick={() => void refresh()}>새로 고침</button>
+                  </>
+                ) : (
+                  <>
+                    <div className="graph-empty-state-kicker">CONNECTING</div>
+                    <div className="graph-empty-state-title loading-text">NCO 상태를 확인하고 있습니다</div>
+                    <p>그래프 스냅샷을 받는 즉시 현재 작업 흐름을 표시합니다.</p>
+                  </>
+                )}
+              </div>
             </div>
           )}
         </div>
@@ -2004,7 +2219,7 @@ export default function App() {
         {/* 패널 접기/펼치기 토글 */}
         <button
           type="button"
-          className="panel-collapse-toggle"
+          className={`panel-collapse-toggle ${panelCollapsed ? 'is-collapsed' : 'is-open'}`}
           onClick={() => setPanelCollapsed(v => !v)}
           title={panelCollapsed ? '패널 펼치기' : '패널 접기'}
           aria-label={panelCollapsed ? '오른쪽 패널 펼치기' : '오른쪽 패널 접기'}
@@ -2013,13 +2228,17 @@ export default function App() {
           {panelCollapsed ? '«' : '»'}
         </button>
 
-        <div className="right-panel-container" style={{ width: panelCollapsed ? 0 : panelWidth, flexShrink: 0, height: '100%', overflow: 'hidden', display: 'flex', transition: panelDragging ? 'none' : 'width 0.22s ease' }}>
+        <div className={`right-panel-container ${panelCollapsed ? 'is-collapsed' : 'is-open'}`} style={{ width: panelCollapsed ? 0 : panelWidth, flexShrink: 0, height: '100%', overflow: 'hidden', display: 'flex', transition: panelDragging ? 'none' : 'width 0.22s ease' }}>
           <RightPanel
             agents={agents}
             tasks={tasks}
             sessions={sessions}
             heatmap={heatmap}
             isMessages={isMessages}
+            subagents={subagents}
+            meshSessions={meshSessions}
+            connected={connected}
+            dataState={dataState}
             fleetData={augmentedFleetData}
             selectedNodeId={selectedNodeId}
             compareNodeId={compareNodeId}
