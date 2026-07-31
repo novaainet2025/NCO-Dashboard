@@ -53,10 +53,13 @@ export function CommunicationPanel({ messages, meshSessions, subagents, liveConn
   );
   const directCount = useMemo(() => messages.filter(message => !isBroadcast(message)).length, [messages]);
   const broadcastCount = useMemo(() => messages.filter(isBroadcast).length, [messages]);
-  const activeSubagents = useMemo(
-    () => subagents.filter(agent => agent.status === 'starting' || agent.status === 'working').slice(0, 6),
+  const activeSubagentTotal = useMemo(
+    () => subagents.filter(agent => agent.status === 'starting' || agent.status === 'working'),
     [subagents],
   );
+  // 숫자는 관측된 전체 활성량을, 목록은 현재 관제면에서 읽을 수 있는 최신 6건만 보여 준다.
+  // 이 둘을 같은 값으로 쓰면 6건 초과 상황에서 실제 작업량을 축소해 보이게 된다.
+  const activeSubagents = useMemo(() => activeSubagentTotal.slice(0, 6), [activeSubagentTotal]);
   const staleMeshCount = useMemo(
     () => meshSessions.filter(session => meshHealth(session).label === 'stale').length,
     [meshSessions],
@@ -77,7 +80,7 @@ export function CommunicationPanel({ messages, meshSessions, subagents, liveConn
         <SectionToggle collapsed={collapsed} onToggle={() => setCollapsed(value => !value)} label={`통신 관제 ${collapsed ? '펼치기' : '접기'}`}>
           <span style={{ color: '#5a6a7a', fontSize: 8, letterSpacing: 1.5 }}>
             COMMUNICATION
-            <span style={{ color: '#6a7a8a' }}> ({activeSubagents.length} active · {recentMessages.length} messages)</span>
+            <span style={{ color: '#6a7a8a' }}> ({activeSubagentTotal.length} active · {messages.length} observed)</span>
           </span>
         </SectionToggle>
         <span title={transport.title} aria-label={transport.title} style={{
@@ -91,13 +94,16 @@ export function CommunicationPanel({ messages, meshSessions, subagents, liveConn
         <>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, minmax(0, 1fr))', gap: 5, marginBottom: 7 }}>
             {[
-              ['SUBAGENT', activeSubagents.length, '#A78BFA'],
+              ['SUBAGENT', activeSubagentTotal.length, '#A78BFA'],
               ['DIRECT', directCount, '#26C6DA'],
               ['BROADCAST', broadcastCount, '#FBBF24'],
             ].map(([label, count, color]) => (
               <div key={String(label)} style={{ padding: '5px 6px', borderRadius: 4, background: '#08081a', border: `1px solid ${color}22` }}>
                 <div style={{ color: '#5a6a7a', fontSize: 6 }}>{label}</div>
                 <div style={{ color: color as string, fontSize: 10, fontWeight: 700 }}>{count}</div>
+                <div style={{ color: '#4e5d70', fontSize: 5.5, marginTop: 1 }}>
+                  {label === 'SUBAGENT' ? `목록 ${activeSubagents.length}건` : '수집 표본'}
+                </div>
               </div>
             ))}
           </div>
@@ -111,7 +117,9 @@ export function CommunicationPanel({ messages, meshSessions, subagents, liveConn
           </div>
 
           <div style={{ marginBottom: 8 }}>
-            <div style={{ color: '#5a6a7a', fontSize: 6.5, letterSpacing: 1.1, marginBottom: 4 }}>ACTIVE SUBAGENT LINEAGE</div>
+            <div style={{ color: '#5a6a7a', fontSize: 6.5, letterSpacing: 1.1, marginBottom: 4 }}>
+              ACTIVE SUBAGENT LINEAGE{activeSubagentTotal.length > activeSubagents.length ? ` · 최신 ${activeSubagents.length}/${activeSubagentTotal.length}건` : ''}
+            </div>
             {activeSubagents.length === 0 ? (
               <div style={{ color: '#4a5a6a', fontSize: 7 }}>실행 중인 하위 에이전트 없음</div>
             ) : activeSubagents.map(agent => (
@@ -128,7 +136,9 @@ export function CommunicationPanel({ messages, meshSessions, subagents, liveConn
           </div>
 
           <div style={{ marginBottom: 8 }}>
-            <div style={{ color: '#5a6a7a', fontSize: 6.5, letterSpacing: 1.1, marginBottom: 4 }}>RECENT INTER-SESSION MESSAGES</div>
+            <div style={{ color: '#5a6a7a', fontSize: 6.5, letterSpacing: 1.1, marginBottom: 4 }}>
+              RECENT INTER-SESSION MESSAGES{messages.length > recentMessages.length ? ` · 최신 ${recentMessages.length}/${messages.length}건` : ''}
+            </div>
             {recentMessages.length === 0 ? (
               <div style={{ color: '#4a5a6a', fontSize: 7 }}>수집된 inter-session 메시지 없음</div>
             ) : recentMessages.map(message => {

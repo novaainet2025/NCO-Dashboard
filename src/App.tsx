@@ -1,11 +1,8 @@
-import { useState, useMemo, useCallback, useEffect, useRef } from 'react';
+import { lazy, Suspense, useState, useMemo, useCallback, useEffect, useRef } from 'react';
 import { Routes, Route, useNavigate, useLocation } from 'react-router-dom';
 import './App.css';
 
 import { useNCOGraph, parseNcoTs } from './hooks/useNCOGraph';
-import WorkReportsPage from './pages/WorkReportsPage';
-import GoalsPage from './pages/GoalsPage';
-import PerformancePage from './pages/PerformancePage';
 import type { FleetHost, FleetAgent } from './hooks/useNCOGraph';
 import { PhysicsGraph, type GraphLayoutControls } from './components/canvas/PhysicsGraph';
 import type { CollabRealtimeEvent } from './components/panels/CollabPanel';
@@ -16,6 +13,12 @@ import { MacMemoryPanel } from './components/panels/MacMemoryPanel';
 import { TeamEditorModal } from './components/modals/TeamEditorModal';
 import { OrganizationModal } from './components/modals/OrganizationModal';
 import { STATUS_COLOR } from './types';
+
+// Graph가 운영 콘솔의 첫 화면이다. 업무보고·목표·성과는 명시적으로 이동할 때만 내려받아
+// 초기 대시보드의 스크립트/파싱 비용을 늘리지 않는다.
+const WorkReportsPage = lazy(() => import('./pages/WorkReportsPage'));
+const GoalsPage = lazy(() => import('./pages/GoalsPage'));
+const PerformancePage = lazy(() => import('./pages/PerformancePage'));
 
 // 알람 임계값 기본값 + localStorage 키
 const ALERT_LS_KEY = 'nco-alert-thresholds';
@@ -82,6 +85,17 @@ function AgentToastWatcher({ agents, tasks }: { agents: import('./types').AgentE
   return null;
 }
 
+function RouteLoadingFallback() {
+  return (
+    <main className="route-loading-shell" role="status" aria-live="polite" aria-label="화면을 불러오는 중">
+      <div className="route-loading-card">
+        <span className="route-loading-signal" aria-hidden="true">●</span>
+        <span>화면을 불러오는 중</span>
+      </div>
+    </main>
+  );
+}
+
 export default function App() {
   const navigate = useNavigate();
   const location = useLocation();
@@ -106,7 +120,7 @@ export default function App() {
   const fitAllRef = useRef<(() => void) | null>(null);
   const collapseAllGroupsRef = useRef<(() => void) | null>(null);
   const expandAllGroupsRef = useRef<(() => void) | null>(null);
-  const groupFitTimerRef = useRef<number[]>([]);
+  const [groupLayoutFitRequest, setGroupLayoutFitRequest] = useState(0);
   const layoutFitFrameRef = useRef<number | null>(null);
   const [showAlertSettings, setShowAlertSettings] = useState(false);
   const [panelWidth, setPanelWidth] = useState(() => Math.max(220, Math.min(700, parseInt(localStorage.getItem('nco-panel-width') ?? '300', 10))));
@@ -154,17 +168,13 @@ export default function App() {
     });
   }, []);
 
-  // 접기/펼치기는 PhysicsGraph의 노드 재구성과 force 재가열을 유발한다.
-  // 상태 반영 다음 프레임에 fit하면 이전 bbox를 읽을 수 있으므로, 반영 직후와 정착 후 모두 맞춘다.
+  // 접기/펼치기는 PhysicsGraph의 노드 재구성과 force 재가열을 유발한다. 고정 시간에
+  // 부모가 fit하면 아직 이전 bbox를 읽을 수 있으므로, 그래프가 정착 창을 추적하도록 요청 토큰만 넘긴다.
   const fitAfterGroupLayout = useCallback(() => {
-    groupFitTimerRef.current.forEach(timer => window.clearTimeout(timer));
-    groupFitTimerRef.current = [500, 1_600, 3_100].map(delay => window.setTimeout(() => {
-      fitAllRef.current?.();
-    }, delay));
+    setGroupLayoutFitRequest(previous => previous + 1);
   }, []);
 
   useEffect(() => () => {
-    groupFitTimerRef.current.forEach(timer => window.clearTimeout(timer));
     if (layoutFitFrameRef.current !== null) window.cancelAnimationFrame(layoutFitFrameRef.current);
   }, []);
 
@@ -2049,6 +2059,12 @@ export default function App() {
             <button type="button" aria-pressed={graphOverlayPanels.memory} onClick={() => toggleGraphOverlayPanel('memory')}>
               {graphOverlayPanels.memory ? '▾ MEM' : '▸ MEM'}
             </button>
+            {dataState === 'unavailable' && mergedGraphData.nodes.length > 0 && (
+              <div className="graph-recovery-notice" role="status" aria-live="polite">
+                <span>응답 지연 · 마지막 snapshot 유지</span>
+                <button type="button" onClick={() => void refresh()}>지금 다시 시도</button>
+              </div>
+            )}
           </div>
 
           {/* 우상단 — 이 Mac 통합 메모리 사용량 */}
@@ -2175,6 +2191,7 @@ export default function App() {
               teamScores={teamScores}
               organizationScores={organizationScores}
               layoutControls={graphLayoutControls}
+              groupLayoutFitRequest={groupLayoutFitRequest}
               showLiveActivityFeed={graphOverlayPanels.activity}
               showInactiveDetailNodes={showInactiveDetailNodes}
             />
@@ -2253,9 +2270,9 @@ export default function App() {
         </div>
       </div>
         } />
-        <Route path="/work-reports" element={<WorkReportsPage />} />
-        <Route path="/goals" element={<GoalsPage />} />
-        <Route path="/performance" element={<PerformancePage />} />
+        <Route path="/work-reports" element={<Suspense fallback={<RouteLoadingFallback />}><WorkReportsPage /></Suspense>} />
+        <Route path="/goals" element={<Suspense fallback={<RouteLoadingFallback />}><GoalsPage /></Suspense>} />
+        <Route path="/performance" element={<Suspense fallback={<RouteLoadingFallback />}><PerformancePage /></Suspense>} />
       </Routes>
 
       {/* ── 팀 / 회사(AX그룹) 생성 모달 ── */}
