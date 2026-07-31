@@ -332,13 +332,27 @@ export function CollabPanel({ events = [] }: CollabPanelProps) {
 
   useEffect(() => {
     let cancelled = false;
+    let inFlight = false;
+    let timer: ReturnType<typeof setTimeout> | null = null;
+    let controller: AbortController | null = null;
+
+    const schedule = (delayMs = POLL_MS) => {
+      if (cancelled) return;
+      if (timer) clearTimeout(timer);
+      timer = setTimeout(() => { void refresh(); }, delayMs);
+    };
 
     const refresh = async () => {
+      if (cancelled || inFlight) return;
+      inFlight = true;
+      controller?.abort();
+      controller = new AbortController();
+      const timeout = setTimeout(() => controller?.abort(), 10_000);
       try {
         const [consensusRes, collabRes, lockRes] = await Promise.all([
-          fetch('/api/consensus?limit=12').then((response) => response.json()),
-          fetch('/api/collaborations?limit=12').then((response) => response.json()),
-          fetch('/api/locks').then((response) => response.json()),
+          fetch('/api/consensus?limit=12', { signal: controller.signal }).then(async (response) => response.ok ? response.json() : null),
+          fetch('/api/collaborations?limit=12', { signal: controller.signal }).then(async (response) => response.ok ? response.json() : null),
+          fetch('/api/locks', { signal: controller.signal }).then(async (response) => response.ok ? response.json() : null),
         ]);
 
         if (cancelled) return;
@@ -351,14 +365,32 @@ export function CollabPanel({ events = [] }: CollabPanelProps) {
       } catch {
         if (cancelled) return;
         setLoadError('REST sync failed');
+      } finally {
+        clearTimeout(timeout);
+        inFlight = false;
+        if (!cancelled) schedule();
       }
     };
 
-    refresh();
-    const timer = setInterval(refresh, POLL_MS);
+    const onVisibilityChange = () => {
+      if (document.visibilityState === 'visible') {
+        if (timer) clearTimeout(timer);
+        void refresh();
+      }
+    };
+    const onOnline = () => {
+      if (timer) clearTimeout(timer);
+      void refresh();
+    };
+    void refresh();
+    document.addEventListener('visibilitychange', onVisibilityChange);
+    window.addEventListener('online', onOnline);
     return () => {
       cancelled = true;
-      clearInterval(timer);
+      controller?.abort();
+      if (timer) clearTimeout(timer);
+      document.removeEventListener('visibilitychange', onVisibilityChange);
+      window.removeEventListener('online', onOnline);
     };
   }, []);
 

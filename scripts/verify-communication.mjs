@@ -1,0 +1,145 @@
+import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
+import { resolve } from 'node:path';
+
+const root = resolve(import.meta.dirname, '..');
+const source = async (path) => readFile(resolve(root, path), 'utf8');
+
+const [app, css, hook, panel, rightPanel, graph, viteConfig] = await Promise.all([
+  source('src/App.tsx'),
+  source('src/App.css'),
+  source('src/hooks/useNCOGraph.ts'),
+  source('src/components/panels/CommunicationPanel.tsx'),
+  source('src/components/panels/RightPanel.tsx'),
+  source('src/components/canvas/PhysicsGraph.tsx'),
+  source('vite.config.ts'),
+]);
+
+assert.match(hook, /\/api\/mesh\/sessions/, 'mesh sessions must use the real dashboard API');
+assert.match(hook, /fetchInFlightRef/, 'poll and WS refreshes must not overlap');
+assert.match(hook, /fetchQueuedRef/, 'a refresh arriving mid-flight must be retained once');
+assert.match(hook, /const commitGraph/, 'semantic graph updates must be committed outside a StrictMode-replayed updater');
+assert.match(hook, /WS_RECONNECT_MAX_MS/, 'WebSocket reconnect must be capped, not permanently abandoned');
+assert.match(hook, /addEventListener\('visibilitychange'/, 'visibility recovery is required');
+assert.match(hook, /addEventListener\('online'/, 'network recovery is required');
+assert.match(hook, /fetchAbortRef\.current\?\.abort\(\)/, 'unmount must cancel pending dashboard fetches');
+assert.match(hook, /fetchOptionalJson/, 'optional dashboard metrics must not repeatedly retry unsupported endpoints');
+assert.match(hook, /mlxEndpointUnsupportedRef/, 'missing MLX endpoint must be suppressed after its first 404');
+assert.match(hook, /const hasMlxProvider = graphRes\.nodes\.some/, 'MLX latency must be gated on a visible MLX provider');
+assert.match(hook, /hasMlxProvider\s*\?\s*fetchOptionalJson/, 'MLX latency must not be fetched when the provider is absent');
+assert.match(hook, /DashboardDataState/, 'the UI must distinguish a missing graph response from an empty snapshot');
+assert.match(hook, /fetchGraphSnapshot/, 'critical graph fetches must retain transport outcome for the UI');
+assert.match(hook, /graphSnapshotUnavailable/, 'a failed critical snapshot must suppress immediate retry storms');
+assert.match(app, /INTER_SESSION_GRAPH_HISTORY_MS = 24 \* 60 \* 60 \* 1000/, 'graph must preserve a full-day message observation window');
+assert.match(app, /const WorkReportsPage = lazy\(\(\) => import\('\.\/pages\/WorkReportsPage'\)\)/, 'work reports must be route-lazy-loaded outside the graph entry chunk');
+assert.match(app, /const GoalsPage = lazy\(\(\) => import\('\.\/pages\/GoalsPage'\)\)/, 'goals must be route-lazy-loaded outside the graph entry chunk');
+assert.match(app, /const PerformancePage = lazy\(\(\) => import\('\.\/pages\/PerformancePage'\)\)/, 'performance must be route-lazy-loaded outside the graph entry chunk');
+assert.match(app, /<Suspense fallback=\{<RouteLoadingFallback \/>\}>/, 'lazy routes need an explicit stable loading fallback');
+assert.match(css, /\.route-loading-shell/, 'lazy route fallback needs a full-height layout shell');
+assert.match(viteConfig, /'vendor-react': \['react', 'react-dom', 'react-router-dom'\]/, 'React runtime must remain a cacheable vendor chunk');
+assert.match(viteConfig, /'vendor-d3': \['d3'\]/, 'D3 must remain a cacheable graph vendor chunk');
+assert.match(app, /graph-communication-status/, 'the graph must state its observed inter-session message flow');
+assert.match(app, /fitAfterGroupLayout/, 'both group actions must use the same post-layout fit path');
+assert.match(app, /setGroupLayoutFitRequest\(previous => previous \+ 1\)/, 'group layout actions must issue an explicit settle-fit request');
+assert.match(app, /groupLayoutFitRequest=\{groupLayoutFitRequest\}/, 'the graph must receive group-layout settle-fit requests');
+assert.match(app, /그래프 노드 간격/, 'operators must be able to tune graph spacing');
+assert.match(app, /그래프 움직임 세기/, 'operators must be able to tune graph motion');
+assert.match(app, /그래프 크기/, 'operators must be able to tune graph size');
+assert.match(app, /GRAPH_OVERLAY_PANELS_KEY/, 'graph overlay expansion state must persist independently');
+assert.match(app, /GRAPH_DETAIL_MODE_KEY/, 'graph detail mode persistence key is missing');
+assert.match(app, /showInactiveDetailNodes=\{showInactiveDetailNodes\}/, 'graph detail mode is not forwarded to the graph');
+assert.match(app, /NCO 그래프 응답을 아직 받지 못했습니다/, 'a stalled backend must not leave an indefinite generic loading screen');
+assert.match(app, /지금 다시 시도/, 'the stalled graph state must expose an explicit operator retry');
+assert.match(app, /dataState === 'unavailable' && mergedGraphData\.nodes\.length > 0/, 'a stale retained graph must expose its delayed transport state');
+assert.match(app, /graph-recovery-notice/, 'the retained graph recovery notice is missing');
+assert.match(css, /\.graph-recovery-notice/, 'the graph recovery notice needs a collision-safe dock style');
+assert.match(app, /▸ HUD/, 'the graph HUD must be explicitly collapsible');
+assert.match(app, /graphOverlayPanels\.activity/, 'live activity must only render when its overlay is expanded');
+assert.match(app, /graph-hud-stack/, 'expanded graph HUD controls must share a collision-free stack');
+assert.match(panel, /ACTIVE SUBAGENT LINEAGE/, 'subagent lineage must be visible');
+assert.match(panel, /RECENT INTER-SESSION MESSAGES/, 'message routes must be visible');
+assert.match(panel, /MESH HEARTBEATS/, 'mesh heartbeats must be visible');
+assert.match(panel, /isBroadcast/, 'broadcast must be distinguished from direct messages');
+assert.match(panel, /activeSubagentTotal/, 'the active subagent metric must retain the total before limiting its visible rows');
+assert.match(panel, /목록 \$\{activeSubagents\.length\}건/, 'the subagent card must disclose the list display limit');
+assert.match(panel, /수집 표본/, 'message route totals must disclose that they are observed samples');
+assert.match(panel, /최신 \$\{recentMessages\.length\}\//, 'recent message rows must disclose their visible/observed counts');
+assert.match(panel, /events live · graph delayed/, 'event-stream health and graph-snapshot health must be shown separately');
+assert.match(rightPanel, /<CommunicationPanel/, 'the communication panel must be mounted in the dashboard');
+assert.match(rightPanel, /dataState=\{dataState\}/, 'the communication panel must receive graph snapshot health');
+assert.match(rightPanel, /FONT_SCALE_DEFAULT = 1\.3/, 'the panel must open at a readable default text scale');
+assert.match(rightPanel, /Number\.isFinite\(saved\) && saved > 0 \? saved : FONT_SCALE_DEFAULT/, 'an existing operator font-scale setting must be preserved verbatim');
+assert.match(rightPanel, /setFontScale\(FONT_SCALE_DEFAULT\)/, 'reset must restore the readable default, not the old 1x scale');
+assert.match(rightPanel, /FONT_SCALE_MAX = 2/, 'the scale range must leave headroom above the new default');
+assert.match(rightPanel, /Math\.min\(FONT_SCALE_MAX, prev \+ delta\)/, 'zoom-in must be bounded by the widened range, not a hardcoded cap');
+assert.match(rightPanel, /minHeight: 24/, 'panel toolbar controls must keep a 24px minimum pointer target');
+assert.match(rightPanel, /읽기 \{Math\.round\(fontScale \* 100\)\}%/, 'the current scale readout must state what it scales');
+assert.match(rightPanel, /aria-label="패널 텍스트 축소"/, 'the shrink control must expose an accessible name');
+assert.match(rightPanel, /aria-label="패널 텍스트 확대"/, 'the enlarge control must expose an accessible name');
+assert.match(rightPanel, /aria-label=\{`읽기 배율 기본값/, 'the reset control must expose an accessible name');
+assert.match(rightPanel, /aria-expanded=\{!allCollapsed\}/, 'the collapse-all control must expose its expansion state');
+assert.match(graph, /broadcast/, 'graph rendering must preserve a broadcast edge distinction');
+assert.match(graph, /initialFitPassRef/, 'the initial graph viewport must receive a bounded stabilization fit');
+assert.match(graph, /GROUP_LAYOUT_FIT_STAGES_MS/, 'group collapse and expand must keep fitting through the force-settlement window');
+assert.match(graph, /pendingGroupLayoutFitRef/, 'group layout fit must survive graph effect reinitialization');
+assert.match(graph, /viewportInteractionVersionRef/, 'a user pan or zoom after group action must cancel delayed automatic fits');
+assert.match(graph, /sim\.on\('end\.group-layout-fit', runPendingGroupLayoutFit\)/, 'a group action must also fit at natural simulation settlement');
+assert.match(graph, /settledInitialFitTopologyRef/, 'the initial graph must record its one-time natural-settlement fit');
+assert.match(graph, /sim\.on\('end\.initial-overview-fit', fitAfterInitialSettlement\)/, 'the initial graph must fit once after D3 naturally settles');
+assert.match(graph, /userViewportChangedRef\.current \|\| settledInitialFitTopologyRef\.current === initialFitTopologyKey/, 'the natural-settlement fit must never override user pan or zoom');
+assert.match(graph, /initialFitTopologyRef/, 'a completed graph snapshot must receive its own stabilization fit');
+assert.match(graph, /userViewportChangedRef/, 'automatic fit must not override a user pan or zoom');
+assert.match(graph, /ringR = Math\.min\(w, h\) \* 0\.22 \* spacing/, 'initial host layout must use the compact overview ring');
+assert.match(graph, /getBoundingClientRect\(\)/, 'fit must use the actual SVG viewport instead of a stale initial size');
+assert.match(graph, /layoutControlsRef/, 'layout controls must update the simulation without rebuilding the graph');
+assert.match(graph, /layoutSpacingScale/, 'spacing must use a stronger nonlinear layout scale');
+assert.match(graph, /layoutMotionScale/, 'motion must use a stronger nonlinear simulation scale');
+assert.match(graph, /TASK_PILL_ZOOM_THRESHOLD/, 'working task pills need an explicit semantic-zoom threshold');
+assert.match(graph, /selectedIdRef/, 'the long-lived zoom handler must read the current selection instead of a stale closure');
+assert.match(graph, /event\.transform\.k >= TASK_PILL_ZOOM_THRESHOLD \|\| d\.id === selectedIdRef\.current/, 'overview zoom must hide task pills except for the selected provider');
+assert.match(graph, /taskPillVisible/, 'newly rendered task pills must respect the current overview zoom');
+assert.match(graph, /\.alphaTarget\(0\)\s*\/\/ 유휴 시 tick 종료/, 'the graph simulation must stop ticking once it becomes idle');
+assert.match(graph, /sim\.alphaTarget\(0\);\s*\/\/ 드래그 종료/, 'drag completion must return the simulation to its idle target');
+assert.doesNotMatch(graph, /alphaTarget\(0\.003\)/, 'the graph must not retain a permanent idle physics tick');
+// 유휴 정지의 대가로 상호작용이 죽지 않아야 한다 — 재가열 3경로는 계약이다.
+assert.match(graph, /sim\.alpha\(Math\.max\(sim\.alpha\(\), 0\.18\)\)\.alphaTarget\(0\.12\)\.restart\(\)/, 'an actual drag move must force-reheat the idled simulation');
+assert.match(graph, /const renderLinkPath = \(d: SimLink\)/, 'drag and simulation ticks must share a single link geometry renderer');
+assert.match(graph, /linkSel\.attr\('d', renderLinkPath\);/, 'a drag move must synchronously redraw links without waiting for a simulation tick');
+assert.match(graph, /interface DragFollower/, 'drag followers must preserve their graph relationship metadata');
+assert.match(graph, /const buildOrderedDragFollowers = \(leader: SimNode\)/, 'drag followers must be ordered from graph relationships, not screen distance');
+assert.match(graph, /회사 → 소속 팀 → 팀 멤버 순서를 명시/, 'org drag must preserve org-to-team-to-member follow order');
+assert.match(graph, /const dragFollowerForce = \(\)/, 'followers must be applied after competing simulation forces');
+assert.match(graph, /const dragRelationStrength = \(edge: SimLink\)/, 'drag followers must rank real edge relationship strength');
+assert.match(graph, /sequence: sequenceByDepth\[follower\.depth\]\+\+/, 'same-depth followers must receive a stable cascade sequence');
+assert.match(graph, /kind: 'hierarchy' \| 'host' \| 'link'/, 'followers must distinguish hierarchy, host, and direct-link relationships');
+assert.match(graph, /const directEdges = \[\.\.\.\(buildDragAdjacency\(\)\.get\(leader\.id\) \?\? \[\]\)\]/, 'provider drag must follow direct graph relationships');
+assert.match(graph, /addFollower\(other, leader\.id, 1, dragRelationStrength\(edge\), 'link'\)/, 'direct relationship followers must preserve their spring target');
+assert.match(graph, /kind === 'link'\s*\? sequence/, 'direct links must cascade without expanding to second-hop neighbors');
+assert.match(graph, /const strengthScale = 0\.35 \+ relationStrength \* 0\.65/, 'relationship strength must scale follow force');
+assert.match(graph, /const maxAcceleration = \(depth === 1 \? 12 : 8\) \* strengthScale/, 'drag following must cap spring acceleration to prevent overshoot');
+assert.match(graph, /const maxSpeed = \(depth === 1 \? 18 : 12\) \* strengthScale/, 'drag following must cap spring velocity to prevent overshoot');
+assert.doesNotMatch(graph, /node\.vx = 0;\s*node\.vy = 0;/, 'a physical follower must retain bounded inertia instead of coordinate snapping');
+assert.match(graph, /\.force\('zzzz-drag-followers', dragFollowerForce\)/, 'relation follower correction must run after the other simulation forces');
+assert.match(graph, /dragGroupIds\?\.has\(n\.id\) \? 0 : baseAmp \* 0\.5/, 'drag followers must not receive unrelated float drift');
+assert.match(graph, /if \(dragLeader\.active && dragFollowerIds\.has\(n\.id\)\) return;/, 'cluster gravity must not compete with a dragged follower');
+assert.match(graph, /if \(dragLeader\.active\) return;/, 'global cluster separation must stop while a node is dragged');
+assert.match(graph, /const force = Math\.min\(0\.72 \* motion, overlap \* strength\);/, 'cluster separation must be capped when centroids overlap');
+assert.match(graph, /sim\.velocityDecay\(Math\.max\(0\.7, Math\.min\(0\.975, 0\.98 - motion \* 0\.13\)\)\)/, 'drag completion must restore the operator motion damping');
+assert.match(graph, /sim\.velocityDecay\(0\.72\)/, 'drag damping must retain visible bounded spring inertia');
+assert.doesNotMatch(graph, /sim\.velocityDecay\(0\.6\)/, 'the old under-damped drag decay must not return');
+assert.doesNotMatch(graph, /0\.45 \* Math\.pow\(0\.65, i\)/, 'unbounded distance-chain acceleration must not return');
+assert.doesNotMatch(graph, /드래그 리더 기준 거리순 정렬/, 'drag relation order must never fall back to accidental screen-distance order');
+assert.match(graph, /sim\.alpha\(Math\.max\(sim\.alpha\(\), 0\.11 \* motion\)\)\.restart\(\)/, 'layout slider changes must reheat the idled simulation');
+assert.match(graph, /hasReusedNodePositions\) \{\s*sim\.alpha\(0\.06\)/, 'a graph rebuild that reuses node positions must still reheat the simulation');
+assert.match(graph, /sourcePositionBounds/, 'large server-coordinate layouts must be normalized for their first viewport');
+assert.match(graph, /compactInitialSourcePosition/, 'initial graph seeds must be compacted before the simulation starts');
+assert.match(graph, /refreshLayoutForcesRef/, 'spacing changes must refresh d3 force caches');
+assert.match(graph, /nodeCollisionRadius/, 'spacing must update collision separation as well as link length');
+assert.match(graph, /teamDensityRadius/, 'large team sets must receive a collision-safe overview radius');
+assert.match(graph, /GRAPH_OVERVIEW_VERSION_KEY/, 'first-load overview grouping must be persisted once per user');
+assert.match(graph, /showLiveActivityFeed/, 'the in-graph activity feed must obey the collapsed overlay state');
+assert.match(graph, /showInactiveDetailNodes/, 'inactive detail graph contract is missing');
+assert.match(graph, /isHistoricalDetailNode/, 'historical subagent filtering is missing');
+assert.match(app, /messageTarget = msg\.to\?\.trim\(\)\.toLowerCase\(\)/, 'graph broadcast classification must normalize message targets');
+
+console.log('dashboard communication contracts: ok');

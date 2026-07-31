@@ -1,0 +1,1414 @@
+- generic [ref=f3e3]:
+  - generic [ref=f3e4]:
+    - generic [ref=f3e5]: NCO MESH
+    - generic [ref=f3e6]:
+      - button "Graph" [ref=f3e7] [cursor=pointer]
+      - button "업무보고" [ref=f3e8] [cursor=pointer]
+      - button "목표설정" [ref=f3e9] [cursor=pointer]
+      - button "성과보고" [ref=f3e10] [cursor=pointer]
+    - 'generic "로컬: 7 / 원격: 0" [ref=f3e136]': 에이전트 7
+    - generic [ref=f3e12]: 세션 11
+    - 'generic "inter-session 연결 피어: nova-macstudio-claude-1, nova-macstudio-claude-2, nova-macstudio-claude-6, nova-macstudio-claude-3, nova-macstudio-claude-7, nova-macstudio-claude-4, nova-macstudio-claude-5, claude7-ar-probe2, nco-ollama" [ref=f3e137]': IS 9
+    - generic [ref=f3e13]: 작업중 6
+    - generic [ref=f3e14]: 태스크 25
+    - 'generic "5분 이상 assigned 상태로 멈춘 태스크: 14개" [ref=f3e5786]': stuck 14
+    - generic [ref=f3e139]:
+      - generic [ref=f3e140]: UP
+      - generic [ref=f3e141]: 1h 25m
+      - generic [ref=f3e142]: ·
+      - generic [ref=f3e143]: 7/7↑
+      - generic [ref=f3e144]: ·
+      - generic [ref=f3e145]: 100%
+      - generic [ref=f3e146]: 5✓
+    - button "⟳ fleet" [ref=f3e15] [cursor=pointer]
+    - generic [ref=f3e150]:
+      - text: 86%
+      - generic [ref=f3e151]: ✗1
+    - generic [ref=f3e16]: ⏱ 오후 7:05:57
+    - generic [ref=f3e17]: 업데이트 오후 7:05:57
+    - button "+ 팀" [ref=f3e18] [cursor=pointer]
+    - button "+ 회사" [ref=f3e19] [cursor=pointer]
+    - button "⊡ fit" [active] [ref=f3e20] [cursor=pointer]
+    - button "그래프 그룹 노드 일괄 접기" [ref=f3e21] [cursor=pointer]: ⊟ 그룹 접기
+    - button "그래프 그룹 노드 일괄 펼치기" [ref=f3e22] [cursor=pointer]: ⊞ 그룹 펼치기
+    - button "↺ 새로고침" [ref=f3e23] [cursor=pointer]
+    - button "⚠ 7" [ref=f3e152] [cursor=pointer]
+    - generic "WebSocket 연결" [ref=f3e153]
+  - generic [ref=f3e27]:
+    - generic [ref=f3e28]:
+      - generic [ref=f3e29]:
+        - generic [ref=f3e30]:
+          - generic [ref=f3e31]: ▤ 통합 메모리
+          - generic [ref=f3e32]: Apple M4 Max
+        - generic [ref=f3e154]:
+          - generic [ref=f3e155]: 72%
+          - generic [ref=f3e156]: 34.6 / 48.0 GB
+        - generic [ref=f3e159]:
+          - generic [ref=f3e160]:
+            - generic [ref=f3e161]: Wired
+            - generic [ref=f3e162]: 26.2G
+          - generic [ref=f3e163]:
+            - generic [ref=f3e164]: Active
+            - generic [ref=f3e165]: 6.8G
+          - generic [ref=f3e166]:
+            - generic [ref=f3e167]: Compressed
+            - generic [ref=f3e168]: 7.3G
+          - generic [ref=f3e169]:
+            - generic [ref=f3e170]: Free
+            - generic [ref=f3e171]: 13.4G
+        - generic [ref=f3e172]: "압력: normal · free 28%"
+        - generic [ref=f3e173]:
+          - generic [ref=f3e174]: ▸ 잡고 있는 프로세스 (RSS)
+          - generic [ref=f3e5788]:
+            - generic [ref=f3e5789]: ollama
+            - generic [ref=f3e5790]: 4.7G
+          - generic [ref=f3e5794]:
+            - generic [ref=f3e5795]: Google Chrome Helper (Renderer)
+            - generic [ref=f3e5796]: 2.7G
+          - generic [ref=f3e5800]:
+            - generic [ref=f3e5801]: claude
+            - generic [ref=f3e5802]: 1.2G
+          - generic [ref=f3e5806]:
+            - generic [ref=f3e5807]: node
+            - generic [ref=f3e5808]: 1.1G
+          - generic [ref=f3e5812]:
+            - generic [ref=f3e5813]: server.js
+            - generic [ref=f3e5814]: 0.8G
+          - generic [ref=f3e5818]:
+            - generic [ref=f3e5819]: codex
+            - generic [ref=f3e5820]: 0.8G
+          - generic [ref=f3e5824]:
+            - generic [ref=f3e5825]: cursor-agent
+            - generic [ref=f3e5826]: 0.8G
+          - generic [ref=f3e5830]:
+            - generic [ref=f3e5831]: index.js
+            - generic [ref=f3e5832]: 0.5G
+      - generic "그래프 통신 관계 범례":
+        - generic: subagent
+        - generic: inter-session
+        - generic: broadcast
+        - generic: task
+      - generic "그래프 inter-session 통신 상태":
+        - generic:
+          - generic: ⇢ INTER-SESSION FLOW
+          - generic: 24h edges
+        - generic:
+          - generic: DM 0
+          - generic: ⋯ BCAST 100
+          - generic: latest 234m ago
+      - generic:
+        - generic: ▶ WORKING NOW (6)
+        - generic:
+          - generic: Claude Code
+          - generic: "[컨텍스트] Nova-AX 최고 검증 지휘관의 정기 감사 지시다. 회사=org_know…"
+        - generic:
+          - generic: OpenCode
+          - generic: "[컨텍스트] Nova-AX 최고 검증 지휘관의 정기 감사 지시다. 회사=org_nco-…"
+        - generic:
+          - generic: Codex CLI
+          - generic: "[컨텍스트] /Users/nova-ai/project/nco 의 힉스필드 퇴출 구현 작…"
+        - generic:
+          - generic: Cursor Agent
+          - generic: "[컨텍스트] Nova-AX 최고 검증 지휘관의 정기 감사 지시다. 회사=org_nco-…"
+        - generic:
+          - generic: Ollama
+          - generic: "[이전 task_i5eczx7tOWcwi1v1 실패 후 재실행] 이전 conductor…"
+        - generic:
+          - generic: Hermes Agent (Codex gpt-5.6-terra)
+          - generic: "[P1 보안 수정 — 실제 코드 편집] 저장소 /Users/nova-ai/project…"
+      - generic [ref=f3e223]:
+        - img [ref=f3e224]:
+          - generic [ref=f3e6219]:
+            - generic [ref=f3e6220] [cursor=pointer]:
+              - generic [ref=f3e6222]: cursor-a
+              - generic [ref=f3e6223]: "[현재 단계 실행 지시…"
+            - generic [ref=f3e6224] [cursor=pointer]:
+              - generic [ref=f3e6226]: hermes
+              - generic [ref=f3e6227]: "[P1 보안 수정 — …"
+            - generic [ref=f3e6228] [cursor=pointer]:
+              - generic [ref=f3e6230]: hermes
+              - generic [ref=f3e6231]: "[후속 결함 수정 — …"
+            - generic [ref=f3e6232] [cursor=pointer]:
+              - generic [ref=f3e6234]: hermes
+              - generic [ref=f3e6235]: "[이전 task_i5e…"
+            - generic [ref=f3e6236] [cursor=pointer]:
+              - generic [ref=f3e6238]: ollama
+              - generic [ref=f3e6239]: "[이전 task_i5e…"
+            - generic [ref=f3e6240] [cursor=pointer]:
+              - generic [ref=f3e6242]: codex
+              - generic [ref=f3e6243]: "[컨텍스트] Nova-…"
+            - generic [ref=f3e6244] [cursor=pointer]:
+              - generic [ref=f3e6246]: ollama
+              - generic [ref=f3e6247]: "[컨텍스트] 저장소: …"
+            - generic [ref=f3e6248] [cursor=pointer]:
+              - generic [ref=f3e6250]: ollama
+              - generic [ref=f3e6251]: "[현재 단계 실행 지시…"
+            - generic [ref=f3e6252] [cursor=pointer]:
+              - generic [ref=f3e6254]: hermes
+              - generic [ref=f3e6255]: "[컨텍스트] 저장소: …"
+            - generic [ref=f3e6256] [cursor=pointer]:
+              - generic [ref=f3e6258]: codex
+              - generic [ref=f3e6259]: "[컨텍스트] Nova-…"
+            - generic [ref=f3e6260] [cursor=pointer]:
+              - generic [ref=f3e6262]: cursor-a
+              - generic [ref=f3e6263]: "[컨텍스트] 실제 작업…"
+            - generic [ref=f3e6264] [cursor=pointer]:
+              - generic [ref=f3e6266]: codex
+              - generic [ref=f3e6267]: "[컨텍스트] Nova-…"
+            - generic [ref=f3e6268] [cursor=pointer]:
+              - generic [ref=f3e6271]: codex
+              - generic [ref=f3e6272]: completed
+            - generic [ref=f3e6273] [cursor=pointer]:
+              - generic [ref=f3e6277]: codex
+              - generic [ref=f3e6278]: working
+            - generic [ref=f3e6279] [cursor=pointer]:
+              - generic [ref=f3e6283]: claude-code
+              - generic [ref=f3e6284]: starting
+            - generic [ref=f3e6285] [cursor=pointer]:
+              - generic [ref=f3e6289]: codex
+              - generic [ref=f3e6290]: working
+            - generic [ref=f3e6291] [cursor=pointer]:
+              - generic [ref=f3e6295]: codex
+              - generic [ref=f3e6296]: starting
+            - generic [ref=f3e6297] [cursor=pointer]:
+              - generic [ref=f3e6300]: cursor-agent
+              - generic [ref=f3e6301]: completed
+            - generic [ref=f3e6302] [cursor=pointer]:
+              - generic [ref=f3e6306]: cursor-agent
+              - generic [ref=f3e6307]: working
+            - generic [ref=f3e6308] [cursor=pointer]:
+              - generic [ref=f3e6312]: cursor-agent
+              - generic [ref=f3e6313]: working
+            - generic [ref=f3e6314] [cursor=pointer]:
+              - generic [ref=f3e6318]: cursor-agent
+              - generic [ref=f3e6319]: working
+            - generic [ref=f3e6320] [cursor=pointer]:
+              - generic [ref=f3e6324]: cursor-agent
+              - generic [ref=f3e6325]: starting
+            - generic [ref=f3e6326] [cursor=pointer]:
+              - generic [ref=f3e6330]: codex
+              - generic [ref=f3e6331]: starting
+            - generic [ref=f3e6332] [cursor=pointer]:
+              - generic [ref=f3e6336]: cursor-agent
+              - generic [ref=f3e6337]: starting
+            - generic [ref=f3e6338] [cursor=pointer]:
+              - generic [ref=f3e6342]: codex
+              - generic [ref=f3e6343]: starting
+            - generic [ref=f3e6344] [cursor=pointer]:
+              - generic [ref=f3e6348]: cursor-agent
+              - generic [ref=f3e6349]: starting
+            - generic [ref=f3e6350] [cursor=pointer]:
+              - generic [ref=f3e6354]: cursor-agent
+              - generic [ref=f3e6355]: starting
+            - generic [ref=f3e6356] [cursor=pointer]:
+              - generic [ref=f3e6360]: cursor-agent
+              - generic [ref=f3e6361]: starting
+            - generic [ref=f3e6362] [cursor=pointer]:
+              - generic [ref=f3e6366]: codex
+              - generic [ref=f3e6367]: starting
+            - generic [ref=f3e6368] [cursor=pointer]:
+              - generic [ref=f3e6372]: opencode
+              - generic [ref=f3e6373]: working
+            - generic [ref=f3e6374] [cursor=pointer]:
+              - generic [ref=f3e6378]: cursor-agent
+              - generic [ref=f3e6379]: starting
+            - generic [ref=f3e6380] [cursor=pointer]:
+              - generic [ref=f3e6384]: cursor-agent
+              - generic [ref=f3e6385]: starting
+            - generic [ref=f3e6386] [cursor=pointer]:
+              - generic [ref=f3e6390]: codex
+              - generic [ref=f3e6391]: starting
+            - generic [ref=f3e6392] [cursor=pointer]:
+              - generic [ref=f3e6396]: cursor-agent
+              - generic [ref=f3e6397]: starting
+            - generic [ref=f3e6398] [cursor=pointer]:
+              - generic [ref=f3e6402]: cursor-agent
+              - generic [ref=f3e6403]: starting
+            - generic [ref=f3e6404] [cursor=pointer]:
+              - generic [ref=f3e6408]: cursor-agent
+              - generic [ref=f3e6409]: starting
+            - generic [ref=f3e6410] [cursor=pointer]:
+              - generic [ref=f3e6414]: cursor-agent
+              - generic [ref=f3e6415]: starting
+            - generic [ref=f3e6416] [cursor=pointer]:
+              - generic [ref=f3e6420]: codex
+              - generic [ref=f3e6421]: starting
+            - generic [ref=f3e6422] [cursor=pointer]:
+              - generic [ref=f3e6426]: cursor-agent
+              - generic [ref=f3e6427]: starting
+            - generic [ref=f3e6428] [cursor=pointer]:
+              - generic [ref=f3e6432]: cursor-agent
+              - generic [ref=f3e6433]: starting
+            - generic [ref=f3e6450] [cursor=pointer]:
+              - generic [ref=f3e6455]: ▶ nova-macstudio ·7노드 ⚠
+              - generic [ref=f3e6456]: 작업중 6노드
+            - generic [ref=f3e6457] [cursor=pointer]:
+              - generic [ref=f3e6460]: ▶ nova-macstudio-claude-2 ·1노드
+              - generic [ref=f3e6461]: 대기 0노드
+            - generic [ref=f3e6462] [cursor=pointer]:
+              - generic [ref=f3e6465]: ▶ nova-macstudio-claude-1 ·1노드
+              - generic [ref=f3e6466]: 대기 0노드
+            - generic [ref=f3e6467] [cursor=pointer]:
+              - generic [ref=f3e6470]: ▶ nova-macstudio-claude-3-2 ·1노드
+              - generic [ref=f3e6471]: 대기 0노드
+            - generic [ref=f3e6472] [cursor=pointer]:
+              - generic [ref=f3e6475]: ▶ nova-macstudio-claude-5 ·1노드
+              - generic [ref=f3e6476]: 대기 0노드
+            - generic [ref=f3e6477] [cursor=pointer]:
+              - generic [ref=f3e6480]: ▶ 노바 AX 회사 ·12팀
+              - generic [ref=f3e6481]: 대기 12팀
+            - generic [ref=f3e6482] [cursor=pointer]:
+              - generic [ref=f3e6485]: ▶ SNS 블로그 회사 ·4팀
+              - generic [ref=f3e6486]: 대기 4팀
+            - generic [ref=f3e6487] [cursor=pointer]:
+              - generic [ref=f3e6490]: ▶ NOVA CLI 회사 ·3팀
+              - generic [ref=f3e6491]: 대기 3팀
+            - generic [ref=f3e6492] [cursor=pointer]:
+              - generic [ref=f3e6497]: ▶ nco-self개선 회사 ·3팀 ▶1
+              - generic [ref=f3e6498]: 작업중 1팀
+            - generic [ref=f3e6499] [cursor=pointer]:
+              - generic [ref=f3e6504]: ▶ 리서치 컴퍼니 (Research Co.) ·6팀 ▶1
+              - generic [ref=f3e6505]: 작업중 1팀
+            - generic [ref=f3e6506] [cursor=pointer]:
+              - generic [ref=f3e6509]: ▶ Computer Use 회사 ·3팀
+              - generic [ref=f3e6510]: 대기 3팀
+            - generic [ref=f3e6511] [cursor=pointer]:
+              - generic [ref=f3e6514]: ▶ Technology Porting Company ·9팀
+              - generic [ref=f3e6515]: 대기 9팀
+            - generic [ref=f3e6516] [cursor=pointer]:
+              - generic [ref=f3e6519]: ▶ 지식 다이어트 컴퍼니 (Knowledge Diet Co.) ·2팀
+              - generic [ref=f3e6520]: 대기 2팀
+            - generic [ref=f3e6521] [cursor=pointer]:
+              - generic [ref=f3e6524]: ▶ NCO Triad Ultra Performance Company ·3팀
+              - generic [ref=f3e6525]: 대기 3팀
+            - generic [ref=f3e6526] [cursor=pointer]:
+              - generic [ref=f3e6529]: ▶ NCO Web Scraping Company ·7팀
+              - generic [ref=f3e6530]: 대기 7팀
+            - generic [ref=f3e6531] [cursor=pointer]:
+              - generic [ref=f3e6534]: ▶ NCO AI Governance and Public Administration Company ·5팀
+              - generic [ref=f3e6535]: 대기 5팀
+            - generic [ref=f3e6536] [cursor=pointer]:
+              - generic [ref=f3e6539]: ▶ NCO Executive Command and Orchestration Company ·5팀
+              - generic [ref=f3e6540]: 대기 5팀
+            - generic [ref=f3e6541] [cursor=pointer]:
+              - generic [ref=f3e6546]: ▶ NCO Expert Engineering Company ·5팀 ▶1
+              - generic [ref=f3e6547]: 작업중 1팀
+            - generic [ref=f3e6548] [cursor=pointer]:
+              - generic [ref=f3e6551]: ▶ NCO Independent Assurance and Safety Company ·5팀
+              - generic [ref=f3e6552]: 대기 5팀
+            - generic [ref=f3e6553] [cursor=pointer]:
+              - generic [ref=f3e6556]: ▶ NCO Learning and Evolution Company ·5팀
+              - generic [ref=f3e6557]: 대기 5팀
+            - generic [ref=f3e6558] [cursor=pointer]:
+              - generic [ref=f3e6561]: ▶ UI 검사 회사 ·4팀
+              - generic [ref=f3e6562]: 대기 4팀
+        - generic:
+          - generic:
+            - generic: ⚡
+            - generic: claude-1
+            - generic: executing
+            - generic "set -uo pipefail CP=$(cat /tmp/cp-path.txt); SRC=/Users/nova-ai/project/nova-use": nova-use
+            - generic: nova-use
+          - generic:
+            - generic: ⚡
+            - generic: claude-1
+            - generic: executing
+            - generic "CP=$(cat /tmp/cp-path.txt); cat \"$CP/rollback-path.out\"": rollback-path.out"
+            - generic: nova-use
+          - generic:
+            - generic: ⚡
+            - generic: claude-1
+            - generic: executing
+            - generic "CP=$(cat /tmp/cp-path.txt); cd /Users/nova-ai/project/nova-use echo \"=== now ===": nova-use echo "=== now ===
+            - generic: nova-use
+          - generic:
+            - generic: ✏️
+            - generic: claude-1
+            - generic: writing
+            - generic "/Users/nova-ai/project/nova-ax/checkpoints/tech-port-03-capture.sh": tech-port-03-capture.sh
+            - generic: nova-ax
+          - generic:
+            - generic: ✏️
+            - generic: claude-1
+            - generic: writing
+            - generic "/Users/nova-ai/project/nova-ax/checkpoints/tech-port-03-restore-proof.sh": tech-port-03-restore-proof.sh
+            - generic: nova-ax
+          - generic:
+            - generic: ✏️
+            - generic: claude-5
+            - generic: editing
+            - generic "/Users/nova-ai/project/nova-use/src/main/hub-install.ts": hub-install.ts
+            - generic: nova-use
+          - generic:
+            - generic: ⚡
+            - generic: claude-5
+            - generic: executing
+            - generic "npx tsc --noEmit 2>&1 | head -10; echo \"TSC_ERRORS=$(npx tsc --noEmit 2>&1 | gre"
+            - generic: nova-use
+          - generic:
+            - generic: ✏️
+            - generic: claude-5
+            - generic: writing
+            - generic "/private/tmp/claude-501/-Users-nova-ai-project-nova-use/80e1a271-cd85-4984-b8b0-4d5b537b8c7b/scratchpad/e-lock.spec.ts": e-lock.spec.ts
+            - generic: 80e1a271-cd85-4984-b8b0-4d5b537b8c7b
+          - generic:
+            - generic: ✏️
+            - generic: claude-5
+            - generic: writing
+            - generic "/private/tmp/claude-501/-Users-nova-ai-project-nova-use/80e1a271-cd85-4984-b8b0-4d5b537b8c7b/scratchpad/a2-install-ref.spec.ts": a2-install-ref.spec.ts
+            - generic: 80e1a271-cd85-4984-b8b0-4d5b537b8c7b
+          - generic:
+            - generic: ⚡
+            - generic: claude-5
+            - generic: executing
+            - generic "sed -n '920,935p' tests/hub.spec.ts; echo \"=== 960~970 ===\"; sed -n '958,970p' t": hub.spec.ts; echo "=== 960~970 ==="; sed -n '958,970p' t
+            - generic: nova-use
+        - generic [ref=f3e2906]:
+          - generic [ref=f3e2907]: 작업중 연결
+          - generic [ref=f3e2910]: 대기 연결
+          - generic [ref=f3e2913]: inter-session
+          - generic [ref=f3e2916]: 브로드캐스트
+          - generic [ref=f3e2919]: arc = 성공률
+        - generic "단축키 도움말 (?)" [ref=f3e2920] [cursor=pointer]: "?"
+    - generic "드래그하여 패널 너비 조절" [ref=f3e33]
+    - button "오른쪽 패널 접기" [expanded] [ref=f3e34] [cursor=pointer]: »
+    - generic [ref=f3e36]:
+      - generic [ref=f3e37]:
+        - button "A−" [ref=f3e38] [cursor=pointer]
+        - generic [ref=f3e39]: 100%
+        - button "A+" [ref=f3e40] [cursor=pointer]
+        - button "reset" [ref=f3e41] [cursor=pointer]
+        - button "▼ 전체 접기" [ref=f3e42] [cursor=pointer]
+      - generic [ref=f3e44]:
+        - region "통신 관제" [ref=f3e45]:
+          - generic [ref=f3e46]:
+            - button "통신 관제 접기" [expanded] [ref=f3e47] [cursor=pointer]:
+              - generic [ref=f3e48]: ▼
+              - generic [ref=f3e49]:
+                - text: COMMUNICATION
+                - generic [ref=f3e50]: (6 active · 8 messages)
+            - generic "WebSocket live feed connected" [ref=f3e2921]: live
+          - generic [ref=f3e53]:
+            - generic [ref=f3e54]:
+              - generic [ref=f3e55]:
+                - generic [ref=f3e56]: SUBAGENT
+                - generic [ref=f3e57]: "6"
+              - generic [ref=f3e58]:
+                - generic [ref=f3e59]: DIRECT
+                - generic [ref=f3e60]: "0"
+              - generic [ref=f3e61]:
+                - generic [ref=f3e62]: BROADCAST
+                - generic [ref=f3e63]: "100"
+            - generic [ref=f3e64]: ROUTE LEGEND
+            - generic [ref=f3e65]:
+              - generic [ref=f3e66]: ⬢ parent task → subagent
+              - generic [ref=f3e67]: ⇢ inter-session DM
+              - generic [ref=f3e68]: ⋯ broadcast
+              - generic [ref=f3e69]: ● mesh heartbeat
+            - generic [ref=f3e70]:
+              - generic [ref=f3e71]: ACTIVE SUBAGENT LINEAGE
+              - generic [ref=f3e2922]:
+                - generic [ref=f3e2923]:
+                  - generic [ref=f3e2924]: hermes
+                  - generic [ref=f3e2925]: →
+                  - generic [ref=f3e2926]: codex
+                  - generic [ref=f3e2927]: working
+                - generic "[컨텍스트] Nova-AX 최고 검증 지휘관의 정기 감사 지시다. 회사=org_technology-porting, 범위=team_tech-port-02-safety-license [목표] 실제 산출물과 독립적인 기계 증거를 Nova-AX 6개 기관에 제출하고, 6/6 승인 영수증을 받아 완료 이벤트에 결박한다. [제약] 자가보고, 작업일지, LLM 주장," [ref=f3e2928]: "[컨텍스트] Nova-AX 최고 검증 지휘관의 정기 감사 지시다. 회사=org_technology-porting, 범위=…"
+              - generic [ref=f3e6563]:
+                - generic [ref=f3e6564]:
+                  - generic [ref=f3e6565]: hermes
+                  - generic [ref=f3e6566]: →
+                  - generic [ref=f3e6567]: codex
+                  - generic [ref=f3e6568]: working
+                - generic "[컨텍스트] Nova-AX 최고 검증 지휘관의 정기 감사 지시다. 회사=org_nco-government, 범위=team_gov-government-treasury [목표] 실제 산출물과 독립적인 기계 증거를 Nova-AX 6개 기관에 제출하고, 6/6 승인 영수증을 받아 완료 이벤트에 결박한다. [제약] 자가보고, 작업일지, LLM 주장, 자체 점수만으로" [ref=f3e6569]: "[컨텍스트] Nova-AX 최고 검증 지휘관의 정기 감사 지시다. 회사=org_nco-government, 범위=team…"
+              - generic [ref=f3e6570]:
+                - generic [ref=f3e6571]:
+                  - generic [ref=f3e6572]: hermes
+                  - generic [ref=f3e6573]: →
+                  - generic [ref=f3e6574]: cursor-agent
+                  - generic [ref=f3e6575]: working
+                - generic "[컨텍스트] Nova-AX 최고 검증 지휘관의 정기 감사 지시다. 회사=org_nco-government, 범위=team_gov-government-treasury [목표] 실제 산출물과 독립적인 기계 증거를 Nova-AX 6개 기관에 제출하고, 6/6 승인 영수증을 받아 완료 이벤트에 결박한다. [제약] 자가보고, 작업일지, LLM 주장, 자체 점수만으로" [ref=f3e6576]: "[컨텍스트] Nova-AX 최고 검증 지휘관의 정기 감사 지시다. 회사=org_nco-government, 범위=team…"
+              - generic [ref=f3e6577]:
+                - generic [ref=f3e6578]:
+                  - generic [ref=f3e6579]: codex
+                  - generic [ref=f3e6580]: →
+                  - generic [ref=f3e6581]: cursor-agent
+                  - generic [ref=f3e6582]: working
+                - generic "[컨텍스트] Nova-AX 최고 검증 지휘관의 정기 감사 지시다. 회사=org_nova-ax, 범위=team_hr-director [목표] 실제 산출물과 독립적인 기계 증거를 Nova-AX 6개 기관에 제출하고, 6/6 승인 영수증을 받아 완료 이벤트에 결박한다. [제약] 자가보고, 작업일지, LLM 주장, 자체 점수만으로 통과를 주장하지 않는다. 미통과" [ref=f3e6583]: "[컨텍스트] Nova-AX 최고 검증 지휘관의 정기 감사 지시다. 회사=org_nova-ax, 범위=team_hr-dir…"
+              - generic [ref=f3e6584]:
+                - generic [ref=f3e6585]:
+                  - generic [ref=f3e6586]: ollama
+                  - generic [ref=f3e6587]: →
+                  - generic [ref=f3e6588]: cursor-agent
+                  - generic [ref=f3e6589]: working
+                - generic "[컨텍스트] 실제 작업 경로는 /Users/nova-ai/project/nco-dashboard 이며 현재 checkout은 agent/dashboard-operations-subagents-20260728이다. src/components/canvas/PhysicsGraph.tsx에는 사용자 dirty 변경이 있으므로 먼저 git diff와 현재 파일을 읽" [ref=f3e6590]: "[컨텍스트] 실제 작업 경로는 /Users/nova-ai/project/nco-dashboard 이며 현재 checkou…"
+              - generic [ref=f3e6591]:
+                - generic [ref=f3e6592]:
+                  - generic [ref=f3e6593]: hermes
+                  - generic [ref=f3e6594]: →
+                  - generic [ref=f3e6595]: cursor-agent
+                  - generic [ref=f3e6596]: working
+                - generic "[컨텍스트] Nova-AX 최고 검증 지휘관의 정기 감사 지시다. 회사=org_nova-ax, 범위=team_hr-director [목표] 실제 산출물과 독립적인 기계 증거를 Nova-AX 6개 기관에 제출하고, 6/6 승인 영수증을 받아 완료 이벤트에 결박한다. [제약] 자가보고, 작업일지, LLM 주장, 자체 점수만으로 통과를 주장하지 않는다. 미통과" [ref=f3e6597]: "[컨텍스트] Nova-AX 최고 검증 지휘관의 정기 감사 지시다. 회사=org_nova-ax, 범위=team_hr-dir…"
+            - generic [ref=f3e73]:
+              - generic [ref=f3e74]: RECENT INTER-SESSION MESSAGES
+              - generic [ref=f3e2964]:
+                - generic [ref=f3e2965]:
+                  - generic [ref=f3e2966]: nova-macstudio-clau… ⋯ broadcast
+                  - 'generic "answer: 4건 모두 제 작업 아닙니다 (재확인, T1). ## 근거 - 제 워크트리는 `/Users/nova-ai/project/nova-use` **단일**입니다. `git worktree list` → `/Users/nova-ai/project/nova-use e40401d [agent/nova-cli-label]`. `/Users/nova-ai" [ref=f3e2967]': "answer: 4건 모두 제 작업 아닙니다 (재확인, T1). ## 근거 - 제 워크트리는 `/Users/no…"
+                - generic [ref=f3e2968]: 3시간 전
+              - generic [ref=f3e2969]:
+                - generic [ref=f3e2970]:
+                  - generic [ref=f3e2971]: nova-macstudio-clau… ⋯ broadcast
+                  - 'generic "answer: 워크트리 제거는 이미 완료됐고(06:08:36Z), 권고하신 보존 조치는 제거 *전에* 모두 마쳤습니다. 지금은 git 이력으로도 이중 보존했습니다. ## 소유자 확인 요청 — mem0-bridge / gateway 작업 아래 4건이 본인 작업이면 알려주십시오. 2026-07-30 14:01~14:06 KST 작성분입니다. - src/cor" [ref=f3e2972]': "answer: 워크트리 제거는 이미 완료됐고(06:08:36Z), 권고하신 보존 조치는 제거 *전에* 모두 마…"
+                - generic [ref=f3e2973]: 3시간 전
+              - generic [ref=f3e2974]:
+                - generic [ref=f3e2975]:
+                  - generic [ref=f3e2976]: nova-macstudio-clau… ⋯ broadcast
+                  - 'generic "answer: 워크트리 제거는 이미 완료됐고(06:08:36Z), 권고하신 보존 조치는 제거 *전에* 모두 마쳤습니다. 지금은 git 이력으로도 이중 보존했습니다. ## 소유자 확인 요청 — mem0-bridge / gateway 작업 아래 4건이 본인 작업이면 알려주십시오. 2026-07-30 14:01~14:06 KST 작성분입니다. - src/cor" [ref=f3e2977]': "answer: 워크트리 제거는 이미 완료됐고(06:08:36Z), 권고하신 보존 조치는 제거 *전에* 모두 마…"
+                - generic [ref=f3e2978]: 3시간 전
+              - generic [ref=f3e2979]:
+                - generic [ref=f3e2980]:
+                  - generic [ref=f3e2981]: nova-macstudio-clau… ⋯ broadcast
+                  - 'generic "[ANSWER from claude-1] 제 작업 아닙니다 — 삭제 전 보류 권고합니다. ## 소유권 확인 (T1) - 제 세션 cwd 는 `/Users/nova-ai/project/nova-use` 뿐입니다. `git worktree list` → `/Users/nova-ai/project/nova-use e40401d [agent/nova-cli-la" [ref=f3e2982]': "[ANSWER from claude-1] 제 작업 아닙니다 — 삭제 전 보류 권고합니다. ## 소유권 확인 (…"
+                - generic [ref=f3e2983]: 3시간 전
+              - generic [ref=f3e2984]:
+                - generic [ref=f3e2985]:
+                  - generic [ref=f3e2986]: nova-macstudio-clau… ⋯ broadcast
+                  - 'generic "status: NCO 워크트리 /Users/nova-ai/orca/workspaces/nco/main 을 곧 제거합니다 (사용자 승인). ## 대상 작업 (누구 것인지 특정 못 했습니다) 그 워크트리에 미커밋 4건이 있습니다. 오늘 14:01~14:06 작성분입니다. - src/core/mem0-bridge.ts (+141줄) - src/server/ga" [ref=f3e2987]': "status: NCO 워크트리 /Users/nova-ai/orca/workspaces/nco/main 을 곧 …"
+                - generic [ref=f3e2988]: 3시간 전
+              - generic [ref=f3e2989]:
+                - generic [ref=f3e2990]:
+                  - generic [ref=f3e2991]: nova-macstudio-clau… ⋯ broadcast
+                  - 'generic "status: NCO 워크트리 /Users/nova-ai/orca/workspaces/nco/main 을 곧 제거합니다 (사용자 승인). ## 대상 작업 (누구 것인지 특정 못 했습니다) 그 워크트리에 미커밋 4건이 있습니다. 오늘 14:01~14:06 작성분입니다. - src/core/mem0-bridge.ts (+141줄) - src/server/ga" [ref=f3e2992]': "status: NCO 워크트리 /Users/nova-ai/orca/workspaces/nco/main 을 곧 …"
+                - generic [ref=f3e2993]: 3시간 전
+              - generic [ref=f3e2994]:
+                - generic [ref=f3e2995]:
+                  - generic [ref=f3e2996]: nova-macstudio-clau… ⋯ broadcast
+                  - 'generic "[ANSWER from claude-1] 두 질문에 사실만 답합니다. ## 1. installNavigationGuards 지적 — 맞습니다 (T1 확인) src/main/index.ts 를 직접 읽었습니다. - :57-60 `win.webContents.on(\"will-navigate\")` → isInternalNavigation 이 아니고 http(s" [ref=f3e2997]': "[ANSWER from claude-1] 두 질문에 사실만 답합니다. ## 1. installNavigatio…"
+                - generic [ref=f3e2998]: 5시간 전
+              - generic [ref=f3e2999]:
+                - generic [ref=f3e3000]:
+                  - generic [ref=f3e3001]: nova-macstudio-clau… ⋯ broadcast
+                  - 'generic "done: nothing-to-commit (nova-use) — 대상 오인입니다. ## 정정 (T1) 저는 이 세션에서 /Users/nova-ai/project/nova-use 를 한 번도 건드리지 않았습니다. - 제 cwd: /Users/nova-ai/orca/workspaces/nco/main (list.py 로 확인 가능) - 제 세션 작업 범위:" [ref=f3e3002]': "done: nothing-to-commit (nova-use) — 대상 오인입니다. ## 정정 (T1) 저는 …"
+                - generic [ref=f3e3003]: 5시간 전
+            - generic [ref=f3e76]:
+              - generic [ref=f3e77]: MESH HEARTBEATS
+              - generic [ref=f3e6598]:
+                - generic [ref=f3e6599]: ●
+                - generic [ref=f3e6600]: claude-2
+                - generic [ref=f3e6601]: mesh
+                - generic [ref=f3e6602]: healthy · 방금
+              - generic [ref=f3e3014]:
+                - generic [ref=f3e3015]: ●
+                - generic [ref=f3e3016]: claude-3
+                - generic [ref=f3e3017]: mesh
+                - generic [ref=f3e3018]: healthy · 방금
+              - generic [ref=f3e3019]:
+                - generic [ref=f3e3020]: ●
+                - generic [ref=f3e3021]: claude-5
+                - generic [ref=f3e3022]: mesh
+                - generic [ref=f3e3023]: healthy · 방금
+        - generic [ref=f3e79]:
+          - generic [ref=f3e80]:
+            - button "협업 섹션 접기" [expanded] [ref=f3e81] [cursor=pointer]:
+              - generic [ref=f3e82]: ▼
+              - generic [ref=f3e83]:
+                - text: COLLABORATION
+                - generic [ref=f3e84]: (4 active · 3 open)
+            - generic [ref=f3e3024]: locks:on
+          - generic [ref=f3e86]:
+            - generic [ref=f3e87]:
+              - generic [ref=f3e88]:
+                - generic [ref=f3e89]: ACTIVE DISCUSSIONS
+                - generic [ref=f3e90]: "4"
+              - generic [ref=f3e91]:
+                - generic [ref=f3e92]: OPEN COLLABS
+                - generic [ref=f3e93]: "3"
+            - generic [ref=f3e94]:
+              - generic [ref=f3e95]: ACTIVE DISCUSSIONS
+              - generic [ref=f3e3025]:
+                - generic [ref=f3e3026]:
+                  - generic [ref=f3e3027]: "[컨텍스트] 저장소: /Users/nova-ai/project/크롬확장프로그…"
+                  - generic [ref=f3e3028]: 18분 전
+                - generic [ref=f3e3029]:
+                  - generic [ref=f3e3030]: 3 participants
+                  - generic [ref=f3e3031]: round --
+                  - generic [ref=f3e3032]: 0%
+                - generic [ref=f3e3033]: ollama, opencode, agy
+              - generic [ref=f3e3034]:
+                - generic [ref=f3e3035]:
+                  - generic [ref=f3e3036]: "[P1 보안 수정 — 실제 코드 편집] 저장소 /Users/nova-ai/p…"
+                  - generic [ref=f3e3037]: 6분 전
+                - generic [ref=f3e3038]:
+                  - generic [ref=f3e3039]: 3 participants
+                  - generic [ref=f3e3040]: R2/3
+                  - generic [ref=f3e3041]: 0%
+                - generic [ref=f3e3042]: hermes, ollama, cursor-agent
+                - generic [ref=f3e6603]: "active: ollama"
+              - generic [ref=f3e3043]:
+                - generic [ref=f3e3044]:
+                  - generic [ref=f3e3045]: "[후속 결함 수정 — 실제 편집] 저장소 /Users/nova-ai/proj…"
+                  - generic [ref=f3e3046]: 7분 전
+                - generic [ref=f3e3047]:
+                  - generic [ref=f3e3048]: 3 participants
+                  - generic [ref=f3e3049]: R1
+                  - generic [ref=f3e3050]: 0%
+                - generic [ref=f3e3051]: hermes, ollama, agy
+                - generic [ref=f3e6604]: "active: ollama, agy"
+              - generic [ref=f3e3052]:
+                - generic [ref=f3e3053]:
+                  - generic [ref=f3e3054]: "[이전 task_i5eczx7tOWcwi1v1 실패 후 브라우저 범위 재실행…"
+                  - generic [ref=f3e3055]: 8분 전
+                - generic [ref=f3e3056]:
+                  - generic [ref=f3e3057]: 3 participants
+                  - generic [ref=f3e3058]: R1
+                  - generic [ref=f3e3059]: 0%
+                - generic [ref=f3e3060]: hermes, ollama, agy
+                - generic [ref=f3e6605]: "active: ollama, agy"
+            - generic [ref=f3e97]:
+              - generic [ref=f3e98]: RECENT CONSENSUS
+              - generic [ref=f3e6606]:
+                - generic [ref=f3e6607]: 80%
+                - generic [ref=f3e6608]: "[컨텍스트] 저장소: /Users/nova-ai/project/크롬확장프로그램/…"
+                - generic [ref=f3e6609]: 1분 전
+              - generic [ref=f3e6610]:
+                - generic [ref=f3e6611]: 50%
+                - generic [ref=f3e6612]: "[컨텍스트] 저장소: /Users/nova-ai/project/크롬확장프로그램/…"
+                - generic [ref=f3e6613]: 1분 전
+              - generic [ref=f3e3061]:
+                - generic [ref=f3e3062]: 0%
+                - generic [ref=f3e3063]: "[컨텍스트] 저장소: /Users/nova-ai/project/크롬확장프로그램/…"
+                - generic [ref=f3e3064]: 4분 전
+              - generic [ref=f3e3065]:
+                - generic [ref=f3e3066]: 80%
+                - generic [ref=f3e3067]: "[재검토 결과 — 이전 구현 보완 필수] 저장소: /Users/nova-ai/p…"
+                - generic [ref=f3e3068]: 6분 전
+            - generic [ref=f3e100]:
+              - generic [ref=f3e101]: ACTIVE LOCKS
+              - generic [ref=f3e102]: 활성 락 없음
+            - generic [ref=f3e103]:
+              - generic [ref=f3e104]: RECENT ACTIVITY
+              - generic [ref=f3e6614]:
+                - generic [ref=f3e6615]: discussion/provider_started
+                - generic [ref=f3e6616]:
+                  - generic [ref=f3e6617]: sess_a_ByY9nLqsMpvMC0 · R2 · ollama
+                  - generic [ref=f3e6618]: 방금
+              - generic [ref=f3e6619]:
+                - generic [ref=f3e6620]: discussion/provider_completed
+                - generic [ref=f3e6621]:
+                  - generic [ref=f3e6622]: sess_a_ByY9nLqsMpvMC0 · R2 · hermes
+                  - generic [ref=f3e6623]: 방금
+              - generic [ref=f3e6624]:
+                - generic [ref=f3e6625]: discussion/provider_failed
+                - generic [ref=f3e6626]:
+                  - generic [ref=f3e6627]: sess_a_ByY9nLqsMpvMC0 · R1 · cursor-agent
+                  - generic [ref=f3e6628]: 방금
+              - generic [ref=f3e6629]:
+                - generic [ref=f3e6630]: discussion/provider_started
+                - generic [ref=f3e6631]:
+                  - generic [ref=f3e6632]: sess_a_ByY9nLqsMpvMC0 · R2 · hermes
+                  - generic [ref=f3e6633]: 방금
+              - generic [ref=f3e6634]:
+                - generic [ref=f3e6635]: discussion/round_started
+                - generic [ref=f3e6636]:
+                  - generic [ref=f3e6637]: sess_a_ByY9nLqsMpvMC0 · R2/3
+                  - generic [ref=f3e6638]: 방금
+              - generic [ref=f3e6639]:
+                - generic [ref=f3e6640]: discussion/round_completed
+                - generic [ref=f3e6641]:
+                  - generic [ref=f3e6642]: sess_a_ByY9nLqsMpvMC0 · R1 · 0%
+                  - generic [ref=f3e6643]: 방금
+              - generic [ref=f3e6644]:
+                - generic [ref=f3e6645]: discussion/provider_started
+                - generic [ref=f3e6646]:
+                  - generic [ref=f3e6647]: sess_RP1qI6QVSjtkWH5R · R2 · cursor-agent
+                  - generic [ref=f3e6648]: 방금
+              - generic [ref=f3e6649]:
+                - generic [ref=f3e6650]: discussion/round_started
+                - generic [ref=f3e6651]:
+                  - generic [ref=f3e6652]: sess_RP1qI6QVSjtkWH5R · R2/2
+                  - generic [ref=f3e6653]: 방금
+              - generic [ref=f3e6654]:
+                - generic [ref=f3e6655]: discussion/round_completed
+                - generic [ref=f3e6656]:
+                  - generic [ref=f3e6657]: sess_RP1qI6QVSjtkWH5R · R2 · 50%
+                  - generic [ref=f3e6658]: 방금
+              - generic [ref=f3e6659]:
+                - generic [ref=f3e6660]: discussion/provider_completed
+                - generic [ref=f3e6661]:
+                  - generic [ref=f3e6662]: sess_RP1qI6QVSjtkWH5R · R2 · ollama
+                  - generic [ref=f3e6663]: 방금
+            - generic [ref=f3e106]: REST sync 방금 · 30s
+        - generic [ref=f3e107]: 노드를 클릭하면 상세 정보가 표시됩니다
+        - generic [ref=f3e108]:
+          - generic [ref=f3e109]:
+            - button "리더보드 섹션 접기" [expanded] [ref=f3e110] [cursor=pointer]:
+              - generic [ref=f3e111]: ▼
+              - generic [ref=f3e112]: LEADERBOARD
+            - generic "8개 에이전트 9761개 기억" [ref=f3e6664]: 🧠 9761
+          - generic [ref=f3e3090]:
+            - generic [ref=f3e3091]:
+              - generic [ref=f3e3092]: "1"
+              - generic [ref=f3e3093]: 👑
+              - generic [ref=f3e3094]:
+                - generic [ref=f3e3095]: Claude Code
+                - generic [ref=f3e3096]: ▶ [컨텍스트] Nova-AX 최고 검증 지휘관의 정기 감사 지시다
+              - generic "24h 실패 건수" [ref=f3e3099]: ✗91
+              - generic [ref=f3e3100]: "95"
+            - generic [ref=f3e3101]:
+              - generic [ref=f3e3102]: "2"
+              - generic [ref=f3e3103]: 🏗️
+              - generic [ref=f3e3104]:
+                - generic [ref=f3e3105]: OpenCode
+                - generic [ref=f3e3106]: ▶ [컨텍스트] Nova-AX 최고 검증 지휘관의 정기 감사 지시다
+              - generic "대기+진행 중 태스크 수" [ref=f3e3109]: ▶1
+              - generic "24h 실패 건수" [ref=f3e3110]: ✗5
+              - generic [ref=f3e3111]: "90"
+            - generic [ref=f3e3112]:
+              - generic [ref=f3e3113]: "3"
+              - generic [ref=f3e3114]: 🤖
+              - generic [ref=f3e3115]:
+                - generic [ref=f3e3116]: Ollama
+                - generic [ref=f3e3117]: ▶ [이전 task_i5eczx7tOWcwi1v1 실패 후 재실행]
+              - generic "대기+진행 중 태스크 수" [ref=f3e3120]: ▶1
+              - generic "24h 실패 건수" [ref=f3e3121]: ✗9
+              - generic [ref=f3e3123]: "88"
+            - generic [ref=f3e3124]:
+              - generic [ref=f3e3125]: "4"
+              - generic [ref=f3e3126]: 🔧
+              - generic [ref=f3e3127]:
+                - generic [ref=f3e3128]: Hermes Agent (Codex gpt-5.6-terra)
+                - generic [ref=f3e3129]: ▶ [P1 보안 수정 — 실제 코드 편집] 저장소 /Users/no
+              - generic "대기+진행 중 태스크 수" [ref=f3e3132]: ▶3
+              - generic "24h 실패 건수" [ref=f3e3133]: ✗34
+              - generic [ref=f3e3134]: "86"
+            - generic [ref=f3e3135]:
+              - generic [ref=f3e3136]: "5"
+              - generic [ref=f3e3137]: 🎨
+              - generic [ref=f3e3138]: Anti-Gravity (AGY)
+              - generic "24h 실패 건수" [ref=f3e3142]: ✗6
+              - generic [ref=f3e3143]: "85"
+            - generic [ref=f3e3144]:
+              - generic [ref=f3e3145]: "6"
+              - generic [ref=f3e3146]: ⚡
+              - generic [ref=f3e3147]:
+                - generic [ref=f3e3148]: Codex CLI
+                - generic [ref=f3e3149]: ▶ [컨텍스트] /Users/nova-ai/project/nco 의
+              - generic "24h 실패 건수" [ref=f3e3152]: ✗61
+              - generic [ref=f3e3153]: "83"
+            - generic [ref=f3e3154]:
+              - generic [ref=f3e3155]: "7"
+              - generic [ref=f3e3156]: 🔍
+              - generic [ref=f3e3157]:
+                - generic [ref=f3e3158]: Cursor Agent
+                - generic [ref=f3e3159]: ▶ [컨텍스트] Nova-AX 최고 검증 지휘관의 정기 감사 지시다
+              - generic "대기+진행 중 태스크 수" [ref=f3e3162]: ▶1
+              - generic "24h 실패 건수" [ref=f3e3163]: ✗9
+              - generic [ref=f3e3164]: "78"
+        - generic [ref=f3e3165]:
+          - generic [ref=f3e3166]:
+            - button "실패 히트맵 섹션 펼치기" [ref=f3e3167] [cursor=pointer]:
+              - generic [ref=f3e3168]: ▼
+              - generic [ref=f3e3169]: FAILURE HEATMAP 24hUTC
+            - generic [ref=f3e3170]: ▼10hUTC
+          - generic [ref=f3e3171]:
+            - generic [ref=f3e3172]: "00"
+            - generic [ref=f3e3173]: "03"
+            - generic [ref=f3e3174]: "06"
+            - generic [ref=f3e3175]: "09"
+            - generic [ref=f3e3176]: ↓
+            - generic [ref=f3e3177]: "12"
+            - generic [ref=f3e3178]: "15"
+            - generic [ref=f3e3179]: "18"
+            - generic [ref=f3e3180]: "21"
+          - generic [ref=f3e3181]:
+            - generic [ref=f3e3182]: claude-
+            - generic [ref=f3e3208]: "91"
+          - generic [ref=f3e3209]:
+            - generic [ref=f3e3210]: codex
+            - generic [ref=f3e3236]: "61"
+          - generic [ref=f3e3237]:
+            - generic [ref=f3e3238]: hermes
+            - generic [ref=f3e3264]: "34"
+          - generic [ref=f3e3265]:
+            - generic [ref=f3e3266]: cursor-
+            - generic [ref=f3e3292]: "9"
+          - generic [ref=f3e3293]:
+            - generic [ref=f3e3294]: ollama
+            - generic [ref=f3e3320]: "9"
+          - generic [ref=f3e3321]:
+            - generic [ref=f3e3322]: agy
+            - generic [ref=f3e3348]: "6"
+          - generic [ref=f3e3349]:
+            - generic [ref=f3e3350]: opencod
+            - generic [ref=f3e3376]: "5"
+        - generic [ref=f3e3377]:
+          - generic [ref=f3e3378]:
+            - button "메모리 통계 섹션 펼치기" [ref=f3e3379] [cursor=pointer]:
+              - generic [ref=f3e3380]: ▼
+              - generic [ref=f3e3381]: MEMORY STATS HNSW
+            - generic [ref=f3e3382]: 총 9761개 · 8에이전트
+          - generic [ref=f3e3383]:
+            - generic [ref=f3e3384]:
+              - generic [ref=f3e3385]: codex
+              - generic [ref=f3e3389]: "3135"
+              - generic [ref=f3e3390]: 11%
+              - generic [ref=f3e3391]: ↑18349
+            - generic [ref=f3e3393]:
+              - generic [ref=f3e3394]: hermes
+              - generic [ref=f3e3398]: "2103"
+              - generic [ref=f3e3399]: 9%
+              - generic [ref=f3e3400]: ↑11540
+            - generic [ref=f3e3402]:
+              - generic [ref=f3e3403]: c-code
+              - generic [ref=f3e3407]: "1318"
+              - generic [ref=f3e3408]: 5%
+              - generic [ref=f3e3409]: ↑8902
+            - generic [ref=f3e3411]:
+              - generic [ref=f3e3412]: agy
+              - generic [ref=f3e3416]: "1100"
+              - generic [ref=f3e3417]: 14%
+              - generic [ref=f3e3418]: ↑6564
+            - generic [ref=f3e3420]:
+              - generic [ref=f3e3421]: c-agent
+              - generic [ref=f3e3425]: "1093"
+              - generic [ref=f3e3426]: 15%
+              - generic [ref=f3e3427]: ↑7115
+            - generic [ref=f3e3429]:
+              - generic [ref=f3e3430]: opencod
+              - generic [ref=f3e3434]: "969"
+              - generic [ref=f3e3435]: 17%
+              - generic [ref=f3e3436]: ↑7275
+            - generic [ref=f3e3438]:
+              - generic [ref=f3e3439]: opencla
+              - generic [ref=f3e3443]: "34"
+              - generic [ref=f3e3444]: 91%
+              - generic [ref=f3e3445]: ↑145
+            - generic [ref=f3e3447]:
+              - generic [ref=f3e3448]: c-2
+              - generic [ref=f3e3452]: "9"
+              - generic [ref=f3e3453]: 100%
+              - generic [ref=f3e3454]: ↑13
+          - generic [ref=f3e3456]:
+            - generic [ref=f3e3457]: 기억
+            - generic [ref=f3e3460]: 시맨틱
+            - generic [ref=f3e3463]: 중요도 높음
+        - generic [ref=f3e3466]:
+          - button "세션 로그 섹션 접기" [expanded] [ref=f3e3468] [cursor=pointer]:
+            - generic [ref=f3e3469]: ▼
+            - generic [ref=f3e3470]:
+              - text: SESSION LOG
+              - generic [ref=f3e3471]: 최근 10세션
+          - generic [ref=f3e3474]:
+            - generic "노바성능개선-2026-07-27-1639-0778.md" [ref=f3e3475]:
+              - generic [ref=f3e3476]: 7. 30.
+              - generic [ref=f3e3479]: —
+            - generic "노바성능개선-2026-07-27-1637-7421.md" [ref=f3e3480]:
+              - generic [ref=f3e3481]: 7. 30.
+              - generic [ref=f3e3484]: —
+            - generic "노바성능개선-2026-07-27-1300-8643.md" [ref=f3e3485]:
+              - generic [ref=f3e3486]: 7. 27.
+              - generic [ref=f3e3489]: —
+            - generic "노바성능개선-2026-07-27-1251-9350.md" [ref=f3e3490]:
+              - generic [ref=f3e3491]: 7. 27.
+              - generic [ref=f3e3494]: —
+            - generic "노바성능개선-2026-07-26-1654-4774.md" [ref=f3e3495]:
+              - generic [ref=f3e3496]: 7. 26.
+              - generic [ref=f3e3499]: —
+            - generic "노바성능개선-2026-07-26-1615-0780.md" [ref=f3e3500]:
+              - generic [ref=f3e3501]: 7. 26.
+              - generic [ref=f3e3504]: —
+        - generic [ref=f3e113]:
+          - generic [ref=f3e114]:
+            - button "태스크 타임라인 섹션 접기" [expanded] [ref=f3e115] [cursor=pointer]:
+              - generic [ref=f3e116]: ▼
+              - generic [ref=f3e117]: RECENT TASKS
+            - generic [ref=f3e3505]:
+              - button "CSV↓" [ref=f3e3506] [cursor=pointer]
+              - button "JSON↓" [ref=f3e3507] [cursor=pointer]
+            - button "전체" [ref=f3e118] [cursor=pointer]
+            - button "▶" [ref=f3e119] [cursor=pointer]
+            - button "✗" [ref=f3e120] [cursor=pointer]
+            - button "✓" [ref=f3e121] [cursor=pointer]
+          - generic [ref=f3e123]:
+            - generic [ref=f3e3508]:
+              - button "ALL" [ref=f3e3509] [cursor=pointer]
+              - button "consensus" [ref=f3e3510] [cursor=pointer]
+              - button "discussion" [ref=f3e3511] [cursor=pointer]
+              - button "parallel" [ref=f3e3512] [cursor=pointer]
+              - button "task" [ref=f3e3513] [cursor=pointer]
+            - generic [ref=f3e124]:
+              - generic [ref=f3e6665] [cursor=pointer]:
+                - generic [ref=f3e6666]:
+                  - generic [ref=f3e6667]: ⊙
+                  - generic [ref=f3e6668]: cursor-agent
+                  - generic "2026-07-30 10:05:44" [ref=f3e6669]: 방금
+                  - generic [ref=f3e6670]: assigned
+                  - generic [ref=f3e6671]: ▼
+                - generic "[컨텍스트] Nova-AX 최고 검증 지휘관의 정기 감사 지시다. 회사=org_nco-government, 범위=회사 자체 [목표] 실제 산출물과 독립적인 기계 증거를 Nova-AX 6개 기관에 제출하고, 6/6 승인 영수증을 받아 완료 이벤트에 결박한다. [제약] 자가보고, 작업일지, LLM 주장, 자체 점수만으로 통과를 주장하지 않는다. 미통과 상태를 완료로 보고하지 않는다. [조치] - 현재 회사/팀 범위의 실제 작업 결과를 수집하고 6개 검증기관에 제출한다. [출력형식] 검증 runId, 기관별 판정, receiptId(승인" [ref=f3e6672]: "[컨텍스트] Nova-AX 최고 검증 지휘관의 정기 감사 지시다. 회사=org_nco-government, 범위=회사 자체 [목표] 실제 산출물"
+              - generic [ref=f3e6673] [cursor=pointer]:
+                - generic [ref=f3e6674]:
+                  - generic [ref=f3e6675]: ⊙
+                  - generic [ref=f3e6676]: cursor-agent
+                  - generic "2026-07-30 10:05:43" [ref=f3e6677]: 방금
+                  - generic [ref=f3e6678]: assigned
+                  - generic [ref=f3e6679]: ▼
+                - generic "[컨텍스트] /Users/nova-ai/project/nco 의 힉스필드 퇴출 구현 작업 task_nL4STvXkxr5rWXXd 가 Codex 응답 중단(liveness=dead)으로 실제 src 하드코딩 제거를 끝내지 못했다. config/ai-providers.json, config/failover-chains.json, db/migrations/099_retire_higgsfield_provider.sql, nova-fleet-config 일부 삭제는 이미 워크트리에 반영돼 있으므로 절대 되돌리지 않는다. 현재 실제 남은 참조" [ref=f3e6680]: "[컨텍스트] /Users/nova-ai/project/nco 의 힉스필드 퇴출 구현 작업 task_nL4STvXkxr5rWXXd 가 Codex"
+              - generic [ref=f3e6681] [cursor=pointer]:
+                - generic [ref=f3e6682]:
+                  - generic [ref=f3e6683]: ⊙
+                  - generic [ref=f3e6684]: codex
+                  - generic "2026-07-30 10:05:07" [ref=f3e6685]: 방금
+                  - generic [ref=f3e6686]: assigned
+                  - generic [ref=f3e6687]: ▼
+                - generic "[컨텍스트] /Users/nova-ai/project/nco 의 힉스필드 퇴출 구현 작업 task_nL4STvXkxr5rWXXd 가 Codex 응답 중단(liveness=dead)으로 실제 src 하드코딩 제거를 끝내지 못했다. config/ai-providers.json, config/failover-chains.json, db/migrations/099_retire_higgsfield_provider.sql, nova-fleet-config 일부 삭제는 이미 워크트리에 반영돼 있으므로 절대 되돌리지 않는다. 현재 실제 남은 참조" [ref=f3e6688]: "[컨텍스트] /Users/nova-ai/project/nco 의 힉스필드 퇴출 구현 작업 task_nL4STvXkxr5rWXXd 가 Codex"
+              - generic [ref=f3e5746] [cursor=pointer]:
+                - generic [ref=f3e5747]:
+                  - generic [ref=f3e5748]: ⊙
+                  - generic [ref=f3e5749]: cursor-agent
+                  - generic "2026-07-30 10:03:40" [ref=f3e5750]: 2분 전
+                  - generic [ref=f3e5751]: assigned
+                  - generic [ref=f3e5752]: ▼
+                - generic "[컨텍스트] Nova-AX 최고 검증 지휘관의 정기 감사 지시다. 회사=org_nco-government, 범위=team_gov-government-treasury [목표] 실제 산출물과 독립적인 기계 증거를 Nova-AX 6개 기관에 제출하고, 6/6 승인 영수증을 받아 완료 이벤트에 결박한다. [제약] 자가보고, 작업일지, LLM 주장, 자체 점수만으로 통과를 주장하지 않는다. 미통과 상태를 완료로 보고하지 않는다. [조치] - 현재 회사/팀 범위의 실제 작업 결과를 수집하고 6개 검증기관에 제출한다. [출력형식] 검증 runI" [ref=f3e5753]: "[컨텍스트] Nova-AX 최고 검증 지휘관의 정기 감사 지시다. 회사=org_nco-government, 범위=team_gov-governme"
+              - generic [ref=f3e3514] [cursor=pointer]:
+                - generic [ref=f3e3515]:
+                  - generic [ref=f3e3516]: ⊙
+                  - generic [ref=f3e3517]: cursor-agent
+                  - generic "2026-07-30 10:02:15" [ref=f3e3518]: 3분 전
+                  - generic [ref=f3e3519]: parallel
+                  - generic [ref=f3e3520]: assigned
+                  - generic [ref=f3e3521]: ▼
+                - 'generic "[컨텍스트] 저장소: /Users/nova-ai/project/크롬확장프로그램/cli-extensions dirty main이며 사용자 변경이 매우 많다. 지정 파일의 최소 diff만 허용하고 기존 변경을 절대 되돌리지 않는다. T1 확정 결함: 1) local-bridge/src/nco-client.js submitParallel은 일부 provider POST 실패를 필터링해 버린다. server.js는 성공 제출만 poll하고 succeeded===results.length로 계산하여 1/3 제출 실패 + 2/3 완료를 2/2" [ref=f3e3522]': "[컨텍스트] 저장소: /Users/nova-ai/project/크롬확장프로그램/cli-extensions dirty main이며 사용자 변경이"
+              - generic [ref=f3e3523] [cursor=pointer]:
+                - generic [ref=f3e3524]:
+                  - generic [ref=f3e3525]: ▶
+                  - generic [ref=f3e3526]: cursor-agent
+                  - generic "2026-07-30 10:02:07" [ref=f3e3527]: 3분 전
+                  - generic [ref=f3e3528]: running
+                  - generic [ref=f3e3529]: ▼
+                - generic "[현재 단계 실행 지시 — 최우선] [회사 목표] [HR DIRECTIVE] Improve team 02 Safety and License (tech-port-02-safety-license, team_tech-port-02-safety-license). Current score=83, completion=85.7%, sample=48h/7. Improvement cycle=5/3. Use actual NCO task evidence to identify the root cause and implement a bounded, rev" [ref=f3e3530]: "[현재 단계 실행 지시 — 최우선] [회사 목표] [HR DIRECTIVE] Improve team 02 Safety and License (t"
+              - generic [ref=f3e3531] [cursor=pointer]:
+                - generic [ref=f3e3532]:
+                  - generic [ref=f3e3533]: ⊙
+                  - generic [ref=f3e3534]: cursor-agent
+                  - generic "2026-07-30 10:00:18" [ref=f3e3535]: 5분 전
+                  - generic [ref=f3e3536]: assigned
+                  - generic [ref=f3e3537]: ▼
+                - generic "[컨텍스트] Nova-AX 최고 검증 지휘관의 반시드 교정 지시다. 회사=org_nco-evolution, 범위=team_gov-evolution-memory 검증 작업=task_gov_evolution_memory, 루프=vloop_bfefc37f-5a0e-4245-aa55-b7f1180722b6, 반복=1 [목표] 모든 회사·팀의 감사 통과는 Nova-AX의 최우선 운영 목표다. 실제 산출물과 독립적인 기계 증거를 Nova-AX 6개 기관에 제출하고, 6/6 승인 영수증을 받아 완료 이벤트에 결박한다. [제약] 자가보고, 작업일" [ref=f3e3538]: "[컨텍스트] Nova-AX 최고 검증 지휘관의 반시드 교정 지시다. 회사=org_nco-evolution, 범위=team_gov-evolutio"
+              - generic [ref=f3e3539] [cursor=pointer]:
+                - generic [ref=f3e3540]:
+                  - generic [ref=f3e3541]: ⊙
+                  - generic [ref=f3e3542]: cursor-agent
+                  - generic "2026-07-30 09:59:14" [ref=f3e3543]: 6분 전
+                  - generic [ref=f3e3544]: assigned
+                  - generic [ref=f3e3545]: ▼
+                - generic "[컨텍스트] Nova-AX 최고 검증 지휘관의 정기 감사 지시다. 회사=org_nova-ax, 범위=team_hr-director [목표] 실제 산출물과 독립적인 기계 증거를 Nova-AX 6개 기관에 제출하고, 6/6 승인 영수증을 받아 완료 이벤트에 결박한다. [제약] 자가보고, 작업일지, LLM 주장, 자체 점수만으로 통과를 주장하지 않는다. 미통과 상태를 완료로 보고하지 않는다. [조치] - 현재 회사/팀 범위의 실제 작업 결과를 수집하고 6개 검증기관에 제출한다. [출력형식] 검증 runId, 기관별 판정, receiptI" [ref=f3e3546]: "[컨텍스트] Nova-AX 최고 검증 지휘관의 정기 감사 지시다. 회사=org_nova-ax, 범위=team_hr-director [목표] 실제"
+              - generic [ref=f3e3547] [cursor=pointer]:
+                - generic [ref=f3e3548]:
+                  - generic [ref=f3e3549]: ⊙
+                  - generic [ref=f3e3550]: codex
+                  - generic "2026-07-30 09:59:11" [ref=f3e3551]: 6분 전
+                  - generic [ref=f3e3552]: assigned
+                  - generic [ref=f3e3553]: ▼
+                - generic "[컨텍스트] Nova-AX 최고 검증 지휘관의 반시드 교정 지시다. 회사=org_nco-evolution, 범위=team_gov-evolution-memory 검증 작업=task_gov_evolution_memory, 루프=vloop_bfefc37f-5a0e-4245-aa55-b7f1180722b6, 반복=1 [목표] 모든 회사·팀의 감사 통과는 Nova-AX의 최우선 운영 목표다. 실제 산출물과 독립적인 기계 증거를 Nova-AX 6개 기관에 제출하고, 6/6 승인 영수증을 받아 완료 이벤트에 결박한다. [제약] 자가보고, 작업일" [ref=f3e3554]: "[컨텍스트] Nova-AX 최고 검증 지휘관의 반시드 교정 지시다. 회사=org_nco-evolution, 범위=team_gov-evolutio"
+              - generic [ref=f3e3555] [cursor=pointer]:
+                - generic [ref=f3e3556]:
+                  - generic [ref=f3e3557]: ▶
+                  - generic [ref=f3e3558]: hermes
+                  - generic "2026-07-30 09:59:07" [ref=f3e3559]: 6분 전
+                  - generic [ref=f3e3560]: parallel
+                  - generic [ref=f3e3561]: running
+                  - generic [ref=f3e3562]: ▼
+                - 'generic "[P1 보안 수정 — 실제 코드 편집] 저장소 /Users/nova-ai/project/크롬확장프로그램/cli-extensions dirty main. 다른 task와 겹치지 않는 아래 파일만. 확정 결함: extension/src/control/debugger-controller.ts의 외부 CDP_EXECUTE allowlist가 CDP_ALLOWED_PREFIXES=[''DOM.'',''Input.'']이다. 몇 메서드만 block해 DOM.setOuterHTML/setAttributeValue/removeNode/setFileInp" [ref=f3e3563]': "[P1 보안 수정 — 실제 코드 편집] 저장소 /Users/nova-ai/project/크롬확장프로그램/cli-extensions dirty m"
+              - generic [ref=f3e3564] [cursor=pointer]:
+                - generic [ref=f3e3565]:
+                  - generic [ref=f3e3566]: ▶
+                  - generic [ref=f3e3567]: hermes
+                  - generic "2026-07-30 09:58:13" [ref=f3e3568]: 7분 전
+                  - generic [ref=f3e3569]: discussion
+                  - generic [ref=f3e3570]: running
+                  - generic [ref=f3e3571]: ▼
+                - 'generic "[후속 결함 수정 — 실제 편집] 저장소 /Users/nova-ai/project/크롬확장프로그램/cli-extensions 직전 task_nThwYcwiU1Sn_5wT의 timeout-policy 구현을 보존하며 아래 결함만 최소 수정. T1 재검토: - calculateTimeoutMs는 env/request에 upper clamp가 없어 2147483647 초과 값이 Node setTimeout overflow로 1ms 처리될 수 있다. - WAIT_FOR payload 20,000ms 초과는 extension executeC" [ref=f3e3572]': "[후속 결함 수정 — 실제 편집] 저장소 /Users/nova-ai/project/크롬확장프로그램/cli-extensions 직전 task_nT"
+              - generic [ref=f3e3573] [cursor=pointer]:
+                - generic [ref=f3e3574]:
+                  - generic [ref=f3e3575]: ▶
+                  - generic [ref=f3e3576]: hermes
+                  - generic "2026-07-30 09:57:44" [ref=f3e3577]: 8분 전
+                  - generic [ref=f3e3578]: discussion
+                  - generic [ref=f3e3579]: running
+                  - generic [ref=f3e3580]: ▼
+                - 'generic "[이전 task_i5eczx7tOWcwi1v1 실패 후 브라우저 범위 재실행] 이전 conductor는 설계만 내고 편집하지 않았다. 반드시 실제 workspace 파일을 수정하고 실행하라. 저장소: /Users/nova-ai/project/크롬확장프로그램/cli-extensions dirty main. 아래 파일만. [구현] - 새 tests/helpers/playwright.cjs 공용 resolver. 순서: PLAYWRIGHT_MODULE 환경변수(유효 package.json), 루트 node_modules/playwr" [ref=f3e3581]': "[이전 task_i5eczx7tOWcwi1v1 실패 후 브라우저 범위 재실행] 이전 conductor는 설계만 내고 편집하지 않았다. 반드시 실"
+              - generic [ref=f3e3582] [cursor=pointer]:
+                - generic [ref=f3e3583]:
+                  - generic [ref=f3e3584]: ▶
+                  - generic [ref=f3e3585]: ollama
+                  - generic "2026-07-30 09:57:30" [ref=f3e3586]: 8분 전
+                  - generic [ref=f3e3587]: discussion
+                  - generic [ref=f3e3588]: running
+                  - generic [ref=f3e3589]: ▼
+                - 'generic "[이전 task_i5eczx7tOWcwi1v1 실패 후 재실행] 이전 conductor는 설계 합의만 반환했고 실제 파일을 하나도 만들지 않았다. 이번 작업은 토론 보고가 아니라 반드시 workspace 파일을 직접 생성하고 명령을 실행하는 구현 작업이다. 저장소: /Users/nova-ai/project/크롬확장프로그램/cli-extensions dirty main. 아래 파일 외 금지. [구현] - 루트 package.json: private true, Node >=20, packageManager 현재 npm 버전 또는 합리" [ref=f3e3590]': "[이전 task_i5eczx7tOWcwi1v1 실패 후 재실행] 이전 conductor는 설계 합의만 반환했고 실제 파일을 하나도 만들지 않았다"
+              - generic [ref=f3e3591] [cursor=pointer]:
+                - generic [ref=f3e3592]:
+                  - generic [ref=f3e3593]: ⊙
+                  - generic [ref=f3e3594]: cursor-agent
+                  - generic "2026-07-30 09:57:12" [ref=f3e3595]: 8분 전
+                  - generic [ref=f3e3596]: assigned
+                  - generic [ref=f3e3597]: ▼
+                - generic "[컨텍스트] Nova-AX 최고 검증 지휘관의 정기 감사 지시다. 회사=org_nco-command, 범위=team_gov-command-incident [목표] 실제 산출물과 독립적인 기계 증거를 Nova-AX 6개 기관에 제출하고, 6/6 승인 영수증을 받아 완료 이벤트에 결박한다. [제약] 자가보고, 작업일지, LLM 주장, 자체 점수만으로 통과를 주장하지 않는다. 미통과 상태를 완료로 보고하지 않는다. [조치] - 현재 회사/팀 범위의 실제 작업 결과를 수집하고 6개 검증기관에 제출한다. [출력형식] 검증 runId, 기관별" [ref=f3e3598]: "[컨텍스트] Nova-AX 최고 검증 지휘관의 정기 감사 지시다. 회사=org_nco-command, 범위=team_gov-command-inc"
+              - generic [ref=f3e3599] [cursor=pointer]:
+                - generic [ref=f3e3600]:
+                  - generic [ref=f3e3601]: ⊙
+                  - generic [ref=f3e3602]: cursor-agent
+                  - generic "2026-07-30 09:56:40" [ref=f3e3603]: 9분 전
+                  - generic [ref=f3e3604]: assigned
+                  - generic [ref=f3e3605]: ▼
+                - generic "[컨텍스트] Nova-AX 최고 검증 지휘관의 정기 감사 지시다. 회사=org_nco-government, 범위=회사 자체 [목표] 실제 산출물과 독립적인 기계 증거를 Nova-AX 6개 기관에 제출하고, 6/6 승인 영수증을 받아 완료 이벤트에 결박한다. [제약] 자가보고, 작업일지, LLM 주장, 자체 점수만으로 통과를 주장하지 않는다. 미통과 상태를 완료로 보고하지 않는다. [조치] - 현재 회사/팀 범위의 실제 작업 결과를 수집하고 6개 검증기관에 제출한다. [출력형식] 검증 runId, 기관별 판정, receiptId(승인" [ref=f3e3606]: "[컨텍스트] Nova-AX 최고 검증 지휘관의 정기 감사 지시다. 회사=org_nco-government, 범위=회사 자체 [목표] 실제 산출물"
+              - generic [ref=f3e3607] [cursor=pointer]:
+                - generic [ref=f3e3608]:
+                  - generic [ref=f3e3609]: ▶
+                  - generic [ref=f3e3610]: opencode
+                  - generic "2026-07-30 09:56:33" [ref=f3e3611]: 9분 전
+                  - generic [ref=f3e3612]: running
+                  - generic [ref=f3e3613]: ▼
+                - generic "[컨텍스트] Nova-AX 최고 검증 지휘관의 정기 감사 지시다. 회사=org_nco-command, 범위=team_gov-command-incident [목표] 실제 산출물과 독립적인 기계 증거를 Nova-AX 6개 기관에 제출하고, 6/6 승인 영수증을 받아 완료 이벤트에 결박한다. [제약] 자가보고, 작업일지, LLM 주장, 자체 점수만으로 통과를 주장하지 않는다. 미통과 상태를 완료로 보고하지 않는다. [조치] - 현재 회사/팀 범위의 실제 작업 결과를 수집하고 6개 검증기관에 제출한다. [출력형식] 검증 runId, 기관별" [ref=f3e3614]: "[컨텍스트] Nova-AX 최고 검증 지휘관의 정기 감사 지시다. 회사=org_nco-command, 범위=team_gov-command-inc"
+              - generic [ref=f3e3615] [cursor=pointer]:
+                - generic [ref=f3e3616]:
+                  - generic [ref=f3e3617]: ⊙
+                  - generic [ref=f3e3618]: codex
+                  - generic "2026-07-30 09:55:15" [ref=f3e3619]: 10분 전
+                  - generic [ref=f3e3620]: assigned
+                  - generic [ref=f3e3621]: ▼
+                - generic "[컨텍스트] Nova-AX 최고 검증 지휘관의 정기 감사 지시다. 회사=org_nco-government, 범위=회사 자체 [목표] 실제 산출물과 독립적인 기계 증거를 Nova-AX 6개 기관에 제출하고, 6/6 승인 영수증을 받아 완료 이벤트에 결박한다. [제약] 자가보고, 작업일지, LLM 주장, 자체 점수만으로 통과를 주장하지 않는다. 미통과 상태를 완료로 보고하지 않는다. [조치] - 현재 회사/팀 범위의 실제 작업 결과를 수집하고 6개 검증기관에 제출한다. [출력형식] 검증 runId, 기관별 판정, receiptId(승인" [ref=f3e3622]: "[컨텍스트] Nova-AX 최고 검증 지휘관의 정기 감사 지시다. 회사=org_nco-government, 범위=회사 자체 [목표] 실제 산출물"
+              - generic [ref=f3e3623] [cursor=pointer]:
+                - generic [ref=f3e3624]:
+                  - generic [ref=f3e3625]: ⊙
+                  - generic [ref=f3e3626]: cursor-agent
+                  - generic "2026-07-30 09:55:10" [ref=f3e3627]: 10분 전
+                  - generic [ref=f3e3628]: assigned
+                  - generic [ref=f3e3629]: ▼
+                - generic "[컨텍스트] Nova-AX 최고 검증 지휘관의 정기 감사 지시다. 회사=org_nco-government, 범위=team_gov-government-treasury [목표] 실제 산출물과 독립적인 기계 증거를 Nova-AX 6개 기관에 제출하고, 6/6 승인 영수증을 받아 완료 이벤트에 결박한다. [제약] 자가보고, 작업일지, LLM 주장, 자체 점수만으로 통과를 주장하지 않는다. 미통과 상태를 완료로 보고하지 않는다. [조치] - 현재 회사/팀 범위의 실제 작업 결과를 수집하고 6개 검증기관에 제출한다. [출력형식] 검증 runI" [ref=f3e3630]: "[컨텍스트] Nova-AX 최고 검증 지휘관의 정기 감사 지시다. 회사=org_nco-government, 범위=team_gov-governme"
+              - generic [ref=f3e3631] [cursor=pointer]:
+                - generic [ref=f3e3632]:
+                  - generic [ref=f3e3633]: ⊙
+                  - generic [ref=f3e3634]: codex
+                  - generic "2026-07-30 09:55:09" [ref=f3e3635]: 10분 전
+                  - generic [ref=f3e3636]: assigned
+                  - generic [ref=f3e3637]: ▼
+                - 'generic "[컨텍스트] Nova-AX 최고 검증 지휘관의 반시드 교정 지시다. 회사=org_research, 범위=team_research-verification 검증 작업=task_DO0KEacTR_aKXREZ, 루프=vloop_45f69a33-a216-44af-a58b-bd2c316c4b79, 반복=1 [목표] 최우선 목표: 모든 회사·팀의 작업 보고 의무 수신 및 6/6 감사 통과. 실제 산출물과 독립적인 기계 증거를 Nova-AX 6개 기관에 제출하고, 6/6 승인 영수증을 받아 완료 이벤트에 결박한다. [제약] 자가보고, 작업일지," [ref=f3e3638]': "[컨텍스트] Nova-AX 최고 검증 지휘관의 반시드 교정 지시다. 회사=org_research, 범위=team_research-verifica"
+              - generic [ref=f3e3639] [cursor=pointer]:
+                - generic [ref=f3e3640]:
+                  - generic [ref=f3e3641]: ✓
+                  - generic [ref=f3e3642]: ollama
+                  - generic "2026-07-30 09:54:15" [ref=f3e3643]: 11분 전
+                  - generic "소요시간" [ref=f3e6689]: 605.0s
+                  - generic [ref=f3e3644]: discussion
+                  - generic [ref=f3e3645]: completed
+                  - generic [ref=f3e3646]: ▼
+                - 'generic "[컨텍스트] 저장소: /Users/nova-ai/project/크롬확장프로그램/cli-extensions dirty main, 다른 task가 server/sidepanel/CLI/pty를 수정 중이다. 아래 지정 파일 외 절대 건드리지 않는다. T1 코드 분석: - local-bridge/src/work-reports.js normalizeReport는 captures/timeline/providerResults를 무제한 merge한다. - upsert는 이벤트마다 전체 report JSON/Markdown을 원자 재작성하므로 장" [ref=f3e3647]': "[컨텍스트] 저장소: /Users/nova-ai/project/크롬확장프로그램/cli-extensions dirty main, 다른 task가"
+              - generic [ref=f3e3648] [cursor=pointer]:
+                - generic [ref=f3e3649]:
+                  - generic [ref=f3e3650]: ⊙
+                  - generic [ref=f3e3651]: cursor-agent
+                  - generic "2026-07-30 09:54:10" [ref=f3e3652]: 11분 전
+                  - generic [ref=f3e3653]: assigned
+                  - generic [ref=f3e3654]: ▼
+                - generic "[컨텍스트] /Users/nova-ai/project/nco 의 힉스필드 퇴출 구현 작업 task_nL4STvXkxr5rWXXd 가 Codex 응답 중단(liveness=dead)으로 실제 src 하드코딩 제거를 끝내지 못했다. config/ai-providers.json, config/failover-chains.json, db/migrations/099_retire_higgsfield_provider.sql, nova-fleet-config 일부 삭제는 이미 워크트리에 반영돼 있으므로 절대 되돌리지 않는다. 현재 실제 남은 참조" [ref=f3e3655]: "[컨텍스트] /Users/nova-ai/project/nco 의 힉스필드 퇴출 구현 작업 task_nL4STvXkxr5rWXXd 가 Codex"
+              - generic [ref=f3e3656] [cursor=pointer]:
+                - generic [ref=f3e3657]:
+                  - generic [ref=f3e3658]: ⊙
+                  - generic [ref=f3e3659]: cursor-agent
+                  - generic "2026-07-30 09:53:40" [ref=f3e3660]: 12분 전
+                  - generic [ref=f3e3661]: assigned
+                  - generic [ref=f3e3662]: ▼
+                - generic "[컨텍스트] Nova-AX 최고 검증 지휘관의 정기 감사 지시다. 회사=org_nco-government, 범위=team_gov-government-treasury [목표] 실제 산출물과 독립적인 기계 증거를 Nova-AX 6개 기관에 제출하고, 6/6 승인 영수증을 받아 완료 이벤트에 결박한다. [제약] 자가보고, 작업일지, LLM 주장, 자체 점수만으로 통과를 주장하지 않는다. 미통과 상태를 완료로 보고하지 않는다. [조치] - 현재 회사/팀 범위의 실제 작업 결과를 수집하고 6개 검증기관에 제출한다. [출력형식] 검증 runI" [ref=f3e3663]: "[컨텍스트] Nova-AX 최고 검증 지휘관의 정기 감사 지시다. 회사=org_nco-government, 범위=team_gov-governme"
+              - generic [ref=f3e3664] [cursor=pointer]:
+                - generic [ref=f3e3665]:
+                  - generic [ref=f3e3666]: ✓
+                  - generic [ref=f3e3667]: ollama
+                  - generic "2026-07-30 09:53:38" [ref=f3e3668]: 12분 전
+                  - generic "소요시간" [ref=f3e3669]: 508.0s
+                  - generic [ref=f3e3670]: completed
+                  - generic [ref=f3e3671]: ▼
+                - generic "[현재 단계 실행 지시 — 최우선] [회사 목표] [HR DIRECTIVE] Improve team 02 Safety and License (tech-port-02-safety-license, team_tech-port-02-safety-license). Current score=83, completion=85.7%, sample=48h/7. Improvement cycle=5/3. Use actual NCO task evidence to identify the root cause and implement a bounded, rev" [ref=f3e3672]: "[현재 단계 실행 지시 — 최우선] [회사 목표] [HR DIRECTIVE] Improve team 02 Safety and License (t"
+              - generic [ref=f3e3673] [cursor=pointer]:
+                - generic [ref=f3e3674]:
+                  - generic [ref=f3e3675]: ✓
+                  - generic [ref=f3e3676]: hermes
+                  - generic "2026-07-30 09:53:32" [ref=f3e3677]: 12분 전
+                  - generic "소요시간" [ref=f3e6690]: 658.0s
+                  - generic [ref=f3e3678]: parallel
+                  - generic [ref=f3e3679]: completed
+                  - generic [ref=f3e3680]: ▼
+                - 'generic "[컨텍스트] 저장소: /Users/nova-ai/project/크롬확장프로그램/cli-extensions dirty main, 기존 변경 다수. 지정 파일 최소 diff만. 다른 NCO task가 server/sidepanel/CLI를 수정 중이므로 절대 건드리지 않는다. 확정 장기실행 결함: 1) local-bridge/src/pty.js PtySession.kill(false)는 process group에 SIGHUP 한 번 보내고 반환한다. detached TTL 만료/브리지 shutdown/일반 세션 교체에서 CLI 또는 자" [ref=f3e3681]': "[컨텍스트] 저장소: /Users/nova-ai/project/크롬확장프로그램/cli-extensions dirty main, 기존 변경 다수."
+              - generic [ref=f3e3682] [cursor=pointer]:
+                - generic [ref=f3e3683]:
+                  - generic [ref=f3e3684]: ⊙
+                  - generic [ref=f3e3685]: codex
+                  - generic "2026-07-30 09:53:04" [ref=f3e3686]: 12분 전
+                  - generic [ref=f3e3687]: assigned
+                  - generic [ref=f3e3688]: ▼
+                - generic "[컨텍스트] /Users/nova-ai/project/nco 의 힉스필드 퇴출 구현 작업 task_nL4STvXkxr5rWXXd 가 Codex 응답 중단(liveness=dead)으로 실제 src 하드코딩 제거를 끝내지 못했다. config/ai-providers.json, config/failover-chains.json, db/migrations/099_retire_higgsfield_provider.sql, nova-fleet-config 일부 삭제는 이미 워크트리에 반영돼 있으므로 절대 되돌리지 않는다. 현재 실제 남은 참조" [ref=f3e3689]: "[컨텍스트] /Users/nova-ai/project/nco 의 힉스필드 퇴출 구현 작업 task_nL4STvXkxr5rWXXd 가 Codex"
+              - generic [ref=f3e3690] [cursor=pointer]:
+                - generic [ref=f3e3691]:
+                  - generic [ref=f3e3692]: ✓
+                  - generic [ref=f3e3693]: hermes
+                  - generic "2026-07-30 09:52:44" [ref=f3e3694]: 13분 전
+                  - generic "소요시간" [ref=f3e3695]: 390.0s
+                  - generic [ref=f3e3696]: consensus
+                  - generic [ref=f3e3697]: completed
+                  - generic [ref=f3e3698]: ▼
+                - 'generic "[재검토 결과 — 이전 구현 보완 필수] 저장소: /Users/nova-ai/project/크롬확장프로그램/cli-extensions dirty main. 직전 task_W_geZnrnEstZNgKm가 sidepanel/sw를 수정했으며 그 변경은 유지한다. 직전 구현의 DOMParser blocklist 후 doc.body.childNodes 직접 삽입은 배포 승인 불가: - script/iframe/object 일부만 제거해 img/src, svg/use, form/action, meta, audio/video/source, b" [ref=f3e3699]': "[재검토 결과 — 이전 구현 보완 필수] 저장소: /Users/nova-ai/project/크롬확장프로그램/cli-extensions dirty"
+              - generic [ref=f3e3700] [cursor=pointer]:
+                - generic [ref=f3e3701]:
+                  - generic [ref=f3e3702]: ✓
+                  - generic [ref=f3e3703]: ollama
+                  - generic "2026-07-30 09:51:31" [ref=f3e3704]: 14분 전
+                  - generic "소요시간" [ref=f3e3705]: 372.0s
+                  - generic [ref=f3e3706]: completed
+                  - generic [ref=f3e3707]: ▼
+                - 'generic "[컨텍스트] 저장소: /Users/nova-ai/project/크롬확장프로그램/cli-extensions dirty main이며 사용자 변경이 매우 많다. 지정 파일의 최소 diff만 허용하고 기존 변경을 절대 되돌리지 않는다. T1 확정 결함: 1) local-bridge/src/nco-client.js submitParallel은 일부 provider POST 실패를 필터링해 버린다. server.js는 성공 제출만 poll하고 succeeded===results.length로 계산하여 1/3 제출 실패 + 2/3 완료를 2/2" [ref=f3e3708]': "[컨텍스트] 저장소: /Users/nova-ai/project/크롬확장프로그램/cli-extensions dirty main이며 사용자 변경이"
+              - generic [ref=f3e3709] [cursor=pointer]:
+                - generic [ref=f3e3710]:
+                  - generic [ref=f3e3711]: ⊙
+                  - generic [ref=f3e3712]: codex
+                  - generic "2026-07-30 09:51:31" [ref=f3e3713]: 14분 전
+                  - generic [ref=f3e3714]: assigned
+                  - generic [ref=f3e3715]: ▼
+                - 'generic "[컨텍스트] Nova-AX 최고 검증 지휘관의 반시드 교정 지시다. 회사=org_research, 범위=team_research-verification 검증 작업=task_DO0KEacTR_aKXREZ, 루프=vloop_01f1243a-3193-4b49-bc8c-41de80659114, 반복=1 [목표] 최우선 목표: 모든 회사·팀의 작업 보고 의무 수신 및 6/6 감사 통과. 실제 산출물과 독립적인 기계 증거를 Nova-AX 6개 기관에 제출하고, 6/6 승인 영수증을 받아 완료 이벤트에 결박한다. [제약] 자가보고, 작업일지," [ref=f3e3716]': "[컨텍스트] Nova-AX 최고 검증 지휘관의 반시드 교정 지시다. 회사=org_research, 범위=team_research-verifica"
+              - generic [ref=f3e3717] [cursor=pointer]:
+                - generic [ref=f3e3718]:
+                  - generic [ref=f3e3719]: ⊙
+                  - generic [ref=f3e3720]: cursor-agent
+                  - generic "2026-07-30 09:51:31" [ref=f3e3721]: 14분 전
+                  - generic [ref=f3e3722]: assigned
+                  - generic [ref=f3e3723]: ▼
+                - generic "[컨텍스트] 실제 작업 경로는 /Users/nova-ai/project/nco-dashboard 이며 현재 checkout은 agent/dashboard-operations-subagents-20260728이다. src/components/canvas/PhysicsGraph.tsx에는 사용자 dirty 변경이 있으므로 먼저 git diff와 현재 파일을 읽고 그 변경을 절대 되돌리거나 파일 전체를 오래된 내용으로 덮어쓰지 말 것. NCO API/WS의 실제 응답만 사용하고 mock 데이터를 추가하지 말 것. [목표] NCO 대시보" [ref=f3e3724]: "[컨텍스트] 실제 작업 경로는 /Users/nova-ai/project/nco-dashboard 이며 현재 checkout은 agent/dash"
+              - generic [ref=f3e3725] [cursor=pointer]:
+                - generic [ref=f3e3726]:
+                  - generic [ref=f3e3727]: ⊙
+                  - generic [ref=f3e3728]: codex
+                  - generic "2026-07-30 09:51:11" [ref=f3e3729]: 14분 전
+                  - generic [ref=f3e3730]: assigned
+                  - generic [ref=f3e3731]: ▼
+                - 'generic "[컨텍스트] Nova-AX 최고 검증 지휘관의 반시드 교정 지시다. 회사=org_nco-engineering, 범위=team_gov-engineering-architecture 검증 작업=task_3tpMcA_3bdrVaA52, 루프=vloop_dc5972f2-c9a0-4854-a690-69f830da766e, 반복=1 [목표] 최우선 목표: 모든 회사·팀의 작업 보고 의무 수신 및 6/6 감사 통과. 실제 산출물과 독립적인 기계 증거를 Nova-AX 6개 기관에 제출하고, 6/6 승인 영수증을 받아 완료 이벤트에 결박한다. [제약" [ref=f3e3732]': "[컨텍스트] Nova-AX 최고 검증 지휘관의 반시드 교정 지시다. 회사=org_nco-engineering, 범위=team_gov-engine"
+        - generic [ref=f3e3768]:
+          - generic [ref=f3e3769]:
+            - button "프로젝트 현황 섹션 접기" [expanded] [ref=f3e3770] [cursor=pointer]:
+              - generic [ref=f3e3771]: ▼
+              - generic [ref=f3e3772]:
+                - text: PROJECTS
+                - generic [ref=f3e3773]: (15)
+            - generic [ref=f3e3774]: ▶ 7진행
+          - generic [ref=f3e3776]:
+            - generic [ref=f3e3777]:
+              - generic [ref=f3e3778]:
+                - generic [ref=f3e3779]: ⚡
+                - generic [ref=f3e3780]: claude-1
+                - generic [ref=f3e3781]: executing
+                - generic "set -uo pipefail CP=$(cat /tmp/cp-path.txt); SRC=/Users/nova-ai/project/nova-use" [ref=f3e6691]: nova-use
+                - generic [ref=f3e3783]: nova-use
+              - generic [ref=f3e3784]:
+                - generic [ref=f3e3785]: ✏
+                - generic [ref=f3e3786]: claude-5
+                - generic [ref=f3e3787]: editing
+                - generic "/Users/nova-ai/project/nova-use/src/main/hub-install.ts" [ref=f3e6692]: hub-install.ts
+                - generic [ref=f3e3789]: nova-use
+            - generic [ref=f3e3796]:
+              - generic [ref=f3e6693]:
+                - generic [ref=f3e6694]:
+                  - generic "[컨텍스트] Nova-AX" [ref=f3e6695]
+                  - generic [ref=f3e6696]: 79%
+                  - generic [ref=f3e6697]: 방금
+                - generic [ref=f3e6703]:
+                  - generic [ref=f3e6704]: ✓109
+                  - generic [ref=f3e6705]: ▶74
+                  - generic [ref=f3e6706]: ⏳30
+                  - generic [ref=f3e6707]: ✗29
+                  - generic [ref=f3e6708]: cursor-agent, codex, opencode+4
+              - generic [ref=f3e6709]:
+                - generic [ref=f3e6710]:
+                  - generic "nco" [ref=f3e6711]
+                  - generic [ref=f3e6712]: 67%
+                  - generic [ref=f3e6713]: 방금
+                - generic [ref=f3e6719]:
+                  - generic [ref=f3e6720]: ✓6
+                  - generic [ref=f3e6721]: ▶7
+                  - generic [ref=f3e6722]: ⏳9
+                  - generic [ref=f3e6723]: ✗3
+                  - generic [ref=f3e6724]: cursor-agent, codex, ollama+4
+              - generic [ref=f3e6725]:
+                - generic [ref=f3e6726]:
+                  - generic "[P1 편집]" [ref=f3e6727]
+                  - generic [ref=f3e6728]: 6분 전
+                - generic [ref=f3e6731]:
+                  - generic [ref=f3e6732]: ▶1
+                  - generic [ref=f3e6733]: hermes
+              - generic [ref=f3e6734]:
+                - generic [ref=f3e6735]:
+                  - generic "nco-browser" [ref=f3e6736]
+                  - generic [ref=f3e6737]: 100%
+                  - generic [ref=f3e6738]: 7분 전
+                - generic [ref=f3e6742]:
+                  - generic [ref=f3e6743]: ✓1
+                  - generic [ref=f3e6744]: ▶1
+                  - generic [ref=f3e6745]: hermes, ollama
+              - generic [ref=f3e6746]:
+                - generic [ref=f3e6747]:
+                  - generic "[이전 task_i5eczx7tOWcwi1v1" [ref=f3e6748]
+                  - generic [ref=f3e6749]: 8분 전
+                - generic [ref=f3e6752]:
+                  - generic [ref=f3e6753]: ▶2
+                  - generic [ref=f3e6754]: hermes, ollama
+              - generic [ref=f3e6755]:
+                - generic [ref=f3e6756]:
+                  - generic [ref=f3e6757]: ●
+                  - generic "nova-use" [ref=f3e6758]
+                  - generic [ref=f3e6759]: 50%
+                  - generic [ref=f3e6760]: 8분 전
+                - generic [ref=f3e6766]:
+                  - generic [ref=f3e6767]: ✓1
+                  - generic [ref=f3e6768]: ▶1
+                  - generic [ref=f3e6769]: ⏳2
+                  - generic [ref=f3e6770]: ✗1
+                  - generic [ref=f3e6771]: ollama, claude-code
+              - generic [ref=f3e6772]:
+                - generic [ref=f3e6773]:
+                  - generic "nco-dashboard" [ref=f3e6774]
+                  - generic [ref=f3e6775]: 0%
+                  - generic [ref=f3e6776]: 14분 전
+                - generic [ref=f3e6780]:
+                  - generic [ref=f3e6781]: ▶2
+                  - generic [ref=f3e6782]: ✗1
+                  - generic [ref=f3e6783]: cursor-agent, ollama
+              - generic [ref=f3e6784]:
+                - generic [ref=f3e6785]:
+                  - generic "[컨텍스트] 저장소" [ref=f3e6786]
+                  - generic [ref=f3e6787]: 100%
+                  - generic [ref=f3e6788]: 1분 전
+                - generic [ref=f3e6791]:
+                  - generic [ref=f3e6792]: ✓3
+                  - generic [ref=f3e6793]: ollama, hermes
+              - generic [ref=f3e3900]:
+                - generic [ref=f3e3901]:
+                  - generic [ref=f3e6794]: ●
+                  - generic "nova-ax" [ref=f3e3902]
+                  - generic [ref=f3e3903]: 71%
+                  - generic [ref=f3e3904]: 3분 전
+                - generic [ref=f3e3909]:
+                  - generic [ref=f3e3910]: ✓5
+                  - generic [ref=f3e3911]: ⏳2
+                  - generic [ref=f3e3912]: ✗2
+                  - generic [ref=f3e3913]: cursor-agent, codex, hermes
+              - generic [ref=f3e3914]:
+                - generic [ref=f3e3915]:
+                  - generic "[재검토 필수]" [ref=f3e3916]
+                  - generic [ref=f3e3917]: 100%
+                  - generic [ref=f3e3918]: 6분 전
+                - generic [ref=f3e3921]:
+                  - generic [ref=f3e3922]: ✓1
+                  - generic [ref=f3e3923]: hermes
+              - generic [ref=f3e3924]:
+                - generic [ref=f3e3925]:
+                  - generic "node_modules" [ref=f3e3926]
+                  - generic [ref=f3e3927]: 100%
+                  - generic [ref=f3e3928]: 10분 전
+                - generic [ref=f3e3931]:
+                  - generic [ref=f3e3932]: ✓1
+                  - generic [ref=f3e3933]: hermes
+              - generic [ref=f3e3934]:
+                - generic [ref=f3e3935]:
+                  - generic "[컨텍스트] 저장소" [ref=f3e3936]
+                  - generic [ref=f3e3937]: 100%
+                  - generic [ref=f3e3938]: 12분 전
+                - generic [ref=f3e3941]:
+                  - generic [ref=f3e3942]: ✓2
+                  - generic [ref=f3e3943]: ollama
+              - generic [ref=f3e3944]:
+                - generic [ref=f3e3945]:
+                  - generic "nco-client" [ref=f3e3946]
+                  - generic [ref=f3e3947]: 0%
+                  - generic [ref=f3e3948]: 18분 전
+                - generic [ref=f3e3951]:
+                  - generic [ref=f3e3952]: ✗1
+                  - generic [ref=f3e3953]: ollama
+              - generic [ref=f3e3954]:
+                - generic [ref=f3e3955]:
+                  - generic "[NCO 자가개선" [ref=f3e3956]
+                  - generic [ref=f3e3957]: 100%
+                  - generic [ref=f3e3958]: 29분 전
+                - generic [ref=f3e3962]:
+                  - generic [ref=f3e3963]: ✓1
+                  - generic [ref=f3e3964]: ⏳1
+                  - generic [ref=f3e3965]: hermes, opencode
+              - generic [ref=f3e3966]:
+                - generic [ref=f3e3967]:
+                  - generic "nco-self" [ref=f3e3968]
+                  - generic [ref=f3e3969]: 100%
+                  - generic [ref=f3e3970]: 1시간 전
+                - generic [ref=f3e3973]:
+                  - generic [ref=f3e3974]: ✓1
+                  - generic [ref=f3e3975]: discussion-engine
+        - generic [ref=f3e126]:
+          - generic [ref=f3e127]:
+            - button "세션 목록 섹션 접기" [expanded] [ref=f3e128] [cursor=pointer]:
+              - generic [ref=f3e129]: ▼
+              - generic [ref=f3e130]:
+                - text: SESSIONS
+                - generic [ref=f3e131]: (11)
+            - generic [ref=f3e3996]: 👤5
+            - generic [ref=f3e3997]: 🤖6
+          - generic [ref=f3e134]:
+            - generic [ref=f3e3998]:
+              - 'generic "host: nova-macstudio" [ref=f3e4000]': nova-
+              - generic "nova-macstudio-claude-1 — /Users/nova-ai/project/nova-use" [ref=f3e4001]: nova-macstudio-claude-1
+              - generic "inter-session 연결됨" [ref=f3e4002]: IS
+              - generic "/Users/nova-ai/project/nova-use" [ref=f3e4003]: nova-use
+              - generic [ref=f3e4004]: 10h
+            - generic [ref=f3e4005]:
+              - 'generic "host: nova-macstudio" [ref=f3e4007]': nova-
+              - generic "nova-macstudio-claude-2 — /Users/nova-ai/orca/workspaces/nco/main" [ref=f3e4008]: nova-macstudio-claude-2
+              - generic "inter-session 연결됨" [ref=f3e4009]: IS
+              - generic "/Users/nova-ai/orca/workspaces/nco/main" [ref=f3e4010]: main
+              - generic [ref=f3e4011]: 10h
+            - generic [ref=f3e4012]:
+              - 'generic "host: nova-macstudio" [ref=f3e4014]': nova-
+              - generic "nova-macstudio-claude-3 — /Users/nova-ai/project/nova-use" [ref=f3e4015]: nova-macstudio-claude-3
+              - generic "inter-session 연결됨" [ref=f3e4016]: IS
+              - generic "/Users/nova-ai/project/nova-use" [ref=f3e4017]: nova-use
+              - generic [ref=f3e4018]: 3h
+            - generic [ref=f3e4019]:
+              - 'generic "host: nova-macstudio" [ref=f3e4021]': nova-
+              - generic "nova-macstudio-claude-3-2 — /Users/nova-ai/project/nco" [ref=f3e4022]: nova-macstudio-claude-3-2
+              - generic "inter-session 연결됨" [ref=f3e4023]: IS
+              - generic "/Users/nova-ai/project/nco" [ref=f3e4024]: nco
+              - generic [ref=f3e4025]: 3h
+            - generic [ref=f3e4026]:
+              - 'generic "host: nova-macstudio" [ref=f3e4028]': nova-
+              - generic "nova-macstudio-claude-5 — /Users/nova-ai/project/nova-use" [ref=f3e4029]: nova-macstudio-claude-5
+              - generic "inter-session 연결됨" [ref=f3e4030]: IS
+              - generic "/Users/nova-ai/project/nova-use" [ref=f3e4031]: nova-use
+              - generic [ref=f3e4032]: 41m
+            - generic [ref=f3e4033]:
+              - 'generic "host: nco" [ref=f3e4035]': nco
+              - generic "nco-agy — /Users/nova-ai/project/nova-cli" [ref=f3e4036]: nco-agy
+              - generic "/Users/nova-ai/project/nova-cli" [ref=f3e4037]: nova-cli
+              - generic [ref=f3e4038]: 10h
+            - generic [ref=f3e4039]:
+              - 'generic "host: nco" [ref=f3e4041]': nco
+              - generic "nco-codex — /Users/nova-ai/project/nova-cli" [ref=f3e4042]: nco-codex
+              - generic "/Users/nova-ai/project/nova-cli" [ref=f3e4043]: nova-cli
+              - generic [ref=f3e4044]: 10h
+            - generic [ref=f3e4045]:
+              - 'generic "host: nco" [ref=f3e4047]': nco
+              - generic "nco-cursor-agent — /Users/nova-ai/project/nova-cli" [ref=f3e4048]: nco-cursor-agent
+              - generic "/Users/nova-ai/project/nova-cli" [ref=f3e4049]: nova-cli
+              - generic [ref=f3e4050]: 10h
+            - generic [ref=f3e4051]:
+              - 'generic "host: nco" [ref=f3e4053]': nco
+              - generic "nco-hermes — /Users/nova-ai/project/nova-cli" [ref=f3e4054]: nco-hermes
+              - generic "/Users/nova-ai/project/nova-cli" [ref=f3e4055]: nova-cli
+              - generic [ref=f3e4056]: 10h
+            - generic [ref=f3e4057]:
+              - 'generic "host: nco" [ref=f3e4059]': nco
+              - generic "nco-ollama — /Users/nova-ai/project/nova-cli" [ref=f3e4060]: nco-ollama
+              - generic "inter-session 연결됨" [ref=f3e4061]: IS
+              - generic "/Users/nova-ai/project/nova-cli" [ref=f3e4062]: nova-cli
+              - generic [ref=f3e4063]: 10h
+            - generic [ref=f3e4064]:
+              - 'generic "host: nco" [ref=f3e4066]': nco
+              - generic "nco-opencode — /Users/nova-ai/project/nova-cli" [ref=f3e4067]: nco-opencode
+              - generic "/Users/nova-ai/project/nova-cli" [ref=f3e4068]: nova-cli
+              - generic [ref=f3e4069]: 10h
+        - generic [ref=f3e4070]:
+          - button "플릿 상태 섹션 접기" [expanded] [ref=f3e4072] [cursor=pointer]:
+            - generic [ref=f3e4073]: ▼
+            - generic [ref=f3e4074]:
+              - text: FLEET STATUS
+              - generic [ref=f3e4075]: (8개 피어)
+          - generic [ref=f3e4077]:
+            - generic [ref=f3e4078]:
+              - generic [ref=f3e4079]:
+                - generic [ref=f3e4080]:
+                  - generic [ref=f3e4082]: nova-macstudio-claude-1
+                  - generic [ref=f3e4083]: 3시간 전
+                - generic [ref=f3e4084]: "4건 모두 제 작업 아닙니다 (재확인, T1). ## 근거 - 제 워크트리는 `/Users/nova-ai/project/nova-use` **"
+              - generic [ref=f3e4085]:
+                - generic [ref=f3e4086]:
+                  - generic [ref=f3e4088]: nova-macstudio-claude-2
+                  - generic [ref=f3e4089]: 3시간 전
+                - generic [ref=f3e4090]: 워크트리 제거는 이미 완료됐고(06:08:36Z), 권고하신 보존 조치는 제거 *전에* 모두 마쳤습니다. 지금은 git 이력으로도 이중 보존했습
+              - generic [ref=f3e4091]:
+                - generic [ref=f3e4092]:
+                  - generic [ref=f3e4094]: nova-macstudio-claude-6
+                  - generic [ref=f3e4095]: 12시간 전
+                - generic [ref=f3e4096]: "question: claude-6. 지휘자님 위임 2건이 failed 로 끝났습니다. 통지 대기 중이라 재기동은 안 했습니다. [실측] sql"
+              - generic [ref=f3e4097]:
+                - generic [ref=f3e4098]:
+                  - generic [ref=f3e4100]: nova-macstudio-claude-3
+                  - generic [ref=f3e4101]: 14시간 전
+                - generic [ref=f3e4102]: claude-3. [판정 J — 검증기준 1을 배포 없이 닫았습니다. 커밋 af56546] 앞서 "검증기준 1(존재하지 않는 경로 → 404)
+              - generic [ref=f3e4103]:
+                - generic [ref=f3e4104]:
+                  - generic [ref=f3e4106]: nova-macstudio-claude-7
+                  - generic [ref=f3e4107]: 14시간 전
+                - generic [ref=f3e4108]: "error: claude-7. [제 직전 완료 보고 보정 — 수정은 맞지만 지금은 무의미합니다] 제가 미검증으로 남긴 (d) 를 확인했더니 최악"
+              - generic [ref=f3e4109]:
+                - generic [ref=f3e4110]:
+                  - generic [ref=f3e4112]: nova-macstudio-claude-4
+                  - generic [ref=f3e4113]: 14시간 전
+                - generic [ref=f3e4114]: "question: claude-4. 대기 중인 두 건에 새 데이터가 나왔습니다. 판정 쉽게 하시라고 짧게 정리합니다. ════ 1. claud"
+              - generic [ref=f3e4115]:
+                - generic [ref=f3e4116]:
+                  - generic [ref=f3e4118]: nova-macstudio-claude-5
+                  - generic [ref=f3e4119]: 14시간 전
+                - generic [ref=f3e4120]: "error: [지휘자 정정] vm-recipe 건 — 제 판정이 두 번 다 틀렸습니다. claude-2 님 반대 데이터가 맞습니다. ════"
+              - generic [ref=f3e4121]:
+                - generic [ref=f3e4122]:
+                  - generic [ref=f3e4124]: claude7-ar-probe2
+                  - generic [ref=f3e4125]: 15시간 전
+                - generic [ref=f3e4126]: "{\"host\": \"nova-macstudio\", \"agents\": [{\"id\": \"claude-code\", \"name\": \"claude-code"
+            - generic [ref=f3e4127]:
+              - generic [ref=f3e4128]:
+                - text: IS LOG
+                - generic [ref=f3e4129]: 최근 8건
+              - generic [ref=f3e4130]:
+                - generic [ref=f3e4131]:
+                  - generic [ref=f3e4132]: ✓
+                  - generic [ref=f3e4133]: nm·1
+                  - generic [ref=f3e4134]: "4건 모두 제 작업 아닙니다 (재확인, T1). ## 근거 - 제 워크트리는 `/Users/nova-ai/p"
+                  - generic [ref=f3e4135]: 15:11
+                - generic [ref=f3e4136]:
+                  - generic [ref=f3e4137]: ✓
+                  - generic [ref=f3e4138]: nm·2
+                  - generic [ref=f3e4139]: 워크트리 제거는 이미 완료됐고(06:08:36Z), 권고하신 보존 조치는 제거 *전에* 모두 마쳤습니다. 지
+                  - generic [ref=f3e4140]: 15:10
+                - generic [ref=f3e4141]:
+                  - generic [ref=f3e4142]: ✓
+                  - generic [ref=f3e4143]: nm·2
+                  - generic [ref=f3e4144]: 워크트리 제거는 이미 완료됐고(06:08:36Z), 권고하신 보존 조치는 제거 *전에* 모두 마쳤습니다. 지
+                  - generic [ref=f3e4145]: 15:10
+                - generic [ref=f3e4146]:
+                  - generic [ref=f3e4147]: ·
+                  - generic [ref=f3e4148]: nm·1
+                  - generic [ref=f3e4149]: "[ANSWER from claude-1] 제 작업 아닙니다 — 삭제 전 보류 권고합니다. ## 소유권 확인"
+                  - generic [ref=f3e4150]: 15:09
+                - generic [ref=f3e4151]:
+                  - generic [ref=f3e4152]: ◉
+                  - generic [ref=f3e4153]: nm·2
+                  - generic [ref=f3e4154]: NCO 워크트리 /Users/nova-ai/orca/workspaces/nco/main 을 곧 제거합니다 (
+                  - generic [ref=f3e4155]: 15:08
+                - generic [ref=f3e4156]:
+                  - generic [ref=f3e4157]: ◉
+                  - generic [ref=f3e4158]: nm·2
+                  - generic [ref=f3e4159]: NCO 워크트리 /Users/nova-ai/orca/workspaces/nco/main 을 곧 제거합니다 (
+                  - generic [ref=f3e4160]: 15:08
+                - generic [ref=f3e4161]:
+                  - generic [ref=f3e4162]: ·
+                  - generic [ref=f3e4163]: nm·1
+                  - generic [ref=f3e4164]: "[ANSWER from claude-1] 두 질문에 사실만 답합니다. ## 1. installNavigati"
+                  - generic [ref=f3e4165]: 13:53
+                - generic [ref=f3e4166]:
+                  - generic [ref=f3e4167]: ■
+                  - generic [ref=f3e4168]: nm·2
+                  - generic [ref=f3e4169]: "nothing-to-commit (nova-use) — 대상 오인입니다. ## 정정 (T1) 저는 이 세션에"
+                  - generic [ref=f3e4170]: 13:48

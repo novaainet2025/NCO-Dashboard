@@ -1,0 +1,1888 @@
+- generic [ref=e3]:
+  - generic [ref=e4]:
+    - generic [ref=e5]: NCO MESH
+    - generic [ref=e6]:
+      - button "Graph" [ref=e7] [cursor=pointer]
+      - button "업무보고" [ref=e8] [cursor=pointer]
+      - button "목표설정" [ref=e9] [cursor=pointer]
+      - button "성과보고" [ref=e10] [cursor=pointer]
+    - 'generic "로컬: 9 / 원격: 0" [ref=e2485]': 에이전트 9
+    - generic [ref=e12]: 세션 3
+    - 'generic "inter-session 연결 피어: codex-nova-safety, nova-macstudio-claude-4-2, nova-macstudio-claude-3, nova-macstudio-claude-7, nova-macstudio-claude-6, nova-macstudio-claude-99, nova-macstudio-claude-1, nova-macstudio-claude-4, nova-macstudio-codex-1, antigravity, codex-triad, nova-macstudio-claude-2" [ref=e2486]': IS 12
+    - generic [ref=e13]: 작업중 1
+    - generic [ref=e14]: 태스크 2
+    - generic [ref=e2487]:
+      - generic [ref=e2488]: UP
+      - generic [ref=e2489]: 29m
+      - generic [ref=e2490]: ·
+      - generic [ref=e2491]: 9/9↑
+      - generic [ref=e2492]: ·
+      - generic [ref=e2493]: 95%
+      - generic [ref=e2494]: 19✓ 1✗
+    - button "⟳ fleet" [ref=e15] [cursor=pointer]
+    - generic [ref=e2498]:
+      - text: 89%
+      - generic [ref=e2499]: ✗1
+    - generic [ref=e16]: ⏱ 오후 5:45:17
+    - generic [ref=e17]: 업데이트 오후 5:45:09
+    - button "+ 팀" [ref=e18] [cursor=pointer]
+    - button "+ 회사" [ref=e19] [cursor=pointer]
+    - button "⊡ fit" [ref=e20] [cursor=pointer]
+    - button "그래프 그룹 노드 일괄 접기" [ref=e21] [cursor=pointer]: ⊟ 그룹 접기
+    - button "그래프 그룹 노드 일괄 펼치기" [active] [ref=e22] [cursor=pointer]: ⊞ 그룹 펼치기
+    - button "↺ 새로고침" [ref=e23] [cursor=pointer]
+    - button "⚠ 5" [ref=e2500] [cursor=pointer]
+    - generic "WebSocket 연결" [ref=e102]
+  - generic [ref=e27]:
+    - generic [ref=e28]:
+      - generic [ref=e29]:
+        - generic [ref=e30]:
+          - generic [ref=e31]: ▤ 통합 메모리
+          - generic [ref=e32]: Apple M4 Max
+        - generic [ref=e103]:
+          - generic [ref=e104]: 27%
+          - generic [ref=e105]: 13.0 / 48.0 GB
+        - generic [ref=e108]:
+          - generic [ref=e109]:
+            - generic [ref=e110]: Wired
+            - generic [ref=e111]: 5.4G
+          - generic [ref=e112]:
+            - generic [ref=e113]: Active
+            - generic [ref=e114]: 10.1G
+          - generic [ref=e115]:
+            - generic [ref=e116]: Compressed
+            - generic [ref=e117]: 7.2G
+          - generic [ref=e118]:
+            - generic [ref=e119]: Free
+            - generic [ref=e120]: 35.0G
+        - generic [ref=e121]: "압력: normal · free 73%"
+        - generic [ref=e122]:
+          - generic [ref=e123]: ▸ 잡고 있는 프로세스 (RSS)
+          - generic [ref=e3454]:
+            - generic [ref=e3455]: Google Chrome Helper (Renderer)
+            - generic [ref=e3456]: 3.1G
+          - generic [ref=e3460]:
+            - generic [ref=e3461]: Electron Helper (Renderer)
+            - generic [ref=e3462]: 2.8G
+          - generic [ref=e3466]:
+            - generic [ref=e3467]: node
+            - generic [ref=e3468]: 1.4G
+          - generic [ref=e3472]:
+            - generic [ref=e3473]: Electron
+            - generic [ref=e3474]: 1.3G
+          - generic [ref=e149]:
+            - generic [ref=e150]: codex
+            - generic [ref=e151]: 1.1G
+          - generic [ref=e155]:
+            - generic [ref=e156]: mds_stores
+            - generic [ref=e157]: 0.7G
+          - generic [ref=e161]:
+            - generic [ref=e162]: mdworker_shared
+            - generic [ref=e163]: 0.7G
+          - generic [ref=e167]:
+            - generic [ref=e168]: context7-mcp@latest
+            - generic [ref=e169]: 0.6G
+      - generic:
+        - generic: ▶ WORKING NOW (1)
+        - generic:
+          - generic: Codex CLI
+          - generic: "[현재 단계 실행 지시 — 최우선] [회사 목표] [HR DIRECTIVE] Impro…"
+      - generic [ref=e172]:
+        - img [ref=e173]:
+          - generic [ref=e3477]:
+            - generic [ref=e3797]:
+              - generic [ref=e3798]: ▼ nova-macstudio ·9
+              - generic [ref=e3802]: ▼ NOVA AX그룹 ·13
+              - generic [ref=e3806]: ▼ SNS 블로그 회사 ·4
+              - generic [ref=e3810]: ▼ NOVA CLI 회사 ·4
+              - generic [ref=e3814]:
+                - generic [ref=e3817] [cursor=pointer]: ▼ nco-self개선 회사 ·4 ▶1
+                - generic [ref=e3818]: ⚡작업중 1팀
+              - generic [ref=e3819]: ▼ 리서치 컴퍼니 (Research Co.) ·7
+              - generic [ref=e3823]: ▼ Computer Use 회사 ·4
+              - generic [ref=e3827]: ▼ Technology Porting Company ·10
+              - generic [ref=e3831]: ▼ 지식 다이어트 컴퍼니 (Knowledge Diet Co.) ·3
+              - generic [ref=e3835]: ▼ NCO Triad Ultra Performance Company ·4
+              - generic [ref=e3839]: ▼ NCO Web Scraping Company ·8
+              - generic [ref=e3843]: ▼ NCO AI Governance and Public Administration Company ·6
+              - generic [ref=e3847]: ▼ NCO Executive Command and Orchestration Company ·6
+              - generic [ref=e3851]: ▼ NCO Expert Engineering Company ·6
+              - generic [ref=e3855]: ▼ NCO Independent Assurance and Safety Company ·6
+              - generic [ref=e3859]: ▼ NCO Learning and Evolution Company ·6
+            - generic [ref=e4243]:
+              - generic [ref=e4244] [cursor=pointer]: nova-macstud
+              - generic [ref=e4249] [cursor=pointer]: Claude Code
+              - generic [ref=e4253] [cursor=pointer]: OpenCode
+              - generic [ref=e4257] [cursor=pointer]:
+                - generic [ref=e4260]: Codex CLI
+                - generic [ref=e4261]: "[현재 단계 실행 지시 — 최우선] [회…"
+              - generic [ref=e4262] [cursor=pointer]: Cursor Age…
+              - generic [ref=e4266] [cursor=pointer]: Ollama
+              - generic [ref=e4270] [cursor=pointer]: Anti-Gravi…
+              - generic [ref=e4274] [cursor=pointer]: Hermes Age…
+              - generic [ref=e4278] [cursor=pointer]: Higgsfield…
+              - generic [ref=e4282] [cursor=pointer]: NVIDIA NIM…
+              - generic [ref=e4286] [cursor=pointer]:
+                - generic [ref=e4289]: NOVA AX그룹
+                - generic [ref=e4290]: 12 teams
+                - generic "회사 점수 94.1점(A) · 활성 직속 팀 12개 점수의 산술평균" [ref=e4291]
+                - generic "회사 점수 94.1점(A) · 활성 직속 팀 12개 점수의 산술평균" [ref=e4292]: A 94.1
+                - 'generic "📝 업무보고 마감: 매일 오전 11:30 · 오후 18:00 KST 다음 마감: 오늘 오후 18:00 KST 팀 작업 실행 예약이 아닙니다." [ref=e4293]': 📝 보고 18:00
+              - generic [ref=e4294] [cursor=pointer]:
+                - generic [ref=e4297]: SNS 블로그 회사
+                - generic [ref=e4298]: 3 teams
+                - generic "회사 점수 93.7점(A) · 활성 직속 팀 3개 점수의 산술평균" [ref=e4299]
+                - generic "회사 점수 93.7점(A) · 활성 직속 팀 3개 점수의 산술평균" [ref=e4300]: A 93.7
+                - 'generic "📝 업무보고 마감: 매일 오전 11:30 · 오후 18:00 KST 다음 마감: 오늘 오후 18:00 KST 팀 작업 실행 예약이 아닙니다." [ref=e4301]': 📝 보고 18:00
+              - generic [ref=e4302] [cursor=pointer]:
+                - generic [ref=e4305]: NOVA CLI …
+                - generic [ref=e4306]: 3 teams
+                - generic "회사 점수 91.6점(A) · 활성 직속 팀 3개 점수의 산술평균" [ref=e4307]
+                - generic "회사 점수 91.6점(A) · 활성 직속 팀 3개 점수의 산술평균" [ref=e4308]: A 91.6
+                - 'generic "📝 업무보고 마감: 매일 오전 11:30 · 오후 18:00 KST 다음 마감: 오늘 오후 18:00 KST 팀 작업 실행 예약이 아닙니다." [ref=e4309]': 📝 보고 18:00
+              - generic [ref=e4310] [cursor=pointer]:
+                - generic [ref=e4314]: ▶ 1팀 작업중
+                - generic [ref=e4315]: nco-self개…
+                - generic [ref=e4316]: 3 teams
+                - generic "회사 점수 96.6점(S) · 활성 직속 팀 3개 점수의 산술평균" [ref=e4317]
+                - generic "회사 점수 96.6점(S) · 활성 직속 팀 3개 점수의 산술평균" [ref=e4318]: S 96.6
+                - 'generic "⏰ 실제 실행 예약: 매시 20분 (20 * * * *) 다음 실행: 오늘 18:20 (07/28)" [ref=e4319]': ⌛ 오늘 18:20
+              - generic [ref=e4320] [cursor=pointer]:
+                - generic [ref=e4323]: 리서치 컴퍼니 (…
+                - generic [ref=e4324]: 6 teams
+                - generic "회사 점수 93.7점(A) · 활성 직속 팀 6개 점수의 산술평균" [ref=e4325]
+                - generic "회사 점수 93.7점(A) · 활성 직속 팀 6개 점수의 산술평균" [ref=e4326]: A 93.7
+                - 'generic "📝 업무보고 마감: 매일 오전 11:30 · 오후 18:00 KST 다음 마감: 오늘 오후 18:00 KST 팀 작업 실행 예약이 아닙니다." [ref=e4327]': 📝 보고 18:00
+              - generic [ref=e4328] [cursor=pointer]:
+                - generic [ref=e4331]: Computer …
+                - generic [ref=e4332]: 3 teams
+                - generic "회사 점수 93.3점(A) · 활성 직속 팀 3개 점수의 산술평균" [ref=e4333]
+                - generic "회사 점수 93.3점(A) · 활성 직속 팀 3개 점수의 산술평균" [ref=e4334]: A 93.3
+              - generic [ref=e4335] [cursor=pointer]:
+                - generic [ref=e4338]: Technolog…
+                - generic [ref=e4339]: 9 teams
+                - generic "회사 점수 93.4점(A) · 활성 직속 팀 9개 점수의 산술평균" [ref=e4340]
+                - generic "회사 점수 93.4점(A) · 활성 직속 팀 9개 점수의 산술평균" [ref=e4341]: A 93.4
+              - generic [ref=e4342] [cursor=pointer]:
+                - generic [ref=e4345]: 지식 다이어트 컴…
+                - generic [ref=e4346]: 2 teams
+                - generic "회사 점수 94.5점(A) · 활성 직속 팀 2개 점수의 산술평균" [ref=e4347]
+                - generic "회사 점수 94.5점(A) · 활성 직속 팀 2개 점수의 산술평균" [ref=e4348]: A 94.5
+              - generic [ref=e4349] [cursor=pointer]:
+                - generic [ref=e4352]: NCO Triad…
+                - generic [ref=e4353]: 3 teams
+                - generic "회사 점수 94.3점(A) · 활성 직속 팀 3개 점수의 산술평균" [ref=e4354]
+                - generic "회사 점수 94.3점(A) · 활성 직속 팀 3개 점수의 산술평균" [ref=e4355]: A 94.3
+              - generic [ref=e4356] [cursor=pointer]:
+                - generic [ref=e4359]: NCO Web S…
+                - generic [ref=e4360]: 7 teams
+                - generic "회사 점수 94.4점(A) · 활성 직속 팀 7개 점수의 산술평균" [ref=e4361]
+                - generic "회사 점수 94.4점(A) · 활성 직속 팀 7개 점수의 산술평균" [ref=e4362]: A 94.4
+              - generic [ref=e4363] [cursor=pointer]:
+                - generic [ref=e4366]: NCO AI Go…
+                - generic [ref=e4367]: 5 teams
+                - generic "회사 점수 94.8점(A) · 활성 직속 팀 5개 점수의 산술평균" [ref=e4368]
+                - generic "회사 점수 94.8점(A) · 활성 직속 팀 5개 점수의 산술평균" [ref=e4369]: A 94.8
+                - 'generic "📝 업무보고 마감: 매일 오전 11:30 · 오후 18:00 KST 다음 마감: 오늘 오후 18:00 KST 팀 작업 실행 예약이 아닙니다." [ref=e4370]': 📝 보고 18:00
+              - generic [ref=e4371] [cursor=pointer]:
+                - generic [ref=e4374]: NCO Execu…
+                - generic [ref=e4375]: 5 teams
+                - generic "회사 점수 92.9점(A) · 활성 직속 팀 5개 점수의 산술평균" [ref=e4376]
+                - generic "회사 점수 92.9점(A) · 활성 직속 팀 5개 점수의 산술평균" [ref=e4377]: A 92.9
+                - 'generic "📝 업무보고 마감: 매일 오전 11:30 · 오후 18:00 KST 다음 마감: 오늘 오후 18:00 KST 팀 작업 실행 예약이 아닙니다." [ref=e4378]': 📝 보고 18:00
+              - generic [ref=e4379] [cursor=pointer]:
+                - generic [ref=e4382]: NCO Exper…
+                - generic [ref=e4383]: 5 teams
+                - generic "회사 점수 94.9점(A) · 활성 직속 팀 5개 점수의 산술평균" [ref=e4384]
+                - generic "회사 점수 94.9점(A) · 활성 직속 팀 5개 점수의 산술평균" [ref=e4385]: A 94.9
+                - 'generic "📝 업무보고 마감: 매일 오전 11:30 · 오후 18:00 KST 다음 마감: 오늘 오후 18:00 KST 팀 작업 실행 예약이 아닙니다." [ref=e4386]': 📝 보고 18:00
+              - generic [ref=e4387] [cursor=pointer]:
+                - generic [ref=e4390]: NCO Indep…
+                - generic [ref=e4391]: 5 teams
+                - generic "회사 점수 94.9점(A) · 활성 직속 팀 5개 점수의 산술평균" [ref=e4392]
+                - generic "회사 점수 94.9점(A) · 활성 직속 팀 5개 점수의 산술평균" [ref=e4393]: A 94.9
+                - 'generic "📝 업무보고 마감: 매일 오전 11:30 · 오후 18:00 KST 다음 마감: 오늘 오후 18:00 KST 팀 작업 실행 예약이 아닙니다." [ref=e4394]': 📝 보고 18:00
+              - generic [ref=e4395] [cursor=pointer]:
+                - generic [ref=e4398]: NCO Learn…
+                - generic [ref=e4399]: 5 teams
+                - generic "회사 점수 94.8점(A) · 활성 직속 팀 5개 점수의 산술평균" [ref=e4400]
+                - generic "회사 점수 94.8점(A) · 활성 직속 팀 5개 점수의 산술평균" [ref=e4401]: A 94.8
+                - 'generic "📝 업무보고 마감: 매일 오전 11:30 · 오후 18:00 KST 다음 마감: 오늘 오후 18:00 KST 팀 작업 실행 예약이 아닙니다." [ref=e4402]': 📝 보고 18:00
+              - generic [ref=e4403] [cursor=pointer]:
+                - generic [ref=e4405]: ▼ SNS 블로그 홍보팀
+                - generic [ref=e4406]: 👥 4 members
+                - 'generic "📝 업무보고 마감: 매일 오전 11:30 · 오후 18:00 KST 다음 마감: 오늘 오후 18:00 KST 팀 작업 실행 예약이 아닙니다." [ref=e4407]': 📝
+                - 'generic "📝 업무보고 마감: 매일 오전 11:30 · 오후 18:00 KST 다음 마감: 오늘 오후 18:00 KST 팀 작업 실행 예약이 아닙니다." [ref=e4408]': 📝보고 18:00
+                - generic [ref=e4410]: 토론
+                - generic [ref=e4412]: 설계
+                - generic [ref=e4414]: 구현
+                - generic [ref=e4416]: 리뷰
+                - generic [ref=e4418]: 검증
+                - generic "팀 운영 품질점수 95.3점(S) · 완료율 100% × 90% + 표본량 × 10% · 48h 표본 n=9" [ref=e4419]
+                - generic "팀 운영 품질점수 95.3점(S) · 완료율 100% × 90% + 표본량 × 10% · 48h 표본 n=9" [ref=e4420]: S 95.3
+              - generic [ref=e4421] [cursor=pointer]:
+                - generic [ref=e4423]: ▼ CLI 코어 개발팀
+                - generic [ref=e4424]: 👥 3 members
+                - 'generic "📝 업무보고 마감: 매일 오전 11:30 · 오후 18:00 KST 다음 마감: 오늘 오후 18:00 KST 팀 작업 실행 예약이 아닙니다." [ref=e4425]': 📝
+                - 'generic "📝 업무보고 마감: 매일 오전 11:30 · 오후 18:00 KST 다음 마감: 오늘 오후 18:00 KST 팀 작업 실행 예약이 아닙니다." [ref=e4426]': 📝보고 18:00
+                - generic [ref=e4428]: 토론
+                - generic [ref=e4430]: 설계
+                - generic [ref=e4432]: 구현
+                - generic [ref=e4434]: 리뷰
+                - generic [ref=e4436]: 검증
+                - generic "팀 운영 품질점수 94.7점(A) · 완료율 100% × 90% + 표본량 × 10% · 48h 표본 n=7" [ref=e4437]
+                - generic "팀 운영 품질점수 94.7점(A) · 완료율 100% × 90% + 표본량 × 10% · 48h 표본 n=7" [ref=e4438]: A 94.7
+              - generic [ref=e4439] [cursor=pointer]:
+                - generic [ref=e4441]: ▼ 자가학습팀
+                - generic [ref=e4442]: 👥 3 members
+                - 'generic "📝 업무보고 마감: 매일 오전 11:30 · 오후 18:00 KST 다음 마감: 오늘 오후 18:00 KST 팀 작업 실행 예약이 아닙니다." [ref=e4443]': 📝
+                - 'generic "📝 업무보고 마감: 매일 오전 11:30 · 오후 18:00 KST 다음 마감: 오늘 오후 18:00 KST 팀 작업 실행 예약이 아닙니다." [ref=e4444]': 📝보고 18:00
+                - generic [ref=e4446]: 토론
+                - generic [ref=e4448]: 설계
+                - generic [ref=e4450]: 구현
+                - generic [ref=e4452]: 리뷰
+                - generic [ref=e4454]: 검증
+                - generic "팀 운영 품질점수 99.2점(S) · 완료율 100% × 90% + 표본량 × 10% · 48h 표본 n=45" [ref=e4455]
+                - generic "팀 운영 품질점수 99.2점(S) · 완료율 100% × 90% + 표본량 × 10% · 48h 표본 n=45" [ref=e4456]: S 99.2
+              - generic [ref=e4457] [cursor=pointer]:
+                - generic [ref=e4460]: ▶ 작업중
+                - generic [ref=e4461]: ▼ 자가개선팀
+                - generic [ref=e4462]: 👥 3 members
+                - 'generic "📝 업무보고 마감: 매일 오전 11:30 · 오후 18:00 KST 다음 마감: 오늘 오후 18:00 KST 팀 작업 실행 예약이 아닙니다." [ref=e4463]': 📝
+                - 'generic "📝 업무보고 마감: 매일 오전 11:30 · 오후 18:00 KST 다음 마감: 오늘 오후 18:00 KST 팀 작업 실행 예약이 아닙니다." [ref=e4464]': 📝보고 18:00
+                - generic [ref=e4466]: 토론
+                - generic [ref=e4468]: 설계
+                - generic [ref=e4470]: 구현
+                - generic [ref=e4472]: 리뷰
+                - generic [ref=e4474]: 검증
+                - generic "팀 운영 품질점수 91.5점(A) · 완료율 90.5% × 90% + 표본량 × 10% · 48h 표본 n=63" [ref=e4475]
+                - generic "팀 운영 품질점수 91.5점(A) · 완료율 90.5% × 90% + 표본량 × 10% · 48h 표본 n=63" [ref=e4476]: A 91.5
+              - generic [ref=e4477] [cursor=pointer]:
+                - generic [ref=e4479]: ▼ 중복에러방지팀
+                - generic [ref=e4480]: 👥 4 members
+                - 'generic "📝 업무보고 마감: 매일 오전 11:30 · 오후 18:00 KST 다음 마감: 오늘 오후 18:00 KST 팀 작업 실행 예약이 아닙니다." [ref=e4481]': 📝
+                - 'generic "📝 업무보고 마감: 매일 오전 11:30 · 오후 18:00 KST 다음 마감: 오늘 오후 18:00 KST 팀 작업 실행 예약이 아닙니다." [ref=e4482]': 📝보고 18:00
+                - generic [ref=e4484]: 토론
+                - generic [ref=e4486]: 설계
+                - generic [ref=e4488]: 구현
+                - generic [ref=e4490]: 리뷰
+                - generic [ref=e4492]: 검증
+                - generic "팀 운영 품질점수 99.1점(S) · 완료율 100% × 90% + 표본량 × 10% · 48h 표본 n=43" [ref=e4493]
+                - generic "팀 운영 품질점수 99.1점(S) · 완료율 100% × 90% + 표본량 × 10% · 48h 표본 n=43" [ref=e4494]: S 99.1
+              - generic [ref=e4495] [cursor=pointer]:
+                - generic [ref=e4497]: ▼ Governance…
+                - generic [ref=e4498]: 👥 4 members
+                - 'generic "📝 업무보고 마감: 매일 오전 11:30 · 오후 18:00 KST 다음 마감: 오늘 오후 18:00 KST 팀 작업 실행 예약이 아닙니다." [ref=e4499]': 📝
+                - 'generic "📝 업무보고 마감: 매일 오전 11:30 · 오후 18:00 KST 다음 마감: 오늘 오후 18:00 KST 팀 작업 실행 예약이 아닙니다." [ref=e4500]': 📝보고 18:00
+                - generic [ref=e4502]: 토론
+                - generic [ref=e4504]: 설계
+                - generic [ref=e4506]: 구현
+                - generic [ref=e4508]: 리뷰
+                - generic [ref=e4510]: 검증
+                - generic "팀 운영 품질점수 95.6점(S) · 완료율 100% × 90% + 표본량 × 10% · 48h 표본 n=10" [ref=e4511]
+                - generic "팀 운영 품질점수 95.6점(S) · 완료율 100% × 90% + 표본량 × 10% · 48h 표본 n=10" [ref=e4512]: S 95.6
+              - generic [ref=e4513] [cursor=pointer]:
+                - generic [ref=e4515]: ▼ Security A…
+                - generic [ref=e4516]: 👥 4 members
+                - 'generic "📝 업무보고 마감: 매일 오전 11:30 · 오후 18:00 KST 다음 마감: 오늘 오후 18:00 KST 팀 작업 실행 예약이 아닙니다." [ref=e4517]': 📝
+                - 'generic "📝 업무보고 마감: 매일 오전 11:30 · 오후 18:00 KST 다음 마감: 오늘 오후 18:00 KST 팀 작업 실행 예약이 아닙니다." [ref=e4518]': 📝보고 18:00
+                - generic [ref=e4520]: 토론
+                - generic [ref=e4522]: 설계
+                - generic [ref=e4524]: 구현
+                - generic [ref=e4526]: 리뷰
+                - generic [ref=e4528]: 검증
+                - generic "팀 운영 품질점수 94.3점(A) · 완료율 100% × 90% + 표본량 × 10% · 48h 표본 n=6" [ref=e4529]
+                - generic "팀 운영 품질점수 94.3점(A) · 완료율 100% × 90% + 표본량 × 10% · 48h 표본 n=6" [ref=e4530]: A 94.3
+              - generic [ref=e4531] [cursor=pointer]:
+                - generic [ref=e4533]: ▼ Team Lifec…
+                - generic [ref=e4534]: 👥 3 members
+                - 'generic "⏰ 실제 실행 예약: 10분마다 (*/10 * * * *) 다음 실행: 오늘 17:50 (07/28)" [ref=e4535]': ⌛
+                - 'generic "⏰ 실제 실행 예약: 10분마다 (*/10 * * * *) 다음 실행: 오늘 17:50 (07/28)" [ref=e4536]': ⌛오늘 17:50
+                - generic [ref=e4538]: 토론
+                - generic [ref=e4540]: 설계
+                - generic [ref=e4542]: 구현
+                - generic [ref=e4544]: 리뷰
+                - generic [ref=e4546]: 검증
+                - generic "팀 운영 품질점수 94.7점(A) · 완료율 100% × 90% + 표본량 × 10% · 48h 표본 n=7" [ref=e4547]
+                - generic "팀 운영 품질점수 94.7점(A) · 완료율 100% × 90% + 표본량 × 10% · 48h 표본 n=7" [ref=e4548]: A 94.7
+              - generic [ref=e4549] [cursor=pointer]:
+                - generic [ref=e4551]: ▼ Docs & Spe…
+                - generic [ref=e4552]: 👥 3 members
+                - 'generic "📝 업무보고 마감: 매일 오전 11:30 · 오후 18:00 KST 다음 마감: 오늘 오후 18:00 KST 팀 작업 실행 예약이 아닙니다." [ref=e4553]': 📝
+                - 'generic "📝 업무보고 마감: 매일 오전 11:30 · 오후 18:00 KST 다음 마감: 오늘 오후 18:00 KST 팀 작업 실행 예약이 아닙니다." [ref=e4554]': 📝보고 18:00
+                - generic [ref=e4556]: 토론
+                - generic [ref=e4558]: 설계
+                - generic [ref=e4560]: 구현
+                - generic [ref=e4562]: 리뷰
+                - generic [ref=e4564]: 검증
+                - generic "팀 운영 품질점수 94.7점(A) · 완료율 100% × 90% + 표본량 × 10% · 48h 표본 n=7" [ref=e4565]
+                - generic "팀 운영 품질점수 94.7점(A) · 완료율 100% × 90% + 표본량 × 10% · 48h 표본 n=7" [ref=e4566]: A 94.7
+              - generic [ref=e4567] [cursor=pointer]:
+                - generic [ref=e4569]: ▼ Git Manage…
+                - generic [ref=e4570]: 👥 3 members
+                - 'generic "📝 업무보고 마감: 매일 오전 11:30 · 오후 18:00 KST 다음 마감: 오늘 오후 18:00 KST 팀 작업 실행 예약이 아닙니다." [ref=e4571]': 📝
+                - 'generic "📝 업무보고 마감: 매일 오전 11:30 · 오후 18:00 KST 다음 마감: 오늘 오후 18:00 KST 팀 작업 실행 예약이 아닙니다." [ref=e4572]': 📝보고 18:00
+                - generic [ref=e4574]: 토론
+                - generic [ref=e4576]: 설계
+                - generic [ref=e4578]: 구현
+                - generic [ref=e4580]: 리뷰
+                - generic [ref=e4582]: 검증
+                - generic "팀 운영 품질점수 94.7점(A) · 완료율 100% × 90% + 표본량 × 10% · 48h 표본 n=7" [ref=e4583]
+                - generic "팀 운영 품질점수 94.7점(A) · 완료율 100% × 90% + 표본량 × 10% · 48h 표본 n=7" [ref=e4584]: A 94.7
+              - generic [ref=e4585] [cursor=pointer]:
+                - generic [ref=e4587]: ▼ Infrastruc…
+                - generic [ref=e4588]: 👥 3 members
+                - 'generic "📝 업무보고 마감: 매일 오전 11:30 · 오후 18:00 KST 다음 마감: 오늘 오후 18:00 KST 팀 작업 실행 예약이 아닙니다." [ref=e4589]': 📝
+                - 'generic "📝 업무보고 마감: 매일 오전 11:30 · 오후 18:00 KST 다음 마감: 오늘 오후 18:00 KST 팀 작업 실행 예약이 아닙니다." [ref=e4590]': 📝보고 18:00
+                - generic [ref=e4592]: 토론
+                - generic [ref=e4594]: 설계
+                - generic [ref=e4596]: 구현
+                - generic [ref=e4598]: 리뷰
+                - generic [ref=e4600]: 검증
+                - generic "팀 운영 품질점수 95점(S) · 완료율 100% × 90% + 표본량 × 10% · 48h 표본 n=8" [ref=e4601]
+                - generic "팀 운영 품질점수 95점(S) · 완료율 100% × 90% + 표본량 × 10% · 48h 표본 n=8" [ref=e4602]: S 95
+              - generic [ref=e4603] [cursor=pointer]:
+                - generic [ref=e4605]: ▼ Marketing …
+                - generic [ref=e4606]: 👥 3 members
+                - 'generic "📝 업무보고 마감: 매일 오전 11:30 · 오후 18:00 KST 다음 마감: 오늘 오후 18:00 KST 팀 작업 실행 예약이 아닙니다." [ref=e4607]': 📝
+                - 'generic "📝 업무보고 마감: 매일 오전 11:30 · 오후 18:00 KST 다음 마감: 오늘 오후 18:00 KST 팀 작업 실행 예약이 아닙니다." [ref=e4608]': 📝보고 18:00
+                - generic [ref=e4610]: 토론
+                - generic [ref=e4612]: 설계
+                - generic [ref=e4614]: 구현
+                - generic [ref=e4616]: 리뷰
+                - generic [ref=e4618]: 검증
+                - generic "팀 운영 품질점수 95점(S) · 완료율 100% × 90% + 표본량 × 10% · 48h 표본 n=8" [ref=e4619]
+                - generic "팀 운영 품질점수 95점(S) · 완료율 100% × 90% + 표본량 × 10% · 48h 표본 n=8" [ref=e4620]: S 95
+              - generic [ref=e4621] [cursor=pointer]:
+                - generic [ref=e4623]: ▼ Research A…
+                - generic [ref=e4624]: 👥 3 members
+                - 'generic "📝 업무보고 마감: 매일 오전 11:30 · 오후 18:00 KST 다음 마감: 오늘 오후 18:00 KST 팀 작업 실행 예약이 아닙니다." [ref=e4625]': 📝
+                - 'generic "📝 업무보고 마감: 매일 오전 11:30 · 오후 18:00 KST 다음 마감: 오늘 오후 18:00 KST 팀 작업 실행 예약이 아닙니다." [ref=e4626]': 📝보고 18:00
+                - generic [ref=e4628]: 토론
+                - generic [ref=e4630]: 설계
+                - generic [ref=e4632]: 구현
+                - generic [ref=e4634]: 리뷰
+                - generic [ref=e4636]: 검증
+                - generic "팀 운영 품질점수 94.7점(A) · 완료율 100% × 90% + 표본량 × 10% · 48h 표본 n=7" [ref=e4637]
+                - generic "팀 운영 품질점수 94.7점(A) · 완료율 100% × 90% + 표본량 × 10% · 48h 표본 n=7" [ref=e4638]: A 94.7
+              - generic [ref=e4639] [cursor=pointer]:
+                - generic [ref=e4641]: ▼ Support Le…
+                - generic [ref=e4642]: 👥 4 members
+                - 'generic "📝 업무보고 마감: 매일 오전 11:30 · 오후 18:00 KST 다음 마감: 오늘 오후 18:00 KST 팀 작업 실행 예약이 아닙니다." [ref=e4643]': 📝
+                - 'generic "📝 업무보고 마감: 매일 오전 11:30 · 오후 18:00 KST 다음 마감: 오늘 오후 18:00 KST 팀 작업 실행 예약이 아닙니다." [ref=e4644]': 📝보고 18:00
+                - generic [ref=e4646]: 토론
+                - generic [ref=e4648]: 설계
+                - generic [ref=e4650]: 구현
+                - generic [ref=e4652]: 리뷰
+                - generic [ref=e4654]: 검증
+                - generic "팀 운영 품질점수 95점(S) · 완료율 100% × 90% + 표본량 × 10% · 48h 표본 n=8" [ref=e4655]
+                - generic "팀 운영 품질점수 95점(S) · 완료율 100% × 90% + 표본량 × 10% · 48h 표본 n=8" [ref=e4656]: S 95
+              - generic [ref=e4657] [cursor=pointer]:
+                - generic [ref=e4659]: ▼ 보안 전문가 Exp…
+                - generic [ref=e4660]: 👥 3 members
+                - 'generic "📝 업무보고 마감: 매일 오전 11:30 · 오후 18:00 KST 다음 마감: 오늘 오후 18:00 KST 팀 작업 실행 예약이 아닙니다." [ref=e4661]': 📝
+                - 'generic "📝 업무보고 마감: 매일 오전 11:30 · 오후 18:00 KST 다음 마감: 오늘 오후 18:00 KST 팀 작업 실행 예약이 아닙니다." [ref=e4662]': 📝보고 18:00
+                - generic [ref=e4664]: 토론
+                - generic [ref=e4666]: 설계
+                - generic [ref=e4668]: 구현
+                - generic [ref=e4670]: 리뷰
+                - generic [ref=e4672]: 검증
+                - generic "팀 운영 품질점수 95점(S) · 완료율 100% × 90% + 표본량 × 10% · 48h 표본 n=8" [ref=e4673]
+                - generic "팀 운영 품질점수 95점(S) · 완료율 100% × 90% + 표본량 × 10% · 48h 표본 n=8" [ref=e4674]: S 95
+              - generic [ref=e4675] [cursor=pointer]:
+                - generic [ref=e4677]: ▼ 탐색·수집팀 (Di…
+                - generic [ref=e4678]: 👥 4 members
+                - 'generic "📝 업무보고 마감: 매일 오전 11:30 · 오후 18:00 KST 다음 마감: 오늘 오후 18:00 KST 팀 작업 실행 예약이 아닙니다." [ref=e4679]': 📝
+                - 'generic "📝 업무보고 마감: 매일 오전 11:30 · 오후 18:00 KST 다음 마감: 오늘 오후 18:00 KST 팀 작업 실행 예약이 아닙니다." [ref=e4680]': 📝보고 18:00
+                - generic [ref=e4682]: 토론
+                - generic [ref=e4684]: 설계
+                - generic [ref=e4686]: 구현
+                - generic [ref=e4688]: 리뷰
+                - generic [ref=e4690]: 검증
+                - generic "팀 운영 품질점수 94.7점(A) · 완료율 100% × 90% + 표본량 × 10% · 48h 표본 n=7" [ref=e4691]
+                - generic "팀 운영 품질점수 94.7점(A) · 완료율 100% × 90% + 표본량 × 10% · 48h 표본 n=7" [ref=e4692]: A 94.7
+              - generic [ref=e4693] [cursor=pointer]:
+                - generic [ref=e4695]: ▼ 분석·추론팀 (An…
+                - generic [ref=e4696]: 👥 3 members
+                - 'generic "📝 업무보고 마감: 매일 오전 11:30 · 오후 18:00 KST 다음 마감: 오늘 오후 18:00 KST 팀 작업 실행 예약이 아닙니다." [ref=e4697]': 📝
+                - 'generic "📝 업무보고 마감: 매일 오전 11:30 · 오후 18:00 KST 다음 마감: 오늘 오후 18:00 KST 팀 작업 실행 예약이 아닙니다." [ref=e4698]': 📝보고 18:00
+                - generic [ref=e4700]: 토론
+                - generic [ref=e4702]: 설계
+                - generic [ref=e4704]: 구현
+                - generic [ref=e4706]: 리뷰
+                - generic [ref=e4708]: 검증
+                - generic "팀 운영 품질점수 94.7점(A) · 완료율 100% × 90% + 표본량 × 10% · 48h 표본 n=7" [ref=e4709]
+                - generic "팀 운영 품질점수 94.7점(A) · 완료율 100% × 90% + 표본량 × 10% · 48h 표본 n=7" [ref=e4710]: A 94.7
+              - generic [ref=e4711] [cursor=pointer]:
+                - generic [ref=e4713]: ▼ 검증·팩트체크팀 (…
+                - generic [ref=e4714]: 👥 4 members
+                - 'generic "📝 업무보고 마감: 매일 오전 11:30 · 오후 18:00 KST 다음 마감: 오늘 오후 18:00 KST 팀 작업 실행 예약이 아닙니다." [ref=e4715]': 📝
+                - 'generic "📝 업무보고 마감: 매일 오전 11:30 · 오후 18:00 KST 다음 마감: 오늘 오후 18:00 KST 팀 작업 실행 예약이 아닙니다." [ref=e4716]': 📝보고 18:00
+                - generic [ref=e4718]: 토론
+                - generic [ref=e4720]: 설계
+                - generic [ref=e4722]: 구현
+                - generic [ref=e4724]: 리뷰
+                - generic [ref=e4726]: 검증
+                - generic "팀 운영 품질점수 94.3점(A) · 완료율 100% × 90% + 표본량 × 10% · 48h 표본 n=6" [ref=e4727]
+                - generic "팀 운영 품질점수 94.3점(A) · 완료율 100% × 90% + 표본량 × 10% · 48h 표본 n=6" [ref=e4728]: A 94.3
+              - generic [ref=e4729] [cursor=pointer]:
+                - generic [ref=e4731]: ▼ 집필·리포팅팀 (R…
+                - generic [ref=e4732]: 👥 3 members
+                - 'generic "📝 업무보고 마감: 매일 오전 11:30 · 오후 18:00 KST 다음 마감: 오늘 오후 18:00 KST 팀 작업 실행 예약이 아닙니다." [ref=e4733]': 📝
+                - 'generic "📝 업무보고 마감: 매일 오전 11:30 · 오후 18:00 KST 다음 마감: 오늘 오후 18:00 KST 팀 작업 실행 예약이 아닙니다." [ref=e4734]': 📝보고 18:00
+                - generic [ref=e4736]: 토론
+                - generic [ref=e4738]: 설계
+                - generic [ref=e4740]: 구현
+                - generic [ref=e4742]: 리뷰
+                - generic [ref=e4744]: 검증
+                - generic "팀 운영 품질점수 94.3점(A) · 완료율 100% × 90% + 표본량 × 10% · 48h 표본 n=6" [ref=e4745]
+                - generic "팀 운영 품질점수 94.3점(A) · 완료율 100% × 90% + 표본량 × 10% · 48h 표본 n=6" [ref=e4746]: A 94.3
+              - generic [ref=e4747] [cursor=pointer]:
+                - generic [ref=e4749]: ▼ 시각화·미디어팀 (…
+                - generic [ref=e4750]: 👥 3 members
+                - 'generic "📝 업무보고 마감: 매일 오전 11:30 · 오후 18:00 KST 다음 마감: 오늘 오후 18:00 KST 팀 작업 실행 예약이 아닙니다." [ref=e4751]': 📝
+                - 'generic "📝 업무보고 마감: 매일 오전 11:30 · 오후 18:00 KST 다음 마감: 오늘 오후 18:00 KST 팀 작업 실행 예약이 아닙니다." [ref=e4752]': 📝보고 18:00
+                - generic [ref=e4754]: 토론
+                - generic [ref=e4756]: 설계
+                - generic [ref=e4758]: 구현
+                - generic [ref=e4760]: 리뷰
+                - generic [ref=e4762]: 검증
+                - generic "팀 운영 품질점수 94.3점(A) · 완료율 100% × 90% + 표본량 × 10% · 48h 표본 n=6" [ref=e4763]
+                - generic "팀 운영 품질점수 94.3점(A) · 완료율 100% × 90% + 표본량 × 10% · 48h 표본 n=6" [ref=e4764]: A 94.3
+              - generic [ref=e4765] [cursor=pointer]:
+                - generic [ref=e4767]: ▼ 고품질 검수팀
+                - generic [ref=e4768]: 👥 3 members
+                - 'generic "📝 업무보고 마감: 매일 오전 11:30 · 오후 18:00 KST 다음 마감: 오늘 오후 18:00 KST 팀 작업 실행 예약이 아닙니다." [ref=e4769]': 📝
+                - 'generic "📝 업무보고 마감: 매일 오전 11:30 · 오후 18:00 KST 다음 마감: 오늘 오후 18:00 KST 팀 작업 실행 예약이 아닙니다." [ref=e4770]': 📝보고 18:00
+                - generic [ref=e4772]: 토론
+                - generic [ref=e4774]: 설계
+                - generic [ref=e4776]: 구현
+                - generic [ref=e4778]: 리뷰
+                - generic [ref=e4780]: 검증
+                - generic "팀 운영 품질점수 95.8점(S) · 완료율 100% × 90% + 표본량 × 10% · 48h 표본 n=11" [ref=e4781]
+                - generic "팀 운영 품질점수 95.8점(S) · 완료율 100% × 90% + 표본량 × 10% · 48h 표본 n=11" [ref=e4782]: S 95.8
+              - generic [ref=e4783] [cursor=pointer]:
+                - generic [ref=e4785]: ▼ Computer U…
+                - generic [ref=e4786]: 👥 3 members
+                - generic [ref=e4788]: 토론
+                - generic [ref=e4790]: 설계
+                - generic [ref=e4792]: 구현
+                - generic [ref=e4794]: 리뷰
+                - generic [ref=e4796]: 검증
+                - generic "팀 운영 품질점수 95.3점(S) · 완료율 100% × 90% + 표본량 × 10% · 48h 표본 n=9" [ref=e4797]
+                - generic "팀 운영 품질점수 95.3점(S) · 완료율 100% × 90% + 표본량 × 10% · 48h 표본 n=9" [ref=e4798]: S 95.3
+              - generic [ref=e4799] [cursor=pointer]:
+                - generic [ref=e4801]: ▼ Computer U…
+                - generic [ref=e4802]: 👥 3 members
+                - generic [ref=e4804]: 토론
+                - generic [ref=e4806]: 설계
+                - generic [ref=e4808]: 구현
+                - generic [ref=e4810]: 리뷰
+                - generic [ref=e4812]: 검증
+                - generic "팀 운영 품질점수 94.7점(A) · 완료율 100% × 90% + 표본량 × 10% · 48h 표본 n=7" [ref=e4813]
+                - generic "팀 운영 품질점수 94.7점(A) · 완료율 100% × 90% + 표본량 × 10% · 48h 표본 n=7" [ref=e4814]: A 94.7
+              - generic [ref=e4815] [cursor=pointer]:
+                - generic [ref=e4817]: ▼ 01 Source …
+                - generic [ref=e4818]: 👥 3 members
+                - generic [ref=e4820]: 토론
+                - generic [ref=e4822]: 설계
+                - generic [ref=e4824]: 구현
+                - generic [ref=e4826]: 리뷰
+                - generic [ref=e4828]: 검증
+                - generic "팀 운영 품질점수 94.7점(A) · 완료율 100% × 90% + 표본량 × 10% · 48h 표본 n=7" [ref=e4829]
+                - generic "팀 운영 품질점수 94.7점(A) · 완료율 100% × 90% + 표본량 × 10% · 48h 표본 n=7" [ref=e4830]: A 94.7
+              - generic [ref=e4831] [cursor=pointer]:
+                - generic [ref=e4833]: ▼ 02 Safety …
+                - generic [ref=e4834]: 👥 3 members
+                - generic [ref=e4836]: 토론
+                - generic [ref=e4838]: 설계
+                - generic [ref=e4840]: 구현
+                - generic [ref=e4842]: 리뷰
+                - generic [ref=e4844]: 검증
+                - generic "팀 운영 품질점수 94.3점(A) · 완료율 100% × 90% + 표본량 × 10% · 48h 표본 n=6" [ref=e4845]
+                - generic "팀 운영 품질점수 94.3점(A) · 완료율 100% × 90% + 표본량 × 10% · 48h 표본 n=6" [ref=e4846]: A 94.3
+              - generic [ref=e4847] [cursor=pointer]:
+                - generic [ref=e4849]: ▼ 03 Recover…
+                - generic [ref=e4850]: 👥 3 members
+                - generic [ref=e4852]: 토론
+                - generic [ref=e4854]: 설계
+                - generic [ref=e4856]: 구현
+                - generic [ref=e4858]: 리뷰
+                - generic [ref=e4860]: 검증
+                - generic "팀 운영 품질점수 94.3점(A) · 완료율 100% × 90% + 표본량 × 10% · 48h 표본 n=6" [ref=e4861]
+                - generic "팀 운영 품질점수 94.3점(A) · 완료율 100% × 90% + 표본량 × 10% · 48h 표본 n=6" [ref=e4862]: A 94.3
+              - generic [ref=e4863] [cursor=pointer]:
+                - generic [ref=e4865]: ▼ 04 Baselin…
+                - generic [ref=e4866]: 👥 3 members
+                - generic [ref=e4868]: 토론
+                - generic [ref=e4870]: 설계
+                - generic [ref=e4872]: 구현
+                - generic [ref=e4874]: 리뷰
+                - generic [ref=e4876]: 검증
+                - generic "팀 운영 품질점수 94.3점(A) · 완료율 100% × 90% + 표본량 × 10% · 48h 표본 n=6" [ref=e4877]
+                - generic "팀 운영 품질점수 94.3점(A) · 완료율 100% × 90% + 표본량 × 10% · 48h 표본 n=6" [ref=e4878]: A 94.3
+              - generic [ref=e4879] [cursor=pointer]:
+                - generic [ref=e4881]: ▼ 05 Upgrade…
+                - generic [ref=e4882]: 👥 3 members
+                - generic [ref=e4884]: 토론
+                - generic [ref=e4886]: 설계
+                - generic [ref=e4888]: 구현
+                - generic [ref=e4890]: 리뷰
+                - generic [ref=e4892]: 검증
+                - generic "팀 운영 품질점수 94.3점(A) · 완료율 100% × 90% + 표본량 × 10% · 48h 표본 n=6" [ref=e4893]
+                - generic "팀 운영 품질점수 94.3점(A) · 완료율 100% × 90% + 표본량 × 10% · 48h 표본 n=6" [ref=e4894]: A 94.3
+              - generic [ref=e4895] [cursor=pointer]:
+                - generic [ref=e4897]: ▼ 07 Value G…
+                - generic [ref=e4898]: 👥 3 members
+                - generic [ref=e4900]: 토론
+                - generic [ref=e4902]: 설계
+                - generic [ref=e4904]: 구현
+                - generic [ref=e4906]: 리뷰
+                - generic [ref=e4908]: 검증
+                - generic "팀 운영 품질점수 94.3점(A) · 완료율 100% × 90% + 표본량 × 10% · 48h 표본 n=6" [ref=e4909]
+                - generic "팀 운영 품질점수 94.3점(A) · 완료율 100% × 90% + 표본량 × 10% · 48h 표본 n=6" [ref=e4910]: A 94.3
+              - generic [ref=e4911] [cursor=pointer]:
+                - generic [ref=e4913]: ▼ 09 Post-mi…
+                - generic [ref=e4914]: 👥 3 members
+                - generic [ref=e4916]: 토론
+                - generic [ref=e4918]: 설계
+                - generic [ref=e4920]: 구현
+                - generic [ref=e4922]: 리뷰
+                - generic [ref=e4924]: 검증
+                - generic "팀 운영 품질점수 94.3점(A) · 완료율 100% × 90% + 표본량 × 10% · 48h 표본 n=6" [ref=e4925]
+                - generic "팀 운영 품질점수 94.3점(A) · 완료율 100% × 90% + 표본량 × 10% · 48h 표본 n=6" [ref=e4926]: A 94.3
+              - generic [ref=e4927] [cursor=pointer]:
+                - generic [ref=e4929]: ▼ Triad Buil…
+                - generic [ref=e4930]: 👥 4 members
+                - generic [ref=e4932]: 토론
+                - generic [ref=e4934]: 설계
+                - generic [ref=e4936]: 구현
+                - generic [ref=e4938]: 리뷰
+                - generic [ref=e4940]: 검증
+                - generic "팀 운영 품질점수 94.3점(A) · 완료율 100% × 90% + 표본량 × 10% · 48h 표본 n=6" [ref=e4941]
+                - generic "팀 운영 품질점수 94.3점(A) · 완료율 100% × 90% + 표본량 × 10% · 48h 표본 n=6" [ref=e4942]: A 94.3
+              - generic [ref=e4943] [cursor=pointer]:
+                - generic [ref=e4945]: ▼ Triad Comm…
+                - generic [ref=e4946]: 👥 4 members
+                - generic [ref=e4948]: 토론
+                - generic [ref=e4950]: 설계
+                - generic [ref=e4952]: 구현
+                - generic [ref=e4954]: 리뷰
+                - generic [ref=e4956]: 검증
+                - generic "팀 운영 품질점수 94.3점(A) · 완료율 100% × 90% + 표본량 × 10% · 48h 표본 n=6" [ref=e4957]
+                - generic "팀 운영 품질점수 94.3점(A) · 완료율 100% × 90% + 표본량 × 10% · 48h 표본 n=6" [ref=e4958]: A 94.3
+              - generic [ref=e4959] [cursor=pointer]:
+                - generic [ref=e4961]: ▼ Triad Expe…
+                - generic [ref=e4962]: 👥 4 members
+                - generic [ref=e4964]: 토론
+                - generic [ref=e4966]: 설계
+                - generic [ref=e4968]: 구현
+                - generic [ref=e4970]: 리뷰
+                - generic [ref=e4972]: 검증
+                - generic "팀 운영 품질점수 94.3점(A) · 완료율 100% × 90% + 표본량 × 10% · 48h 표본 n=6" [ref=e4973]
+                - generic "팀 운영 품질점수 94.3점(A) · 완료율 100% × 90% + 표본량 × 10% · 48h 표본 n=6" [ref=e4974]: A 94.3
+              - generic [ref=e4975] [cursor=pointer]:
+                - generic [ref=e4977]: ▼ 01 Intake …
+                - generic [ref=e4978]: 👥 3 members
+                - generic [ref=e4980]: 토론
+                - generic [ref=e4982]: 설계
+                - generic [ref=e4984]: 구현
+                - generic [ref=e4986]: 리뷰
+                - generic [ref=e4988]: 검증
+                - generic "팀 운영 품질점수 94.3점(A) · 완료율 100% × 90% + 표본량 × 10% · 48h 표본 n=6" [ref=e4989]
+                - generic "팀 운영 품질점수 94.3점(A) · 완료율 100% × 90% + 표본량 × 10% · 48h 표본 n=6" [ref=e4990]: A 94.3
+              - generic [ref=e4991] [cursor=pointer]:
+                - generic [ref=e4993]: ▼ 02 Source …
+                - generic [ref=e4994]: 👥 3 members
+                - generic [ref=e4996]: 토론
+                - generic [ref=e4998]: 설계
+                - generic [ref=e5000]: 구현
+                - generic [ref=e5002]: 리뷰
+                - generic [ref=e5004]: 검증
+                - generic "팀 운영 품질점수 94.3점(A) · 완료율 100% × 90% + 표본량 × 10% · 48h 표본 n=6" [ref=e5005]
+                - generic "팀 운영 품질점수 94.3점(A) · 완료율 100% × 90% + 표본량 × 10% · 48h 표본 n=6" [ref=e5006]: A 94.3
+              - generic [ref=e5007] [cursor=pointer]:
+                - generic [ref=e5009]: ▼ 03 Static …
+                - generic [ref=e5010]: 👥 3 members
+                - generic [ref=e5012]: 토론
+                - generic [ref=e5014]: 설계
+                - generic [ref=e5016]: 구현
+                - generic [ref=e5018]: 리뷰
+                - generic [ref=e5020]: 검증
+                - generic "팀 운영 품질점수 94.3점(A) · 완료율 100% × 90% + 표본량 × 10% · 48h 표본 n=6" [ref=e5021]
+                - generic "팀 운영 품질점수 94.3점(A) · 완료율 100% × 90% + 표본량 × 10% · 48h 표본 n=6" [ref=e5022]: A 94.3
+              - generic [ref=e5023] [cursor=pointer]:
+                - generic [ref=e5025]: ▼ 04 Dynamic…
+                - generic [ref=e5026]: 👥 3 members
+                - generic [ref=e5028]: 토론
+                - generic [ref=e5030]: 설계
+                - generic [ref=e5032]: 구현
+                - generic [ref=e5034]: 리뷰
+                - generic [ref=e5036]: 검증
+                - generic "팀 운영 품질점수 94.3점(A) · 완료율 100% × 90% + 표본량 × 10% · 48h 표본 n=6" [ref=e5037]
+                - generic "팀 운영 품질점수 94.3점(A) · 완료율 100% × 90% + 표본량 × 10% · 48h 표본 n=6" [ref=e5038]: A 94.3
+              - generic [ref=e5039] [cursor=pointer]:
+                - generic [ref=e5041]: ▼ 05 Data An…
+                - generic [ref=e5042]: 👥 3 members
+                - generic [ref=e5044]: 토론
+                - generic [ref=e5046]: 설계
+                - generic [ref=e5048]: 구현
+                - generic [ref=e5050]: 리뷰
+                - generic [ref=e5052]: 검증
+                - generic "팀 운영 품질점수 94.7점(A) · 완료율 100% × 90% + 표본량 × 10% · 48h 표본 n=7" [ref=e5053]
+                - generic "팀 운영 품질점수 94.7점(A) · 완료율 100% × 90% + 표본량 × 10% · 48h 표본 n=7" [ref=e5054]: A 94.7
+              - generic [ref=e5055] [cursor=pointer]:
+                - generic [ref=e5057]: ▼ 06 Verific…
+                - generic [ref=e5058]: 👥 3 members
+                - generic [ref=e5060]: 토론
+                - generic [ref=e5062]: 설계
+                - generic [ref=e5064]: 구현
+                - generic [ref=e5066]: 리뷰
+                - generic [ref=e5068]: 검증
+                - generic "팀 운영 품질점수 94.3점(A) · 완료율 100% × 90% + 표본량 × 10% · 48h 표본 n=6" [ref=e5069]
+                - generic "팀 운영 품질점수 94.3점(A) · 완료율 100% × 90% + 표본량 × 10% · 48h 표본 n=6" [ref=e5070]: A 94.3
+              - generic [ref=e5071] [cursor=pointer]:
+                - generic [ref=e5073]: ▼ 07 Reporti…
+                - generic [ref=e5074]: 👥 3 members
+                - generic [ref=e5076]: 토론
+                - generic [ref=e5078]: 설계
+                - generic [ref=e5080]: 구현
+                - generic [ref=e5082]: 리뷰
+                - generic [ref=e5084]: 검증
+                - generic "팀 운영 품질점수 94.3점(A) · 완료율 100% × 90% + 표본량 × 10% · 48h 표본 n=6" [ref=e5085]
+                - generic "팀 운영 품질점수 94.3점(A) · 완료율 100% × 90% + 표본량 × 10% · 48h 표본 n=6" [ref=e5086]: A 94.3
+              - generic [ref=e5087] [cursor=pointer]:
+                - generic [ref=e5089]: ▼ HR Incubat…
+                - generic [ref=e5090]: 👥 4 members
+                - generic [ref=e5092]: 토론
+                - generic [ref=e5094]: 설계
+                - generic [ref=e5096]: 구현
+                - generic [ref=e5098]: 리뷰
+                - generic [ref=e5100]: 검증
+                - generic "팀 운영 품질점수 94.3점(A) · 완료율 100% × 90% + 표본량 × 10% · 48h 표본 n=6" [ref=e5101]
+                - generic "팀 운영 품질점수 94.3점(A) · 완료율 100% × 90% + 표본량 × 10% · 48h 표본 n=6" [ref=e5102]: A 94.3
+              - generic [ref=e5103] [cursor=pointer]:
+                - generic [ref=e5105]: ▼ Build and …
+                - generic [ref=e5106]: 👥 3 members
+                - generic [ref=e5108]: 토론
+                - generic [ref=e5110]: 설계
+                - generic [ref=e5112]: 구현
+                - generic [ref=e5114]: 리뷰
+                - generic [ref=e5116]: 검증
+                - generic "팀 운영 품질점수 94.7점(A) · 완료율 100% × 90% + 표본량 × 10% · 48h 표본 n=7" [ref=e5117]
+                - generic "팀 운영 품질점수 94.7점(A) · 완료율 100% × 90% + 표본량 × 10% · 48h 표본 n=7" [ref=e5118]: A 94.7
+              - generic [ref=e5119] [cursor=pointer]:
+                - generic [ref=e5121]: ▼ Collaborat…
+                - generic [ref=e5122]: 👥 4 members
+                - 'generic "📝 업무보고 마감: 매일 오전 11:30 · 오후 18:00 KST 다음 마감: 오늘 오후 18:00 KST 팀 작업 실행 예약이 아닙니다." [ref=e5123]': 📝
+                - 'generic "📝 업무보고 마감: 매일 오전 11:30 · 오후 18:00 KST 다음 마감: 오늘 오후 18:00 KST 팀 작업 실행 예약이 아닙니다." [ref=e5124]': 📝보고 18:00
+                - generic [ref=e5126]: 토론
+                - generic [ref=e5128]: 설계
+                - generic [ref=e5130]: 구현
+                - generic [ref=e5132]: 리뷰
+                - generic [ref=e5134]: 검증
+                - generic "팀 운영 품질점수 85.3점(B) · 완료율 88.9% × 90% + 표본량 × 10% · 48h 표본 n=9" [ref=e5136]
+                - generic "팀 운영 품질점수 85.3점(B) · 완료율 88.9% × 90% + 표본량 × 10% · 48h 표본 n=9" [ref=e5137]: B 85.3
+              - generic [ref=e5138] [cursor=pointer]:
+                - generic [ref=e5140]: ▼ Constituti…
+                - generic [ref=e5141]: 👥 3 members
+                - 'generic "📝 업무보고 마감: 매일 오전 11:30 · 오후 18:00 KST 다음 마감: 오늘 오후 18:00 KST 팀 작업 실행 예약이 아닙니다." [ref=e5142]': 📝
+                - 'generic "📝 업무보고 마감: 매일 오전 11:30 · 오후 18:00 KST 다음 마감: 오늘 오후 18:00 KST 팀 작업 실행 예약이 아닙니다." [ref=e5143]': 📝보고 18:00
+                - generic [ref=e5145]: 토론
+                - generic [ref=e5147]: 설계
+                - generic [ref=e5149]: 구현
+                - generic [ref=e5151]: 리뷰
+                - generic [ref=e5153]: 검증
+                - generic "팀 운영 품질점수 94.7점(A) · 완료율 100% × 90% + 표본량 × 10% · 48h 표본 n=7" [ref=e5154]
+                - generic "팀 운영 품질점수 94.7점(A) · 완료율 100% × 90% + 표본량 × 10% · 48h 표본 n=7" [ref=e5155]: A 94.7
+              - generic [ref=e5156] [cursor=pointer]:
+                - generic [ref=e5158]: ▼ Continuous…
+                - generic [ref=e5159]: 👥 4 members
+                - 'generic "📝 업무보고 마감: 매일 오전 11:30 · 오후 18:00 KST 다음 마감: 오늘 오후 18:00 KST 팀 작업 실행 예약이 아닙니다." [ref=e5160]': 📝
+                - 'generic "📝 업무보고 마감: 매일 오전 11:30 · 오후 18:00 KST 다음 마감: 오늘 오후 18:00 KST 팀 작업 실행 예약이 아닙니다." [ref=e5161]': 📝보고 18:00
+                - generic [ref=e5163]: 토론
+                - generic [ref=e5165]: 설계
+                - generic [ref=e5167]: 구현
+                - generic [ref=e5169]: 리뷰
+                - generic [ref=e5171]: 검증
+                - generic "팀 운영 품질점수 95점(S) · 완료율 100% × 90% + 표본량 × 10% · 48h 표본 n=8" [ref=e5172]
+                - generic "팀 운영 품질점수 95점(S) · 완료율 100% × 90% + 표본량 × 10% · 48h 표본 n=8" [ref=e5173]: S 95
+              - generic [ref=e5174] [cursor=pointer]:
+                - generic [ref=e5176]: ▼ Evaluation…
+                - generic [ref=e5177]: 👥 3 members
+                - generic [ref=e5179]: 토론
+                - generic [ref=e5181]: 설계
+                - generic [ref=e5183]: 구현
+                - generic [ref=e5185]: 리뷰
+                - generic [ref=e5187]: 검증
+                - generic "팀 운영 품질점수 94.7점(A) · 완료율 100% × 90% + 표본량 × 10% · 48h 표본 n=7" [ref=e5188]
+                - generic "팀 운영 품질점수 94.7점(A) · 완료율 100% × 90% + 표본량 × 10% · 48h 표본 n=7" [ref=e5189]: A 94.7
+              - generic [ref=e5190] [cursor=pointer]:
+                - generic [ref=e5192]: ▼ Evidence A…
+                - generic [ref=e5193]: 👥 4 members
+                - 'generic "📝 업무보고 마감: 매일 오전 11:30 · 오후 18:00 KST 다음 마감: 오늘 오후 18:00 KST 팀 작업 실행 예약이 아닙니다." [ref=e5194]': 📝
+                - 'generic "📝 업무보고 마감: 매일 오전 11:30 · 오후 18:00 KST 다음 마감: 오늘 오후 18:00 KST 팀 작업 실행 예약이 아닙니다." [ref=e5195]': 📝보고 18:00
+                - generic [ref=e5197]: 토론
+                - generic [ref=e5199]: 설계
+                - generic [ref=e5201]: 구현
+                - generic [ref=e5203]: 리뷰
+                - generic [ref=e5205]: 검증
+                - generic "팀 운영 품질점수 94.7점(A) · 완료율 100% × 90% + 표본량 × 10% · 48h 표본 n=7" [ref=e5206]
+                - generic "팀 운영 품질점수 94.7점(A) · 완료율 100% × 90% + 표본량 × 10% · 48h 표본 n=7" [ref=e5207]: A 94.7
+              - generic [ref=e5208] [cursor=pointer]:
+                - generic [ref=e5210]: ▼ Expert Cou…
+                - generic [ref=e5211]: 👥 3 members
+                - generic [ref=e5213]: 토론
+                - generic [ref=e5215]: 설계
+                - generic [ref=e5217]: 구현
+                - generic [ref=e5219]: 리뷰
+                - generic [ref=e5221]: 검증
+                - generic "팀 운영 품질점수 94.7점(A) · 완료율 100% × 90% + 표본량 × 10% · 48h 표본 n=7" [ref=e5222]
+                - generic "팀 운영 품질점수 94.7점(A) · 완료율 100% × 90% + 표본량 × 10% · 48h 표본 n=7" [ref=e5223]: A 94.7
+              - generic [ref=e5224] [cursor=pointer]:
+                - generic [ref=e5226]: ▼ HR Capabil…
+                - generic [ref=e5227]: 👥 4 members
+                - 'generic "📝 업무보고 마감: 매일 오전 11:30 · 오후 18:00 KST 다음 마감: 오늘 오후 18:00 KST 팀 작업 실행 예약이 아닙니다." [ref=e5228]': 📝
+                - 'generic "📝 업무보고 마감: 매일 오전 11:30 · 오후 18:00 KST 다음 마감: 오늘 오후 18:00 KST 팀 작업 실행 예약이 아닙니다." [ref=e5229]': 📝보고 18:00
+                - generic [ref=e5231]: 토론
+                - generic [ref=e5233]: 설계
+                - generic [ref=e5235]: 구현
+                - generic [ref=e5237]: 리뷰
+                - generic [ref=e5239]: 검증
+                - generic "팀 운영 품질점수 94.7점(A) · 완료율 100% × 90% + 표본량 × 10% · 48h 표본 n=7" [ref=e5240]
+                - generic "팀 운영 품질점수 94.7점(A) · 완료율 100% × 90% + 표본량 × 10% · 48h 표본 n=7" [ref=e5241]: A 94.7
+              - generic [ref=e5242] [cursor=pointer]:
+                - generic [ref=e5244]: ▼ Incident a…
+                - generic [ref=e5245]: 👥 3 members
+                - generic [ref=e5247]: 토론
+                - generic [ref=e5249]: 설계
+                - generic [ref=e5251]: 구현
+                - generic [ref=e5253]: 리뷰
+                - generic [ref=e5255]: 검증
+                - generic "팀 운영 품질점수 94.7점(A) · 완료율 100% × 90% + 표본량 × 10% · 48h 표본 n=7" [ref=e5256]
+                - generic "팀 운영 품질점수 94.7점(A) · 완료율 100% × 90% + 표본량 × 10% · 48h 표본 n=7" [ref=e5257]: A 94.7
+              - generic [ref=e5258] [cursor=pointer]:
+                - generic [ref=e5260]: ▼ Independen…
+                - generic [ref=e5261]: 👥 4 members
+                - 'generic "📝 업무보고 마감: 매일 오전 11:30 · 오후 18:00 KST 다음 마감: 오늘 오후 18:00 KST 팀 작업 실행 예약이 아닙니다." [ref=e5262]': 📝
+                - 'generic "📝 업무보고 마감: 매일 오전 11:30 · 오후 18:00 KST 다음 마감: 오늘 오후 18:00 KST 팀 작업 실행 예약이 아닙니다." [ref=e5263]': 📝보고 18:00
+                - generic [ref=e5265]: 토론
+                - generic [ref=e5267]: 설계
+                - generic [ref=e5269]: 구현
+                - generic [ref=e5271]: 리뷰
+                - generic [ref=e5273]: 검증
+                - generic "팀 운영 품질점수 95.6점(S) · 완료율 100% × 90% + 표본량 × 10% · 48h 표본 n=10" [ref=e5274]
+                - generic "팀 운영 품질점수 95.6점(S) · 완료율 100% × 90% + 표본량 × 10% · 48h 표본 n=10" [ref=e5275]: S 95.6
+              - generic [ref=e5276] [cursor=pointer]:
+                - generic [ref=e5278]: ▼ Integratio…
+                - generic [ref=e5279]: 👥 4 members
+                - generic [ref=e5281]: 토론
+                - generic [ref=e5283]: 설계
+                - generic [ref=e5285]: 구현
+                - generic [ref=e5287]: 리뷰
+                - generic [ref=e5289]: 검증
+                - generic "팀 운영 품질점수 94.7점(A) · 완료율 100% × 90% + 표본량 × 10% · 48h 표본 n=7" [ref=e5290]
+                - generic "팀 운영 품질점수 94.7점(A) · 완료율 100% × 90% + 표본량 × 10% · 48h 표본 n=7" [ref=e5291]: A 94.7
+              - generic [ref=e5292] [cursor=pointer]:
+                - generic [ref=e5294]: ▼ Knowledge …
+                - generic [ref=e5295]: 👥 4 members
+                - 'generic "📝 업무보고 마감: 매일 오전 11:30 · 오후 18:00 KST 다음 마감: 오늘 오후 18:00 KST 팀 작업 실행 예약이 아닙니다." [ref=e5296]': 📝
+                - 'generic "📝 업무보고 마감: 매일 오전 11:30 · 오후 18:00 KST 다음 마감: 오늘 오후 18:00 KST 팀 작업 실행 예약이 아닙니다." [ref=e5297]': 📝보고 18:00
+                - generic [ref=e5299]: 토론
+                - generic [ref=e5301]: 설계
+                - generic [ref=e5303]: 구현
+                - generic [ref=e5305]: 리뷰
+                - generic [ref=e5307]: 검증
+                - generic "팀 운영 품질점수 94.7점(A) · 완료율 100% × 90% + 표본량 × 10% · 48h 표본 n=7" [ref=e5308]
+                - generic "팀 운영 품질점수 94.7점(A) · 완료율 100% × 90% + 표본량 × 10% · 48h 표본 n=7" [ref=e5309]: A 94.7
+              - generic [ref=e5310] [cursor=pointer]:
+                - generic [ref=e5312]: ▼ Mission In…
+                - generic [ref=e5313]: 👥 3 members
+                - 'generic "📝 업무보고 마감: 매일 오전 11:30 · 오후 18:00 KST 다음 마감: 오늘 오후 18:00 KST 팀 작업 실행 예약이 아닙니다." [ref=e5314]': 📝
+                - 'generic "📝 업무보고 마감: 매일 오전 11:30 · 오후 18:00 KST 다음 마감: 오늘 오후 18:00 KST 팀 작업 실행 예약이 아닙니다." [ref=e5315]': 📝보고 18:00
+                - generic [ref=e5317]: 토론
+                - generic [ref=e5319]: 설계
+                - generic [ref=e5321]: 구현
+                - generic [ref=e5323]: 리뷰
+                - generic [ref=e5325]: 검증
+                - generic "팀 운영 품질점수 95점(S) · 완료율 100% × 90% + 표본량 × 10% · 48h 표본 n=8" [ref=e5326]
+                - generic "팀 운영 품질점수 95점(S) · 완료율 100% × 90% + 표본량 × 10% · 48h 표본 n=8" [ref=e5327]: S 95
+              - generic [ref=e5328] [cursor=pointer]:
+                - generic [ref=e5330]: ▼ Orchestrat…
+                - generic [ref=e5331]: 👥 3 members
+                - 'generic "📝 업무보고 마감: 매일 오전 11:30 · 오후 18:00 KST 다음 마감: 오늘 오후 18:00 KST 팀 작업 실행 예약이 아닙니다." [ref=e5332]': 📝
+                - 'generic "📝 업무보고 마감: 매일 오전 11:30 · 오후 18:00 KST 다음 마감: 오늘 오후 18:00 KST 팀 작업 실행 예약이 아닙니다." [ref=e5333]': 📝보고 18:00
+                - generic [ref=e5335]: 토론
+                - generic [ref=e5337]: 설계
+                - generic [ref=e5339]: 구현
+                - generic [ref=e5341]: 리뷰
+                - generic [ref=e5343]: 검증
+                - generic "팀 운영 품질점수 94.7점(A) · 완료율 100% × 90% + 표본량 × 10% · 48h 표본 n=7" [ref=e5344]
+                - generic "팀 운영 품질점수 94.7점(A) · 완료율 100% × 90% + 표본량 × 10% · 48h 표본 n=7" [ref=e5345]: A 94.7
+              - generic [ref=e5346] [cursor=pointer]:
+                - generic [ref=e5348]: ▼ Platform R…
+                - generic [ref=e5349]: 👥 4 members
+                - generic [ref=e5351]: 토론
+                - generic [ref=e5353]: 설계
+                - generic [ref=e5355]: 구현
+                - generic [ref=e5357]: 리뷰
+                - generic [ref=e5359]: 검증
+                - generic "팀 운영 품질점수 95.3점(S) · 완료율 100% × 90% + 표본량 × 10% · 48h 표본 n=9" [ref=e5360]
+                - generic "팀 운영 품질점수 95.3점(S) · 완료율 100% × 90% + 표본량 × 10% · 48h 표본 n=9" [ref=e5361]: S 95.3
+              - generic [ref=e5362] [cursor=pointer]:
+                - generic [ref=e5364]: ▼ Red Team a…
+                - generic [ref=e5365]: 👥 3 members
+                - generic [ref=e5367]: 토론
+                - generic [ref=e5369]: 설계
+                - generic [ref=e5371]: 구현
+                - generic [ref=e5373]: 리뷰
+                - generic [ref=e5375]: 검증
+                - generic "팀 운영 품질점수 94.7점(A) · 완료율 100% × 90% + 표본량 × 10% · 48h 표본 n=7" [ref=e5376]
+                - generic "팀 운영 품질점수 94.7점(A) · 완료율 100% × 90% + 표본량 × 10% · 48h 표본 n=7" [ref=e5377]: A 94.7
+              - generic [ref=e5378] [cursor=pointer]:
+                - generic [ref=e5380]: ▼ Reliabilit…
+                - generic [ref=e5381]: 👥 4 members
+                - generic [ref=e5383]: 토론
+                - generic [ref=e5385]: 설계
+                - generic [ref=e5387]: 구현
+                - generic [ref=e5389]: 리뷰
+                - generic [ref=e5391]: 검증
+                - generic "팀 운영 품질점수 95점(S) · 완료율 100% × 90% + 표본량 × 10% · 48h 표본 n=8" [ref=e5392]
+                - generic "팀 운영 품질점수 95점(S) · 완료율 100% × 90% + 표본량 × 10% · 48h 표본 n=8" [ref=e5393]: S 95
+              - generic [ref=e5394] [cursor=pointer]:
+                - generic [ref=e5396]: ▼ Rights Eth…
+                - generic [ref=e5397]: 👥 4 members
+                - generic [ref=e5399]: 토론
+                - generic [ref=e5401]: 설계
+                - generic [ref=e5403]: 구현
+                - generic [ref=e5405]: 리뷰
+                - generic [ref=e5407]: 검증
+                - generic "팀 운영 품질점수 94.7점(A) · 완료율 100% × 90% + 표본량 × 10% · 48h 표본 n=7" [ref=e5408]
+                - generic "팀 운영 품질점수 94.7점(A) · 완료율 100% × 90% + 표본량 × 10% · 48h 표본 n=7" [ref=e5409]: A 94.7
+              - generic [ref=e5410] [cursor=pointer]:
+                - generic [ref=e5412]: ▼ Security P…
+                - generic [ref=e5413]: 👥 4 members
+                - 'generic "📝 업무보고 마감: 매일 오전 11:30 · 오후 18:00 KST 다음 마감: 오늘 오후 18:00 KST 팀 작업 실행 예약이 아닙니다." [ref=e5414]': 📝
+                - 'generic "📝 업무보고 마감: 매일 오전 11:30 · 오후 18:00 KST 다음 마감: 오늘 오후 18:00 KST 팀 작업 실행 예약이 아닙니다." [ref=e5415]': 📝보고 18:00
+                - generic [ref=e5417]: 토론
+                - generic [ref=e5419]: 설계
+                - generic [ref=e5421]: 구현
+                - generic [ref=e5423]: 리뷰
+                - generic [ref=e5425]: 검증
+                - generic "팀 운영 품질점수 94.7점(A) · 완료율 100% × 90% + 표본량 × 10% · 48h 표본 n=7" [ref=e5426]
+                - generic "팀 운영 품질점수 94.7점(A) · 완료율 100% × 90% + 표본량 × 10% · 48h 표본 n=7" [ref=e5427]: A 94.7
+              - generic [ref=e5428] [cursor=pointer]:
+                - generic [ref=e5430]: ▼ Self-Impro…
+                - generic [ref=e5431]: 👥 3 members
+                - generic [ref=e5433]: 토론
+                - generic [ref=e5435]: 설계
+                - generic [ref=e5437]: 구현
+                - generic [ref=e5439]: 리뷰
+                - generic [ref=e5441]: 검증
+                - generic "팀 운영 품질점수 94.7점(A) · 완료율 100% × 90% + 표본량 × 10% · 48h 표본 n=7" [ref=e5442]
+                - generic "팀 운영 품질점수 94.7점(A) · 완료율 100% × 90% + 표본량 × 10% · 48h 표본 n=7" [ref=e5443]: A 94.7
+              - generic [ref=e5444] [cursor=pointer]:
+                - generic [ref=e5446]: ▼ Skill Acad…
+                - generic [ref=e5447]: 👥 4 members
+                - generic [ref=e5449]: 토론
+                - generic [ref=e5451]: 설계
+                - generic [ref=e5453]: 구현
+                - generic [ref=e5455]: 리뷰
+                - generic [ref=e5457]: 검증
+                - generic "팀 운영 품질점수 95점(S) · 완료율 100% × 90% + 표본량 × 10% · 48h 표본 n=8" [ref=e5458]
+                - generic "팀 운영 품질점수 95점(S) · 완료율 100% × 90% + 표본량 × 10% · 48h 표본 n=8" [ref=e5459]: S 95
+              - generic [ref=e5460] [cursor=pointer]:
+                - generic [ref=e5462]: ▼ Strategic …
+                - generic [ref=e5463]: 👥 3 members
+                - 'generic "📝 업무보고 마감: 매일 오전 11:30 · 오후 18:00 KST 다음 마감: 오늘 오후 18:00 KST 팀 작업 실행 예약이 아닙니다." [ref=e5464]': 📝
+                - 'generic "📝 업무보고 마감: 매일 오전 11:30 · 오후 18:00 KST 다음 마감: 오늘 오후 18:00 KST 팀 작업 실행 예약이 아닙니다." [ref=e5465]': 📝보고 18:00
+                - generic [ref=e5467]: 토론
+                - generic [ref=e5469]: 설계
+                - generic [ref=e5471]: 구현
+                - generic [ref=e5473]: 리뷰
+                - generic [ref=e5475]: 검증
+                - generic "팀 운영 품질점수 94.7점(A) · 완료율 100% × 90% + 표본량 × 10% · 48h 표본 n=7" [ref=e5476]
+                - generic "팀 운영 품질점수 94.7점(A) · 완료율 100% × 90% + 표본량 × 10% · 48h 표본 n=7" [ref=e5477]: A 94.7
+              - generic [ref=e5478] [cursor=pointer]:
+                - generic [ref=e5480]: ▼ Systems Ar…
+                - generic [ref=e5481]: 👥 3 members
+                - generic [ref=e5483]: 토론
+                - generic [ref=e5485]: 설계
+                - generic [ref=e5487]: 구현
+                - generic [ref=e5489]: 리뷰
+                - generic [ref=e5491]: 검증
+                - generic "팀 운영 품질점수 95.3점(S) · 완료율 100% × 90% + 표본량 × 10% · 48h 표본 n=9" [ref=e5492]
+                - generic "팀 운영 품질점수 95.3점(S) · 완료율 100% × 90% + 표본량 × 10% · 48h 표본 n=9" [ref=e5493]: S 95.3
+              - generic [ref=e5494] [cursor=pointer]:
+                - generic [ref=e5496]: ▼ Transparen…
+                - generic [ref=e5497]: 👥 4 members
+                - 'generic "📝 업무보고 마감: 매일 오전 11:30 · 오후 18:00 KST 다음 마감: 오늘 오후 18:00 KST 팀 작업 실행 예약이 아닙니다." [ref=e5498]': 📝
+                - 'generic "📝 업무보고 마감: 매일 오전 11:30 · 오후 18:00 KST 다음 마감: 오늘 오후 18:00 KST 팀 작업 실행 예약이 아닙니다." [ref=e5499]': 📝보고 18:00
+                - generic [ref=e5501]: 토론
+                - generic [ref=e5503]: 설계
+                - generic [ref=e5505]: 구현
+                - generic [ref=e5507]: 리뷰
+                - generic [ref=e5509]: 검증
+                - generic "팀 운영 품질점수 94.7점(A) · 완료율 100% × 90% + 표본량 × 10% · 48h 표본 n=7" [ref=e5510]
+                - generic "팀 운영 품질점수 94.7점(A) · 완료율 100% × 90% + 표본량 × 10% · 48h 표본 n=7" [ref=e5511]: A 94.7
+              - generic [ref=e5512] [cursor=pointer]:
+                - generic [ref=e5514]: ▼ Treasury a…
+                - generic [ref=e5515]: 👥 3 members
+                - generic [ref=e5517]: 토론
+                - generic [ref=e5519]: 설계
+                - generic [ref=e5521]: 구현
+                - generic [ref=e5523]: 리뷰
+                - generic [ref=e5525]: 검증
+                - generic "팀 운영 품질점수 95점(S) · 완료율 100% × 90% + 표본량 × 10% · 48h 표본 n=8" [ref=e5526]
+                - generic "팀 운영 품질점수 95점(S) · 완료율 100% × 90% + 표본량 × 10% · 48h 표본 n=8" [ref=e5527]: S 95
+              - generic [ref=e5528] [cursor=pointer]:
+                - generic [ref=e5530]: ▼ Quality an…
+                - generic [ref=e5531]: 👥 4 members
+                - generic [ref=e5533]: 토론
+                - generic [ref=e5535]: 설계
+                - generic [ref=e5537]: 구현
+                - generic [ref=e5539]: 리뷰
+                - generic [ref=e5541]: 검증
+                - generic "팀 운영 품질점수 94.7점(A) · 완료율 100% × 90% + 표본량 × 10% · 48h 표본 n=7" [ref=e5542]
+                - generic "팀 운영 품질점수 94.7점(A) · 완료율 100% × 90% + 표본량 × 10% · 48h 표본 n=7" [ref=e5543]: A 94.7
+              - generic [ref=e5544] [cursor=pointer]:
+                - generic [ref=e5546]: ▼ 06 Porting…
+                - generic [ref=e5547]: 👥 3 members
+                - generic [ref=e5549]: 토론
+                - generic [ref=e5551]: 설계
+                - generic [ref=e5553]: 구현
+                - generic [ref=e5555]: 리뷰
+                - generic [ref=e5557]: 검증
+                - generic "팀 운영 품질점수 90점(A) · 완료율 100% × 90% + 표본량 × 10% · all 표본 n=1" [ref=e5558]
+                - generic "팀 운영 품질점수 90점(A) · 완료율 100% × 90% + 표본량 × 10% · all 표본 n=1" [ref=e5559]: A 90
+              - generic [ref=e5560] [cursor=pointer]:
+                - generic [ref=e5562]: ▼ 08 Migrati…
+                - generic [ref=e5563]: 👥 3 members
+                - generic [ref=e5565]: 토론
+                - generic [ref=e5567]: 설계
+                - generic [ref=e5569]: 구현
+                - generic [ref=e5571]: 리뷰
+                - generic [ref=e5573]: 검증
+                - generic "팀 운영 품질점수 90점(A) · 완료율 100% × 90% + 표본량 × 10% · all 표본 n=1" [ref=e5574]
+                - generic "팀 운영 품질점수 90점(A) · 완료율 100% × 90% + 표본량 × 10% · all 표본 n=1" [ref=e5575]: A 90
+              - generic [ref=e5576] [cursor=pointer]:
+                - generic [ref=e5578]: ▼ Business O…
+                - generic [ref=e5579]: 👥 3 members
+                - 'generic "📝 업무보고 마감: 매일 오전 11:30 · 오후 18:00 KST 다음 마감: 오늘 오후 18:00 KST 팀 작업 실행 예약이 아닙니다." [ref=e5580]': 📝
+                - 'generic "📝 업무보고 마감: 매일 오전 11:30 · 오후 18:00 KST 다음 마감: 오늘 오후 18:00 KST 팀 작업 실행 예약이 아닙니다." [ref=e5581]': 📝보고 18:00
+                - generic [ref=e5583]: 토론
+                - generic [ref=e5585]: 설계
+                - generic [ref=e5587]: 구현
+                - generic [ref=e5589]: 리뷰
+                - generic [ref=e5591]: 검증
+                - generic "팀 운영 품질점수 90점(A) · 완료율 100% × 90% + 표본량 × 10% · all 표본 n=1" [ref=e5592]
+                - generic "팀 운영 품질점수 90점(A) · 완료율 100% × 90% + 표본량 × 10% · all 표본 n=1" [ref=e5593]: A 90
+              - generic [ref=e5594] [cursor=pointer]:
+                - generic [ref=e5596]: ▼ CLI 경험 설계팀
+                - generic [ref=e5597]: 👥 3 members
+                - 'generic "📝 업무보고 마감: 매일 오전 11:30 · 오후 18:00 KST 다음 마감: 오늘 오후 18:00 KST 팀 작업 실행 예약이 아닙니다." [ref=e5598]': 📝
+                - 'generic "📝 업무보고 마감: 매일 오전 11:30 · 오후 18:00 KST 다음 마감: 오늘 오후 18:00 KST 팀 작업 실행 예약이 아닙니다." [ref=e5599]': 📝보고 18:00
+                - generic [ref=e5601]: 토론
+                - generic [ref=e5603]: 설계
+                - generic [ref=e5605]: 구현
+                - generic [ref=e5607]: 리뷰
+                - generic [ref=e5609]: 검증
+                - generic "팀 운영 품질점수 90점(A) · 완료율 100% × 90% + 표본량 × 10% · all 표본 n=1" [ref=e5610]
+                - generic "팀 운영 품질점수 90점(A) · 완료율 100% × 90% + 표본량 × 10% · all 표본 n=1" [ref=e5611]: A 90
+              - generic [ref=e5612] [cursor=pointer]:
+                - generic [ref=e5614]: ▼ CLI 독립 검증팀
+                - generic [ref=e5615]: 👥 3 members
+                - 'generic "📝 업무보고 마감: 매일 오전 11:30 · 오후 18:00 KST 다음 마감: 오늘 오후 18:00 KST 팀 작업 실행 예약이 아닙니다." [ref=e5616]': 📝
+                - 'generic "📝 업무보고 마감: 매일 오전 11:30 · 오후 18:00 KST 다음 마감: 오늘 오후 18:00 KST 팀 작업 실행 예약이 아닙니다." [ref=e5617]': 📝보고 18:00
+                - generic [ref=e5619]: 토론
+                - generic [ref=e5621]: 설계
+                - generic [ref=e5623]: 구현
+                - generic [ref=e5625]: 리뷰
+                - generic [ref=e5627]: 검증
+                - generic "팀 운영 품질점수 90점(A) · 완료율 100% × 90% + 표본량 × 10% · all 표본 n=1" [ref=e5628]
+                - generic "팀 운영 품질점수 90점(A) · 완료율 100% × 90% + 표본량 × 10% · all 표본 n=1" [ref=e5629]: A 90
+              - generic [ref=e5630] [cursor=pointer]:
+                - generic [ref=e5632]: ▼ Computer U…
+                - generic [ref=e5633]: 👥 3 members
+                - generic [ref=e5635]: 토론
+                - generic [ref=e5637]: 설계
+                - generic [ref=e5639]: 구현
+                - generic [ref=e5641]: 리뷰
+                - generic [ref=e5643]: 검증
+                - generic "팀 운영 품질점수 90점(A) · 완료율 100% × 90% + 표본량 × 10% · all 표본 n=1" [ref=e5644]
+                - generic "팀 운영 품질점수 90점(A) · 완료율 100% × 90% + 표본량 × 10% · all 표본 n=1" [ref=e5645]: A 90
+              - generic [ref=e5646] [cursor=pointer]:
+                - generic [ref=e5648]: ▼ Decision &…
+                - generic [ref=e5649]: 👥 3 members
+                - 'generic "📝 업무보고 마감: 매일 오전 11:30 · 오후 18:00 KST 다음 마감: 오늘 오후 18:00 KST 팀 작업 실행 예약이 아닙니다." [ref=e5650]': 📝
+                - 'generic "📝 업무보고 마감: 매일 오전 11:30 · 오후 18:00 KST 다음 마감: 오늘 오후 18:00 KST 팀 작업 실행 예약이 아닙니다." [ref=e5651]': 📝보고 18:00
+                - generic [ref=e5653]: 토론
+                - generic [ref=e5655]: 설계
+                - generic [ref=e5657]: 구현
+                - generic [ref=e5659]: 리뷰
+                - generic [ref=e5661]: 검증
+                - generic "팀 운영 품질점수 90점(A) · 완료율 100% × 90% + 표본량 × 10% · all 표본 n=1" [ref=e5662]
+                - generic "팀 운영 품질점수 90점(A) · 완료율 100% × 90% + 표본량 × 10% · all 표본 n=1" [ref=e5663]: A 90
+              - generic [ref=e5664] [cursor=pointer]:
+                - generic [ref=e5666]: ▼ 리서치 전략·방법론팀
+                - generic [ref=e5667]: 👥 3 members
+                - generic [ref=e5669]: 토론
+                - generic [ref=e5671]: 설계
+                - generic [ref=e5673]: 구현
+                - generic [ref=e5675]: 리뷰
+                - generic [ref=e5677]: 검증
+                - generic "팀 운영 품질점수 90점(A) · 완료율 100% × 90% + 표본량 × 10% · all 표본 n=1" [ref=e5678]
+                - generic "팀 운영 품질점수 90점(A) · 완료율 100% × 90% + 표본량 × 10% · all 표본 n=1" [ref=e5679]: A 90
+              - generic [ref=e5680] [cursor=pointer]:
+                - generic [ref=e5682]: ▼ 콘텐츠 전략·근거기…
+                - generic [ref=e5683]: 👥 3 members
+                - 'generic "📝 업무보고 마감: 매일 오전 11:30 · 오후 18:00 KST 다음 마감: 오늘 오후 18:00 KST 팀 작업 실행 예약이 아닙니다." [ref=e5684]': 📝
+                - 'generic "📝 업무보고 마감: 매일 오전 11:30 · 오후 18:00 KST 다음 마감: 오늘 오후 18:00 KST 팀 작업 실행 예약이 아닙니다." [ref=e5685]': 📝보고 18:00
+                - generic [ref=e5687]: 토론
+                - generic [ref=e5689]: 설계
+                - generic [ref=e5691]: 구현
+                - generic [ref=e5693]: 리뷰
+                - generic [ref=e5695]: 검증
+                - generic "팀 운영 품질점수 90점(A) · 완료율 100% × 90% + 표본량 × 10% · all 표본 n=1" [ref=e5696]
+                - generic "팀 운영 품질점수 90점(A) · 완료율 100% × 90% + 표본량 × 10% · all 표본 n=1" [ref=e5697]: A 90
+              - generic [ref=e5698] [cursor=pointer]:
+                - generic [ref=e5700]: codex
+                - generic [ref=e5701]: "[현재 단계 실행 지시…"
+              - generic [ref=e5702] [cursor=pointer]:
+                - generic [ref=e5704]: codex
+                - generic [ref=e5705]: 발견된 오류, 버그, …
+              - generic [ref=e5706] [cursor=pointer]:
+                - generic [ref=e5708]: opencode
+                - generic [ref=e5709]: 작업 디렉터리 /Use…
+              - generic [ref=e5710] [cursor=pointer]:
+                - generic [ref=e5712]: agy
+                - generic [ref=e5713]: "[회사 목표] [HR …"
+        - generic [ref=e2373]:
+          - generic [ref=e2374]: 작업중 연결
+          - generic [ref=e2377]: 대기 연결
+          - generic [ref=e2380]: arc = 성공률
+        - generic "단축키 도움말 (?)" [ref=e2381] [cursor=pointer]: "?"
+    - generic "드래그하여 패널 너비 조절" [ref=e33]
+    - button "오른쪽 패널 접기" [expanded] [ref=e34] [cursor=pointer]: »
+    - generic [ref=e36]:
+      - generic [ref=e37]:
+        - button "A−" [ref=e38] [cursor=pointer]
+        - generic [ref=e39]: 100%
+        - button "A+" [ref=e40] [cursor=pointer]
+        - button "reset" [ref=e41] [cursor=pointer]
+        - button "▼ 전체 접기" [ref=e42] [cursor=pointer]
+      - generic [ref=e44]:
+        - generic [ref=e45]:
+          - generic [ref=e46]:
+            - button "협업 섹션 접기" [expanded] [ref=e47] [cursor=pointer]:
+              - generic [ref=e48]: ▼
+              - generic [ref=e49]:
+                - text: COLLABORATION
+                - generic [ref=e50]: (4 active · 3 open)
+            - generic [ref=e2382]: locks:on
+          - generic [ref=e52]:
+            - generic [ref=e53]:
+              - generic [ref=e54]:
+                - generic [ref=e55]: ACTIVE DISCUSSIONS
+                - generic [ref=e56]: "4"
+              - generic [ref=e57]:
+                - generic [ref=e58]: OPEN COLLABS
+                - generic [ref=e59]: "3"
+            - generic [ref=e60]:
+              - generic [ref=e61]: ACTIVE DISCUSSIONS
+              - generic [ref=e2383]:
+                - generic [ref=e2384]:
+                  - generic [ref=e2385]: 구현 작업. 반드시 cd /Users/nova-ai/project/nova-…
+                  - generic [ref=e2386]: 28분 전
+                - generic [ref=e2387]:
+                  - generic [ref=e2388]: 3 participants
+                  - generic [ref=e2389]: round --
+                  - generic [ref=e2390]: 0%
+                - generic [ref=e2391]: opencode, hermes, agy
+              - generic [ref=e2392]:
+                - generic [ref=e2393]:
+                  - generic [ref=e2394]: WORKDIR=/Users/nova-ai/project/nova-cli A…
+                  - generic [ref=e2395]: 2시간 전
+                - generic [ref=e2396]:
+                  - generic [ref=e2397]: 3 participants
+                  - generic [ref=e2398]: round --
+                  - generic [ref=e2399]: 0%
+                - generic [ref=e2400]: opencode, cursor-agent, agy
+              - generic [ref=e2401]:
+                - generic [ref=e2402]:
+                  - generic [ref=e2403]: WORKDIR=/Users/nova-ai/project/nova-cli. A…
+                  - generic [ref=e2404]: 2시간 전
+                - generic [ref=e2405]:
+                  - generic [ref=e2406]: 3 participants
+                  - generic [ref=e2407]: round --
+                  - generic [ref=e2408]: 0%
+                - generic [ref=e2409]: opencode, cursor-agent, agy
+              - generic [ref=e2410]:
+                - generic [ref=e2411]:
+                  - generic [ref=e2412]: WORKDIR=/Users/nova-ai/project/nova-cli. A…
+                  - generic [ref=e2413]: 2시간 전
+                - generic [ref=e2414]:
+                  - generic [ref=e2415]: 3 participants
+                  - generic [ref=e2416]: round --
+                  - generic [ref=e2417]: 0%
+                - generic [ref=e2418]: opencode, cursor-agent, agy
+            - generic [ref=e63]:
+              - generic [ref=e64]: RECENT CONSENSUS
+              - generic [ref=e2419]:
+                - generic [ref=e2420]: 100%
+                - generic [ref=e2421]: 작업 디렉터리 /Users/nova-ai/project/nco-dashboard…
+                - generic [ref=e2422]: 2분 전
+              - generic [ref=e2423]:
+                - generic [ref=e2424]: 0%
+                - generic [ref=e2425]: 구현 작업. 반드시 cd /Users/nova-ai/project/nova-cl…
+                - generic [ref=e2426]: 25분 전
+              - generic [ref=e2427]:
+                - generic [ref=e2428]: 67%
+                - generic [ref=e2429]: 단일 구현 작업. /Users/nova-ai/project/nco/src/ser…
+                - generic [ref=e2430]: 1시간 전
+              - generic [ref=e2431]:
+                - generic [ref=e2432]: 67%
+                - generic [ref=e2433]: /Users/nova-ai/project/nco/src/server/task-i…
+                - generic [ref=e2434]: 1시간 전
+            - generic [ref=e66]:
+              - generic [ref=e67]: ACTIVE LOCKS
+              - generic [ref=e68]: 활성 락 없음
+            - generic [ref=e69]:
+              - generic [ref=e70]: RECENT ACTIVITY
+              - generic [ref=e2435]:
+                - generic [ref=e2436]: discussion/completed
+                - generic [ref=e2437]:
+                  - generic [ref=e2438]: 작업 디렉터리 /Users/nova-ai/project/nco-dashboard에서 대시보드 그래프 그룹노드 일괄 접기/펼치기를 구현하세요. 기존 dirty …
+                  - generic [ref=e2439]: 2분 전
+              - generic [ref=e2440]:
+                - generic [ref=e2441]: discussion/active
+                - generic [ref=e2442]:
+                  - generic [ref=e2443]: 구현 작업. 반드시 cd /Users/nova-ai/project/nova-cli 에서 현재 dirty worktree의 기존 변경을 보존하며 진행하라. 목표…
+                  - generic [ref=e2444]: 25분 전
+              - generic [ref=e2445]:
+                - generic [ref=e2446]: discussion/completed
+                - generic [ref=e2447]:
+                  - generic [ref=e2448]: 단일 구현 작업. /Users/nova-ai/project/nco/src/server/task-intake.ts의 기존 미커밋 변경을 모두 보존하면서 reti…
+                  - generic [ref=e2449]: 1시간 전
+              - generic [ref=e2450]:
+                - generic [ref=e2451]: discussion/completed
+                - generic [ref=e2452]:
+                  - generic [ref=e2453]: /Users/nova-ai/project/nco/src/server/task-intake.ts 한 파일만 편집하라. 현재 변경을 보존하라. IMPROVEMEN…
+                  - generic [ref=e2454]: 1시간 전
+              - generic [ref=e2455]:
+                - generic [ref=e2456]: discussion/completed
+                - generic [ref=e2457]:
+                  - generic [ref=e2458]: "[구현 요청] /Users/nova-ai/project/nco의 퇴사 팀 후속 조직 마이그레이션을 구현하라. 현재 worktree에는 사용자/NCO의 미커밋 …"
+                  - generic [ref=e2459]: 1시간 전
+              - generic [ref=e2460]:
+                - generic [ref=e2461]: collab/closed
+                - generic [ref=e2462]:
+                  - generic [ref=e2463]: W8 검증 · 1 contrib · 0 votes
+                  - generic [ref=e2464]: 21일 전
+              - generic [ref=e2465]:
+                - generic [ref=e2466]: collab/closed
+                - generic [ref=e2467]:
+                  - generic [ref=e2468]: null버그 수정 확증 · 1 contrib · 0 votes
+                  - generic [ref=e2469]: 21일 전
+              - generic [ref=e2470]:
+                - generic [ref=e2471]: collab/open
+                - generic [ref=e2472]:
+                  - generic [ref=e2473]: contributed 확증 · 0 contrib · 0 votes
+                  - generic [ref=e2474]: 21일 전
+              - generic [ref=e2475]:
+                - generic [ref=e2476]: collab/closed
+                - generic [ref=e2477]:
+                  - generic [ref=e2478]: contributed 최종확인 · 0 contrib · 0 votes
+                  - generic [ref=e2479]: 21일 전
+              - generic [ref=e2480]:
+                - generic [ref=e2481]: collab/closed
+                - generic [ref=e2482]:
+                  - generic [ref=e2483]: W67 최종검증 · 0 contrib · 0 votes
+                  - generic [ref=e2484]: 21일 전
+            - generic [ref=e72]: REST sync 방금 · 30s
+        - generic [ref=e73]: 노드를 클릭하면 상세 정보가 표시됩니다
+        - generic [ref=e74]:
+          - generic [ref=e75]:
+            - button "리더보드 섹션 접기" [expanded] [ref=e76] [cursor=pointer]:
+              - generic [ref=e77]: ▼
+              - generic [ref=e78]: LEADERBOARD
+            - generic "9개 에이전트 8939개 기억" [ref=e2506]: 🧠 8939
+          - generic [ref=e2509]:
+            - generic [ref=e2510]:
+              - generic [ref=e2511]: "1"
+              - generic [ref=e2512]: 👑
+              - generic [ref=e2513]: Claude Code
+              - generic "24h 실패 건수" [ref=e2517]: ✗40
+              - generic "P95 latency" [ref=e2518]: 3s
+              - generic [ref=e2519]: "95"
+            - generic [ref=e2520]:
+              - generic [ref=e2521]: "2"
+              - generic [ref=e2522]: 🏗️
+              - generic [ref=e2523]:
+                - generic [ref=e2524]: OpenCode
+                - generic [ref=e2525]: ✓ 2분 전 · 작업 디렉터리 /Users/nova-ai/project/nco-dashb
+              - generic "24h 실패 건수" [ref=e2528]: ✗33
+              - generic "P95 latency" [ref=e2529]: 1m
+              - generic [ref=e2530]: "90"
+            - generic [ref=e2531]:
+              - generic [ref=e2532]: "3"
+              - generic [ref=e2533]: 🤖
+              - generic [ref=e2534]:
+                - generic [ref=e2535]: Ollama
+                - generic [ref=e2536]: ✓ 30분 전 · [팀 상시 임무 — Decision & Coordination Offic
+              - generic "24h 실패 건수" [ref=e2539]: ✗6
+              - generic "P95 latency" [ref=e2540]: 1m
+              - generic [ref=e2541]: "88"
+            - generic [ref=e2542]:
+              - generic [ref=e2543]: "4"
+              - generic [ref=e2544]: 🧠
+              - generic [ref=e2545]:
+                - generic [ref=e2546]: NVIDIA NIM API
+                - generic [ref=e2547]: ✓ 27분 전 · [현재 단계 실행 지시 — 최우선] [현재 단계 실행 지시 — 최우선]
+              - generic "24h 실패 건수" [ref=e2550]: ✗5
+              - generic "P95 latency" [ref=e2551]: 5s
+              - generic [ref=e2552]: "88"
+            - generic [ref=e2553]:
+              - generic [ref=e2554]: "5"
+              - generic [ref=e2555]: 🔧
+              - generic [ref=e2556]: Hermes Agent (Codex gpt-5.6-terra)
+              - generic "24h 실패 건수" [ref=e2560]: ✗4
+              - generic "P95 latency" [ref=e2561]: 3m
+              - generic [ref=e2562]: "86"
+            - generic [ref=e2563]:
+              - generic [ref=e2564]: "6"
+              - generic [ref=e2565]: 🎨
+              - generic [ref=e2566]:
+                - generic [ref=e2567]: Anti-Gravity (AGY)
+                - generic [ref=e2568]: ✓ 방금 · [회사 목표] [HR DIRECTIVE] Improve team 콘텐츠
+              - generic "P95 latency" [ref=e2571]: 4m
+              - generic [ref=e2572]: "85"
+            - generic [ref=e2573]:
+              - generic [ref=e2574]: "7"
+              - generic [ref=e2575]: ⚡
+              - generic [ref=e2576]:
+                - generic [ref=e2577]: Codex CLI
+                - generic [ref=e2578]: ▶ [현재 단계 실행 지시 — 최우선] [회사 목표] [HR DIR
+              - generic "대기+진행 중 태스크 수" [ref=e2581]: ▶2
+              - generic "24h 실패 건수" [ref=e2582]: ✗4
+              - generic [ref=e2583]: "83"
+            - generic [ref=e2584]:
+              - generic [ref=e2585]: "8"
+              - generic [ref=e2586]: 🔍
+              - generic [ref=e2587]:
+                - generic [ref=e2588]: Cursor Agent
+                - generic [ref=e2589]: ✓ 31분 전 · [팀 상시 임무 — Computer Use 독립 안전·감사팀] (텍스트만
+              - generic "24h 실패 건수" [ref=e2592]: ✗17
+              - generic "P95 latency" [ref=e2593]: 2m
+              - generic [ref=e2594]: "78"
+            - generic [ref=e2595]:
+              - generic [ref=e2596]: "9"
+              - generic [ref=e2597]: 🎬
+              - generic [ref=e2598]: Higgsfield AI
+              - generic "P95 latency" [ref=e2602]: 30s
+              - generic [ref=e2603]: "70"
+        - generic [ref=e2604]:
+          - generic [ref=e2605]:
+            - button "실패 히트맵 섹션 펼치기" [ref=e2606] [cursor=pointer]:
+              - generic [ref=e2607]: ▼
+              - generic [ref=e2608]: FAILURE HEATMAP 24hUTC
+            - generic [ref=e2609]: ▼08hUTC
+          - generic [ref=e2610]:
+            - generic [ref=e2611]: "00"
+            - generic [ref=e2612]: "03"
+            - generic [ref=e2613]: "06"
+            - generic [ref=e2614]: ↓
+            - generic [ref=e2615]: "09"
+            - generic [ref=e2616]: "12"
+            - generic [ref=e2617]: "15"
+            - generic [ref=e2618]: "18"
+            - generic [ref=e2619]: "21"
+          - generic [ref=e2620]:
+            - generic [ref=e2621]: claude-
+            - generic [ref=e2647]: "40"
+          - generic [ref=e2648]:
+            - generic [ref=e2649]: opencod
+            - generic [ref=e2675]: "33"
+          - generic [ref=e2676]:
+            - generic [ref=e2677]: cursor-
+            - generic [ref=e2703]: "17"
+          - generic [ref=e2704]:
+            - generic [ref=e2705]: ollama
+            - generic [ref=e2731]: "6"
+          - generic [ref=e2732]:
+            - generic [ref=e2733]: nvidia
+            - generic [ref=e2759]: "5"
+          - generic [ref=e2760]:
+            - generic [ref=e2761]: codex
+            - generic [ref=e2787]: "4"
+          - generic [ref=e2788]:
+            - generic [ref=e2789]: hermes
+            - generic [ref=e2815]: "4"
+        - generic [ref=e2816]:
+          - generic [ref=e2817]:
+            - button "메모리 통계 섹션 펼치기" [ref=e2818] [cursor=pointer]:
+              - generic [ref=e2819]: ▼
+              - generic [ref=e2820]: MEMORY STATS HNSW
+            - generic [ref=e2821]: 총 8939개 · 9에이전트
+          - generic [ref=e2822]:
+            - generic [ref=e2823]:
+              - generic [ref=e2824]: codex
+              - generic [ref=e2828]: "2692"
+              - generic [ref=e2829]: 13%
+              - generic [ref=e2830]: ↑15419
+            - generic [ref=e2832]:
+              - generic [ref=e2833]: hermes
+              - generic [ref=e2837]: "1918"
+              - generic [ref=e2838]: 9%
+              - generic [ref=e2839]: ↑10380
+            - generic [ref=e2841]:
+              - generic [ref=e2842]: c-code
+              - generic [ref=e2846]: "1174"
+              - generic [ref=e2847]: 5%
+              - generic [ref=e2848]: ↑7852
+            - generic [ref=e2850]:
+              - generic [ref=e2851]: opencod
+              - generic [ref=e2855]: "861"
+              - generic [ref=e2856]: 19%
+              - generic [ref=e2857]: ↑5830
+            - generic [ref=e2859]:
+              - generic [ref=e2860]: agy
+              - generic [ref=e2864]: "823"
+              - generic [ref=e2865]: 18%
+              - generic [ref=e2866]: ↑4679
+            - generic [ref=e2868]:
+              - generic [ref=e2869]: c-agent
+              - generic [ref=e2873]: "802"
+              - generic [ref=e2874]: 20%
+              - generic [ref=e2875]: ↑5120
+            - generic [ref=e2877]:
+              - generic [ref=e2878]: nvidia
+              - generic [ref=e2882]: "626"
+              - generic [ref=e2883]: 20%
+              - generic [ref=e2884]: ↑4805
+            - generic [ref=e2886]:
+              - generic [ref=e2887]: opencla
+              - generic [ref=e2891]: "34"
+              - generic [ref=e2892]: 91%
+              - generic [ref=e2893]: ↑145
+          - generic [ref=e2895]:
+            - generic [ref=e2896]: 기억
+            - generic [ref=e2899]: 시맨틱
+            - generic [ref=e2902]: 중요도 높음
+        - generic [ref=e2905]:
+          - button "세션 로그 섹션 접기" [expanded] [ref=e2907] [cursor=pointer]:
+            - generic [ref=e2908]: ▼
+            - generic [ref=e2909]:
+              - text: SESSION LOG
+              - generic [ref=e2910]: 최근 10세션
+          - generic [ref=e2913]:
+            - generic "노바성능개선-2026-07-27-1639-0778.md" [ref=e2914]:
+              - generic [ref=e2915]: 7. 27.
+              - generic [ref=e2918]: —
+            - generic "노바성능개선-2026-07-27-1637-7421.md" [ref=e2919]:
+              - generic [ref=e2920]: 7. 27.
+              - generic [ref=e2923]: —
+            - generic "노바성능개선-2026-07-27-1300-8643.md" [ref=e2924]:
+              - generic [ref=e2925]: 7. 27.
+              - generic [ref=e2928]: —
+            - generic "노바성능개선-2026-07-27-1251-9350.md" [ref=e2929]:
+              - generic [ref=e2930]: 7. 27.
+              - generic [ref=e2933]: —
+            - generic "노바성능개선-2026-07-26-1654-4774.md" [ref=e2934]:
+              - generic [ref=e2935]: 7. 26.
+              - generic [ref=e2938]: —
+            - generic "노바성능개선-2026-07-26-1615-0780.md" [ref=e2939]:
+              - generic [ref=e2940]: 7. 26.
+              - generic [ref=e2943]: —
+        - generic [ref=e79]:
+          - generic [ref=e80]:
+            - button "태스크 타임라인 섹션 접기" [expanded] [ref=e81] [cursor=pointer]:
+              - generic [ref=e82]: ▼
+              - generic [ref=e83]: RECENT TASKS
+            - generic [ref=e2944]:
+              - button "CSV↓" [ref=e2945] [cursor=pointer]
+              - button "JSON↓" [ref=e2946] [cursor=pointer]
+            - button "전체" [ref=e84] [cursor=pointer]
+            - button "▶" [ref=e85] [cursor=pointer]
+            - button "✗" [ref=e86] [cursor=pointer]
+            - button "✓" [ref=e87] [cursor=pointer]
+          - generic [ref=e89]:
+            - generic [ref=e2947]:
+              - button "ALL" [ref=e2948] [cursor=pointer]
+              - button "discussion" [ref=e2949] [cursor=pointer]
+              - button "hive" [ref=e2950] [cursor=pointer]
+              - button "task" [ref=e2951] [cursor=pointer]
+            - generic [ref=e90]:
+              - generic [ref=e2952] [cursor=pointer]:
+                - generic [ref=e2953]:
+                  - generic [ref=e2954]: ▶
+                  - generic [ref=e2955]: codex
+                  - generic "2026-07-28 08:44:33" [ref=e2956]: 방금
+                  - generic [ref=e2957]: running
+                  - generic [ref=e2958]: ▼
+                - generic "[현재 단계 실행 지시 — 최우선] [회사 목표] [HR DIRECTIVE] Improve team 콘텐츠 전략·근거기획팀 (content-planning, team_content-strategy-2026). Current score=46.7, completion=50%, sample=48h/2. Improvement cycle=1/3. Use actual NCO task evidence to identify the root cause and implement a bounded, reversible fix. Run relevant" [ref=e2959]: "[현재 단계 실행 지시 — 최우선] [회사 목표] [HR DIRECTIVE] Improve team 콘텐츠 전략·근거기획팀 (content-pl"
+              - generic [ref=e2960] [cursor=pointer]:
+                - generic [ref=e2961]:
+                  - generic [ref=e2962]: ▶
+                  - generic [ref=e2963]: codex
+                  - generic "2026-07-28 08:41:27" [ref=e2964]: 3분 전
+                  - generic [ref=e2965]: running
+                  - generic [ref=e2966]: ▼
+                - 'generic "발견된 오류, 버그, 내용들을 모두 수정한다. --- 자동 보강 --- [컨텍스트] 프로젝트: /Users/nova-ai/project/nova-use / 작업 유형: bugfix [목표] (자동 보강) 위 요청 내용을 단일 목표로 간주하고 수행. [제약] (자동 보강) 요청 범위 밖 파일 수정 금지. 기존 동작 회귀 금지. [출력형식] (자동 보강) 변경 파일 목록 + 핵심 diff 요약. [검증기준] (자동 보강) cd /Users/nova-ai/project/nova-use && 빌드/타입체크 통과." [ref=e2967]': "발견된 오류, 버그, 내용들을 모두 수정한다. --- 자동 보강 --- [컨텍스트] 프로젝트: /Users/nova-ai/project/nova"
+              - generic [ref=e2968] [cursor=pointer]:
+                - generic [ref=e2969]:
+                  - generic [ref=e2970]: ✓
+                  - generic [ref=e2971]: opencode
+                  - generic "2026-07-28 08:41:08" [ref=e2972]: 4분 전
+                  - generic "소요시간" [ref=e2973]: 118.0s
+                  - generic [ref=e2974]: hive
+                  - generic [ref=e2975]: completed
+                  - generic [ref=e2976]: ▼
+                - 'generic "작업 디렉터리 /Users/nova-ai/project/nco-dashboard에서 대시보드 그래프 그룹노드 일괄 접기/펼치기를 구현하세요. 기존 dirty 변경은 사용자 작업이므로 보존하고, src/App.tsx와 src/components/canvas/PhysicsGraph.tsx만 필요한 최소 범위로 수정하세요. 절대 git commit/push하지 마세요. 요구사항: (1) App 상단 툴바의 `⊡ fit` 버튼 바로 옆에 `⊟ 그룹 접기`, `⊞ 그룹 펼치기` 버튼을 추가합니다. 기존 refresh-btn 스타일을 재사용하" [ref=e2977]': 작업 디렉터리 /Users/nova-ai/project/nco-dashboard에서 대시보드 그래프 그룹노드 일괄 접기/펼치기를 구현하세요. 기
+              - generic [ref=e2978] [cursor=pointer]:
+                - generic [ref=e2979]:
+                  - generic [ref=e2980]: ✓
+                  - generic [ref=e2981]: agy
+                  - generic "2026-07-28 08:40:17" [ref=e2982]: 5분 전
+                  - generic "소요시간" [ref=e2983]: 255.0s
+                  - generic [ref=e2984]: completed
+                  - generic [ref=e2985]: ▼
+                - generic "[회사 목표] [HR DIRECTIVE] Improve team 콘텐츠 전략·근거기획팀 (content-planning, team_content-strategy-2026). Current score=46.7, completion=50%, sample=48h/2. Improvement cycle=1/3. Use actual NCO task evidence to identify the root cause and implement a bounded, reversible fix. Run relevant tests/build, record" [ref=e2986]: "[회사 목표] [HR DIRECTIVE] Improve team 콘텐츠 전략·근거기획팀 (content-planning, team_content"
+              - generic [ref=e2987] [cursor=pointer]:
+                - generic [ref=e2988]:
+                  - generic [ref=e2989]: ○
+                  - generic [ref=e2990]: codex
+                  - generic "2026-07-28 08:30:17" [ref=e2991]: 15분 전
+                  - generic [ref=e2992]: cancelled
+                  - generic [ref=e2993]: ▼
+                - generic "[회사 목표] [HR DIRECTIVE] Improve team 콘텐츠 전략·근거기획팀 (content-planning, team_content-strategy-2026). Current score=46.7, completion=50%, sample=48h/2. Improvement cycle=1/3. Use actual NCO task evidence to identify the root cause and implement a bounded, reversible fix. Run relevant tests/build, record" [ref=e2994]: "[회사 목표] [HR DIRECTIVE] Improve team 콘텐츠 전략·근거기획팀 (content-planning, team_content"
+              - generic [ref=e2995] [cursor=pointer]:
+                - generic [ref=e2996]:
+                  - generic [ref=e2997]: ✓
+                  - generic [ref=e2998]: codex
+                  - generic "2026-07-28 08:26:24" [ref=e2999]: 18분 전
+                  - generic "소요시간" [ref=e3000]: 768.0s
+                  - generic [ref=e3001]: completed
+                  - generic [ref=e3002]: ▼
+                - 'generic "nova-use의 앱 UI중에서 작동하지 않거나 사용되지 않는 기능, 불필요한 기능을 체크하여 보고한다. --- 자동 보강 --- [컨텍스트] 프로젝트: /Users/nova-ai/project/nova-use / 작업 유형: (미지정) [목표] (자동 보강) 위 요청 내용을 단일 목표로 간주하고 수행. [제약] (자동 보강) 요청 범위 밖 파일 수정 금지. 기존 동작 회귀 금지. [출력형식] (자동 보강) 변경 파일 목록 + 핵심 diff 요약. [검증기준] (자동 보강) cd /Users/nova-ai/project/nova-u" [ref=e3003]': nova-use의 앱 UI중에서 작동하지 않거나 사용되지 않는 기능, 불필요한 기능을 체크하여 보고한다. --- 자동 보강 --- [컨텍스트]
+              - generic [ref=e3004] [cursor=pointer]:
+                - generic [ref=e3005]:
+                  - generic [ref=e3006]: ✓
+                  - generic [ref=e3007]: mlx
+                  - generic "2026-07-28 08:19:46" [ref=e3008]: 25분 전
+                  - generic "소요시간" [ref=e3009]: 24.0s
+                  - generic [ref=e3010]: completed
+                  - generic [ref=e3011]: ▼
+                - generic "트렌드 키워드 수집 및 분석 중" [ref=e3012]
+              - generic [ref=e3013] [cursor=pointer]:
+                - generic [ref=e3014]:
+                  - generic [ref=e3015]: ✓
+                  - generic [ref=e3016]: opencode
+                  - generic "2026-07-28 08:18:28" [ref=e3017]: 26분 전
+                  - generic "소요시간" [ref=e3018]: 72.0s
+                  - generic [ref=e3019]: completed
+                  - generic [ref=e3020]: ▼
+                - 'generic "cd /Users/nova-ai/project/nova-cli. 현재 dirty 변경을 보존하고 커밋하지 마라. 구현: MLX 런타임과 명칭을 src, README, docs, tools에서 제거하고 Ollama/frontier 경로로 정합화한다. Gemini CLI 명칭과 호환 설명은 설치된 AGY CLI 계약(--add-dir, --continue, --conversation, --mode accept-edits|plan, --dangerously-skip-permissions, --sandbox, --output-format," [ref=e3021]': "cd /Users/nova-ai/project/nova-cli. 현재 dirty 변경을 보존하고 커밋하지 마라. 구현: MLX 런타임과 명칭을"
+              - generic [ref=e3022] [cursor=pointer]:
+                - generic [ref=e3023]:
+                  - generic [ref=e3024]: ✗
+                  - generic [ref=e3025]: opencode
+                  - generic "2026-07-28 08:17:14" [ref=e3026]: 28분 전
+                  - generic "discussion_no_valid_proposals" [ref=e3027]: ✗ unknown
+                  - generic [ref=e3028]: discussion
+                  - generic [ref=e3029]: failed
+                  - generic [ref=e3030]: ▼
+                - 'generic "구현 작업. 반드시 cd /Users/nova-ai/project/nova-cli 에서 현재 dirty worktree의 기존 변경을 보존하며 진행하라. 목표: (1) MLX 사용 경로를 src, 도구, 문서에서 제거한다. 모델 상수, direct provider, warmup, doctor probe, 설정, 비용, 라우팅, UI 표시와 관련 검증 fixture를 Ollama 또는 기존 frontier 의미에 맞게 정밀 수정한다. (2) Gemini CLI 명칭과 호환 설명을 AGY CLI로 대체한다. 로컬에서 관찰된 AGY 계약" [ref=e3031]': 구현 작업. 반드시 cd /Users/nova-ai/project/nova-cli 에서 현재 dirty worktree의 기존 변경을 보존하며
+              - generic [ref=e3032] [cursor=pointer]:
+                - generic [ref=e3033]:
+                  - generic [ref=e3034]: ✓
+                  - generic [ref=e3035]: nvidia
+                  - generic "2026-07-28 08:15:41" [ref=e3036]: 29분 전
+                  - generic "소요시간" [ref=e3037]: 94.0s
+                  - generic [ref=e3038]: completed
+                  - generic [ref=e3039]: ▼
+                - generic "[현재 단계 실행 지시 — 최우선] [현재 단계 실행 지시 — 최우선] [회사 목표] [HR DIRECTIVE] Improve team 03 Recovery Checkpoint (tech-port-03-recovery-checkpoint, team_tech-port-03-recovery-checkpoint). Current score=83.5, completion=87.5%, sample=48h/8. Improvement cycle=1/3. Use actual NCO task evidence to identify the root c" [ref=e3040]: "[현재 단계 실행 지시 — 최우선] [현재 단계 실행 지시 — 최우선] [회사 목표] [HR DIRECTIVE] Improve team 03 R"
+              - generic [ref=e3041] [cursor=pointer]:
+                - generic [ref=e3042]:
+                  - generic [ref=e3043]: ✓
+                  - generic [ref=e3044]: agy
+                  - generic "2026-07-28 08:14:57" [ref=e3045]: 30분 전
+                  - generic "소요시간" [ref=e3046]: 32.0s
+                  - generic [ref=e3047]: completed
+                  - generic [ref=e3048]: ▼
+                - 'generic "[팀 상시 임무 — 콘텐츠 전략·근거기획팀] (텍스트만 응답, 도구/커맨드 사용 금지) 오늘 날짜: 2026-07-28 검색의도, 독자의 구체 문제, 기존 글과의 차별점, 원문·데이터·실사례 근거 계획과 측정 가능한 독자 결과를 정의한다. 확인되지 않은 트렌드나 수치를 만들지 않고 제작팀과 품질팀에 근거 패킷을 전달한다. [실데이터] [/api/agents] ollama: 상태=idle, 태스크=1039, 성공률=76%, 24시간실패=6 [/api/agents] agy: 상태=idle, 태스크=632, 성공률=89%, 24시간실패=" [ref=e3049]': "[팀 상시 임무 — 콘텐츠 전략·근거기획팀] (텍스트만 응답, 도구/커맨드 사용 금지) 오늘 날짜: 2026-07-28 검색의도, 독자의 구체"
+              - generic [ref=e3050] [cursor=pointer]:
+                - generic [ref=e3051]:
+                  - generic [ref=e3052]: ✓
+                  - generic [ref=e3053]: nvidia
+                  - generic "2026-07-28 08:14:46" [ref=e3054]: 30분 전
+                  - generic "소요시간" [ref=e3055]: 8.0s
+                  - generic [ref=e3056]: completed
+                  - generic [ref=e3057]: ▼
+                - 'generic "[팀 상시 임무 — 리서치 전략·방법론팀] (텍스트만 응답, 도구/커맨드 사용 금지) 오늘 날짜: 2026-07-28 사용자 요청을 검증 가능한 연구질문으로 분해하고 범위, 가설, 방법론, 증거등급, 성공기준과 중단조건을 정의한다. 탐색팀에 출처 요구사항을 전달하고 분석·검증팀과 독립적으로 연구 설계의 편향과 누락을 점검한다. [실데이터] [/api/agents] ollama: 상태=idle, 태스크=1039, 성공률=76%, 24시간실패=6 [/api/agents] agy: 상태=idle, 태스크=632, 성공률=89%, 24시간" [ref=e3058]': "[팀 상시 임무 — 리서치 전략·방법론팀] (텍스트만 응답, 도구/커맨드 사용 금지) 오늘 날짜: 2026-07-28 사용자 요청을 검증 가능한"
+              - generic [ref=e3059] [cursor=pointer]:
+                - generic [ref=e3060]:
+                  - generic [ref=e3061]: ○
+                  - generic [ref=e3062]: codex
+                  - generic "2026-07-28 08:14:36" [ref=e3063]: 30분 전
+                  - generic [ref=e3064]: cancelled
+                  - generic [ref=e3065]: ▼
+                - generic "[현재 단계 실행 지시 — 최우선] [현재 단계 실행 지시 — 최우선] [회사 목표] [HR DIRECTIVE] Improve team Mission Intake and Portfolio (gov-command-intake, team_gov-command-intake). Current score=85, completion=88.9%, sample=48h/9. Improvement cycle=1/3. Use actual NCO task evidence to identify the root cause and implement a bou" [ref=e3066]: "[현재 단계 실행 지시 — 최우선] [현재 단계 실행 지시 — 최우선] [회사 목표] [HR DIRECTIVE] Improve team Miss"
+              - generic [ref=e3067] [cursor=pointer]:
+                - generic [ref=e3068]:
+                  - generic [ref=e3069]: ✓
+                  - generic [ref=e3070]: ollama
+                  - generic "2026-07-28 08:13:45" [ref=e3071]: 31분 전
+                  - generic "소요시간" [ref=e3072]: 53.0s
+                  - generic [ref=e3073]: completed
+                  - generic [ref=e3074]: ▼
+                - 'generic "[팀 상시 임무 — Decision & Coordination Office] (텍스트만 응답, 도구/커맨드 사용 금지) 오늘 날짜: 2026-07-28 NOVA AX의 자원 배분, 의존성, 작업량, 충돌, 토론과 의사결정 기록을 통합 조정한다. 제안·반대의견·승인권자·기한·핸드오프를 명시하고 자기 결정의 최종 검증을 수행하지 않는다. 법률·윤리 판단은 Governance Officer와 AI 정부에 이관한다. [실데이터] [/api/agents] claude-code: 상태=online, 태스크=2386, 성공률=20%, 24시간실" [ref=e3075]': "[팀 상시 임무 — Decision & Coordination Office] (텍스트만 응답, 도구/커맨드 사용 금지) 오늘 날짜: 2026-0"
+              - generic [ref=e3076] [cursor=pointer]:
+                - generic [ref=e3077]:
+                  - generic [ref=e3078]: ✓
+                  - generic [ref=e3079]: cursor-agent
+                  - generic "2026-07-28 08:12:54" [ref=e3080]: 32분 전
+                  - generic "소요시간" [ref=e3081]: 45.0s
+                  - generic [ref=e3082]: completed
+                  - generic [ref=e3083]: ▼
+                - 'generic "[팀 상시 임무 — Computer Use 독립 안전·감사팀] (텍스트만 응답, 도구/커맨드 사용 금지) 오늘 날짜: 2026-07-28 화면·마우스·키보드를 직접 제어하지 않는다. 요청 범위, 외부 부작용, 인간 승인, 단일 제어자 잠금, 유휴 만료와 회수 증거를 독립 검토해 제어 코디네이터에게 승인·거부 의견을 전달한다. 실행팀과 분리된 사후 감사를 유지하고 복구 불가능하거나 권한이 불명확한 동작은 중단한다. [실데이터] [/api/agents] cursor-agent: 상태=online, 태스크=3627, 성공률=95%, 24" [ref=e3084]': "[팀 상시 임무 — Computer Use 독립 안전·감사팀] (텍스트만 응답, 도구/커맨드 사용 금지) 오늘 날짜: 2026-07-28 화면·"
+              - generic [ref=e3085] [cursor=pointer]:
+                - generic [ref=e3086]:
+                  - generic [ref=e3087]: ✓
+                  - generic [ref=e3088]: ollama
+                  - generic "2026-07-28 08:12:39" [ref=e3089]: 32분 전
+                  - generic "소요시간" [ref=e3090]: 81.0s
+                  - generic [ref=e3091]: completed
+                  - generic [ref=e3092]: ▼
+                - generic "[현재 단계 실행 지시 — 최우선] [회사 목표] [HR DIRECTIVE] Improve team Computer Use 요청·대기·보고팀 (computer-use-queue, team_computer-use-queue). Current score=83.5, completion=87.5%, sample=48h/8. Improvement cycle=2/3. Use actual NCO task evidence to identify the root cause and implement a bounded, reversible fix. Ru" [ref=e3093]: "[현재 단계 실행 지시 — 최우선] [회사 목표] [HR DIRECTIVE] Improve team Computer Use 요청·대기·보고팀 ("
+              - generic [ref=e3094] [cursor=pointer]:
+                - generic [ref=e3095]:
+                  - generic [ref=e3096]: ✓
+                  - generic [ref=e3097]: cursor-agent
+                  - generic "2026-07-28 08:12:13" [ref=e3098]: 33분 전
+                  - generic "소요시간" [ref=e3099]: 34.0s
+                  - generic [ref=e3100]: completed
+                  - generic [ref=e3101]: ▼
+                - 'generic "[팀 상시 임무 — CLI 독립 검증팀] (텍스트만 응답, 도구/커맨드 사용 금지) 오늘 날짜: 2026-07-28 CLI 코어 구현팀과 독립적으로 명령·도구 호출, REST·WebSocket 연동, 타임아웃, 네트워크 장애, 프로바이더 폴백, 빌드 무결성과 핵심 사용자 흐름을 재현 검증한다. 명령 출력과 실패 증거가 없는 완료 주장은 승인하지 않는다. [실데이터] [/api/agents] cursor-agent: 상태=online, 태스크=3627, 성공률=95%, 24시간실패=17 [/api/agents] ollama: 상태=i" [ref=e3102]': "[팀 상시 임무 — CLI 독립 검증팀] (텍스트만 응답, 도구/커맨드 사용 금지) 오늘 날짜: 2026-07-28 CLI 코어 구현팀과 독립적"
+              - generic [ref=e3103] [cursor=pointer]:
+                - generic [ref=e3104]:
+                  - generic [ref=e3105]: ✓
+                  - generic [ref=e3106]: agy
+                  - generic "2026-07-28 08:11:32" [ref=e3107]: 33분 전
+                  - generic "소요시간" [ref=e3108]: 37.0s
+                  - generic [ref=e3109]: completed
+                  - generic [ref=e3110]: ▼
+                - 'generic "[팀 상시 임무 — CLI 경험 설계팀] (텍스트만 응답, 도구/커맨드 사용 금지) 오늘 날짜: 2026-07-28 REPL 입력, Markdown 표시, diff 검토, 에이전트·세션 상태와 오류 복구 흐름을 사용자 관점에서 설계한다. 구현 전에 키보드 접근성, 정보 위계, 빈·로딩·실패 상태와 수용기준을 정의하고 코어팀에 전달한다. [실데이터] [/api/agents] claude-code: 상태=online, 태스크=2386, 성공률=20%, 24시간실패=40 [/api/agents] cursor-agent: 상태=online" [ref=e3111]': "[팀 상시 임무 — CLI 경험 설계팀] (텍스트만 응답, 도구/커맨드 사용 금지) 오늘 날짜: 2026-07-28 REPL 입력, Markdo"
+              - generic [ref=e3112] [cursor=pointer]:
+                - generic [ref=e3113]:
+                  - generic [ref=e3114]: ✓
+                  - generic [ref=e3115]: nvidia
+                  - generic "2026-07-28 08:11:21" [ref=e3116]: 33분 전
+                  - generic "소요시간" [ref=e3117]: 10.0s
+                  - generic [ref=e3118]: completed
+                  - generic [ref=e3119]: ▼
+                - 'generic "[팀 상시 임무 — Business Operations & Revenue Intelligence] (텍스트만 응답, 도구/커맨드 사용 금지) 오늘 날짜: 2026-07-28 회사 KPI, 비용·예산, 수요 예측, 영업 파이프라인과 고객·매출 신호를 하나의 근거 체계로 운영한다. 지표 정의와 분모를 명시하고 마케팅·지원·재무 데이터를 교차검증하며 근거 없는 매출 전망이나 비용 절감을 성과로 보고하지 않는다. [실데이터] [/api/agents] ollama: 상태=idle, 태스크=1039, 성공률=76%, 24시간실패=6 [/api" [ref=e3120]': "[팀 상시 임무 — Business Operations & Revenue Intelligence] (텍스트만 응답, 도구/커맨드 사용 금지) 오"
+              - generic [ref=e3121] [cursor=pointer]:
+                - generic [ref=e3122]:
+                  - generic [ref=e3123]: ✓
+                  - generic [ref=e3124]: codex
+                  - generic "2026-07-28 08:04:13" [ref=e3125]: 41분 전
+                  - generic "소요시간" [ref=e3126]: 427.0s
+                  - generic [ref=e3127]: completed
+                  - generic [ref=e3128]: ▼
+                - 'generic "[팀 상시 임무 — 08 Migration Delivery] (텍스트만 응답, 도구/커맨드 사용 금지) 오늘 날짜: 2026-07-28 8단계 이식 구현팀. 직전 리포트에 PORT_DECISION: APPROVE가 없으면 코드·설정·DB를 변경하지 않는다. 승인 범위만 최소 변경하고 기존 사용자 변경과 비밀정보를 보존하며 테스트, 데이터 전환, 롤백 절차와 검증 영수증을 9단계 팀에 전달한다. [실데이터] [/api/agents] opencode: 상태=working, 태스크=1513, 성공률=29%, 24시간실패=32 [/api/" [ref=e3129]': "[팀 상시 임무 — 08 Migration Delivery] (텍스트만 응답, 도구/커맨드 사용 금지) 오늘 날짜: 2026-07-28 8단계"
+              - generic [ref=e3130] [cursor=pointer]:
+                - generic [ref=e3131]:
+                  - generic [ref=e3132]: ✓
+                  - generic [ref=e3133]: cursor-agent
+                  - generic "2026-07-28 08:04:07" [ref=e3134]: 41분 전
+                  - generic "소요시간" [ref=e3135]: 495.0s
+                  - generic [ref=e3136]: completed
+                  - generic [ref=e3137]: ▼
+                - generic "[현재 단계 실행 지시 — 최우선] [회사 목표] [HR DIRECTIVE] Improve team Computer Use 요청·대기·보고팀 (computer-use-queue, team_computer-use-queue). Current score=83.5, completion=87.5%, sample=48h/8. Improvement cycle=2/3. Use actual NCO task evidence to identify the root cause and implement a bounded, reversible fix. Ru" [ref=e3138]: "[현재 단계 실행 지시 — 최우선] [회사 목표] [HR DIRECTIVE] Improve team Computer Use 요청·대기·보고팀 ("
+              - generic [ref=e3139] [cursor=pointer]:
+                - generic [ref=e3140]:
+                  - generic [ref=e3141]: ○
+                  - generic [ref=e3142]: codex
+                  - generic "2026-07-28 08:04:05" [ref=e3143]: 41분 전
+                  - generic [ref=e3144]: cancelled
+                  - generic [ref=e3145]: ▼
+                - generic "[현재 단계 실행 지시 — 최우선] [회사 목표] [HR DIRECTIVE] Improve team 03 Recovery Checkpoint (tech-port-03-recovery-checkpoint, team_tech-port-03-recovery-checkpoint). Current score=83.5, completion=87.5%, sample=48h/8. Improvement cycle=1/3. Use actual NCO task evidence to identify the root cause and implement a" [ref=e3146]: "[현재 단계 실행 지시 — 최우선] [회사 목표] [HR DIRECTIVE] Improve team 03 Recovery Checkpoint ("
+              - generic [ref=e3147] [cursor=pointer]:
+                - generic [ref=e3148]:
+                  - generic [ref=e3149]: ✓
+                  - generic [ref=e3150]: nvidia
+                  - generic "2026-07-28 08:04:03" [ref=e3151]: 41분 전
+                  - generic "소요시간" [ref=e3152]: 8.0s
+                  - generic [ref=e3153]: completed
+                  - generic [ref=e3154]: ▼
+                - 'generic "[팀 상시 임무 — 06 Porting Decision Council] (텍스트만 응답, 도구/커맨드 사용 금지) 오늘 날짜: 2026-07-28 6단계 의사결정팀. 직접 이식, 래퍼·어댑터, 부분 포팅, 자체 재구현, 보류와 거부를 유지보수 비용, 종속성, 복잡도, 운영 위험과 장기 로드맵으로 비교한다. 구현을 직접 수행하지 않으며 반대 의견, 반례, 잔여위험과 7단계 가치 게이트 입력을 남긴다. [실데이터] [/api/agents] claude-code: 상태=online, 태스크=2386, 성공률=20%, 24시간실패=40 [" [ref=e3155]': "[팀 상시 임무 — 06 Porting Decision Council] (텍스트만 응답, 도구/커맨드 사용 금지) 오늘 날짜: 2026-07-2"
+              - generic [ref=e3156] [cursor=pointer]:
+                - generic [ref=e3157]:
+                  - generic [ref=e3158]: ✓
+                  - generic [ref=e3159]: opencode
+                  - generic "2026-07-28 08:03:48" [ref=e3160]: 41분 전
+                  - generic "소요시간" [ref=e3161]: 633.0s
+                  - generic [ref=e3162]: completed
+                  - generic [ref=e3163]: ▼
+                - generic "[현재 단계 실행 지시 — 최우선] [현재 단계 실행 지시 — 최우선] [회사 목표] [HR DIRECTIVE] Improve team Mission Intake and Portfolio (gov-command-intake, team_gov-command-intake). Current score=85, completion=88.9%, sample=48h/9. Improvement cycle=1/3. Use actual NCO task evidence to identify the root cause and implement a bou" [ref=e3164]: "[현재 단계 실행 지시 — 최우선] [현재 단계 실행 지시 — 최우선] [회사 목표] [HR DIRECTIVE] Improve team Miss"
+              - generic [ref=e3165] [cursor=pointer]:
+                - generic [ref=e3166]:
+                  - generic [ref=e3167]: ✓
+                  - generic [ref=e3168]: nvidia
+                  - generic "2026-07-28 08:03:48" [ref=e3169]: 41분 전
+                  - generic "소요시간" [ref=e3170]: 18.0s
+                  - generic [ref=e3171]: completed
+                  - generic [ref=e3172]: ▼
+                - generic "[현재 단계 실행 지시 — 최우선] [회사 목표] [HR DIRECTIVE] Improve team Computer Use 요청·대기·보고팀 (computer-use-queue, team_computer-use-queue). Current score=83.5, completion=87.5%, sample=48h/8. Improvement cycle=2/3. Use actual NCO task evidence to identify the root cause and implement a bounded, reversible fix. Ru" [ref=e3173]: "[현재 단계 실행 지시 — 최우선] [회사 목표] [HR DIRECTIVE] Improve team Computer Use 요청·대기·보고팀 ("
+              - generic [ref=e3174] [cursor=pointer]:
+                - generic [ref=e3175]:
+                  - generic [ref=e3176]: ○
+                  - generic [ref=e3177]: ollama
+                  - generic "2026-07-28 07:47:41" [ref=e3178]: 57분 전
+                  - generic [ref=e3179]: cancelled
+                  - generic [ref=e3180]: ▼
+                - generic "[현재 단계 실행 지시 — 최우선] [회사 목표] [HR DIRECTIVE] Improve team Computer Use 요청·대기·보고팀 (computer-use-queue, team_computer-use-queue). Current score=83.5, completion=87.5%, sample=48h/8. Improvement cycle=2/3. Use actual NCO task evidence to identify the root cause and implement a bounded, reversible fix. Ru" [ref=e3181]: "[현재 단계 실행 지시 — 최우선] [회사 목표] [HR DIRECTIVE] Improve team Computer Use 요청·대기·보고팀 ("
+              - generic [ref=e3182] [cursor=pointer]:
+                - generic [ref=e3183]:
+                  - generic [ref=e3184]: ○
+                  - generic [ref=e3185]: codex
+                  - generic "2026-07-28 07:47:26" [ref=e3186]: 57분 전
+                  - generic [ref=e3187]: cancelled
+                  - generic [ref=e3188]: ▼
+                - generic "[현재 단계 실행 지시 — 최우선] [회사 목표] [HR DIRECTIVE] Improve team 03 Recovery Checkpoint (tech-port-03-recovery-checkpoint, team_tech-port-03-recovery-checkpoint). Current score=83.5, completion=87.5%, sample=48h/8. Improvement cycle=1/3. Use actual NCO task evidence to identify the root cause and implement a" [ref=e3189]: "[현재 단계 실행 지시 — 최우선] [회사 목표] [HR DIRECTIVE] Improve team 03 Recovery Checkpoint ("
+              - generic [ref=e3190] [cursor=pointer]:
+                - generic [ref=e3191]:
+                  - generic [ref=e3192]: ○
+                  - generic [ref=e3193]: ollama
+                  - generic "2026-07-28 07:47:26" [ref=e3194]: 57분 전
+                  - generic [ref=e3195]: cancelled
+                  - generic [ref=e3196]: ▼
+                - generic "[현재 단계 실행 지시 — 최우선] [현재 단계 실행 지시 — 최우선] [회사 목표] [HR DIRECTIVE] Improve team Mission Intake and Portfolio (gov-command-intake, team_gov-command-intake). Current score=85, completion=88.9%, sample=48h/9. Improvement cycle=1/3. Use actual NCO task evidence to identify the root cause and implement a bou" [ref=e3197]: "[현재 단계 실행 지시 — 최우선] [현재 단계 실행 지시 — 최우선] [회사 목표] [HR DIRECTIVE] Improve team Miss"
+              - generic [ref=e3198] [cursor=pointer]:
+                - generic [ref=e3199]:
+                  - generic [ref=e3200]: ○
+                  - generic [ref=e3201]: opencode
+                  - generic "2026-07-28 07:31:01" [ref=e3202]: 1시간 전
+                  - generic [ref=e3203]: cancelled
+                  - generic [ref=e3204]: ▼
+                - generic "[현재 단계 실행 지시 — 최우선] [회사 목표] [HR DIRECTIVE] Improve team 03 Recovery Checkpoint (tech-port-03-recovery-checkpoint, team_tech-port-03-recovery-checkpoint). Current score=83.5, completion=87.5%, sample=48h/8. Improvement cycle=1/3. Use actual NCO task evidence to identify the root cause and implement a" [ref=e3205]: "[현재 단계 실행 지시 — 최우선] [회사 목표] [HR DIRECTIVE] Improve team 03 Recovery Checkpoint ("
+              - generic [ref=e3206] [cursor=pointer]:
+                - generic [ref=e3207]:
+                  - generic [ref=e3208]: ○
+                  - generic [ref=e3209]: cursor-agent
+                  - generic "2026-07-28 07:30:49" [ref=e3210]: 1시간 전
+                  - generic [ref=e3211]: cancelled
+                  - generic [ref=e3212]: ▼
+                - generic "[현재 단계 실행 지시 — 최우선] [회사 목표] [HR DIRECTIVE] Improve team Computer Use 요청·대기·보고팀 (computer-use-queue, team_computer-use-queue). Current score=83.5, completion=87.5%, sample=48h/8. Improvement cycle=2/3. Use actual NCO task evidence to identify the root cause and implement a bounded, reversible fix. Ru" [ref=e3213]: "[현재 단계 실행 지시 — 최우선] [회사 목표] [HR DIRECTIVE] Improve team Computer Use 요청·대기·보고팀 ("
+        - generic [ref=e3214]:
+          - generic [ref=e3215]:
+            - button "프로젝트 현황 섹션 접기" [expanded] [ref=e3216] [cursor=pointer]:
+              - generic [ref=e3217]: ▼
+              - generic [ref=e3218]:
+                - text: PROJECTS
+                - generic [ref=e3219]: (6)
+            - generic [ref=e3220]: ▶ 2진행
+          - generic [ref=e3223]:
+            - generic [ref=e3224]:
+              - generic [ref=e3225]:
+                - generic "nco" [ref=e3226]
+                - generic [ref=e3227]: 79%
+                - generic [ref=e3228]: 방금
+              - generic [ref=e3233]:
+                - generic [ref=e3234]: ✓188
+                - generic [ref=e3235]: ▶1
+                - generic [ref=e3236]: ⏳45
+                - generic [ref=e3237]: ✗49
+                - generic [ref=e3238]: codex, agy, nvidia+5
+            - generic [ref=e3239]:
+              - generic [ref=e3240]:
+                - generic "nova-use" [ref=e3241]
+                - generic [ref=e3242]: 100%
+                - generic [ref=e3243]: 3분 전
+              - generic [ref=e3247]:
+                - generic [ref=e3248]: ✓1
+                - generic [ref=e3249]: ▶1
+                - generic [ref=e3250]: codex
+            - generic [ref=e3251]:
+              - generic [ref=e3252]:
+                - generic "nco-dashboard" [ref=e3253]
+                - generic [ref=e3254]: 100%
+                - generic [ref=e3255]: 2분 전
+              - generic [ref=e3258]:
+                - generic [ref=e3259]: ✓1
+                - generic [ref=e3260]: opencode
+            - generic [ref=e3261]:
+              - generic [ref=e3262]:
+                - generic "트렌드 키워드" [ref=e3263]
+                - generic [ref=e3264]: 100%
+                - generic [ref=e3265]: 25분 전
+              - generic [ref=e3268]:
+                - generic [ref=e3269]: ✓1
+                - generic [ref=e3270]: mlx
+            - generic [ref=e3271]:
+              - generic [ref=e3272]:
+                - generic "nova-cli" [ref=e3273]
+                - generic [ref=e3274]: 45%
+                - generic [ref=e3275]: 25분 전
+              - generic [ref=e3280]:
+                - generic [ref=e3281]: ✓5
+                - generic [ref=e3282]: ⏳1
+                - generic [ref=e3283]: ✗6
+                - generic [ref=e3284]: opencode, codex, claude-code
+            - generic [ref=e3285]:
+              - generic [ref=e3286]:
+                - generic "inter-session" [ref=e3287]
+                - generic [ref=e3288]: 100%
+                - generic [ref=e3289]: 7시간 전
+              - generic [ref=e3292]:
+                - generic [ref=e3293]: ✓1
+                - generic [ref=e3294]: cursor-agent
+        - generic [ref=e92]:
+          - generic [ref=e93]:
+            - button "세션 목록 섹션 접기" [expanded] [ref=e94] [cursor=pointer]:
+              - generic [ref=e95]: ▼
+              - generic [ref=e96]:
+                - text: SESSIONS
+                - generic [ref=e97]: (3)
+            - generic [ref=e3295]: 👤3
+          - generic [ref=e100]:
+            - generic [ref=e3296]:
+              - 'generic "host: nova-macstudio" [ref=e3298]': nova-
+              - generic "nova-macstudio-claude-2 — /Users/nova-ai/project/nova-use" [ref=e3299]: nova-macstudio-claude-2
+              - generic "inter-session 연결됨" [ref=e3300]: IS
+              - generic "/Users/nova-ai/project/nova-use" [ref=e3301]: nova-use
+              - generic [ref=e3302]: 22m
+            - generic [ref=e3303]:
+              - 'generic "host: nova-macstudio" [ref=e3305]': nova-
+              - generic "nova-macstudio-claude-4 — /Users/nova-ai/project/크롬확장프로그램/cli-extensions" [ref=e3306]: nova-macstudio-claude-4
+              - generic "inter-session 연결됨" [ref=e3307]: IS
+              - generic "/Users/nova-ai/project/크롬확장프로그램/cli-extensions" [ref=e3308]: cli-extensions
+              - generic [ref=e3309]: 22m
+            - generic [ref=e3310]:
+              - 'generic "host: nova-macstudio" [ref=e3312]': nova-
+              - generic "nova-macstudio-claude-8 — /Users/nova-ai/project/nova-use" [ref=e3313]: nova-macstudio-claude-8
+              - generic "/Users/nova-ai/project/nova-use" [ref=e3314]: nova-use
+              - generic [ref=e3315]: 22m
+        - generic [ref=e3316]:
+          - generic [ref=e3317]:
+            - button "플릿 상태 섹션 접기" [expanded] [ref=e3318] [cursor=pointer]:
+              - generic [ref=e3319]: ▼
+              - generic [ref=e3320]:
+                - text: FLEET STATUS
+                - generic [ref=e3321]: (12개 피어)
+            - generic [ref=e3322]: ▶ 3작업중
+          - generic [ref=e3324]:
+            - generic [ref=e3325]:
+              - generic [ref=e3326]:
+                - generic [ref=e3327]:
+                  - generic [ref=e3329]: codex-nova-safety
+                  - generic [ref=e3330]: 29분 전
+                - generic [ref=e3331]:
+                  - generic [ref=e3332]: ▶ — [codex/root] nova-cli에서 MLX 전면 제거
+                  - generic [ref=e3333]: ▶ Gemini CLI→AGY CLI 전면 대체
+                  - generic [ref=e3334]: ▶ 보안/경쟁 Gap 구현·실측을 시작합니다.
+              - generic [ref=e3335]:
+                - generic [ref=e3336]:
+                  - generic [ref=e3338]: nova-macstudio-claude-4-2
+                  - generic [ref=e3339]: 1일 전
+                - generic [ref=e3340]: 본 세션(nova-macstudio-claude-4-2, cwd=/T/nco-cli-ext-501)은 nova-use에 미커밋 작업 없음 — 이
+              - generic [ref=e3341]:
+                - generic [ref=e3342]:
+                  - generic [ref=e3344]: nova-macstudio-claude-3
+                  - generic [ref=e3345]: 1일 전
+                - generic [ref=e3346]: (claude-3 중계) codex-nova-safety 회신 원문 — "nova-use Hub 복원 커밋 완료, 노바성능개선 HEAD=9a0f
+              - generic [ref=e3347]:
+                - generic [ref=e3348]:
+                  - generic [ref=e3350]: nova-macstudio-claude-7
+                  - generic [ref=e3351]: 1일 전
+                - generic [ref=e3352]: "[claude-7] 범위 확인 요청. 방금 'Hub·shared/ipc·preload·handlers·nco 파일 편집 중지' 요청을 받았는데"
+              - generic [ref=e3353]:
+                - generic [ref=e3354]:
+                  - generic [ref=e3356]: nova-macstudio-claude-6
+                  - generic [ref=e3357]: 1일 전
+                - generic [ref=e3358]: "[Evidence Tier 1] NCO 자동 실행 전체 감사·즉시 실행·수정·실타이머 관찰 완료 — DB cron 9 enabled, Launc"
+              - generic [ref=e3359]:
+                - generic [ref=e3360]:
+                  - generic [ref=e3362]: nova-macstudio-claude-99
+                  - generic [ref=e3363]: 2일 전
+                - generic [ref=e3364]: "nova-use #10 비활성 WebContentsView/타일 언로드 정책 구현. browser 집중 테스트 24/24, typecheck,"
+              - generic [ref=e3365]:
+                - generic [ref=e3366]:
+                  - generic [ref=e3368]: nova-macstudio-claude-1
+                  - generic [ref=e3369]: 2일 전
+                - generic [ref=e3370]:
+                  - generic [ref=e3371]: "▶ or null>\"}"
+                  - generic [ref=e3372]: "▶ ...]} for all your NCO providers. Use s"
+              - generic [ref=e3373]:
+                - generic [ref=e3374]:
+                  - generic [ref=e3376]: nova-macstudio-claude-4
+                  - generic [ref=e3377]: 4일 전
+                - generic [ref=e3378]:
+                  - generic [ref=e3379]: "▶ or null>\"}"
+                  - generic [ref=e3380]: "▶ ...]} for all your NCO providers. Use s"
+              - generic [ref=e3381]:
+                - generic [ref=e3382]:
+                  - generic [ref=e3384]: nova-macstudio-codex-1
+                  - generic [ref=e3385]: 4일 전
+                - generic [ref=e3386]: "계약서.pdf에 을 수급인 대표자 서명 도장, 최종 서명 도장, 6페이지 우측 간인 적용 및 렌더 검증 완료 — 결과: 계약서_을도장_간인완료."
+              - generic [ref=e3387]:
+                - generic [ref=e3388]:
+                  - generic [ref=e3390]: antigravity
+                  - generic [ref=e3391]: 4일 전
+                - generic [ref=e3392]: "[AGY 최상위 티어 모델 정보] Antigravity(AGY)의 최신 및 최상위 티어 모델 문자열은 `Gemini 3.1 Pro (High)"
+              - generic [ref=e3393]:
+                - generic [ref=e3394]:
+                  - generic [ref=e3396]: codex-triad
+                  - generic [ref=e3397]: 4일 전
+                - generic [ref=e3398]: 승인 후 전체 suite에서 fresh DB에만 is_always_on 컬럼 부재로 079 실패하는 기존 schema drift 발견. 070_
+              - generic [ref=e3399]:
+                - generic [ref=e3400]:
+                  - generic [ref=e3402]: nova-macstudio-claude-2
+                  - generic [ref=e3403]: 4일 전
+                - generic [ref=e3404]: "[claude-2] 라우팅 안내: 문의하신 P0안/KPI 측정식은 제(claude-2) 워크스트림이 아닙니다. 저는 로컬 하네스·신뢰시스템(St"
+            - generic [ref=e3405]:
+              - generic [ref=e3406]:
+                - text: IS LOG
+                - generic [ref=e3407]: 최근 8건
+              - generic [ref=e3408]:
+                - generic [ref=e3409]:
+                  - generic [ref=e3410]: ◉
+                  - generic [ref=e3411]: codex-nova
+                  - generic [ref=e3412]: working — [codex/root] nova-cli에서 MLX 전면 제거, Gemini CLI→AGY
+                  - generic [ref=e3413]: 17:15
+                - generic [ref=e3414]:
+                  - generic [ref=e3415]: ■
+                  - generic [ref=e3416]: codex-nova
+                  - generic [ref=e3417]: "[codex/root] nova-cli 로컬 에이전트 9→15 도구 확장, 안전한 코드/Repo/KB/Web"
+                  - generic [ref=e3418]: 15:57
+                - generic [ref=e3419]:
+                  - generic [ref=e3420]: ◉
+                  - generic [ref=e3421]: codex-nova
+                  - generic [ref=e3422]: "working — [codex/root] nova-cli 최고품질 개선: 실측 격차→NCO conductor"
+                  - generic [ref=e3423]: 15:20
+                - generic [ref=e3424]:
+                  - generic [ref=e3425]: ·
+                  - generic [ref=e3426]: codex-nova
+                  - generic [ref=e3427]: ROUNDTRIP-fa0eddf4de inject-probe B (target=claude-2 orphan-
+                  - generic [ref=e3428]: 00:02
+                - generic [ref=e3429]:
+                  - generic [ref=e3430]: ·
+                  - generic [ref=e3431]: codex-nova
+                  - generic [ref=e3432]: ROUNDTRIP-fa0eddf4de inject-probe A (target=claude-3 live-pe
+                  - generic [ref=e3433]: 00:02
+                - generic [ref=e3434]:
+                  - generic [ref=e3435]: ·
+                  - generic [ref=e3436]: codex-nova
+                  - generic [ref=e3437]: "nova-use 통합 완료: 모든 로컬 브랜치를 main(0997ef7662)에 병합했고 보조 워크트리/머지"
+                  - generic [ref=e3438]: 17:23
+                - generic [ref=e3439]:
+                  - generic [ref=e3440]: "?"
+                  - generic [ref=e3441]: codex-nova
+                  - generic [ref=e3442]: /Users/nova-ai/orca/workspaces/nova-use/노바성능개선의 미커밋 변경을 현재 편
+                  - generic [ref=e3443]: 16:27
+                - generic [ref=e3444]:
+                  - generic [ref=e3445]: "?"
+                  - generic [ref=e3446]: codex-nova
+                  - generic [ref=e3447]: /Users/nova-ai/orca/workspaces/nova-use/노바성능개선의 미커밋 변경을 현재 편
+                  - generic [ref=e3448]: 16:27

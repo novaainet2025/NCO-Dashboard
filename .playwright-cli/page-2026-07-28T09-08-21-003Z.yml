@@ -1,0 +1,847 @@
+- generic [ref=f2e3]:
+  - generic [ref=f2e4]:
+    - generic [ref=f2e5]: NCO MESH
+    - generic [ref=f2e6]:
+      - button "Graph" [ref=f2e7] [cursor=pointer]
+      - button "업무보고" [ref=f2e8] [cursor=pointer]
+      - button "목표설정" [ref=f2e9] [cursor=pointer]
+      - button "성과보고" [ref=f2e10] [cursor=pointer]
+    - 'generic "로컬: 0 / 원격: 0" [ref=f2e11]': 에이전트 0
+    - generic [ref=f2e12]: 세션 0
+    - generic [ref=f2e13]: 작업중 0
+    - generic [ref=f2e14]: 태스크 0
+    - button "⟳ fleet" [ref=f2e15] [cursor=pointer]
+    - generic [ref=f2e16]: ⏱ 오후 6:08:20
+    - generic [ref=f2e17]: 업데이트 오후 5:57:51
+    - button "+ 팀" [ref=f2e18] [cursor=pointer]
+    - button "+ 회사" [ref=f2e19] [cursor=pointer]
+    - button "⊡ fit" [ref=f2e20] [cursor=pointer]
+    - button "그래프 그룹 노드 일괄 접기" [ref=f2e21] [cursor=pointer]: ⊟ 그룹 접기
+    - button "그래프 그룹 노드 일괄 펼치기" [ref=f2e22] [cursor=pointer]: ⊞ 그룹 펼치기
+    - button "↺ 새로고침" [ref=f2e23] [cursor=pointer]
+    - button "⚙" [ref=f2e25] [cursor=pointer]
+    - generic "폴링 모드" [ref=f2e26]
+  - generic [ref=f2e27]:
+    - generic [ref=f2e28]:
+      - generic [ref=f2e30]:
+        - generic [ref=f2e31]: ▤ 통합 메모리
+        - generic [ref=f2e32]: Mac
+      - generic [ref=f2e33]:
+        - img [ref=f2e34]:
+          - generic [ref=f2e337]:
+            - generic [ref=f2e338] [cursor=pointer]: nova-macstud
+            - generic [ref=f2e342] [cursor=pointer]: Claude Code
+            - generic [ref=f2e346] [cursor=pointer]: OpenCode
+            - generic [ref=f2e350] [cursor=pointer]:
+              - generic [ref=f2e353]: Codex CLI
+              - generic [ref=f2e354]: "[현재 단계 실행 지시 — 최우선] [회…"
+            - generic [ref=f2e355] [cursor=pointer]: Cursor Age…
+            - generic [ref=f2e359] [cursor=pointer]: Ollama
+            - generic [ref=f2e363] [cursor=pointer]: Anti-Gravi…
+            - generic [ref=f2e367] [cursor=pointer]: Hermes Age…
+            - generic [ref=f2e371] [cursor=pointer]: Higgsfield…
+            - generic [ref=f2e375] [cursor=pointer]: NVIDIA NIM…
+            - generic [ref=f2e379] [cursor=pointer]:
+              - generic [ref=f2e382]: NOVA AX그룹
+              - generic [ref=f2e383]: 12 teams
+              - 'generic "📝 업무보고 마감: 매일 오전 11:30 · 오후 18:00 KST 다음 마감: 내일 오전 11:30 KST 팀 작업 실행 예약이 아닙니다." [ref=f2e384]': 📝 내일 보고 11:30
+            - generic [ref=f2e385] [cursor=pointer]:
+              - generic [ref=f2e388]: SNS 블로그 회사
+              - generic [ref=f2e389]: 3 teams
+              - 'generic "📝 업무보고 마감: 매일 오전 11:30 · 오후 18:00 KST 다음 마감: 내일 오전 11:30 KST 팀 작업 실행 예약이 아닙니다." [ref=f2e390]': 📝 내일 보고 11:30
+            - generic [ref=f2e391] [cursor=pointer]:
+              - generic [ref=f2e394]: NOVA CLI …
+              - generic [ref=f2e395]: 3 teams
+              - 'generic "📝 업무보고 마감: 매일 오전 11:30 · 오후 18:00 KST 다음 마감: 내일 오전 11:30 KST 팀 작업 실행 예약이 아닙니다." [ref=f2e396]': 📝 내일 보고 11:30
+            - generic [ref=f2e397] [cursor=pointer]:
+              - generic [ref=f2e401]: ▶ 1팀 작업중
+              - generic [ref=f2e402]: nco-self개…
+              - generic [ref=f2e403]: 3 teams
+              - 'generic "⏰ 실제 실행 예약: 매시 20분 (20 * * * *) 다음 실행: 오늘 18:20 (07/28)" [ref=f2e404]': ⌛ 오늘 18:20
+            - generic [ref=f2e405] [cursor=pointer]:
+              - generic [ref=f2e408]: 리서치 컴퍼니 (…
+              - generic [ref=f2e409]: 6 teams
+              - 'generic "📝 업무보고 마감: 매일 오전 11:30 · 오후 18:00 KST 다음 마감: 내일 오전 11:30 KST 팀 작업 실행 예약이 아닙니다." [ref=f2e410]': 📝 내일 보고 11:30
+            - generic [ref=f2e411] [cursor=pointer]:
+              - generic [ref=f2e414]: Computer …
+              - generic [ref=f2e415]: 3 teams
+            - generic [ref=f2e416] [cursor=pointer]:
+              - generic [ref=f2e419]: Technolog…
+              - generic [ref=f2e420]: 9 teams
+            - generic [ref=f2e421] [cursor=pointer]:
+              - generic [ref=f2e424]: 지식 다이어트 컴…
+              - generic [ref=f2e425]: 2 teams
+            - generic [ref=f2e426] [cursor=pointer]:
+              - generic [ref=f2e429]: NCO Triad…
+              - generic [ref=f2e430]: 3 teams
+            - generic [ref=f2e431] [cursor=pointer]:
+              - generic [ref=f2e434]: NCO Web S…
+              - generic [ref=f2e435]: 7 teams
+            - generic [ref=f2e436] [cursor=pointer]:
+              - generic [ref=f2e439]: NCO AI Go…
+              - generic [ref=f2e440]: 5 teams
+              - 'generic "📝 업무보고 마감: 매일 오전 11:30 · 오후 18:00 KST 다음 마감: 내일 오전 11:30 KST 팀 작업 실행 예약이 아닙니다." [ref=f2e441]': 📝 내일 보고 11:30
+            - generic [ref=f2e442] [cursor=pointer]:
+              - generic [ref=f2e445]: NCO Execu…
+              - generic [ref=f2e446]: 5 teams
+              - 'generic "📝 업무보고 마감: 매일 오전 11:30 · 오후 18:00 KST 다음 마감: 내일 오전 11:30 KST 팀 작업 실행 예약이 아닙니다." [ref=f2e447]': 📝 내일 보고 11:30
+            - generic [ref=f2e448] [cursor=pointer]:
+              - generic [ref=f2e451]: NCO Exper…
+              - generic [ref=f2e452]: 5 teams
+              - 'generic "📝 업무보고 마감: 매일 오전 11:30 · 오후 18:00 KST 다음 마감: 내일 오전 11:30 KST 팀 작업 실행 예약이 아닙니다." [ref=f2e453]': 📝 내일 보고 11:30
+            - generic [ref=f2e454] [cursor=pointer]:
+              - generic [ref=f2e457]: NCO Indep…
+              - generic [ref=f2e458]: 5 teams
+              - 'generic "📝 업무보고 마감: 매일 오전 11:30 · 오후 18:00 KST 다음 마감: 내일 오전 11:30 KST 팀 작업 실행 예약이 아닙니다." [ref=f2e459]': 📝 내일 보고 11:30
+            - generic [ref=f2e460] [cursor=pointer]:
+              - generic [ref=f2e463]: NCO Learn…
+              - generic [ref=f2e464]: 5 teams
+              - 'generic "📝 업무보고 마감: 매일 오전 11:30 · 오후 18:00 KST 다음 마감: 내일 오전 11:30 KST 팀 작업 실행 예약이 아닙니다." [ref=f2e465]': 📝 내일 보고 11:30
+            - generic [ref=f2e466] [cursor=pointer]:
+              - generic [ref=f2e468]: ▼ SNS 블로그 홍보팀
+              - generic [ref=f2e469]: 👥 4 members
+              - 'generic "📝 업무보고 마감: 매일 오전 11:30 · 오후 18:00 KST 다음 마감: 내일 오전 11:30 KST 팀 작업 실행 예약이 아닙니다." [ref=f2e470]': 📝
+              - 'generic "📝 업무보고 마감: 매일 오전 11:30 · 오후 18:00 KST 다음 마감: 내일 오전 11:30 KST 팀 작업 실행 예약이 아닙니다." [ref=f2e471]': 📝내일 보고 11:30
+              - generic [ref=f2e473]: 토론
+              - generic [ref=f2e475]: 설계
+              - generic [ref=f2e477]: 구현
+              - generic [ref=f2e479]: 리뷰
+              - generic [ref=f2e481]: 검증
+            - generic [ref=f2e482] [cursor=pointer]:
+              - generic [ref=f2e484]: ▼ CLI 코어 개발팀
+              - generic [ref=f2e485]: 👥 3 members
+              - 'generic "📝 업무보고 마감: 매일 오전 11:30 · 오후 18:00 KST 다음 마감: 내일 오전 11:30 KST 팀 작업 실행 예약이 아닙니다." [ref=f2e486]': 📝
+              - 'generic "📝 업무보고 마감: 매일 오전 11:30 · 오후 18:00 KST 다음 마감: 내일 오전 11:30 KST 팀 작업 실행 예약이 아닙니다." [ref=f2e487]': 📝내일 보고 11:30
+              - generic [ref=f2e489]: 토론
+              - generic [ref=f2e491]: 설계
+              - generic [ref=f2e493]: 구현
+              - generic [ref=f2e495]: 리뷰
+              - generic [ref=f2e497]: 검증
+            - generic [ref=f2e498] [cursor=pointer]:
+              - generic [ref=f2e500]: ▼ 자가학습팀
+              - generic [ref=f2e501]: 👥 3 members
+              - 'generic "📝 업무보고 마감: 매일 오전 11:30 · 오후 18:00 KST 다음 마감: 내일 오전 11:30 KST 팀 작업 실행 예약이 아닙니다." [ref=f2e502]': 📝
+              - 'generic "📝 업무보고 마감: 매일 오전 11:30 · 오후 18:00 KST 다음 마감: 내일 오전 11:30 KST 팀 작업 실행 예약이 아닙니다." [ref=f2e503]': 📝내일 보고 11:30
+              - generic [ref=f2e505]: 토론
+              - generic [ref=f2e507]: 설계
+              - generic [ref=f2e509]: 구현
+              - generic [ref=f2e511]: 리뷰
+              - generic [ref=f2e513]: 검증
+            - generic [ref=f2e514] [cursor=pointer]:
+              - generic [ref=f2e516]: ▼ 자가개선팀
+              - generic [ref=f2e517]: 👥 3 members
+              - 'generic "📝 업무보고 마감: 매일 오전 11:30 · 오후 18:00 KST 다음 마감: 내일 오전 11:30 KST 팀 작업 실행 예약이 아닙니다." [ref=f2e518]': 📝
+              - 'generic "📝 업무보고 마감: 매일 오전 11:30 · 오후 18:00 KST 다음 마감: 내일 오전 11:30 KST 팀 작업 실행 예약이 아닙니다." [ref=f2e519]': 📝내일 보고 11:30
+              - generic [ref=f2e521]: 토론
+              - generic [ref=f2e523]: 설계
+              - generic [ref=f2e525]: 구현
+              - generic [ref=f2e527]: 리뷰
+              - generic [ref=f2e529]: 검증
+            - generic [ref=f2e530] [cursor=pointer]:
+              - generic [ref=f2e533]: ▶ 작업중
+              - generic [ref=f2e534]: ▼ 중복에러방지팀
+              - generic [ref=f2e535]: 👥 4 members
+              - 'generic "📝 업무보고 마감: 매일 오전 11:30 · 오후 18:00 KST 다음 마감: 내일 오전 11:30 KST 팀 작업 실행 예약이 아닙니다." [ref=f2e536]': 📝
+              - 'generic "📝 업무보고 마감: 매일 오전 11:30 · 오후 18:00 KST 다음 마감: 내일 오전 11:30 KST 팀 작업 실행 예약이 아닙니다." [ref=f2e537]': 📝내일 보고 11:30
+              - generic [ref=f2e539]: 토론
+              - generic [ref=f2e541]: 설계
+              - generic [ref=f2e543]: 구현
+              - generic [ref=f2e545]: 리뷰
+              - generic [ref=f2e547]: 검증
+            - generic [ref=f2e548] [cursor=pointer]:
+              - generic [ref=f2e550]: ▼ Governance…
+              - generic [ref=f2e551]: 👥 4 members
+              - 'generic "📝 업무보고 마감: 매일 오전 11:30 · 오후 18:00 KST 다음 마감: 내일 오전 11:30 KST 팀 작업 실행 예약이 아닙니다." [ref=f2e552]': 📝
+              - 'generic "📝 업무보고 마감: 매일 오전 11:30 · 오후 18:00 KST 다음 마감: 내일 오전 11:30 KST 팀 작업 실행 예약이 아닙니다." [ref=f2e553]': 📝내일 보고 11:30
+              - generic [ref=f2e555]: 토론
+              - generic [ref=f2e557]: 설계
+              - generic [ref=f2e559]: 구현
+              - generic [ref=f2e561]: 리뷰
+              - generic [ref=f2e563]: 검증
+            - generic [ref=f2e564] [cursor=pointer]:
+              - generic [ref=f2e566]: ▼ Security A…
+              - generic [ref=f2e567]: 👥 4 members
+              - 'generic "📝 업무보고 마감: 매일 오전 11:30 · 오후 18:00 KST 다음 마감: 내일 오전 11:30 KST 팀 작업 실행 예약이 아닙니다." [ref=f2e568]': 📝
+              - 'generic "📝 업무보고 마감: 매일 오전 11:30 · 오후 18:00 KST 다음 마감: 내일 오전 11:30 KST 팀 작업 실행 예약이 아닙니다." [ref=f2e569]': 📝내일 보고 11:30
+              - generic [ref=f2e571]: 토론
+              - generic [ref=f2e573]: 설계
+              - generic [ref=f2e575]: 구현
+              - generic [ref=f2e577]: 리뷰
+              - generic [ref=f2e579]: 검증
+            - generic [ref=f2e580] [cursor=pointer]:
+              - generic [ref=f2e582]: ▼ Team Lifec…
+              - generic [ref=f2e583]: 👥 3 members
+              - 'generic "⏰ 실제 실행 예약: 10분마다 (*/10 * * * *) 다음 실행: 오늘 18:10 (07/28)" [ref=f2e584]': ⌛
+              - 'generic "⏰ 실제 실행 예약: 10분마다 (*/10 * * * *) 다음 실행: 오늘 18:10 (07/28)" [ref=f2e585]': ⌛오늘 18:10
+              - generic [ref=f2e587]: 토론
+              - generic [ref=f2e589]: 설계
+              - generic [ref=f2e591]: 구현
+              - generic [ref=f2e593]: 리뷰
+              - generic [ref=f2e595]: 검증
+            - generic [ref=f2e596] [cursor=pointer]:
+              - generic [ref=f2e598]: ▼ Docs & Spe…
+              - generic [ref=f2e599]: 👥 3 members
+              - 'generic "📝 업무보고 마감: 매일 오전 11:30 · 오후 18:00 KST 다음 마감: 내일 오전 11:30 KST 팀 작업 실행 예약이 아닙니다." [ref=f2e600]': 📝
+              - 'generic "📝 업무보고 마감: 매일 오전 11:30 · 오후 18:00 KST 다음 마감: 내일 오전 11:30 KST 팀 작업 실행 예약이 아닙니다." [ref=f2e601]': 📝내일 보고 11:30
+              - generic [ref=f2e603]: 토론
+              - generic [ref=f2e605]: 설계
+              - generic [ref=f2e607]: 구현
+              - generic [ref=f2e609]: 리뷰
+              - generic [ref=f2e611]: 검증
+            - generic [ref=f2e612] [cursor=pointer]:
+              - generic [ref=f2e614]: ▼ Git Manage…
+              - generic [ref=f2e615]: 👥 3 members
+              - 'generic "📝 업무보고 마감: 매일 오전 11:30 · 오후 18:00 KST 다음 마감: 내일 오전 11:30 KST 팀 작업 실행 예약이 아닙니다." [ref=f2e616]': 📝
+              - 'generic "📝 업무보고 마감: 매일 오전 11:30 · 오후 18:00 KST 다음 마감: 내일 오전 11:30 KST 팀 작업 실행 예약이 아닙니다." [ref=f2e617]': 📝내일 보고 11:30
+              - generic [ref=f2e619]: 토론
+              - generic [ref=f2e621]: 설계
+              - generic [ref=f2e623]: 구현
+              - generic [ref=f2e625]: 리뷰
+              - generic [ref=f2e627]: 검증
+            - generic [ref=f2e628] [cursor=pointer]:
+              - generic [ref=f2e630]: ▼ Infrastruc…
+              - generic [ref=f2e631]: 👥 3 members
+              - 'generic "📝 업무보고 마감: 매일 오전 11:30 · 오후 18:00 KST 다음 마감: 내일 오전 11:30 KST 팀 작업 실행 예약이 아닙니다." [ref=f2e632]': 📝
+              - 'generic "📝 업무보고 마감: 매일 오전 11:30 · 오후 18:00 KST 다음 마감: 내일 오전 11:30 KST 팀 작업 실행 예약이 아닙니다." [ref=f2e633]': 📝내일 보고 11:30
+              - generic [ref=f2e635]: 토론
+              - generic [ref=f2e637]: 설계
+              - generic [ref=f2e639]: 구현
+              - generic [ref=f2e641]: 리뷰
+              - generic [ref=f2e643]: 검증
+            - generic [ref=f2e644] [cursor=pointer]:
+              - generic [ref=f2e646]: ▼ Marketing …
+              - generic [ref=f2e647]: 👥 3 members
+              - 'generic "📝 업무보고 마감: 매일 오전 11:30 · 오후 18:00 KST 다음 마감: 내일 오전 11:30 KST 팀 작업 실행 예약이 아닙니다." [ref=f2e648]': 📝
+              - 'generic "📝 업무보고 마감: 매일 오전 11:30 · 오후 18:00 KST 다음 마감: 내일 오전 11:30 KST 팀 작업 실행 예약이 아닙니다." [ref=f2e649]': 📝내일 보고 11:30
+              - generic [ref=f2e651]: 토론
+              - generic [ref=f2e653]: 설계
+              - generic [ref=f2e655]: 구현
+              - generic [ref=f2e657]: 리뷰
+              - generic [ref=f2e659]: 검증
+            - generic [ref=f2e660] [cursor=pointer]:
+              - generic [ref=f2e662]: ▼ Research A…
+              - generic [ref=f2e663]: 👥 3 members
+              - 'generic "📝 업무보고 마감: 매일 오전 11:30 · 오후 18:00 KST 다음 마감: 내일 오전 11:30 KST 팀 작업 실행 예약이 아닙니다." [ref=f2e664]': 📝
+              - 'generic "📝 업무보고 마감: 매일 오전 11:30 · 오후 18:00 KST 다음 마감: 내일 오전 11:30 KST 팀 작업 실행 예약이 아닙니다." [ref=f2e665]': 📝내일 보고 11:30
+              - generic [ref=f2e667]: 토론
+              - generic [ref=f2e669]: 설계
+              - generic [ref=f2e671]: 구현
+              - generic [ref=f2e673]: 리뷰
+              - generic [ref=f2e675]: 검증
+            - generic [ref=f2e676] [cursor=pointer]:
+              - generic [ref=f2e678]: ▼ Support Le…
+              - generic [ref=f2e679]: 👥 4 members
+              - 'generic "📝 업무보고 마감: 매일 오전 11:30 · 오후 18:00 KST 다음 마감: 내일 오전 11:30 KST 팀 작업 실행 예약이 아닙니다." [ref=f2e680]': 📝
+              - 'generic "📝 업무보고 마감: 매일 오전 11:30 · 오후 18:00 KST 다음 마감: 내일 오전 11:30 KST 팀 작업 실행 예약이 아닙니다." [ref=f2e681]': 📝내일 보고 11:30
+              - generic [ref=f2e683]: 토론
+              - generic [ref=f2e685]: 설계
+              - generic [ref=f2e687]: 구현
+              - generic [ref=f2e689]: 리뷰
+              - generic [ref=f2e691]: 검증
+            - generic [ref=f2e692] [cursor=pointer]:
+              - generic [ref=f2e694]: ▼ 보안 전문가 Exp…
+              - generic [ref=f2e695]: 👥 3 members
+              - 'generic "📝 업무보고 마감: 매일 오전 11:30 · 오후 18:00 KST 다음 마감: 내일 오전 11:30 KST 팀 작업 실행 예약이 아닙니다." [ref=f2e696]': 📝
+              - 'generic "📝 업무보고 마감: 매일 오전 11:30 · 오후 18:00 KST 다음 마감: 내일 오전 11:30 KST 팀 작업 실행 예약이 아닙니다." [ref=f2e697]': 📝내일 보고 11:30
+              - generic [ref=f2e699]: 토론
+              - generic [ref=f2e701]: 설계
+              - generic [ref=f2e703]: 구현
+              - generic [ref=f2e705]: 리뷰
+              - generic [ref=f2e707]: 검증
+            - generic [ref=f2e708] [cursor=pointer]:
+              - generic [ref=f2e710]: ▼ 탐색·수집팀 (Di…
+              - generic [ref=f2e711]: 👥 4 members
+              - 'generic "📝 업무보고 마감: 매일 오전 11:30 · 오후 18:00 KST 다음 마감: 내일 오전 11:30 KST 팀 작업 실행 예약이 아닙니다." [ref=f2e712]': 📝
+              - 'generic "📝 업무보고 마감: 매일 오전 11:30 · 오후 18:00 KST 다음 마감: 내일 오전 11:30 KST 팀 작업 실행 예약이 아닙니다." [ref=f2e713]': 📝내일 보고 11:30
+              - generic [ref=f2e715]: 토론
+              - generic [ref=f2e717]: 설계
+              - generic [ref=f2e719]: 구현
+              - generic [ref=f2e721]: 리뷰
+              - generic [ref=f2e723]: 검증
+            - generic [ref=f2e724] [cursor=pointer]:
+              - generic [ref=f2e726]: ▼ 분석·추론팀 (An…
+              - generic [ref=f2e727]: 👥 3 members
+              - 'generic "📝 업무보고 마감: 매일 오전 11:30 · 오후 18:00 KST 다음 마감: 내일 오전 11:30 KST 팀 작업 실행 예약이 아닙니다." [ref=f2e728]': 📝
+              - 'generic "📝 업무보고 마감: 매일 오전 11:30 · 오후 18:00 KST 다음 마감: 내일 오전 11:30 KST 팀 작업 실행 예약이 아닙니다." [ref=f2e729]': 📝내일 보고 11:30
+              - generic [ref=f2e731]: 토론
+              - generic [ref=f2e733]: 설계
+              - generic [ref=f2e735]: 구현
+              - generic [ref=f2e737]: 리뷰
+              - generic [ref=f2e739]: 검증
+            - generic [ref=f2e740] [cursor=pointer]:
+              - generic [ref=f2e742]: ▼ 검증·팩트체크팀 (…
+              - generic [ref=f2e743]: 👥 4 members
+              - 'generic "📝 업무보고 마감: 매일 오전 11:30 · 오후 18:00 KST 다음 마감: 내일 오전 11:30 KST 팀 작업 실행 예약이 아닙니다." [ref=f2e744]': 📝
+              - 'generic "📝 업무보고 마감: 매일 오전 11:30 · 오후 18:00 KST 다음 마감: 내일 오전 11:30 KST 팀 작업 실행 예약이 아닙니다." [ref=f2e745]': 📝내일 보고 11:30
+              - generic [ref=f2e747]: 토론
+              - generic [ref=f2e749]: 설계
+              - generic [ref=f2e751]: 구현
+              - generic [ref=f2e753]: 리뷰
+              - generic [ref=f2e755]: 검증
+            - generic [ref=f2e756] [cursor=pointer]:
+              - generic [ref=f2e758]: ▼ 집필·리포팅팀 (R…
+              - generic [ref=f2e759]: 👥 3 members
+              - 'generic "📝 업무보고 마감: 매일 오전 11:30 · 오후 18:00 KST 다음 마감: 내일 오전 11:30 KST 팀 작업 실행 예약이 아닙니다." [ref=f2e760]': 📝
+              - 'generic "📝 업무보고 마감: 매일 오전 11:30 · 오후 18:00 KST 다음 마감: 내일 오전 11:30 KST 팀 작업 실행 예약이 아닙니다." [ref=f2e761]': 📝내일 보고 11:30
+              - generic [ref=f2e763]: 토론
+              - generic [ref=f2e765]: 설계
+              - generic [ref=f2e767]: 구현
+              - generic [ref=f2e769]: 리뷰
+              - generic [ref=f2e771]: 검증
+            - generic [ref=f2e772] [cursor=pointer]:
+              - generic [ref=f2e774]: ▼ 시각화·미디어팀 (…
+              - generic [ref=f2e775]: 👥 3 members
+              - 'generic "📝 업무보고 마감: 매일 오전 11:30 · 오후 18:00 KST 다음 마감: 내일 오전 11:30 KST 팀 작업 실행 예약이 아닙니다." [ref=f2e776]': 📝
+              - 'generic "📝 업무보고 마감: 매일 오전 11:30 · 오후 18:00 KST 다음 마감: 내일 오전 11:30 KST 팀 작업 실행 예약이 아닙니다." [ref=f2e777]': 📝내일 보고 11:30
+              - generic [ref=f2e779]: 토론
+              - generic [ref=f2e781]: 설계
+              - generic [ref=f2e783]: 구현
+              - generic [ref=f2e785]: 리뷰
+              - generic [ref=f2e787]: 검증
+            - generic [ref=f2e788] [cursor=pointer]:
+              - generic [ref=f2e790]: ▼ 고품질 검수팀
+              - generic [ref=f2e791]: 👥 3 members
+              - 'generic "📝 업무보고 마감: 매일 오전 11:30 · 오후 18:00 KST 다음 마감: 내일 오전 11:30 KST 팀 작업 실행 예약이 아닙니다." [ref=f2e792]': 📝
+              - 'generic "📝 업무보고 마감: 매일 오전 11:30 · 오후 18:00 KST 다음 마감: 내일 오전 11:30 KST 팀 작업 실행 예약이 아닙니다." [ref=f2e793]': 📝내일 보고 11:30
+              - generic [ref=f2e795]: 토론
+              - generic [ref=f2e797]: 설계
+              - generic [ref=f2e799]: 구현
+              - generic [ref=f2e801]: 리뷰
+              - generic [ref=f2e803]: 검증
+            - generic [ref=f2e804] [cursor=pointer]:
+              - generic [ref=f2e806]: ▼ Computer U…
+              - generic [ref=f2e807]: 👥 3 members
+              - generic [ref=f2e809]: 토론
+              - generic [ref=f2e811]: 설계
+              - generic [ref=f2e813]: 구현
+              - generic [ref=f2e815]: 리뷰
+              - generic [ref=f2e817]: 검증
+            - generic [ref=f2e818] [cursor=pointer]:
+              - generic [ref=f2e820]: ▼ Computer U…
+              - generic [ref=f2e821]: 👥 3 members
+              - generic [ref=f2e823]: 토론
+              - generic [ref=f2e825]: 설계
+              - generic [ref=f2e827]: 구현
+              - generic [ref=f2e829]: 리뷰
+              - generic [ref=f2e831]: 검증
+            - generic [ref=f2e832] [cursor=pointer]:
+              - generic [ref=f2e834]: ▼ 01 Source …
+              - generic [ref=f2e835]: 👥 3 members
+              - generic [ref=f2e837]: 토론
+              - generic [ref=f2e839]: 설계
+              - generic [ref=f2e841]: 구현
+              - generic [ref=f2e843]: 리뷰
+              - generic [ref=f2e845]: 검증
+            - generic [ref=f2e846] [cursor=pointer]:
+              - generic [ref=f2e848]: ▼ 02 Safety …
+              - generic [ref=f2e849]: 👥 3 members
+              - generic [ref=f2e851]: 토론
+              - generic [ref=f2e853]: 설계
+              - generic [ref=f2e855]: 구현
+              - generic [ref=f2e857]: 리뷰
+              - generic [ref=f2e859]: 검증
+            - generic [ref=f2e860] [cursor=pointer]:
+              - generic [ref=f2e862]: ▼ 03 Recover…
+              - generic [ref=f2e863]: 👥 3 members
+              - generic [ref=f2e865]: 토론
+              - generic [ref=f2e867]: 설계
+              - generic [ref=f2e869]: 구현
+              - generic [ref=f2e871]: 리뷰
+              - generic [ref=f2e873]: 검증
+            - generic [ref=f2e874] [cursor=pointer]:
+              - generic [ref=f2e876]: ▼ 04 Baselin…
+              - generic [ref=f2e877]: 👥 3 members
+              - generic [ref=f2e879]: 토론
+              - generic [ref=f2e881]: 설계
+              - generic [ref=f2e883]: 구현
+              - generic [ref=f2e885]: 리뷰
+              - generic [ref=f2e887]: 검증
+            - generic [ref=f2e888] [cursor=pointer]:
+              - generic [ref=f2e890]: ▼ 05 Upgrade…
+              - generic [ref=f2e891]: 👥 3 members
+              - generic [ref=f2e893]: 토론
+              - generic [ref=f2e895]: 설계
+              - generic [ref=f2e897]: 구현
+              - generic [ref=f2e899]: 리뷰
+              - generic [ref=f2e901]: 검증
+            - generic [ref=f2e902] [cursor=pointer]:
+              - generic [ref=f2e904]: ▼ 07 Value G…
+              - generic [ref=f2e905]: 👥 3 members
+              - generic [ref=f2e907]: 토론
+              - generic [ref=f2e909]: 설계
+              - generic [ref=f2e911]: 구현
+              - generic [ref=f2e913]: 리뷰
+              - generic [ref=f2e915]: 검증
+            - generic [ref=f2e916] [cursor=pointer]:
+              - generic [ref=f2e918]: ▼ 09 Post-mi…
+              - generic [ref=f2e919]: 👥 3 members
+              - generic [ref=f2e921]: 토론
+              - generic [ref=f2e923]: 설계
+              - generic [ref=f2e925]: 구현
+              - generic [ref=f2e927]: 리뷰
+              - generic [ref=f2e929]: 검증
+            - generic [ref=f2e930] [cursor=pointer]:
+              - generic [ref=f2e932]: ▼ Triad Buil…
+              - generic [ref=f2e933]: 👥 4 members
+              - generic [ref=f2e935]: 토론
+              - generic [ref=f2e937]: 설계
+              - generic [ref=f2e939]: 구현
+              - generic [ref=f2e941]: 리뷰
+              - generic [ref=f2e943]: 검증
+            - generic [ref=f2e944] [cursor=pointer]:
+              - generic [ref=f2e946]: ▼ Triad Comm…
+              - generic [ref=f2e947]: 👥 4 members
+              - generic [ref=f2e949]: 토론
+              - generic [ref=f2e951]: 설계
+              - generic [ref=f2e953]: 구현
+              - generic [ref=f2e955]: 리뷰
+              - generic [ref=f2e957]: 검증
+            - generic [ref=f2e958] [cursor=pointer]:
+              - generic [ref=f2e960]: ▼ Triad Expe…
+              - generic [ref=f2e961]: 👥 4 members
+              - generic [ref=f2e963]: 토론
+              - generic [ref=f2e965]: 설계
+              - generic [ref=f2e967]: 구현
+              - generic [ref=f2e969]: 리뷰
+              - generic [ref=f2e971]: 검증
+            - generic [ref=f2e972] [cursor=pointer]:
+              - generic [ref=f2e974]: ▼ 01 Intake …
+              - generic [ref=f2e975]: 👥 3 members
+              - generic [ref=f2e977]: 토론
+              - generic [ref=f2e979]: 설계
+              - generic [ref=f2e981]: 구현
+              - generic [ref=f2e983]: 리뷰
+              - generic [ref=f2e985]: 검증
+            - generic [ref=f2e986] [cursor=pointer]:
+              - generic [ref=f2e988]: ▼ 02 Source …
+              - generic [ref=f2e989]: 👥 3 members
+              - generic [ref=f2e991]: 토론
+              - generic [ref=f2e993]: 설계
+              - generic [ref=f2e995]: 구현
+              - generic [ref=f2e997]: 리뷰
+              - generic [ref=f2e999]: 검증
+            - generic [ref=f2e1000] [cursor=pointer]:
+              - generic [ref=f2e1002]: ▼ 03 Static …
+              - generic [ref=f2e1003]: 👥 3 members
+              - generic [ref=f2e1005]: 토론
+              - generic [ref=f2e1007]: 설계
+              - generic [ref=f2e1009]: 구현
+              - generic [ref=f2e1011]: 리뷰
+              - generic [ref=f2e1013]: 검증
+            - generic [ref=f2e1014] [cursor=pointer]:
+              - generic [ref=f2e1016]: ▼ 04 Dynamic…
+              - generic [ref=f2e1017]: 👥 3 members
+              - generic [ref=f2e1019]: 토론
+              - generic [ref=f2e1021]: 설계
+              - generic [ref=f2e1023]: 구현
+              - generic [ref=f2e1025]: 리뷰
+              - generic [ref=f2e1027]: 검증
+            - generic [ref=f2e1028] [cursor=pointer]:
+              - generic [ref=f2e1030]: ▼ 05 Data An…
+              - generic [ref=f2e1031]: 👥 3 members
+              - generic [ref=f2e1033]: 토론
+              - generic [ref=f2e1035]: 설계
+              - generic [ref=f2e1037]: 구현
+              - generic [ref=f2e1039]: 리뷰
+              - generic [ref=f2e1041]: 검증
+            - generic [ref=f2e1042] [cursor=pointer]:
+              - generic [ref=f2e1044]: ▼ 06 Verific…
+              - generic [ref=f2e1045]: 👥 3 members
+              - generic [ref=f2e1047]: 토론
+              - generic [ref=f2e1049]: 설계
+              - generic [ref=f2e1051]: 구현
+              - generic [ref=f2e1053]: 리뷰
+              - generic [ref=f2e1055]: 검증
+            - generic [ref=f2e1056] [cursor=pointer]:
+              - generic [ref=f2e1058]: ▼ 07 Reporti…
+              - generic [ref=f2e1059]: 👥 3 members
+              - generic [ref=f2e1061]: 토론
+              - generic [ref=f2e1063]: 설계
+              - generic [ref=f2e1065]: 구현
+              - generic [ref=f2e1067]: 리뷰
+              - generic [ref=f2e1069]: 검증
+            - generic [ref=f2e1070] [cursor=pointer]:
+              - generic [ref=f2e1072]: ▼ HR Incubat…
+              - generic [ref=f2e1073]: 👥 4 members
+              - generic [ref=f2e1075]: 토론
+              - generic [ref=f2e1077]: 설계
+              - generic [ref=f2e1079]: 구현
+              - generic [ref=f2e1081]: 리뷰
+              - generic [ref=f2e1083]: 검증
+            - generic [ref=f2e1084] [cursor=pointer]:
+              - generic [ref=f2e1086]: ▼ Build and …
+              - generic [ref=f2e1087]: 👥 3 members
+              - generic [ref=f2e1089]: 토론
+              - generic [ref=f2e1091]: 설계
+              - generic [ref=f2e1093]: 구현
+              - generic [ref=f2e1095]: 리뷰
+              - generic [ref=f2e1097]: 검증
+            - generic [ref=f2e1098] [cursor=pointer]:
+              - generic [ref=f2e1100]: ▼ Collaborat…
+              - generic [ref=f2e1101]: 👥 4 members
+              - 'generic "📝 업무보고 마감: 매일 오전 11:30 · 오후 18:00 KST 다음 마감: 내일 오전 11:30 KST 팀 작업 실행 예약이 아닙니다." [ref=f2e1102]': 📝
+              - 'generic "📝 업무보고 마감: 매일 오전 11:30 · 오후 18:00 KST 다음 마감: 내일 오전 11:30 KST 팀 작업 실행 예약이 아닙니다." [ref=f2e1103]': 📝내일 보고 11:30
+              - generic [ref=f2e1105]: 토론
+              - generic [ref=f2e1107]: 설계
+              - generic [ref=f2e1109]: 구현
+              - generic [ref=f2e1111]: 리뷰
+              - generic [ref=f2e1113]: 검증
+            - generic [ref=f2e1114] [cursor=pointer]:
+              - generic [ref=f2e1116]: ▼ Constituti…
+              - generic [ref=f2e1117]: 👥 3 members
+              - 'generic "📝 업무보고 마감: 매일 오전 11:30 · 오후 18:00 KST 다음 마감: 내일 오전 11:30 KST 팀 작업 실행 예약이 아닙니다." [ref=f2e1118]': 📝
+              - 'generic "📝 업무보고 마감: 매일 오전 11:30 · 오후 18:00 KST 다음 마감: 내일 오전 11:30 KST 팀 작업 실행 예약이 아닙니다." [ref=f2e1119]': 📝내일 보고 11:30
+              - generic [ref=f2e1121]: 토론
+              - generic [ref=f2e1123]: 설계
+              - generic [ref=f2e1125]: 구현
+              - generic [ref=f2e1127]: 리뷰
+              - generic [ref=f2e1129]: 검증
+            - generic [ref=f2e1130] [cursor=pointer]:
+              - generic [ref=f2e1132]: ▼ Continuous…
+              - generic [ref=f2e1133]: 👥 4 members
+              - 'generic "📝 업무보고 마감: 매일 오전 11:30 · 오후 18:00 KST 다음 마감: 내일 오전 11:30 KST 팀 작업 실행 예약이 아닙니다." [ref=f2e1134]': 📝
+              - 'generic "📝 업무보고 마감: 매일 오전 11:30 · 오후 18:00 KST 다음 마감: 내일 오전 11:30 KST 팀 작업 실행 예약이 아닙니다." [ref=f2e1135]': 📝내일 보고 11:30
+              - generic [ref=f2e1137]: 토론
+              - generic [ref=f2e1139]: 설계
+              - generic [ref=f2e1141]: 구현
+              - generic [ref=f2e1143]: 리뷰
+              - generic [ref=f2e1145]: 검증
+            - generic [ref=f2e1146] [cursor=pointer]:
+              - generic [ref=f2e1148]: ▼ Evaluation…
+              - generic [ref=f2e1149]: 👥 3 members
+              - generic [ref=f2e1151]: 토론
+              - generic [ref=f2e1153]: 설계
+              - generic [ref=f2e1155]: 구현
+              - generic [ref=f2e1157]: 리뷰
+              - generic [ref=f2e1159]: 검증
+            - generic [ref=f2e1160] [cursor=pointer]:
+              - generic [ref=f2e1162]: ▼ Evidence A…
+              - generic [ref=f2e1163]: 👥 4 members
+              - 'generic "📝 업무보고 마감: 매일 오전 11:30 · 오후 18:00 KST 다음 마감: 내일 오전 11:30 KST 팀 작업 실행 예약이 아닙니다." [ref=f2e1164]': 📝
+              - 'generic "📝 업무보고 마감: 매일 오전 11:30 · 오후 18:00 KST 다음 마감: 내일 오전 11:30 KST 팀 작업 실행 예약이 아닙니다." [ref=f2e1165]': 📝내일 보고 11:30
+              - generic [ref=f2e1167]: 토론
+              - generic [ref=f2e1169]: 설계
+              - generic [ref=f2e1171]: 구현
+              - generic [ref=f2e1173]: 리뷰
+              - generic [ref=f2e1175]: 검증
+            - generic [ref=f2e1176] [cursor=pointer]:
+              - generic [ref=f2e1178]: ▼ Expert Cou…
+              - generic [ref=f2e1179]: 👥 3 members
+              - generic [ref=f2e1181]: 토론
+              - generic [ref=f2e1183]: 설계
+              - generic [ref=f2e1185]: 구현
+              - generic [ref=f2e1187]: 리뷰
+              - generic [ref=f2e1189]: 검증
+            - generic [ref=f2e1190] [cursor=pointer]:
+              - generic [ref=f2e1192]: ▼ HR Capabil…
+              - generic [ref=f2e1193]: 👥 4 members
+              - 'generic "📝 업무보고 마감: 매일 오전 11:30 · 오후 18:00 KST 다음 마감: 내일 오전 11:30 KST 팀 작업 실행 예약이 아닙니다." [ref=f2e1194]': 📝
+              - 'generic "📝 업무보고 마감: 매일 오전 11:30 · 오후 18:00 KST 다음 마감: 내일 오전 11:30 KST 팀 작업 실행 예약이 아닙니다." [ref=f2e1195]': 📝내일 보고 11:30
+              - generic [ref=f2e1197]: 토론
+              - generic [ref=f2e1199]: 설계
+              - generic [ref=f2e1201]: 구현
+              - generic [ref=f2e1203]: 리뷰
+              - generic [ref=f2e1205]: 검증
+            - generic [ref=f2e1206] [cursor=pointer]:
+              - generic [ref=f2e1208]: ▼ Incident a…
+              - generic [ref=f2e1209]: 👥 3 members
+              - generic [ref=f2e1211]: 토론
+              - generic [ref=f2e1213]: 설계
+              - generic [ref=f2e1215]: 구현
+              - generic [ref=f2e1217]: 리뷰
+              - generic [ref=f2e1219]: 검증
+            - generic [ref=f2e1220] [cursor=pointer]:
+              - generic [ref=f2e1222]: ▼ Independen…
+              - generic [ref=f2e1223]: 👥 4 members
+              - 'generic "📝 업무보고 마감: 매일 오전 11:30 · 오후 18:00 KST 다음 마감: 내일 오전 11:30 KST 팀 작업 실행 예약이 아닙니다." [ref=f2e1224]': 📝
+              - 'generic "📝 업무보고 마감: 매일 오전 11:30 · 오후 18:00 KST 다음 마감: 내일 오전 11:30 KST 팀 작업 실행 예약이 아닙니다." [ref=f2e1225]': 📝내일 보고 11:30
+              - generic [ref=f2e1227]: 토론
+              - generic [ref=f2e1229]: 설계
+              - generic [ref=f2e1231]: 구현
+              - generic [ref=f2e1233]: 리뷰
+              - generic [ref=f2e1235]: 검증
+            - generic [ref=f2e1236] [cursor=pointer]:
+              - generic [ref=f2e1238]: ▼ Integratio…
+              - generic [ref=f2e1239]: 👥 4 members
+              - generic [ref=f2e1241]: 토론
+              - generic [ref=f2e1243]: 설계
+              - generic [ref=f2e1245]: 구현
+              - generic [ref=f2e1247]: 리뷰
+              - generic [ref=f2e1249]: 검증
+            - generic [ref=f2e1250] [cursor=pointer]:
+              - generic [ref=f2e1252]: ▼ Knowledge …
+              - generic [ref=f2e1253]: 👥 4 members
+              - 'generic "📝 업무보고 마감: 매일 오전 11:30 · 오후 18:00 KST 다음 마감: 내일 오전 11:30 KST 팀 작업 실행 예약이 아닙니다." [ref=f2e1254]': 📝
+              - 'generic "📝 업무보고 마감: 매일 오전 11:30 · 오후 18:00 KST 다음 마감: 내일 오전 11:30 KST 팀 작업 실행 예약이 아닙니다." [ref=f2e1255]': 📝내일 보고 11:30
+              - generic [ref=f2e1257]: 토론
+              - generic [ref=f2e1259]: 설계
+              - generic [ref=f2e1261]: 구현
+              - generic [ref=f2e1263]: 리뷰
+              - generic [ref=f2e1265]: 검증
+            - generic [ref=f2e1266] [cursor=pointer]:
+              - generic [ref=f2e1268]: ▼ Mission In…
+              - generic [ref=f2e1269]: 👥 3 members
+              - 'generic "📝 업무보고 마감: 매일 오전 11:30 · 오후 18:00 KST 다음 마감: 내일 오전 11:30 KST 팀 작업 실행 예약이 아닙니다." [ref=f2e1270]': 📝
+              - 'generic "📝 업무보고 마감: 매일 오전 11:30 · 오후 18:00 KST 다음 마감: 내일 오전 11:30 KST 팀 작업 실행 예약이 아닙니다." [ref=f2e1271]': 📝내일 보고 11:30
+              - generic [ref=f2e1273]: 토론
+              - generic [ref=f2e1275]: 설계
+              - generic [ref=f2e1277]: 구현
+              - generic [ref=f2e1279]: 리뷰
+              - generic [ref=f2e1281]: 검증
+            - generic [ref=f2e1282] [cursor=pointer]:
+              - generic [ref=f2e1284]: ▼ Orchestrat…
+              - generic [ref=f2e1285]: 👥 3 members
+              - 'generic "📝 업무보고 마감: 매일 오전 11:30 · 오후 18:00 KST 다음 마감: 내일 오전 11:30 KST 팀 작업 실행 예약이 아닙니다." [ref=f2e1286]': 📝
+              - 'generic "📝 업무보고 마감: 매일 오전 11:30 · 오후 18:00 KST 다음 마감: 내일 오전 11:30 KST 팀 작업 실행 예약이 아닙니다." [ref=f2e1287]': 📝내일 보고 11:30
+              - generic [ref=f2e1289]: 토론
+              - generic [ref=f2e1291]: 설계
+              - generic [ref=f2e1293]: 구현
+              - generic [ref=f2e1295]: 리뷰
+              - generic [ref=f2e1297]: 검증
+            - generic [ref=f2e1298] [cursor=pointer]:
+              - generic [ref=f2e1300]: ▼ Platform R…
+              - generic [ref=f2e1301]: 👥 4 members
+              - generic [ref=f2e1303]: 토론
+              - generic [ref=f2e1305]: 설계
+              - generic [ref=f2e1307]: 구현
+              - generic [ref=f2e1309]: 리뷰
+              - generic [ref=f2e1311]: 검증
+            - generic [ref=f2e1312] [cursor=pointer]:
+              - generic [ref=f2e1314]: ▼ Red Team a…
+              - generic [ref=f2e1315]: 👥 3 members
+              - generic [ref=f2e1317]: 토론
+              - generic [ref=f2e1319]: 설계
+              - generic [ref=f2e1321]: 구현
+              - generic [ref=f2e1323]: 리뷰
+              - generic [ref=f2e1325]: 검증
+            - generic [ref=f2e1326] [cursor=pointer]:
+              - generic [ref=f2e1328]: ▼ Reliabilit…
+              - generic [ref=f2e1329]: 👥 4 members
+              - generic [ref=f2e1331]: 토론
+              - generic [ref=f2e1333]: 설계
+              - generic [ref=f2e1335]: 구현
+              - generic [ref=f2e1337]: 리뷰
+              - generic [ref=f2e1339]: 검증
+            - generic [ref=f2e1340] [cursor=pointer]:
+              - generic [ref=f2e1342]: ▼ Rights Eth…
+              - generic [ref=f2e1343]: 👥 4 members
+              - generic [ref=f2e1345]: 토론
+              - generic [ref=f2e1347]: 설계
+              - generic [ref=f2e1349]: 구현
+              - generic [ref=f2e1351]: 리뷰
+              - generic [ref=f2e1353]: 검증
+            - generic [ref=f2e1354] [cursor=pointer]:
+              - generic [ref=f2e1356]: ▼ Security P…
+              - generic [ref=f2e1357]: 👥 4 members
+              - 'generic "📝 업무보고 마감: 매일 오전 11:30 · 오후 18:00 KST 다음 마감: 내일 오전 11:30 KST 팀 작업 실행 예약이 아닙니다." [ref=f2e1358]': 📝
+              - 'generic "📝 업무보고 마감: 매일 오전 11:30 · 오후 18:00 KST 다음 마감: 내일 오전 11:30 KST 팀 작업 실행 예약이 아닙니다." [ref=f2e1359]': 📝내일 보고 11:30
+              - generic [ref=f2e1361]: 토론
+              - generic [ref=f2e1363]: 설계
+              - generic [ref=f2e1365]: 구현
+              - generic [ref=f2e1367]: 리뷰
+              - generic [ref=f2e1369]: 검증
+            - generic [ref=f2e1370] [cursor=pointer]:
+              - generic [ref=f2e1372]: ▼ Self-Impro…
+              - generic [ref=f2e1373]: 👥 3 members
+              - generic [ref=f2e1375]: 토론
+              - generic [ref=f2e1377]: 설계
+              - generic [ref=f2e1379]: 구현
+              - generic [ref=f2e1381]: 리뷰
+              - generic [ref=f2e1383]: 검증
+            - generic [ref=f2e1384] [cursor=pointer]:
+              - generic [ref=f2e1386]: ▼ Skill Acad…
+              - generic [ref=f2e1387]: 👥 4 members
+              - generic [ref=f2e1389]: 토론
+              - generic [ref=f2e1391]: 설계
+              - generic [ref=f2e1393]: 구현
+              - generic [ref=f2e1395]: 리뷰
+              - generic [ref=f2e1397]: 검증
+            - generic [ref=f2e1398] [cursor=pointer]:
+              - generic [ref=f2e1400]: ▼ Strategic …
+              - generic [ref=f2e1401]: 👥 3 members
+              - 'generic "📝 업무보고 마감: 매일 오전 11:30 · 오후 18:00 KST 다음 마감: 내일 오전 11:30 KST 팀 작업 실행 예약이 아닙니다." [ref=f2e1402]': 📝
+              - 'generic "📝 업무보고 마감: 매일 오전 11:30 · 오후 18:00 KST 다음 마감: 내일 오전 11:30 KST 팀 작업 실행 예약이 아닙니다." [ref=f2e1403]': 📝내일 보고 11:30
+              - generic [ref=f2e1405]: 토론
+              - generic [ref=f2e1407]: 설계
+              - generic [ref=f2e1409]: 구현
+              - generic [ref=f2e1411]: 리뷰
+              - generic [ref=f2e1413]: 검증
+            - generic [ref=f2e1414] [cursor=pointer]:
+              - generic [ref=f2e1416]: ▼ Systems Ar…
+              - generic [ref=f2e1417]: 👥 3 members
+              - generic [ref=f2e1419]: 토론
+              - generic [ref=f2e1421]: 설계
+              - generic [ref=f2e1423]: 구현
+              - generic [ref=f2e1425]: 리뷰
+              - generic [ref=f2e1427]: 검증
+            - generic [ref=f2e1428] [cursor=pointer]:
+              - generic [ref=f2e1430]: ▼ Transparen…
+              - generic [ref=f2e1431]: 👥 4 members
+              - 'generic "📝 업무보고 마감: 매일 오전 11:30 · 오후 18:00 KST 다음 마감: 내일 오전 11:30 KST 팀 작업 실행 예약이 아닙니다." [ref=f2e1432]': 📝
+              - 'generic "📝 업무보고 마감: 매일 오전 11:30 · 오후 18:00 KST 다음 마감: 내일 오전 11:30 KST 팀 작업 실행 예약이 아닙니다." [ref=f2e1433]': 📝내일 보고 11:30
+              - generic [ref=f2e1435]: 토론
+              - generic [ref=f2e1437]: 설계
+              - generic [ref=f2e1439]: 구현
+              - generic [ref=f2e1441]: 리뷰
+              - generic [ref=f2e1443]: 검증
+            - generic [ref=f2e1444] [cursor=pointer]:
+              - generic [ref=f2e1446]: ▼ Treasury a…
+              - generic [ref=f2e1447]: 👥 3 members
+              - generic [ref=f2e1449]: 토론
+              - generic [ref=f2e1451]: 설계
+              - generic [ref=f2e1453]: 구현
+              - generic [ref=f2e1455]: 리뷰
+              - generic [ref=f2e1457]: 검증
+            - generic [ref=f2e1458] [cursor=pointer]:
+              - generic [ref=f2e1460]: ▼ Quality an…
+              - generic [ref=f2e1461]: 👥 4 members
+              - generic [ref=f2e1463]: 토론
+              - generic [ref=f2e1465]: 설계
+              - generic [ref=f2e1467]: 구현
+              - generic [ref=f2e1469]: 리뷰
+              - generic [ref=f2e1471]: 검증
+            - generic [ref=f2e1472] [cursor=pointer]:
+              - generic [ref=f2e1474]: ▼ 06 Porting…
+              - generic [ref=f2e1475]: 👥 3 members
+              - generic [ref=f2e1477]: 토론
+              - generic [ref=f2e1479]: 설계
+              - generic [ref=f2e1481]: 구현
+              - generic [ref=f2e1483]: 리뷰
+              - generic [ref=f2e1485]: 검증
+            - generic [ref=f2e1486] [cursor=pointer]:
+              - generic [ref=f2e1488]: ▼ 08 Migrati…
+              - generic [ref=f2e1489]: 👥 3 members
+              - generic [ref=f2e1491]: 토론
+              - generic [ref=f2e1493]: 설계
+              - generic [ref=f2e1495]: 구현
+              - generic [ref=f2e1497]: 리뷰
+              - generic [ref=f2e1499]: 검증
+            - generic [ref=f2e1500] [cursor=pointer]:
+              - generic [ref=f2e1502]: ▼ Business O…
+              - generic [ref=f2e1503]: 👥 3 members
+              - 'generic "📝 업무보고 마감: 매일 오전 11:30 · 오후 18:00 KST 다음 마감: 내일 오전 11:30 KST 팀 작업 실행 예약이 아닙니다." [ref=f2e1504]': 📝
+              - 'generic "📝 업무보고 마감: 매일 오전 11:30 · 오후 18:00 KST 다음 마감: 내일 오전 11:30 KST 팀 작업 실행 예약이 아닙니다." [ref=f2e1505]': 📝내일 보고 11:30
+              - generic [ref=f2e1507]: 토론
+              - generic [ref=f2e1509]: 설계
+              - generic [ref=f2e1511]: 구현
+              - generic [ref=f2e1513]: 리뷰
+              - generic [ref=f2e1515]: 검증
+            - generic [ref=f2e1516] [cursor=pointer]:
+              - generic [ref=f2e1518]: ▼ CLI 경험 설계팀
+              - generic [ref=f2e1519]: 👥 3 members
+              - 'generic "📝 업무보고 마감: 매일 오전 11:30 · 오후 18:00 KST 다음 마감: 내일 오전 11:30 KST 팀 작업 실행 예약이 아닙니다." [ref=f2e1520]': 📝
+              - 'generic "📝 업무보고 마감: 매일 오전 11:30 · 오후 18:00 KST 다음 마감: 내일 오전 11:30 KST 팀 작업 실행 예약이 아닙니다." [ref=f2e1521]': 📝내일 보고 11:30
+              - generic [ref=f2e1523]: 토론
+              - generic [ref=f2e1525]: 설계
+              - generic [ref=f2e1527]: 구현
+              - generic [ref=f2e1529]: 리뷰
+              - generic [ref=f2e1531]: 검증
+            - generic [ref=f2e1532] [cursor=pointer]:
+              - generic [ref=f2e1534]: ▼ CLI 독립 검증팀
+              - generic [ref=f2e1535]: 👥 3 members
+              - 'generic "📝 업무보고 마감: 매일 오전 11:30 · 오후 18:00 KST 다음 마감: 내일 오전 11:30 KST 팀 작업 실행 예약이 아닙니다." [ref=f2e1536]': 📝
+              - 'generic "📝 업무보고 마감: 매일 오전 11:30 · 오후 18:00 KST 다음 마감: 내일 오전 11:30 KST 팀 작업 실행 예약이 아닙니다." [ref=f2e1537]': 📝내일 보고 11:30
+              - generic [ref=f2e1539]: 토론
+              - generic [ref=f2e1541]: 설계
+              - generic [ref=f2e1543]: 구현
+              - generic [ref=f2e1545]: 리뷰
+              - generic [ref=f2e1547]: 검증
+            - generic [ref=f2e1548] [cursor=pointer]:
+              - generic [ref=f2e1550]: ▼ Computer U…
+              - generic [ref=f2e1551]: 👥 3 members
+              - generic [ref=f2e1553]: 토론
+              - generic [ref=f2e1555]: 설계
+              - generic [ref=f2e1557]: 구현
+              - generic [ref=f2e1559]: 리뷰
+              - generic [ref=f2e1561]: 검증
+            - generic [ref=f2e1562] [cursor=pointer]:
+              - generic [ref=f2e1564]: ▼ Decision &…
+              - generic [ref=f2e1565]: 👥 3 members
+              - 'generic "📝 업무보고 마감: 매일 오전 11:30 · 오후 18:00 KST 다음 마감: 내일 오전 11:30 KST 팀 작업 실행 예약이 아닙니다." [ref=f2e1566]': 📝
+              - 'generic "📝 업무보고 마감: 매일 오전 11:30 · 오후 18:00 KST 다음 마감: 내일 오전 11:30 KST 팀 작업 실행 예약이 아닙니다." [ref=f2e1567]': 📝내일 보고 11:30
+              - generic [ref=f2e1569]: 토론
+              - generic [ref=f2e1571]: 설계
+              - generic [ref=f2e1573]: 구현
+              - generic [ref=f2e1575]: 리뷰
+              - generic [ref=f2e1577]: 검증
+            - generic [ref=f2e1578] [cursor=pointer]:
+              - generic [ref=f2e1580]: ▼ 리서치 전략·방법론팀
+              - generic [ref=f2e1581]: 👥 3 members
+              - generic [ref=f2e1583]: 토론
+              - generic [ref=f2e1585]: 설계
+              - generic [ref=f2e1587]: 구현
+              - generic [ref=f2e1589]: 리뷰
+              - generic [ref=f2e1591]: 검증
+            - generic [ref=f2e1592] [cursor=pointer]:
+              - generic [ref=f2e1594]: ▼ 콘텐츠 전략·근거기…
+              - generic [ref=f2e1595]: 👥 3 members
+              - 'generic "📝 업무보고 마감: 매일 오전 11:30 · 오후 18:00 KST 다음 마감: 내일 오전 11:30 KST 팀 작업 실행 예약이 아닙니다." [ref=f2e1596]': 📝
+              - 'generic "📝 업무보고 마감: 매일 오전 11:30 · 오후 18:00 KST 다음 마감: 내일 오전 11:30 KST 팀 작업 실행 예약이 아닙니다." [ref=f2e1597]': 📝내일 보고 11:30
+              - generic [ref=f2e1599]: 토론
+              - generic [ref=f2e1601]: 설계
+              - generic [ref=f2e1603]: 구현
+              - generic [ref=f2e1605]: 리뷰
+              - generic [ref=f2e1607]: 검증
+        - generic [ref=f2e1608]:
+          - generic [ref=f2e1609]: 작업중 연결
+          - generic [ref=f2e1612]: 대기 연결
+          - generic [ref=f2e1615]: arc = 성공률
+        - generic "단축키 도움말 (?)" [ref=f2e1616] [cursor=pointer]: "?"
+    - generic "드래그하여 패널 너비 조절" [ref=f2e1617]
+    - button "오른쪽 패널 접기" [expanded] [ref=f2e1618] [cursor=pointer]: »
+    - generic [ref=f2e1620]:
+      - generic [ref=f2e1621]:
+        - button "A−" [ref=f2e1622] [cursor=pointer]
+        - generic [ref=f2e1623]: 100%
+        - button "A+" [ref=f2e1624] [cursor=pointer]
+        - button "reset" [ref=f2e1625] [cursor=pointer]
+        - button "▼ 전체 접기" [ref=f2e1626] [cursor=pointer]
+      - generic [ref=f2e1628]:
+        - generic [ref=f2e1629]:
+          - button "협업 섹션 접기" [expanded] [ref=f2e1631] [cursor=pointer]:
+            - generic [ref=f2e1632]: ▼
+            - generic [ref=f2e1633]:
+              - text: COLLABORATION
+              - generic [ref=f2e1634]: (0 active · 0 open)
+          - generic [ref=f2e1636]:
+            - generic [ref=f2e1637]:
+              - generic [ref=f2e1638]:
+                - generic [ref=f2e1639]: ACTIVE DISCUSSIONS
+                - generic [ref=f2e1640]: "0"
+              - generic [ref=f2e1641]:
+                - generic [ref=f2e1642]: OPEN COLLABS
+                - generic [ref=f2e1643]: "0"
+            - generic [ref=f2e1644]:
+              - generic [ref=f2e1645]: ACTIVE DISCUSSIONS
+              - generic [ref=f2e1646]: 활성 토론 없음
+            - generic [ref=f2e1647]:
+              - generic [ref=f2e1648]: RECENT CONSENSUS
+              - generic [ref=f2e1649]: 합의 이력 없음
+            - generic [ref=f2e1650]:
+              - generic [ref=f2e1651]: ACTIVE LOCKS
+              - generic [ref=f2e1652]: 활성 락 없음
+            - generic [ref=f2e1653]:
+              - generic [ref=f2e1654]: RECENT ACTIVITY
+              - generic [ref=f2e1655]: 협업 이벤트 없음
+            - generic [ref=f2e1656]: REST sync -- · 30s
+        - generic [ref=f2e1657]: 노드를 클릭하면 상세 정보가 표시됩니다
+        - button "리더보드 섹션 접기" [expanded] [ref=f2e1660] [cursor=pointer]:
+          - generic [ref=f2e1661]: ▼
+          - generic [ref=f2e1662]: LEADERBOARD
+        - generic [ref=f2e1663]:
+          - generic [ref=f2e1664]:
+            - button "태스크 타임라인 섹션 접기" [expanded] [ref=f2e1665] [cursor=pointer]:
+              - generic [ref=f2e1666]: ▼
+              - generic [ref=f2e1667]: RECENT TASKS
+            - button "전체" [ref=f2e1668] [cursor=pointer]
+            - button "▶" [ref=f2e1669] [cursor=pointer]
+            - button "✗" [ref=f2e1670] [cursor=pointer]
+            - button "✓" [ref=f2e1671] [cursor=pointer]
+          - generic [ref=f2e1672]: 태스크 없음
+        - generic [ref=f2e1676]:
+          - button "세션 목록 섹션 접기" [expanded] [ref=f2e1678] [cursor=pointer]:
+            - generic [ref=f2e1679]: ▼
+            - generic [ref=f2e1680]:
+              - text: SESSIONS
+              - generic [ref=f2e1681]: (0)
+          - generic [ref=f2e1682]: 세션 없음

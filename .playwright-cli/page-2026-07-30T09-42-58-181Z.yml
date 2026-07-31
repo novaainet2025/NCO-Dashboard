@@ -1,0 +1,196 @@
+- generic [ref=e3]:
+  - generic [ref=e4]:
+    - generic [ref=e5]: NCO MESH
+    - generic [ref=e6]:
+      - button "Graph" [ref=e7] [cursor=pointer]
+      - button "업무보고" [ref=e8] [cursor=pointer]
+      - button "목표설정" [ref=e9] [cursor=pointer]
+      - button "성과보고" [ref=e10] [cursor=pointer]
+    - 'generic "로컬: 0 / 원격: 0" [ref=e11]': 에이전트 0
+    - generic [ref=e12]: 세션 0
+    - generic [ref=e13]: 작업중 0
+    - generic [ref=e14]: 태스크 0
+    - button "⟳ fleet" [ref=e15] [cursor=pointer]
+    - generic [ref=e16]: ⏱ 오후 6:42:57
+    - generic [ref=e17]: 업데이트 --
+    - button "+ 팀" [ref=e18] [cursor=pointer]
+    - button "+ 회사" [ref=e19] [cursor=pointer]
+    - button "⊡ fit" [ref=e20] [cursor=pointer]
+    - button "그래프 그룹 노드 일괄 접기" [ref=e21] [cursor=pointer]: ⊟ 그룹 접기
+    - button "그래프 그룹 노드 일괄 펼치기" [ref=e22] [cursor=pointer]: ⊞ 그룹 펼치기
+    - button "↺ 새로고침" [ref=e23] [cursor=pointer]
+    - button "⚙" [ref=e25] [cursor=pointer]
+    - generic "폴링 모드" [ref=e237]
+  - generic [ref=e27]:
+    - generic [ref=e28]:
+      - generic [ref=e29]:
+        - generic [ref=e30]:
+          - generic [ref=e31]: ▤ 통합 메모리
+          - generic [ref=e32]: Apple M4 Max
+        - generic [ref=e137]:
+          - generic [ref=e138]: 77%
+          - generic [ref=e139]: 37.0 / 48.0 GB
+        - generic [ref=e142]:
+          - generic [ref=e143]:
+            - generic [ref=e144]: Wired
+            - generic [ref=e145]: 26.4G
+          - generic [ref=e146]:
+            - generic [ref=e147]: Active
+            - generic [ref=e148]: 4.9G
+          - generic [ref=e149]:
+            - generic [ref=e150]: Compressed
+            - generic [ref=e151]: 9.7G
+          - generic [ref=e152]:
+            - generic [ref=e153]: Free
+            - generic [ref=e154]: 11.0G
+        - generic [ref=e155]: "압력: warn · free 23%"
+        - generic [ref=e156]:
+          - generic [ref=e157]: ▸ 잡고 있는 프로세스 (RSS)
+          - generic [ref=e159]:
+            - generic [ref=e160]: ollama
+            - generic [ref=e161]: 4.7G
+          - generic [ref=e165]:
+            - generic [ref=e166]: Google Chrome Helper (Renderer)
+            - generic [ref=e167]: 1.9G
+          - generic [ref=e171]:
+            - generic [ref=e172]: claude
+            - generic [ref=e173]: 0.9G
+          - generic [ref=e177]:
+            - generic [ref=e178]: server.js
+            - generic [ref=e179]: 0.8G
+          - generic [ref=e183]:
+            - generic [ref=e184]: codex
+            - generic [ref=e185]: 0.7G
+          - generic [ref=e189]:
+            - generic [ref=e190]: cursor-agent
+            - generic [ref=e191]: 0.7G
+          - generic [ref=e195]:
+            - generic [ref=e196]: node
+            - generic [ref=e197]: 0.6G
+          - generic [ref=e201]:
+            - generic [ref=e202]: index.js
+            - generic [ref=e203]: 0.5G
+      - generic "그래프 통신 관계 범례":
+        - generic: subagent
+        - generic: inter-session
+        - generic: broadcast
+        - generic: task
+      - generic: NCO 연결 중...
+    - generic "드래그하여 패널 너비 조절" [ref=e33]
+    - button "오른쪽 패널 접기" [expanded] [ref=e34] [cursor=pointer]: »
+    - generic [ref=e36]:
+      - generic [ref=e37]:
+        - button "A−" [ref=e38] [cursor=pointer]
+        - generic [ref=e39]: 100%
+        - button "A+" [ref=e40] [cursor=pointer]
+        - button "reset" [ref=e41] [cursor=pointer]
+        - button "▼ 전체 접기" [ref=e42] [cursor=pointer]
+      - generic [ref=e44]:
+        - region "통신 관제" [ref=e45]:
+          - generic [ref=e46]:
+            - button "통신 관제 펼치기" [active] [ref=e238] [cursor=pointer]:
+              - generic [ref=e48]: ▼
+              - generic [ref=e49]:
+                - text: COMMUNICATION
+                - generic [ref=e50]: (0 active · 0 messages)
+            - generic "REST snapshot fallback" [ref=e239]: snapshot
+          - generic [ref=e54]:
+            - generic [ref=e55]:
+              - generic [ref=e56]: SUBAGENT
+              - generic [ref=e57]: "0"
+            - generic [ref=e58]:
+              - generic [ref=e59]: DIRECT
+              - generic [ref=e60]: "0"
+            - generic [ref=e61]:
+              - generic [ref=e62]: BROADCAST
+              - generic [ref=e63]: "0"
+          - generic [ref=e64]: ROUTE LEGEND
+          - generic [ref=e65]:
+            - generic [ref=e66]: ⬢ parent task → subagent
+            - generic [ref=e67]: ⇢ inter-session DM
+            - generic [ref=e68]: ⋯ broadcast
+            - generic [ref=e69]: ● mesh heartbeat
+          - generic [ref=e70]:
+            - generic [ref=e71]: ACTIVE SUBAGENT LINEAGE
+            - generic [ref=e72]: 실행 중인 하위 에이전트 없음
+          - generic [ref=e73]:
+            - generic [ref=e74]: RECENT INTER-SESSION MESSAGES
+            - generic [ref=e75]: 수집된 inter-session 메시지 없음
+          - generic [ref=e76]:
+            - generic [ref=e77]: MESH HEARTBEATS
+            - generic [ref=e78]: mesh session source reports no sessions
+        - generic [ref=e79]:
+          - button "협업 섹션 접기" [expanded] [ref=e81] [cursor=pointer]:
+            - generic [ref=e82]: ▼
+            - generic [ref=e83]:
+              - text: COLLABORATION
+              - generic [ref=e84]: (0 active · 0 open)
+          - generic [ref=e86]:
+            - generic [ref=e87]:
+              - generic [ref=e88]:
+                - generic [ref=e89]: ACTIVE DISCUSSIONS
+                - generic [ref=e90]: "0"
+              - generic [ref=e91]:
+                - generic [ref=e92]: OPEN COLLABS
+                - generic [ref=e93]: "0"
+            - generic [ref=e94]:
+              - generic [ref=e95]: ACTIVE DISCUSSIONS
+              - generic [ref=e207]: 활성 토론 없음
+            - generic [ref=e97]:
+              - generic [ref=e98]: RECENT CONSENSUS
+              - generic [ref=e208]:
+                - generic [ref=e209]: 80%
+                - generic [ref=e210]: sess_1ZMQSNwfjWVANezA
+                - generic [ref=e211]: 방금
+            - generic [ref=e100]:
+              - generic [ref=e101]: ACTIVE LOCKS
+              - generic [ref=e102]: 활성 락 없음
+            - generic [ref=e103]:
+              - generic [ref=e104]: RECENT ACTIVITY
+              - generic [ref=e212]:
+                - generic [ref=e213]: discussion/completed
+                - generic [ref=e214]:
+                  - generic [ref=e215]: sess_1ZMQSNwfjWVANezA
+                  - generic [ref=e216]: 방금
+              - generic [ref=e217]:
+                - generic [ref=e218]: discussion/round_completed
+                - generic [ref=e219]:
+                  - generic [ref=e220]: sess_1ZMQSNwfjWVANezA · R3 · 80%
+                  - generic [ref=e221]: 방금
+              - generic [ref=e222]:
+                - generic [ref=e223]: discussion/provider_completed
+                - generic [ref=e224]:
+                  - generic [ref=e225]: sess_1ZMQSNwfjWVANezA · R3 · agy
+                  - generic [ref=e226]: 방금
+              - generic [ref=e227]:
+                - generic [ref=e228]: discussion/round_completed
+                - generic [ref=e229]:
+                  - generic [ref=e230]: sess_1ZMQSNwfjWVANezA · R2 · 50%
+                  - generic [ref=e231]: 1분 전
+              - generic [ref=e232]:
+                - generic [ref=e233]: discussion/provider_completed
+                - generic [ref=e234]:
+                  - generic [ref=e235]: sess_1ZMQSNwfjWVANezA · R2 · agy
+                  - generic [ref=e236]: 1분 전
+            - generic [ref=e106]: REST sync failed
+        - generic [ref=e107]: 노드를 클릭하면 상세 정보가 표시됩니다
+        - button "리더보드 섹션 접기" [expanded] [ref=e110] [cursor=pointer]:
+          - generic [ref=e111]: ▼
+          - generic [ref=e112]: LEADERBOARD
+        - generic [ref=e113]:
+          - generic [ref=e114]:
+            - button "태스크 타임라인 섹션 접기" [expanded] [ref=e115] [cursor=pointer]:
+              - generic [ref=e116]: ▼
+              - generic [ref=e117]: RECENT TASKS
+            - button "전체" [ref=e118] [cursor=pointer]
+            - button "▶" [ref=e119] [cursor=pointer]
+            - button "✗" [ref=e120] [cursor=pointer]
+            - button "✓" [ref=e121] [cursor=pointer]
+          - generic [ref=e122]: 태스크 없음
+        - generic [ref=e126]:
+          - button "세션 목록 섹션 접기" [expanded] [ref=e128] [cursor=pointer]:
+            - generic [ref=e129]: ▼
+            - generic [ref=e130]:
+              - text: SESSIONS
+              - generic [ref=e131]: (0)
+          - generic [ref=e132]: 세션 없음

@@ -1,0 +1,145 @@
+- generic [ref=e3]:
+  - generic [ref=e4]:
+    - generic [ref=e5]: NCO MESH
+    - generic [ref=e6]:
+      - button "Graph" [ref=e7] [cursor=pointer]
+      - button "업무보고" [ref=e8] [cursor=pointer]
+      - button "목표설정" [active] [ref=e9] [cursor=pointer]
+      - button "성과보고" [ref=e10] [cursor=pointer]
+    - 'generic "로컬: 9 / 원격: 0" [ref=e101]': 에이전트 9
+    - generic [ref=e12]: 세션 9
+    - 'generic "inter-session 연결 피어: nova-macstudio-claude-4, antigravity, codex-triad, nova-macstudio-claude-2, nova-macstudio-claude-6, nova-macstudio-claude-1, codex-browser-use-port, nova-macstudio-claude-3, nova-macstudio-claude-6-2, nova-macstudio-claude-7, nova-macstudio-claude-5, nova-macstudio-nova-1, nova-macstudio-nova-2" [ref=e102]': IS 13
+    - generic [ref=e13]: 작업중 2
+    - generic [ref=e14]: 태스크 0
+    - generic [ref=e103]:
+      - generic [ref=e104]: UP
+      - generic [ref=e105]: 1m
+      - generic [ref=e106]: ·
+      - generic [ref=e107]: 9/9↑
+      - generic [ref=e108]: ·
+      - generic [ref=e109]: 100%
+      - generic [ref=e110]: 30✓
+    - button "⟳ fleet" [ref=e15] [cursor=pointer]
+    - generic [ref=e111]: 100%
+    - generic [ref=e16]: ⏱ 오전 11:02:25
+    - generic [ref=e17]: 업데이트 오전 11:02:16
+    - button "+ 팀" [ref=e18] [cursor=pointer]
+    - button "+ 회사" [ref=e19] [cursor=pointer]
+    - button "⊡ fit" [ref=e20] [cursor=pointer]
+    - button "↺ 새로고침" [ref=e21] [cursor=pointer]
+    - button "⚠ 8" [ref=e115] [cursor=pointer]
+    - generic "WebSocket 연결" [ref=e100]
+  - generic [ref=e116]:
+    - generic [ref=e117]:
+      - heading "🎯 목표 설정" [level=1] [ref=e118]
+      - generic [ref=e119]: 회사·팀별 목표를 설정하고 달성도를 기록·비교합니다 (2026-07-24)
+    - generic [ref=e120]:
+      - combobox [ref=e121]:
+        - option "NOVA AX그룹"
+        - option "SNS 블로그 회사"
+        - option "NOVA CLI 회사"
+        - option "nco-self개선 회사"
+        - option "리서치 컴퍼니 (Research Co.)"
+        - option "Computer Use 회사"
+        - option "Technology Porting Company"
+        - option "지식 다이어트 컴퍼니 (Knowledge Diet Co.)"
+        - option "NCO Triad Ultra Performance Company"
+        - option "NCO Web Scraping Company"
+        - option "SNS 블로그 홍보팀"
+        - option "콘텐츠 기획팀"
+        - option "품질 검수팀" [selected]
+        - option "CLI UI/UX 디자인팀"
+        - option "CLI 검증/QA팀"
+        - option "CLI 코어 개발팀"
+        - option "자가학습팀"
+        - option "자가개선팀"
+        - option "중복에러방지팀"
+        - option "Analytics Lead (analytics-lead)"
+        - option "Autonomy Controller (autonomy-controller)"
+        - option "Chief Financial Officer (cfo)"
+        - option "Collaboration Agent (ax-collab)"
+        - option "Discussion Lead (ax-discuss)"
+        - option "Governance Officer (governance-officer)"
+        - option "Legal Counsel (legal-counsel)"
+        - option "Sales Director (sales-director)"
+        - option "Security Agent (ax-security)"
+        - option "Team Lifecycle HR Director"
+        - option "Docs & Spec Agent (ax-docs)"
+        - option "Git Manager (ax-git)"
+        - option "Infrastructure Engineer (infra-engineer)"
+        - option "Marketing Lead (marketing-lead)"
+        - option "Research Agent (ax-research)"
+        - option "Support Lead (support-lead)"
+        - option "보안 전문가 Expert (ax-expert-보안-전문가)"
+        - option "리서치 기획·전략팀"
+        - option "탐색·수집팀 (Discovery)"
+        - option "분석·추론팀 (Analysis)"
+        - option "검증·팩트체크팀 (Verify)"
+        - option "집필·리포팅팀 (Report)"
+        - option "시각화·미디어팀 (Viz)"
+        - option "고품질 검수팀"
+        - option "Computer Use 제어 코디네이터팀"
+        - option "Computer Use 안전·감사팀"
+        - option "Computer Use 요청·대기·보고팀"
+        - option "01 Source Discovery"
+        - option "02 Safety and License"
+        - option "03 Recovery Checkpoint"
+        - option "04 Baseline Benchmark"
+        - option "05 Upgrade Regression"
+        - option "06 Improvement Debate"
+        - option "07 Value Gate Report"
+        - option "08 Migration Implementation"
+        - option "09 Post-migration Verification"
+        - option "옵시디언 데이터위생부"
+        - option "지식·메모리 감사부"
+        - option "루프·하네스 감사부"
+        - option "프로바이더·설정 감사부"
+        - option "프롬프트·지시 감사부"
+        - option "Triad Build & Verify"
+        - option "Triad Command & Judge"
+        - option "Triad Experience Challenge"
+        - option "01 Intake Strategy and Compliance"
+        - option "02 Source Discovery and Mapping"
+        - option "03 Static Extraction Implementation"
+        - option "04 Dynamic Browser Implementation"
+        - option "05 Data Analysis and Normalization"
+        - option "06 Verification and Data Quality"
+        - option "07 Reporting and Delivery"
+        - option "HR Incubator 2026-W30"
+      - generic [ref=e122]:
+        - button "매일" [ref=e123] [cursor=pointer]
+        - button "매주" [ref=e124] [cursor=pointer]
+        - button "매월" [ref=e125] [cursor=pointer]
+      - generic [ref=e138]:
+        - generic [ref=e139]: 전체 달성률
+        - generic [ref=e140]: 100%
+    - generic [ref=e126]:
+      - generic [ref=e156]: 불러오는 중…
+      - generic [ref=e141]:
+        - generic [ref=e142]:
+          - generic [ref=e143]:
+            - generic [ref=e144]: NOVA AX그룹 소속 팀 일일 역할 수행 증거 확보
+            - generic [ref=e145]: "지표: active_team_evidence_ratio"
+          - generic [ref=e146]: 100%
+          - button "✕" [ref=e147] [cursor=pointer]
+        - generic [ref=e150]:
+          - generic [ref=e151]: 현재
+          - spinbutton [ref=e152]: "100"
+          - generic [ref=e153]: ↑ 목표 100 %
+          - combobox [ref=e154]:
+            - option "진행중" [selected]
+            - option "달성"
+            - option "미달"
+            - option "보관"
+        - textbox "반성·개선 메모…" [ref=e155]: HR 자동 커버리지 목표. 활성 소속 팀 중 오늘 완료 태스크가 있는 팀 비율을 매시간 갱신한다.
+    - generic [ref=e128]:
+      - generic [ref=e129]: 새 목표 추가 · 품질 검수팀 · 매일 (2026-07-24)
+      - generic [ref=e130]:
+        - 'textbox "목표 (예: 태스크 성공률 95% 달성)" [ref=e131]'
+        - textbox "지표" [ref=e132]
+        - spinbutton "목표치" [ref=e133]
+        - 'combobox "증가형=높을수록 좋음, 감소형=낮을수록 좋음(예: 80→35)" [ref=e134]':
+          - option "↑ 증가" [selected]
+          - option "↓ 감소"
+        - textbox "단위" [ref=e135]
+        - button "추가" [disabled] [ref=e136]

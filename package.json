@@ -5,6 +5,7 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc && vite build",
+    "test:communication": "node scripts/verify-communication.mjs",
     "preview": "vite preview"
   },
   "dependencies": {

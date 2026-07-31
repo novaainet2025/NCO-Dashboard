@@ -120,6 +120,18 @@ function macMemoryPlugin(): Plugin {
 
 export default defineConfig({
   plugins: [react(), macMemoryPlugin()],
+  // Graph는 D3를 첫 화면에서 즉시 쓰므로 lazy로 미루지 않는다. 대신 거의 변하지 않는
+  // React/D3 런타임을 앱 코드와 분리해 병렬 다운로드·브라우저 캐시 재사용을 가능하게 한다.
+  build: {
+    rollupOptions: {
+      output: {
+        manualChunks: {
+          'vendor-react': ['react', 'react-dom', 'react-router-dom'],
+          'vendor-d3': ['d3'],
+        },
+      },
+    },
+  },
   server: {
     port: 5173,
     proxy: {

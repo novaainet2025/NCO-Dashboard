@@ -1,0 +1,122 @@
+- generic [ref=f6e3]:
+  - generic [ref=f6e4]:
+    - generic [ref=f6e5]: NCO MESH
+    - generic [ref=f6e6]:
+      - button "Graph" [ref=f6e7] [cursor=pointer]
+      - button "업무보고" [ref=f6e8] [cursor=pointer]
+      - button "목표설정" [ref=f6e9] [cursor=pointer]
+      - button "성과보고" [ref=f6e10] [cursor=pointer]
+    - 'generic "로컬: 0 / 원격: 0" [ref=f6e11]': 에이전트 0
+    - generic [ref=f6e12]: 세션 0
+    - generic [ref=f6e13]: 작업중 0
+    - generic [ref=f6e14]: 태스크 0
+    - button "⟳ fleet" [ref=f6e15] [cursor=pointer]
+    - generic [ref=f6e16]: ⏱ 오후 7:35:02
+    - generic [ref=f6e17]: 업데이트 --
+    - button "+ 팀" [ref=f6e18] [cursor=pointer]
+    - button "+ 회사" [ref=f6e19] [cursor=pointer]
+    - button "⊡ fit" [ref=f6e20] [cursor=pointer]
+    - button "그래프 그룹 노드 일괄 접기" [ref=f6e21] [cursor=pointer]: ⊟ 그룹 접기
+    - button "그래프 그룹 노드 일괄 펼치기" [ref=f6e22] [cursor=pointer]: ⊞ 그룹 펼치기
+    - button "↺ 새로고침" [ref=f6e23] [cursor=pointer]
+    - button "⚙" [ref=f6e25] [cursor=pointer]
+    - generic "폴링 모드" [ref=f6e26]
+  - generic [ref=f6e27]:
+    - generic [ref=f6e28]:
+      - toolbar "그래프 오버레이 표시 제어" [ref=f6e29]:
+        - button "▸ HUD" [ref=f6e30] [cursor=pointer]
+        - button "▸ LIVE" [ref=f6e31] [cursor=pointer]
+        - button "▸ MEM" [ref=f6e32] [cursor=pointer]
+      - generic: NCO 연결 중...
+    - generic "드래그하여 패널 너비 조절" [ref=f6e33]
+    - button "오른쪽 패널 접기" [expanded] [ref=f6e34] [cursor=pointer]: »
+    - generic [ref=f6e36]:
+      - generic [ref=f6e37]:
+        - button "A−" [ref=f6e38] [cursor=pointer]
+        - generic [ref=f6e39]: 100%
+        - button "A+" [ref=f6e40] [cursor=pointer]
+        - button "reset" [ref=f6e41] [cursor=pointer]
+        - button "▼ 전체 접기" [ref=f6e42] [cursor=pointer]
+      - generic [ref=f6e44]:
+        - region "통신 관제" [ref=f6e45]:
+          - generic [ref=f6e46]:
+            - button "통신 관제 접기" [expanded] [ref=f6e47] [cursor=pointer]:
+              - generic [ref=f6e48]: ▼
+              - generic [ref=f6e49]:
+                - text: COMMUNICATION
+                - generic [ref=f6e50]: (0 active · 0 messages)
+            - generic "REST snapshot fallback" [ref=f6e51]: snapshot
+          - generic [ref=f6e53]:
+            - generic [ref=f6e54]:
+              - generic [ref=f6e55]:
+                - generic [ref=f6e56]: SUBAGENT
+                - generic [ref=f6e57]: "0"
+              - generic [ref=f6e58]:
+                - generic [ref=f6e59]: DIRECT
+                - generic [ref=f6e60]: "0"
+              - generic [ref=f6e61]:
+                - generic [ref=f6e62]: BROADCAST
+                - generic [ref=f6e63]: "0"
+            - generic [ref=f6e64]: ROUTE LEGEND
+            - generic [ref=f6e65]:
+              - generic [ref=f6e66]: ⬢ parent task → subagent
+              - generic [ref=f6e67]: ⇢ inter-session DM
+              - generic [ref=f6e68]: ⋯ broadcast
+              - generic [ref=f6e69]: ● mesh heartbeat
+            - generic [ref=f6e70]:
+              - generic [ref=f6e71]: ACTIVE SUBAGENT LINEAGE
+              - generic [ref=f6e72]: 실행 중인 하위 에이전트 없음
+            - generic [ref=f6e73]:
+              - generic [ref=f6e74]: RECENT INTER-SESSION MESSAGES
+              - generic [ref=f6e75]: 수집된 inter-session 메시지 없음
+            - generic [ref=f6e76]:
+              - generic [ref=f6e77]: MESH HEARTBEATS
+              - generic [ref=f6e78]: mesh session source reports no sessions
+        - generic [ref=f6e79]:
+          - button "협업 섹션 접기" [expanded] [ref=f6e81] [cursor=pointer]:
+            - generic [ref=f6e82]: ▼
+            - generic [ref=f6e83]:
+              - text: COLLABORATION
+              - generic [ref=f6e84]: (0 active · 0 open)
+          - generic [ref=f6e86]:
+            - generic [ref=f6e87]:
+              - generic [ref=f6e88]:
+                - generic [ref=f6e89]: ACTIVE DISCUSSIONS
+                - generic [ref=f6e90]: "0"
+              - generic [ref=f6e91]:
+                - generic [ref=f6e92]: OPEN COLLABS
+                - generic [ref=f6e93]: "0"
+            - generic [ref=f6e94]:
+              - generic [ref=f6e95]: ACTIVE DISCUSSIONS
+              - generic [ref=f6e96]: 활성 토론 없음
+            - generic [ref=f6e97]:
+              - generic [ref=f6e98]: RECENT CONSENSUS
+              - generic [ref=f6e99]: 합의 이력 없음
+            - generic [ref=f6e100]:
+              - generic [ref=f6e101]: ACTIVE LOCKS
+              - generic [ref=f6e102]: 활성 락 없음
+            - generic [ref=f6e103]:
+              - generic [ref=f6e104]: RECENT ACTIVITY
+              - generic [ref=f6e105]: 협업 이벤트 없음
+            - generic [ref=f6e106]: REST sync -- · 30s
+        - generic [ref=f6e107]: 노드를 클릭하면 상세 정보가 표시됩니다
+        - button "리더보드 섹션 접기" [expanded] [ref=f6e110] [cursor=pointer]:
+          - generic [ref=f6e111]: ▼
+          - generic [ref=f6e112]: LEADERBOARD
+        - generic [ref=f6e113]:
+          - generic [ref=f6e114]:
+            - button "태스크 타임라인 섹션 접기" [expanded] [ref=f6e115] [cursor=pointer]:
+              - generic [ref=f6e116]: ▼
+              - generic [ref=f6e117]: RECENT TASKS
+            - button "전체" [ref=f6e118] [cursor=pointer]
+            - button "▶" [ref=f6e119] [cursor=pointer]
+            - button "✗" [ref=f6e120] [cursor=pointer]
+            - button "✓" [ref=f6e121] [cursor=pointer]
+          - generic [ref=f6e122]: 태스크 없음
+        - generic [ref=f6e126]:
+          - button "세션 목록 섹션 접기" [expanded] [ref=f6e128] [cursor=pointer]:
+            - generic [ref=f6e129]: ▼
+            - generic [ref=f6e130]:
+              - text: SESSIONS
+              - generic [ref=f6e131]: (0)
+          - generic [ref=f6e132]: 세션 없음

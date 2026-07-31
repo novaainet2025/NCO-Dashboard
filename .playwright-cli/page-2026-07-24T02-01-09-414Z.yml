@@ -1,0 +1,53 @@
+- generic [ref=e3]:
+  - generic [ref=e4]:
+    - generic [ref=e5]: NCO MESH
+    - generic [ref=e6]:
+      - button "Graph" [ref=e7] [cursor=pointer]
+      - button "업무보고" [ref=e8] [cursor=pointer]
+      - button "목표설정" [active] [ref=e9] [cursor=pointer]
+      - button "성과보고" [ref=e10] [cursor=pointer]
+    - 'generic "로컬: 9 / 원격: 0" [ref=e101]': 에이전트 9
+    - generic [ref=e12]: 세션 9
+    - 'generic "inter-session 연결 피어: nova-macstudio-claude-4, antigravity, codex-triad, nova-macstudio-claude-2, nova-macstudio-claude-6, nova-macstudio-claude-1, codex-browser-use-port, nova-macstudio-claude-3, nova-macstudio-claude-6-2, nova-macstudio-claude-7, nova-macstudio-claude-5, nova-macstudio-nova-1, nova-macstudio-nova-2" [ref=e102]': IS 13
+    - generic [ref=e13]: 작업중 2
+    - generic [ref=e14]: 태스크 0
+    - generic [ref=e103]:
+      - generic [ref=e104]: UP
+      - generic [ref=e105]: 0m
+      - generic [ref=e106]: ·
+      - generic [ref=e107]: 9/9↑
+      - generic [ref=e108]: ·
+      - generic [ref=e109]: 100%
+      - generic [ref=e110]: 30✓
+    - button "⟳ fleet" [ref=e15] [cursor=pointer]
+    - generic [ref=e111]: 100%
+    - generic [ref=e16]: ⏱ 오전 11:01:08
+    - generic [ref=e17]: 업데이트 오전 11:01:01
+    - button "+ 팀" [ref=e18] [cursor=pointer]
+    - button "+ 회사" [ref=e19] [cursor=pointer]
+    - button "⊡ fit" [ref=e20] [cursor=pointer]
+    - button "↺ 새로고침" [ref=e21] [cursor=pointer]
+    - button "⚠ 8" [ref=e115] [cursor=pointer]
+    - generic "WebSocket 연결" [ref=e100]
+  - generic [ref=e116]:
+    - generic [ref=e117]:
+      - heading "🎯 목표 설정" [level=1] [ref=e118]
+      - generic [ref=e119]: 회사·팀별 목표를 설정하고 달성도를 기록·비교합니다 (2026-07-24)
+    - generic [ref=e120]:
+      - combobox [ref=e121]
+      - generic [ref=e122]:
+        - button "매일" [ref=e123] [cursor=pointer]
+        - button "매주" [ref=e124] [cursor=pointer]
+        - button "매월" [ref=e125] [cursor=pointer]
+    - generic [ref=e126]: 이 기간(2026-07-24)에 설정된 목표가 없습니다. 아래에서 추가하세요.
+    - generic [ref=e128]:
+      - generic [ref=e129]: 새 목표 추가 · 대상 선택 · 매일 (2026-07-24)
+      - generic [ref=e130]:
+        - 'textbox "목표 (예: 태스크 성공률 95% 달성)" [ref=e131]'
+        - textbox "지표" [ref=e132]
+        - spinbutton "목표치" [ref=e133]
+        - 'combobox "증가형=높을수록 좋음, 감소형=낮을수록 좋음(예: 80→35)" [ref=e134]':
+          - option "↑ 증가" [selected]
+          - option "↓ 감소"
+        - textbox "단위" [ref=e135]
+        - button "추가" [disabled] [ref=e136]

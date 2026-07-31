@@ -74,10 +74,18 @@ const TASK_NODE_R = 8;
 const SUBAGENT_NODE_R = 10;
 const FILE_NODE_R = 4;
 const HOST_NODE_R = 26;
-// 팀/회사(AX그룹) 노드 크기 — 팀은 라운드 사각형(스테이지 바 내장), 회사는 대형 원
-const TEAM_NODE_W = 92;
-const TEAM_NODE_H = 48;
+// 팀/회사(AX그룹) 노드 크기 — 팀 카드는 제목·상태·5단계 바가 서로
+// 겹치지 않도록 각 행의 전용 공간을 확보한다.
+const TEAM_NODE_W = 124;
+const TEAM_NODE_H = 68;
 const ORG_NODE_R = 30;
+const TEAM_CARD_LAYOUT = {
+  titleY: -20,
+  membersY: -9,
+  providerY: 2,
+  stageY: 10,
+  stageLabelY: 27,
+} as const;
 // 워크플로우 5단계 순서 + 한글 라벨 (백엔드 classifyTaskStage와 동일 순서)
 const TEAM_STAGES = ['discussion', 'design', 'implementation', 'review', 'verification'] as const;
 const TEAM_STAGE_LABEL: Record<string, string> = {
@@ -118,6 +126,18 @@ function subagentVisualStatus(status: string): string {
   return 'idle';
 }
 
+function truncateTeamLabel(label: string, maxUnits = 25): string {
+  let units = 0;
+  let result = '';
+  for (const char of Array.from(label)) {
+    const nextUnits = /[가-힣ㄱ-ㅎㅏ-ㅣ一-龥]/.test(char) ? 2 : 1;
+    if (units + nextUnits > maxUnits) return `${result.trimEnd()}…`;
+    units += nextUnits;
+    result += char;
+  }
+  return result;
+}
+
 // 밀리초 → 사람이 읽기 쉬운 형식
 function fmtMs(ms: number): string {
   if (!ms || ms <= 0) return '-';
@@ -136,6 +156,18 @@ function getRemoteTaskSummary(d: any): string {
   const elapsedStr = elapsedMs > 0 ? ` (${fmtMs(elapsedMs)})` : '';
   return `[${provider}] ${slicedPrompt}${elapsedStr}`;
 }
+
+// 게이트 차단 사유 표기 — NCO gate.reason(circuit-breaker-registry) 값을 그대로 옮긴다.
+// 'quota'/'rate-limit'만 사용량 리밋이고, 'auth'는 자격증명 차단, 'generic'은 오류성 쿨다운이다.
+// 전부 "리밋"으로 찍으면 인증 오류·품질 쿨다운이 사용량 소진으로 오독된다.
+const GATE_REASON_LABEL: Record<string, string> = {
+  quota: '리밋',
+  'rate-limit': '리밋',
+  auth: '인증',
+  generic: '쿨다운',
+};
+// 빨강(하드 블록: 사용량 소진·자격증명) vs 앰버(자가복구되는 오류성 쿨다운)
+const HARD_BLOCK_GATE_REASONS = new Set(['quota', 'rate-limit', 'auth']);
 
 // 리밋 해제 카운트다운: "13:07 해제 ·27m" (해제 시각 + 남은 시간)
 function fmtCooldown(until: string | null | undefined): string {
@@ -193,9 +225,9 @@ interface SimNode extends d3.SimulationNodeDatum {
   label: string;
   role: string;
   status: string;
-  limited?: boolean;   // gate.available===false (statusline과 동일한 리밋 단일신호)
-  cooldownUntil?: string | null; // gate.cooldownUntil — 리밋/서킷 해제 예정 시각
-  gateReason?: string | null;    // gate.reason — 'quota'(진짜 리밋) | 'generic'(오류성 쿨다운)
+  limited?: boolean;   // gate.available===false (statusline과 동일한 차단 단일신호 — 사유는 gateReason)
+  cooldownUntil?: string | null; // gate.cooldownUntil — 차단 해제 예정 시각(auth는 null=무기한)
+  gateReason?: string | null;    // gate.reason — 'quota'|'rate-limit'(리밋) | 'auth'(인증) | 'generic'(쿨다운)
   score: number;
   enabled: boolean;
   taskCount: number;
@@ -249,7 +281,7 @@ interface SimLink extends d3.SimulationLinkDatum<SimNode> {
   id: string;
   strength: number;
   active: boolean;  // 한쪽이라도 working이면 true
-  edgeType?: 'task' | 'subagent' | 'file' | 'session' | 'fleet' | 'ax' | 'team';
+  edgeType?: 'task' | 'subagent' | 'file' | 'session' | 'fleet' | 'ax' | 'team' | 'mesh' | 'broadcast';
   isSessionUse?: boolean;
   label?: string;
 }
@@ -259,10 +291,19 @@ interface DragSpringDepth1Entry {
   node: SimNode;
 }
 
-interface DragSpringDepth2Entry {
-  edge: SimLink;
+// 드래그 중 함께 움직이는 노드의 관계 순서. 화면상 가까운 순서가 아니라
+// 실제 그래프의 부모→자식 연결을 기준으로 spring target을 계산한다.
+interface DragFollower {
   node: SimNode;
-  parent: SimNode;
+  parentId: string;
+  depth: 1 | 2;
+  kind: 'hierarchy' | 'host' | 'link';
+  /** 링크 종류·활성 상태를 반영한 0~1 관계 강도. 높은 값이 먼저, 더 크게 반응한다. */
+  relationStrength: number;
+  /** 같은 관계 깊이 안에서의 cascade 순번. 모든 노드를 동시에 이동시키지 않는다. */
+  sequence: number;
+  offsetX: number;
+  offsetY: number;
 }
 
 interface HullDatum {
@@ -499,6 +540,36 @@ const CB_COLOR: Record<string, string> = {
   open: '#EF5350',
 };
 
+export interface GraphLayoutControls {
+  /** 그룹·세션·링의 물리적 간격. 100은 표준, 낮을수록 overview가 조밀하다. */
+  spacing: number;
+  /** force와 부유 움직임의 세기. 낮을수록 빨리 정착한다. */
+  motion: number;
+  /** fit 이후의 뷰 확대 배율. */
+  size: number;
+}
+
+const DEFAULT_LAYOUT_CONTROLS: GraphLayoutControls = { spacing: 75, motion: 100, size: 100 };
+const GRAPH_OVERVIEW_VERSION_KEY = 'nco-graph-overview-v2';
+// 접기·펼치기 뒤에는 새 카드와 force가 여러 초 동안 자리를 잡는다. 중간 fit만 하면
+// 마지막 이동 뒤에 가장자리가 잘리므로, 요청 시점부터 이 정착 창 끝까지 재보정한다.
+const GROUP_LAYOUT_FIT_STAGES_MS = [0, 600, 1_800, 3_800, 7_000] as const;
+// overview에서는 관계와 상태가 먼저 읽혀야 한다. 작업 원문 pill은 확대하거나
+// 해당 provider를 선택했을 때만 열어, 다수 작업 중 서로의 경로를 가리지 않게 한다.
+// compact overview의 최대 자동 fit(1.28)보다 약간 높여, 첫 화면에서 pill이
+// 남지 않게 한다. 사용자가 한 번 확대하거나 노드를 선택하면 곧바로 열린다.
+const TASK_PILL_ZOOM_THRESHOLD = 1.3;
+
+// 범위 슬라이더는 기본 밀도를 보장하면서도, 넓은 범위에서는 강한 분산을 낸다.
+// fit을 강제하지 않으므로 140% 이상은 실제 화면상 거리도 뚜렷하게 벌어진다.
+function layoutSpacingScale(value: number): number {
+  return Math.max(0.22, Math.min(4.2, Math.pow(value / 100, 1.45)));
+}
+
+function layoutMotionScale(value: number): number {
+  return Math.max(0.08, Math.min(4.5, Math.pow(value / 100, 1.55)));
+}
+
 interface PhysicsGraphProps {
   nodes: GraphNode[];
   edges: GraphEdge[];
@@ -518,6 +589,12 @@ interface PhysicsGraphProps {
   sessionStatusMap?: Map<string, SessionStatus>; // IS 파싱 세션 상태
   teamScores?: Record<string, TeamScoreEntry>;
   organizationScores?: Record<string, OrganizationScoreEntry>;
+  layoutControls?: GraphLayoutControls;
+  /** 전체 그룹 접기/펼치기 뒤 최종 정착 좌표로 다시 맞추는 요청 토큰. */
+  groupLayoutFitRequest?: number;
+  showLiveActivityFeed?: boolean;
+  showGraphLegend?: boolean;
+  showInactiveDetailNodes?: boolean;
 }
 
 // ── 컴포넌트 ──────────────────────────────────────────────────────
@@ -527,6 +604,9 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
     searchQuery = '', fitAllRef, liveActivities = {}, isMessages = [],
     collapseAllGroupsRef, expandAllGroupsRef, sessionStatusMap = new Map(),
     teamScores = {}, organizationScores = {},
+    layoutControls = DEFAULT_LAYOUT_CONTROLS,
+    groupLayoutFitRequest = 0,
+    showLiveActivityFeed = false, showGraphLegend = false, showInactiveDetailNodes = false,
   } = props;
   // 점수 배지 재렌더 트리거: 값이 바뀔 때만 변하는 안정 키(30s 폴링마다 동일값이면 재렌더 안 함).
   const scoresKey = useMemo(
@@ -543,6 +623,35 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
   // SVG가 remove() 후 재생성되며 zoom이 리셋되던 버그를 막기 위해 effect 밖(ref)에 보존한다.
   // (2026-07-25 실측: 조작 없이도 teamScoresKey/nodeIdKey 변화로 30~60s마다 zoom이 fit으로 되돌아감)
   const zoomTransformRef = useRef<d3.ZoomTransform | null>(null);
+  // zoom 핸들러는 그래프 재초기화 없이 오래 살아 있다. 선택 상태를 closure로 잡으면
+  // 이후 선택한 provider의 pill까지 overview에서 숨겨질 수 있어 최신 값은 ref로 읽는다.
+  const selectedIdRef = useRef<string | null>(selectedId);
+  selectedIdRef.current = selectedId;
+  // d3 link/collision/charge는 accessor 결과를 내부 캐시한다. 슬라이더 변경 때 이 함수를 호출해
+  // 실제 거리·충돌 반경·반발력을 재계산해야 조절값이 화면에 강하게 반영된다.
+  const refreshLayoutForcesRef = useRef<(() => void) | null>(null);
+  // 슬라이더 조작마다 SVG/시뮬레이션을 재생성하지 않는다. force는 ref에서 최신 값을 읽어
+  // 긴 실행 중에도 깜빡임이나 zoom reset 없이 즉시 새 간격·움직임을 반영한다.
+  const layoutControlsRef = useRef(layoutControls);
+  layoutControlsRef.current = layoutControls;
+  // 첫 로드는 초기 배치와 정착 시점에만 fit한다. 이후에는 사용자가 만든 화면을 절대 덮지 않는다.
+  const initialFitPassRef = useRef(0);
+  // 타이머 fit은 마지막 물리 tick보다 먼저 끝날 수 있다. 같은 topology가 자연 정착했을 때
+  // 한 번만 다시 맞춰, 첫 화면이 노드 이동 뒤에 다시 퍼져 보이는 일을 막는다.
+  const settledInitialFitTopologyRef = useRef<string | null>(null);
+  // 실제 graph snapshot은 빈/부분 응답 뒤에 완성된 토폴로지로 한 번 더 교체될 수 있다.
+  // 그 경우 이전 작은 bbox로 계산한 fit을 재사용하면 그래프가 좌하단에 머문다.
+  const initialFitTopologyRef = useRef<string | null>(null);
+  const userViewportChangedRef = useRef(false);
+  // 전체 접기·펼치기는 명시적 자동 fit 요청이므로 과거 pan 여부와 무관하게 시작한다.
+  // 다만 요청 이후 새로 발생한 pan/zoom은 반드시 존중해 남은 보정을 취소한다.
+  const viewportInteractionVersionRef = useRef(0);
+  const pendingGroupLayoutFitRef = useRef<{
+    token: number;
+    requestedAt: number;
+    interactionVersion: number;
+  } | null>(null);
+  const completedGroupLayoutFitRef = useRef(0);
   const [hoverId, setHoverId] = useState<string | null>(null);
   const [hoverPos, setHoverPos] = useState({ x: 0, y: 0 });
   const [dims, setDims] = useState({ w: 800, h: 600 });
@@ -551,6 +660,35 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
     const stored = localStorage.getItem('nco-graph-collapsed');
     return stored ? new Set(JSON.parse(stored)) : new Set();
   });
+  const initialOverviewAppliedRef = useRef(localStorage.getItem(GRAPH_OVERVIEW_VERSION_KEY) === '1');
+  // 서버 그래프는 편집용 넓은 캔버스 좌표(-1400…3370 등)를 그대로 보낸다. 최초 렌더에
+  // 그대로 쓰면 fit 이전까지 노드가 사방으로 퍼진다. 첫 시뮬레이션에서만 현재 viewport의
+  // compact overview 범위로 정규화하고, 이후에는 기존 물리 위치를 그대로 보존한다.
+  const sourcePositionBounds = useMemo(() => {
+    const positions = nodes
+      .map(node => node.position)
+      .filter((position): position is { x: number; y: number } =>
+        !!position && Number.isFinite(position.x) && Number.isFinite(position.y));
+    if (positions.length < 2) return null;
+    const minX = Math.min(...positions.map(position => position.x));
+    const maxX = Math.max(...positions.map(position => position.x));
+    const minY = Math.min(...positions.map(position => position.y));
+    const maxY = Math.max(...positions.map(position => position.y));
+    const width = maxX - minX;
+    const height = maxY - minY;
+    if (width < 1 || height < 1) return null;
+    return { x: (minX + maxX) / 2, y: (minY + maxY) / 2, width, height };
+  }, [nodes]);
+  const compactInitialSourcePosition = (position: { x: number; y: number } | undefined) => {
+    if (!position || !sourcePositionBounds) return position;
+    const targetW = Math.max(520, dims.w * 1.15);
+    const targetH = Math.max(420, dims.h * 1.15);
+    const scale = Math.min(1, targetW / sourcePositionBounds.width, targetH / sourcePositionBounds.height);
+    return {
+      x: dims.w / 2 + (position.x - sourcePositionBounds.x) * scale,
+      y: dims.h / 2 + (position.y - sourcePositionBounds.y) * scale,
+    };
+  };
   const collapsedGroupCentersRef = useRef<Map<string, { x: number; y: number }>>(new Map());
   const expandingGroupCentersRef = useRef<Map<string, { x: number; y: number }>>(new Map());
   const collapsibleGroupKeys = useMemo(() => {
@@ -574,6 +712,20 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
 
     return keys;
   }, [nodes]);
+
+  // 대형 조직을 매번 80개 카드로 시작하면 통신 경로보다 카드 자체가 먼저 보인다.
+  // 첫 overview는 회사 단위로 접고, 펼치기 버튼/개별 헐 클릭은 기존 동작 그대로 유지한다.
+  useEffect(() => {
+    if (initialOverviewAppliedRef.current || nodes.length === 0) return;
+    initialOverviewAppliedRef.current = true;
+    const organizationGroups = nodes
+      .filter(node => node.type === 'nova-ax')
+      .map(node => getOrgGroupKey(node.id));
+    if (organizationGroups.length > 0 && nodes.filter(node => node.type === 'team').length >= 24) {
+      setCollapsedGroups(previous => new Set([...previous, ...organizationGroups]));
+    }
+    localStorage.setItem(GRAPH_OVERVIEW_VERSION_KEY, '1');
+  }, [nodes]);
   // hull 라벨 hitbox 크기 캐시 — getBBox()는 강제 동기 리플로우를 유발해 비싸므로,
   // 라벨 텍스트가 바뀔 때만 재계산한다(세션 헐 추가로 헐 개수가 늘어 tick당 비용이 커졌었음).
   const hullLabelBBoxCache = useRef<Map<string, { text: string; width: number; height: number; offsetX: number; offsetY: number }>>(new Map());
@@ -592,6 +744,16 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
   useEffect(() => {
     localStorage.setItem('nco-graph-collapsed', JSON.stringify([...collapsedGroups]));
   }, [collapsedGroups]);
+
+  useEffect(() => {
+    const sim = simRef.current;
+    if (!sim) return;
+    refreshLayoutForcesRef.current?.();
+    const motion = layoutMotionScale(layoutControls.motion);
+    // 낮은 움직임은 더 빨리 멈추고, 높은 움직임은 관성·재배치가 살아 있도록 한다.
+    sim.velocityDecay(Math.max(0.7, Math.min(0.975, 0.98 - motion * 0.13)));
+    sim.alpha(Math.max(sim.alpha(), 0.11 * motion)).restart();
+  }, [layoutControls.motion, layoutControls.spacing]);
 
   const rememberExpansionCenter = (groupId: string, fallback?: { x: number; y: number }) => {
     const currentNode = simRef.current?.nodes().find(node =>
@@ -853,6 +1015,14 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
       .on('zoom', (event) => {
         g.attr('transform', event.transform);
         zoomTransformRef.current = event.transform;  // 현재 줌/팬 보존(재초기화 대비)
+        // 첫 overview에서 긴 프롬프트 pill이 연결선보다 먼저 보이는 것을 막는다.
+        // 선택한 provider는 축소 상태에서도 문맥을 잃지 않게 한 건만 유지한다.
+        g.selectAll<SVGForeignObjectElement, SimNode>('foreignObject.task-pill-fo')
+          .style('display', d => event.transform.k >= TASK_PILL_ZOOM_THRESHOLD || d.id === selectedIdRef.current ? 'block' : 'none');
+        if (event.sourceEvent) {
+          userViewportChangedRef.current = true;
+          viewportInteractionVersionRef.current += 1;
+        }
       });
     svg.call(zoom);
 
@@ -1211,6 +1381,9 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
       const expansionOffset = expansionCenter ? getExpansionOffset(n.id) : null;
       const expansionX = expansionCenter && expansionOffset ? expansionCenter.x + expansionOffset.x : undefined;
       const expansionY = expansionCenter && expansionOffset ? expansionCenter.y + expansionOffset.y : undefined;
+      const compactSeed = !existing && !expansionCenter && !reAnchor
+        ? compactInitialSourcePosition(n.position)
+        : n.position;
       return {
         id: n.id,
         label: n.data.label as string ?? n.id,
@@ -1242,14 +1415,14 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
         parentTaskId: isSubagent ? (n.data.parentTaskId as string | undefined) : undefined,
         cwd: isSession ? (n.data.cwd as string | undefined) : undefined,
         connectedSince: isSession ? (n.data.connectedSince as string | undefined) : undefined,
-        x: expansionX ?? (reAnchor ? n.position.x : (existing?.x ?? n.position.x ?? (Math.cos(angle) * defaultR + w / 2))),
-        y: expansionY ?? (reAnchor ? n.position.y : (existing?.y ?? n.position.y ?? (Math.sin(angle) * defaultR + h / 2))),
+        x: expansionX ?? (reAnchor ? n.position.x : (existing?.x ?? compactSeed?.x ?? (Math.cos(angle) * defaultR + w / 2))),
+        y: expansionY ?? (reAnchor ? n.position.y : (existing?.y ?? compactSeed?.y ?? (Math.sin(angle) * defaultR + h / 2))),
         vx: expansionCenter || reAnchor ? 0 : (existing?.vx ?? 0),
         vy: expansionCenter || reAnchor ? 0 : (existing?.vy ?? 0),
         fx: undefined,
         fy: undefined,
-        homeX: expansionX ?? (reAnchor ? n.position.x : (existing?.homeX ?? n.position.x ?? (Math.cos(angle) * defaultR + w / 2))),
-        homeY: expansionY ?? (reAnchor ? n.position.y : (existing?.homeY ?? n.position.y ?? (Math.sin(angle) * defaultR + h / 2))),
+        homeX: expansionX ?? (reAnchor ? n.position.x : (existing?.homeX ?? compactSeed?.x ?? (Math.cos(angle) * defaultR + w / 2))),
+        homeY: expansionY ?? (reAnchor ? n.position.y : (existing?.homeY ?? compactSeed?.y ?? (Math.sin(angle) * defaultR + h / 2))),
         anchorKnown: anchorKnown || !!(existing as SimNode | undefined)?.anchorKnown,
         since: (n.data.since as string | null) ?? null,
         taskId: (n.data.taskId as string | null) ?? null,
@@ -1352,6 +1525,10 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
     };
 
     allSimNodes.forEach(n => {
+      const isHistoricalDetailNode = n.nodeType === 'subagent'
+        && ['failed', 'completed', 'cancelled'].includes(n.subagentStatus ?? '');
+      if (!showInactiveDetailNodes && isHistoricalDetailNode) return;
+
       if (n.nodeType === 'team') {
         if (hiddenTeamsByOrg.has(n.id)) {
           markNodeCollapsedInto(n.id, getOrgGroupKey(n.orgId ?? ''));
@@ -1461,10 +1638,12 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
     const nodeById = new Map(filteredSimNodes.map(n => [n.id, n]));
 
     const edgeTypePriority: Record<NonNullable<SimLink['edgeType']>, number> = {
-      subagent: 7,
-      task: 6,
-      file: 5,
-      team: 4,
+      subagent: 9,
+      task: 8,
+      file: 7,
+      team: 6,
+      mesh: 5,
+      broadcast: 4,
       ax: 3,
       session: 2,
       fleet: 1,
@@ -1484,12 +1663,15 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
       const isSelEdge = e.id.startsWith('sel-task-e:') || e.id.startsWith('sel-proj-e:');
       const isTaskEdge = src?.nodeType === 'task' || tgt?.nodeType === 'task' ||
         src?.nodeType === 'subagent' || tgt?.nodeType === 'subagent';
-      const nextEdgeType = (et === 'task' || et === 'subagent' || et === 'file' || et === 'session' || et === 'fleet' || et === 'ax' || et === 'team')
+      let nextEdgeType = (et === 'task' || et === 'subagent' || et === 'file' || et === 'session' || et === 'fleet' || et === 'ax' || et === 'team')
         ? et as SimLink['edgeType']
         : (src?.nodeType === 'subagent' || tgt?.nodeType === 'subagent' ? 'subagent'
           : src?.nodeType === 'task' || tgt?.nodeType === 'task' ? 'task'
           : src?.nodeType === 'file' || tgt?.nodeType === 'file' ? 'file'
           : undefined);
+      if (et === 'session' && e.id.startsWith('is-e:')) {
+        nextEdgeType = (e.data as any)?.isBroadcast ? 'broadcast' : 'mesh';
+      }
       const nextStrength = isSelEdge ? 0.6 : isTaskEdge ? 0.4
         : (et === 'ax') ? 0.35
         : (et === 'team') ? 0.02
@@ -1547,7 +1729,13 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
     // 클러스터(host) 간 반발력 — 동적 반경 기반으로 클러스터 겹침 방지
     const isLocalHost = (h: string | undefined) => isLocalHostId(h);
     const clusterSeparation = () => {
+      // 드래그 재가열 중의 전역 클러스터 분리는 관련 노드의 spring과 경쟁할 뿐 아니라,
+      // 서로 겹친 centroid를 한 tick에 반대편까지 밀어내 그래프를 찢을 수 있다.
+      // 드래그 동안은 연결·팔로워 물리만 남겨 사용자가 준 방향으로만 반응시킨다.
+      if (dragLeader.active) return;
       const alpha = sim.alpha();
+      const spacing = layoutSpacingScale(layoutControlsRef.current.spacing);
+      const motion = layoutMotionScale(layoutControlsRef.current.motion);
       const lowAlphaMode = alpha < 0.005;
       if (lowAlphaMode && ++sepTick % 5 !== 0) return;
       // 호스트별 무게중심 + 동적 반경 계산 (모든 노드 포함)
@@ -1589,43 +1777,59 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
           const r = Math.sqrt(dx * dx + dy * dy);
           if (r > maxR) maxR = r;
         });
-        let pad = 55;
-        let minR = 80;
+        // 초기 overview에서는 "분리"보다 한 화면에서 흐름을 읽는 것이 우선이다.
+        // 큰 pad/minR가 세션 헐을 서로 멀리 밀어내 graph fit 뒤에도 산개한 인상을 만들었다.
+        let pad = 30 * spacing;
+        let minR = 52 * spacing;
         if (key.startsWith('orggrp:')) {
-          pad = 70;
-          minR = 90;
+          // 접힌 회사 배지는 긴 카드 대신 한 개의 요약 노드가 되므로, 이웃 회사와
+          // 라벨이 겹치지 않을 만큼 더 넓은 slot을 확보한다.
+          pad = 58 * spacing;
+          minR = 104 * spacing;
         } else if (key.startsWith('sess:')) {
-          pad = cluster.nodes.length > 6 ? 30 : 45;
-          minR = 52;
+          pad = (cluster.nodes.length > 6 ? 14 : 20) * spacing;
+          minR = 34 * spacing;
         }
         cluster.radius = Math.max(maxR + pad, minR);
       });
 
       // 클러스터 중심 간 반발 — 동적 minDist = radiusA + radiusB + padding
-      const PADDING = 40;  // 반경에 렌더 pad 포함됨 — 헐 가장자리끼리 40px 여유
+      const PADDING = 28 * spacing;  // 반경에 렌더 pad 포함됨 — 접힌 회사 라벨 간 충돌 방지
       const hosts = [...hostCentroids.keys()];
       for (let i = 0; i < hosts.length; i++) {
         for (let j = i + 1; j < hosts.length; j++) {
           const ha = hostCentroids.get(hosts[i])!;
           const hb = hostCentroids.get(hosts[j])!;
           const minDist = ha.radius + hb.radius + PADDING;
-          const dx = hb.x - ha.x;
-          const dy = hb.y - ha.y;
-          const dist = Math.sqrt(dx * dx + dy * dy) || 1;
+          let dx = hb.x - ha.x;
+          let dy = hb.y - ha.y;
+          let dist = Math.hypot(dx, dy);
+          if (dist < 1e-3) {
+            // 완전 겹침은 화면 축에 임의로 고정하지 않고 안정적인 key hash 방향으로
+            // 아주 작게 분리한다. 이전의 /dist 식은 여기서 무한대가 됐다.
+            const pairKey = `${hosts[i]}:${hosts[j]}`;
+            const hash = [...pairKey].reduce((sum, char) => ((sum * 31) + char.charCodeAt(0)) >>> 0, 7);
+            const angle = (hash % 360) * Math.PI / 180;
+            dx = Math.cos(angle);
+            dy = Math.sin(angle);
+            dist = 1;
+          }
           if (dist < minDist) {
-            const overlap = (minDist - dist) / minDist;
-            // alpha 비례 감쇠: 겹침이 클수록 반발력을 2~3배 높여 강하게 밀어냄
-            const strength = (0.2 + overlap * 0.4) * (lowAlphaMode ? 0.12 : Math.min(alpha * 10, 1));
-            const force = (minDist - dist) / dist * strength;
-            const fx = dx * force;
-            const fy = dy * force;
+            const overlap = Math.min(1, (minDist - dist) / minDist);
+            // 반발량은 거리의 역수가 아니라 겹침 비율로 계산하고 절대 상한을 둔다.
+            // 따라서 0에 가까운 중심거리도 유한하며, 많은 provider가 한꺼번에
+            // 대각선으로 도망가는 현상이 다시 생기지 않는다.
+            const strength = (0.12 + overlap * 0.28) * (lowAlphaMode ? 0.12 : Math.min(alpha * 10, 1)) * motion;
+            const force = Math.min(0.72 * motion, overlap * strength);
+            const fx = (dx / dist) * force;
+            const fy = (dy / dist) * force;
             ha.nodes.forEach(n => { n.vx = (n.vx ?? 0) - fx; n.vy = (n.vy ?? 0) - fy; });
             hb.nodes.forEach(n => { n.vx = (n.vx ?? 0) + fx; n.vy = (n.vy ?? 0) + fy; });
           }
           // 최대 거리 제한: 클러스터 간 거리가 maxDist 초과 시 서로 끌어당김
-          const MAX_DIST = Math.max(minDist * 2.5, 400);
+          const MAX_DIST = Math.max(minDist * 1.35, 220 * spacing);
           if (!lowAlphaMode && !dragLeader.active && dist > MAX_DIST) {
-            const pull = (dist - MAX_DIST) / dist * 0.03 * Math.min(alpha * 10, 1);
+            const pull = (dist - MAX_DIST) / dist * 0.09 * Math.min(alpha * 10, 1) * motion;
             const px = dx * pull;
             const py = dy * pull;
             ha.nodes.forEach(n => { n.vx = (n.vx ?? 0) + px; n.vy = (n.vy ?? 0) + py; });
@@ -1640,58 +1844,97 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
     //  - fleet host ↔ provider/session: 70px (ring 패턴 방지, 타이트 클러스터)
     //  - 로컬 provider ↔ provider: 200px (기존)
     const linkDistanceFn = (d: SimLink) => {
+      const spacing = layoutSpacingScale(layoutControlsRef.current.spacing);
       const srcId = typeof d.source === 'string' ? d.source : (d.source as SimNode).id;
       const tgtId = typeof d.target === 'string' ? d.target : (d.target as SimNode).id;
       const srcN = nodeById.get(srcId);
       const tgtN = nodeById.get(tgtId);
-      if (srcN?.nodeType === 'subagent' || tgtN?.nodeType === 'subagent') return 48;
-      if (srcN?.nodeType === 'task' || tgtN?.nodeType === 'task') return 55;
-      if (srcN?.nodeType === 'file' || tgtN?.nodeType === 'file') return 40;
+      if (srcN?.nodeType === 'subagent' || tgtN?.nodeType === 'subagent') return 48 * spacing;
+      if (srcN?.nodeType === 'task' || tgtN?.nodeType === 'task') return 55 * spacing;
+      if (srcN?.nodeType === 'file' || tgtN?.nodeType === 'file') return 40 * spacing;
       // 회사 ↔ 팀: 조직 계층 간격 / 팀 ↔ 멤버: 서로 다른 클러스터이므로 거리를 늘려 겹침 방지
-      if (d.edgeType === 'ax') return 110;
-      if (d.edgeType === 'team') return 250;
-      if (srcId.startsWith('fleet:') || tgtId.startsWith('fleet:')) return 55;
+      if (d.edgeType === 'ax') return 110 * spacing;
+      if (d.edgeType === 'team') return 190 * spacing;
+      if (srcId.startsWith('fleet:') || tgtId.startsWith('fleet:')) return 55 * spacing;
       // session ↔ provider: 중간 거리 (세션이 클러스터 중심에 위치하도록).
       // 공유 host 세션(로컬 claude-N)은 허브에 붙지 않도록 길게 늘린다.
       if (srcN?.nodeType === 'session' || tgtN?.nodeType === 'session') {
         const sess = srcN?.nodeType === 'session' ? srcN : tgtN!;
-        return isSharedHostSession(sess) ? 170 : 60;
+        return (isSharedHostSession(sess) ? 170 : 60) * spacing;
       }
-      return 160; // provider ↔ provider: 넉넉한 간격
+      return 140 * spacing; // provider ↔ provider: overview에서 한 화면에 읽히는 간격
     };
     const linkStrengthFn = (d: SimLink) => {
       const sourceId = typeof d.source === 'object' ? d.source.id : String(d.source);
       const targetId = typeof d.target === 'object' ? d.target.id : String(d.target);
       const leaderBoost = dragLeader.active && dragLeader.leaderId
         && (sourceId === dragLeader.leaderId || targetId === dragLeader.leaderId)
-        ? 0.5
+        ? 0.14
         : 0;
       return d.strength + 0.08 + leaderBoost;
+    };
+    const nodeChargeStrength = (node: SimNode) => {
+      const spacing = layoutSpacingScale(layoutControlsRef.current.spacing);
+      const strengthScale = 0.45 + spacing * 0.85;
+      const base = node.nodeType === 'subagent' ? -65
+        : node.nodeType === 'task' ? -80 : node.nodeType === 'file' ? -50
+        : node.nodeType === 'session' ? -10
+        : node.nodeType === 'group-badge' ? -260
+        : node.nodeType === 'team' ? -240 : node.nodeType === 'org' ? -300 : -180;
+      return base * strengthScale;
+    };
+    const nodeCollisionRadius = (node: SimNode) => {
+      const spacing = layoutSpacingScale(layoutControlsRef.current.spacing);
+      const padding = 2 + Math.max(0, spacing - 0.2) * 13;
+      const base = node.nodeType === 'subagent' ? SUBAGENT_NODE_R
+        : node.nodeType === 'task' ? TASK_NODE_R : node.nodeType === 'file' ? FILE_NODE_R
+        : node.nodeType === 'session' ? SESSION_NODE_R
+        : node.nodeType === 'group-badge' ? HOST_NODE_R
+        : node.nodeType === 'team' ? Math.max(TEAM_NODE_W, TEAM_NODE_H) / 2
+        : node.nodeType === 'org' ? ORG_NODE_R
+        : node.id.startsWith('mirror:') ? NODE_R * 0.7 : NODE_R;
+      return base + padding;
     };
 
     // 경계 제한 force — 노드가 중심에서 maxRadius 이상 벗어나면 선형 복귀력 적용
     const boundaryForce = () => {
       const cx = w / 2, cy = h / 2;
-      const maxRadius = Math.min(w, h) * 0.48;
+      const spacing = layoutSpacingScale(layoutControlsRef.current.spacing);
+      const motion = layoutMotionScale(layoutControlsRef.current.motion);
+      // 팀 카드는 원형 점보다 훨씬 넓다. 고정 반경만 쓰면 80개 이상의 팀이 중앙에서
+      // 충돌하므로, 표시 팀 수의 제곱근에 비례한 최소 반경을 보장하고 fit이 전체를 담는다.
+      const teamCount = filteredSimNodes.filter(node => node.nodeType === 'team').length;
+      const teamDensityRadius = Math.sqrt(teamCount) * TEAM_NODE_W * 0.75 * spacing;
+      const overviewRadius = Math.min(w, h) * Math.min(0.62, 0.34 + spacing * 0.16);
+      const maxRadius = Math.max(overviewRadius, teamDensityRadius);
       filteredSimNodes.forEach(n => {
+        if (dragLeader.hostGroupKey && n.host?.toLowerCase() === dragLeader.hostGroupKey) return;
         const dx = (n.x ?? cx) - cx;
         const dy = (n.y ?? cy) - cy;
         const dist = Math.sqrt(dx * dx + dy * dy) || 1;
         if (dist > maxRadius) {
           // alpha 무관 상시 복귀력 — 무한 확산 방지의 핵심 안전장치
-          const pull = (dist - maxRadius) * 0.02;
+          const pull = (dist - maxRadius) * 0.02 * motion;
           n.vx = (n.vx ?? 0) - (dx / dist) * pull;
           n.vy = (n.vy ?? 0) - (dy / dist) * pull;
         }
       });
     };
 
-    // 드래그 체인 팔로우용 공유 상태
-    let dragGroup: SimNode[] = [];
-    let dragOffsets: Array<{ dx: number; dy: number }> = [];
-    const dragLeader = { active: false, x: 0, y: 0, leaderId: null as string | null };
+    // 드래그 체인 팔로우용 공유 상태. 대상은 화면상 거리순이 아니라
+    // 그래프 관계(회사 → 팀 → 멤버 / 직접 연결 → 2차 연결) 순으로 만든다.
+    let dragGroup: DragFollower[] = [];
+    let dragFollowerTicks = 0;
+    const dragFollowerIds = new Set<string>();
+    const dragLeader = {
+      active: false,
+      x: 0,
+      y: 0,
+      leaderId: null as string | null,
+      // host:/fleet: 허브를 끌 때만 provider 묶음을 하나의 질량으로 취급한다.
+      hostGroupKey: null as string | null,
+    };
     const dragSpringDepth1 = new Map<string, DragSpringDepth1Entry>();
-    const dragSpringDepth2 = new Map<string, DragSpringDepth2Entry>();
 
     const resolveLinkNodes = (link: SimLink): { source: SimNode | undefined; target: SimNode | undefined } => {
       const source = typeof link.source === 'object' ? link.source : nodeById.get(String(link.source));
@@ -1699,10 +1942,7 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
       return { source, target };
     };
 
-    const rebuildDragSpringMaps = (leaderId: string) => {
-      dragSpringDepth1.clear();
-      dragSpringDepth2.clear();
-
+    const buildDragAdjacency = () => {
       const adjacency = new Map<string, Array<{ edge: SimLink; other: SimNode }>>();
       simLinks.forEach(link => {
         const { source, target } = resolveLinkNodes(link);
@@ -1714,22 +1954,122 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
         if (targetAdj) targetAdj.push({ edge: link, other: source });
         else adjacency.set(target.id, [{ edge: link, other: source }]);
       });
+      return adjacency;
+    };
 
-      const depth1NodeIds = new Set<string>();
+    const compareRelatedNodes = (a: SimNode, b: SimNode) => {
+      const typeOrder: Record<SimNode['nodeType'], number> = {
+        org: 0, team: 1, provider: 2, session: 3, 'nco-session': 3,
+        subagent: 4, task: 5, file: 6, 'group-badge': 7,
+      };
+      return typeOrder[a.nodeType] - typeOrder[b.nodeType]
+        || a.label.localeCompare(b.label, 'ko')
+        || a.id.localeCompare(b.id);
+    };
+
+    const dragRelationStrength = (edge: SimLink) => {
+      const base = edge.edgeType === 'ax' ? 1
+        : edge.edgeType === 'team' ? 0.96
+        : edge.edgeType === 'session' ? 0.86
+        : edge.edgeType === 'subagent' ? 0.8
+        : edge.edgeType === 'task' ? 0.72
+        : edge.edgeType === 'broadcast' ? 0.38
+        : 0.62;
+      return Math.min(1, Math.max(0.3, base + (edge.active ? 0.06 : 0)));
+    };
+
+    const rebuildDragSpringMaps = (leaderId: string) => {
+      dragSpringDepth1.clear();
+
+      const adjacency = buildDragAdjacency();
+
       const leaderEdges = adjacency.get(leaderId) ?? [];
       leaderEdges.forEach(({ edge, other }) => {
         if (other.id === leaderId) return;
         dragSpringDepth1.set(edge.id, { edge, node: other });
-        depth1NodeIds.add(other.id);
+      });
+    };
+
+    const buildOrderedDragFollowers = (leader: SimNode): DragFollower[] => {
+      const candidates = new Map<string, DragFollower>();
+      const addFollower = (
+        node: SimNode,
+        parentId: string,
+        depth: 1 | 2,
+        relationStrength: number,
+        kind: DragFollower['kind'] = 'hierarchy',
+      ) => {
+        if (node.id === leader.id) return;
+        const existing = candidates.get(node.id);
+        if (existing && (existing.depth < depth || (existing.depth === depth && existing.relationStrength >= relationStrength))) return;
+        const parent = parentId === leader.id ? leader : nodeById.get(parentId);
+        if (!parent) return;
+        candidates.set(node.id, {
+          node,
+          parentId,
+          depth,
+          kind,
+          relationStrength,
+          sequence: 0,
+          offsetX: (node.x ?? 0) - (parent.x ?? 0),
+          offsetY: (node.y ?? 0) - (parent.y ?? 0),
+        });
+      };
+      const memberNodes = (team: SimNode) => {
+        const memberIds = new Set(team.teamMembers ?? []);
+        return filteredSimNodes.filter(node => {
+          const rawId = node.id.replace(/^(provider|session|nco-session):/, '');
+          return memberIds.has(node.id) || memberIds.has(rawId);
+        }).sort(compareRelatedNodes);
+      };
+
+      // host:/fleet:는 같은 host의 provider를 대표하는 허브다. 드래그 중에는
+      // provider의 초기 상대 위치를 spring target으로 유지해 한 방향 쏠림을 막는다.
+      if (dragLeader.hostGroupKey) {
+        filteredSimNodes
+          .filter(node => node.id !== leader.id
+            && node.nodeType === 'provider'
+            && node.host?.toLowerCase() === dragLeader.hostGroupKey)
+          .sort(compareRelatedNodes)
+          .forEach(provider => addFollower(provider, leader.id, 1, 1, 'host'));
+      }
+
+      // 회사 드래그는 회사 → 소속 팀 → 팀 멤버 순서를 명시한다.
+      if (leader.nodeType === 'org') {
+        const orgRawId = leader.id.replace(/^org:/, '');
+        const teams = filteredSimNodes
+          .filter(node => node.nodeType === 'team' && node.orgId === orgRawId)
+          .sort(compareRelatedNodes);
+        teams.forEach(team => addFollower(team, leader.id, 1, 1));
+        teams.forEach(team => memberNodes(team).forEach(member => addFollower(member, team.id, 2, 0.76)));
+      }
+
+      // 팀 드래그는 팀의 직접 멤버와 소속 회사를 같은 1차 관계로 다룬다.
+      if (leader.nodeType === 'team') {
+        const parentOrg = leader.orgId ? nodeById.get(`org:${leader.orgId}`) : undefined;
+        if (parentOrg) addFollower(parentOrg, leader.id, 1, 0.94);
+        memberNodes(leader).forEach(member => addFollower(member, leader.id, 1, 0.88));
+      }
+
+      // 일반 provider/session은 직접 연결된 이웃만 물리적으로 견인한다.
+      // 2-hop 전체 순회는 관계가 없는 host까지 동시에 끌어 이전의 대각선 확산을
+      // 만들었으므로, 표시에 실제 존재하는 한 단계 edge까지만 허용한다.
+      const directEdges = [...(buildDragAdjacency().get(leader.id) ?? [])]
+        .sort((a, b) => compareRelatedNodes(a.other, b.other));
+      directEdges.forEach(({ edge, other }) => {
+        addFollower(other, leader.id, 1, dragRelationStrength(edge), 'link');
       });
 
-      leaderEdges.forEach(({ other: parent }) => {
-        const parentEdges = adjacency.get(parent.id) ?? [];
-        parentEdges.forEach(({ edge, other }) => {
-          if (other.id === leaderId || depth1NodeIds.has(other.id)) return;
-          dragSpringDepth2.set(`${parent.id}:${edge.id}:${other.id}`, { edge, node: other, parent });
-        });
-      });
+      const ordered = [...candidates.values()].sort((a, b) =>
+        a.depth - b.depth
+        || b.relationStrength - a.relationStrength
+        || compareRelatedNodes(a.node, b.node)
+      );
+      const sequenceByDepth: Record<DragFollower['depth'], number> = { 1: 0, 2: 0 };
+      return ordered.map(follower => ({
+        ...follower,
+        sequence: sequenceByDepth[follower.depth]++,
+      }));
     };
 
     const dragSpringForce = () => {
@@ -1754,15 +2094,11 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
       };
 
       dragSpringDepth1.forEach(({ edge, node }) => {
+        if (dragFollowerIds.has(node.id)) return;
         const rest = linkDistanceFn(edge) * 1.0;
         applySpring(dragLeader.x, dragLeader.y, node, rest, 0.18, 4.5);
       });
 
-      dragSpringDepth2.forEach(({ edge, node, parent }) => {
-        if (parent.x == null || parent.y == null) return;
-        const rest = linkDistanceFn(edge) * 1.0;
-        applySpring(parent.x, parent.y, node, rest, 0.09, 2.2);
-      });
     };
 
     // ── 부유 출렁임 force (brownian drift) ─────────────────────────
@@ -1771,14 +2107,19 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
     const floatForce = () => {
       // 정착(냉각) 중 물흐르듯 부드러운 부유. alphaTarget(0)로 sim이 rest에서 멈추면 자동으로 정지(떨림 없음).
       const t = performance.now() / 1000;
-      const dragGroupIds = dragLeader.active ? new Set(dragGroup.map(n => n.id)) : null;
+      const motion = layoutMotionScale(layoutControlsRef.current.motion);
+      const dragGroupIds = dragLeader.active ? new Set(dragGroup.map(follower => follower.node.id)) : null;
       filteredSimNodes.forEach((n, i) => {
         if (n.fx != null) return; // 드래그 중 스킵
         const isWorking = n.status === 'working';
-        const baseAmp = isWorking ? 0.10 : 0.015; // 미세한 출렁임 (2026-07-12: idle 떨림 축소 0.06→0.015, working 0.18→0.10 — 은은한 float 유지)
-        const spd = isWorking ? 1.2 : 0.35;      // working: 빠른 출렁임
+        const baseAmp = (isWorking ? 0.10 : 0.015) * motion; // 미세한 출렁임 (2026-07-12: idle 떨림 축소 0.06→0.015, working 0.18→0.10 — 은은한 float 유지)
+        const spd = (isWorking ? 1.2 : 0.35) * motion;      // working: 빠른 출렁임
         const ph = i * 1.618;                     // 황금비 위상차
-        const amp = dragLeader.active && !dragGroupIds?.has(n.id) ? baseAmp * 0.5 : baseAmp;
+        // 팔로워에는 cascade 외의 부유 속도를 주입하지 않는다. 작은 sin/cos라도
+        // 순차 시작 직전의 정지 노드를 흔들어 관계 순서가 흐려지는 것을 막는다.
+        const amp = dragLeader.active
+          ? (dragGroupIds?.has(n.id) ? 0 : baseAmp * 0.5)
+          : baseAmp;
         const vx = Math.sin(t * spd + ph) * amp + Math.cos(t * spd * 0.6 + ph * 2.3) * amp * 0.4;
         const vy = Math.cos(t * spd * 0.7 + ph + 1.2) * amp + Math.sin(t * spd * 0.4 + ph * 1.9) * amp * 0.35;
         n.vx = (n.vx ?? 0) + vx;
@@ -1808,6 +2149,8 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
 
     // 같은 host 그룹 내 인력 (세션 중심 배치 + 클러스터 응집)
     const clusterGravity = () => {
+      const spacing = layoutSpacingScale(layoutControlsRef.current.spacing);
+      const motion = layoutMotionScale(layoutControlsRef.current.motion);
       // ── 1) 호스트별 프로바이더-only 무게중심 + 전체 무게중심 ──
       const hostProvCenters = new Map<string, { x: number; y: number; count: number; ringRadius: number }>();
       const hostAllCenters = new Map<string, { x: number; y: number; count: number }>();
@@ -1838,6 +2181,7 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
 
       // ── 2) 세션 → 프로바이더 무게중심으로 강한 인력 (세션이 클러스터 중앙에 위치) ──
       filteredSimNodes.forEach(n => {
+        if (dragLeader.active && (dragFollowerIds.has(n.id) || n.host?.toLowerCase() === dragLeader.hostGroupKey)) return;
         if (!n.host) return;
         if (n.nodeType === 'session') {
           if (isSharedHostSession(n)) {
@@ -1849,7 +2193,7 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
             const dy = hy - (n.y ?? 0);
             const dist = Math.sqrt(dx * dx + dy * dy) || 1;
             if (dist > 8) {
-              const f = Math.min(dist * 0.03, 2.5);
+              const f = Math.min(dist * 0.03 * motion, 2.5 * motion);
               n.vx = (n.vx ?? 0) + (dx / dist) * f;
               n.vy = (n.vy ?? 0) + (dy / dist) * f;
             }
@@ -1880,7 +2224,7 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
               const outsideAlready = dirDist >= targetDist;
               const gain = outsideAlready ? 0.02 : 0.08;
               const maxForce = outsideAlready ? 1.2 : 6.0;
-              const f = Math.min(dist * gain, maxForce);
+              const f = Math.min(dist * gain * motion, maxForce * motion);
               n.vx = (n.vx ?? 0) + (dx / dist) * f;
               n.vy = (n.vy ?? 0) + (dy / dist) * f;
             }
@@ -1894,7 +2238,7 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
                 const dy = (paired.y ?? 0) - (n.y ?? 0);
                 const dist = Math.sqrt(dx * dx + dy * dy) || 1;
                 if (dist > 5) {
-                  const f = Math.min(dist * 0.04, 3.0);
+                  const f = Math.min(dist * 0.04 * motion, 3.0 * motion);
                   n.vx = (n.vx ?? 0) + (dx / dist) * f;
                   n.vy = (n.vy ?? 0) + (dy / dist) * f;
                 }
@@ -1907,6 +2251,7 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
       // ── 3) 클러스터 응집: 같은 host 노드 → 클러스터 전체 무게중심 ──
       // 공유 host 세션은 제외 — 허브 방향 응집이 세션 분리를 되돌리기 때문
       filteredSimNodes.forEach(n => {
+        if (dragLeader.active && (dragFollowerIds.has(n.id) || n.host?.toLowerCase() === dragLeader.hostGroupKey)) return;
         if (!n.host || isSharedHostSession(n)) return;
         const cc = hostAllCenters.get(n.host);
         if (!cc) return;
@@ -1914,7 +2259,7 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
         const dy = cc.y - (n.y ?? 0);
         const dist = Math.sqrt(dx * dx + dy * dy) || 1;
         if (dist > 20) {
-          const f = Math.min(dist * 0.008, 0.8);
+          const f = Math.min(dist * 0.008 * motion, 0.8 * motion);
           n.vx = (n.vx ?? 0) + (dx / dist) * f;
           n.vy = (n.vy ?? 0) + (dy / dist) * f;
         }
@@ -1937,16 +2282,17 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
       });
       orgCentroids.forEach(v => { v.x /= v.count; v.y /= v.count; });
       filteredSimNodes.forEach(n => {
+        if (dragLeader.active && dragFollowerIds.has(n.id)) return;
         if (n.nodeType !== 'team' || !n.orgId) return;  // org 노드는 중심 역할, team만 응집
         const c = orgCentroids.get(n.orgId);
         if (!c) return;
-        // 목표 반경: 팀 수에 비례(겹침 방지) — 26팀≈346px vs 기존 확산 ~1400px
-        const teamClusterR = Math.max(160, 60 + c.count * 11);
+        // 목표 반경: 팀 수에 비례하되 overview를 벗어나지 않게 컴팩트하게 유지.
+        const teamClusterR = Math.max(110, (72 + c.count * 13) * Math.max(0.65, spacing));
         const dx = c.x - (n.x ?? 0);
         const dy = c.y - (n.y ?? 0);
         const dist = Math.sqrt(dx * dx + dy * dy) || 1;
         if (dist > teamClusterR) {
-          const f = Math.min((dist - teamClusterR) * 0.05, 3.0);
+          const f = Math.min((dist - teamClusterR) * 0.05 * motion, 3.0 * motion);
           n.vx = (n.vx ?? 0) + (dx / dist) * f;
           n.vy = (n.vy ?? 0) + (dy / dist) * f;
         }
@@ -1956,54 +2302,16 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
       // 분리 표시하므로 뭉치는 힘을 주지 않는다. 반발은 clusterSeparation의
       // sess:별 클러스터가 담당한다.
 
-      // 드래그 체인 팔로우: 드래그 중이면 각 그룹 노드에 순차 인력 적용
-      if (dragLeader.active && dragGroup.length > 0) {
-        dragGroup.forEach((n, i) => {
-          let targetX = 0;
-          let targetY = 0;
-          
-          if (i === 0) {
-            // 첫 번째 노드는 드래그 리더를 직접 따름
-            targetX = dragLeader.x + dragOffsets[0].dx;
-            targetY = dragLeader.y + dragOffsets[0].dy;
-          } else {
-            // 이후 노드는 체인 앞자리 노드(i-1)의 실시간 위치를 기준으로 상대 오프셋만큼 따름
-            const prevNode = dragGroup[i - 1];
-            const relOffsetX = dragOffsets[i].dx - dragOffsets[i - 1].dx;
-            const relOffsetY = dragOffsets[i].dy - dragOffsets[i - 1].dy;
-            targetX = (prevNode.x ?? 0) + relOffsetX;
-            targetY = (prevNode.y ?? 0) + relOffsetY;
-          }
-          
-          const dx = targetX - (n.x ?? 0);
-          const dy = targetY - (n.y ?? 0);
-          const dist = Math.hypot(dx, dy) || 1;
-          
-          // 지수 감쇠 지연 계수: 체인의 앞단에서 뒷단으로 갈수록 인장 계수를 줄여서 시차 지연을 극대화
-          const k = Math.max(0.04, 0.45 * Math.pow(0.65, i));
-          
-          // 가감속 탄성 완화 곡선 (Ease curve):
-          // - 가까울 때 (dist < 50): 충격을 완화하고 부드럽게 감속(soft-settle)하기 위해 거리에 비례하여 탄성을 1.6승 감쇠 (흔들림/진동 방지)
-          // - 멀어질 때 (dist >= 50): 드래그를 빠르게 따라잡도록 탄성을 비선형으로 점진 가속 (찢어짐 방지)
-          const easePower = dist < 50
-            ? Math.pow(dist / 50, 1.6)
-            : 1.0 + (dist - 50) * 0.008;
-            
-          if (dist > 1.5) {
-            const f = dist * k * easePower;
-            n.vx = (n.vx ?? 0) + (dx / dist) * f;
-            n.vy = (n.vy ?? 0) + (dy / dist) * f;
-          }
-        });
-      }
     };
 
     // 로컬→중앙, 원격→링 유지 force (alpha 비례 감쇠 → 안정 시 떨림 방지)
     const centerRingForce = () => {
       const alpha = sim.alpha();
-      if (alpha < 0.002) return; // 거의 정지 시 force 비활성 (0.003 alphaTarget 대응)
+      if (alpha < 0.002) return; // 거의 정지 시 force 비활성 (유휴 alphaTarget 0 대응)
+      const spacing = layoutSpacingScale(layoutControlsRef.current.spacing);
+      const motion = layoutMotionScale(layoutControlsRef.current.motion);
       const cx = w / 2, cy = h / 2;
-      const ringR = Math.min(w, h) * 0.42;
+      const ringR = Math.min(w, h) * 0.22 * spacing;
       const remoteHostList = [...new Set(
         filteredSimNodes.filter(nd => nd.host && !['nco', 'nova-macstudio', ''].includes(nd.host))
           .map(nd => nd.host!)
@@ -2036,12 +2344,13 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
       });
 
       filteredSimNodes.forEach(nd => {
+        if (dragLeader.hostGroupKey && nd.host?.toLowerCase() === dragLeader.hostGroupKey) return;
         const isLocalN = !nd.host || nd.host === 'nco' || nd.host === 'nova-macstudio';
         if (isLocalN) {
           const dx = cx - (nd.x ?? 0);
           const dy = cy - (nd.y ?? 0);
           const dist = Math.sqrt(dx * dx + dy * dy) || 1;
-          const f = Math.min(dist * 0.0002, 0.06) * alpha;
+          const f = Math.min(dist * 0.0002, 0.06) * alpha * motion;
           nd.vx = (nd.vx ?? 0) + dx * f;
           nd.vy = (nd.vy ?? 0) + dy * f;
         } else if (nd.host && ringTargets.has(nd.host)) {
@@ -2052,7 +2361,7 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
           const dx = target.x - (nd.x ?? 0);
           const dy = target.y - (nd.y ?? 0);
           const dist = Math.sqrt(dx * dx + dy * dy) || 1;
-          const f = Math.min(dist * 0.0004, 0.08) * alpha;
+          const f = Math.min(dist * 0.0004, 0.08) * alpha * motion;
           nd.vx = (nd.vx ?? 0) + dx * f;
           nd.vy = (nd.vy ?? 0) + dy * f;
         }
@@ -2063,6 +2372,8 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
       if (dragLeader.active) return; // 드래그 중엔 슬롯 복귀력이 리더 이동과 경합하지 않도록 정지
       const alpha = sim.alpha();
       if (alpha < 0.002) return;
+      const spacing = layoutSpacingScale(layoutControlsRef.current.spacing);
+      const motion = layoutMotionScale(layoutControlsRef.current.motion);
 
       const cx = w / 2;
       const cy = h / 2;
@@ -2073,10 +2384,10 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
       if (localSessions.length < 2) return;
 
       const slotRadius = Math.max(
-        165,
-        Math.min(Math.min(w, h) * 0.28, 120 + localSessions.length * 26)
+        64,
+        Math.min(Math.min(w, h) * 0.17 * spacing, (72 + localSessions.length * 9) * spacing)
       );
-      const minDist = 140;
+      const minDist = 82 * spacing;
 
       localSessions.forEach((node, idx) => {
         const angle = (idx / localSessions.length) * 2 * Math.PI - Math.PI / 2;
@@ -2085,7 +2396,7 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
         const dx = targetX - (node.x ?? cx);
         const dy = targetY - (node.y ?? cy);
         const dist = Math.hypot(dx, dy) || 1;
-        const pull = Math.min(dist * 0.0012, 0.18) * Math.min(alpha * 8, 1);
+        const pull = Math.min(dist * 0.0012, 0.18) * Math.min(alpha * 8, 1) * motion;
         node.vx = (node.vx ?? 0) + dx * pull;
         node.vy = (node.vy ?? 0) + dy * pull;
       });
@@ -2099,7 +2410,7 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
           const dist = Math.hypot(dx, dy) || 1;
           if (dist >= minDist) continue;
           const overlap = minDist - dist;
-          const push = (overlap / dist) * 0.08 * Math.min(alpha * 10, 1);
+          const push = (overlap / dist) * 0.08 * Math.min(alpha * 10, 1) * motion;
           const fx = dx * push;
           const fy = dy * push;
           a.vx = (a.vx ?? 0) - fx;
@@ -2127,7 +2438,14 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
     const velLowPass = () => {
       filteredSimNodes.forEach(n => {
         const rvx = n.vx ?? 0, rvy = n.vy ?? 0;
-        if (n.fx != null) { smoothVel.set(n.id, { vx: rvx, vy: rvy }); return; } // 드래그 리더 제외
+        // 드래그 리더와 위계 팔로워는 별도 spring-damper가 담당한다. 여기서 다시
+        // EMA를 걸면 탄성 신호가 매 tick 지워져 좌표 보간처럼 굳어 버린다.
+        if (n.fx != null || (dragLeader.active && (
+          dragFollowerIds.has(n.id) || n.host?.toLowerCase() === dragLeader.hostGroupKey
+        ))) {
+          smoothVel.set(n.id, { vx: rvx, vy: rvy });
+          return;
+        }
         const s = smoothVel.get(n.id);
         if (!s) { smoothVel.set(n.id, { vx: rvx, vy: rvy }); return; }
         const sx = SMOOTH_A * rvx + (1 - SMOOTH_A) * s.vx;
@@ -2137,27 +2455,78 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
       });
     };
 
+    // 옵시디언 Graph View 같은 감각은 목표 좌표에 노드를 붙이는 것이 아니라, 연결된
+    // 질량이 속도와 감쇠를 가진 채 따라오는 데서 나온다. 아래 force는 그 spring-damper를
+    // 사용하되 가속도·속도 상한을 둬 긴 드래그에서도 반대편으로 무한히 늘어나지 않는다.
+    const dragFollowerForce = () => {
+      if (!dragLeader.active || dragGroup.length === 0) return;
+      dragFollowerTicks += 1;
+      dragGroup.forEach(follower => {
+        const { node, depth, kind, relationStrength, sequence, offsetX, offsetY, parentId } = follower;
+        const parentIsLeader = parentId === dragLeader.leaderId;
+        const parentNode = parentIsLeader ? undefined : nodeById.get(parentId);
+        if (!parentIsLeader && !parentNode) return;
+        const parent = parentNode ?? { x: dragLeader.x, y: dragLeader.y };
+
+        // 가까운 위계가 먼저 움직이고, 멤버는 부모 팀의 관성을 받은 뒤 출발한다.
+        // 대기 중에도 기존 속도를 지우지 않아 힘이 끊긴 듯한 정지가 생기지 않는다.
+        const cascadeDelay = kind === 'host'
+          ? Math.floor(sequence / 3)
+          : kind === 'link'
+            ? sequence
+          : (depth === 2 ? 7 : 0) + sequence * 2;
+        if (dragFollowerTicks <= cascadeDelay) {
+          return;
+        }
+
+        const targetX = (parent.x ?? dragLeader.x) + offsetX;
+        const targetY = (parent.y ?? dragLeader.y) + offsetY;
+        const dx = targetX - (node.x ?? targetX);
+        const dy = targetY - (node.y ?? targetY);
+        const distance = Math.hypot(dx, dy);
+        if (distance < 0.01) return;
+
+        const strengthScale = 0.35 + relationStrength * 0.65;
+        const unitX = dx / distance;
+        const unitY = dy / distance;
+        const stiffness = (depth === 1 ? 0.13 : 0.075) * strengthScale;
+        const maxAcceleration = (depth === 1 ? 12 : 8) * strengthScale;
+        const acceleration = Math.min(maxAcceleration, distance * stiffness);
+        const parentVx = parentNode?.vx ?? 0;
+        const parentVy = parentNode?.vy ?? 0;
+        const currentVx = node.vx ?? 0;
+        const currentVy = node.vy ?? 0;
+        const velocityHandoff = (depth === 1 ? 0.18 : 0.12) * strengthScale;
+
+        node.vx = currentVx + unitX * acceleration + (parentVx - currentVx) * velocityHandoff;
+        node.vy = currentVy + unitY * acceleration + (parentVy - currentVy) * velocityHandoff;
+
+        // 목표에 가까워질수록 현재 진행 속도를 제동한다. 이 항은 target 반대 방향의
+        // 가속을 만들지 않으므로 이전 구현의 반대편 폭주를 재도입하지 않는다.
+        const towardTarget = node.vx * unitX + node.vy * unitY;
+        const safeClosingSpeed = Math.max(1.5, distance * 0.28);
+        if (towardTarget > safeClosingSpeed) {
+          const brake = Math.min(towardTarget - safeClosingSpeed, depth === 1 ? 4.5 : 3);
+          node.vx -= unitX * brake;
+          node.vy -= unitY * brake;
+        }
+
+        const maxSpeed = (depth === 1 ? 18 : 12) * strengthScale;
+        const speed = Math.hypot(node.vx, node.vy);
+        if (speed > maxSpeed) {
+          node.vx = (node.vx / speed) * maxSpeed;
+          node.vy = (node.vy / speed) * maxSpeed;
+        }
+      });
+    };
+
     const sim = d3.forceSimulation<SimNode, SimLink>(filteredSimNodes)
       .force('link', d3.forceLink<SimNode, SimLink>(simLinks)
         .id(d => d.id).distance(linkDistanceFn).strength(linkStrengthFn))
-      .force('charge', d3.forceManyBody<SimNode>().strength(n =>
-        n.nodeType === 'subagent' ? -65 :
-        n.nodeType === 'task' ? -80 : n.nodeType === 'file' ? -50 :
-        n.nodeType === 'session' ? -10 :
-        n.nodeType === 'group-badge' ? -260 :
-        n.nodeType === 'team' ? -240 : n.nodeType === 'org' ? -300 : -180 // session 반발 최소 (프로바이더 센터 유지)
-      ).distanceMax(250))
+      .force('charge', d3.forceManyBody<SimNode>().strength(nodeChargeStrength).distanceMax(250))
       // forceCenter 제거: clusterGravity + centerRing + boundary가 배치 담당
       // forceCenter는 매 틱마다 전체 노드 중심을 이동시켜 클릭 시 몰림 유발
-      .force('collision', d3.forceCollide<SimNode>(n =>
-        n.nodeType === 'subagent' ? SUBAGENT_NODE_R + 4 :
-        n.nodeType === 'task' ? TASK_NODE_R + 4 : n.nodeType === 'file' ? FILE_NODE_R + 3 :
-        n.nodeType === 'session' ? SESSION_NODE_R + 4 :
-        n.nodeType === 'group-badge' ? HOST_NODE_R + 8 :
-        n.nodeType === 'team' ? Math.max(TEAM_NODE_W, TEAM_NODE_H) / 2 + 8 :
-        n.nodeType === 'org' ? ORG_NODE_R + 8 :
-        n.id.startsWith('mirror:') ? NODE_R * 0.7 + 3 : NODE_R + 6
-      ).strength(0.3))  // 0.7→0.3: 밀집 노드 간 collision 오버슈트(떨림 주범) 완화 (2026-07-12)
+      .force('collision', d3.forceCollide<SimNode>(nodeCollisionRadius).strength(0.3))  // 0.7→0.3: 밀집 노드 간 collision 오버슈트(떨림 주범) 완화 (2026-07-12)
       .force('float', floatForce)
       .force('clusterSep', clusterSeparation)
       .force('clusterGravity', clusterGravity)
@@ -2165,10 +2534,21 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
       .force('localSessionSeparation', localSessionSeparationForce)
       .force('boundary', boundaryForce)
       .force('zz-drag-spring', dragSpringForce)
-      .force('zzz-lowpass', velLowPass)  // 마지막 등록 — 모든 힘 적용 후 속도 저역통과(떨림 제거)
+      .force('zzz-lowpass', velLowPass)
+      .force('zzzz-drag-followers', dragFollowerForce) // 마지막: 다른 힘 이후 spring-damper로 순차 견인.
       .alphaDecay(0.015)       // 느린 감쇠 → 물흐르듯 부드럽게 정착
-      .alphaTarget(0.003)      // sim 상시 가동(커스텀 드래그 전파가 running sim 필요 — 절대 alphaMin 0.001 밑 금지). 떨림은 collision/boundary 약화로 근원 제거
+      .alphaTarget(0)          // 유휴 시 tick 종료. 드래그·레이아웃 조절·데이터 갱신은 각각 simulation을 재가열한다.
       .velocityDecay(0.9);  // 과감쇠(over-damped): 오버슈트 없이 물처럼 부드럽게 정착 → 떨림(underdamped 진동) 제거 (2026-07-12: 0.7→0.9)
+    const refreshLayoutForces = () => {
+      const spacing = layoutSpacingScale(layoutControlsRef.current.spacing);
+      (sim.force('link') as d3.ForceLink<SimNode, SimLink> | undefined)?.distance(linkDistanceFn);
+      (sim.force('charge') as d3.ForceManyBody<SimNode> | undefined)
+        ?.strength(nodeChargeStrength)
+        .distanceMax(Math.max(180, 250 * spacing));
+      (sim.force('collision') as d3.ForceCollide<SimNode> | undefined)?.radius(nodeCollisionRadius);
+    };
+    refreshLayoutForcesRef.current = refreshLayoutForces;
+    refreshLayoutForces();
     if (hasReusedNodePositions) {
       sim.alpha(0.06);
     }
@@ -2197,6 +2577,8 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
         d.edgeType === 'task' ? '#29B6F699' :
         d.edgeType === 'file' ? '#4CAF5077' :
         d.edgeType === 'ax' ? '#a78bfa77' :
+        d.edgeType === 'mesh' ? '#26C6DAaa' :
+        d.edgeType === 'broadcast' ? '#FBBF2466' :
         d.edgeType === 'team' ? (d.active ? '#22d3eecc' : '#8b5cf655') :
         d.active ? '#29B6F6aa' : '#283848'
       )
@@ -2204,6 +2586,8 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
         d.edgeType === 'task' ? 1.2 :
         d.edgeType === 'file' ? 0.8 :
         d.edgeType === 'ax' ? 2 :
+        d.edgeType === 'mesh' ? 1.5 :
+        d.edgeType === 'broadcast' ? 0.8 :
         d.edgeType === 'team' ? (d.active ? 2.1 : 1.4) :
         d.active ? (d.strength * 5 + 2) : Math.max(d.strength * 3 + 0.7, 0.8)
       )
@@ -2211,6 +2595,8 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
         d.edgeType === 'task' ? '5,3' :
         d.edgeType === 'file' ? '2,4' :
         d.edgeType === 'ax' ? 'none' :
+        d.edgeType === 'mesh' ? '6,4' :
+        d.edgeType === 'broadcast' ? '2,6' :
         d.edgeType === 'team' ? (d.active ? '6,3' : '2,3') :
         d.active ? '6,4' : '3,5'
       )
@@ -2225,6 +2611,26 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
         d.edgeType === 'team' && d.active ? 'edge-active comm-active' :
         d.active && d.edgeType !== 'ax' && d.edgeType !== 'team' ? 'edge-active comm-active' : ''
       );
+    // simulation이 유휴로 정지한 뒤에도 드래그 중에는 노드와 모든 연결선이 같은 프레임에
+    // 움직여야 한다. tick 전용으로 두면 멈춘 graph에서 path가 이전 좌표에 남아 끊어진다.
+    const renderLinkPath = (d: SimLink) => {
+      const sx = (d.source as SimNode).x ?? 0;
+      const sy = (d.source as SimNode).y ?? 0;
+      const tx = (d.target as SimNode).x ?? 0;
+      const ty = (d.target as SimNode).y ?? 0;
+      if (d.edgeType === 'task' || d.edgeType === 'file') {
+        const mx = (sx + tx) / 2;
+        const my = (sy + ty) / 2;
+        const dx = tx - sx;
+        const dy = ty - sy;
+        const dist = Math.sqrt(dx * dx + dy * dy) || 1;
+        const bulge = Math.min(dist * 0.2, 25);
+        const nx = -dy / dist * bulge;
+        const ny = dx / dist * bulge;
+        return `M ${sx} ${sy} Q ${mx + nx} ${my + ny} ${tx} ${ty}`;
+      }
+      return `M ${sx} ${sy} L ${tx} ${ty}`;
+    };
     const sessionUseLabelSel = g.append('g').attr('class', 'session-use-edge-labels')
       .attr('pointer-events', 'none')
       .selectAll<SVGTextElement, SimLink>('text')
@@ -2277,54 +2683,19 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
         dragLeader.x = d.x ?? 0;
         dragLeader.y = d.y ?? 0;
         dragLeader.leaderId = d.id;
+        dragLeader.hostGroupKey = (d.id.startsWith('host:') || d.id.startsWith('fleet:'))
+          ? (d.host ?? d.label).toLowerCase()
+          : null;
+        dragFollowerTicks = 0;
         
-        let others: SimNode[] = [];
-        
-        if (d.nodeType === 'org') {
-          const orgRawId = d.id.replace(/^org:/, '');
-          const teamNodes = filteredSimNodes.filter(n => n.nodeType === 'team' && n.orgId === orgRawId);
-          const memberRefs = new Set<string>();
-          teamNodes.forEach(t => {
-            if (t.teamMembers) {
-              t.teamMembers.forEach(m => memberRefs.add(m));
-            }
-          });
-          others = filteredSimNodes.filter(n => {
-            if (n.id === d.id) return false;
-            if (n.nodeType === 'team' && n.orgId === orgRawId) return true;
-            const rawId = n.id.replace(/^(provider|session|nco-session):/, '');
-            if (memberRefs.has(n.id) || memberRefs.has(rawId)) return true;
-            return false;
-          });
-        } else if (d.nodeType === 'team') {
-          others = filteredSimNodes.filter(n => {
-            if (n.id === d.id) return false;
-            if (n.nodeType === 'org' && n.id === `org:${d.orgId}`) return true;
-            const rawId = n.id.replace(/^(provider|session|nco-session):/, '');
-            if (d.teamMembers && (d.teamMembers.includes(n.id) || d.teamMembers.includes(rawId))) return true;
-            return false;
-          });
-        } else if (d.nodeType === 'provider' || d.nodeType === 'session' || d.nodeType === 'nco-session') {
-          others = [];
-        }
-
-        if (others.length > 0) {
-          // 드래그 리더 기준 거리순 정렬 → 가까운 노드가 먼저 따라옴
-          others.sort((a, b) => {
-            const da = Math.hypot((a.x ?? 0) - (d.x ?? 0), (a.y ?? 0) - (d.y ?? 0));
-            const db = Math.hypot((b.x ?? 0) - (d.x ?? 0), (b.y ?? 0) - (d.y ?? 0));
-            return da - db;
-          });
-          dragGroup = others;
-          dragOffsets = dragGroup.map(n => ({
-            dx: (n.x ?? 0) - (d.x ?? 0),
-            dy: (n.y ?? 0) - (d.y ?? 0),
-          }));
-          // 그룹 노드는 fx/fy 해제 → physics 시뮬이 속도(velocity)로 따라오게 함
-          dragGroup.forEach(n => { n.fx = null; n.fy = null; });
-        } else {
-          dragGroup = []; dragOffsets = [];
-        }
+        dragGroup = buildOrderedDragFollowers(d);
+        dragFollowerIds.clear();
+        dragGroup.forEach(follower => {
+          dragFollowerIds.add(follower.node.id);
+          // 팔로워는 pin하지 않는다. 제한된 spring velocity로만 따라와 관성이 유지된다.
+          follower.node.fx = null;
+          follower.node.fy = null;
+        });
       })
       .on('drag', (event, d) => {
         // 첫 실제 이동 시에만 alpha 부스트 (클릭은 여기 도달 안 함)
@@ -2333,17 +2704,24 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
           d.fx = d.x; d.fy = d.y; // 첫 이동 시 현재 위치에 핀
           rebuildDragSpringMaps(d.id);
           (sim.force('link') as d3.ForceLink<SimNode, SimLink>).strength(linkStrengthFn);
-          if (!event.active) {
-            sim.alphaTarget(0.12).restart();
-            sim.velocityDecay(0.6);
-          }
+          // 유휴 sim은 alpha가 min 이하라 다음 tick이 예약되지 않을 수 있다. event.active
+          // 여부와 무관하게 첫 실제 이동에서 즉시 재가열해 링크·헐도 다시 계산한다.
+          sim.alpha(Math.max(sim.alpha(), 0.18)).alphaTarget(0.12).restart();
+          // 0.9는 속도를 거의 한 tick만에 제거한다. 드래그 중에는 관성이 남도록
+          // 제한된 감쇠를 사용하고, 종료 후에는 현재 레이아웃 제어값으로 복귀한다.
+          sim.velocityDecay(0.72);
         }
         d.fx = event.x; d.fy = event.y;
         d.x = event.x; d.y = event.y;
-        // 리더 위치 갱신 → clusterGravity의 체인 팔로우 force가 나머지를 순차 끌어당김
+        // 리더 위치 갱신 → 마지막 dragFollowerForce가 관계 순서대로 나머지를 보간한다.
         dragLeader.x = event.x;
         dragLeader.y = event.y;
         nodeSel.filter(n => n.id === d.id).attr('transform', `translate(${event.x},${event.y})`);
+        // tick을 기다리지 않고 path와 session-use label을 즉시 따라가게 한다.
+        linkSel.attr('d', renderLinkPath);
+        sessionUseLabelSel
+          .attr('x', link => (((link.source as SimNode).x ?? 0) + ((link.target as SimNode).x ?? 0)) / 2)
+          .attr('y', link => ((((link.source as SimNode).y ?? 0) + ((link.target as SimNode).y ?? 0)) / 2) - 6);
         // 드래그 스파크 파티클 (5프레임마다 1회)
         if (Math.random() < 0.2) {
           const sc = STATUS_COLOR[d.status] ?? '#29B6F6';
@@ -2353,8 +2731,8 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
       .on('end', (event, d) => {
         dragLeader.active = false;
         dragLeader.leaderId = null;
+        dragLeader.hostGroupKey = null;
         dragSpringDepth1.clear();
-        dragSpringDepth2.clear();
         (sim.force('link') as d3.ForceLink<SimNode, SimLink>).strength(linkStrengthFn);
         // 드롭 시 팝콘 버스트 (실제 드래그했을 때만)
         if (dragStarted) {
@@ -2362,13 +2740,17 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
           emitBurst(event.x, event.y, 12, sc);
         }
         if (!event.active && dragStarted) {
-          sim.velocityDecay(0.9);
-          sim.alphaTarget(0.003);  // 드래그 종료 → 상시 가동값으로 복귀(정지 안 함, 드래그 재작동 보장)
+          const motion = layoutMotionScale(layoutControlsRef.current.motion);
+          sim.velocityDecay(Math.max(0.7, Math.min(0.975, 0.98 - motion * 0.13)));
+          sim.alphaTarget(0);      // 드래그 종료 → 감쇠 후 유휴 tick 종료 (다음 드래그가 즉시 재가열)
         }
         if (dragStarted) {
           d.fx = null; d.fy = null; // 실제 드래그했을 때만 핀 해제
         }
-        dragGroup = []; dragOffsets = [];
+        dragGroup.forEach(follower => smoothVel.set(follower.node.id, { vx: 0, vy: 0 }));
+        dragGroup = [];
+        dragFollowerTicks = 0;
+        dragFollowerIds.clear();
         dragStarted = false;
       });
     nodeSel.call(drag as any);
@@ -2625,7 +3007,7 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
           .text('▶ 작업중');
         el.append('text').attr('class', 'team-provider-micro-label')
           .attr('text-anchor', 'middle')
-          .attr('y', hh - 4)
+          .attr('y', TEAM_CARD_LAYOUT.providerY)
           .attr('font-size', '5px')
           .attr('fill', '#22d3ee')
           .attr('font-family', "'JetBrains Mono', monospace")
@@ -2633,13 +3015,14 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
       }
       // 팀명 + 축소/확장 화살표
       const chevron = isCollapsed ? '▶' : '▼';
-      el.append('text').attr('text-anchor', 'middle')
-        .attr('y', -hh + 12).attr('font-size', '7px').attr('font-weight', '700')
+      const teamTitle = el.append('text').attr('text-anchor', 'middle')
+        .attr('y', TEAM_CARD_LAYOUT.titleY).attr('font-size', '7px').attr('font-weight', '700')
         .attr('fill', c + 'ee').attr('font-family', "'JetBrains Mono', monospace")
         .attr('class', 'team-collapse-toggle')
         .attr('cursor', 'pointer')
         .style('pointer-events', 'auto')
-        .text(`${chevron} ${d.label.length > 11 ? d.label.slice(0, 10) + '…' : d.label}`);
+        .text(`${chevron} ${truncateTeamLabel(d.label)}`);
+      teamTitle.append('title').text(d.label);
 
       // 축소/확장 토글 클릭 핸들러
       el.select('text.team-collapse-toggle').on('pointerdown', (event) => {
@@ -2649,21 +3032,21 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
       });
       // 멤버 수
       el.append('text').attr('text-anchor', 'middle')
-        .attr('y', -hh + 20).attr('font-size', '4.5px')
+        .attr('y', TEAM_CARD_LAYOUT.membersY).attr('font-size', '4.5px')
         .attr('fill', '#8899aa99').attr('font-family', "'JetBrains Mono', monospace")
         .text(`👥 ${d.teamMembers?.length ?? 0} members`);
       // 실제 실행 예약(⌛)과 업무보고 마감(📝)을 구분한다.
       const sched = scheduleInfo(d);
       if (sched) {
         const timer = el.append('text')
-          .attr('x', -hw + 5).attr('y', -hh + 13)
+          .attr('x', -hw + 7).attr('y', TEAM_CARD_LAYOUT.titleY)
           .attr('text-anchor', 'start').attr('font-size', '7px')
           .attr('fill', '#FBBF24').attr('font-family', "'JetBrains Mono', monospace")
           .attr('cursor', 'help').style('pointer-events', 'auto')
           .text(sched.icon);
         timer.append('title').text(sched.tooltip);
         el.append('text')
-          .attr('x', -hw + 5).attr('y', hh - 2)
+          .attr('x', -hw + 7).attr('y', hh - 5)
           .attr('text-anchor', 'start').attr('font-size', '4px')
           .attr('fill', '#FBBF2499').attr('font-family', "'JetBrains Mono', monospace")
           .text(`${sched.icon}${sched.short}`)
@@ -2671,7 +3054,7 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
       }
       // 워크플로우 스테이지 바 (5칸: 토론→설계→구현→리뷰→검증)
       const segW = (TEAM_NODE_W - 14) / TEAM_STAGES.length;
-      const segY = hh - 17;
+      const segY = TEAM_CARD_LAYOUT.stageY;
       TEAM_STAGES.forEach((stage, si) => {
         const st = d.teamWorkflow?.[stage];
         // 색 규칙: 진행중=시안 > 실패만=적색 > 성공+실패 혼재=주황 > 성공=녹색
@@ -2695,7 +3078,7 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
         );
         // 단계 라벨
         el.append('text')
-          .attr('x', segX + (segW - 2) / 2).attr('y', segY + 11)
+          .attr('x', segX + (segW - 2) / 2).attr('y', TEAM_CARD_LAYOUT.stageLabelY)
           .attr('text-anchor', 'middle').attr('font-size', '3.8px')
           .attr('fill', st && (st.running + st.completed + st.failed + st.pending + (st.skipped ?? 0)) > 0 ? segColor : '#556')
           .attr('font-family', "'JetBrains Mono', monospace")
@@ -2869,7 +3252,9 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
       const hasError = (d.errorCount ?? 0) > 0;
       const hasWorking = (d.workingCount ?? 0) > 0;
       const memberUnit = d.groupKind === 'org' ? '팀' : '노드';
-      const badgeText = `▶ ${d.label} ·${d.memberCount ?? 0}${memberUnit}${getGroupStatusSuffix({
+      const isCompactOrganization = d.groupKind === 'org';
+      const compactLabel = isCompactOrganization ? truncateTeamLabel(d.label, 16) : d.label;
+      const badgeText = `${isCompactOrganization ? '▸' : '▶'} ${compactLabel} ·${d.memberCount ?? 0}${memberUnit}${isCompactOrganization ? '' : getGroupStatusSuffix({
         memberCount: d.memberCount ?? 0,
         workingCount: d.workingCount ?? 0,
         idleCount: d.idleCount ?? 0,
@@ -2950,7 +3335,7 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
         .attr('text-anchor', 'middle')
         .attr('dominant-baseline', 'middle')
         .attr('dy', -2)
-        .attr('font-size', '9px')
+        .attr('font-size', isCompactOrganization ? '5.5px' : '9px')
         .attr('fill', c)
         .attr('font-family', "'JetBrains Mono', monospace")
         .attr('class', 'group-badge-toggle')
@@ -3202,26 +3587,9 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
 
     // ── tick ────────────────────────────────────────────────────
     sim.on('tick', () => {
-      // 엣지 path: task/file은 커브, 나머지는 직선
-      linkSel.attr('d', d => {
-        const sx = (d.source as SimNode).x ?? 0;
-        const sy = (d.source as SimNode).y ?? 0;
-        const tx = (d.target as SimNode).x ?? 0;
-        const ty = (d.target as SimNode).y ?? 0;
-        if (d.edgeType === 'task' || d.edgeType === 'file') {
-          // 탄성 커브: 중점에서 수직 방향으로 벌리기
-          const mx = (sx + tx) / 2;
-          const my = (sy + ty) / 2;
-          const dx = tx - sx;
-          const dy = ty - sy;
-          const dist = Math.sqrt(dx * dx + dy * dy) || 1;
-          const bulge = Math.min(dist * 0.2, 25); // 거리 비례 곡률 (최대 25px)
-          const nx = -dy / dist * bulge;
-          const ny = dx / dist * bulge;
-          return `M ${sx} ${sy} Q ${mx + nx} ${my + ny} ${tx} ${ty}`;
-        }
-        return `M ${sx} ${sy} L ${tx} ${ty}`;
-      });
+      // 엣지 path: task/file은 커브, 나머지는 직선. drag 중 즉시 호출하는 렌더러와
+      // 동일한 함수를 써 두 경로가 서로 다른 좌표를 그리지 않게 한다.
+      linkSel.attr('d', renderLinkPath);
       sessionUseLabelSel
         .attr('x', d => (((d.source as SimNode).x ?? 0) + ((d.target as SimNode).x ?? 0)) / 2)
         .attr('y', d => ((((d.source as SimNode).y ?? 0) + ((d.target as SimNode).y ?? 0)) / 2) - 6);
@@ -3725,23 +4093,112 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
         if (!svgRef.current) return;
         const bbox = (svgRef.current.querySelector('.nodes') as SVGGElement)?.getBBox();
         if (!bbox || bbox.width === 0) return;
-        const pad = 100;
-        const scale = Math.min(w / (bbox.width + pad * 2), h / (bbox.height + pad * 2), 1.2);
-        const tx = (w - (bbox.width + bbox.x * 2) * scale) / 2;
-        const ty = (h - (bbox.height + bbox.y * 2) * scale) / 2;
+        // 초기 ResizeObserver보다 먼저 실행될 수 있으므로, 상태의 기본값(800×600)이 아니라
+        // 실제 SVG viewport를 기준으로 맞춘다. 이를 써야 첫 프레임도 전체가 밀도 있게 보인다.
+        const rect = svgRef.current.getBoundingClientRect();
+        const viewportW = rect.width || w;
+        const viewportH = rect.height || h;
+        const pad = Math.max(30, Math.min(viewportW, viewportH) * 0.045);
+        const size = Math.max(0.6, Math.min(1.6, layoutControlsRef.current.size / 100));
+        const compactOverview = filteredSimNodes.some(node => node.nodeType === 'group-badge' && node.groupKind === 'org')
+          && !filteredSimNodes.some(node => node.nodeType === 'team');
+        // compact overview는 팀 카드를 접어 bbox가 작아진다. 0.9 cap이면 첫 화면에
+        // 불필요한 여백이 남아 "퍼져 보이는" 인상을 주므로, 읽기 가능한 밀도로 채운다.
+        const maxFitScale = compactOverview ? 1.28 : 1.5;
+        const scale = Math.min(viewportW / (bbox.width + pad * 2), viewportH / (bbox.height + pad * 2), maxFitScale) * size;
+        const tx = (viewportW - (bbox.width + bbox.x * 2) * scale) / 2;
+        const ty = (viewportH - (bbox.height + bbox.y * 2) * scale) / 2;
         svg.transition().duration(600).call(zoom.transform, d3.zoomIdentity.translate(tx, ty).scale(scale));
       });
     };
 
     if (fitAllRef) fitAllRef.current = doFitAll;
 
-    // 초기 fitView — 사용자가 이미 조정한 줌/팬이 있으면 유지(재초기화 때 리셋 방지).
-    // 최초 마운트(보존된 transform 없음)에서만 자동 fit 한다. 수동 재정렬은 배경 더블클릭.
-    if (!zoomTransformRef.current) setTimeout(doFitAll, 2200);
+    // 전체 접기·펼치기 뒤에는 카드 생성과 물리력이 아직 진행 중이라 한 번의 bbox fit이
+    // 곧바로 낡는다. 요청 시점 기준으로 보정 단계를 재개하고 마지막 단계에서 완료한다.
+    // 실시간 snapshot으로 effect가 재생성돼도 requestedAt을 ref에 보존해 창을 처음부터
+    // 무한 연장하지 않는다. 사용자가 그 사이 직접 뷰를 움직이면 모든 예약 보정을 취소한다.
+    if (groupLayoutFitRequest > completedGroupLayoutFitRef.current
+      && pendingGroupLayoutFitRef.current?.token !== groupLayoutFitRequest) {
+      pendingGroupLayoutFitRef.current = {
+        token: groupLayoutFitRequest,
+        requestedAt: Date.now(),
+        interactionVersion: viewportInteractionVersionRef.current,
+      };
+    }
+    const pendingGroupLayoutFit = pendingGroupLayoutFitRef.current;
+    const groupFitTimers: ReturnType<typeof setTimeout>[] = [];
+    const lastGroupLayoutFitStage = GROUP_LAYOUT_FIT_STAGES_MS[GROUP_LAYOUT_FIT_STAGES_MS.length - 1];
+    const runPendingGroupLayoutFit = () => {
+      const request = pendingGroupLayoutFitRef.current;
+      if (!request || request.token !== groupLayoutFitRequest) return;
+      if (viewportInteractionVersionRef.current !== request.interactionVersion) {
+        completedGroupLayoutFitRef.current = request.token;
+        pendingGroupLayoutFitRef.current = null;
+        return;
+      }
+      doFitAll();
+    };
+    if (pendingGroupLayoutFit?.token === groupLayoutFitRequest) {
+      const elapsed = Date.now() - pendingGroupLayoutFit.requestedAt;
+      const remainingStages = GROUP_LAYOUT_FIT_STAGES_MS.filter(stage => stage >= elapsed);
+      if (remainingStages.length === 0) {
+        runPendingGroupLayoutFit();
+        if (pendingGroupLayoutFitRef.current?.token === groupLayoutFitRequest) {
+          completedGroupLayoutFitRef.current = groupLayoutFitRequest;
+          pendingGroupLayoutFitRef.current = null;
+        }
+      } else {
+        remainingStages.forEach(stage => groupFitTimers.push(setTimeout(() => {
+          runPendingGroupLayoutFit();
+          if (stage === lastGroupLayoutFitStage && pendingGroupLayoutFitRef.current?.token === groupLayoutFitRequest) {
+            completedGroupLayoutFitRef.current = groupLayoutFitRequest;
+            pendingGroupLayoutFitRef.current = null;
+          }
+        }, Math.max(0, stage - elapsed))));
+      }
+      sim.on('end.group-layout-fit', runPendingGroupLayoutFit);
+    }
 
-    return () => { sim.stop(); };
+    // 초기 fitView — source 좌표 정규화 뒤의 초기/정착/완료 단계에서 다시 맞춘다.
+    // 사용자 줌/팬(sourceEvent)이 한 번이라도 있으면 이후 보정은 즉시 취소한다.
+    const initialFitTimers: ReturnType<typeof setTimeout>[] = [];
+    const runInitialFit = () => {
+      if (userViewportChangedRef.current || initialFitPassRef.current >= 4) return;
+      initialFitPassRef.current += 1;
+      doFitAll();
+    };
+    const initialFitTopologyKey = `${nodeIdKey}|${[...collapsedGroups].sort().join(',')}|${showInactiveDetailNodes ? 'history' : 'flow'}`;
+    if (!userViewportChangedRef.current && initialFitTopologyRef.current !== initialFitTopologyKey) {
+      initialFitTopologyRef.current = initialFitTopologyKey;
+      // 부분 응답·상세 전환 뒤에도 초기/정착 fit을 다시 수행하되, 사용자가 팬/줌한 화면은 건드리지 않는다.
+      initialFitPassRef.current = 0;
+      settledInitialFitTopologyRef.current = null;
+    }
+    if (filteredSimNodes.length > 0 && !userViewportChangedRef.current && initialFitPassRef.current < 4) {
+      const delays = initialFitPassRef.current === 0 ? [420, 1_300, 2_900, 5_200] : [900, 2_400];
+      delays.forEach(delay => initialFitTimers.push(setTimeout(runInitialFit, delay)));
+    }
+    // D3는 alpha가 충분히 식은 뒤에도 마지막 위치 보정을 수행한다. 위 시간 기반 보정만으로는
+    // 그 뒤의 bbox 변화가 반영되지 않아, 첫 로드가 끝난 순간에 노드가 산개해 보일 수 있다.
+    // 자연 정착마다가 아니라 topology당 한 번이고, 실제 사용자 pan/zoom 뒤에는 절대 실행하지 않는다.
+    const fitAfterInitialSettlement = () => {
+      if (userViewportChangedRef.current || settledInitialFitTopologyRef.current === initialFitTopologyKey) return;
+      settledInitialFitTopologyRef.current = initialFitTopologyKey;
+      doFitAll();
+    };
+    sim.on('end.initial-overview-fit', fitAfterInitialSettlement);
+
+    return () => {
+      sim.stop();
+      sim.on('end.initial-overview-fit', null);
+      sim.on('end.group-layout-fit', null);
+      initialFitTimers.forEach(clearTimeout);
+      groupFitTimers.forEach(clearTimeout);
+      if (refreshLayoutForcesRef.current === refreshLayoutForces) refreshLayoutForcesRef.current = null;
+    };
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [nodeIdKey, dims.w, dims.h, collapsedGroups, scoresKey]);
+  }, [nodeIdKey, dims.w, dims.h, collapsedGroups, scoresKey, showInactiveDetailNodes, groupLayoutFitRequest]);
 
   // ── 에이전트 상태 실시간 업데이트 ──────────────────────────────
   // nodes prop → nodeDataMap (fleet 노드 포함 최신 상태)
@@ -3896,6 +4353,7 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
       
       const isProv = d.nodeType === 'provider';
       const showPill = isProv && d.status === 'working' && d.currentTask;
+      const taskPillVisible = (zoomTransformRef.current?.k ?? 1) >= TASK_PILL_ZOOM_THRESHOLD || d.id === selectedId;
 
       el.select('text.task-text')
         .style('display', showPill ? 'none' : 'block')
@@ -3916,6 +4374,7 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
           .attr('x', nodeR + 6)
           .attr('y', -18)
           .style('pointer-events', 'none')
+          .style('display', taskPillVisible ? 'block' : 'none')
           .html(`
             <div xmlns="http://www.w3.org/1999/xhtml" style="
               display: inline-flex;
@@ -3938,14 +4397,18 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
           `);
       }
 
-      // 리밋 해제 카운트다운 배지 — 차단(gated) 프로바이더 노드 위에 해제 시각 상시 표시.
-      // agents 폴링마다 재계산되어 남은 시간이 자동 갱신. quota=빨강(진짜 리밋), generic=앰버(오류성 쿨다운).
+      // 차단(gated) 프로바이더 배지 — 차단 사유 + 해제 시각을 노드 위에 상시 표시.
+      // agents 폴링마다 재계산되어 남은 시간이 자동 갱신.
+      // 사유별 표기(2026-07-29 수정): 이전에는 gate.available===false면 사유와 무관하게 전부
+      // "리밋"으로 찍어, 인증 차단(auth)·품질 쿨다운(generic)까지 사용량 리밋으로 오독됐다
+      // (실측: claude-code gate.reason='auth'인데 배지가 '⛔ 리밋'). 이제 gate.reason을 그대로 표기한다.
       el.selectAll('.cooldown-badge').remove();
       if (isProv && d.limited) {
         const cd = fmtCooldown(d.cooldownUntil);
-        const badgeText = cd ? `⛔ ${cd}` : '⛔ 리밋';
-        const isQuota = d.gateReason === 'quota';
-        const bc = isQuota ? '#ef4444' : '#FFA726';
+        const reasonLabel = GATE_REASON_LABEL[d.gateReason ?? ''] ?? '차단';
+        const badgeText = cd ? `⛔ ${reasonLabel} ${cd}` : `⛔ ${reasonLabel}`;
+        const isHardBlock = HARD_BLOCK_GATE_REASONS.has(d.gateReason ?? '');
+        const bc = isHardBlock ? '#ef4444' : '#FFA726';
         const bw = Array.from(badgeText).reduce((w, ch) => w + (/[가-힣⛔]/.test(ch) ? 7.2 : 4.2), 0) + 12;
         const bNodeR = d.id.startsWith('mirror:') ? NODE_R * 0.7 : NODE_R;
         const by = -bNodeR - 14;
@@ -3995,7 +4458,7 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
           if (providerLabel.empty()) {
             providerLabel = el.append('text').attr('class', 'team-provider-micro-label')
               .attr('text-anchor', 'middle')
-              .attr('y', TEAM_NODE_H / 2 - 4)
+              .attr('y', TEAM_CARD_LAYOUT.providerY)
               .attr('font-size', '5px')
               .attr('fill', '#22d3ee')
               .attr('font-family', "'JetBrains Mono', monospace");
@@ -4211,7 +4674,7 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
     // Session node status dot + IS active badge update
     const isNow = Date.now();
     const isActs = isMessagesRef.current;
-    const recentWindow = 20 * 60 * 1000; // 20분
+    const recentWindow = 24 * 60 * 60 * 1000; // 그래프 통신선 보존 창과 맞춘 최근 24시간
     // IS 활동 카운트 맵: sender → {count, isFleetStatus}
     const isCountMap = new Map<string, { count: number; isFleetStatus: boolean }>();
     for (const m of isActs) {
@@ -4310,7 +4773,7 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
       const isISEdge = d.id.startsWith('is-e:');
       const edgeFade = selectedId && !isSelectedEdge ? 0.06 : 1;
 
-      // IS 통신 엣지: 최근 통신이면 밝고 빠르게 흐르는 효과
+      // IS 통신 엣지: 최근 통신은 펄스, 과거 24시간 통신도 전용 색으로 관찰 가능하게 유지
       if (isISEdge) {
         const srcLabel = (d.source as SimNode).label?.toLowerCase() ?? '';
         const tgtLabel = (d.target as SimNode).label?.toLowerCase() ?? '';
@@ -4318,11 +4781,13 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
         const isDirectComm = recentCommPairs.has([srcLabel, tgtLabel].sort().join('↔'));
         const isActiveSender = recentCommSenders.has(srcLabel) || recentCommSenders.has(tgtLabel);
         const isRecentComm = isDirectComm || isActiveSender;
+        const isBroadcast = et === 'broadcast';
+        const communicationColor = isBroadcast ? '#FBBF24' : '#26C6DA';
         d3.select(this)
-          .attr('stroke', isRecentComm ? '#26C6DA' : active ? '#29B6F6aa' : '#ffffff44')
-          .attr('stroke-width', isRecentComm ? 2.0 : active ? 1.0 : 0.8)
-          .attr('stroke-dasharray', isRecentComm ? '6,3' : '3,5')
-          .attr('stroke-opacity', Math.max(edgeFade * (isRecentComm ? 0.9 : 0.5), 0.25))
+          .attr('stroke', communicationColor)
+          .attr('stroke-width', isRecentComm ? 2.0 : isBroadcast ? 1.1 : 1.3)
+          .attr('stroke-dasharray', isRecentComm ? '6,3' : isBroadcast ? '2,6' : '5,4')
+          .attr('stroke-opacity', Math.max(edgeFade * (isRecentComm ? 0.9 : isBroadcast ? 0.52 : 0.68), 0.28))
           .classed('comm-active', isRecentComm)
           .classed('edge-active', false);
         return;
@@ -4527,9 +4992,9 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
         onMouseMove={handleSvgMouseMove}
       />
 
-      {/* 실시간 활동 스트림 오버레이 (좌상단) */}
-      {Object.keys(liveActivities).length > 0 && (
-        <div style={{
+      {/* 실시간 활동 스트림 오버레이 (좌상단). HUD와 겹치지 않도록 상위 도크에서 명시적으로 연다. */}
+      {showLiveActivityFeed && Object.keys(liveActivities).length > 0 && (
+        <div className="graph-live-activity-feed" style={{
           position: 'absolute', top: 12, left: 12,
           display: 'flex', flexDirection: 'column', gap: 4,
           maxHeight: 200, overflowY: 'auto',
@@ -4566,8 +5031,8 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
         </div>
       )}
 
-      {/* 범례 */}
-      <div style={{
+      {/* 범례 — App HUD와 중복·겹침을 피하기 위해 필요할 때만 표시 */}
+      {showGraphLegend && <div style={{
         position: 'absolute', bottom: 16, left: 16,
         display: 'flex', flexDirection: 'column', gap: 6,
         background: '#08081488', backdropFilter: 'blur(6px)',
@@ -4580,6 +5045,8 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
         {[
           { color: '#29B6F6', label: '작업중 연결', dash: true, opacity: 1 },
           { color: '#5a6a80', label: '대기 연결', dash: true, opacity: 0.35 },
+          { color: '#26C6DA', label: 'inter-session', dash: true, opacity: 0.8 },
+          { color: '#FBBF24', label: '브로드캐스트', dash: true, opacity: 0.4 },
         ].map(({ color, label, dash, opacity }) => (
           <div key={label} style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
             <svg width="28" height="8">
@@ -4593,7 +5060,7 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
         <div style={{ color: '#7a8aaa', marginTop: 2, borderTop: '1px solid #2a2a4a', paddingTop: 4 }}>
           <span style={{ color: '#9aaabb' }}>arc</span> = 성공률
         </div>
-      </div>
+      </div>}
 
       {/* "?" 단축키 힌트 버튼 */}
       <div

@@ -1,0 +1,204 @@
+- generic [ref=e139]:
+  - generic [ref=e140]:
+    - generic [ref=e141]: NCO MESH
+    - generic [ref=e142]:
+      - button "Graph" [ref=e143] [cursor=pointer]
+      - button "업무보고" [ref=e144] [cursor=pointer]
+      - button "목표설정" [ref=e145] [cursor=pointer]
+      - button "성과보고" [ref=e146] [cursor=pointer]
+    - 'generic "로컬: 0 / 원격: 0" [ref=e147]': 에이전트 0
+    - generic [ref=e148]: 세션 0
+    - generic [ref=e149]: 작업중 0
+    - generic [ref=e150]: 태스크 0
+    - button "⟳ fleet" [ref=e151] [cursor=pointer]
+    - generic [ref=e152]: ⏱ 오후 8:15:16
+    - generic [ref=e153]: 업데이트 --
+    - generic [ref=e154]:
+      - button "+ 팀" [ref=e155] [cursor=pointer]
+      - button "+ 회사" [ref=e156] [cursor=pointer]
+      - button "⊡ fit" [ref=e157] [cursor=pointer]
+      - button "그래프 그룹 노드 일괄 접기" [ref=e158] [cursor=pointer]: ⊟ 그룹 접기
+      - button "그래프 그룹 노드 일괄 펼치기" [ref=e159] [cursor=pointer]: ⊞ 그룹 펼치기
+      - button "↺ 새로고침" [ref=e160] [cursor=pointer]
+      - button "⚙" [ref=e162] [cursor=pointer]
+    - generic "WebSocket 연결" [ref=e163]
+  - generic [ref=e164]:
+    - generic [ref=e165]:
+      - toolbar "그래프 오버레이 표시 제어" [ref=e166]:
+        - button "▸ HUD" [ref=e167] [cursor=pointer]
+        - button "▸ LIVE" [ref=e168] [cursor=pointer]
+        - button "▸ MEM" [ref=e169] [cursor=pointer]
+      - status:
+        - generic [ref=e170]:
+          - generic [ref=e171]: CONNECTION DELAY
+          - generic [ref=e172]: NCO 응답을 아직 받지 못했습니다
+          - paragraph [ref=e173]: 그래프와 통신 데이터는 마지막 정상 스냅샷을 유지하며, 백그라운드에서 계속 재연결합니다.
+          - button "지금 다시 시도" [active] [ref=e346] [cursor=pointer]
+    - generic "드래그하여 패널 너비 조절" [ref=e174]
+    - button "오른쪽 패널 접기" [expanded] [ref=e175] [cursor=pointer]: »
+    - generic [ref=e177]:
+      - generic [ref=e178]:
+        - button "A−" [ref=e179] [cursor=pointer]
+        - generic [ref=e180]: 100%
+        - button "A+" [ref=e181] [cursor=pointer]
+        - button "reset" [ref=e182] [cursor=pointer]
+        - button "▼ 전체 접기" [ref=e183] [cursor=pointer]
+      - generic [ref=e185]:
+        - region "통신 관제" [ref=e186]:
+          - generic [ref=e187]:
+            - button "통신 관제 접기" [expanded] [ref=e188] [cursor=pointer]:
+              - generic [ref=e189]: ▼
+              - generic [ref=e190]:
+                - text: COMMUNICATION
+                - generic [ref=e191]: (0 active · 0 messages)
+            - generic "WebSocket live feed connected" [ref=e192]: live
+          - generic [ref=e194]:
+            - generic [ref=e195]:
+              - generic [ref=e196]:
+                - generic [ref=e197]: SUBAGENT
+                - generic [ref=e198]: "0"
+              - generic [ref=e199]:
+                - generic [ref=e200]: DIRECT
+                - generic [ref=e201]: "0"
+              - generic [ref=e202]:
+                - generic [ref=e203]: BROADCAST
+                - generic [ref=e204]: "0"
+            - generic [ref=e205]: ROUTE LEGEND
+            - generic [ref=e206]:
+              - generic [ref=e207]: ⬢ parent task → subagent
+              - generic [ref=e208]: ⇢ inter-session DM
+              - generic [ref=e209]: ⋯ broadcast
+              - generic [ref=e210]: ● mesh heartbeat
+            - generic [ref=e211]:
+              - generic [ref=e212]: ACTIVE SUBAGENT LINEAGE
+              - generic [ref=e213]: 실행 중인 하위 에이전트 없음
+            - generic [ref=e214]:
+              - generic [ref=e215]: RECENT INTER-SESSION MESSAGES
+              - generic [ref=e216]: 수집된 inter-session 메시지 없음
+            - generic [ref=e217]:
+              - generic [ref=e218]: MESH HEARTBEATS
+              - generic [ref=e219]: mesh session source reports no sessions
+        - generic [ref=e220]:
+          - button "협업 섹션 접기" [expanded] [ref=e222] [cursor=pointer]:
+            - generic [ref=e223]: ▼
+            - generic [ref=e224]:
+              - text: COLLABORATION
+              - generic [ref=e225]: (3 active · 0 open)
+          - generic [ref=e227]:
+            - generic [ref=e228]:
+              - generic [ref=e229]:
+                - generic [ref=e230]: ACTIVE DISCUSSIONS
+                - generic [ref=e231]: "3"
+              - generic [ref=e232]:
+                - generic [ref=e233]: OPEN COLLABS
+                - generic [ref=e234]: "0"
+            - generic [ref=e235]:
+              - generic [ref=e236]: ACTIVE DISCUSSIONS
+              - generic [ref=e347]:
+                - generic [ref=e348]:
+                  - generic [ref=e349]: sess_OWW9pAUnQVyh0OEF
+                  - generic [ref=e350]: 방금
+                - generic [ref=e351]:
+                  - generic [ref=e352]: 0 participants
+                  - generic [ref=e353]: R1
+              - generic [ref=e237]:
+                - generic [ref=e238]:
+                  - generic [ref=e239]: "[회사 워크플로우 필수 토론] nco-self개선 회사 [목표] [HR DI…"
+                  - generic [ref=e240]: 1분 전
+                - generic [ref=e241]:
+                  - generic [ref=e242]: 3 participants
+                  - generic [ref=e243]: R1/3
+                - generic [ref=e244]: claude-code, opencode, codex
+                - generic [ref=e245]: "active: claude-code, opencode, codex"
+              - generic [ref=e246]:
+                - generic [ref=e247]:
+                  - generic [ref=e248]: "[회사 워크플로우 필수 토론] nco-self개선 회사 [목표] [HR DI…"
+                  - generic [ref=e249]: 1분 전
+                - generic [ref=e250]:
+                  - generic [ref=e251]: 3 participants
+                  - generic [ref=e252]: R1/3
+                - generic [ref=e253]: claude-code, opencode, codex
+                - generic [ref=e254]: "active: codex, claude-code, opencode"
+            - generic [ref=e255]:
+              - generic [ref=e256]: RECENT CONSENSUS
+              - generic [ref=e257]:
+                - generic [ref=e258]: 80%
+                - generic [ref=e259]: sess_S4XbcOGN39c4Npiz
+                - generic [ref=e260]: 1분 전
+            - generic [ref=e261]:
+              - generic [ref=e262]: ACTIVE LOCKS
+              - generic [ref=e263]: 활성 락 없음
+            - generic [ref=e264]:
+              - generic [ref=e265]: RECENT ACTIVITY
+              - generic [ref=e354]:
+                - generic [ref=e355]: discussion/provider_failed
+                - generic [ref=e356]:
+                  - generic [ref=e357]: sess_OWW9pAUnQVyh0OEF · R1 · claude-code
+                  - generic [ref=e358]: 방금
+              - generic [ref=e266]:
+                - generic [ref=e267]: discussion/provider_started
+                - generic [ref=e268]:
+                  - generic [ref=e269]: sess_UOgO3csaJUnfCfu7 · R1 · codex
+                  - generic [ref=e270]: 1분 전
+              - generic [ref=e271]:
+                - generic [ref=e272]: discussion/provider_started
+                - generic [ref=e273]:
+                  - generic [ref=e274]: sess_UOgO3csaJUnfCfu7 · R1 · opencode
+                  - generic [ref=e275]: 1분 전
+              - generic [ref=e276]:
+                - generic [ref=e277]: discussion/provider_started
+                - generic [ref=e278]:
+                  - generic [ref=e279]: sess_UOgO3csaJUnfCfu7 · R1 · claude-code
+                  - generic [ref=e280]: 1분 전
+              - generic [ref=e281]:
+                - generic [ref=e282]: discussion/round_started
+                - generic [ref=e283]:
+                  - generic [ref=e284]: sess_UOgO3csaJUnfCfu7 · R1/3
+                  - generic [ref=e285]: 1분 전
+              - generic [ref=e286]:
+                - generic [ref=e287]: discussion/started
+                - generic [ref=e288]:
+                  - generic [ref=e289]: "[회사 워크플로우 필수 토론] nco-self개선 회사 [목표] [HR DIRECTIVE] Improve team CLI 경험 설계팀 (cli-design, …"
+                  - generic [ref=e290]: 1분 전
+              - generic [ref=e291]:
+                - generic [ref=e292]: discussion/completed
+                - generic [ref=e293]:
+                  - generic [ref=e294]: sess_S4XbcOGN39c4Npiz
+                  - generic [ref=e295]: 1분 전
+              - generic [ref=e296]:
+                - generic [ref=e297]: discussion/round_completed
+                - generic [ref=e298]:
+                  - generic [ref=e299]: sess_S4XbcOGN39c4Npiz · R2 · 80%
+                  - generic [ref=e300]: 1분 전
+              - generic [ref=e301]:
+                - generic [ref=e302]: discussion/provider_completed
+                - generic [ref=e303]:
+                  - generic [ref=e304]: sess_S4XbcOGN39c4Npiz · R2 · ollama
+                  - generic [ref=e305]: 1분 전
+              - generic [ref=e306]:
+                - generic [ref=e307]: discussion/provider_started
+                - generic [ref=e308]:
+                  - generic [ref=e309]: sess_gtvOFys1wox4DcpS · R1 · opencode
+                  - generic [ref=e310]: 1분 전
+            - generic [ref=e316]: REST sync failed
+        - generic [ref=e317]: 노드를 클릭하면 상세 정보가 표시됩니다
+        - button "리더보드 섹션 접기" [expanded] [ref=e320] [cursor=pointer]:
+          - generic [ref=e321]: ▼
+          - generic [ref=e322]: LEADERBOARD
+        - generic [ref=e323]:
+          - generic [ref=e324]:
+            - button "태스크 타임라인 섹션 접기" [expanded] [ref=e325] [cursor=pointer]:
+              - generic [ref=e326]: ▼
+              - generic [ref=e327]: RECENT TASKS
+            - button "전체" [ref=e328] [cursor=pointer]
+            - button "▶" [ref=e329] [cursor=pointer]
+            - button "✗" [ref=e330] [cursor=pointer]
+            - button "✓" [ref=e331] [cursor=pointer]
+          - generic [ref=e332]: 태스크 없음
+        - generic [ref=e336]:
+          - button "세션 목록 섹션 접기" [expanded] [ref=e338] [cursor=pointer]:
+            - generic [ref=e339]: ▼
+            - generic [ref=e340]:
+              - text: SESSIONS
+              - generic [ref=e341]: (0)
+          - generic [ref=e342]: 세션 없음

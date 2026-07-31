@@ -1,0 +1,137 @@
+- generic [ref=e3]:
+  - generic [ref=e4]:
+    - generic [ref=e5]: NCO MESH
+    - generic [ref=e6]:
+      - button "Graph" [ref=e7] [cursor=pointer]
+      - button "업무보고" [ref=e8] [cursor=pointer]
+      - button "목표설정" [ref=e9] [cursor=pointer]
+      - button "성과보고" [active] [ref=e10] [cursor=pointer]
+    - 'generic "로컬: 9 / 원격: 0" [ref=e101]': 에이전트 9
+    - generic [ref=e12]: 세션 9
+    - 'generic "inter-session 연결 피어: nova-macstudio-claude-4, antigravity, codex-triad, nova-macstudio-claude-2, nova-macstudio-claude-6, nova-macstudio-claude-1, codex-browser-use-port, nova-macstudio-claude-3, nova-macstudio-claude-6-2, nova-macstudio-claude-7, nova-macstudio-claude-5, nova-macstudio-nova-1, nova-macstudio-nova-2" [ref=e102]': IS 13
+    - generic [ref=e13]: 작업중 2
+    - generic [ref=e14]: 태스크 0
+    - generic [ref=e103]:
+      - generic [ref=e104]: UP
+      - generic [ref=e105]: 3m
+      - generic [ref=e106]: ·
+      - generic [ref=e107]: 9/9↑
+      - generic [ref=e108]: ·
+      - generic [ref=e109]: 100%
+      - generic [ref=e110]: 30✓
+    - button "⟳ fleet" [ref=e15] [cursor=pointer]
+    - generic [ref=e111]: 100%
+    - generic [ref=e16]: ⏱ 오전 11:03:35
+    - generic [ref=e17]: 업데이트 오전 11:03:31
+    - button "+ 팀" [ref=e18] [cursor=pointer]
+    - button "+ 회사" [ref=e19] [cursor=pointer]
+    - button "⊡ fit" [ref=e20] [cursor=pointer]
+    - button "↺ 새로고침" [ref=e21] [cursor=pointer]
+    - button "⚠ 8" [ref=e115] [cursor=pointer]
+    - generic "WebSocket 연결" [ref=e100]
+  - generic [ref=e172]:
+    - generic [ref=e173]:
+      - heading "📊 성과 보고" [level=1] [ref=e174]
+      - generic [ref=e175]: 자동 지표(태스크 성공률·목표 달성률, 최근 14일) + 반성·개선 기록
+    - combobox [ref=e177]:
+      - option "NOVA AX그룹"
+      - option "SNS 블로그 회사"
+      - option "NOVA CLI 회사"
+      - option "nco-self개선 회사"
+      - option "리서치 컴퍼니 (Research Co.)"
+      - option "Computer Use 회사"
+      - option "Technology Porting Company"
+      - option "지식 다이어트 컴퍼니 (Knowledge Diet Co.)"
+      - option "NCO Triad Ultra Performance Company"
+      - option "NCO Web Scraping Company"
+      - option "SNS 블로그 홍보팀"
+      - option "콘텐츠 기획팀"
+      - option "품질 검수팀" [selected]
+      - option "CLI UI/UX 디자인팀"
+      - option "CLI 검증/QA팀"
+      - option "CLI 코어 개발팀"
+      - option "자가학습팀"
+      - option "자가개선팀"
+      - option "중복에러방지팀"
+      - option "Analytics Lead (analytics-lead)"
+      - option "Autonomy Controller (autonomy-controller)"
+      - option "Chief Financial Officer (cfo)"
+      - option "Collaboration Agent (ax-collab)"
+      - option "Discussion Lead (ax-discuss)"
+      - option "Governance Officer (governance-officer)"
+      - option "Legal Counsel (legal-counsel)"
+      - option "Sales Director (sales-director)"
+      - option "Security Agent (ax-security)"
+      - option "Team Lifecycle HR Director"
+      - option "Docs & Spec Agent (ax-docs)"
+      - option "Git Manager (ax-git)"
+      - option "Infrastructure Engineer (infra-engineer)"
+      - option "Marketing Lead (marketing-lead)"
+      - option "Research Agent (ax-research)"
+      - option "Support Lead (support-lead)"
+      - option "보안 전문가 Expert (ax-expert-보안-전문가)"
+      - option "리서치 기획·전략팀"
+      - option "탐색·수집팀 (Discovery)"
+      - option "분석·추론팀 (Analysis)"
+      - option "검증·팩트체크팀 (Verify)"
+      - option "집필·리포팅팀 (Report)"
+      - option "시각화·미디어팀 (Viz)"
+      - option "고품질 검수팀"
+      - option "Computer Use 제어 코디네이터팀"
+      - option "Computer Use 안전·감사팀"
+      - option "Computer Use 요청·대기·보고팀"
+      - option "01 Source Discovery"
+      - option "02 Safety and License"
+      - option "03 Recovery Checkpoint"
+      - option "04 Baseline Benchmark"
+      - option "05 Upgrade Regression"
+      - option "06 Improvement Debate"
+      - option "07 Value Gate Report"
+      - option "08 Migration Implementation"
+      - option "09 Post-migration Verification"
+      - option "옵시디언 데이터위생부"
+      - option "지식·메모리 감사부"
+      - option "루프·하네스 감사부"
+      - option "프로바이더·설정 감사부"
+      - option "프롬프트·지시 감사부"
+      - option "Triad Build & Verify"
+      - option "Triad Command & Judge"
+      - option "Triad Experience Challenge"
+      - option "01 Intake Strategy and Compliance"
+      - option "02 Source Discovery and Mapping"
+      - option "03 Static Extraction Implementation"
+      - option "04 Dynamic Browser Implementation"
+      - option "05 Data Analysis and Normalization"
+      - option "06 Verification and Data Quality"
+      - option "07 Reporting and Delivery"
+      - option "HR Incubator 2026-W30"
+    - generic [ref=e186]:
+      - generic [ref=e187]:
+        - generic [ref=e188]: 종합 성과점수
+        - generic [ref=e189]: 69점
+      - generic [ref=e190]:
+        - generic [ref=e191]: 태스크 성공률
+        - generic [ref=e192]: 49%
+      - generic [ref=e193]:
+        - generic [ref=e194]: 완료 / 실패
+        - generic [ref=e195]: 880 / 904
+      - generic [ref=e196]:
+        - generic [ref=e197]: 목표 달성률
+        - generic [ref=e198]: 100%
+      - generic [ref=e199]:
+        - generic [ref=e200]: 태스크 수(14d)
+        - generic [ref=e201]: "1784"
+    - generic [ref=e178]:
+      - generic [ref=e179]: 성과보고 기록 · 품질 검수팀 · 2026-07-24 (기록 시 위 지표가 스냅샷으로 저장됩니다)
+      - textbox "반성 — 무엇이 목표에 미달했고 왜인가?" [ref=e180]
+      - textbox "개선 — 다음 기간에 무엇을 바꿔 목표에 도달할 것인가?" [ref=e181]
+      - button "성과보고 기록" [ref=e182] [cursor=pointer]
+    - generic [ref=e183]:
+      - generic [ref=e184]: 기록된 성과보고 (1)
+      - generic [ref=e202]:
+        - generic [ref=e203]:
+          - generic [ref=e204]: 2026-07-23 11:57:34
+          - generic [ref=e205]: daily 2026-07-23
+          - generic [ref=e206]: 성공률 49% · 목표달성 0%
+        - generic [ref=e207]: 반성 일일 목표·성과보고 입력 누락 팀이 일부 발생했고, 조직 단위 집계·검증 타이밍이 팀별 완료와 어긋나는 경우가 있었다.
+        - generic [ref=e208]: 개선 조직 일일 마감 전 미입력 팀 자동 알림과 집계 체크리스트를 고정해 목표/성과보고 201 확인을 의무화한다.

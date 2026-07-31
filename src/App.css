@@ -38,7 +38,12 @@ html, body {
   display: flex;
   align-items: center;
   padding: 0 16px;
-  gap: 18px;
+  gap: 10px;
+}
+
+/* 시각적으로 조밀한 운영 화면이더라도 상단 조작은 최소 26px 높이를 유지한다. */
+.top-bar button {
+  min-height: 26px;
 }
 
 .top-bar-title {
@@ -59,8 +64,24 @@ html, body {
   color: #9a9ab0;
 }
 
+/* 상단 메뉴가 좁아질 때 한글 라벨이 글자 단위로 줄바꿈되는 것을 막는다. */
+.top-bar-navigation {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 2px;
+  margin-left: 2px;
+  padding: 2px;
+  border-radius: 4px;
+  background: #12122a;
+}
+.top-bar-nav-button {
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+
 .refresh-btn {
-  margin-left: auto;
+  margin-left: 0;
   background: none;
   border: 1px solid #2a2a4a;
   color: #555;
@@ -69,12 +90,42 @@ html, body {
   border-radius: 3px;
   cursor: pointer;
   font-family: inherit;
+  white-space: nowrap;
+  flex: 0 0 auto;
   transition: color 0.15s, border-color 0.15s;
 }
+
+/* 상단의 즉시 조작은 하나의 flex 그룹으로 유지한다. 각 버튼에 auto margin을 주면
+   좁은 폭에서 버튼이 글자 단위로 찌그러지는 문제가 생긴다. */
+.top-bar-actions {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 4px;
+  white-space: nowrap;
+}
+
+.top-bar-actions .refresh-btn {
+  margin: 0 !important;
+}
+.top-bar-actions button { min-width: 26px; }
 
 .refresh-btn:hover {
   color: #4CAF50;
   border-color: #4CAF5066;
+}
+
+/* 긴 한글 라벨은 aria-label/title로 유지하고, 좁은 데스크톱에서만 축약 표시 */
+.top-bar-btn-text { display: inline; }
+
+/* 키보드 탐색 시 브라우저 기본 outline과 일관된 포커스 링 */
+.top-bar button:focus-visible,
+.refresh-btn:focus-visible,
+.graph-overlay-dock button:focus-visible,
+.panel-collapse-toggle:focus-visible,
+.graph-layout-controls input[type='range']:focus-visible {
+  outline: 2px solid #a78bfa;
+  outline-offset: 2px;
 }
 
 .ws-dot {
@@ -89,6 +140,11 @@ html, body {
 .ws-dot.on {
   background: #4CAF50;
   box-shadow: 0 0 6px #4CAF5088;
+}
+.ws-dot.warn {
+  background: #f59e0b;
+  box-shadow: 0 0 7px #f59e0baa;
+  animation: breathe 1.6s ease-in-out infinite;
 }
 
 /* ── Main Layout ───────────────────── */
@@ -121,8 +177,8 @@ html, body {
 /* ── Panel Collapse Toggle ──────────── */
 .panel-collapse-toggle {
   align-self: center;
-  width: 16px;
-  height: 52px;
+  width: 28px;
+  height: 56px;
   flex-shrink: 0;
   background: #0d0d1e;
   border: 1px solid #2a2a4e;
@@ -140,6 +196,244 @@ html, body {
   color: #a78bfa;
   border-color: #8b5cf655;
   background: #12122a;
+}
+
+/* 오버레이는 고정으로 그래프를 가리지 않고, 작은 도크에서 필요한 것만 연다. */
+.graph-overlay-dock {
+  position: absolute;
+  top: 12px;
+  right: 14px;
+  z-index: 30;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 4px;
+  padding: 4px;
+  max-width: min(324px, calc(100% - 28px));
+  border: 1px solid #1c2940;
+  border-radius: 6px;
+  background: #070b13e8;
+}
+.graph-overlay-dock.with-memory { right: 242px; }
+.graph-overlay-dock button {
+  border: 1px solid #2a3851;
+  border-radius: 3px;
+  min-height: 28px;
+  padding: 4px 8px;
+  background: #0c1220;
+  color: #718198;
+  font: 9px/1 'JetBrains Mono', ui-monospace, monospace;
+  cursor: pointer;
+}
+.graph-overlay-dock button[aria-pressed='true'] { color: #c4b5fd; border-color: #8b5cf688; background: #1a1630; }
+.graph-overlay-dock button:hover { color: #e0e7ff; border-color: #a78bfa; }
+.graph-recovery-notice {
+  flex: 1 0 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-width: 0;
+  padding: 5px 6px 5px 8px;
+  border: 1px solid #f59e0b55;
+  border-left: 2px solid #fbbf24;
+  border-radius: 4px;
+  background: #2a1c0be8;
+  color: #fde68a;
+  font: 8px/1.25 'JetBrains Mono', ui-monospace, monospace;
+  white-space: nowrap;
+}
+.graph-recovery-notice span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.graph-recovery-notice button {
+  flex: 0 0 auto;
+  min-height: 24px;
+  padding: 3px 6px;
+  border-color: #fbbf2477;
+  color: #fef3c7;
+  background: #3a270d;
+}
+.graph-memory-overlay {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  z-index: 20;
+  pointer-events: none;
+}
+.graph-activity-ticker {
+  position: absolute;
+  bottom: 14px;
+  left: 270px;
+  right: 48px;
+  z-index: 10;
+  pointer-events: none;
+}
+.graph-hud-stack {
+  position: absolute;
+  top: 14px;
+  left: 340px;
+  z-index: 20;
+  display: grid;
+  gap: 6px;
+  width: 156px;
+}
+@media (min-width: 761px) and (max-width: 1200px) {
+  .graph-hud-stack { left: 14px; }
+  .graph-live-activity-feed {
+    top: 98px !important;
+    left: 14px !important;
+    max-width: min(300px, calc(100% - 250px));
+    max-height: 150px !important;
+  }
+  .graph-hud-stack.with-activity { top: 260px !important; }
+}
+.graph-hud-stack.with-activity { top: 220px; }
+
+/* 그래프 선의 의미를 HUD 안에서 해석한다. */
+.graph-communication-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 9px;
+  max-width: 100%;
+  padding: 5px 7px;
+  border: 1px solid #1c2940;
+  border-radius: 5px;
+  background: #070b13df;
+  color: #8b9aad;
+  font: 9px/1.2 'JetBrains Mono', ui-monospace, monospace;
+  pointer-events: none;
+}
+.graph-communication-legend span { display: inline-flex; align-items: center; gap: 4px; }
+.legend-line { display: inline-block; width: 12px; border-top: 2px solid currentColor; }
+.legend-subagent { color: #a78bfa; border-top-style: solid; }
+.legend-direct { color: #26c6da; border-top-style: dashed; }
+.legend-broadcast { color: #fbbf24; border-top-style: dotted; }
+.legend-task { color: #29b6f6; border-top-style: dashed; }
+.graph-communication-status {
+  padding: 5px 7px;
+  border: 1px solid #1c2940;
+  border-left: 2px solid #26c6da;
+  border-radius: 5px;
+  background: #070b13df;
+  color: #8b9aad;
+  font: 8px/1.45 'JetBrains Mono', ui-monospace, monospace;
+  pointer-events: none;
+}
+.graph-communication-status-title { display: flex; gap: 8px; color: #26c6da; letter-spacing: .6px; }
+.graph-communication-status-title span:last-child { color: #65758a; }
+.graph-communication-status > div:last-child { display: flex; gap: 7px; }
+.graph-comm-direct { color: #26c6da; }
+.graph-comm-broadcast { color: #fbbf24; }
+.graph-comm-last { color: #65758a; }
+
+/* 레이아웃을 손대지 않고도 운영자가 간격·움직임·확대 배율을 즉시 조절하는 패널. */
+.graph-layout-controls {
+  width: 156px;
+  padding: 6px 8px 7px;
+  border: 1px solid #1c2940;
+  border-left: 2px solid #a78bfa;
+  border-radius: 5px;
+  background: #070b13df;
+  color: #9aa8bd;
+  font: 8px/1.25 'JetBrains Mono', ui-monospace, monospace;
+}
+.graph-layout-controls-title {
+  margin-bottom: 4px;
+  color: #c4b5fd;
+  font-size: 8px;
+  letter-spacing: .75px;
+}
+.graph-layout-controls label {
+  display: grid;
+  grid-template-columns: 38px 30px 1fr;
+  align-items: center;
+  gap: 3px;
+  min-height: 28px;
+  cursor: pointer;
+}
+.graph-layout-controls output { color: #7dd3fc; text-align: right; }
+.graph-layout-controls input[type='range'] {
+  width: 100%;
+  min-width: 0;
+  height: 20px;
+  accent-color: #a78bfa;
+  cursor: ew-resize;
+}
+
+@media (max-width: 760px) {
+  /* 좁은 화면에서는 오른쪽 관제면을 캔버스 위에서 열어 그래프의 시작 폭을 보존한다. */
+  .main-layout { position: relative; }
+  .main-layout.right-panel-open .graph-overlay-dock,
+  .main-layout.right-panel-open .graph-memory-overlay,
+  .main-layout.right-panel-open .graph-hud-stack,
+  .main-layout.right-panel-open .graph-activity-ticker,
+  .main-layout.right-panel-open .graph-live-activity-feed,
+  .main-layout.right-panel-open .graph-working-now {
+    display: none !important;
+    pointer-events: none;
+  }
+  .panel-resize-handle { display: none; }
+  .right-panel-container.is-open {
+    position: absolute !important;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 40;
+    width: min(86vw, 340px) !important;
+    max-width: none;
+    box-shadow: -14px 0 32px #00000066;
+  }
+  .right-panel-container.is-collapsed {
+    position: absolute !important;
+    right: 0;
+    width: 0 !important;
+    border: 0;
+  }
+  .panel-collapse-toggle {
+    position: absolute;
+    top: 50%;
+    right: 8px;
+    z-index: 41;
+    transform: translateY(-50%);
+    width: 32px;
+    min-height: 48px;
+    border-radius: 6px 0 0 6px;
+    box-shadow: 0 6px 18px #00000055;
+  }
+  .panel-collapse-toggle.is-open { right: min(86vw, 340px); }
+  .top-bar {
+    height: 40px;
+    padding: 0 8px;
+    gap: 6px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .top-bar::-webkit-scrollbar { display: none; }
+  .top-bar-stat { flex: 0 0 auto; }
+  .graph-overlay-dock.with-memory { right: 14px; top: 46px; }
+  .graph-memory-overlay { transform: scale(.84); transform-origin: top right; }
+  .graph-hud-stack { left: 14px; top: 52px; }
+  .graph-hud-stack.with-activity { top: 220px; }
+  .graph-activity-ticker { left: 14px; right: 48px; }
+}
+
+/* MEM+HUD 동시 펼침 시 우상단 도크·메모리 패널 겹침 방지 */
+@media (max-width: 480px) {
+  .graph-overlay-dock {
+    top: auto;
+    bottom: 12px;
+    left: 14px;
+    right: auto;
+  }
+  .graph-overlay-dock.with-memory {
+    top: auto;
+    bottom: 12px;
+    left: 14px;
+    right: auto;
+  }
 }
 
 /* ── Graph Canvas ──────────────────── */
@@ -174,6 +468,28 @@ html, body {
 }
 
 /* ── Loading ───────────────────────── */
+.route-loading-shell {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(circle at 50% 35%, #151a34 0, #0b0c19 56%, #080913 100%);
+}
+.route-loading-card {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 36px;
+  padding: 8px 11px;
+  border: 1px solid #263451;
+  border-left: 2px solid #22d3ee;
+  border-radius: 5px;
+  background: #0d1223e8;
+  color: #b9c8dd;
+  box-shadow: 0 14px 44px #0000004d;
+  font: 10px/1.3 'JetBrains Mono', ui-monospace, monospace;
+}
+.route-loading-signal { color: #22d3ee; animation: breathe 1.35s ease-in-out infinite; }
 .loading-overlay {
   position: absolute;
   inset: 0;
@@ -184,10 +500,47 @@ html, body {
   z-index: 10;
 }
 
+.graph-empty-state {
+  width: min(360px, calc(100% - 48px));
+  padding: 18px 20px;
+  border: 1px solid #24334b;
+  border-radius: 8px;
+  background: linear-gradient(135deg, #0a1020ef, #0b0d1ce8);
+  box-shadow: 0 16px 52px #00000055;
+  color: #9aa8bd;
+  font: 11px/1.55 'JetBrains Mono', ui-monospace, monospace;
+  pointer-events: auto;
+  text-align: left;
+}
+.graph-empty-state.is-unavailable { border-left: 3px solid #f59e0b; }
+.graph-empty-state-kicker {
+  margin-bottom: 5px;
+  color: #718198;
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 1.25px;
+}
+.graph-empty-state.is-unavailable .graph-empty-state-kicker { color: #fbbf24; }
+.graph-empty-state-title {
+  color: #dbeafe;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: -.2px;
+}
+.graph-empty-state p { margin: 8px 0 13px; color: #718198; }
+.graph-empty-state button {
+  border: 1px solid #3c526f;
+  border-radius: 4px;
+  padding: 5px 8px;
+  background: #111b2d;
+  color: #bfdbfe;
+  font: inherit;
+  font-size: 9px;
+  cursor: pointer;
+}
+.graph-empty-state button:hover { border-color: #7dd3fc; color: #e0f2fe; }
 .loading-text {
-  color: #2a2a4e;
-  font-size: 14px;
-  letter-spacing: 2px;
+  color: #b6c5da;
   animation: breathe 2s ease-in-out infinite;
 }
 
@@ -230,6 +583,20 @@ html, body {
   }
 }
 
+/* 그래프 작업 공간을 우선한다. 보조 운영 지표는 좁은·중간 데스크톱(≤1480)에서 감춘다. */
+@media (min-width: 801px) and (max-width: 1480px) {
+  .top-bar { gap: 7px; padding: 0 10px; }
+  .top-bar-navigation { margin-left: 0; }
+  .top-bar-optional { display: none !important; }
+  .top-bar-stat--updated { display: none; }
+  .top-bar-btn-text { display: none; }
+  .top-bar-actions .refresh-btn { padding: 3px 7px; font-size: 9px; }
+}
+
+@media (max-width: 800px) {
+  .top-bar-optional { display: none !important; }
+}
+
 /* RightPanel responsive shrink — 캡은 컨테이너에 적용해야 패널이 오른쪽 끝에 붙는다.
    (내부 .right-panel-responsive에 걸면 컨테이너 width:panelWidth와 어긋나 오른쪽 여백 발생) */
 @media (max-width: 1200px) {
@@ -251,6 +618,7 @@ html, body {
   scrollbar-width: thin;
   scrollbar-color: #2a2a4e transparent;
 }
+.right-panel-container.is-collapsed .right-panel-responsive { display: none; }
 .right-panel-responsive::-webkit-scrollbar {
   width: 4px;
   background: transparent;
