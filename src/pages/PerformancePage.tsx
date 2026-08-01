@@ -29,9 +29,23 @@ interface ReportMetrics {
   goal?: { attainmentPct?: number };
 }
 interface PerfReport {
-  id: string; period: string; periodKey: string; createdAt: string;
+  id: string; subjectKind: 'organization' | 'team'; subjectId: string;
+  period: string; periodKey: string; createdAt: string;
   metrics: ReportMetrics | null;
   reflection: string | null; improvement: string | null;
+  reportStage: 'submission' | 'final' | 'system_snapshot' | 'legacy';
+  reporterKind: 'organization' | 'team' | null; reporterId: string | null;
+  evaluatorKind: 'organization' | 'team' | null; evaluatorId: string | null;
+  sourceReportId: string | null; resultSummary: string | null;
+  assignmentId: string | null;
+}
+interface PerformanceAssignment {
+  id: string; goalId: string; subjectKind: 'organization' | 'team'; subjectId: string;
+  period: 'daily' | 'weekly' | 'monthly'; periodKey: string;
+  status: 'submission_requested' | 'final_requested' | 'completed' | 'cancelled';
+  requestedByKind: 'organization' | 'team'; requestedById: string;
+  evaluatorKind: 'organization' | 'team'; evaluatorId: string;
+  submissionReportId: string | null; resultReportId: string | null;
 }
 
 const C = {
@@ -39,7 +53,6 @@ const C = {
   accent: '#22c3a6', good: '#2fbf71', warn: '#e0a53a', bad: '#e05a52', chip: '#20203a',
 };
 function scoreColor(v: number): string { return v >= 90 ? C.good : v >= 70 ? C.accent : v >= 50 ? C.warn : C.bad; }
-function todayKst(): string { return new Date(Date.now() + 9 * 3600_000).toISOString().slice(0, 10); }
 function metricSnapshot(metrics: ReportMetrics | null): { successRate: number | null; goalAttainment: number | null } {
   return {
     successRate: metrics?.successRate ?? metrics?.execution?.successRatePct ?? null,
@@ -55,12 +68,28 @@ export default function PerformancePage() {
   const [subjectId, setSubjectId] = useState('');
   const [perf, setPerf] = useState<Perf | null>(null);
   const [reports, setReports] = useState<PerfReport[]>([]);
+  const [assignments, setAssignments] = useState<PerformanceAssignment[]>([]);
+  const [assignmentId, setAssignmentId] = useState('');
   const [reflection, setReflection] = useState('');
   const [improvement, setImprovement] = useState('');
   const [saving, setSaving] = useState(false);
+  const [finalizingId, setFinalizingId] = useState<string | null>(null);
+  const [finalDrafts, setFinalDrafts] = useState<Record<string, string>>({});
   const [err, setErr] = useState<string | null>(null);
 
   const subject = useMemo(() => subjects.find(s => s.id === subjectId) ?? null, [subjects, subjectId]);
+  const pendingAssignments = useMemo(
+    () => assignments.filter(assignment => assignment.status === 'submission_requested'),
+    [assignments],
+  );
+  const selectedAssignment = useMemo(
+    () => pendingAssignments.find(assignment => assignment.id === assignmentId) ?? null,
+    [assignmentId, pendingAssignments],
+  );
+  const finalizedSourceIds = useMemo(
+    () => new Set(reports.filter(report => report.reportStage === 'final' && report.sourceReportId).map(report => report.sourceReportId as string)),
+    [reports],
+  );
 
   useEffect(() => {
     Promise.all([
@@ -83,19 +112,63 @@ export default function PerformancePage() {
       .then(d => setPerf(d.error ? null : d)).catch(() => setErr('성과 지표를 불러오지 못했습니다'));
     fetch(`/api/performance/reports?subjectId=${encodeURIComponent(subjectId)}`).then(r => r.json())
       .then(d => setReports(d.reports ?? [])).catch(() => {});
+    fetch(`/api/performance/assignments?subjectId=${encodeURIComponent(subjectId)}`).then(r => r.json())
+      .then(d => {
+        const next = (d.assignments ?? []) as PerformanceAssignment[];
+        setAssignments(next);
+        const pending = next.filter(assignment => assignment.status === 'submission_requested');
+        setAssignmentId(previous => pending.some(assignment => assignment.id === previous)
+          ? previous
+          : pending[0]?.id ?? '');
+      }).catch(() => { setAssignments([]); setAssignmentId(''); });
   }, [subjectId]);
   useEffect(() => { load(); }, [load]);
 
   const saveReport = async () => {
-    if (!subject) return;
+    if (!subject || !selectedAssignment) return;
     setSaving(true); setErr(null);
     const res = await fetch('/api/performance/reports', {
       method: 'POST', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ subjectId: subject.id, period: 'daily', periodKey: todayKst(), reflection: reflection.trim(), improvement: improvement.trim() }),
+      body: JSON.stringify({
+        subjectId: subject.id,
+        assignmentId: selectedAssignment.id,
+        reportStage: 'submission',
+        reporterKind: subject.kind,
+        reporterId: subject.id,
+        reflection: reflection.trim(),
+        improvement: improvement.trim(),
+      }),
     });
     setSaving(false);
     if (res.ok) { setReflection(''); setImprovement(''); load(); }
-    else setErr('성과보고 기록 실패');
+    else setErr((await res.json().catch(() => null))?.error ?? '성과보고 기록 실패');
+  };
+
+  const finalizeReport = async (report: PerfReport) => {
+    const resultSummary = (finalDrafts[report.id] ?? '').trim();
+    const assignment = assignments.find(candidate => candidate.id === report.assignmentId);
+    const hrEvaluator = assignment
+      ? subjects.find(candidate => candidate.kind === assignment.evaluatorKind && candidate.id === assignment.evaluatorId) ?? null
+      : null;
+    if (!hrEvaluator || !resultSummary) return;
+    setFinalizingId(report.id); setErr(null);
+    const res = await fetch('/api/performance/reports', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        reportStage: 'final',
+        sourceReportId: report.id,
+        evaluatorKind: hrEvaluator.kind,
+        evaluatorId: hrEvaluator.id,
+        resultSummary,
+      }),
+    });
+    setFinalizingId(null);
+    if (res.ok) {
+      setFinalDrafts(previous => ({ ...previous, [report.id]: '' }));
+      load();
+    } else {
+      setErr((await res.json().catch(() => null))?.error ?? 'HR 최종 결과보고서 기록 실패');
+    }
   };
 
   const Metric = ({ label, value, suffix, color, detail, title }: {
@@ -125,7 +198,7 @@ export default function PerformancePage() {
     >
       <div style={{ display: 'flex', alignItems: 'baseline', gap: 14, marginBottom: 4 }}>
         <h1 style={{ fontSize: 20, margin: 0, fontWeight: 700 }}>📊 성과 보고</h1>
-        <span style={{ color: C.sub, fontSize: 12 }}>최근 14일 태스크 지표 + 현재 활성 목표 KPI + 반성·개선 기록</span>
+        <span style={{ color: C.sub, fontSize: 12 }}>수행 주체의 1차 성과보고 → 별도 HR 팀의 최종 결과보고</span>
       </div>
 
       <div style={{ margin: '16px 0' }}>
@@ -222,16 +295,27 @@ export default function PerformancePage() {
         </>
       )}
 
-      {/* 반성·개선 기록 */}
+      {/* 수행 주체의 1차 보고 */}
       <div style={{ background: C.panel, border: `1px dashed ${C.line}`, borderRadius: 10, padding: '14px 16px', marginBottom: 18 }}>
-        <div style={{ fontSize: 12, color: C.sub, marginBottom: 10 }}>성과보고 기록 · {subject?.name ?? ''} · {todayKst()} (기록 시 위 지표가 스냅샷으로 저장됩니다)</div>
+        <div style={{ fontSize: 12, color: C.sub, marginBottom: 10 }}>
+          1차 성과보고 · 수행 주체: {subject?.name ?? ''} · Nova-AX HR 요청 {pendingAssignments.length}건
+        </div>
+        <select value={assignmentId} onChange={event => setAssignmentId(event.target.value)}
+          style={{ width: '100%', background: C.bg, color: C.ink, border: `1px solid ${C.line}`, borderRadius: 6, padding: '7px 9px', fontSize: 11, marginBottom: 8 }}>
+          {pendingAssignments.length === 0 && <option value="">제출 대기 중인 HR 성과보고 요청 없음</option>}
+          {pendingAssignments.map(assignment => (
+            <option key={assignment.id} value={assignment.id}>
+              {assignment.period} {assignment.periodKey} · 요청 {assignment.requestedById} · 최종평가 {assignment.evaluatorId}
+            </option>
+          ))}
+        </select>
         <textarea placeholder="반성 — 무엇이 목표에 미달했고 왜인가?" value={reflection} onChange={e => setReflection(e.target.value)}
           style={{ width: '100%', minHeight: 54, background: C.bg, color: C.ink, border: `1px solid ${C.line}`, borderRadius: 6, padding: '8px 10px', fontSize: 12, boxSizing: 'border-box', resize: 'vertical', marginBottom: 8, fontFamily: 'inherit' }} />
         <textarea placeholder="개선 — 다음 기간에 무엇을 바꿔 목표에 도달할 것인가?" value={improvement} onChange={e => setImprovement(e.target.value)}
           style={{ width: '100%', minHeight: 54, background: C.bg, color: C.ink, border: `1px solid ${C.line}`, borderRadius: 6, padding: '8px 10px', fontSize: 12, boxSizing: 'border-box', resize: 'vertical', marginBottom: 10, fontFamily: 'inherit' }} />
-        <button onClick={saveReport} disabled={saving || !subject}
-          style={{ background: subject ? C.accent : C.chip, color: '#04231d', fontWeight: 700, border: 'none', borderRadius: 6, padding: '8px 18px', fontSize: 12, cursor: subject ? 'pointer' : 'default' }}>
-          {saving ? '기록 중…' : '성과보고 기록'}
+        <button onClick={saveReport} disabled={saving || !subject || !selectedAssignment}
+          style={{ background: selectedAssignment ? C.accent : C.chip, color: '#04231d', fontWeight: 700, border: 'none', borderRadius: 6, padding: '8px 18px', fontSize: 12, cursor: selectedAssignment ? 'pointer' : 'default' }}>
+          {saving ? '제출 중…' : '수행 주체 보고 제출'}
         </button>
       </div>
 
@@ -241,6 +325,10 @@ export default function PerformancePage() {
         {reports.length === 0 && <div style={{ color: C.sub, fontSize: 12 }}>아직 기록된 성과보고가 없습니다.</div>}
         {reports.map(r => {
           const snapshot = metricSnapshot(r.metrics);
+          const reportAssignment = assignments.find(assignment => assignment.id === r.assignmentId);
+          const assignedEvaluator = reportAssignment
+            ? subjects.find(candidate => candidate.kind === reportAssignment.evaluatorKind && candidate.id === reportAssignment.evaluatorId) ?? null
+            : null;
           return (
           <div key={r.id} style={{ background: C.panel, border: `1px solid ${C.line}`, borderRadius: 8, padding: '11px 14px' }}>
             <div style={{ display: 'flex', gap: 10, alignItems: 'center', fontSize: 11, color: C.sub }}>
@@ -254,10 +342,37 @@ export default function PerformancePage() {
                 fontWeight: 700,
                 textShadow: '0 1px 1px #090914',
               }}>{r.period} {r.periodKey}</span>
+              <span style={{ color: r.reportStage === 'final' ? C.good : r.reportStage === 'submission' ? C.accent : C.sub }}>
+                {r.reportStage === 'final' ? 'HR 최종' : r.reportStage === 'submission' ? '수행자 제출' : r.reportStage === 'system_snapshot' ? '시스템 스냅샷' : '과거 기록'}
+              </span>
               {r.metrics && <span style={{ marginLeft: 'auto' }}>성공률 {displayPercent(snapshot.successRate)} · 목표달성 {displayPercent(snapshot.goalAttainment)}</span>}
+            </div>
+            <div style={{ fontSize: 10, color: C.sub, marginTop: 5 }}>
+              보고자 {r.reporterId ?? '미식별'}{r.evaluatorId ? ` · 최종평가자 ${r.evaluatorId}` : ''}
             </div>
             {r.reflection && <div style={{ fontSize: 12, marginTop: 7 }}><span style={{ color: C.warn }}>반성</span> {r.reflection}</div>}
             {r.improvement && <div style={{ fontSize: 12, marginTop: 4 }}><span style={{ color: C.good }}>개선</span> {r.improvement}</div>}
+            {r.resultSummary && <div style={{ fontSize: 12, marginTop: 7 }}><span style={{ color: C.good }}>HR 최종 결과</span> {r.resultSummary}</div>}
+            {r.reportStage === 'submission' && !finalizedSourceIds.has(r.id) && (
+              <div style={{ marginTop: 10, borderTop: `1px solid ${C.line}`, paddingTop: 9 }}>
+                <div style={{ color: C.sub, fontSize: 10, marginBottom: 6 }}>
+                  최종평가자: {assignedEvaluator?.name ?? reportAssignment?.evaluatorId ?? '배정된 HR 팀 없음'}
+                </div>
+                <textarea
+                  placeholder="HR 최종 성과 결과와 판정 근거…"
+                  value={finalDrafts[r.id] ?? ''}
+                  onChange={event => setFinalDrafts(previous => ({ ...previous, [r.id]: event.target.value }))}
+                  style={{ width: '100%', minHeight: 48, background: C.bg, color: C.ink, border: `1px solid ${C.line}`, borderRadius: 6, padding: '7px 9px', fontSize: 11, boxSizing: 'border-box', resize: 'vertical', fontFamily: 'inherit' }}
+                />
+                <button
+                  onClick={() => finalizeReport(r)}
+                  disabled={!assignedEvaluator || !(finalDrafts[r.id] ?? '').trim() || finalizingId === r.id}
+                  style={{ marginTop: 6, background: C.good, color: '#061c10', fontWeight: 700, border: 'none', borderRadius: 6, padding: '6px 12px', fontSize: 11, cursor: 'pointer' }}
+                >
+                  {finalizingId === r.id ? '최종화 중…' : 'HR 최종 결과보고서 작성'}
+                </button>
+              </div>
+            )}
           </div>
           );
         })}

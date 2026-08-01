@@ -17,6 +17,8 @@ interface Goal {
   note: string | null;
   direction?: 'increase' | 'decrease';
   attainment: number;
+  setterKind: 'organization' | 'team' | 'legacy' | null;
+  setterId: string | null;
 }
 interface Subject { id: string; name: string; kind: 'organization' | 'team' }
 
@@ -53,6 +55,7 @@ export default function GoalsPage() {
   const [subjects, setSubjects] = useState<Subject[]>([]);
   const [subjectId, setSubjectId] = useState<string>('');
   const [period, setPeriod] = useState<Period>('daily');
+  const [setterId, setSetterId] = useState<string>('');
   const [goals, setGoals] = useState<Goal[]>([]);
   const [loading, setLoading] = useState(false);
   const [err, setErr] = useState<string | null>(null);
@@ -75,8 +78,25 @@ export default function GoalsPage() {
       ];
       setSubjects(list);
       if (!subjectId && list.length) setSubjectId(list[0].id);
+      if (!setterId && list.length) {
+        setSetterId(list.find(s => s.id === 'team_hr-director')?.id ?? list[0].id);
+      }
     });
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
+
+  const eligibleSetters = useMemo(
+    () => subjects.filter(candidate => !subject || candidate.kind !== subject.kind || candidate.id !== subject.id),
+    [subjects, subject],
+  );
+  useEffect(() => {
+    if (!eligibleSetters.length) return;
+    if (!eligibleSetters.some(candidate => candidate.id === setterId)) {
+      const preferredSetterId = subject?.id === 'team_hr-director'
+        ? 'team_gov-government-hr'
+        : 'team_hr-director';
+      setSetterId(eligibleSetters.find(candidate => candidate.id === preferredSetterId)?.id ?? eligibleSetters[0].id);
+    }
+  }, [eligibleSetters, setterId, subject]);
 
   const loadGoals = useCallback(() => {
     if (!subjectId) return;
@@ -90,26 +110,40 @@ export default function GoalsPage() {
   useEffect(() => { loadGoals(); }, [loadGoals]);
 
   const addGoal = async () => {
-    if (!form.title.trim() || !subject) return;
+    const setter = eligibleSetters.find(candidate => candidate.id === setterId);
+    if (!form.title.trim() || !subject || !setter) return;
     const res = await fetch('/api/goals', {
       method: 'POST', headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
         subjectKind: subject.kind, subjectId: subject.id, period, periodKey,
+        setterKind: setter.kind, setterId: setter.id,
         title: form.title.trim(), metric: form.metric.trim() || null, direction: form.direction,
         targetValue: form.target ? Number(form.target) : null, unit: form.unit.trim() || null,
       }),
     });
     if (res.ok) { setForm({ title: '', metric: '', target: '', unit: '', direction: 'increase' }); loadGoals(); }
-    else setErr('목표 생성 실패');
+    else setErr((await res.json().catch(() => null))?.error ?? '목표 생성 실패');
   };
-  const patchGoal = async (id: string, patch: Record<string, unknown>) => {
-    const res = await fetch(`/api/goals/${id}`, { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(patch) });
+  const patchGoal = async (goal: Goal, patch: Record<string, unknown>, actorRole: 'subject' | 'setter') => {
+    const actor = actorRole === 'subject'
+      ? subject
+      : subjects.find(candidate => candidate.kind === goal.setterKind && candidate.id === goal.setterId) ?? null;
+    if (!actor) { setErr('이 목표의 책임 주체를 확인할 수 없습니다'); return; }
+    const res = await fetch(`/api/goals/${goal.id}`, {
+      method: 'PATCH', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ ...patch, actorKind: actor.kind, actorId: actor.id }),
+    });
     if (res.ok) loadGoals();
+    else setErr((await res.json().catch(() => null))?.error ?? '목표 수정 실패');
   };
-  const delGoal = async (id: string) => {
+  const delGoal = async (goal: Goal) => {
     if (!window.confirm('이 목표를 삭제할까요?')) return;
-    await fetch(`/api/goals/${id}`, { method: 'DELETE' });
-    loadGoals();
+    const setter = subjects.find(candidate => candidate.kind === goal.setterKind && candidate.id === goal.setterId);
+    if (!setter) { setErr('기록된 목표 설정자만 삭제할 수 있습니다'); return; }
+    const query = new URLSearchParams({ actorKind: setter.kind, actorId: setter.id });
+    const res = await fetch(`/api/goals/${goal.id}?${query}`, { method: 'DELETE' });
+    if (res.ok) loadGoals();
+    else setErr((await res.json().catch(() => null))?.error ?? '목표 삭제 실패');
   };
 
   const overall = goals.length ? Math.round(goals.reduce((s, g) => s + g.attainment, 0) / goals.length) : 0;
@@ -163,9 +197,12 @@ export default function GoalsPage() {
               <div style={{ flex: 1, minWidth: 0 }}>
                 <div style={{ fontSize: 13, fontWeight: 600 }}>{g.title}</div>
                 {g.metric && <div style={{ fontSize: 10.5, color: C.sub, marginTop: 2 }}>지표: {g.metric}</div>}
+                <div style={{ fontSize: 10, color: C.sub, marginTop: 2 }}>
+                  설정자: {subjects.find(candidate => candidate.kind === g.setterKind && candidate.id === g.setterId)?.name ?? g.setterId ?? '과거 기록(미식별)'}
+                </div>
               </div>
               <span style={{ fontSize: 16, fontWeight: 700, color: barColor(g.attainment), fontVariantNumeric: 'tabular-nums' }}>{g.attainment}%</span>
-              <button onClick={() => delGoal(g.id)} title="삭제"
+              <button onClick={() => delGoal(g)} title="기록된 설정자 권한으로 삭제"
                 style={{ background: 'transparent', color: C.sub, border: `1px solid ${C.line}`, borderRadius: 5, padding: '3px 7px', fontSize: 10, cursor: 'pointer' }}>✕</button>
             </div>
             {/* 진척 바 */}
@@ -176,10 +213,10 @@ export default function GoalsPage() {
             <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginTop: 9, fontSize: 11, flexWrap: 'wrap' }}>
               <span style={{ color: C.sub }}>현재</span>
               <input type="number" defaultValue={g.currentValue}
-                onBlur={e => { const v = Number(e.target.value); if (v !== g.currentValue) patchGoal(g.id, { currentValue: v }); }}
+                onBlur={e => { const v = Number(e.target.value); if (v !== g.currentValue) patchGoal(g, { currentValue: v }, 'subject'); }}
                 style={{ width: 74, background: C.bg, color: C.ink, border: `1px solid ${C.line}`, borderRadius: 5, padding: '4px 6px', fontSize: 11 }} />
               <span style={{ color: C.sub }}>{g.direction === 'decrease' ? '↓' : '↑'} 목표 {g.targetValue ?? '—'} {g.unit ?? ''}</span>
-              <select value={g.status} onChange={e => patchGoal(g.id, { status: e.target.value })}
+              <select value={g.status} onChange={e => patchGoal(g, { status: e.target.value }, 'setter')}
                 style={{ marginLeft: 'auto', background: C.bg, color: C.ink, border: `1px solid ${C.line}`, borderRadius: 5, padding: '4px 6px', fontSize: 11 }}>
                 <option value="active">진행중</option>
                 <option value="met">달성</option>
@@ -189,7 +226,7 @@ export default function GoalsPage() {
             </div>
             {/* 반성/개선 메모 */}
             <input placeholder="반성·개선 메모…" defaultValue={g.note ?? ''}
-              onBlur={e => { const v = e.target.value.trim(); if (v !== (g.note ?? '')) patchGoal(g.id, { note: v }); }}
+              onBlur={e => { const v = e.target.value.trim(); if (v !== (g.note ?? '')) patchGoal(g, { note: v }, 'subject'); }}
               style={{ width: '100%', marginTop: 8, background: C.bg, color: C.ink, border: `1px solid ${C.line}`, borderRadius: 5, padding: '5px 8px', fontSize: 11, boxSizing: 'border-box' }} />
           </div>
         ))}
@@ -199,6 +236,10 @@ export default function GoalsPage() {
       <div style={{ background: C.panel, border: `1px dashed ${C.line}`, borderRadius: 8, padding: '12px 14px', marginTop: 14 }}>
         <div style={{ fontSize: 11, color: C.sub, marginBottom: 8 }}>새 목표 추가 · {subject?.name ?? '대상 선택'} · {PERIODS.find(p => p.key === period)?.label} ({periodKey})</div>
         <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+          <select value={setterId} onChange={e => setSetterId(e.target.value)} title="목표 설정 책임 주체"
+            style={{ flex: '1 1 190px', background: C.bg, color: C.ink, border: `1px solid ${C.line}`, borderRadius: 6, padding: '7px 8px', fontSize: 12 }}>
+            {eligibleSetters.map(candidate => <option key={`${candidate.kind}:${candidate.id}`} value={candidate.id}>설정: {candidate.name}</option>)}
+          </select>
           <input placeholder="목표 (예: 태스크 성공률 95% 달성)" value={form.title} onChange={e => setForm({ ...form, title: e.target.value })}
             style={{ flex: '2 1 260px', background: C.bg, color: C.ink, border: `1px solid ${C.line}`, borderRadius: 6, padding: '7px 10px', fontSize: 12 }} />
           <input placeholder="지표" value={form.metric} onChange={e => setForm({ ...form, metric: e.target.value })}
@@ -213,8 +254,8 @@ export default function GoalsPage() {
           </select>
           <input placeholder="단위" value={form.unit} onChange={e => setForm({ ...form, unit: e.target.value })}
             style={{ width: 70, background: C.bg, color: C.ink, border: `1px solid ${C.line}`, borderRadius: 6, padding: '7px 10px', fontSize: 12 }} />
-          <button onClick={addGoal} disabled={!form.title.trim() || !subject}
-            style={{ background: form.title.trim() && subject ? C.accent : C.chip, color: '#fff', border: 'none', borderRadius: 6, padding: '7px 16px', fontSize: 12, cursor: form.title.trim() ? 'pointer' : 'default' }}>
+          <button onClick={addGoal} disabled={!form.title.trim() || !subject || !eligibleSetters.length}
+            style={{ background: form.title.trim() && subject && eligibleSetters.length ? C.accent : C.chip, color: '#fff', border: 'none', borderRadius: 6, padding: '7px 16px', fontSize: 12, cursor: form.title.trim() ? 'pointer' : 'default' }}>
             추가
           </button>
         </div>
