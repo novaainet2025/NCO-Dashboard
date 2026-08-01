@@ -46,6 +46,11 @@ assert.match(app, /그래프 노드 간격/, 'operators must be able to tune gra
 assert.match(app, /그래프 움직임 세기/, 'operators must be able to tune graph motion');
 assert.match(app, /그래프 크기/, 'operators must be able to tune graph size');
 assert.match(app, /GRAPH_OVERLAY_PANELS_KEY/, 'graph overlay expansion state must persist independently');
+assert.match(app, /GRAPH_UI_STATE_VERSION_KEY/, 'legacy graph UI state needs a one-time versioned migration');
+assert.match(app, />\s*기본 보기\s*</, 'operators need an explicit graph view reset');
+assert.match(app, /data-graph-fit-edge="top"/, 'the graph dock must reserve safe camera-fit space');
+assert.match(app, /data-graph-fit-edge="right"/, 'the memory overlay must reserve safe camera-fit space');
+assert.match(app, /data-graph-fit-edge="bottom"/, 'the activity ticker must reserve safe camera-fit space');
 assert.match(app, /GRAPH_DETAIL_MODE_KEY/, 'graph detail mode persistence key is missing');
 assert.match(app, /showInactiveDetailNodes=\{showInactiveDetailNodes\}/, 'graph detail mode is not forwarded to the graph');
 assert.match(app, /NCO 그래프 응답을 아직 받지 못했습니다/, 'a stalled backend must not leave an indefinite generic loading screen');
@@ -104,7 +109,7 @@ assert.doesNotMatch(graph, /alphaTarget\(0\.003\)/, 'the graph must not retain a
 // 유휴 정지의 대가로 상호작용이 죽지 않아야 한다 — 재가열 3경로는 계약이다.
 assert.match(graph, /sim\.alpha\(Math\.max\(sim\.alpha\(\), 0\.18\)\)\.alphaTarget\(0\.12\)\.restart\(\)/, 'an actual drag move must force-reheat the idled simulation');
 assert.match(graph, /const renderLinkPath = \(d: SimLink\)/, 'drag and simulation ticks must share a single link geometry renderer');
-assert.match(graph, /linkSel\.attr\('d', renderLinkPath\);/, 'a drag move must synchronously redraw links without waiting for a simulation tick');
+assert.match(graph, /dragLeaderLinkSelection\?\.attr\('d', renderLinkPath\);/, 'a pointer move must synchronously redraw only the pinned leader links without duplicating follower tick work');
 assert.match(graph, /interface DragFollower/, 'drag followers must preserve their graph relationship metadata');
 assert.match(graph, /const buildOrderedDragFollowers = \(leader: SimNode\)/, 'drag followers must be ordered from graph relationships, not screen distance');
 assert.match(graph, /회사 → 소속 팀 → 팀 멤버 순서를 명시/, 'org drag must preserve org-to-team-to-member follow order');
@@ -114,7 +119,7 @@ assert.match(graph, /sequence: sequenceByDepth\[follower\.depth\]\+\+/, 'same-de
 assert.match(graph, /kind: 'hierarchy' \| 'host' \| 'link'/, 'followers must distinguish hierarchy, host, and direct-link relationships');
 assert.match(graph, /const directEdges = \[\.\.\.\(buildDragAdjacency\(\)\.get\(leader\.id\) \?\? \[\]\)\]/, 'provider drag must follow direct graph relationships');
 assert.match(graph, /addFollower\(other, leader\.id, 1, dragRelationStrength\(edge\), 'link'\)/, 'direct relationship followers must preserve their spring target');
-assert.match(graph, /kind === 'link'\s*\? sequence/, 'direct links must cascade without expanding to second-hop neighbors');
+assert.match(graph, /getDragFollowerCascadeDelay\(kind, depth, sequence\)/, 'every relationship follower must use the bounded cascade helper');
 assert.match(graph, /const strengthScale = 0\.35 \+ relationStrength \* 0\.65/, 'relationship strength must scale follow force');
 assert.match(graph, /const maxAcceleration = \(depth === 1 \? 12 : 8\) \* strengthScale/, 'drag following must cap spring acceleration to prevent overshoot');
 assert.match(graph, /const maxSpeed = \(depth === 1 \? 18 : 12\) \* strengthScale/, 'drag following must cap spring velocity to prevent overshoot');

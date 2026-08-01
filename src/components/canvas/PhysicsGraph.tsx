@@ -16,6 +16,13 @@ import type {
   TeamScoreEntry,
 } from '../../hooks/useNCOGraph';
 import { parseNcoTs } from '../../hooks/useNCOGraph';
+import {
+  collectMovedGraphNodeIds,
+  consumeOverlayFrame,
+  getDragFollowerCascadeDelay,
+  getDragOverlayMinIntervalMs,
+} from './graphFrameBudget';
+import { computeGraphSafeViewport, type GraphFitEdge } from './graphViewport';
 
 // ── 상수 ─────────────────────────────────────────────────────────
 
@@ -2470,11 +2477,7 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
 
         // 가까운 위계가 먼저 움직이고, 멤버는 부모 팀의 관성을 받은 뒤 출발한다.
         // 대기 중에도 기존 속도를 지우지 않아 힘이 끊긴 듯한 정지가 생기지 않는다.
-        const cascadeDelay = kind === 'host'
-          ? Math.floor(sequence / 3)
-          : kind === 'link'
-            ? sequence
-          : (depth === 2 ? 7 : 0) + sequence * 2;
+        const cascadeDelay = getDragFollowerCascadeDelay(kind, depth, sequence);
         if (dragFollowerTicks <= cascadeDelay) {
           return;
         }
@@ -2674,6 +2677,16 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
 
     // 드래그 — 리더 즉시 이동 + 그룹 노드 순차 체인 팔로우
     let dragStarted = false; // 실제 이동이 발생했는지 (클릭과 드래그 구분)
+    const dragRenderedNodePositions = new Map<string, { x: number; y: number }>();
+    const dragFrameMovedNodeIds = new Set<string>();
+    let dragLeaderNodeSelection: d3.Selection<SVGGElement, SimNode, SVGGElement, unknown> | null = null;
+    let dragLeaderLinkSelection: d3.Selection<SVGPathElement, SimLink, SVGGElement, unknown> | null = null;
+    let dragLeaderSessionLabelSelection: d3.Selection<SVGTextElement, SimLink, SVGGElement, unknown> | null = null;
+    const linkTouchesNodeIds = (link: SimLink, nodeIds: ReadonlySet<string>) => {
+      const sourceId = typeof link.source === 'object' ? link.source.id : String(link.source);
+      const targetId = typeof link.target === 'object' ? link.target.id : String(link.target);
+      return nodeIds.has(sourceId) || nodeIds.has(targetId);
+    };
     const drag = d3.drag<SVGGElement, SimNode>()
       .on('start', (event, d) => {
         // 클릭 시 alpha spike 방지: fx/fy 핀 + alphaTarget 부스트를 실제 drag 이동 시로 지연
@@ -2696,6 +2709,21 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
           follower.node.fx = null;
           follower.node.fy = null;
         });
+        dragRenderedNodePositions.clear();
+        filteredSimNodes.forEach(node => {
+          dragRenderedNodePositions.set(node.id, {
+            x: Number.isFinite(node.x) ? node.x! : 0,
+            y: Number.isFinite(node.y) ? node.y! : 0,
+          });
+        });
+        dragLeaderNodeSelection = nodeSel.filter(node => node.id === d.id);
+        const linkTouchesLeader = (link: SimLink) => {
+          const sourceId = typeof link.source === 'object' ? link.source.id : String(link.source);
+          const targetId = typeof link.target === 'object' ? link.target.id : String(link.target);
+          return sourceId === d.id || targetId === d.id;
+        };
+        dragLeaderLinkSelection = linkSel.filter(linkTouchesLeader);
+        dragLeaderSessionLabelSelection = sessionUseLabelSel.filter(linkTouchesLeader);
       })
       .on('drag', (event, d) => {
         // 첫 실제 이동 시에만 alpha 부스트 (클릭은 여기 도달 안 함)
@@ -2716,11 +2744,13 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
         // 리더 위치 갱신 → 마지막 dragFollowerForce가 관계 순서대로 나머지를 보간한다.
         dragLeader.x = event.x;
         dragLeader.y = event.y;
-        nodeSel.filter(n => n.id === d.id).attr('transform', `translate(${event.x},${event.y})`);
+        dragLeaderNodeSelection?.attr('transform', `translate(${event.x},${event.y})`);
         // tick을 기다리지 않고 path와 session-use label을 즉시 따라가게 한다.
-        linkSel.attr('d', renderLinkPath);
-        sessionUseLabelSel
-          .attr('x', link => (((link.source as SimNode).x ?? 0) + ((link.target as SimNode).x ?? 0)) / 2)
+        // Pointer events only move the pinned leader. Followers move on the D3
+        // tick, so redrawing all follower links here duplicates the next frame.
+        dragLeaderLinkSelection?.attr('d', renderLinkPath);
+        dragLeaderSessionLabelSelection
+          ?.attr('x', link => (((link.source as SimNode).x ?? 0) + ((link.target as SimNode).x ?? 0)) / 2)
           .attr('y', link => ((((link.source as SimNode).y ?? 0) + ((link.target as SimNode).y ?? 0)) / 2) - 6);
         // 드래그 스파크 파티클 (5프레임마다 1회)
         if (Math.random() < 0.2) {
@@ -2746,11 +2776,20 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
         }
         if (dragStarted) {
           d.fx = null; d.fy = null; // 실제 드래그했을 때만 핀 해제
+          // End can arrive between D3 timer frames. Guarantee one final full tick
+          // so links, nodes, hulls, and synapses cannot remain at throttled geometry.
+          forceOverlayFrame = true;
+          sim.restart();
         }
         dragGroup.forEach(follower => smoothVel.set(follower.node.id, { vx: 0, vy: 0 }));
         dragGroup = [];
         dragFollowerTicks = 0;
         dragFollowerIds.clear();
+        dragRenderedNodePositions.clear();
+        dragFrameMovedNodeIds.clear();
+        dragLeaderNodeSelection = null;
+        dragLeaderLinkSelection = null;
+        dragLeaderSessionLabelSelection = null;
         dragStarted = false;
       });
     nodeSel.call(drag as any);
@@ -2883,7 +2922,7 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
       el.attr('opacity', isDone && !isProject ? 0.4 : 1);
 
       // 본체 원
-      el.append('circle').attr('r', r)
+      el.append('circle').attr('class', 'node-body').attr('r', r)
         .attr('fill', '#0a0a18')
         .attr('stroke', c + (isDone ? '55' : 'cc'))
         .attr('stroke-width', isDone ? 0.5 : 1);
@@ -2955,6 +2994,7 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
     // ── v3: File 노드 — 미세 점 ─────────────────────────────────────
     fileSel.each(function(d) {
       d3.select(this).append('circle')
+        .attr('class', 'node-body')
         .attr('r', FILE_NODE_R)
         .attr('fill', '#4CAF5099')
         .attr('stroke', '#4CAF5044').attr('stroke-width', 0.3);
@@ -3019,17 +3059,8 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
         .attr('y', TEAM_CARD_LAYOUT.titleY).attr('font-size', '7px').attr('font-weight', '700')
         .attr('fill', c + 'ee').attr('font-family', "'JetBrains Mono', monospace")
         .attr('class', 'team-collapse-toggle')
-        .attr('cursor', 'pointer')
-        .style('pointer-events', 'auto')
         .text(`${chevron} ${truncateTeamLabel(d.label)}`);
       teamTitle.append('title').text(d.label);
-
-      // 축소/확장 토글 클릭 핸들러
-      el.select('text.team-collapse-toggle').on('pointerdown', (event) => {
-        event.preventDefault();
-        event.stopPropagation();
-        toggleGroupCollapse(d.id);
-      });
       // 멤버 수
       el.append('text').attr('text-anchor', 'middle')
         .attr('y', TEAM_CARD_LAYOUT.membersY).attr('font-size', '4.5px')
@@ -3339,8 +3370,6 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
         .attr('fill', c)
         .attr('font-family', "'JetBrains Mono', monospace")
         .attr('class', 'group-badge-toggle')
-        .attr('cursor', 'pointer')
-        .style('pointer-events', 'auto')
         .text(badgeText);
 
       el.append('text')
@@ -3350,36 +3379,7 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
         .attr('fill', secondaryColor)
         .attr('font-family', "'JetBrains Mono', monospace")
         .attr('class', 'group-badge-subtext')
-        .attr('cursor', 'pointer')
-        .style('pointer-events', 'auto')
         .text(secondaryText);
-
-      const dragTracker = { startX: 0, startY: 0, isDragging: false };
-      const handleBadgePointerDown = (event: any) => {
-        event.preventDefault();
-        event.stopPropagation();
-        dragTracker.startX = event.clientX;
-        dragTracker.startY = event.clientY;
-        dragTracker.isDragging = false;
-      };
-      const handleBadgePointerUp = (event: any) => {
-        event.preventDefault();
-        event.stopPropagation();
-        const dist = Math.sqrt(
-          Math.pow(event.clientX - dragTracker.startX, 2) +
-          Math.pow(event.clientY - dragTracker.startY, 2)
-        );
-        // 5px 이상 이동 = drag, 미만 = click으로 간주
-        if (dist < 5 && d.groupKey) {
-          toggleGroupCollapse(d.groupKey, { x: d.x ?? 0, y: d.y ?? 0 });
-        }
-      };
-      el.select('text.group-badge-toggle')
-        .on('pointerdown', handleBadgePointerDown)
-        .on('pointerup', handleBadgePointerUp);
-      el.select('text.group-badge-subtext')
-        .on('pointerdown', handleBadgePointerDown)
-        .on('pointerup', handleBadgePointerUp);
     });
 
     // ── v3.1: Provider 노드 — 로고 + 이름 + 상태 ──────────────────
@@ -3497,6 +3497,121 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
       }
     });
 
+    // Interaction geometry is intentionally smaller than each rendered label.
+    // SVG text/foreignObject bounding boxes used to intercept pointerdown for a
+    // different node, and later team/task groups could fully cover nodes below.
+    // Only the compact body hit target receives generic select/drag events.
+    nodeSel.selectAll<SVGElement, unknown>('*').style('pointer-events', 'none');
+    // Preserve deliberate score/schedule/stage tooltips. These elements live
+    // inside the compact body and still bubble pointerdown to the parent drag.
+    nodeSel.selectAll<SVGElement, unknown>('*')
+      .filter(function() {
+        return this.getAttribute('cursor') === 'help'
+          || (!this.classList.contains('team-collapse-toggle') && !!this.querySelector(':scope > title'));
+      })
+      .classed('node-tooltip-target', true)
+      .style('pointer-events', 'all');
+    const nodeInteractionRadius = (node: SimNode) => {
+      if (node.nodeType === 'org') return ORG_NODE_R;
+      if (node.nodeType === 'group-badge') return HOST_NODE_R;
+      if (node.nodeType === 'provider') return Math.max(8, node.id.startsWith('mirror:') ? NODE_R * 0.7 : NODE_R);
+      if (node.nodeType === 'session') {
+        return node.id.startsWith('fleet:') || node.id.startsWith('host:') ? HOST_NODE_R : SESSION_NODE_R;
+      }
+      if (node.nodeType === 'nco-session') return SESSION_NODE_R;
+      if (node.nodeType === 'subagent') return SUBAGENT_NODE_R;
+      if (node.nodeType === 'task') return node.label.startsWith('📁') ? 10 : TASK_NODE_R;
+      return Math.max(FILE_NODE_R, 7);
+    };
+    const nodeInteractionArea = (node: SimNode) => node.nodeType === 'team'
+      ? TEAM_NODE_W * TEAM_NODE_H
+      : Math.PI * nodeInteractionRadius(node) ** 2;
+
+    nodeSel.each(function(node) {
+      const el = d3.select(this);
+      if (node.nodeType === 'team') {
+        el.insert('rect', ':first-child')
+          .attr('class', 'node-hit-target')
+          .attr('x', -TEAM_NODE_W / 2).attr('y', -TEAM_NODE_H / 2)
+          .attr('width', TEAM_NODE_W).attr('height', TEAM_NODE_H)
+          .attr('rx', 7).attr('fill', 'transparent')
+          .style('pointer-events', 'all');
+        // D3 suppresses click after a real drag, so the compact title target can
+        // coexist with the parent drag handler without a custom pointer tracker.
+        el.append('rect')
+          .attr('class', 'node-collapse-hit-target')
+          .attr('x', -TEAM_NODE_W / 2 + 5).attr('y', TEAM_CARD_LAYOUT.titleY - 8)
+          .attr('width', TEAM_NODE_W - 10).attr('height', 12)
+          .attr('fill', 'transparent').attr('cursor', 'pointer')
+          .style('pointer-events', 'all')
+          .on('click', event => {
+            event.preventDefault();
+            event.stopPropagation();
+            toggleGroupCollapse(node.id);
+          });
+        return;
+      }
+      el.insert('circle', ':first-child')
+        .attr('class', 'node-hit-target')
+        .attr('r', nodeInteractionRadius(node))
+        .attr('fill', 'transparent')
+        .style('pointer-events', 'all');
+      if (node.nodeType === 'group-badge' && node.groupKey) {
+        el.append('rect')
+          .attr('class', 'node-collapse-hit-target')
+          .attr('x', -20).attr('y', -9)
+          .attr('width', 40).attr('height', 14).attr('rx', 3)
+          .attr('fill', 'transparent').attr('cursor', 'pointer')
+          .style('pointer-events', 'all')
+          .on('click', event => {
+            event.preventDefault();
+            event.stopPropagation();
+            toggleGroupCollapse(node.groupKey!, { x: node.x ?? 0, y: node.y ?? 0 });
+          });
+      }
+    });
+    // Large cards/circles paint first; compact task/file/session targets remain
+    // reachable when force settling temporarily overlaps their bounding boxes.
+    nodeSel.sort((a, b) => nodeInteractionArea(b) - nodeInteractionArea(a) || a.id.localeCompare(b.id));
+
+    // Dense snapshots can still put several legitimate bodies over the same
+    // pixels before collision settling completes. Pointer movement bubbles to
+    // the SVG even when a different node is currently on top. Raise the body
+    // whose own geometry is closest to the pointer, so its following pointerdown
+    // starts the intended drag. This is synchronous and does not touch physics.
+    let pointerRaisedNodeId: string | null = null;
+    svg.on('pointermove.node-hit-order', event => {
+      if (dragLeader.active) return;
+      const graphNode = g.node();
+      if (!graphNode) return;
+      const [pointerX, pointerY] = d3.pointer(event, graphNode);
+      let bestElement: SVGGElement | null = null;
+      let bestNodeId: string | null = null;
+      let bestScore = Number.POSITIVE_INFINITY;
+      nodeSel.each(function(node) {
+        const dx = pointerX - (Number.isFinite(node.x) ? node.x! : 0);
+        const dy = pointerY - (Number.isFinite(node.y) ? node.y! : 0);
+        let score: number;
+        if (node.nodeType === 'team') {
+          const nx = Math.abs(dx) / (TEAM_NODE_W / 2);
+          const ny = Math.abs(dy) / (TEAM_NODE_H / 2);
+          if (nx > 1 || ny > 1) return;
+          score = nx * nx + ny * ny;
+        } else {
+          const radius = nodeInteractionRadius(node);
+          score = (dx * dx + dy * dy) / (radius * radius);
+          if (score > 1) return;
+        }
+        if (score >= bestScore) return;
+        bestScore = score;
+        bestElement = this;
+        bestNodeId = node.id;
+      });
+      if (!bestElement || bestNodeId === pointerRaisedNodeId) return;
+      d3.select(bestElement).raise();
+      pointerRaisedNodeId = bestNodeId;
+    });
+
     // 호버 시 확대 (부드러운 스케일)
     providerSel
       .on('mouseover.hover', function(_event, d) {
@@ -3575,8 +3690,11 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
         });
         return el;
       });
-    const updateSessionUseBadges = () => {
-      sessionUseBadgeSel.attr('transform', d => {
+    const updateSessionUseBadges = (movingNodeIds?: Set<string>) => {
+      const selection = movingNodeIds
+        ? sessionUseBadgeSel.filter(d => movingNodeIds.has(d.sessionId))
+        : sessionUseBadgeSel;
+      selection.attr('transform', d => {
         const sess = nodeById.get(d.sessionId);
         const sx = sess && Number.isFinite(sess.x) ? sess.x! : 0;
         const sy = sess && Number.isFinite(sess.y) ? sess.y! : 0;
@@ -3586,19 +3704,61 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
     updateSessionUseBadges();
 
     // ── tick ────────────────────────────────────────────────────
+    const overlayFrameBudget = { lastOverlayAt: Number.NEGATIVE_INFINITY };
+    const dragOverlayMinIntervalMs = getDragOverlayMinIntervalMs(
+      filteredSimNodes.length,
+      simLinks.length,
+    );
+    let forceOverlayFrame = false;
     sim.on('tick', () => {
       // 엣지 path: task/file은 커브, 나머지는 직선. drag 중 즉시 호출하는 렌더러와
       // 동일한 함수를 써 두 경로가 서로 다른 좌표를 그리지 않게 한다.
-      linkSel.attr('d', renderLinkPath);
-      sessionUseLabelSel
+      if (dragLeader.active) {
+        // Followers are known up front, but the restarted simulation can also move
+        // unrelated nodes through collision/charge/boundary forces. Compare the
+        // simulation coordinates with the last painted coordinates each tick so
+        // no physically moving node appears frozen on screen.
+        collectMovedGraphNodeIds(
+          filteredSimNodes,
+          dragRenderedNodePositions,
+          dragFrameMovedNodeIds,
+        );
+      }
+      const activeLinkSelection = dragLeader.active
+        ? linkSel.filter(link => linkTouchesNodeIds(link, dragFrameMovedNodeIds))
+        : linkSel;
+      const activeNodeSelection = dragLeader.active
+        ? nodeSel.filter(node => dragFrameMovedNodeIds.has(node.id))
+        : nodeSel;
+      const activeSessionLabelSelection = dragLeader.active
+        ? sessionUseLabelSel.filter(link => linkTouchesNodeIds(link, dragFrameMovedNodeIds))
+        : sessionUseLabelSel;
+      activeLinkSelection.attr('d', renderLinkPath);
+      activeSessionLabelSelection
         .attr('x', d => (((d.source as SimNode).x ?? 0) + ((d.target as SimNode).x ?? 0)) / 2)
         .attr('y', d => ((((d.source as SimNode).y ?? 0) + ((d.target as SimNode).y ?? 0)) / 2) - 6);
-      nodeSel.attr('transform', d => {
-        const x = Number.isFinite(d.x) ? d.x : 0;
-        const y = Number.isFinite(d.y) ? d.y : 0;
+      activeNodeSelection.attr('transform', d => {
+        const x = Number.isFinite(d.x) ? d.x! : 0;
+        const y = Number.isFinite(d.y) ? d.y! : 0;
+        if (dragLeader.active) dragRenderedNodePositions.set(d.id, { x, y });
         return `translate(${x},${y})`;
       });
-      updateSessionUseBadges();
+      updateSessionUseBadges(dragLeader.active ? dragFrameMovedNodeIds : undefined);
+
+      // Hull membership, bounding boxes, and remote-host synapse joins are the
+      // dominant DOM/array cost. During drag they run at <=12.5Hz; ordinary
+      // settling frames remain exact. Drag end sets forceOverlayFrame so the
+      // final geometry is never left at the throttled intermediate position.
+      const overlayNow = performance.now();
+      const renderOverlay = consumeOverlayFrame(
+        overlayFrameBudget,
+        overlayNow,
+        dragLeader.active,
+        forceOverlayFrame,
+        dragOverlayMinIntervalMs,
+      );
+      forceOverlayFrame = false;
+      if (!renderOverlay) return;
 
       // 디바이스 그룹 헐 업데이트
       // 세션(session/nco-session)은 host 헐(경계)에도 포함하지 않는다 — 항상 개별 노드로 표시.
@@ -4098,16 +4258,36 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
         const rect = svgRef.current.getBoundingClientRect();
         const viewportW = rect.width || w;
         const viewportH = rect.height || h;
-        const pad = Math.max(30, Math.min(viewportW, viewportH) * 0.045);
+        const graphWrap = svgRef.current.closest('.graph-wrap');
+        const fitObstacles = graphWrap
+          ? Array.from(graphWrap.querySelectorAll<HTMLElement>('[data-graph-fit-edge]')).flatMap(element => {
+            const edge = element.dataset.graphFitEdge as GraphFitEdge | undefined;
+            const obstacleRect = element.getBoundingClientRect();
+            if (!edge || obstacleRect.width <= 0 || obstacleRect.height <= 0) return [];
+            return [{
+              edge,
+              left: obstacleRect.left - rect.left,
+              top: obstacleRect.top - rect.top,
+              right: obstacleRect.right - rect.left,
+              bottom: obstacleRect.bottom - rect.top,
+            }];
+          })
+          : [];
+        const safeViewport = computeGraphSafeViewport(viewportW, viewportH, fitObstacles);
+        const pad = Math.max(30, Math.min(safeViewport.width, safeViewport.height) * 0.045);
         const size = Math.max(0.6, Math.min(1.6, layoutControlsRef.current.size / 100));
         const compactOverview = filteredSimNodes.some(node => node.nodeType === 'group-badge' && node.groupKind === 'org')
           && !filteredSimNodes.some(node => node.nodeType === 'team');
         // compact overview는 팀 카드를 접어 bbox가 작아진다. 0.9 cap이면 첫 화면에
         // 불필요한 여백이 남아 "퍼져 보이는" 인상을 주므로, 읽기 가능한 밀도로 채운다.
         const maxFitScale = compactOverview ? 1.28 : 1.5;
-        const scale = Math.min(viewportW / (bbox.width + pad * 2), viewportH / (bbox.height + pad * 2), maxFitScale) * size;
-        const tx = (viewportW - (bbox.width + bbox.x * 2) * scale) / 2;
-        const ty = (viewportH - (bbox.height + bbox.y * 2) * scale) / 2;
+        const scale = Math.min(
+          safeViewport.width / (bbox.width + pad * 2),
+          safeViewport.height / (bbox.height + pad * 2),
+          maxFitScale,
+        ) * size;
+        const tx = safeViewport.x + safeViewport.width / 2 - (bbox.x + bbox.width / 2) * scale;
+        const ty = safeViewport.y + safeViewport.height / 2 - (bbox.y + bbox.height / 2) * scale;
         svg.transition().duration(600).call(zoom.transform, d3.zoomIdentity.translate(tx, ty).scale(scale));
       });
     };
@@ -4730,6 +4910,15 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
       }
     });
 
+    // Status polling may append fresh badges/rings after the initial interaction
+    // layer was built. Reassert the same compact hit-test contract so those
+    // decorations never become accidental drag blockers.
+    const interactiveNodes = gRef.current.selectAll<SVGGElement, SimNode>('.nodes g[data-node-id]');
+    interactiveNodes.selectAll<SVGElement, unknown>('*').style('pointer-events', 'none');
+    interactiveNodes
+      .selectAll<SVGElement, unknown>('.node-hit-target, .node-collapse-hit-target, .node-tooltip-target')
+      .style('pointer-events', 'all');
+
     // 엣지 활성/비활성 갱신 — working/통신 표시 강화
     const nodeStatusMap = new Map(sim.nodes().map(n => [n.id, n.status]));
     // IS 최근 2분 내 통신 활성 세션 Set + 통신 쌍
@@ -4994,7 +5183,7 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
 
       {/* 실시간 활동 스트림 오버레이 (좌상단). HUD와 겹치지 않도록 상위 도크에서 명시적으로 연다. */}
       {showLiveActivityFeed && Object.keys(liveActivities).length > 0 && (
-        <div className="graph-live-activity-feed" style={{
+        <div className="graph-live-activity-feed" data-graph-fit-edge="left" style={{
           position: 'absolute', top: 12, left: 12,
           display: 'flex', flexDirection: 'column', gap: 4,
           maxHeight: 200, overflowY: 'auto',
