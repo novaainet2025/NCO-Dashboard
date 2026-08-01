@@ -227,6 +227,12 @@ html, body {
 }
 .graph-overlay-dock button[aria-pressed='true'] { color: #c4b5fd; border-color: #8b5cf688; background: #1a1630; }
 .graph-overlay-dock button:hover { color: #e0e7ff; border-color: #a78bfa; }
+.graph-overlay-dock .graph-view-reset {
+  color: #67e8f9;
+  border-color: #22d3ee66;
+  background: #07202a;
+}
+.graph-overlay-dock .graph-view-reset:hover { color: #cffafe; border-color: #67e8f9; }
 .graph-recovery-notice {
   flex: 1 0 100%;
   display: flex;
@@ -274,7 +280,7 @@ html, body {
 .graph-hud-stack {
   position: absolute;
   top: 14px;
-  left: 340px;
+  left: 14px;
   z-index: 20;
   display: grid;
   gap: 6px;
@@ -290,7 +296,7 @@ html, body {
   }
   .graph-hud-stack.with-activity { top: 260px !important; }
 }
-.graph-hud-stack.with-activity { top: 220px; }
+.graph-hud-stack.with-activity { top: 220px; left: 14px; }
 
 /* 그래프 선의 의미를 HUD 안에서 해석한다. */
 .graph-communication-legend {
