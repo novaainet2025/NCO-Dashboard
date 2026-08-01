@@ -1,5 +1,5 @@
 import { useState, useEffect, useCallback, useRef } from 'react';
-import type { GraphResponse, AgentEntry, TaskEntry, SessionEntry, TeamEntry, OrganizationEntry, SubagentEntry } from '../types';
+import type { GraphResponse, AgentEntry, TaskEntry, SessionEntry, TeamEntry, OrganizationEntry, SubagentEntry, InvocationEntry } from '../types';
 
 export interface TeamScoreEntry {
   teamId: string;
@@ -427,6 +427,7 @@ export function useNCOGraph() {
   const [agents, setAgents] = useState<AgentEntry[]>([]);
   const [tasks, setTasks] = useState<TaskEntry[]>([]);
   const [subagents, setSubagents] = useState<SubagentEntry[]>([]);
+  const [invocations, setInvocations] = useState<InvocationEntry[]>([]);
   const [sessions, setSessions] = useState<SessionEntry[]>([]);
   const [mlxLatency, setMlxLatency] = useState<MlxLatency | null>(null);
   const [heatmap, setHeatmap] = useState<HeatmapEntry[]>([]);
@@ -535,7 +536,7 @@ export function useNCOGraph() {
       );
 
       // 동시 4개로 제한해 백엔드 포화 방지. 그래프 수신이 확인된 뒤에만 보강 데이터를 수집한다.
-      const [agentsRes, tasksRes, liveTasksRes, sessionsRes, mlxRes, heatmapRes, msgsRes, fleetRes, healthRes, activityRes, projectsRes, memOverviewRes, ctxNotesRes, isActivityRes, teamsRes, orgsRes, subagentsRes, meshRes] = await runPooled<any>([
+      const [agentsRes, tasksRes, liveTasksRes, sessionsRes, mlxRes, heatmapRes, msgsRes, fleetRes, healthRes, activityRes, projectsRes, memOverviewRes, ctxNotesRes, isActivityRes, teamsRes, orgsRes, meshRes] = await runPooled<any>([
         () => fetchJson<any>(`${NCO_API}/agents`, { agents: [] }, FETCH_TIMEOUT, requestAbort.signal),
         () => fetchJson<any>(`${NCO_API}/tasks?limit=50`, null, FETCH_TIMEOUT, requestAbort.signal),
         () => fetchJson<any>(`${NCO_API}/tasks?limit=500&status=running,streaming`, null, FETCH_TIMEOUT, requestAbort.signal),
@@ -554,7 +555,6 @@ export function useNCOGraph() {
         () => fetchJson<any>(`${NCO_API}/inter-session/activity`, null, FETCH_TIMEOUT, requestAbort.signal),
         () => fetchJson<any>(`${NCO_API}/teams`, null, FETCH_TIMEOUT, requestAbort.signal),
         () => fetchJson<any>(`${NCO_API}/organizations`, null, FETCH_TIMEOUT, requestAbort.signal),
-        () => fetchJson<any>(`${NCO_API}/subagents?includeRecentSeconds=300&limit=100`, { subagents: [] }, FETCH_TIMEOUT, requestAbort.signal),
         () => fetchJson<any>(`${NCO_API}/mesh/sessions`, null, FETCH_TIMEOUT, requestAbort.signal),
       ], 4);
       if (!mountedRef.current || requestAbort.signal.aborted) return;
@@ -564,30 +564,6 @@ export function useNCOGraph() {
         commitGraph(graphRes);
       }
 
-      // subagents - 백엔드가 임시로 parentTaskSources 등을 줄 수 있으므로 정규화
-      const rawSubagents = subagentsRes.subagents || subagentsRes.subagentRuns || [];
-      if (rawSubagents.length > 0) {
-        setSubagents(rawSubagents.map((s: any) => ({
-          id: s.id,
-          parentTaskId: s.parentTaskId,
-          rootTaskId: s.rootTaskId,
-          parentProvider: s.parentProvider,
-          spawnedByCli: s.spawnedByCli,
-          externalAgentId: s.externalAgentId,
-          parentExternalAgentId: s.parentExternalAgentId,
-          name: s.name,
-          status: s.status,
-          promptSummary: s.promptSummary,
-          startedAt: s.startedAt,
-          updatedAt: s.updatedAt,
-          completedAt: s.completedAt,
-          source: s.source,
-          evidenceSource: s.evidenceSource
-        })));
-      } else if (subagentsRes.subagents?.length === 0 || subagentsRes.subagentRuns?.length === 0) {
-        // 명시적 빈 응답일 때 비우기
-        setSubagents([]);
-      }
       // 빈 배열 폴백(타임아웃)이 실제 에이전트 목록을 지워 카운터가 0으로 깜빡이던 버그 방지.
       // NCO는 항상 프로바이더 노드를 가지므로 빈 응답 = 실패 → 이전값 유지.
       if (agentsRes.agents?.length) {
@@ -1167,8 +1143,74 @@ export function useNCOGraph() {
     };
   }, [fetchAll, fleetRefresh]);
 
+  // 서브에이전트 계보와 실행 토큰은 느린 17개 보강 endpoint batch에서 분리한다.
+  // 2.5초 독립 폴로 반영하므로 memory/fleet timeout 중에도 협업 노드가 바로 나타난다.
+  // 토큰은 provider가 실제 usage를 보고한 값만 쓰고, 0은 추정하지 않은 "측정 대기"다.
+  // 각 endpoint 실패/타임아웃에서는 마지막 정상 snapshot을 유지한다.
+  useEffect(() => {
+    let disposed = false;
+    let timer: ReturnType<typeof setTimeout> | null = null;
+
+    const pollWorkTelemetry = async () => {
+      const [subagentResponse, invocationResponse] = await Promise.all([
+        fetchJson<{ subagents?: Array<Record<string, unknown>>; subagentRuns?: Array<Record<string, unknown>> } | null>(
+          `${NCO_API}/subagents?includeRecentSeconds=300&limit=100`,
+          null,
+          6_000,
+        ),
+        fetchJson<{ invocations?: Array<Record<string, unknown>> } | null>(
+          `${NCO_API}/invocations?limit=200`,
+          null,
+          6_000,
+        ),
+      ]);
+      if (disposed) return;
+      const rawSubagents = subagentResponse?.subagents ?? subagentResponse?.subagentRuns;
+      if (Array.isArray(rawSubagents)) {
+        setSubagents(rawSubagents.map((subagent) => ({
+          id: String(subagent.id ?? ''),
+          parentTaskId: String(subagent.parentTaskId ?? ''),
+          rootTaskId: typeof subagent.rootTaskId === 'string' ? subagent.rootTaskId : undefined,
+          parentProvider: String(subagent.parentProvider ?? ''),
+          spawnedByCli: typeof subagent.spawnedByCli === 'string' ? subagent.spawnedByCli : null,
+          externalAgentId: typeof subagent.externalAgentId === 'string' ? subagent.externalAgentId : undefined,
+          parentExternalAgentId: typeof subagent.parentExternalAgentId === 'string' ? subagent.parentExternalAgentId : undefined,
+          name: typeof subagent.name === 'string' ? subagent.name : undefined,
+          status: String(subagent.status ?? 'working'),
+          promptSummary: typeof subagent.promptSummary === 'string' ? subagent.promptSummary : undefined,
+          startedAt: typeof subagent.startedAt === 'string' ? subagent.startedAt : undefined,
+          updatedAt: typeof subagent.updatedAt === 'string' ? subagent.updatedAt : undefined,
+          completedAt: typeof subagent.completedAt === 'string' ? subagent.completedAt : undefined,
+          source: typeof subagent.source === 'string' ? subagent.source : undefined,
+          evidenceSource: typeof subagent.evidenceSource === 'string' ? subagent.evidenceSource : undefined,
+        })).filter((subagent) => subagent.id && subagent.parentTaskId));
+      }
+      if (Array.isArray(invocationResponse?.invocations)) {
+        setInvocations(invocationResponse.invocations.map((invocation) => ({
+          id: String(invocation.id ?? ''),
+          targetTaskId: typeof invocation.targetTaskId === 'string' ? invocation.targetTaskId : undefined,
+          targetAgentId: String(invocation.targetAgentId ?? ''),
+          status: String(invocation.status ?? 'pending'),
+          promptTokens: Number(invocation.promptTokens ?? 0),
+          completionTokens: Number(invocation.completionTokens ?? 0),
+          totalTokens: Number(invocation.totalTokens ?? 0),
+          model: typeof invocation.model === 'string' ? invocation.model : undefined,
+          createdAt: typeof invocation.createdAt === 'string' ? invocation.createdAt : undefined,
+          completedAt: typeof invocation.completedAt === 'string' ? invocation.completedAt : undefined,
+        })).filter((invocation) => invocation.id && invocation.targetAgentId));
+      }
+      timer = setTimeout(pollWorkTelemetry, subagentResponse || invocationResponse ? 2_500 : 8_000);
+    };
+
+    void pollWorkTelemetry();
+    return () => {
+      disposed = true;
+      if (timer) clearTimeout(timer);
+    };
+  }, []);
+
   return {
-    graphData, agents, tasks, subagents, sessions, mlxLatency, heatmap, isMessages, meshSessions,
+    graphData, agents, tasks, subagents, invocations, sessions, mlxLatency, heatmap, isMessages, meshSessions,
     fleetData, ncoHealth, connected, dataState, liveActivities, projects, memoryOverview,
     contextNotes, sessionStatusMap, teams, organizations, teamScores,
     organizationScores, refresh: fetchAll, fleetRefresh,

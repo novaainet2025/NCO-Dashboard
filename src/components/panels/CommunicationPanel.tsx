@@ -53,13 +53,18 @@ export function CommunicationPanel({ messages, meshSessions, subagents, liveConn
   );
   const directCount = useMemo(() => messages.filter(message => !isBroadcast(message)).length, [messages]);
   const broadcastCount = useMemo(() => messages.filter(isBroadcast).length, [messages]);
-  const activeSubagentTotal = useMemo(
+  const observedSubagentTotal = useMemo(
     () => subagents.filter(agent => agent.status === 'starting' || agent.status === 'working'),
     [subagents],
   );
-  // 숫자는 관측된 전체 활성량을, 목록은 현재 관제면에서 읽을 수 있는 최신 6건만 보여 준다.
+  const workingSubagentCount = useMemo(
+    () => observedSubagentTotal.filter(agent => agent.status === 'working').length,
+    [observedSubagentTotal],
+  );
+  const queuedSubagentCount = observedSubagentTotal.length - workingSubagentCount;
+  // 숫자는 관측된 실행+대기 전체량을, 목록은 현재 관제면에서 읽을 수 있는 최신 6건만 보여 준다.
   // 이 둘을 같은 값으로 쓰면 6건 초과 상황에서 실제 작업량을 축소해 보이게 된다.
-  const activeSubagents = useMemo(() => activeSubagentTotal.slice(0, 6), [activeSubagentTotal]);
+  const visibleSubagents = useMemo(() => observedSubagentTotal.slice(0, 6), [observedSubagentTotal]);
   const staleMeshCount = useMemo(
     () => meshSessions.filter(session => meshHealth(session).label === 'stale').length,
     [meshSessions],
@@ -80,7 +85,7 @@ export function CommunicationPanel({ messages, meshSessions, subagents, liveConn
         <SectionToggle collapsed={collapsed} onToggle={() => setCollapsed(value => !value)} label={`통신 관제 ${collapsed ? '펼치기' : '접기'}`}>
           <span style={{ color: '#5a6a7a', fontSize: 8, letterSpacing: 1.5 }}>
             COMMUNICATION
-            <span style={{ color: '#6a7a8a' }}> ({activeSubagentTotal.length} active · {messages.length} observed)</span>
+            <span style={{ color: '#6a7a8a' }}> ({workingSubagentCount} working · {queuedSubagentCount} queued · {messages.length} observed)</span>
           </span>
         </SectionToggle>
         <span title={transport.title} aria-label={transport.title} style={{
@@ -94,7 +99,7 @@ export function CommunicationPanel({ messages, meshSessions, subagents, liveConn
         <>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, minmax(0, 1fr))', gap: 5, marginBottom: 7 }}>
             {[
-              ['SUBAGENT', activeSubagentTotal.length, '#A78BFA'],
+              ['SUBAGENT', observedSubagentTotal.length, '#A78BFA'],
               ['DIRECT', directCount, '#26C6DA'],
               ['BROADCAST', broadcastCount, '#FBBF24'],
             ].map(([label, count, color]) => (
@@ -102,7 +107,7 @@ export function CommunicationPanel({ messages, meshSessions, subagents, liveConn
                 <div style={{ color: '#5a6a7a', fontSize: 6 }}>{label}</div>
                 <div style={{ color: color as string, fontSize: 10, fontWeight: 700 }}>{count}</div>
                 <div style={{ color: '#4e5d70', fontSize: 5.5, marginTop: 1 }}>
-                  {label === 'SUBAGENT' ? `목록 ${activeSubagents.length}건` : '수집 표본'}
+                  {label === 'SUBAGENT' ? `${workingSubagentCount} 실행 · ${queuedSubagentCount} 대기` : '수집 표본'}
                 </div>
               </div>
             ))}
@@ -118,21 +123,24 @@ export function CommunicationPanel({ messages, meshSessions, subagents, liveConn
 
           <div style={{ marginBottom: 8 }}>
             <div style={{ color: '#5a6a7a', fontSize: 6.5, letterSpacing: 1.1, marginBottom: 4 }}>
-              ACTIVE SUBAGENT LINEAGE{activeSubagentTotal.length > activeSubagents.length ? ` · 최신 ${activeSubagents.length}/${activeSubagentTotal.length}건` : ''}
+              SUBAGENT LINEAGE{observedSubagentTotal.length > visibleSubagents.length ? ` · 최신 ${visibleSubagents.length}/${observedSubagentTotal.length}건` : ''}
             </div>
-            {activeSubagents.length === 0 ? (
+            {visibleSubagents.length === 0 ? (
               <div style={{ color: '#4a5a6a', fontSize: 7 }}>실행 중인 하위 에이전트 없음</div>
-            ) : activeSubagents.map(agent => (
+            ) : visibleSubagents.map(agent => {
+              const displayStatus = agent.status === 'starting' ? 'queued' : agent.status;
+              return (
               <div key={agent.id} style={{ padding: '4px 5px', marginBottom: 3, borderRadius: 3, background: '#0b0918', borderLeft: '2px solid #A78BFA' }}>
                 <div style={{ display: 'flex', gap: 4, alignItems: 'center', fontSize: 7 }}>
                   <span style={{ color: '#BFA8FF' }}>{agent.parentProvider || 'unknown'}</span>
                   <span style={{ color: '#5a6a7a' }}>→</span>
                   <span style={{ color: '#d7c9ff', fontWeight: 600 }}>{agent.name || agent.externalAgentId || agent.id.slice(0, 10)}</span>
-                  <span style={{ marginLeft: 'auto', color: agent.status === 'working' ? '#26C6DA' : '#FFB74D' }}>{agent.status}</span>
+                  <span style={{ marginLeft: 'auto', color: displayStatus === 'working' ? '#26C6DA' : '#94a3b8' }}>{displayStatus}</span>
                 </div>
                 <div style={{ marginTop: 2, color: '#687789', fontSize: 6.5 }} title={agent.promptSummary}>{concise(agent.promptSummary, 68)}</div>
               </div>
-            ))}
+              );
+            })}
           </div>
 
           <div style={{ marginBottom: 8 }}>

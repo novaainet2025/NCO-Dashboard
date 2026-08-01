@@ -137,17 +137,18 @@ export default defineConfig({
     strictPort: true,
     proxy: {
       '/api': {
-        target: 'http://localhost:6200',
+        // macOS에서 localhost가 ::1로 우선 해석되면 IPv4 NCO(:6200)에 연결되지 않는다.
+        target: 'http://127.0.0.1:6200',
         changeOrigin: true,
       },
       '/ws': {
-        target: 'ws://localhost:6201',
+        target: 'ws://127.0.0.1:6201',
         ws: true,
         changeOrigin: true,
       },
       // useNCOGraph의 fetch('/health')가 index.html을 받아 null로 떨어지는 버그 수정
       '/health': {
-        target: 'http://localhost:6200',
+        target: 'http://127.0.0.1:6200',
         changeOrigin: true,
       },
     },

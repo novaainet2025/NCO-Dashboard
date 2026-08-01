@@ -107,7 +107,7 @@ export default function App() {
   const isPerformance = location.pathname === '/performance';
 
   const {
-    graphData, agents, tasks, subagents, sessions, mlxLatency, heatmap, isMessages, meshSessions,
+    graphData, agents, tasks, subagents, invocations, sessions, mlxLatency, heatmap, isMessages, meshSessions,
     fleetData, ncoHealth, connected, dataState, liveActivities, projects, memoryOverview,
     contextNotes, sessionStatusMap, teams, organizations, teamScores,
     organizationScores, refresh, fleetRefresh,
@@ -805,6 +805,7 @@ export default function App() {
           status: t.status,
           recentDone: t.status === 'completed',  // 잔상 페이드아웃용
           fullPrompt: t.prompt ?? '',
+          invocationTaskId: t.id,
           project: t.project ?? '',
         },
       });
@@ -827,15 +828,48 @@ export default function App() {
     const subagentEdges: typeof graphData.edges = [];
     const subagentNodeIdByExternal = new Map<string, string>();
     const graphTaskIds = new Set(taskNodes.map(node => node.id));
-    const orderedSubagents = [...subagents]
+    const taskByIdForGraph = new Map(tasks.map(task => [task.id, task]));
+    const invocationByTaskIdForGraph = new Map<string, typeof invocations[number]>();
+    invocations.forEach(invocation => {
+      if (!invocation.targetTaskId) return;
+      const previous = invocationByTaskIdForGraph.get(invocation.targetTaskId);
+      if (!previous || (invocation.createdAt ?? '') >= (previous.createdAt ?? '')) {
+        invocationByTaskIdForGraph.set(invocation.targetTaskId, invocation);
+      }
+    });
+    const subagentGraphStatus = (subagent: typeof subagents[number]) => {
+      if (subagent.source !== 'nco-task' || subagent.status !== 'starting') return subagent.status;
+      const task = taskByIdForGraph.get(subagent.id);
+      const invocation = invocationByTaskIdForGraph.get(subagent.id);
+      // NCO의 assigned/pending은 실행 프로세스가 아니라 provider queue다. 실제 실행
+      // 상태(running/streaming)가 확인되기 전까지 pulse/animated edge를 켜지 않는다.
+      const executionConfirmed = !!task && ['running', 'streaming'].includes(task.status)
+        || invocation?.status === 'running';
+      return executionConfirmed ? 'working' : 'queued';
+    };
+    // API는 최근 5분의 실패/완료 실행을 함께 돌려준다. 오래된 순으로 먼저 40개를
+    // 자르면 실제 working 자식이 전부 탈락하므로, live lifecycle을 우선 선별한 뒤
+    // 선택된 집합 안에서 부모→자식 계보 순서로 배치한다.
+    const isLiveSubagent = (subagent: typeof subagents[number]) => {
+      const status = subagentGraphStatus(subagent);
+      return status === 'starting' || status === 'working';
+    };
+    const selectedSubagents = [...subagents]
+      .sort((a, b) => {
+        const livePriority = Number(isLiveSubagent(b)) - Number(isLiveSubagent(a));
+        if (livePriority !== 0) return livePriority;
+        return parseNcoTs(b.updatedAt ?? b.startedAt) - parseNcoTs(a.updatedAt ?? a.startedAt);
+      })
+      .slice(0, 40);
+    const orderedSubagents = selectedSubagents
       .sort((a, b) => {
         const depthA = (a.externalAgentId?.match(/\//g) ?? []).length;
         const depthB = (b.externalAgentId?.match(/\//g) ?? []).length;
         return depthA - depthB || (a.startedAt ?? '').localeCompare(b.startedAt ?? '');
-      })
-      .slice(0, 40);
+      });
 
     orderedSubagents.forEach((subagent, index) => {
+      const visualStatus = subagentGraphStatus(subagent);
       const nodeId = `subagent:${subagent.source ?? 'native'}:${subagent.id}`;
       const parentNativeNodeId = subagent.parentExternalAgentId
         ? subagentNodeIdByExternal.get(subagent.parentExternalAgentId)
@@ -853,7 +887,7 @@ export default function App() {
         ?? { x: provCx, y: provCy };
       const angle = ((index * 137.508) % 360) * Math.PI / 180;
       const radius = parentNativeNode ? 44 : parentTaskNode ? 52 : 92;
-      const isActive = subagent.status === 'starting' || subagent.status === 'working';
+      const isActive = visualStatus === 'starting' || visualStatus === 'working';
       const isTerminal = !isActive;
       subagentNodes.push({
         id: nodeId,
@@ -865,7 +899,7 @@ export default function App() {
         data: {
           label: subagent.name || subagent.externalAgentId?.split('/').pop() || subagent.id,
           provider: providerId,
-          status: subagent.status,
+          status: visualStatus,
           parentTaskId: subagent.parentTaskId,
           externalAgentId: subagent.externalAgentId,
           parentExternalAgentId: subagent.parentExternalAgentId,
@@ -877,6 +911,7 @@ export default function App() {
           completedAt: subagent.completedAt,
           recentDone: isTerminal,
           fullPrompt: subagent.promptSummary ?? '',
+          invocationTaskId: subagent.id,
         },
       });
       if (subagent.externalAgentId) subagentNodeIdByExternal.set(subagent.externalAgentId, nodeId);
@@ -891,7 +926,12 @@ export default function App() {
         source,
         target: nodeId,
         animated: isActive,
-        data: { collaborationCount: 1, type: 'subagent' as const },
+        data: {
+          collaborationCount: 1,
+          type: 'subagent' as const,
+          collaborationKind: subagent.source === 'nco-task' ? 'nco' as const : 'cli' as const,
+          label: subagent.source === 'nco-task' ? 'NCO 협업' : `CLI · ${subagent.spawnedByCli || providerId}`,
+        },
         style: { strokeWidth: isActive ? 1.4 : 0.6, opacity: isActive ? 1 : 0.42 },
       });
     });
@@ -1647,6 +1687,7 @@ export default function App() {
               provider: t.provider ?? t.assigned_to ?? '',
               recentDone: t.status === 'completed',
               status: t.status,
+              invocationTaskId: t.id,
               project: t.project ?? '',
             },
           });
@@ -1710,7 +1751,7 @@ export default function App() {
       nodes: _allNodes.filter(n => !_hiddenIds.has(n.id)),
       edges: _allEdges.filter(e => !_hiddenIds.has(_eid(e.source)) && !_hiddenIds.has(_eid(e.target))),
     };
-  }, [graphData, augmentedFleetData, tasks, subagents, projects, liveActivities, isMessages, sessions, selectedNodeId, sessionStatusMap]);
+  }, [graphData, augmentedFleetData, tasks, subagents, invocations, projects, liveActivities, isMessages, sessions, selectedNodeId, sessionStatusMap]);
 
   return (
     <ToastProvider>
@@ -2250,6 +2291,7 @@ export default function App() {
               sessionStatusMap={sessionStatusMap}
               teamScores={teamScores}
               organizationScores={organizationScores}
+              invocations={invocations}
               layoutControls={graphLayoutControls}
               groupLayoutFitRequest={groupLayoutFitRequest}
               showLiveActivityFeed={graphOverlayPanels.activity}

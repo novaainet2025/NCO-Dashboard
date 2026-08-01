@@ -107,6 +107,9 @@ export interface CollabEdgeData extends Record<string, unknown> {
   type?: 'team' | 'session' | 'ax' | 'task' | 'subagent' | 'file' | 'session-use' | 'mesh' | 'broadcast';
   /** inter-session 메시지가 모든 수신자에게 전송된 broadcast인지 여부. */
   isBroadcast?: boolean;
+  /** 서브에이전트 연결이 NCO task 계보인지 CLI-native spawn인지 구분한다. */
+  collaborationKind?: 'nco' | 'cli';
+  label?: string;
 }
 
 // API 응답 타입
@@ -157,6 +160,20 @@ export interface SubagentEntry {
   completedAt?: string;
   source?: string;
   evidenceSource?: string;
+}
+
+/** GET /api/invocations가 제공하는 실제 provider 보고 토큰 집계. */
+export interface InvocationEntry {
+  id: string;
+  targetTaskId?: string;
+  targetAgentId: string;
+  status: 'pending' | 'running' | 'completed' | 'failed' | 'cancelled' | string;
+  promptTokens: number;
+  completionTokens: number;
+  totalTokens: number;
+  model?: string;
+  createdAt?: string;
+  completedAt?: string;
 }
 
 export interface GraphNode {

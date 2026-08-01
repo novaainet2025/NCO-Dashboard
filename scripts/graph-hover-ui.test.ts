@@ -251,7 +251,10 @@ async function runScenario(page: Page, viewport: ViewportSize, label: string) {
   await teamInspector.waitFor({ state: 'hidden', timeout: 3_000 });
   await fixtureTeamNode.dispatchEvent('mouseenter');
   await teamInspector.waitFor({ state: 'visible' });
-  await teamInspector.locator('[data-team-task-provider="codex"]').waitFor({ state: 'visible' });
+  // Live NCO can legitimately report two concurrent codex rows for the same
+  // fixture team. The compact contract allows two rows below, so wait on the
+  // first row instead of making Playwright strict-mode depend on fleet idleness.
+  await teamInspector.locator('[data-team-task-provider="codex"]').first().waitFor({ state: 'visible' });
   const inspectorText = await teamInspector.innerText();
   const providerRows = await teamInspector.locator('[data-team-task-provider]').count();
   assert.ok(providerRows > 0, `${label}: fixture TEAM hover must list provider work`);
@@ -351,6 +354,10 @@ async function runScenario(page: Page, viewport: ViewportSize, label: string) {
 
   const detailScroll = page.locator('[data-node-detail-scroll]');
   const taskReader = page.locator('#team-task-reader');
+  await taskReader.waitFor({ state: 'visible' });
+  // Live NCO may add newer rows ahead of the fixture between open and render.
+  // Select by immutable task ID before asserting the long-form reader content.
+  await overlay.locator(`[data-team-task-id="${FIXTURE_TASK.id}"]`).click();
   await taskReader.waitFor({ state: 'visible' });
   const expandedText = await taskReader.innerText();
   assert.ok(expandedText.includes(FIXTURE_PROMPT), `${label}: expanded TEAM detail must preserve the complete prompt`);

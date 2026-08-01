@@ -8,7 +8,7 @@
 import { useEffect, useRef, useCallback, useState, useMemo } from 'react';
 import * as d3 from 'd3';
 import { STATUS_COLOR } from '../../types';
-import type { GraphNode, GraphEdge, AgentEntry, TaskEntry } from '../../types';
+import type { GraphNode, GraphEdge, AgentEntry, TaskEntry, InvocationEntry } from '../../types';
 import type {
   ActivityRecord,
   OrganizationScoreEntry,
@@ -90,15 +90,17 @@ const FILE_NODE_R = 4;
 const HOST_NODE_R = 26;
 // 팀/회사(AX그룹) 노드 크기 — 팀 카드는 제목·상태·5단계 바가 서로
 // 겹치지 않도록 각 행의 전용 공간을 확보한다.
-const TEAM_NODE_W = 124;
-const TEAM_NODE_H = 68;
-const ORG_NODE_R = 30;
+const TEAM_NODE_W = 168;
+const TEAM_NODE_H = 116;
+const ORG_NODE_R = 34;
 const TEAM_CARD_LAYOUT = {
-  titleY: -20,
-  membersY: -9,
-  providerY: 4,
-  stageY: 10,
-  stageLabelY: 27,
+  titleY: -36,
+  membersY: -22,
+  providerY: -9,
+  tokenY: 7,
+  stageY: 20,
+  stageLabelY: 40,
+  scheduleY: 65,
 } as const;
 // 워크플로우 5단계 순서 + 한글 라벨 (백엔드 classifyTaskStage와 동일 순서)
 const TEAM_STAGES = ['discussion', 'design', 'implementation', 'review', 'verification'] as const;
@@ -138,6 +140,22 @@ function subagentVisualStatus(status: string): string {
   if (status === 'failed') return 'error';
   if (status === 'completed') return 'online';
   return 'idle';
+}
+
+function qualityGradeColor(grade: string): string {
+  return grade === 'S' ? '#8b5cf6'
+    : grade === 'A' ? '#4ade80'
+    : grade === 'B' ? '#22d3ee'
+    : grade === 'C' ? '#fbbf24'
+    : grade === 'D' ? '#fb923c'
+    : grade === 'F' ? '#ef4444'
+    : '#94a3b8';
+}
+
+function formatCompactTokens(tokens: number): string {
+  if (tokens >= 1_000_000) return `${(tokens / 1_000_000).toFixed(tokens >= 10_000_000 ? 0 : 1)}m`;
+  if (tokens >= 1_000) return `${(tokens / 1_000).toFixed(tokens >= 10_000 ? 0 : 1)}k`;
+  return String(Math.max(tokens, 0));
 }
 
 function truncateTeamLabel(label: string, maxUnits = 25): string {
@@ -283,6 +301,16 @@ interface SimNode extends d3.SimulationNodeDatum {
   subagentSource?: string;
   externalAgentId?: string;
   parentTaskId?: string;
+  spawnedByCli?: string;
+  invocationTaskId?: string;
+  tokenPrompt?: number;
+  tokenCompletion?: number;
+  tokenTotal?: number;
+  tokenTelemetryState?: 'reported' | 'waiting' | 'recent';
+  tokenModel?: string;
+  tokenUpdatedAt?: string;
+  tokenLastReportedTotal?: number;
+  tokenLastReportedAt?: string;
   cwd?: string;         // 세션 작업 디렉터리
   connectedSince?: string; // 세션 연결 시각
   homeX?: number;  // 초기 홈 위치 (출렁임 후 복귀용)
@@ -309,6 +337,8 @@ interface SimNode extends d3.SimulationNodeDatum {
   workingCount?: number;
   idleCount?: number;
   errorCount?: number;
+  qualityGrade?: string;
+  qualitySampleSize?: number;
 }
 
 interface SimLink extends d3.SimulationLinkDatum<SimNode> {
@@ -318,6 +348,7 @@ interface SimLink extends d3.SimulationLinkDatum<SimNode> {
   edgeType?: 'task' | 'subagent' | 'file' | 'session' | 'fleet' | 'ax' | 'team' | 'mesh' | 'broadcast';
   isSessionUse?: boolean;
   label?: string;
+  collaborationKind?: 'nco' | 'cli';
 }
 
 interface DragSpringDepth1Entry {
@@ -608,6 +639,7 @@ interface PhysicsGraphProps {
   sessionStatusMap?: Map<string, SessionStatus>; // IS 파싱 세션 상태
   teamScores?: Record<string, TeamScoreEntry>;
   organizationScores?: Record<string, OrganizationScoreEntry>;
+  invocations?: InvocationEntry[];
   layoutControls?: GraphLayoutControls;
   /** 전체 그룹 접기/펼치기 뒤 최종 정착 좌표로 다시 맞추는 요청 토큰. */
   groupLayoutFitRequest?: number;
@@ -623,7 +655,7 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
     nodes, edges, agents, tasks, selectedId, compareId, onSelect, onCompare,
     searchQuery = '', fitAllRef, liveActivities = {}, isMessages = [],
     collapseAllGroupsRef, expandAllGroupsRef, sessionStatusMap = new Map(),
-    teamScores = {}, organizationScores = {},
+    teamScores = {}, organizationScores = {}, invocations = [],
     layoutControls = DEFAULT_LAYOUT_CONTROLS,
     groupLayoutFitRequest = 0,
     showLiveActivityFeed = false, showGraphLegend = false, showInactiveDetailNodes = false,
@@ -636,6 +668,16 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
       ...Object.entries(organizationScores).map(([key, value]) => `org:${key}:${value.score}:${value.grade}`),
     ].sort().join(','),
     [organizationScores, teamScores],
+  );
+  const invocationTelemetryKey = useMemo(
+    () => invocations.map(invocation => [
+      invocation.id,
+      invocation.status,
+      invocation.promptTokens,
+      invocation.completionTokens,
+      invocation.totalTokens,
+    ].join(':')).sort().join(','),
+    [invocations],
   );
   const svgRef = useRef<SVGSVGElement>(null);
   const simRef = useRef<d3.Simulation<SimNode, SimLink> | null>(null);
@@ -1007,9 +1049,10 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
   }, [isMessages]);
 
   // 노드 ID 집합 안정 키 — 노드 추가/제거 시만 재빌드, 상태 변경으로는 리셋 안 됨
-  // volatile 노드(task/file/sel-*)는 매 폴링마다 변동 → simulation 리셋 트리거에서 제외
-  // provider/session/host/fleet 노드만 안정적 key로 사용하여 불필요한 전체 리셋 방지
-  const VOLATILE_PREFIX = /^(task:|file:|sel-task:|sel-proj:)/;
+  // task/subagent는 그래프 스냅샷보다 늦게 도착할 수 있으므로 ID 추가·제거를 topology에
+  // 반영해야 한다. 상태/진행률 변화는 아래 key에 없어서 불필요한 리셋을 만들지 않는다.
+  // file/선택 상세 노드만 짧게 churn하므로 simulation 재구성 트리거에서 제외한다.
+  const VOLATILE_PREFIX = /^(file:|sel-task:|sel-proj:)/;
   const nodeIdKey = useMemo(() => {
     return nodes
       .filter(n => !VOLATILE_PREFIX.test(n.id))
@@ -1213,6 +1256,17 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
 
     // CSS 애니메이션
     defs.append('style').text(`
+      /*
+       * Pointer-driven geometry must paint as one cheap SVG frame. Blur/glow
+       * filters can be composited later than the unfiltered link path, which
+       * makes a logically aligned provider and edge look detached while
+       * dragging. The drag handlers toggle this class only for the gesture.
+       */
+      .graph-drag-active * {
+        animation: none !important;
+        filter: none !important;
+        box-shadow: none !important;
+      }
       @keyframes dash-flow {
         from { stroke-dashoffset: 12; }
         to   { stroke-dashoffset: 0; }
@@ -1403,6 +1457,143 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
     const HOST_COLORS = HOST_COLOR_MAP;
     const HOST_STROKE = HOST_COLOR_MAP;
 
+    const invocationByTaskId = new Map<string, InvocationEntry>();
+    const activeInvocationByProvider = new Map<string, InvocationEntry>();
+    const reportedInvocationByProvider = new Map<string, InvocationEntry>();
+    invocations.forEach(invocation => {
+      if (invocation.targetTaskId) {
+        const previous = invocationByTaskId.get(invocation.targetTaskId);
+        if (!previous || (invocation.createdAt ?? '') >= (previous.createdAt ?? '')) {
+          invocationByTaskId.set(invocation.targetTaskId, invocation);
+        }
+      }
+      if (invocation.status === 'pending' || invocation.status === 'running') {
+        const previous = activeInvocationByProvider.get(invocation.targetAgentId);
+        if (!previous || (invocation.createdAt ?? '') >= (previous.createdAt ?? '')) {
+          activeInvocationByProvider.set(invocation.targetAgentId, invocation);
+        }
+      }
+      const reportedTotal = Math.max(
+        Number(invocation.totalTokens ?? 0),
+        Number(invocation.promptTokens ?? 0) + Number(invocation.completionTokens ?? 0),
+      );
+      if (reportedTotal > 0) {
+        const previous = reportedInvocationByProvider.get(invocation.targetAgentId);
+        const invocationAt = invocation.completedAt ?? invocation.createdAt ?? '';
+        const previousAt = previous?.completedAt ?? previous?.createdAt ?? '';
+        if (!previous || invocationAt >= previousAt) {
+          reportedInvocationByProvider.set(invocation.targetAgentId, invocation);
+        }
+      }
+    });
+
+    // invocation → task → team → organization 계보 집계.
+    // 각 invocation은 정확히 한 task/team에만 귀속하고, 회사 합계는 직속 팀 합계만
+    // 더한다. 따라서 같은 provider가 여러 팀의 멤버여도 토큰이 복제되지 않는다.
+    type TokenRollup = {
+      currentPrompt: number;
+      currentCompletion: number;
+      currentTotal: number;
+      reportedPrompt: number;
+      reportedCompletion: number;
+      reportedTotal: number;
+      currentUpdatedAt?: string;
+      reportedUpdatedAt?: string;
+    };
+    const emptyTokenRollup = (): TokenRollup => ({
+      currentPrompt: 0,
+      currentCompletion: 0,
+      currentTotal: 0,
+      reportedPrompt: 0,
+      reportedCompletion: 0,
+      reportedTotal: 0,
+    });
+    const mergeTokenRollup = (target: TokenRollup, source: TokenRollup) => {
+      target.currentPrompt += source.currentPrompt;
+      target.currentCompletion += source.currentCompletion;
+      target.currentTotal += source.currentTotal;
+      target.reportedPrompt += source.reportedPrompt;
+      target.reportedCompletion += source.reportedCompletion;
+      target.reportedTotal += source.reportedTotal;
+      if ((source.currentUpdatedAt ?? '') > (target.currentUpdatedAt ?? '')) {
+        target.currentUpdatedAt = source.currentUpdatedAt;
+      }
+      if ((source.reportedUpdatedAt ?? '') > (target.reportedUpdatedAt ?? '')) {
+        target.reportedUpdatedAt = source.reportedUpdatedAt;
+      }
+    };
+
+    const teamIdByTaskId = new Map<string, string>();
+    const parentTaskIdByTaskId = new Map<string, string>();
+    tasks.forEach(task => {
+      if (task.team_id) teamIdByTaskId.set(task.id, normalizeTeamNodeId(task.team_id));
+      if (task.parent_task_id) parentTaskIdByTaskId.set(task.id, task.parent_task_id);
+    });
+    // /api/subagents가 task 목록보다 먼저 도착해도 자식 invocation을 부모 팀에 연결한다.
+    nodes.forEach(node => {
+      if (node.type !== 'subagent') return;
+      const childTaskId = typeof node.data.invocationTaskId === 'string'
+        ? node.data.invocationTaskId
+        : node.id.replace(/^subagent:[^:]+:/, '');
+      const parentTaskId = typeof node.data.parentTaskId === 'string' ? node.data.parentTaskId : '';
+      if (childTaskId && parentTaskId) parentTaskIdByTaskId.set(childTaskId, parentTaskId);
+    });
+    for (let pass = 0; pass <= parentTaskIdByTaskId.size; pass += 1) {
+      let changed = false;
+      parentTaskIdByTaskId.forEach((parentTaskId, taskId) => {
+        if (teamIdByTaskId.has(taskId)) return;
+        const parentTeamId = teamIdByTaskId.get(parentTaskId);
+        if (!parentTeamId) return;
+        teamIdByTaskId.set(taskId, parentTeamId);
+        changed = true;
+      });
+      if (!changed) break;
+    }
+
+    const teamTokenRollups = new Map<string, TokenRollup>();
+    invocations.forEach(invocation => {
+      if (!invocation.targetTaskId) return;
+      const teamId = teamIdByTaskId.get(invocation.targetTaskId);
+      if (!teamId) return;
+      const prompt = Math.max(Number(invocation.promptTokens ?? 0), 0);
+      const completion = Math.max(Number(invocation.completionTokens ?? 0), 0);
+      const total = Math.max(Number(invocation.totalTokens ?? 0), prompt + completion);
+      const rollup = teamTokenRollups.get(teamId) ?? emptyTokenRollup();
+      const updatedAt = invocation.completedAt ?? invocation.createdAt;
+      if (total > 0) {
+        rollup.reportedPrompt += prompt;
+        rollup.reportedCompletion += completion;
+        rollup.reportedTotal += total;
+        if ((updatedAt ?? '') > (rollup.reportedUpdatedAt ?? '')) rollup.reportedUpdatedAt = updatedAt;
+        if (invocation.status === 'running') {
+          rollup.currentPrompt += prompt;
+          rollup.currentCompletion += completion;
+          rollup.currentTotal += total;
+          if ((updatedAt ?? '') > (rollup.currentUpdatedAt ?? '')) rollup.currentUpdatedAt = updatedAt;
+        }
+      }
+      teamTokenRollups.set(teamId, rollup);
+    });
+
+    const teamIdsByOrganization = new Map<string, string[]>();
+    nodes.forEach(node => {
+      if (node.type !== 'team') return;
+      const organizationId = typeof node.data.organizationId === 'string' ? node.data.organizationId : '';
+      if (!organizationId) return;
+      const teamIds = teamIdsByOrganization.get(organizationId) ?? [];
+      teamIds.push(normalizeTeamNodeId(node.id));
+      teamIdsByOrganization.set(organizationId, teamIds);
+    });
+    const organizationTokenRollups = new Map<string, TokenRollup>();
+    teamIdsByOrganization.forEach((teamIds, organizationId) => {
+      const rollup = emptyTokenRollup();
+      teamIds.forEach(teamId => {
+        const teamRollup = teamTokenRollups.get(teamId);
+        if (teamRollup) mergeTokenRollup(rollup, teamRollup);
+      });
+      organizationTokenRollups.set(organizationId, rollup);
+    });
+
     // 그룹 헐(hull) 레이어 — 노드 아래에 배경으로 렌더
     const hullGroup = g.append('g').attr('class', 'hulls');
     const hullClusterLayer = hullGroup.append('g').attr('class', 'hull-clusters');
@@ -1417,6 +1608,66 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
       const isFile = n.type === 'file';
       const isTeam = n.type === 'team';
       const isOrg = n.type === 'nova-ax';
+      const invocationTaskId = typeof n.data.invocationTaskId === 'string'
+        ? n.data.invocationTaskId
+        : isTask ? n.id.replace(/^task:/, '') : undefined;
+      const taskInvocation = invocationTaskId ? invocationByTaskId.get(invocationTaskId) : undefined;
+      const activeProviderInvocation = n.type === 'provider' ? activeInvocationByProvider.get(n.id) : undefined;
+      const reportedProviderInvocation = n.type === 'provider' ? reportedInvocationByProvider.get(n.id) : undefined;
+      // 작업 중 invocation이 아직 usage=0이면 그 상태를 현재값으로 유지하되, provider에는
+      // 별도 필드로 직전 양수 보고값을 보인다. active 합계처럼 오인시키지 않는다.
+      const invocation = taskInvocation ?? activeProviderInvocation ?? reportedProviderInvocation;
+      const isRecentProviderReport = n.type === 'provider'
+        && !taskInvocation
+        && !activeProviderInvocation
+        && !!reportedProviderInvocation;
+      const individualTokenTotal = invocation
+        ? Math.max(Number(invocation.totalTokens ?? 0), Number(invocation.promptTokens ?? 0) + Number(invocation.completionTokens ?? 0))
+        : undefined;
+      const providerLastReportedTotal = reportedProviderInvocation
+        ? Math.max(
+            Number(reportedProviderInvocation.totalTokens ?? 0),
+            Number(reportedProviderInvocation.promptTokens ?? 0) + Number(reportedProviderInvocation.completionTokens ?? 0),
+          )
+        : undefined;
+      const normalizedTeamId = isTeam ? normalizeTeamNodeId(n.id) : '';
+      const organizationId = isOrg ? n.id.replace(/^org:/, '') : '';
+      const groupTokenRollup = isTeam
+        ? teamTokenRollups.get(normalizedTeamId)
+        : isOrg ? organizationTokenRollups.get(organizationId) : undefined;
+      const groupHasLiveWork = isTeam
+        ? workingTeamMeta.activeTeamIds.has(normalizedTeamId)
+        : isOrg
+          ? (teamIdsByOrganization.get(organizationId) ?? [])
+              .some(teamId => workingTeamMeta.activeTeamIds.has(teamId))
+          : false;
+      const groupHasCurrentReport = (groupTokenRollup?.currentTotal ?? 0) > 0;
+      const groupHasReportedHistory = (groupTokenRollup?.reportedTotal ?? 0) > 0;
+      const groupTokenState: SimNode['tokenTelemetryState'] = groupHasCurrentReport
+        ? 'reported'
+        : groupHasLiveWork ? 'waiting'
+        : groupHasReportedHistory ? 'recent'
+        : undefined;
+      const tokenTotal = (isTeam || isOrg)
+        ? (groupHasCurrentReport ? groupTokenRollup?.currentTotal : groupTokenRollup?.reportedTotal)
+        : individualTokenTotal;
+      const tokenPrompt = (isTeam || isOrg)
+        ? (groupHasCurrentReport ? groupTokenRollup?.currentPrompt : groupTokenRollup?.reportedPrompt)
+        : invocation ? Number(invocation.promptTokens ?? 0) : undefined;
+      const tokenCompletion = (isTeam || isOrg)
+        ? (groupHasCurrentReport ? groupTokenRollup?.currentCompletion : groupTokenRollup?.reportedCompletion)
+        : invocation ? Number(invocation.completionTokens ?? 0) : undefined;
+      const lastReportedTotal = (isTeam || isOrg)
+        ? (groupTokenState === 'waiting' ? groupTokenRollup?.reportedTotal : undefined)
+        : (individualTokenTotal && individualTokenTotal > 0 ? undefined : providerLastReportedTotal);
+      const tokenUpdatedAt = (isTeam || isOrg)
+        ? (groupHasCurrentReport ? groupTokenRollup?.currentUpdatedAt : groupTokenRollup?.reportedUpdatedAt)
+        : invocation?.completedAt ?? invocation?.createdAt;
+      const tokenLastReportedAt = (isTeam || isOrg)
+        ? (groupTokenState === 'waiting' ? groupTokenRollup?.reportedUpdatedAt : undefined)
+        : (individualTokenTotal && individualTokenTotal > 0
+            ? undefined
+            : (reportedProviderInvocation?.completedAt ?? reportedProviderInvocation?.createdAt));
       // 로컬/원격 호스트 판정 + 중앙/링 배치
       const localHost = props.localHost ?? nodes.find(m => m.type === 'nco-session')?.data?.host as string ?? 'nco';
       const isLocalHost = (h: string) => h === localHost || isLocalHostId(h);
@@ -1529,6 +1780,20 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
         subagentSource: isSubagent ? (n.data.source as string | undefined) : undefined,
         externalAgentId: isSubagent ? (n.data.externalAgentId as string | undefined) : undefined,
         parentTaskId: isSubagent ? (n.data.parentTaskId as string | undefined) : undefined,
+        spawnedByCli: isSubagent ? (n.data.spawnedByCli as string | undefined) : undefined,
+        invocationTaskId,
+        tokenPrompt,
+        tokenCompletion,
+        tokenTotal,
+        tokenTelemetryState: (isTeam || isOrg)
+          ? groupTokenState
+          : invocation
+            ? (isRecentProviderReport ? 'recent' : tokenTotal && tokenTotal > 0 ? 'reported' : 'waiting')
+            : (effectiveStatus === 'working' && (n.type === 'provider' || isTask || isSubagent) ? 'waiting' : undefined),
+        tokenModel: (isTeam || isOrg) ? undefined : invocation?.model,
+        tokenUpdatedAt,
+        tokenLastReportedTotal: lastReportedTotal,
+        tokenLastReportedAt,
         cwd: isSession ? (n.data.cwd as string | undefined) : undefined,
         connectedSince: isSession ? (n.data.connectedSince as string | undefined) : undefined,
         x: expansionX ?? (reAnchor ? n.position.x : (existing?.x ?? compactSeed?.x ?? (Math.cos(angle) * defaultR + w / 2))),
@@ -1706,6 +1971,12 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
         ? groupNodes.filter(node => node.nodeType === 'team')
         : groupNodes;
       const groupStatus = summarizeGroupStatus(statusNodes);
+      const organizationScore = isOrganizationGroup
+        ? (organizationScores[groupKey] ?? organizationScores[groupKey.replace(/^org:/, '')])
+        : undefined;
+      const organizationNode = isOrganizationGroup
+        ? groupNodes.find(node => node.nodeType === 'org')
+        : undefined;
       const host = isHostGroup
         ? groupKey.replace(/^host:/, '')
         : isSessionOnlyGroup
@@ -1717,7 +1988,7 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
         label: groupLabel,
         role: isHostGroup ? 'Collapsed Host Group' : isSessionOnlyGroup ? 'Collapsed Session' : 'Collapsed Organization Group',
         status: groupStatus.hasError ? 'error' : groupStatus.hasWorking ? 'working' : 'online',
-        score: 0,
+        score: organizationScore?.score ?? 0,
         enabled: true,
         taskCount: 0,
         successRate: 0,
@@ -1744,6 +2015,15 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
         workingCount: groupStatus.workingCount,
         idleCount: groupStatus.idleCount,
         errorCount: groupStatus.errorCount,
+        qualityGrade: organizationScore?.grade,
+        qualitySampleSize: organizationScore?.teams,
+        tokenPrompt: organizationNode?.tokenPrompt,
+        tokenCompletion: organizationNode?.tokenCompletion,
+        tokenTotal: organizationNode?.tokenTotal,
+        tokenTelemetryState: organizationNode?.tokenTelemetryState,
+        tokenUpdatedAt: organizationNode?.tokenUpdatedAt,
+        tokenLastReportedTotal: organizationNode?.tokenLastReportedTotal,
+        tokenLastReportedAt: organizationNode?.tokenLastReportedAt,
         teamColor: isHostGroup || isSessionOnlyGroup ? (HOST_COLOR_MAP[(host ?? groupLabel).toLowerCase()] ?? '#29B6F6') : '#a78bfa',
       });
     });
@@ -1775,6 +2055,9 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
       const tgt = nodeById.get(mappedTarget);
       const et = e.data?.type as string | undefined;
       const edgeLabel = typeof e.data?.label === 'string' ? e.data.label : undefined;
+      const collaborationKind = e.data?.collaborationKind === 'nco' || e.data?.collaborationKind === 'cli'
+        ? e.data.collaborationKind
+        : undefined;
       const isSessionUse = et === 'session-use' || e.id.startsWith('e-sess-use:');
       const isSelEdge = e.id.startsWith('sel-task-e:') || e.id.startsWith('sel-proj-e:');
       const isTaskEdge = src?.nodeType === 'task' || tgt?.nodeType === 'task' ||
@@ -1824,6 +2107,7 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
           edgeType: nextEdgeType,
           isSessionUse,
           label: edgeLabel,
+          collaborationKind,
         });
         return;
       }
@@ -1832,6 +2116,7 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
       existing.strength = Math.max(existing.strength, nextStrength);
       existing.isSessionUse = existing.isSessionUse || isSessionUse;
       if (!existing.label && edgeLabel) existing.label = edgeLabel;
+      if (!existing.collaborationKind && collaborationKind) existing.collaborationKind = collaborationKind;
       if (nextEdgeType && (!existing.edgeType || edgeTypePriority[nextEdgeType] > edgeTypePriority[existing.edgeType])) {
         existing.edgeType = nextEdgeType;
       }
@@ -2686,6 +2971,7 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
       .attr('id', d => `path-${d.id}`)
       .attr('fill', 'none')
       .attr('stroke', d =>
+        d.edgeType === 'subagent' ? (d.collaborationKind === 'nco' ? '#a78bfacc' : '#22d3eecc') :
         d.edgeType === 'task' ? '#29B6F699' :
         d.edgeType === 'file' ? '#4CAF5077' :
         d.edgeType === 'ax' ? '#a78bfa77' :
@@ -2695,6 +2981,7 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
         d.active ? '#29B6F6aa' : '#283848'
       )
       .attr('stroke-width', d =>
+        d.edgeType === 'subagent' ? (d.active ? 1.6 : 0.8) :
         d.edgeType === 'task' ? 1.2 :
         d.edgeType === 'file' ? 0.8 :
         d.edgeType === 'ax' ? 2 :
@@ -2704,6 +2991,7 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
         d.active ? (d.strength * 5 + 2) : Math.max(d.strength * 3 + 0.7, 0.8)
       )
       .attr('stroke-dasharray', d =>
+        d.edgeType === 'subagent' ? (d.collaborationKind === 'nco' ? '7,3' : '3,3') :
         d.edgeType === 'task' ? '5,3' :
         d.edgeType === 'file' ? '2,4' :
         d.edgeType === 'ax' ? 'none' :
@@ -2720,6 +3008,7 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
       .attr('stroke-opacity', d => d.active ? 1 : 0.25)
       .attr('class', d =>
         d.edgeType === 'task' || d.edgeType === 'file' ? 'edge-active' :
+        d.edgeType === 'subagent' && d.active ? `edge-active subagent-edge-${d.collaborationKind ?? 'cli'}` :
         d.edgeType === 'team' && d.active ? 'edge-active comm-active' :
         d.active && d.edgeType !== 'ax' && d.edgeType !== 'team' ? 'edge-active comm-active' : ''
       );
@@ -2730,7 +3019,7 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
       const sy = (d.source as SimNode).y ?? 0;
       const tx = (d.target as SimNode).x ?? 0;
       const ty = (d.target as SimNode).y ?? 0;
-      if (d.edgeType === 'task' || d.edgeType === 'file') {
+      if (d.edgeType === 'task' || d.edgeType === 'subagent' || d.edgeType === 'file') {
         const mx = (sx + tx) / 2;
         const my = (sy + ty) / 2;
         const dx = tx - sx;
@@ -2807,6 +3096,9 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
         dragLeader.x = d.x ?? 0;
         dragLeader.y = d.y ?? 0;
         dragLeader.leaderId = d.id;
+        svg
+          .classed('graph-drag-active', true)
+          .attr('data-node-drag-active', 'true');
         dragLeader.hostGroupKey = (d.id.startsWith('host:') || d.id.startsWith('fleet:'))
           ? (d.host ?? d.label).toLowerCase()
           : null;
@@ -2828,6 +3120,9 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
           });
         });
         dragLeaderNodeSelection = nodeSel.filter(node => node.id === d.id);
+        // Provider hover owns the same outer transform as the physics renderer.
+        // Cancel its in-flight tween before pointer frames start writing geometry.
+        dragLeaderNodeSelection.interrupt();
         const linkTouchesLeader = (link: SimLink) => {
           const sourceId = typeof link.source === 'object' ? link.source.id : String(link.source);
           const targetId = typeof link.target === 'object' ? link.target.id : String(link.target);
@@ -2855,7 +3150,7 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
         // 리더 위치 갱신 → 마지막 dragFollowerForce가 관계 순서대로 나머지를 보간한다.
         dragLeader.x = event.x;
         dragLeader.y = event.y;
-        dragLeaderNodeSelection?.attr('transform', `translate(${event.x},${event.y})`);
+        dragLeaderNodeSelection?.interrupt().attr('transform', `translate(${event.x},${event.y})`);
         // tick을 기다리지 않고 path와 session-use label을 즉시 따라가게 한다.
         // Pointer events only move the pinned leader. Followers move on the D3
         // tick, so redrawing all follower links here duplicates the next frame.
@@ -2873,6 +3168,9 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
         dragLeader.active = false;
         dragLeader.leaderId = null;
         dragLeader.hostGroupKey = null;
+        svg
+          .classed('graph-drag-active', false)
+          .attr('data-node-drag-active', null);
         dragSpringDepth1.clear();
         (sim.force('link') as d3.ForceLink<SimNode, SimLink>).strength(linkStrengthFn);
         // 드롭 시 팝콘 버스트 (실제 드래그했을 때만)
@@ -2917,6 +3215,179 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
     const teamSel = nodeSel.filter(d => d.nodeType === 'team');
     const orgSel = nodeSel.filter(d => d.nodeType === 'org');
     const groupBadgeSel = nodeSel.filter(d => d.nodeType === 'group-badge');
+
+    const measureTelemetryText = (value: string, size: number) => Array.from(value).reduce(
+      (width, char) => width + (/[가-힣]/.test(char) ? size : size * 0.62),
+      0,
+    );
+    const tokenSummaryLabel = (d: SimNode) => {
+      const total = Math.max(d.tokenTotal ?? 0, 0);
+      const lastReported = Math.max(d.tokenLastReportedTotal ?? 0, 0);
+      if (d.tokenTelemetryState === 'reported') return `TOK ${formatCompactTokens(total)}`;
+      if (d.tokenTelemetryState === 'recent') return `TOK 최근 ${formatCompactTokens(total)}`;
+      if (d.tokenTelemetryState === 'waiting') {
+        const waitingLabel = d.nodeType === 'subagent'
+          && ['queued', 'starting'].includes(d.subagentStatus ?? '')
+          ? 'TOK 대기'
+          : 'TOK 측정 중';
+        return lastReported > 0 ? `${waitingLabel} · 최근 ${formatCompactTokens(lastReported)}` : waitingLabel;
+      }
+      return 'TOK 기록 없음';
+    };
+    const renderGroupTokenTelemetry = (
+      el: d3.Selection<SVGGElement, unknown, null, undefined>,
+      d: SimNode,
+      y: number,
+      maxWidth: number,
+    ) => {
+      const label = tokenSummaryLabel(d);
+      const state = d.tokenTelemetryState ?? 'empty';
+      const color = state === 'reported' ? '#22d3ee'
+        : state === 'recent' ? '#a78bfa'
+        : state === 'waiting' ? '#fbbf24' : '#64748b';
+      const rowWidth = Math.min(maxWidth, Math.max(66, measureTelemetryText(label, 9) + 18));
+      const total = Math.max(d.tokenTotal ?? 0, 0);
+      const lastReported = Math.max(d.tokenLastReportedTotal ?? 0, 0);
+      const title = state === 'empty'
+        ? '연결된 invocation에 확정 token usage가 없습니다. · source=/api/invocations'
+        : `${label} · 입력 ${(d.tokenPrompt ?? 0).toLocaleString()} · 출력 ${(d.tokenCompletion ?? 0).toLocaleString()}${d.tokenUpdatedAt ? ` · ${d.tokenUpdatedAt}` : ''} · source=/api/invocations`;
+      el.attr('data-token-state', state)
+        .attr('data-token-total', total)
+        .attr('data-token-last-reported', lastReported > 0 ? lastReported : null);
+      const row = el.append('g')
+        .attr('class', `group-token-telemetry is-${state}`)
+        .attr('data-token-label', label);
+      row.append('rect')
+        .attr('x', -rowWidth / 2).attr('y', y - 8)
+        .attr('width', rowWidth).attr('height', 16).attr('rx', 5)
+        .attr('fill', '#090d18').attr('fill-opacity', 0.94)
+        .attr('stroke', color).attr('stroke-width', 0.9)
+        .append('title').text(title);
+      row.append('circle')
+        .attr('cx', -rowWidth / 2 + 8).attr('cy', y)
+        .attr('r', 2).attr('fill', color);
+      row.append('text')
+        .attr('class', 'group-token-label')
+        .attr('text-anchor', 'middle').attr('dominant-baseline', 'middle')
+        .attr('x', 4).attr('y', y + 0.5)
+        .attr('font-size', '9px').attr('font-weight', '800')
+        .attr('fill', color)
+        .attr('font-family', "'JetBrains Mono', 'Noto Sans KR', monospace")
+        .text(label)
+        .append('title').text(title);
+    };
+
+    const renderTokenTelemetry = (
+      el: d3.Selection<SVGGElement, unknown, null, undefined>,
+      d: SimNode,
+      radius: number,
+    ) => {
+      if (!d.tokenTelemetryState) return;
+      const ringR = radius + 5;
+      const circumference = 2 * Math.PI * ringR;
+      const total = Math.max(d.tokenTotal ?? 0, 0);
+      const prompt = Math.max(d.tokenPrompt ?? 0, 0);
+      const completion = Math.max(d.tokenCompletion ?? 0, 0);
+      const lastReported = Math.max(d.tokenLastReportedTotal ?? 0, 0);
+      const title = d.tokenTelemetryState === 'reported'
+        ? `보고 토큰 ${total.toLocaleString()} · 입력 ${prompt.toLocaleString()} · 출력 ${completion.toLocaleString()}${d.tokenModel ? ` · ${d.tokenModel}` : ''}${d.tokenUpdatedAt ? ` · reportedAt=${d.tokenUpdatedAt}` : ''} · source=/api/invocations`
+        : d.tokenTelemetryState === 'recent'
+          ? `최근 완료 보고 토큰 ${total.toLocaleString()} · 입력 ${prompt.toLocaleString()} · 출력 ${completion.toLocaleString()}${d.tokenModel ? ` · ${d.tokenModel}` : ''}${d.tokenUpdatedAt ? ` · reportedAt=${d.tokenUpdatedAt}` : ''} · 현재 작업 사용량 아님 · source=/api/invocations`
+        : `현재 토큰 측정 중 · provider가 usage를 보고하면 갱신${lastReported > 0 ? ` · 최근 양수 보고 ${lastReported.toLocaleString()}${d.tokenLastReportedAt ? ` · lastReportedAt=${d.tokenLastReportedAt}` : ''}` : ''} · source=/api/invocations`;
+
+      el.attr('data-token-state', d.tokenTelemetryState)
+        .attr('data-token-total', total)
+        .attr('data-token-last-reported', lastReported > 0 ? lastReported : null);
+      el.append('circle')
+        .attr('class', `work-telemetry-ring ${d.tokenTelemetryState === 'waiting' ? 'is-waiting' : 'is-reported'}`)
+        .attr('r', ringR)
+        .attr('fill', 'none')
+        .attr('stroke', d.tokenTelemetryState === 'waiting' ? '#64748b' : '#334155')
+        .attr('stroke-width', 1.4)
+        .attr('stroke-dasharray', d.tokenTelemetryState === 'waiting' ? '2,3' : null)
+        .attr('stroke-opacity', d.tokenTelemetryState === 'waiting' ? 0.65 : 0.8)
+        .append('title').text(title);
+
+      if (d.tokenTelemetryState !== 'waiting' && total > 0) {
+        const promptLength = circumference * Math.min(prompt / total, 1);
+        const completionLength = circumference * Math.min(completion / total, Math.max(1 - prompt / total, 0));
+        if (promptLength > 0.5) {
+          el.append('circle')
+            .attr('class', 'work-telemetry-ring-prompt')
+            .attr('r', ringR).attr('fill', 'none')
+            .attr('stroke', '#22d3ee').attr('stroke-width', 2)
+            .attr('stroke-dasharray', `${promptLength.toFixed(2)} ${(circumference - promptLength).toFixed(2)}`)
+            .attr('transform', 'rotate(-90)')
+            .append('title').text(title);
+        }
+        if (completionLength > 0.5) {
+          el.append('circle')
+            .attr('class', 'work-telemetry-ring-completion')
+            .attr('r', ringR).attr('fill', 'none')
+            .attr('stroke', '#a78bfa').attr('stroke-width', 2)
+            .attr('stroke-dasharray', `${completionLength.toFixed(2)} ${(circumference - completionLength).toFixed(2)}`)
+            .attr('stroke-dashoffset', (-promptLength).toFixed(2))
+            .attr('transform', 'rotate(-90)')
+            .append('title').text(title);
+        }
+      }
+
+      // 작은 task/subagent의 미보고 칩을 전부 펼치면 중앙 계보가 텍스트로 덮인다.
+      // provider는 현재 상태를 항상 명시하고, detail 노드는 실제 양수 usage가 있을 때만
+      // 상시 칩을 보인다. 미보고 detail 노드는 링 + hover 상세로 확인한다.
+      const showChip = d.nodeType === 'provider'
+        || d.nodeType === 'subagent'
+        || d.tokenTelemetryState !== 'waiting';
+      if (!showChip) return;
+      const primary = d.tokenTelemetryState === 'reported'
+        ? `TOK ${formatCompactTokens(total)}`
+        : d.tokenTelemetryState === 'recent'
+          ? `TOK 최근 ${formatCompactTokens(total)}`
+        : d.nodeType === 'subagent' && ['queued', 'starting'].includes(d.subagentStatus ?? '')
+          ? 'TOK 대기'
+          : 'TOK 측정 중';
+      const secondary = d.tokenTelemetryState === 'waiting' && lastReported > 0
+        ? `최근 ${formatCompactTokens(lastReported)}`
+        : '';
+      const chipWidth = Math.max(58, measureTelemetryText(primary, 9) + 16, secondary ? measureTelemetryText(secondary, 7.5) + 16 : 0);
+      const chipHeight = secondary ? 28 : 20;
+      const chipX = radius + 7;
+      const chipY = -chipHeight / 2;
+      const chipColor = d.tokenTelemetryState === 'reported' ? '#22d3ee'
+        : d.tokenTelemetryState === 'recent' ? '#a78bfa' : '#fbbf24';
+      const chip = el.append('g')
+        .attr('class', `work-telemetry-chip is-${d.tokenTelemetryState}`)
+        .attr('data-token-chip-label', primary);
+      chip.append('rect')
+        .attr('x', chipX).attr('y', chipY)
+        .attr('width', chipWidth).attr('height', chipHeight)
+        .attr('rx', 6)
+        .attr('fill', '#090d18').attr('fill-opacity', 0.96)
+        .attr('stroke', chipColor).attr('stroke-width', 1.2)
+        .append('title').text(title);
+      chip.append('circle')
+        .attr('cx', chipX + 8).attr('cy', secondary ? -4 : 0)
+        .attr('r', 2.2).attr('fill', chipColor);
+      chip.append('text')
+        .attr('class', 'work-telemetry-label')
+        .attr('x', chipX + 14).attr('y', secondary ? -1 : 3.2)
+        .attr('font-size', '9px').attr('font-weight', '800')
+        .attr('fill', d.tokenTelemetryState === 'reported' ? '#a5f3fc'
+          : d.tokenTelemetryState === 'recent' ? '#ddd6fe' : '#fde68a')
+        .attr('font-family', "'JetBrains Mono', 'Noto Sans KR', monospace")
+        .text(primary)
+        .append('title').text(title);
+      if (secondary) {
+        chip.append('text')
+          .attr('class', 'work-telemetry-last-reported')
+          .attr('x', chipX + 14).attr('y', 9.5)
+          .attr('font-size', '7.5px').attr('font-weight', '700')
+          .attr('fill', '#94a3b8')
+          .attr('font-family', "'JetBrains Mono', 'Noto Sans KR', monospace")
+          .text(secondary)
+          .append('title').text(title);
+      }
+    };
 
     // ── v3: 세션 노드 — 미니멀 점 / 호스트 = 큰 원 ──────────────────
     sessionSel.each(function(d) {
@@ -3037,6 +3508,7 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
         .attr('fill', '#0a0a18')
         .attr('stroke', c + (isDone ? '55' : 'cc'))
         .attr('stroke-width', isDone ? 0.5 : 1);
+      renderTokenTelemetry(el, d, r);
 
       // 프로바이더명 (상단)
       if (d.provider) {
@@ -3073,6 +3545,7 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
       const color = rawStatus === 'failed' ? '#EF5350'
         : rawStatus === 'completed' ? '#78909C'
         : rawStatus === 'cancelled' ? '#5a6472'
+        : rawStatus === 'queued' ? '#64748b'
         : rawStatus === 'starting' ? '#FFB74D'
         : '#22d3ee';
       el.attr('opacity', active ? 1 : 0.55);
@@ -3086,17 +3559,18 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
         .attr('fill', '#100b20')
         .attr('stroke', color)
         .attr('stroke-width', active ? 1.4 : 0.7);
+      renderTokenTelemetry(el, d, SUBAGENT_NODE_R);
       el.append('circle').attr('r', 2.2)
         .attr('fill', color)
         .attr('opacity', active ? 1 : 0.65);
       el.append('text').attr('text-anchor', 'middle')
-        .attr('dy', SUBAGENT_NODE_R + 8).attr('font-size', '4.5px')
+        .attr('dy', SUBAGENT_NODE_R + 12).attr('font-size', '9px')
         .attr('fill', color + 'cc').attr('font-family', "'JetBrains Mono', monospace")
         .text((d.label || 'subagent').slice(0, 14));
       el.append('text').attr('text-anchor', 'middle')
-        .attr('dy', -SUBAGENT_NODE_R - 4).attr('font-size', '4px')
+        .attr('dy', -SUBAGENT_NODE_R - 7).attr('font-size', '9px')
         .attr('fill', color + '99').attr('font-family', "'JetBrains Mono', monospace")
-        .text(rawStatus);
+        .text(`${d.subagentSource === 'nco-task' ? 'NCO' : 'CLI'} · ${rawStatus}`);
       if (active && !existingMap.has(d.id)) {
         setTimeout(() => emitBurst(d.x ?? 0, d.y ?? 0, 10, color), 150);
       }
@@ -3150,8 +3624,8 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
       if (working) {
         el.append('text').attr('class', 'team-working-micro-label')
           .attr('text-anchor', 'middle')
-          .attr('y', -hh - 6)
-          .attr('font-size', '5.5px')
+          .attr('y', -hh - 8)
+          .attr('font-size', '9px')
           .attr('font-weight', '700')
           .attr('fill', '#22d3ee')
           .attr('font-family', "'JetBrains Mono', monospace")
@@ -3159,7 +3633,7 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
         el.append('text').attr('class', 'team-provider-micro-label')
           .attr('text-anchor', 'middle')
           .attr('y', TEAM_CARD_LAYOUT.providerY)
-          .attr('font-size', '5.5px')
+          .attr('font-size', '9px')
           .attr('fill', '#22d3ee')
           .attr('font-family', "'JetBrains Mono', monospace")
           .text(formatWorkingMemberLabel(d.workingMemberNames ?? []));
@@ -3167,24 +3641,26 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
       // 제목은 중앙 전용 슬롯만 사용한다. 좌측 접기/우측 상세 control은
       // interaction layer에서 별도 18×18 슬롯으로 렌더해 긴 팀명과 겹치지 않는다.
       const teamTitle = el.append('text').attr('text-anchor', 'middle')
-        .attr('y', TEAM_CARD_LAYOUT.titleY).attr('font-size', '7px').attr('font-weight', '700')
+        .attr('y', TEAM_CARD_LAYOUT.titleY).attr('font-size', '9px').attr('font-weight', '800')
         .attr('fill', c + 'ee').attr('font-family', "'JetBrains Mono', monospace")
         .attr('class', 'team-card-title')
-        .text(truncateTeamLabel(d.label, 15));
+        .text(truncateTeamLabel(d.label, 12));
       teamTitle.append('title').text(d.label);
       // 멤버 수
       el.append('text').attr('text-anchor', 'middle')
-        .attr('y', TEAM_CARD_LAYOUT.membersY).attr('font-size', '5px')
+        .attr('y', TEAM_CARD_LAYOUT.membersY).attr('font-size', '9px')
         .attr('fill', '#8899aa99').attr('font-family', "'JetBrains Mono', monospace")
         .text(`👥 ${d.teamMembers?.length ?? 0} members`);
+      renderGroupTokenTelemetry(el, d, TEAM_CARD_LAYOUT.tokenY, TEAM_NODE_W - 18);
       // 실제 실행 예약(⌛)과 업무보고 마감(📝)을 구분한다.
       const sched = scheduleInfo(d);
       if (sched) {
         el.append('text')
-          .attr('x', -hw + 7).attr('y', hh - 5)
-          .attr('text-anchor', 'start').attr('font-size', '4.5px')
+          .attr('class', 'team-schedule-label')
+          .attr('x', -hw + 10).attr('y', TEAM_CARD_LAYOUT.scheduleY)
+          .attr('text-anchor', 'start').attr('font-size', '9px')
           .attr('fill', '#FBBF2499').attr('font-family', "'JetBrains Mono', monospace")
-          .text(`${sched.icon}${sched.short}`)
+          .text(`${sched.icon} ${sched.short}`)
           .append('title').text(sched.tooltip);
       }
       // 워크플로우 스테이지 바 (5칸: 토론→설계→구현→리뷰→검증)
@@ -3213,8 +3689,9 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
         );
         // 단계 라벨
         el.append('text')
+          .attr('class', 'team-stage-label')
           .attr('x', segX + (segW - 2) / 2).attr('y', TEAM_CARD_LAYOUT.stageLabelY)
-          .attr('text-anchor', 'middle').attr('font-size', '4.2px')
+          .attr('text-anchor', 'middle').attr('font-size', '9px')
           .attr('fill', st && (st.running + st.completed + st.failed + st.pending + (st.skipped ?? 0)) > 0 ? segColor : '#556')
           .attr('font-family', "'JetBrains Mono', monospace")
           .text(TEAM_STAGE_LABEL[stage]);
@@ -3277,7 +3754,7 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
         const t = d.currentTask.trim().replace(/\s+/g, ' ');
         el.append('text').attr('class', 'task-text')
           .attr('text-anchor', 'middle').attr('y', hh + 9)
-          .attr('font-size', '5px').attr('fill', '#22d3ee99')
+          .attr('font-size', '9px').attr('fill', '#22d3ee99')
           .attr('font-family', "'JetBrains Mono', monospace")
           .text(t.slice(0, 24) + (t.length > 24 ? '…' : ''));
       }
@@ -3320,22 +3797,23 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
       if (working) {
         el.append('text').attr('class', 'org-working-label')
           .attr('text-anchor', 'middle')
-          .attr('y', -ORG_NODE_R - 6)
-          .attr('font-size', '6px').attr('font-weight', '700')
+          .attr('y', -ORG_NODE_R - 8)
+          .attr('font-size', '9px').attr('font-weight', '700')
           .attr('fill', STATUS_COLOR.working)
           .attr('font-family', "'JetBrains Mono', monospace")
           .text(`▶ ${d.workingCount ?? 0}팀 작업중`);
       }
       // 회사명
       el.append('text').attr('text-anchor', 'middle').attr('dominant-baseline', 'middle')
-        .attr('dy', -4).attr('font-size', '7.5px').attr('font-weight', '700')
+        .attr('dy', -7).attr('font-size', '9px').attr('font-weight', '800')
         .attr('fill', c + 'ee').attr('font-family', "'JetBrains Mono', monospace")
         .text(d.label.length > 10 ? d.label.slice(0, 9) + '…' : d.label);
       // 팀 수 뱃지
       el.append('text').attr('text-anchor', 'middle').attr('dominant-baseline', 'middle')
-        .attr('dy', 8).attr('font-size', '5px')
+        .attr('dy', 7).attr('font-size', '9px')
         .attr('fill', '#8899aacc').attr('font-family', "'JetBrains Mono', monospace")
         .text(`${d.teamCount ?? 0} teams`);
+      renderGroupTokenTelemetry(el, d, ORG_NODE_R + 13, 112);
       // 회사 점수 = 활성 직속 팀 점수의 산술평균. 팀 점수와 같은 API
       // 스냅샷을 함께 폴링해 회사/팀 배지의 시점이 어긋나지 않게 한다.
       const organizationScore = organizationScores[d.id] || organizationScores[d.id.replace(/^org:/, '')];
@@ -3368,7 +3846,8 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
       const sched = scheduleInfo(d);
       if (sched) {
         el.append('text').attr('text-anchor', 'middle').attr('dominant-baseline', 'middle')
-          .attr('dy', 17).attr('font-size', '5px')
+          .attr('class', 'org-schedule-label')
+          .attr('y', ORG_NODE_R + 31).attr('font-size', '9px')
           .attr('fill', '#FBBF24').attr('font-family', "'JetBrains Mono', monospace")
           .attr('cursor', 'help').style('pointer-events', 'auto')
           .text(`${sched.icon} ${sched.short}`)
@@ -3403,6 +3882,10 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
       const secondaryColor = hasWorking ? STATUS_COLOR.working : '#8899aa99';
       // 에러여도 body 전체를 빨강으로 칠하지 않는다 — 에러 비중은 비례 링이 표시. body는 파랑.
       const strokeColor = hasError ? '#3b82f6' : hasWorking ? STATUS_COLOR.working : c;
+      const hasQualityScore = d.groupKind === 'org' && !!d.qualityGrade && Number.isFinite(d.score);
+      if (hasQualityScore) {
+        el.attr('data-quality-score', d.score).attr('data-quality-grade', d.qualityGrade ?? '');
+      }
 
       if (isSel) {
         el.append('circle').attr('class', 'select-ring')
@@ -3470,7 +3953,7 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
         .attr('text-anchor', 'middle')
         .attr('dominant-baseline', 'middle')
         .attr('dy', -2)
-        .attr('font-size', isCompactOrganization ? '5.5px' : '9px')
+        .attr('font-size', isCompactOrganization ? '7.5px' : '9px')
         .attr('fill', c)
         .attr('font-family', "'JetBrains Mono', monospace")
         .attr('class', 'group-badge-toggle')
@@ -3478,12 +3961,39 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
 
       el.append('text')
         .attr('text-anchor', 'middle')
-        .attr('y', HOST_NODE_R + 9)
-        .attr('font-size', '4.5px')
+        .attr('y', HOST_NODE_R + 11)
+        .attr('font-size', '9px')
         .attr('fill', secondaryColor)
         .attr('font-family', "'JetBrains Mono', monospace")
         .attr('class', 'group-badge-subtext')
         .text(secondaryText);
+
+      if (isCompactOrganization) {
+        renderGroupTokenTelemetry(el, d, HOST_NODE_R + 27, 112);
+      }
+
+      if (hasQualityScore) {
+        const grade = d.qualityGrade ?? '—';
+        const gradeColor = qualityGradeColor(grade);
+        const sealX = HOST_NODE_R - 1;
+        const sealY = -HOST_NODE_R + 2;
+        const title = `회사 운영 품질점수 ${d.score}점(${grade}) · 활성 직속 팀 ${d.qualitySampleSize ?? 0}개 평균 · source=/api/org/scores`;
+        el.append('rect')
+          .attr('class', 'group-quality-seal')
+          .attr('x', sealX - 17).attr('y', sealY - 6)
+          .attr('width', 34).attr('height', 12).attr('rx', 6)
+          .attr('fill', '#0b0d18')
+          .attr('stroke', gradeColor).attr('stroke-width', 1.4)
+          .append('title').text(title);
+        el.append('text')
+          .attr('class', 'group-quality-grade')
+          .attr('x', sealX).attr('y', sealY + 2.2)
+          .attr('text-anchor', 'middle')
+          .attr('font-size', '6.2px').attr('font-weight', '800')
+          .attr('fill', gradeColor).attr('font-family', "'JetBrains Mono', monospace")
+          .text(`${grade} ${d.score}`)
+          .append('title').text(title);
+      }
     });
 
     // ── v3.1: Provider 노드 — 로고 + 이름 + 상태 ──────────────────
@@ -3527,6 +4037,7 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
         .attr('fill', '#0a0a18')
         .attr('stroke', c)
         .attr('stroke-width', d.status === 'working' ? 2.5 : 1.2);
+      renderTokenTelemetry(el, d, nodeR);
 
       // 리밋 마커: gate.available===false인데 error(빨강)로 안 잡히는 프로바이더(idle-but-gated)에
       // 앰버 점선 링 — statusline ⛔와 동일 집합. error 노드는 이미 빨강이라 중복 표시 안 함.
@@ -3601,6 +4112,11 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
       }
     });
 
+    // SVG는 DOM 순서가 곧 z-order다. 뒤에 생성된 회사/서브에이전트가 provider 토큰
+    // 칩을 덮지 않도록, 상시 칩이 있는 핵심 노드만 최상단으로 올린다.
+    nodeSel.filter(d => !!d.tokenTelemetryState
+      && (d.nodeType === 'provider' || d.tokenTelemetryState === 'reported')).raise();
+
     // Interaction geometry is intentionally smaller than each rendered label.
     // SVG text/foreignObject bounding boxes used to intercept pointerdown for a
     // different node, and later team/task groups could fully cover nodes below.
@@ -3610,6 +4126,7 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
     // inside the compact body and still bubble pointerdown to the parent drag.
     nodeSel.selectAll<SVGElement, unknown>('*')
       .filter(function() {
+        if (this.closest('.work-telemetry-chip, .group-token-telemetry')) return false;
         return this.getAttribute('cursor') === 'help'
           || (!this.classList.contains('team-card-title') && !!this.querySelector(':scope > title'));
       })
@@ -3794,10 +4311,12 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
     // 호버 시 확대 (부드러운 스케일)
     providerSel
       .on('mouseover.hover', function(_event, d) {
+        if (dragLeader.active) return;
         d3.select(this).transition().duration(150)
           .attr('transform', `translate(${(d as SimNode).x ?? 0},${(d as SimNode).y ?? 0}) scale(1.3)`);
       })
       .on('mouseout.hover', function(_event, d) {
+        if (dragLeader.active) return;
         d3.select(this).transition().duration(150)
           .attr('transform', `translate(${(d as SimNode).x ?? 0},${(d as SimNode).y ?? 0})`);
       });
@@ -4562,7 +5081,7 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
       if (refreshLayoutForcesRef.current === refreshLayoutForces) refreshLayoutForcesRef.current = null;
     };
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [nodeIdKey, dims.w, dims.h, collapsedGroups, scoresKey, showInactiveDetailNodes, groupLayoutFitRequest]);
+  }, [nodeIdKey, dims.w, dims.h, collapsedGroups, scoresKey, invocationTelemetryKey, showInactiveDetailNodes, groupLayoutFitRequest]);
 
   // ── 에이전트 상태 실시간 업데이트 ──────────────────────────────
   // nodes prop → nodeDataMap (fleet 노드 포함 최신 상태)
@@ -4667,7 +5186,7 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
       });
     }
 
-    gRef.current.selectAll<SVGGElement, SimNode>('.nodes g').each(function(d) {
+    gRef.current.selectAll<SVGGElement, SimNode>('.nodes g[data-node-id]').each(function(d) {
       const el = d3.select(this);
       const c = STATUS_COLOR[d.status] ?? '#444';
       const hostKey = (d.host ?? '').toLowerCase();
@@ -4806,8 +5325,8 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
           if (workingLabel.empty()) {
             workingLabel = el.append('text').attr('class', 'team-working-micro-label')
               .attr('text-anchor', 'middle')
-              .attr('y', -(TEAM_NODE_H / 2) - 6)
-              .attr('font-size', '5.5px')
+              .attr('y', -(TEAM_NODE_H / 2) - 8)
+              .attr('font-size', '9px')
               .attr('font-weight', '700')
               .attr('fill', '#22d3ee')
               .attr('font-family', "'JetBrains Mono', monospace");
@@ -4822,7 +5341,7 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
             providerLabel = el.append('text').attr('class', 'team-provider-micro-label')
               .attr('text-anchor', 'middle')
               .attr('y', TEAM_CARD_LAYOUT.providerY)
-              .attr('font-size', '5.5px')
+              .attr('font-size', '9px')
               .attr('fill', '#22d3ee')
               .attr('font-family', "'JetBrains Mono', monospace");
           }
@@ -4856,8 +5375,8 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
           if (orgLabel.empty()) {
             orgLabel = el.append('text').attr('class', 'org-working-label')
               .attr('text-anchor', 'middle')
-              .attr('y', -ORG_NODE_R - 6)
-              .attr('font-size', '6px').attr('font-weight', '700')
+              .attr('y', -ORG_NODE_R - 8)
+              .attr('font-size', '9px').attr('font-weight', '700')
               .attr('fill', STATUS_COLOR.working)
               .attr('font-family', "'JetBrains Mono', monospace");
           }
@@ -4947,7 +5466,7 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
       orgMemberIdsByGroup.set(groupKey, current);
     });
 
-    gRef.current.selectAll<SVGGElement, SimNode>('.nodes g').filter(d => d.nodeType === 'group-badge').each(function(d) {
+    gRef.current.selectAll<SVGGElement, SimNode>('.nodes g[data-node-id]').filter(d => d.nodeType === 'group-badge').each(function(d) {
       const el = d3.select(this);
       const c = d.teamColor || '#5c6bc0';
       const memberIds = d.groupKind === 'host'
@@ -5044,7 +5563,7 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
       if (existing) { existing.count++; if (isFleetStatus) existing.isFleetStatus = true; }
       else isCountMap.set(key, { count: 1, isFleetStatus });
     }
-    gRef.current.selectAll<SVGGElement, SimNode>('.nodes g').each(function(d) {
+    gRef.current.selectAll<SVGGElement, SimNode>('.nodes g[data-node-id]').each(function(d) {
       if (d.nodeType !== 'session' && d.nodeType !== 'nco-session') return;
       const el = d3.select(this);
       const sc = STATUS_COLOR[d.status] ?? '#66BB6A';
@@ -5184,6 +5703,24 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
         return;
       }
 
+      if (et === 'subagent') {
+        const subagentNode = (d.source as SimNode).nodeType === 'subagent' ? d.source as SimNode
+          : (d.target as SimNode).nodeType === 'subagent' ? d.target as SimNode
+          : null;
+        const subagentActive = subagentNode?.status === 'working';
+        const collaborationColor = d.collaborationKind === 'nco' ? '#a78bfa' : '#22d3ee';
+        d3.select(this)
+          .attr('stroke', collaborationColor)
+          .attr('stroke-width', subagentActive ? 1.6 : 0.8)
+          .attr('stroke-dasharray', d.collaborationKind === 'nco' ? '7,3' : '3,3')
+          .attr('stroke-opacity', Math.max(edgeFade, subagentActive ? 0.95 : 0.3))
+          .attr('marker-end', subagentActive ? 'url(#arrow-active)' : 'url(#arrow-idle)')
+          .classed('edge-active', subagentActive)
+          // subagent flow는 단일 packet + dash만 사용한다. blur/glow 필터는 밀집 그래프 비용이 크다.
+          .classed('comm-active', false);
+        return;
+      }
+
       // 일반 엣지
       const c = isSelectedEdge ? SELECT_COLOR + 'cc' : active ? '#29B6F6cc' : '#ffffff22';
       const sw = isSelectedEdge ? 1.5 : active ? 1.0 : 0.8;
@@ -5198,7 +5735,10 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
     });
 
     // ── 파티클 플로우 (호스트→working 프로바이더 엣지) ──
-    const activeFleetLinks = sim.force<d3.ForceLink<SimNode, SimLink>>('link')?.links().filter(l => {
+    const allowParticleMotion = typeof window === 'undefined'
+      || !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const activeFleetLinks = allowParticleMotion
+      ? sim.force<d3.ForceLink<SimNode, SimLink>>('link')?.links().filter(l => {
       const src = l.source as SimNode;
       const tgt = l.target as SimNode;
       const srcStatus = nodeStatusMap.get(src.id) ?? src.status;
@@ -5211,6 +5751,10 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
       if (l.id.startsWith('e-task-')) {
         return srcStatus === 'working';
       }
+      if (l.edgeType === 'subagent') {
+        const subagentNode = src.nodeType === 'subagent' ? src : tgt.nodeType === 'subagent' ? tgt : null;
+        return subagentNode?.status === 'working';
+      }
       if (l.edgeType === 'team') {
         const teamNode = src.nodeType === 'team' ? src : tgt.nodeType === 'team' ? tgt : null;
         const memberNode = teamNode === src ? tgt : teamNode === tgt ? src : null;
@@ -5220,13 +5764,18 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
         );
       }
       return false;
-    }) ?? [];
+      }) ?? []
+      : [];
 
-    const particleData: Array<{ id: string; linkId: string; begin: string }> = [];
+    const particleData: Array<{ id: string; linkId: string; begin: string; color: string; lowCost: boolean }> = [];
     activeFleetLinks.forEach(l => {
-      particleData.push({ id: `${l.id}-p-0`, linkId: l.id, begin: '0s' });
-      particleData.push({ id: `${l.id}-p-1`, linkId: l.id, begin: '0.6s' });
-      particleData.push({ id: `${l.id}-p-2`, linkId: l.id, begin: '1.2s' });
+      const isSubagentFlow = l.edgeType === 'subagent';
+      const color = isSubagentFlow && l.collaborationKind === 'nco' ? '#a78bfa' : '#22d3ee';
+      particleData.push({ id: `${l.id}-p-0`, linkId: l.id, begin: '0s', color, lowCost: isSubagentFlow });
+      if (!isSubagentFlow) {
+        particleData.push({ id: `${l.id}-p-1`, linkId: l.id, begin: '0.6s', color, lowCost: false });
+        particleData.push({ id: `${l.id}-p-2`, linkId: l.id, begin: '1.2s', color, lowCost: false });
+      }
     });
 
     let particleGroup = gRef.current.select<SVGGElement>('.edge-particles');
@@ -5241,8 +5790,8 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
 
     const particlesEnter = particles.enter().append('circle')
       .attr('r', 1.8)
-      .attr('fill', '#22d3ee')
-      .attr('filter', 'url(#glow-working)');
+      .attr('fill', d => d.color)
+      .attr('filter', d => d.lowCost ? null : 'url(#glow-working)');
 
     particlesEnter.append('animateMotion')
       .attr('dur', '1.8s')
@@ -5251,7 +5800,7 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
       .append('mpath')
       .attr('href', d => `#path-${d.linkId}`);
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [agents, compareId, edges, nodeDataMap, nodes, rawNodeId, selectedId, tasksByAgent, workingTeamMeta]);
+  }, [agents, collapsedGroups, compareId, edges, nodeDataMap, nodes, rawNodeId, selectedId, tasksByAgent, workingTeamMeta]);
 
   // ── 검색 하이라이트: searchQuery 변화 시 노드 opacity 조정 ──────
   useEffect(() => {
@@ -5298,6 +5847,32 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
   const hoverOrganizationScore = hoverNode?.nodeType === 'org'
     ? (organizationScores[hoverNode.id] || organizationScores[hoverNode.id.replace(/^org:/, '')])
     : undefined;
+  const renderHoverTokenTelemetry = (node: SimNode) => {
+    if (!node.tokenTelemetryState) return null;
+    const reported = node.tokenTelemetryState === 'reported';
+    const recent = node.tokenTelemetryState === 'recent';
+    return (
+      <div style={{
+        marginTop: 6, paddingTop: 6, borderTop: '1px solid #263244',
+        color: reported ? '#67e8f9' : recent ? '#c4b5fd' : '#94a3b8', fontSize: 11,
+        fontFamily: 'var(--nco-font-mono)',
+      }}>
+        TOKENS · {reported
+          ? `${(node.tokenTotal ?? 0).toLocaleString()} 실측`
+          : recent
+            ? `최근 완료 ${(node.tokenTotal ?? 0).toLocaleString()}`
+            : '현재 측정 중'}
+        {(reported || recent) && <span style={{ color: '#64748b' }}> · in {(node.tokenPrompt ?? 0).toLocaleString()} / out {(node.tokenCompletion ?? 0).toLocaleString()}</span>}
+        {(reported || recent) && node.tokenUpdatedAt && <span style={{ color: '#64748b' }}> · {formatTaskActivityTime(node.tokenUpdatedAt)}</span>}
+        {!reported && !recent && (node.tokenLastReportedTotal ?? 0) > 0 && (
+          <span style={{ color: '#fbbf24' }}>
+            {' '}· 최근 보고 {(node.tokenLastReportedTotal ?? 0).toLocaleString()}
+            {node.tokenLastReportedAt ? ` · ${formatTaskActivityTime(node.tokenLastReportedAt)}` : ''}
+          </span>
+        )}
+      </div>
+    );
+  };
   const hoverTasks = useMemo(() => {
     if (!hoverId) return { running: [], completed: [], failed: [], pending: [] };
     const all = tasksByAgent.get(hoverId) ?? [];
@@ -5437,6 +6012,7 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
               <button
                 key={detail.id}
                 type="button"
+                data-team-task-id={detail.id}
                 data-team-task-provider={detail.provider}
                 className="team-task-nav-item"
                 aria-selected={isSelected}
@@ -5754,6 +6330,11 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
               <div style={{ fontSize: 11, color: '#8a9aaa' }}>
                 멤버 {hoverNode.memberCount ?? 0}개{(hoverNode.workingCount ?? 0) > 0 ? ` · working ${(hoverNode.workingCount ?? 0)}개` : ''}
               </div>
+              {hoverNode.groupKind === 'org' && hoverNode.qualityGrade && (
+                <div style={{ fontSize: 11, color: qualityGradeColor(hoverNode.qualityGrade), marginTop: 4, fontFamily: 'var(--nco-font-mono)' }}>
+                  품질 {hoverNode.qualityGrade} {hoverNode.score} · 직속 팀 {hoverNode.qualitySampleSize ?? 0}개 평균
+                </div>
+              )}
             </div>
           ) : hoverNode.nodeType === 'team' ? (
             /* 팀 노드 호버 — 그래프를 가리지 않는 짧은 상태 미리보기 */
@@ -5812,8 +6393,10 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
               <div style={{ color: '#8a9aaa', fontSize: 11, lineHeight: 1.6 }}>
                 <div>부모 태스크: <span style={{ color: '#aab4c0' }}>{hoverNode.parentTaskId ?? '-'}</span></div>
                 <div>실행 주체: <span style={{ color: '#aab4c0' }}>{hoverNode.provider ?? '-'}</span></div>
+                <div>협업 경로: <span style={{ color: hoverNode.subagentSource === 'nco-task' ? '#c4b5fd' : '#67e8f9' }}>{hoverNode.subagentSource === 'nco-task' ? 'NCO task 계보' : `CLI spawn · ${hoverNode.spawnedByCli || hoverNode.provider || '-'}`}</span></div>
                 {hoverNode.externalAgentId && <div>CLI ID: <span style={{ color: '#aab4c0' }}>{hoverNode.externalAgentId}</span></div>}
               </div>
+              {renderHoverTokenTelemetry(hoverNode)}
               {hoverNode.fullPrompt && (
                 <div style={{ color: '#aaa', fontSize: 11, lineHeight: 1.6, wordBreak: 'break-all',
                   background: '#100b20', borderRadius: 5, padding: '6px 8px', marginTop: 7 }}>
@@ -5837,6 +6420,7 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
                 background: '#0a1020', borderRadius: 5, padding: '6px 8px', maxHeight: 120, overflowY: 'auto' }}>
                 {hoverNode.fullPrompt || hoverNode.label || '(프롬프트 없음)'}
               </div>
+              {renderHoverTokenTelemetry(hoverNode)}
             </div>
           ) : (hoverNode.nodeType === 'session' || hoverNode.nodeType === 'nco-session') ? (
             <div>
@@ -5928,6 +6512,7 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
               </div>
             )}
           </div>
+          {renderHoverTokenTelemetry(hoverNode)}
 
           {/* 응답시간 지표 */}
           {(hoverNode.avgDurationMs > 0 || hoverNode.p95LatencyMs > 0) && (

@@ -61,12 +61,13 @@ assert.match(css, /\.graph-recovery-notice/, 'the graph recovery notice needs a 
 assert.match(app, /▸ HUD/, 'the graph HUD must be explicitly collapsible');
 assert.match(app, /graphOverlayPanels\.activity/, 'live activity must only render when its overlay is expanded');
 assert.match(app, /graph-hud-stack/, 'expanded graph HUD controls must share a collision-free stack');
-assert.match(panel, /ACTIVE SUBAGENT LINEAGE/, 'subagent lineage must be visible');
+assert.match(panel, /SUBAGENT LINEAGE/, 'subagent lineage must be visible');
 assert.match(panel, /RECENT INTER-SESSION MESSAGES/, 'message routes must be visible');
 assert.match(panel, /MESH HEARTBEATS/, 'mesh heartbeats must be visible');
 assert.match(panel, /isBroadcast/, 'broadcast must be distinguished from direct messages');
-assert.match(panel, /activeSubagentTotal/, 'the active subagent metric must retain the total before limiting its visible rows');
-assert.match(panel, /목록 \$\{activeSubagents\.length\}건/, 'the subagent card must disclose the list display limit');
+assert.match(panel, /workingSubagentCount[\s\S]*?queuedSubagentCount/, 'running and queued subagents must be counted separately');
+assert.match(panel, /\$\{workingSubagentCount\} 실행 · \$\{queuedSubagentCount\} 대기/, 'the subagent card must distinguish execution from queue depth');
+assert.match(panel, /agent\.status === 'starting' \? 'queued'/, 'raw starting status must not be presented as confirmed execution');
 assert.match(panel, /수집 표본/, 'message route totals must disclose that they are observed samples');
 assert.match(panel, /최신 \$\{recentMessages\.length\}\//, 'recent message rows must disclose their visible/observed counts');
 assert.match(panel, /events live · graph delayed/, 'event-stream health and graph-snapshot health must be shown separately');
