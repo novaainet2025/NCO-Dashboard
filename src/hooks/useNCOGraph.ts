@@ -29,8 +29,8 @@ export interface HeatmapEntry {
   total: number;
 }
 
-// 폴 주기(ms). WS(6201) 연결 실패 시 이 주기로 16개 엔드포인트를 배치 폴한다.
-// 5초는 백엔드(요청당 ~3s, 동시 16요청 시 9s+로 악화)를 포화시켜 그래프 렌더를 방해했다 →
+// 폴 주기(ms). WS(6201) 연결 실패 시 이 주기로 보강 엔드포인트를 배치 폴한다.
+// 5초는 백엔드(요청당 ~3s, 다중 동시 요청 시 9s+로 악화)를 포화시켜 그래프 렌더를 방해했다 →
 // 8초로 완화해 스파이크 간 백엔드 여유 확보(2026-07-25).
 const POLL_INTERVAL = 8000;
 const WS_RECONNECT_MAX_MS = 30_000;
@@ -40,6 +40,65 @@ const NCO_API = '/api';
 // r.json()이 영원히 pending 되면 Promise.all이 통째로 hang → 그래프가 "연결 중"에 영구 정지하던
 // 근본 버그(2026-07-25 실측: graph 9s·agents 7s, 동시 16요청 시 전부 미완료)를 막는다.
 const FETCH_TIMEOUT = 12000;
+const RECENT_TASK_LIMIT = 30;
+const LIVE_TASK_STATUSES = new Set(['running', 'streaming']);
+
+interface MergeableTask {
+  id: string;
+  status?: unknown;
+}
+
+/**
+ * Keep the bounded recent-task history first, then append live tasks that fell
+ * outside that window. A live response wins for duplicate IDs because it is the
+ * status-focused snapshot fetched in the same poll.
+ */
+export function mergeRecentAndLiveTasks<T extends MergeableTask>(
+  recentTasks: readonly T[],
+  liveTasks: readonly T[],
+  recentLimit = RECENT_TASK_LIMIT,
+): T[] {
+  const liveById = new Map(
+    liveTasks
+      .filter(task => typeof task.status === 'string'
+        && LIVE_TASK_STATUSES.has(task.status.trim().toLowerCase()))
+      .map(task => [task.id, task] as const),
+  );
+  const merged = recentTasks.slice(0, recentLimit).flatMap(task => {
+    const liveTask = liveById.get(task.id);
+    if (liveTask) liveById.delete(task.id);
+    if (liveTask) return [liveTask];
+    const wasLive = typeof task.status === 'string'
+      && LIVE_TASK_STATUSES.has(task.status.trim().toLowerCase());
+    // The supplied live list is authoritative. If this task used to be live but
+    // is absent now, retaining its recent/history row would recreate ghost glow.
+    return wasLive ? [] : [task];
+  });
+  merged.push(...liveById.values());
+  return merged;
+}
+
+/**
+ * When the live request fails, the successful recent response supplies its own
+ * live rows. Previous live rows remain fallback only outside the recent IDs, so
+ * a fresh completion wins without hiding a fresh recent running task.
+ */
+export function getFallbackLiveTasks<T extends MergeableTask>(
+  previousTasks: readonly T[],
+  recentTasks: readonly T[],
+): T[] {
+  const recentIds = new Set(recentTasks.map(task => task.id));
+  const currentRecentLiveTasks = recentTasks.filter(task =>
+    typeof task.status === 'string'
+      && LIVE_TASK_STATUSES.has(task.status.trim().toLowerCase()),
+  );
+  const previousLiveTasksOutsideRecent = previousTasks.filter(task =>
+    !recentIds.has(task.id)
+      && typeof task.status === 'string'
+      && LIVE_TASK_STATUSES.has(task.status.trim().toLowerCase()),
+  );
+  return [...currentRecentLiveTasks, ...previousLiveTasksOutsideRecent];
+}
 
 /**
  * thunk 배열을 최대 `limit`개 동시 실행하고 결과를 "입력 순서 그대로" 반환한다.
@@ -476,9 +535,10 @@ export function useNCOGraph() {
       );
 
       // 동시 4개로 제한해 백엔드 포화 방지. 그래프 수신이 확인된 뒤에만 보강 데이터를 수집한다.
-      const [agentsRes, tasksRes, sessionsRes, mlxRes, heatmapRes, msgsRes, fleetRes, healthRes, activityRes, projectsRes, memOverviewRes, ctxNotesRes, isActivityRes, teamsRes, orgsRes, subagentsRes, meshRes] = await runPooled<any>([
+      const [agentsRes, tasksRes, liveTasksRes, sessionsRes, mlxRes, heatmapRes, msgsRes, fleetRes, healthRes, activityRes, projectsRes, memOverviewRes, ctxNotesRes, isActivityRes, teamsRes, orgsRes, subagentsRes, meshRes] = await runPooled<any>([
         () => fetchJson<any>(`${NCO_API}/agents`, { agents: [] }, FETCH_TIMEOUT, requestAbort.signal),
-        () => fetchJson<any>(`${NCO_API}/tasks?limit=50`, { tasks: [] }, FETCH_TIMEOUT, requestAbort.signal),
+        () => fetchJson<any>(`${NCO_API}/tasks?limit=50`, null, FETCH_TIMEOUT, requestAbort.signal),
+        () => fetchJson<any>(`${NCO_API}/tasks?limit=500&status=running,streaming`, null, FETCH_TIMEOUT, requestAbort.signal),
         () => fetchJson<any>(`${NCO_API}/sessions`, { sessions: [] }, FETCH_TIMEOUT, requestAbort.signal),
         () => hasMlxProvider
           ? fetchOptionalJson<any>(`${NCO_API}/mlx/latency`, null, mlxEndpointUnsupportedRef, FETCH_TIMEOUT, requestAbort.signal)
@@ -572,19 +632,33 @@ export function useNCOGraph() {
           Notification.requestPermission().catch(() => {});
         }
       }
-      if (tasksRes.tasks?.length) {
-        // assigned_to → provider 매핑 + duration_ms 계산
-        const mapped = (tasksRes.tasks as Record<string, unknown>[]).map((t) => {
-          const createdMs = parseNcoTs(t.created_at as string);
-          const completedMs = parseNcoTs(t.completed_at as string);
-          const duration_ms = completedMs && createdMs ? completedMs - createdMs : (t.duration_ms as number | undefined);
-          return {
-            ...t,
-            provider: (t.provider as string | undefined) ?? (t.assigned_to as string | undefined) ?? '',
-            duration_ms,
-          };
+      const mapTasks = (rawTasks: Record<string, unknown>[]) => rawTasks.map((t) => {
+        const createdMs = parseNcoTs(t.created_at as string);
+        const completedMs = parseNcoTs(t.completed_at as string);
+        const duration_ms = completedMs && createdMs ? completedMs - createdMs : (t.duration_ms as number | undefined);
+        return {
+          ...t,
+          provider: (t.provider as string | undefined) ?? (t.assigned_to as string | undefined) ?? '',
+          duration_ms,
+        } as TaskEntry;
+      });
+      const recentTaskResponseReceived = Array.isArray(tasksRes?.tasks);
+      const liveTaskResponseReceived = Array.isArray(liveTasksRes?.tasks);
+      if (recentTaskResponseReceived || liveTaskResponseReceived) {
+        const mappedRecent = recentTaskResponseReceived
+          ? mapTasks(tasksRes.tasks as Record<string, unknown>[])
+          : null;
+        const mappedLive = liveTaskResponseReceived
+          ? mapTasks(liveTasksRes.tasks as Record<string, unknown>[])
+          : null;
+        setTasks(previousTasks => {
+          const recentTasks = mappedRecent ?? previousTasks.slice(0, RECENT_TASK_LIMIT);
+          const liveTasks = mappedLive
+            ?? (mappedRecent
+              ? getFallbackLiveTasks(previousTasks, mappedRecent)
+              : previousTasks);
+          return mergeRecentAndLiveTasks(recentTasks, liveTasks);
         });
-        setTasks(mapped.slice(0, 30) as TaskEntry[]);
       }
       if (sessionsRes.sessions?.length || sessionsRes.ncoSessions?.length) {
         // ncoSessions(프로바이더)와 sessions(인간) 합산 — isNco 플래그로 구분

@@ -16,6 +16,20 @@ import type {
   TeamScoreEntry,
 } from '../../hooks/useNCOGraph';
 import { parseNcoTs } from '../../hooks/useNCOGraph';
+import {
+  collectMovedGraphNodeIds,
+  consumeOverlayFrame,
+  getDragFollowerCascadeDelay,
+  getDragOverlayMinIntervalMs,
+} from './graphFrameBudget';
+import { computeGraphSafeViewport, type GraphFitEdge } from './graphViewport';
+import {
+  collectTeamTaskDetails,
+  collectLiveTeamActivity,
+  deriveTeamExecutionStatus,
+  normalizeTeamNodeId,
+  type TeamTaskDetail,
+} from './teamLiveStatus';
 
 // ── 상수 ─────────────────────────────────────────────────────────
 
@@ -82,7 +96,7 @@ const ORG_NODE_R = 30;
 const TEAM_CARD_LAYOUT = {
   titleY: -20,
   membersY: -9,
-  providerY: 2,
+  providerY: 4,
   stageY: 10,
   stageLabelY: 27,
 } as const;
@@ -146,6 +160,30 @@ function fmtMs(ms: number): string {
   return `${Math.floor(ms / 60000)}m${Math.floor((ms % 60000) / 1000)}s`;
 }
 
+const TEAM_TASK_STATUS_LABEL: Record<string, string> = {
+  running: '실행 중',
+  streaming: '응답 생성',
+  reviewing: '검토 중',
+  assigned: '배정됨',
+  queued: '대기열',
+  pending: '대기',
+};
+
+function teamTaskStatusColor(detail: TeamTaskDetail): string {
+  if (detail.isStale) return '#f59e0b';
+  if (detail.isExecuting) return '#22d3ee';
+  if (detail.status === 'reviewing') return '#a78bfa';
+  return '#718198';
+}
+
+function formatTaskActivityTime(value: string | null): string {
+  if (!value) return '시각 미보고';
+  const normalized = /(?:Z|[+-]\d{2}:?\d{2})$/.test(value) ? value : `${value.replace(' ', 'T')}Z`;
+  const parsed = new Date(normalized);
+  if (Number.isNaN(parsed.getTime())) return value;
+  return parsed.toLocaleTimeString('ko-KR', { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false });
+}
+
 // 원격 호스트 에이전트 currentTask 요약 생성
 function getRemoteTaskSummary(d: any): string {
   if (!d.currentTask) return '';
@@ -201,10 +239,6 @@ function getHostGroupKey(host: string): string {
 
 function getOrgGroupKey(orgId: string): string {
   return orgId.startsWith('org:') ? orgId : `org:${orgId}`;
-}
-
-function normalizeTeamNodeId(teamId: string): string {
-  return teamId.startsWith('team:') ? teamId : `team:${teamId}`;
 }
 
 function getExpansionOffset(nodeId: string): { x: number; y: number } {
@@ -372,22 +406,6 @@ function getEffectiveNodeStatus(node: SimNode): string {
   return node.status;
 }
 
-function hasRunningWorkflowStage(workflow: SimNode['teamWorkflow'] | undefined): boolean {
-  if (!workflow) return false;
-  return Object.values(workflow).some(stage => !!stage && stage.running > 0);
-}
-
-function deriveTeamStatus(
-  baseStatus: string,
-  workflow: SimNode['teamWorkflow'] | undefined,
-  activeTask: unknown,
-  workingMemberCount: number = 0,
-): string {
-  return (baseStatus === 'working' || hasRunningWorkflowStage(workflow) || !!activeTask || workingMemberCount > 0)
-    ? 'working'
-    : baseStatus;
-}
-
 interface WorkingTeamMeta {
   workingMemberIds: string[];
   workingMemberNames: string[];
@@ -396,7 +414,8 @@ interface WorkingTeamMeta {
 function formatWorkingMemberLabel(names: string[]): string {
   if (names.length === 0) return '';
   const visible = names.slice(0, 3).join(',');
-  return `⚡ ${visible}${names.length > 3 ? '+…' : ''}`;
+  const label = `⚡ ${visible}${names.length > 3 ? '+…' : ''}`;
+  return label.length > 20 ? `${label.slice(0, 19)}…` : label;
 }
 
 // ── 실행 예약과 업무보고 마감 표시 ─────────────────────────────────
@@ -595,6 +614,7 @@ interface PhysicsGraphProps {
   showLiveActivityFeed?: boolean;
   showGraphLegend?: boolean;
   showInactiveDetailNodes?: boolean;
+  hoverInspectorEnabled?: boolean;
 }
 
 // ── 컴포넌트 ──────────────────────────────────────────────────────
@@ -607,6 +627,7 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
     layoutControls = DEFAULT_LAYOUT_CONTROLS,
     groupLayoutFitRequest = 0,
     showLiveActivityFeed = false, showGraphLegend = false, showInactiveDetailNodes = false,
+    hoverInspectorEnabled = true,
   } = props;
   // 점수 배지 재렌더 트리거: 값이 바뀔 때만 변하는 안정 키(30s 폴링마다 동일값이면 재렌더 안 함).
   const scoresKey = useMemo(
@@ -654,6 +675,15 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
   const completedGroupLayoutFitRef = useRef(0);
   const [hoverId, setHoverId] = useState<string | null>(null);
   const [hoverPos, setHoverPos] = useState({ x: 0, y: 0 });
+  const [expandedDetailId, setExpandedDetailId] = useState<string | null>(null);
+  const [selectedTeamTaskId, setSelectedTeamTaskId] = useState<string | null>(null);
+  const hoverCloseTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const hoverInspectorActiveRef = useRef(false);
+  const detailScrollRef = useRef<HTMLDivElement>(null);
+  const teamTaskReaderRef = useRef<HTMLDivElement>(null);
+  const detailDialogRef = useRef<HTMLElement>(null);
+  const detailCloseButtonRef = useRef<HTMLButtonElement>(null);
+  const detailOpenerRef = useRef<HTMLElement | SVGElement | null>(null);
   const [dims, setDims] = useState({ w: 800, h: 600 });
   const [showHelp, setShowHelp] = useState(false);
   const [collapsedGroups, setCollapsedGroups] = useState<Set<string>>(() => {
@@ -730,15 +760,106 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
   // 라벨 텍스트가 바뀔 때만 재계산한다(세션 헐 추가로 헐 개수가 늘어 tick당 비용이 커졌었음).
   const hullLabelBBoxCache = useRef<Map<string, { text: string; width: number; height: number; offsetX: number; offsetY: number }>>(new Map());
 
+  const clearHoverClose = useCallback(() => {
+    if (hoverCloseTimerRef.current) {
+      clearTimeout(hoverCloseTimerRef.current);
+      hoverCloseTimerRef.current = null;
+    }
+  }, []);
+
+  const scheduleHoverClose = useCallback(() => {
+    clearHoverClose();
+    hoverCloseTimerRef.current = setTimeout(() => {
+      if (!hoverInspectorActiveRef.current) setHoverId(null);
+      hoverCloseTimerRef.current = null;
+    }, 800);
+  }, [clearHoverClose]);
+
+  useEffect(() => {
+    if (hoverInspectorEnabled) return;
+    hoverInspectorActiveRef.current = false;
+    clearHoverClose();
+    setHoverId(null);
+  }, [clearHoverClose, hoverInspectorEnabled]);
+
+  const closeExpandedDetail = useCallback(() => {
+    setExpandedDetailId(null);
+  }, []);
+
   // "?" 키로 단축키 도움말 토글
   useEffect(() => {
     const handler = (e: KeyboardEvent) => {
       if (e.key === '?' && !e.ctrlKey && !e.metaKey) setShowHelp(v => !v);
-      if (e.key === 'Escape') setShowHelp(false);
+      if (e.key === 'Escape') {
+        setShowHelp(false);
+        closeExpandedDetail();
+      }
     };
     window.addEventListener('keydown', handler);
-    return () => window.removeEventListener('keydown', handler);
-  }, []);
+    return () => {
+      window.removeEventListener('keydown', handler);
+      clearHoverClose();
+    };
+  }, [clearHoverClose, closeExpandedDetail]);
+
+  useEffect(() => {
+    if (!expandedDetailId) return;
+    setSelectedTeamTaskId(null);
+    const focusFrame = requestAnimationFrame(() => detailCloseButtonRef.current?.focus());
+    return () => {
+      cancelAnimationFrame(focusFrame);
+      const opener = detailOpenerRef.current;
+      requestAnimationFrame(() => {
+        if (opener && document.contains(opener)) opener.focus();
+      });
+    };
+  }, [expandedDetailId]);
+
+  useEffect(() => {
+    teamTaskReaderRef.current?.scrollTo({ top: 0, behavior: 'auto' });
+  }, [selectedTeamTaskId]);
+
+  useEffect(() => {
+    const reader = teamTaskReaderRef.current;
+    if (!reader) return;
+    const handleWheel = (event: WheelEvent) => {
+      event.stopPropagation();
+      if (event.deltaY === 0) return;
+      event.preventDefault();
+      const unit = event.deltaMode === WheelEvent.DOM_DELTA_LINE
+        ? 16
+        : event.deltaMode === WheelEvent.DOM_DELTA_PAGE
+          ? reader.clientHeight
+          : 1;
+      reader.scrollTop += event.deltaY * unit;
+    };
+    reader.addEventListener('wheel', handleWheel, { passive: false });
+    return () => reader.removeEventListener('wheel', handleWheel);
+  }, [expandedDetailId, selectedTeamTaskId]);
+
+  const handleDetailDialogKeyDown = useCallback((event: React.KeyboardEvent<HTMLElement>) => {
+    if (event.key === 'Escape') {
+      event.preventDefault();
+      closeExpandedDetail();
+      return;
+    }
+    if (event.key !== 'Tab') return;
+    const dialog = detailDialogRef.current;
+    if (!dialog) return;
+    const focusable = Array.from(dialog.querySelectorAll<HTMLElement>(
+      'button:not([disabled]), [href], [tabindex]:not([tabindex="-1"])',
+    )).filter(element => element.getAttribute('aria-hidden') !== 'true');
+    if (focusable.length === 0) return;
+    const first = focusable[0];
+    const last = focusable[focusable.length - 1];
+    if (event.shiftKey && document.activeElement === first) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && document.activeElement === last) {
+      event.preventDefault();
+      first.focus();
+    }
+  }, [closeExpandedDetail]);
 
   // 그룹 collapse 상태 저장
   useEffect(() => {
@@ -912,16 +1033,12 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
 
   const workingTeamMeta = useMemo(() => {
     const liveAgentMap = new Map(agents.map(agent => [agent.id, agent]));
-    // 착시 제거(2026-07-12): 팀이 실제로 running/assigned/streaming 태스크를 가진 경우에만
+    // 팀이 실제로 running/streaming 태스크를 가진 경우에만
     // '작업중'으로 인정한다. team-runner는 로컬 LLM 락으로 순차 실행되므로 실제 동시 작업 팀은
     // 보통 0~2개인데, 멤버 프로바이더(mlx·claude-code 등)가 다른 팀 작업이나 CLI 세션으로
     // working이면 그 프로바이더가 속한 모든 팀이 동시 점등되어 병렬 착시를 만든다.
-    const ACTIVE_TASK_STATUSES = new Set(['running', 'assigned', 'streaming', 'in_progress']);
-    const activeTeamIds = new Set(
-      tasks
-        .filter(t => t.team_id && ACTIVE_TASK_STATUSES.has(t.status))
-        .map(t => normalizeTeamNodeId(t.team_id as string)),
-    );
+    const liveTeamActivity = collectLiveTeamActivity(tasks);
+    const activeTeamIds = liveTeamActivity.teamIds;
     const effectiveStatusById = new Map<string, string>();
     const labelById = new Map<string, string>();
     const teamLabels = new Map<string, string>();
@@ -946,10 +1063,11 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
     const firstTeamLabelByMemberId = new Map<string, string>();
 
     teamMembersById.forEach((memberIds, teamId) => {
-      // 그 팀에 실제 활성 태스크가 없으면 working 멤버를 집계하지 않는다(착시 제거).
-      // → deriveTeamStatus의 workingMemberCount=0 이 되어 팀이 점등되지 않고,
-      //    ⚡멤버 라벨·org '작업중 N팀' 집계도 실제 실행 팀만 반영한다.
-      if (!activeTeamIds.has(normalizeTeamNodeId(teamId))) {
+      const normalizedTeamId = normalizeTeamNodeId(teamId);
+      const assignedMemberIds = liveTeamActivity.assignedMemberIdsByTeam.get(normalizedTeamId);
+      // 실제 실행 태스크에 배정된 멤버만 팀 작업자로 귀속한다. 팀에 live task가
+      // 없거나 다른 작업으로 working인 멤버는 ⚡라벨·org 집계에 포함하지 않는다.
+      if (!activeTeamIds.has(normalizedTeamId) || !assignedMemberIds) {
         byTeamId.set(teamId, { workingMemberIds: [], workingMemberNames: [] });
         return;
       }
@@ -960,7 +1078,8 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
           status: effectiveStatusById.get(memberId) ?? effectiveStatusById.get(rawNodeId(memberId)) ?? 'online',
           label: labelById.get(memberId) ?? labelById.get(rawNodeId(memberId)) ?? rawNodeId(memberId),
         }))
-        .filter(member => member.status === 'working');
+        .filter(member => member.status === 'working'
+          && (assignedMemberIds.has(member.id) || assignedMemberIds.has(member.rawId)));
       const workingMemberIds = memberEntries.map(member => member.id);
       const workingMemberNames = memberEntries.map(member => member.label);
       byTeamId.set(teamId, { workingMemberIds, workingMemberNames });
@@ -1362,14 +1481,11 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
       const baseStatus = agent?.status ?? (n.data.status as string ?? 'online');
       const workingTeam = isTeam ? workingTeamMeta.byTeamId.get(n.id) : null;
       const teamWorkflow = isTeam ? (n.data.workflow as SimNode['teamWorkflow']) : undefined;
-      const activeTask = isTeam
-        ? (n.data.activeTask
-          ?? agent?.currentTask
-          ?? n.data.currentTask
-          ?? (workingTeamMeta.activeTeamIds.has(normalizeTeamNodeId(n.id)) ? true : null))
-        : undefined;
       const effectiveStatus = isTeam
-        ? deriveTeamStatus(baseStatus, teamWorkflow, activeTask, workingTeam?.workingMemberIds.length ?? 0)
+        ? deriveTeamExecutionStatus(
+            baseStatus,
+            workingTeamMeta.activeTeamIds.has(normalizeTeamNodeId(n.id)),
+          )
         : isSubagent ? subagentVisualStatus(baseStatus) : baseStatus;
       // [재앵커 2026-07-12 claude-2] 원격 세션이 fleet host를 모른 채(예: snt fleet report 시작 전)
       // 로컬 중앙 fallback에 심어진 뒤 위치보존(existing?.x)으로 영영 중앙 blob에 매몰되는 문제 —
@@ -2470,11 +2586,7 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
 
         // 가까운 위계가 먼저 움직이고, 멤버는 부모 팀의 관성을 받은 뒤 출발한다.
         // 대기 중에도 기존 속도를 지우지 않아 힘이 끊긴 듯한 정지가 생기지 않는다.
-        const cascadeDelay = kind === 'host'
-          ? Math.floor(sequence / 3)
-          : kind === 'link'
-            ? sequence
-          : (depth === 2 ? 7 : 0) + sequence * 2;
+        const cascadeDelay = getDragFollowerCascadeDelay(kind, depth, sequence);
         if (dragFollowerTicks <= cascadeDelay) {
           return;
         }
@@ -2664,16 +2776,28 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
         }
       })
       .on('mouseenter', (event, d) => {
+        hoverInspectorActiveRef.current = false;
+        clearHoverClose();
         const transform = d3.zoomTransform(svgRef.current!);
         const sx = transform.applyX(d.x ?? 0);
         const sy = transform.applyY(d.y ?? 0);
         setHoverId(d.id);
         setHoverPos({ x: sx, y: sy });
       })
-      .on('mouseleave', () => setHoverId(null));
+      .on('mouseleave', scheduleHoverClose);
 
     // 드래그 — 리더 즉시 이동 + 그룹 노드 순차 체인 팔로우
     let dragStarted = false; // 실제 이동이 발생했는지 (클릭과 드래그 구분)
+    const dragRenderedNodePositions = new Map<string, { x: number; y: number }>();
+    const dragFrameMovedNodeIds = new Set<string>();
+    let dragLeaderNodeSelection: d3.Selection<SVGGElement, SimNode, SVGGElement, unknown> | null = null;
+    let dragLeaderLinkSelection: d3.Selection<SVGPathElement, SimLink, SVGGElement, unknown> | null = null;
+    let dragLeaderSessionLabelSelection: d3.Selection<SVGTextElement, SimLink, SVGGElement, unknown> | null = null;
+    const linkTouchesNodeIds = (link: SimLink, nodeIds: ReadonlySet<string>) => {
+      const sourceId = typeof link.source === 'object' ? link.source.id : String(link.source);
+      const targetId = typeof link.target === 'object' ? link.target.id : String(link.target);
+      return nodeIds.has(sourceId) || nodeIds.has(targetId);
+    };
     const drag = d3.drag<SVGGElement, SimNode>()
       .on('start', (event, d) => {
         // 클릭 시 alpha spike 방지: fx/fy 핀 + alphaTarget 부스트를 실제 drag 이동 시로 지연
@@ -2696,6 +2820,21 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
           follower.node.fx = null;
           follower.node.fy = null;
         });
+        dragRenderedNodePositions.clear();
+        filteredSimNodes.forEach(node => {
+          dragRenderedNodePositions.set(node.id, {
+            x: Number.isFinite(node.x) ? node.x! : 0,
+            y: Number.isFinite(node.y) ? node.y! : 0,
+          });
+        });
+        dragLeaderNodeSelection = nodeSel.filter(node => node.id === d.id);
+        const linkTouchesLeader = (link: SimLink) => {
+          const sourceId = typeof link.source === 'object' ? link.source.id : String(link.source);
+          const targetId = typeof link.target === 'object' ? link.target.id : String(link.target);
+          return sourceId === d.id || targetId === d.id;
+        };
+        dragLeaderLinkSelection = linkSel.filter(linkTouchesLeader);
+        dragLeaderSessionLabelSelection = sessionUseLabelSel.filter(linkTouchesLeader);
       })
       .on('drag', (event, d) => {
         // 첫 실제 이동 시에만 alpha 부스트 (클릭은 여기 도달 안 함)
@@ -2716,11 +2855,13 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
         // 리더 위치 갱신 → 마지막 dragFollowerForce가 관계 순서대로 나머지를 보간한다.
         dragLeader.x = event.x;
         dragLeader.y = event.y;
-        nodeSel.filter(n => n.id === d.id).attr('transform', `translate(${event.x},${event.y})`);
+        dragLeaderNodeSelection?.attr('transform', `translate(${event.x},${event.y})`);
         // tick을 기다리지 않고 path와 session-use label을 즉시 따라가게 한다.
-        linkSel.attr('d', renderLinkPath);
-        sessionUseLabelSel
-          .attr('x', link => (((link.source as SimNode).x ?? 0) + ((link.target as SimNode).x ?? 0)) / 2)
+        // Pointer events only move the pinned leader. Followers move on the D3
+        // tick, so redrawing all follower links here duplicates the next frame.
+        dragLeaderLinkSelection?.attr('d', renderLinkPath);
+        dragLeaderSessionLabelSelection
+          ?.attr('x', link => (((link.source as SimNode).x ?? 0) + ((link.target as SimNode).x ?? 0)) / 2)
           .attr('y', link => ((((link.source as SimNode).y ?? 0) + ((link.target as SimNode).y ?? 0)) / 2) - 6);
         // 드래그 스파크 파티클 (5프레임마다 1회)
         if (Math.random() < 0.2) {
@@ -2746,11 +2887,20 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
         }
         if (dragStarted) {
           d.fx = null; d.fy = null; // 실제 드래그했을 때만 핀 해제
+          // End can arrive between D3 timer frames. Guarantee one final full tick
+          // so links, nodes, hulls, and synapses cannot remain at throttled geometry.
+          forceOverlayFrame = true;
+          sim.restart();
         }
         dragGroup.forEach(follower => smoothVel.set(follower.node.id, { vx: 0, vy: 0 }));
         dragGroup = [];
         dragFollowerTicks = 0;
         dragFollowerIds.clear();
+        dragRenderedNodePositions.clear();
+        dragFrameMovedNodeIds.clear();
+        dragLeaderNodeSelection = null;
+        dragLeaderLinkSelection = null;
+        dragLeaderSessionLabelSelection = null;
         dragStarted = false;
       });
     nodeSel.call(drag as any);
@@ -2883,7 +3033,7 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
       el.attr('opacity', isDone && !isProject ? 0.4 : 1);
 
       // 본체 원
-      el.append('circle').attr('r', r)
+      el.append('circle').attr('class', 'node-body').attr('r', r)
         .attr('fill', '#0a0a18')
         .attr('stroke', c + (isDone ? '55' : 'cc'))
         .attr('stroke-width', isDone ? 0.5 : 1);
@@ -2955,6 +3105,7 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
     // ── v3: File 노드 — 미세 점 ─────────────────────────────────────
     fileSel.each(function(d) {
       d3.select(this).append('circle')
+        .attr('class', 'node-body')
         .attr('r', FILE_NODE_R)
         .attr('fill', '#4CAF5099')
         .attr('stroke', '#4CAF5044').attr('stroke-width', 0.3);
@@ -3000,7 +3151,7 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
         el.append('text').attr('class', 'team-working-micro-label')
           .attr('text-anchor', 'middle')
           .attr('y', -hh - 6)
-          .attr('font-size', '5px')
+          .attr('font-size', '5.5px')
           .attr('font-weight', '700')
           .attr('fill', '#22d3ee')
           .attr('font-family', "'JetBrains Mono', monospace")
@@ -3008,46 +3159,30 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
         el.append('text').attr('class', 'team-provider-micro-label')
           .attr('text-anchor', 'middle')
           .attr('y', TEAM_CARD_LAYOUT.providerY)
-          .attr('font-size', '5px')
+          .attr('font-size', '5.5px')
           .attr('fill', '#22d3ee')
           .attr('font-family', "'JetBrains Mono', monospace")
           .text(formatWorkingMemberLabel(d.workingMemberNames ?? []));
       }
-      // 팀명 + 축소/확장 화살표
-      const chevron = isCollapsed ? '▶' : '▼';
+      // 제목은 중앙 전용 슬롯만 사용한다. 좌측 접기/우측 상세 control은
+      // interaction layer에서 별도 18×18 슬롯으로 렌더해 긴 팀명과 겹치지 않는다.
       const teamTitle = el.append('text').attr('text-anchor', 'middle')
         .attr('y', TEAM_CARD_LAYOUT.titleY).attr('font-size', '7px').attr('font-weight', '700')
         .attr('fill', c + 'ee').attr('font-family', "'JetBrains Mono', monospace")
-        .attr('class', 'team-collapse-toggle')
-        .attr('cursor', 'pointer')
-        .style('pointer-events', 'auto')
-        .text(`${chevron} ${truncateTeamLabel(d.label)}`);
+        .attr('class', 'team-card-title')
+        .text(truncateTeamLabel(d.label, 15));
       teamTitle.append('title').text(d.label);
-
-      // 축소/확장 토글 클릭 핸들러
-      el.select('text.team-collapse-toggle').on('pointerdown', (event) => {
-        event.preventDefault();
-        event.stopPropagation();
-        toggleGroupCollapse(d.id);
-      });
       // 멤버 수
       el.append('text').attr('text-anchor', 'middle')
-        .attr('y', TEAM_CARD_LAYOUT.membersY).attr('font-size', '4.5px')
+        .attr('y', TEAM_CARD_LAYOUT.membersY).attr('font-size', '5px')
         .attr('fill', '#8899aa99').attr('font-family', "'JetBrains Mono', monospace")
         .text(`👥 ${d.teamMembers?.length ?? 0} members`);
       // 실제 실행 예약(⌛)과 업무보고 마감(📝)을 구분한다.
       const sched = scheduleInfo(d);
       if (sched) {
-        const timer = el.append('text')
-          .attr('x', -hw + 7).attr('y', TEAM_CARD_LAYOUT.titleY)
-          .attr('text-anchor', 'start').attr('font-size', '7px')
-          .attr('fill', '#FBBF24').attr('font-family', "'JetBrains Mono', monospace")
-          .attr('cursor', 'help').style('pointer-events', 'auto')
-          .text(sched.icon);
-        timer.append('title').text(sched.tooltip);
         el.append('text')
           .attr('x', -hw + 7).attr('y', hh - 5)
-          .attr('text-anchor', 'start').attr('font-size', '4px')
+          .attr('text-anchor', 'start').attr('font-size', '4.5px')
           .attr('fill', '#FBBF2499').attr('font-family', "'JetBrains Mono', monospace")
           .text(`${sched.icon}${sched.short}`)
           .append('title').text(sched.tooltip);
@@ -3079,7 +3214,7 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
         // 단계 라벨
         el.append('text')
           .attr('x', segX + (segW - 2) / 2).attr('y', TEAM_CARD_LAYOUT.stageLabelY)
-          .attr('text-anchor', 'middle').attr('font-size', '3.8px')
+          .attr('text-anchor', 'middle').attr('font-size', '4.2px')
           .attr('fill', st && (st.running + st.completed + st.failed + st.pending + (st.skipped ?? 0)) > 0 ? segColor : '#556')
           .attr('font-family', "'JetBrains Mono', monospace")
           .text(TEAM_STAGE_LABEL[stage]);
@@ -3339,8 +3474,6 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
         .attr('fill', c)
         .attr('font-family', "'JetBrains Mono', monospace")
         .attr('class', 'group-badge-toggle')
-        .attr('cursor', 'pointer')
-        .style('pointer-events', 'auto')
         .text(badgeText);
 
       el.append('text')
@@ -3350,36 +3483,7 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
         .attr('fill', secondaryColor)
         .attr('font-family', "'JetBrains Mono', monospace")
         .attr('class', 'group-badge-subtext')
-        .attr('cursor', 'pointer')
-        .style('pointer-events', 'auto')
         .text(secondaryText);
-
-      const dragTracker = { startX: 0, startY: 0, isDragging: false };
-      const handleBadgePointerDown = (event: any) => {
-        event.preventDefault();
-        event.stopPropagation();
-        dragTracker.startX = event.clientX;
-        dragTracker.startY = event.clientY;
-        dragTracker.isDragging = false;
-      };
-      const handleBadgePointerUp = (event: any) => {
-        event.preventDefault();
-        event.stopPropagation();
-        const dist = Math.sqrt(
-          Math.pow(event.clientX - dragTracker.startX, 2) +
-          Math.pow(event.clientY - dragTracker.startY, 2)
-        );
-        // 5px 이상 이동 = drag, 미만 = click으로 간주
-        if (dist < 5 && d.groupKey) {
-          toggleGroupCollapse(d.groupKey, { x: d.x ?? 0, y: d.y ?? 0 });
-        }
-      };
-      el.select('text.group-badge-toggle')
-        .on('pointerdown', handleBadgePointerDown)
-        .on('pointerup', handleBadgePointerUp);
-      el.select('text.group-badge-subtext')
-        .on('pointerdown', handleBadgePointerDown)
-        .on('pointerup', handleBadgePointerUp);
     });
 
     // ── v3.1: Provider 노드 — 로고 + 이름 + 상태 ──────────────────
@@ -3497,6 +3601,196 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
       }
     });
 
+    // Interaction geometry is intentionally smaller than each rendered label.
+    // SVG text/foreignObject bounding boxes used to intercept pointerdown for a
+    // different node, and later team/task groups could fully cover nodes below.
+    // Only the compact body hit target receives generic select/drag events.
+    nodeSel.selectAll<SVGElement, unknown>('*').style('pointer-events', 'none');
+    // Preserve deliberate score/schedule/stage tooltips. These elements live
+    // inside the compact body and still bubble pointerdown to the parent drag.
+    nodeSel.selectAll<SVGElement, unknown>('*')
+      .filter(function() {
+        return this.getAttribute('cursor') === 'help'
+          || (!this.classList.contains('team-card-title') && !!this.querySelector(':scope > title'));
+      })
+      .classed('node-tooltip-target', true)
+      .style('pointer-events', 'all');
+    const nodeInteractionRadius = (node: SimNode) => {
+      if (node.nodeType === 'org') return ORG_NODE_R;
+      if (node.nodeType === 'group-badge') return HOST_NODE_R;
+      if (node.nodeType === 'provider') return Math.max(8, node.id.startsWith('mirror:') ? NODE_R * 0.7 : NODE_R);
+      if (node.nodeType === 'session') {
+        return node.id.startsWith('fleet:') || node.id.startsWith('host:') ? HOST_NODE_R : SESSION_NODE_R;
+      }
+      if (node.nodeType === 'nco-session') return SESSION_NODE_R;
+      if (node.nodeType === 'subagent') return SUBAGENT_NODE_R;
+      if (node.nodeType === 'task') return node.label.startsWith('📁') ? 10 : TASK_NODE_R;
+      return Math.max(FILE_NODE_R, 7);
+    };
+    const nodeInteractionArea = (node: SimNode) => node.nodeType === 'team'
+      ? TEAM_NODE_W * TEAM_NODE_H
+      : Math.PI * nodeInteractionRadius(node) ** 2;
+
+    nodeSel.each(function(node) {
+      const el = d3.select(this);
+      if (node.nodeType === 'team') {
+        el.insert('rect', ':first-child')
+          .attr('class', 'node-hit-target')
+          .attr('x', -TEAM_NODE_W / 2).attr('y', -TEAM_NODE_H / 2)
+          .attr('width', TEAM_NODE_W).attr('height', TEAM_NODE_H)
+          .attr('rx', 7).attr('fill', 'transparent')
+          .style('pointer-events', 'all');
+        const collapseTeam = (event: Event) => {
+          event.preventDefault();
+          event.stopPropagation();
+          toggleGroupCollapse(node.id);
+        };
+        const openTeamDetail = (event: Event) => {
+          event.preventDefault();
+          event.stopPropagation();
+          detailOpenerRef.current = event.currentTarget as SVGElement;
+          clearHoverClose();
+          setHoverId(null);
+          setExpandedDetailId(node.id);
+        };
+        const handleControlKey = (action: (event: Event) => void) => (event: KeyboardEvent) => {
+          if (event.key !== 'Enter' && event.key !== ' ') return;
+          action(event);
+        };
+
+        const collapseButton = el.append('g')
+          .attr('class', 'team-card-control team-collapse-control')
+          .attr('role', 'switch')
+          .attr('aria-checked', collapsedGroups.has(node.id) ? 'false' : 'true')
+          .attr('aria-label', `${node.label} 하위 노드 표시`)
+          .attr('tabindex', 0)
+          .attr('transform', `translate(${-TEAM_NODE_W / 2 + 5}, ${-TEAM_NODE_H / 2 + 5})`)
+          .on('pointerdown', event => {
+            event.preventDefault();
+            event.stopPropagation();
+          })
+          .on('keydown', handleControlKey(collapseTeam));
+        collapseButton.append('rect')
+          .attr('class', 'node-collapse-hit-target team-card-control-hit')
+          .attr('x', -5).attr('y', -5)
+          .attr('width', 28).attr('height', 28).attr('rx', 7)
+          .attr('fill', 'transparent')
+          .attr('cursor', 'pointer')
+          .style('pointer-events', 'all')
+          .on('click', collapseTeam);
+        collapseButton.append('rect')
+          .attr('class', 'team-card-control-surface')
+          .attr('width', 18).attr('height', 18).attr('rx', 4)
+          .attr('fill', '#12162a')
+          .attr('stroke', `${node.teamColor || '#8b5cf6'}99`)
+          .attr('stroke-width', 0.8);
+        collapseButton.append('text')
+          .attr('x', 9).attr('y', 12.5)
+          .attr('text-anchor', 'middle')
+          .attr('font-size', '7px').attr('font-weight', '700')
+          .attr('fill', node.teamColor || '#a78bfa')
+          .attr('font-family', "'JetBrains Mono', monospace")
+          .text(collapsedGroups.has(node.id) ? '▶' : '▼');
+        collapseButton.append('title').text(collapsedGroups.has(node.id) ? '팀 펼치기' : '팀 접기');
+
+        const detailButton = el.append('g')
+          .attr('class', 'team-card-control team-detail-control')
+          .attr('role', 'button')
+          .attr('aria-label', `${node.label} 전체 작업 보기`)
+          .attr('tabindex', 0)
+          .attr('transform', `translate(${TEAM_NODE_W / 2 - 23}, ${-TEAM_NODE_H / 2 + 5})`)
+          .attr('cursor', 'pointer')
+          .on('pointerdown', event => {
+            event.preventDefault();
+            event.stopPropagation();
+          })
+          .on('keydown', handleControlKey(openTeamDetail));
+        detailButton.append('rect')
+          .attr('class', 'team-detail-hit-target team-card-control-hit')
+          .attr('data-open-team-detail', node.id)
+          .attr('x', -5).attr('y', -5)
+          .attr('width', 28).attr('height', 28).attr('rx', 7)
+          .attr('fill', 'transparent')
+          .attr('cursor', 'pointer')
+          .style('pointer-events', 'all')
+          .on('click', openTeamDetail);
+        detailButton.append('rect')
+          .attr('class', 'team-card-control-surface')
+          .attr('width', 18).attr('height', 18).attr('rx', 4)
+          .attr('fill', '#101b31')
+          .attr('stroke', '#67e8f9')
+          .attr('stroke-width', 0.8);
+        detailButton.append('text')
+          .attr('x', 9).attr('y', 12.5)
+          .attr('text-anchor', 'middle')
+          .attr('font-size', '8px').attr('font-weight', '700')
+          .attr('fill', '#67e8f9')
+          .attr('font-family', "'JetBrains Mono', monospace")
+          .text('↗');
+        detailButton.append('title').text('전체 작업 보기');
+        return;
+      }
+      el.insert('circle', ':first-child')
+        .attr('class', 'node-hit-target')
+        .attr('r', nodeInteractionRadius(node))
+        .attr('fill', 'transparent')
+        .style('pointer-events', 'all');
+      if (node.nodeType === 'group-badge' && node.groupKey) {
+        el.append('rect')
+          .attr('class', 'node-collapse-hit-target')
+          .attr('x', -20).attr('y', -9)
+          .attr('width', 40).attr('height', 14).attr('rx', 3)
+          .attr('fill', 'transparent').attr('cursor', 'pointer')
+          .style('pointer-events', 'all')
+          .on('click', event => {
+            event.preventDefault();
+            event.stopPropagation();
+            toggleGroupCollapse(node.groupKey!, { x: node.x ?? 0, y: node.y ?? 0 });
+          });
+      }
+    });
+    // Large cards/circles paint first; compact task/file/session targets remain
+    // reachable when force settling temporarily overlaps their bounding boxes.
+    nodeSel.sort((a, b) => nodeInteractionArea(b) - nodeInteractionArea(a) || a.id.localeCompare(b.id));
+
+    // Dense snapshots can still put several legitimate bodies over the same
+    // pixels before collision settling completes. Pointer movement bubbles to
+    // the SVG even when a different node is currently on top. Raise the body
+    // whose own geometry is closest to the pointer, so its following pointerdown
+    // starts the intended drag. This is synchronous and does not touch physics.
+    let pointerRaisedNodeId: string | null = null;
+    svg.on('pointermove.node-hit-order', event => {
+      if (dragLeader.active) return;
+      const graphNode = g.node();
+      if (!graphNode) return;
+      const [pointerX, pointerY] = d3.pointer(event, graphNode);
+      let bestElement: SVGGElement | null = null;
+      let bestNodeId: string | null = null;
+      let bestScore = Number.POSITIVE_INFINITY;
+      nodeSel.each(function(node) {
+        const dx = pointerX - (Number.isFinite(node.x) ? node.x! : 0);
+        const dy = pointerY - (Number.isFinite(node.y) ? node.y! : 0);
+        let score: number;
+        if (node.nodeType === 'team') {
+          const nx = Math.abs(dx) / (TEAM_NODE_W / 2);
+          const ny = Math.abs(dy) / (TEAM_NODE_H / 2);
+          if (nx > 1 || ny > 1) return;
+          score = nx * nx + ny * ny;
+        } else {
+          const radius = nodeInteractionRadius(node);
+          score = (dx * dx + dy * dy) / (radius * radius);
+          if (score > 1) return;
+        }
+        if (score >= bestScore) return;
+        bestScore = score;
+        bestElement = this;
+        bestNodeId = node.id;
+      });
+      if (!bestElement || bestNodeId === pointerRaisedNodeId) return;
+      d3.select(bestElement).raise();
+      pointerRaisedNodeId = bestNodeId;
+    });
+
     // 호버 시 확대 (부드러운 스케일)
     providerSel
       .on('mouseover.hover', function(_event, d) {
@@ -3575,8 +3869,11 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
         });
         return el;
       });
-    const updateSessionUseBadges = () => {
-      sessionUseBadgeSel.attr('transform', d => {
+    const updateSessionUseBadges = (movingNodeIds?: Set<string>) => {
+      const selection = movingNodeIds
+        ? sessionUseBadgeSel.filter(d => movingNodeIds.has(d.sessionId))
+        : sessionUseBadgeSel;
+      selection.attr('transform', d => {
         const sess = nodeById.get(d.sessionId);
         const sx = sess && Number.isFinite(sess.x) ? sess.x! : 0;
         const sy = sess && Number.isFinite(sess.y) ? sess.y! : 0;
@@ -3586,19 +3883,61 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
     updateSessionUseBadges();
 
     // ── tick ────────────────────────────────────────────────────
+    const overlayFrameBudget = { lastOverlayAt: Number.NEGATIVE_INFINITY };
+    const dragOverlayMinIntervalMs = getDragOverlayMinIntervalMs(
+      filteredSimNodes.length,
+      simLinks.length,
+    );
+    let forceOverlayFrame = false;
     sim.on('tick', () => {
       // 엣지 path: task/file은 커브, 나머지는 직선. drag 중 즉시 호출하는 렌더러와
       // 동일한 함수를 써 두 경로가 서로 다른 좌표를 그리지 않게 한다.
-      linkSel.attr('d', renderLinkPath);
-      sessionUseLabelSel
+      if (dragLeader.active) {
+        // Followers are known up front, but the restarted simulation can also move
+        // unrelated nodes through collision/charge/boundary forces. Compare the
+        // simulation coordinates with the last painted coordinates each tick so
+        // no physically moving node appears frozen on screen.
+        collectMovedGraphNodeIds(
+          filteredSimNodes,
+          dragRenderedNodePositions,
+          dragFrameMovedNodeIds,
+        );
+      }
+      const activeLinkSelection = dragLeader.active
+        ? linkSel.filter(link => linkTouchesNodeIds(link, dragFrameMovedNodeIds))
+        : linkSel;
+      const activeNodeSelection = dragLeader.active
+        ? nodeSel.filter(node => dragFrameMovedNodeIds.has(node.id))
+        : nodeSel;
+      const activeSessionLabelSelection = dragLeader.active
+        ? sessionUseLabelSel.filter(link => linkTouchesNodeIds(link, dragFrameMovedNodeIds))
+        : sessionUseLabelSel;
+      activeLinkSelection.attr('d', renderLinkPath);
+      activeSessionLabelSelection
         .attr('x', d => (((d.source as SimNode).x ?? 0) + ((d.target as SimNode).x ?? 0)) / 2)
         .attr('y', d => ((((d.source as SimNode).y ?? 0) + ((d.target as SimNode).y ?? 0)) / 2) - 6);
-      nodeSel.attr('transform', d => {
-        const x = Number.isFinite(d.x) ? d.x : 0;
-        const y = Number.isFinite(d.y) ? d.y : 0;
+      activeNodeSelection.attr('transform', d => {
+        const x = Number.isFinite(d.x) ? d.x! : 0;
+        const y = Number.isFinite(d.y) ? d.y! : 0;
+        if (dragLeader.active) dragRenderedNodePositions.set(d.id, { x, y });
         return `translate(${x},${y})`;
       });
-      updateSessionUseBadges();
+      updateSessionUseBadges(dragLeader.active ? dragFrameMovedNodeIds : undefined);
+
+      // Hull membership, bounding boxes, and remote-host synapse joins are the
+      // dominant DOM/array cost. During drag they run at <=12.5Hz; ordinary
+      // settling frames remain exact. Drag end sets forceOverlayFrame so the
+      // final geometry is never left at the throttled intermediate position.
+      const overlayNow = performance.now();
+      const renderOverlay = consumeOverlayFrame(
+        overlayFrameBudget,
+        overlayNow,
+        dragLeader.active,
+        forceOverlayFrame,
+        dragOverlayMinIntervalMs,
+      );
+      forceOverlayFrame = false;
+      if (!renderOverlay) return;
 
       // 디바이스 그룹 헐 업데이트
       // 세션(session/nco-session)은 host 헐(경계)에도 포함하지 않는다 — 항상 개별 노드로 표시.
@@ -3847,7 +4186,11 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
         .join(
           enter => {
             const hullEnter = enter.append('g').attr('class', 'hull-item');
-            hullEnter.append('ellipse').attr('class', 'hull-ellipse');
+            // Hulls are visual grouping only. Their large painted area must never
+            // steal clicks or drags from the cards and nodes rendered inside it.
+            hullEnter.append('ellipse')
+              .attr('class', 'hull-ellipse')
+              .style('pointer-events', 'none');
             hullEnter.append('rect')
               .attr('class', 'hull-label-hitbox')
               .attr('fill', 'transparent')
@@ -3877,7 +4220,8 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
               .attr('text-anchor', 'middle')
               .attr('font-size', '9px')
               .attr('font-family', "'JetBrains Mono', monospace")
-              .attr('fill', '#22d3ee');
+              .attr('fill', '#22d3ee')
+              .style('pointer-events', 'none');
             return hullEnter;
           },
           update => update,
@@ -4098,16 +4442,36 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
         const rect = svgRef.current.getBoundingClientRect();
         const viewportW = rect.width || w;
         const viewportH = rect.height || h;
-        const pad = Math.max(30, Math.min(viewportW, viewportH) * 0.045);
+        const graphWrap = svgRef.current.closest('.graph-wrap');
+        const fitObstacles = graphWrap
+          ? Array.from(graphWrap.querySelectorAll<HTMLElement>('[data-graph-fit-edge]')).flatMap(element => {
+            const edge = element.dataset.graphFitEdge as GraphFitEdge | undefined;
+            const obstacleRect = element.getBoundingClientRect();
+            if (!edge || obstacleRect.width <= 0 || obstacleRect.height <= 0) return [];
+            return [{
+              edge,
+              left: obstacleRect.left - rect.left,
+              top: obstacleRect.top - rect.top,
+              right: obstacleRect.right - rect.left,
+              bottom: obstacleRect.bottom - rect.top,
+            }];
+          })
+          : [];
+        const safeViewport = computeGraphSafeViewport(viewportW, viewportH, fitObstacles);
+        const pad = Math.max(30, Math.min(safeViewport.width, safeViewport.height) * 0.045);
         const size = Math.max(0.6, Math.min(1.6, layoutControlsRef.current.size / 100));
         const compactOverview = filteredSimNodes.some(node => node.nodeType === 'group-badge' && node.groupKind === 'org')
           && !filteredSimNodes.some(node => node.nodeType === 'team');
         // compact overview는 팀 카드를 접어 bbox가 작아진다. 0.9 cap이면 첫 화면에
         // 불필요한 여백이 남아 "퍼져 보이는" 인상을 주므로, 읽기 가능한 밀도로 채운다.
         const maxFitScale = compactOverview ? 1.28 : 1.5;
-        const scale = Math.min(viewportW / (bbox.width + pad * 2), viewportH / (bbox.height + pad * 2), maxFitScale) * size;
-        const tx = (viewportW - (bbox.width + bbox.x * 2) * scale) / 2;
-        const ty = (viewportH - (bbox.height + bbox.y * 2) * scale) / 2;
+        const scale = Math.min(
+          safeViewport.width / (bbox.width + pad * 2),
+          safeViewport.height / (bbox.height + pad * 2),
+          maxFitScale,
+        ) * size;
+        const tx = safeViewport.x + safeViewport.width / 2 - (bbox.x + bbox.width / 2) * scale;
+        const ty = safeViewport.y + safeViewport.height / 2 - (bbox.y + bbox.height / 2) * scale;
         svg.transition().duration(600).call(zoom.transform, d3.zoomIdentity.translate(tx, ty).scale(scale));
       });
     };
@@ -4262,11 +4626,10 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
         const baseStatus = agentMap.current.get(n.id)?.status
           ?? (teamData?.status as string | undefined)
           ?? n.status;
-        const activeTask = teamData?.activeTask
-          ?? teamData?.currentTask
-          ?? n.currentTask
-          ?? (workingTeamMeta.activeTeamIds.has(normalizeTeamNodeId(n.id)) ? true : null);
-        n.status = deriveTeamStatus(baseStatus, n.teamWorkflow, activeTask, n.workingMemberIds.length);
+        n.status = deriveTeamExecutionStatus(
+          baseStatus,
+          workingTeamMeta.activeTeamIds.has(normalizeTeamNodeId(n.id)),
+        );
       } else if (n.nodeType === 'provider' || n.nodeType === 'session' || n.nodeType === 'nco-session') {
         n.workingTeamLabel = workingTeamMeta.firstTeamLabelByMemberId.get(n.id)
           ?? workingTeamMeta.firstTeamLabelByMemberId.get(rawNodeId(n.id))
@@ -4444,7 +4807,7 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
             workingLabel = el.append('text').attr('class', 'team-working-micro-label')
               .attr('text-anchor', 'middle')
               .attr('y', -(TEAM_NODE_H / 2) - 6)
-              .attr('font-size', '5px')
+              .attr('font-size', '5.5px')
               .attr('font-weight', '700')
               .attr('fill', '#22d3ee')
               .attr('font-family', "'JetBrains Mono', monospace");
@@ -4459,7 +4822,7 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
             providerLabel = el.append('text').attr('class', 'team-provider-micro-label')
               .attr('text-anchor', 'middle')
               .attr('y', TEAM_CARD_LAYOUT.providerY)
-              .attr('font-size', '5px')
+              .attr('font-size', '5.5px')
               .attr('fill', '#22d3ee')
               .attr('font-family', "'JetBrains Mono', monospace");
           }
@@ -4535,13 +4898,9 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
       const agent = agentMap.current.get(nd.id);
       const fallbackStatus = (nd.data.status as string | undefined) ?? 'online';
       const effectiveStatus = nd.type === 'team'
-        ? deriveTeamStatus(
+        ? deriveTeamExecutionStatus(
             agent?.status ?? fallbackStatus,
-            nd.data.workflow as SimNode['teamWorkflow'] | undefined,
-            nd.data.activeTask
-              ?? nd.data.currentTask
-              ?? (workingTeamMeta.activeTeamIds.has(normalizeTeamNodeId(nd.id)) ? true : null),
-            workingTeamMeta.byTeamId.get(nd.id)?.workingMemberIds.length ?? 0,
+            workingTeamMeta.activeTeamIds.has(normalizeTeamNodeId(nd.id)),
           )
         : agent?.status ?? fallbackStatus;
       effectiveStatusById.set(nd.id, effectiveStatus);
@@ -4729,6 +5088,15 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
           .text(label);
       }
     });
+
+    // Status polling may append fresh badges/rings after the initial interaction
+    // layer was built. Reassert the same compact hit-test contract so those
+    // decorations never become accidental drag blockers.
+    const interactiveNodes = gRef.current.selectAll<SVGGElement, SimNode>('.nodes g[data-node-id]');
+    interactiveNodes.selectAll<SVGElement, unknown>('*').style('pointer-events', 'none');
+    interactiveNodes
+      .selectAll<SVGElement, unknown>('.node-hit-target, .node-collapse-hit-target, .node-tooltip-target, .team-detail-hit-target')
+      .style('pointer-events', 'all');
 
     // 엣지 활성/비활성 갱신 — working/통신 표시 강화
     const nodeStatusMap = new Map(sim.nodes().map(n => [n.id, n.status]));
@@ -4921,7 +5289,9 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
   }, [isMessages]);
 
   // ── 호버 노드 & 툴팁 데이터 ────────────────────────────────────
-  const hoverNode = hoverId ? simRef.current?.nodes().find(n => n.id === hoverId) : null;
+  const hoverNode = hoverInspectorEnabled && hoverId
+    ? simRef.current?.nodes().find(n => n.id === hoverId)
+    : null;
   const hoverTeamScore = hoverNode?.nodeType === 'team'
     ? (teamScores[hoverNode.id] || teamScores[hoverNode.id.replace(/^team:/, '')])
     : undefined;
@@ -4938,6 +5308,39 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
       pending:   all.filter(t => t.status === 'pending').slice(0, 3),
     };
   }, [hoverId, tasksByAgent]);
+  const hoverTeamTasks = useMemo(
+    () => hoverId ? collectTeamTaskDetails(hoverId, tasks) : [],
+    [hoverId, tasks],
+  );
+  const expandedDetailNode = expandedDetailId
+    ? simRef.current?.nodes().find(node => node.id === expandedDetailId) ?? null
+    : null;
+  const expandedTeamTasks = useMemo(
+    () => expandedDetailId ? collectTeamTaskDetails(expandedDetailId, tasks) : [],
+    [expandedDetailId, tasks],
+  );
+  const expandedTeamScore = expandedDetailNode?.nodeType === 'team'
+    ? (teamScores[expandedDetailNode.id] || teamScores[expandedDetailNode.id.replace(/^team:/, '')])
+    : undefined;
+
+  const handleScrollableKeyDown = useCallback((event: React.KeyboardEvent<HTMLDivElement>) => {
+    const element = event.currentTarget;
+    const page = Math.max(120, element.clientHeight * 0.8);
+    const behavior: ScrollBehavior = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+    if (event.key === 'PageDown') {
+      event.preventDefault();
+      element.scrollBy({ top: page, behavior });
+    } else if (event.key === 'PageUp') {
+      event.preventDefault();
+      element.scrollBy({ top: -page, behavior });
+    } else if (event.key === 'Home') {
+      event.preventDefault();
+      element.scrollTo({ top: 0, behavior });
+    } else if (event.key === 'End') {
+      event.preventDefault();
+      element.scrollTo({ top: element.scrollHeight, behavior });
+    }
+  }, []);
 
   const handleSvgMouseMove = useCallback((event: React.MouseEvent) => {
     if (!hoverId || !svgRef.current) return;
@@ -4982,6 +5385,139 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
     return m;
   }, [liveActivities, nodes]);
 
+  const renderCompactTeamTaskRows = (details: TeamTaskDetail[]) => {
+    if (details.length === 0) {
+      return <div className="team-hover-empty">현재 실행·대기 태스크 없음</div>;
+    }
+    const visibleDetails = details.slice(0, 2);
+    return (
+      <div className="team-hover-task-list">
+        {visibleDetails.map(detail => {
+          const accent = teamTaskStatusColor(detail);
+          return (
+            <div
+              key={detail.id}
+              data-team-task-provider={detail.provider}
+              className="team-hover-task-row"
+              title={`${detail.provider} · ${detail.prompt}`}
+            >
+              <span className="team-hover-task-dot" style={{ background: accent }} aria-hidden="true" />
+              <strong>{detail.provider}</strong>
+              <span className="team-hover-task-status" style={{ color: accent }}>
+                {detail.isStale ? 'stale' : TEAM_TASK_STATUS_LABEL[detail.status] ?? detail.status}
+              </span>
+              <span className="team-hover-task-summary">{detail.prompt.replace(/\s+/g, ' ')}</span>
+              <span className="team-hover-task-progress">
+                {detail.progress == null ? '—' : `${detail.progress}%`}
+              </span>
+            </div>
+          );
+        })}
+      </div>
+    );
+  };
+
+  const renderExpandedTeamTaskRows = (details: TeamTaskDetail[]) => {
+    if (details.length === 0) {
+      return <div className="team-detail-empty">현재 실행·대기 태스크가 없습니다.</div>;
+    }
+    const selectedDetail = details.find(detail => detail.id === selectedTeamTaskId) ?? details[0];
+    const selectedAccent = teamTaskStatusColor(selectedDetail);
+    const selectedStatus = selectedDetail.isStale
+      ? 'stale'
+      : TEAM_TASK_STATUS_LABEL[selectedDetail.status] ?? selectedDetail.status;
+    return (
+      <div className="team-task-navigator-layout">
+        <nav className="team-task-navigator" aria-label="프로바이더 작업 선택">
+          {details.map(detail => {
+            const accent = teamTaskStatusColor(detail);
+            const isSelected = detail.id === selectedDetail.id;
+            const statusLabel = detail.isStale ? 'stale' : TEAM_TASK_STATUS_LABEL[detail.status] ?? detail.status;
+            return (
+              <button
+                key={detail.id}
+                type="button"
+                data-team-task-provider={detail.provider}
+                className="team-task-nav-item"
+                aria-selected={isSelected}
+                aria-controls="team-task-reader"
+                onClick={() => setSelectedTeamTaskId(detail.id)}
+                style={{ '--team-task-accent': accent } as React.CSSProperties}
+              >
+                <span className="team-task-nav-dot" style={{ background: accent }} aria-hidden="true" />
+                <strong>{detail.provider}</strong>
+                <span style={{ color: accent }}>{statusLabel}</span>
+                <span>{detail.prompt.replace(/\s+/g, ' ')}</span>
+                <small>{detail.progress == null ? '—' : `${detail.progress}%`}</small>
+              </button>
+            );
+          })}
+        </nav>
+        <div
+          ref={teamTaskReaderRef}
+          id="team-task-reader"
+          className="team-task-reader"
+          data-selected-team-task={selectedDetail.id}
+          tabIndex={0}
+          onKeyDown={handleScrollableKeyDown}
+        >
+          <header className="team-task-reader-header" style={{ borderTopColor: selectedAccent }}>
+            <div>
+              <strong>{selectedDetail.provider}</strong>
+              <span style={{ color: selectedAccent }}>{selectedStatus}</span>
+              {selectedDetail.workflowStage && <span>{selectedDetail.workflowStage}</span>}
+            </div>
+            <span className="team-task-reader-progress">
+              {selectedDetail.progress == null ? '진행률 —' : `${selectedDetail.progress}%`}
+            </span>
+          </header>
+          <div className="team-task-reader-body">
+            {selectedDetail.progress != null && (
+              <div className="team-task-progress-track" aria-label={`실제 진행률 ${selectedDetail.progress}%`}>
+                <div style={{ width: `${selectedDetail.progress}%`, background: selectedAccent }} />
+              </div>
+            )}
+            <dl className="team-task-metadata">
+              <div><dt>상태</dt><dd style={{ color: selectedAccent }}>{selectedStatus}</dd></div>
+              {selectedDetail.workflowStage && <div><dt>단계</dt><dd>{selectedDetail.workflowStage}</dd></div>}
+              <div><dt>최근 활동</dt><dd>{formatTaskActivityTime(selectedDetail.updatedAt)}</dd></div>
+              <div><dt>태스크 ID</dt><dd>{selectedDetail.id}</dd></div>
+            </dl>
+            {selectedDetail.currentStep && (
+              <div className="team-task-current-step"><span>현재 단계</span>{selectedDetail.currentStep}</div>
+            )}
+            {selectedDetail.evidence && (
+              <div className={`team-task-evidence${selectedDetail.evidence.startsWith('오류') ? ' is-error' : ''}`}>
+                <span>실행 근거</span>{selectedDetail.evidence}
+              </div>
+            )}
+            <div className="team-task-copy-label">전체 작업 내용</div>
+            <pre className="team-task-detail-copy">{selectedDetail.prompt}</pre>
+          </div>
+        </div>
+      </div>
+    );
+  };
+
+  // TEAM hover는 고정된 compact 크기이므로 transform 기반 추정 대신 실제 패널 크기로
+  // 좌표를 clamp한다. 노드가 시뮬레이션 중 움직여도 네 모서리가 viewport 밖으로 빠지지 않는다.
+  const teamHoverPanel = { width: 272, height: 132, gap: 46, gutter: 12 } as const;
+  const teamHoverLeft = Math.max(
+    teamHoverPanel.gutter,
+    Math.min(
+      hoverPos.x - teamHoverPanel.width / 2,
+      dims.w - teamHoverPanel.width - teamHoverPanel.gutter,
+    ),
+  );
+  const teamHoverPreferredTop = hoverPos.y + teamHoverPanel.gap + teamHoverPanel.height
+    <= dims.h - teamHoverPanel.gutter
+    ? hoverPos.y + teamHoverPanel.gap
+    : hoverPos.y - teamHoverPanel.gap - teamHoverPanel.height;
+  const teamHoverTop = Math.max(
+    teamHoverPanel.gutter,
+    Math.min(teamHoverPreferredTop, dims.h - teamHoverPanel.height - teamHoverPanel.gutter),
+  );
+
   return (
     <div style={{ position: 'relative', width: '100%', height: '100%', overflow: 'hidden' }}>
       <svg
@@ -4994,7 +5530,7 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
 
       {/* 실시간 활동 스트림 오버레이 (좌상단). HUD와 겹치지 않도록 상위 도크에서 명시적으로 연다. */}
       {showLiveActivityFeed && Object.keys(liveActivities).length > 0 && (
-        <div className="graph-live-activity-feed" style={{
+        <div className="graph-live-activity-feed" data-graph-fit-edge="left" style={{
           position: 'absolute', top: 12, left: 12,
           display: 'flex', flexDirection: 'column', gap: 4,
           maxHeight: 200, overflowY: 'auto',
@@ -5119,23 +5655,73 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
       {/* 툴팁 */}
       {hoverNode && (
         <div
-          onMouseEnter={() => setHoverId(hoverId)}
+          className="graph-node-inspector"
+          data-node-inspector={hoverNode.nodeType}
+          role="region"
+          aria-label={`${hoverNode.label} 작업 상세`}
+          aria-hidden={hoverNode.nodeType === 'team' ? true : undefined}
+          tabIndex={hoverNode.nodeType === 'team' ? -1 : 0}
+          onMouseEnter={() => {
+            hoverInspectorActiveRef.current = true;
+            clearHoverClose();
+          }}
+          onMouseLeave={() => {
+            hoverInspectorActiveRef.current = false;
+            scheduleHoverClose();
+          }}
+          onPointerEnter={() => {
+            hoverInspectorActiveRef.current = true;
+            clearHoverClose();
+          }}
+          onPointerLeave={() => {
+            hoverInspectorActiveRef.current = false;
+            scheduleHoverClose();
+          }}
+          onFocusCapture={() => {
+            hoverInspectorActiveRef.current = true;
+            clearHoverClose();
+          }}
+          onBlurCapture={event => {
+            if (!event.currentTarget.contains(event.relatedTarget as Node | null)) {
+              hoverInspectorActiveRef.current = false;
+              scheduleHoverClose();
+            }
+          }}
+          onWheel={event => event.stopPropagation()}
+          onKeyDown={handleScrollableKeyDown}
           style={{
             position: 'absolute',
-            left: hoverPos.x,
-            top: hoverPos.y,
-            transform: 'translate(-50%, calc(-100% - 58px))',
+            left: hoverNode.nodeType === 'team'
+              ? teamHoverLeft
+              : Math.max(10, Math.min(hoverPos.x, dims.w - 10)),
+            top: hoverNode.nodeType === 'team'
+              ? teamHoverTop
+              : Math.max(10, Math.min(hoverPos.y, dims.h - 10)),
+            transform: hoverNode.nodeType === 'team'
+              ? 'none'
+              : hoverPos.x < 220
+                ? 'translate(0, calc(-100% - 58px))'
+                : hoverPos.x > dims.w - 220
+                  ? 'translate(-100%, calc(-100% - 58px))'
+                  : 'translate(-50%, calc(-100% - 58px))',
             background: '#08081e',
             border: `1px solid ${STATUS_COLOR[hoverNode.status] ?? '#334'}66`,
             borderRadius: 10,
-            padding: '10px 14px',
-            fontSize: 9,
+            padding: hoverNode.nodeType === 'team' ? '8px 10px' : '10px 14px',
+            fontSize: 'var(--nco-type-body)',
             color: '#bbb',
             zIndex: 200,
             boxShadow: `0 12px 40px #000000cc, 0 0 20px ${STATUS_COLOR[hoverNode.status] ?? '#000'}22`,
-            minWidth: 200,
-            maxWidth: 280,
-            fontFamily: "'JetBrains Mono', monospace",
+            minWidth: 220,
+            width: hoverNode.nodeType === 'team' ? 'min(272px, calc(100vw - 28px))' : undefined,
+            maxWidth: hoverNode.nodeType === 'team' ? 272 : 320,
+            maxHeight: hoverNode.nodeType === 'team' ? 132 : 'min(72vh, 560px)',
+            overflowY: hoverNode.nodeType === 'team' ? 'hidden' : 'auto',
+            overscrollBehavior: 'contain',
+            scrollbarGutter: 'stable',
+            pointerEvents: hoverNode.nodeType === 'team' ? 'none' : 'auto',
+            outline: 'none',
+            fontFamily: 'var(--nco-font-ui)',
           }}
         >
           {/* 프로젝트 메시 노드 툴팁 */}
@@ -5144,13 +5730,13 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
               <div style={{ display: 'flex', alignItems: 'center', gap: 6, marginBottom: 8 }}>
                 <span style={{ fontSize: 16 }}>📁</span>
                 <div>
-                  <div style={{ color: '#FFB74D', fontWeight: 700, fontSize: 11 }}>
+                  <div style={{ color: '#FFB74D', fontWeight: 700, fontSize: 12 }}>
                     {hoverNode.label.replace(/^📁\s*/, '')}
                   </div>
-                  <div style={{ color: '#6a7a8a', fontSize: 8 }}>PROJECT MESH</div>
+                  <div style={{ color: '#6a7a8a', fontSize: 10, fontFamily: 'var(--nco-font-mono)' }}>PROJECT MESH</div>
                 </div>
               </div>
-              <div style={{ fontSize: 7.5, color: '#8a9aaa', background: '#100d00', borderRadius: 4, padding: '5px 8px' }}>
+              <div style={{ fontSize: 11, color: '#8a9aaa', background: '#100d00', borderRadius: 4, padding: '5px 8px' }}>
                 <div>담당: <span style={{ color: '#FFB74Daa' }}>{hoverNode.provider ?? ''}</span></div>
               </div>
             </div>
@@ -5159,60 +5745,35 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
               <div style={{ display: 'flex', alignItems: 'center', gap: 6, marginBottom: 6 }}>
                 <span style={{ fontSize: 15, color: hoverNode.teamColor || '#5c6bc0' }}>◉</span>
                 <div>
-                  <div style={{ color: hoverNode.teamColor || '#5c6bc0', fontWeight: 700, fontSize: 11 }}>{hoverNode.label}</div>
-                  <div style={{ color: '#6a7a8a', fontSize: 8 }}>
+                  <div style={{ color: hoverNode.teamColor || '#5c6bc0', fontWeight: 700, fontSize: 12 }}>{hoverNode.label}</div>
+                  <div style={{ color: '#6a7a8a', fontSize: 10, fontFamily: 'var(--nco-font-mono)' }}>
                     {hoverNode.groupKind === 'host' ? 'COLLAPSED HOST GROUP' : 'COLLAPSED ORG GROUP'}
                   </div>
                 </div>
               </div>
-              <div style={{ fontSize: 8.5, color: '#8a9aaa' }}>
+              <div style={{ fontSize: 11, color: '#8a9aaa' }}>
                 멤버 {hoverNode.memberCount ?? 0}개{(hoverNode.workingCount ?? 0) > 0 ? ` · working ${(hoverNode.workingCount ?? 0)}개` : ''}
               </div>
             </div>
           ) : hoverNode.nodeType === 'team' ? (
-            /* 팀 노드 툴팁 — 멤버 + 워크플로우 단계별 카운트 */
-            <div>
-              <div style={{ display: 'flex', alignItems: 'center', gap: 6, marginBottom: 8 }}>
-                <span style={{ fontSize: 14, color: hoverNode.teamColor || '#8b5cf6' }}>▣</span>
-                <div>
-                  <div style={{ color: hoverNode.teamColor || '#8b5cf6', fontWeight: 700, fontSize: 11 }}>{hoverNode.label}</div>
-                  <div style={{ color: '#6a7a8a', fontSize: 8 }}>TEAM {hoverNode.status === 'working' ? '· ▶ working' : '· idle'}</div>
+            /* 팀 노드 호버 — 그래프를 가리지 않는 짧은 상태 미리보기 */
+            <div className="team-hover-preview">
+              <div className="team-hover-heading">
+                <span className="team-hover-mark" style={{ color: hoverNode.teamColor || '#8b5cf6' }}>▣</span>
+                <div className="team-hover-title-wrap">
+                  <div className="team-hover-title" style={{ color: hoverNode.teamColor || '#8b5cf6' }}>{hoverNode.label}</div>
+                  <div className="team-hover-state">TEAM {hoverNode.status === 'working' ? '· 실행 중' : '· 대기'}</div>
                 </div>
               </div>
-              <div style={{ fontSize: 8, color: '#8a9aaa', marginBottom: 6 }}>
-                멤버: {(hoverNode.teamMembers ?? []).join(', ') || '(없음)'}
+              <div className="team-hover-live">
+                <div className="team-hover-summary">
+                  <span>실시간 작업</span>
+                  <span>
+                    실행 {hoverTeamTasks.filter(task => task.isExecuting && !task.isStale).length} · 대기/검토 {hoverTeamTasks.filter(task => !task.isExecuting).length} · 멤버 {(hoverNode.teamMembers ?? []).length}
+                  </span>
+                </div>
+                {renderCompactTeamTaskRows(hoverTeamTasks)}
               </div>
-              {hoverNode.currentTask && (
-                <div style={{ fontSize: 8, color: '#22d3eeaa', marginBottom: 6, wordBreak: 'break-all' }}>
-                  ▶ {hoverNode.currentTask.slice(0, 80)}
-                </div>
-              )}
-              {hoverTeamScore ? (
-                <div style={{ fontSize: 8, color: '#8a9aaa', marginBottom: 6 }}>
-                  운영 품질점수 <span style={{ color: '#e6e8f0' }}>{hoverTeamScore.grade} {hoverTeamScore.score}</span>
-                  {' '}· 완료율 {hoverTeamScore.completion}% · {hoverTeamScore.sample ?? 'all'} n={hoverTeamScore.n ?? 0}
-                  <div style={{ color: '#667085', marginTop: 2 }}>완료율 90% + 표본량 10%, 인프라·제어면 실패 제외</div>
-                </div>
-              ) : hoverNode.isActive === false ? (
-                <div style={{ fontSize: 8, color: '#8a94a6', marginBottom: 6 }}>비활성 팀 · 점수 집계 제외</div>
-              ) : null}
-              <table style={{ fontSize: 7.5, color: '#8a9aaa', width: '100%', borderCollapse: 'collapse' }}>
-                <tbody>
-                  {TEAM_STAGES.map(stage => {
-                    const st = hoverNode.teamWorkflow?.[stage];
-                    return (
-                      <tr key={stage}>
-                        <td style={{ padding: '1px 4px', color: '#aab' }}>{TEAM_STAGE_LABEL[stage]}</td>
-                        <td style={{ padding: '1px 4px', color: st && st.running > 0 ? '#22d3ee' : '#556' }}>▶{st?.running ?? 0}</td>
-                        <td style={{ padding: '1px 4px', color: st && st.completed > 0 ? '#4CAF50' : '#556' }}>✓{st?.completed ?? 0}</td>
-                        <td style={{ padding: '1px 4px', color: st && st.failed > 0 ? '#ef4444' : '#556' }}>✗{st?.failed ?? 0}</td>
-                        <td style={{ padding: '1px 4px', color: '#556' }}>⏸{st?.pending ?? 0}</td>
-                        <td style={{ padding: '1px 4px', color: st && (st.skipped ?? 0) > 0 ? '#94a3b8' : '#556' }}>↷{st?.skipped ?? 0}</td>
-                      </tr>
-                    );
-                  })}
-                </tbody>
-              </table>
             </div>
           ) : hoverNode.nodeType === 'org' ? (
             /* 회사(AX그룹) 노드 툴팁 */
@@ -5220,13 +5781,13 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
               <div style={{ display: 'flex', alignItems: 'center', gap: 6, marginBottom: 6 }}>
                 <span style={{ fontSize: 15, color: '#a78bfa' }}>◉</span>
                 <div>
-                  <div style={{ color: '#a78bfa', fontWeight: 700, fontSize: 11 }}>{hoverNode.label}</div>
-                  <div style={{ color: '#6a7a8a', fontSize: 8 }}>COMPANY · AX GROUP</div>
+                  <div style={{ color: '#a78bfa', fontWeight: 700, fontSize: 12 }}>{hoverNode.label}</div>
+                  <div style={{ color: '#6a7a8a', fontSize: 10, fontFamily: 'var(--nco-font-mono)' }}>COMPANY · AX GROUP</div>
                 </div>
               </div>
-              <div style={{ fontSize: 8.5, color: '#8a9aaa' }}>소속 팀 {hoverNode.teamCount ?? 0}개</div>
+              <div style={{ fontSize: 11, color: '#8a9aaa' }}>소속 팀 {hoverNode.teamCount ?? 0}개</div>
               {hoverOrganizationScore ? (
-                <div style={{ fontSize: 8.5, color: '#8a9aaa', marginTop: 4 }}>
+                <div style={{ fontSize: 11, color: '#8a9aaa', marginTop: 4 }}>
                   회사 점수 <span style={{ color: '#e6e8f0' }}>{hoverOrganizationScore.grade} {hoverOrganizationScore.score}</span>
                   {' '}· 활성 직속 팀 {hoverOrganizationScore.teams}개 평균
                   {!!hoverOrganizationScore.belowTarget?.length && (
@@ -5234,7 +5795,7 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
                   )}
                 </div>
               ) : hoverNode.isActive === false ? (
-                <div style={{ fontSize: 8.5, color: '#8a94a6', marginTop: 4 }}>비활성 회사 · 점수 집계 제외</div>
+                <div style={{ fontSize: 11, color: '#8a94a6', marginTop: 4 }}>비활성 회사 · 점수 집계 제외</div>
               ) : null}
             </div>
           ) : hoverNode.nodeType === 'subagent' ? (
@@ -5242,19 +5803,19 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
               <div style={{ display: 'flex', alignItems: 'center', gap: 7, marginBottom: 8 }}>
                 <span style={{ fontSize: 15, color: hoverNode.status === 'error' ? '#EF5350' : '#22d3ee' }}>⬢</span>
                 <div>
-                  <div style={{ color: '#c4b5fd', fontWeight: 700, fontSize: 10 }}>{hoverNode.label}</div>
-                  <div style={{ color: '#6a7a8a', fontSize: 8 }}>
+                  <div style={{ color: '#c4b5fd', fontWeight: 700, fontSize: 12 }}>{hoverNode.label}</div>
+                  <div style={{ color: '#6a7a8a', fontSize: 10, fontFamily: 'var(--nco-font-mono)' }}>
                     SUBAGENT · {hoverNode.subagentSource ?? 'native'} · {hoverNode.subagentStatus ?? hoverNode.status}
                   </div>
                 </div>
               </div>
-              <div style={{ color: '#8a9aaa', fontSize: 8, lineHeight: 1.7 }}>
+              <div style={{ color: '#8a9aaa', fontSize: 11, lineHeight: 1.6 }}>
                 <div>부모 태스크: <span style={{ color: '#aab4c0' }}>{hoverNode.parentTaskId ?? '-'}</span></div>
                 <div>실행 주체: <span style={{ color: '#aab4c0' }}>{hoverNode.provider ?? '-'}</span></div>
                 {hoverNode.externalAgentId && <div>CLI ID: <span style={{ color: '#aab4c0' }}>{hoverNode.externalAgentId}</span></div>}
               </div>
               {hoverNode.fullPrompt && (
-                <div style={{ color: '#aaa', fontSize: 8.5, lineHeight: 1.6, wordBreak: 'break-all',
+                <div style={{ color: '#aaa', fontSize: 11, lineHeight: 1.6, wordBreak: 'break-all',
                   background: '#100b20', borderRadius: 5, padding: '6px 8px', marginTop: 7 }}>
                   {hoverNode.fullPrompt}
                 </div>
@@ -5266,13 +5827,13 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
               <div style={{ display: 'flex', alignItems: 'center', gap: 6, marginBottom: 8 }}>
                 <span style={{ fontSize: 14 }}>⬡</span>
                 <div>
-                  <div style={{ color: hoverNode.recentDone ? '#78909C' : '#29B6F6', fontWeight: 700, fontSize: 10 }}>
+                  <div style={{ color: hoverNode.recentDone ? '#78909C' : '#29B6F6', fontWeight: 700, fontSize: 12 }}>
                     {hoverNode.recentDone ? '✓ 완료' : '▶ 작업중'}
                   </div>
-                  <div style={{ color: '#6a7a8a', fontSize: 8 }}>{hoverNode.provider ?? ''}</div>
+                  <div style={{ color: '#6a7a8a', fontSize: 10, fontFamily: 'var(--nco-font-mono)' }}>{hoverNode.provider ?? ''}</div>
                 </div>
               </div>
-              <div style={{ color: '#aaa', fontSize: 8.5, lineHeight: 1.6, wordBreak: 'break-all',
+              <div style={{ color: '#aaa', fontSize: 11, lineHeight: 1.6, wordBreak: 'break-all',
                 background: '#0a1020', borderRadius: 5, padding: '6px 8px', maxHeight: 120, overflowY: 'auto' }}>
                 {hoverNode.fullPrompt || hoverNode.label || '(프롬프트 없음)'}
               </div>
@@ -5284,28 +5845,28 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
                   {hoverNode.id.startsWith('host:') ? '⌂' : hoverNode.id.startsWith('fleet:') ? '⬡' : '◈'}
                 </span>
                 <div>
-                  <div style={{ color: '#c0d0e0', fontWeight: 700, fontSize: 11 }}>{hoverNode.label}</div>
-                  <div style={{ color: '#5a6a7a', fontSize: 8 }}>{hoverNode.host ?? ''}</div>
+                  <div style={{ color: '#c0d0e0', fontWeight: 700, fontSize: 12 }}>{hoverNode.label}</div>
+                  <div style={{ color: '#5a6a7a', fontSize: 10, fontFamily: 'var(--nco-font-mono)' }}>{hoverNode.host ?? ''}</div>
                 </div>
-                <div style={{ marginLeft: 'auto', fontSize: 8, color: hoverNode.status === 'online' || hoverNode.status === 'working' ? '#66BB6A' : '#37474F',
+                <div style={{ marginLeft: 'auto', fontSize: 10, fontFamily: 'var(--nco-font-mono)', color: hoverNode.status === 'online' || hoverNode.status === 'working' ? '#66BB6A' : '#37474F',
                   background: (hoverNode.status === 'online' || hoverNode.status === 'working' ? '#66BB6A' : '#37474F') + '18',
                   borderRadius: 3, padding: '1px 6px' }}>
                   {hoverNode.status}
                 </div>
               </div>
               {hoverNode.cwd && (
-                <div style={{ fontSize: 7.5, color: '#4a8a9a', background: '#081820', borderRadius: 4, padding: '4px 8px', marginBottom: 5,
+                <div style={{ fontSize: 10, fontFamily: 'var(--nco-font-mono)', color: '#4a8a9a', background: '#081820', borderRadius: 4, padding: '4px 8px', marginBottom: 5,
                   overflow: 'hidden', whiteSpace: 'nowrap', textOverflow: 'ellipsis' }}>
                   📁 {hoverNode.cwd}
                 </div>
               )}
               {hoverNode.connectedSince && (
-                <div style={{ fontSize: 7.5, color: '#5a6a7a', marginBottom: 4 }}>
+                <div style={{ fontSize: 10, color: '#5a6a7a', marginBottom: 4 }}>
                   연결: <span style={{ color: '#7a9aaa' }}>{hoverNode.connectedSince}</span>
                 </div>
               )}
               {hoverNode.nodeType === 'nco-session' && (
-                <div style={{ fontSize: 7.5, color: '#29B6F688', marginTop: 4 }}>NCO 에이전트 세션</div>
+                <div style={{ fontSize: 10, color: '#29B6F688', marginTop: 4 }}>NCO 에이전트 세션</div>
               )}
               {/* IS 활동 정보 */}
               {(() => {
@@ -5313,7 +5874,7 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
                 const isAct = isActivityMap.get(isKey);
                 return isAct ? (
                   <div style={{ display: 'flex', alignItems: 'center', gap: 6, marginTop: 5,
-                    background: '#091520', borderRadius: 4, padding: '3px 8px', fontSize: 7.5 }}>
+                    background: '#091520', borderRadius: 4, padding: '3px 8px', fontSize: 10, fontFamily: 'var(--nco-font-mono)' }}>
                     <span style={{ color: '#26C6DA' }}>IS</span>
                     <span style={{ color: '#5a8a9a' }}>메시지 {isAct.count}건</span>
                     <span style={{ color: '#4a7a8a', marginLeft: 'auto' }}>
@@ -5334,14 +5895,14 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
                 : <span style={{ fontSize: 12, fontWeight: 700, color: STATUS_COLOR[hoverNode.status] }}>{ROLE_FALLBACK[hoverNode.role] ?? baseId.slice(0,2).toUpperCase()}</span>;
             })()}
             <div>
-              <div style={{ color: STATUS_COLOR[hoverNode.status], fontWeight: 700, fontSize: 11 }}>
+              <div style={{ color: STATUS_COLOR[hoverNode.status], fontWeight: 700, fontSize: 12 }}>
                 {hoverNode.label}
               </div>
-              <div style={{ color: '#6a7a8a', fontSize: 8 }}>{hoverNode.role}</div>
+              <div style={{ color: '#6a7a8a', fontSize: 10 }}>{hoverNode.role}</div>
             </div>
             <div style={{ marginLeft: 'auto', textAlign: 'right' }}>
-              <div style={{ color: '#FFD700', fontSize: 13, fontWeight: 800 }}>{hoverNode.score}</div>
-              <div style={{ color: '#5a6a7a', fontSize: 7.5 }}>점수</div>
+              <div style={{ color: '#FFD700', fontSize: 14, fontWeight: 800, fontFamily: 'var(--nco-font-mono)' }}>{hoverNode.score}</div>
+              <div style={{ color: '#5a6a7a', fontSize: 10 }}>점수</div>
             </div>
           </div>
 
@@ -5350,19 +5911,19 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
             <div style={{
               background: STATUS_COLOR[hoverNode.status] + '18',
               border: `1px solid ${STATUS_COLOR[hoverNode.status]}44`,
-              borderRadius: 4, padding: '2px 8px', fontSize: 8,
+              borderRadius: 4, padding: '2px 8px', fontSize: 10, fontFamily: 'var(--nco-font-mono)',
               color: STATUS_COLOR[hoverNode.status],
             }}>
               {hoverNode.status === 'working' ? '▶ 작업중' : hoverNode.status === 'idle' ? '● 대기중' : hoverNode.status === 'error' ? '✗ CB 차단' : '● 온라인'}
             </div>
-            <div style={{ color: '#5a6a7a', fontSize: 8, alignSelf: 'center' }}>
+            <div style={{ color: '#5a6a7a', fontSize: 10, alignSelf: 'center' }}>
               성공률 <span style={{ color: '#66BB6A' }}>{hoverNode.successRate}%</span>
             </div>
-            <div style={{ color: '#5a6a7a', fontSize: 8, alignSelf: 'center', marginLeft: 'auto' }}>
+            <div style={{ color: '#5a6a7a', fontSize: 10, alignSelf: 'center', marginLeft: 'auto' }}>
               총 <span style={{ color: '#8898aa' }}>{hoverNode.taskCount}</span>건
             </div>
             {hoverNode.failedLast24h > 0 && (
-              <div style={{ color: '#EF535088', fontSize: 8, alignSelf: 'center', marginLeft: 6 }}>
+              <div style={{ color: '#EF535088', fontSize: 10, alignSelf: 'center', marginLeft: 6 }}>
                 24h실패 <span style={{ color: '#EF5350', fontWeight: 700 }}>{hoverNode.failedLast24h}</span>
               </div>
             )}
@@ -5370,7 +5931,7 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
 
           {/* 응답시간 지표 */}
           {(hoverNode.avgDurationMs > 0 || hoverNode.p95LatencyMs > 0) && (
-            <div style={{ display: 'flex', gap: 10, marginBottom: 8, padding: '4px 6px', background: '#0a0a14', borderRadius: 4, fontSize: 7.5 }}>
+            <div style={{ display: 'flex', gap: 10, marginBottom: 8, padding: '4px 6px', background: '#0a0a14', borderRadius: 4, fontSize: 10 }}>
               {hoverNode.avgDurationMs > 0 && (
                 <span style={{ color: '#5a6a7a' }}>
                   평균 <span style={{ color: '#8898aa', fontFamily: "'JetBrains Mono', monospace" }}>{fmtMs(hoverNode.avgDurationMs)}</span>
@@ -5389,7 +5950,7 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
             <div style={{
               background: '#1a0808', border: `1px solid ${CB_COLOR[hoverNode.circuitState ?? 'closed']}44`,
               borderRadius: 5, padding: '5px 8px', marginBottom: 8,
-              fontSize: 7.5, color: CB_COLOR[hoverNode.circuitState ?? 'closed'], lineHeight: 1.6,
+              fontSize: 10, color: CB_COLOR[hoverNode.circuitState ?? 'closed'], lineHeight: 1.6,
             }}>
               <div style={{ fontWeight: 700, marginBottom: 2, display: 'flex', alignItems: 'center', gap: 6 }}>
                 <span>
@@ -5406,8 +5967,8 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
                     }}
                     style={{
                       marginLeft: 'auto', background: '#EF535022', border: '1px solid #EF535055',
-                      color: '#EF5350', borderRadius: 3, padding: '1px 6px', fontSize: 7,
-                      cursor: 'pointer', fontFamily: "'JetBrains Mono', monospace",
+                      color: '#EF5350', borderRadius: 3, padding: '2px 7px', fontSize: 10,
+                      cursor: 'pointer', fontFamily: 'var(--nco-font-mono)',
                     }}
                     title="서킷브레이커를 수동으로 리셋합니다"
                   >
@@ -5415,7 +5976,7 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
                   </button>
                 )}
               </div>
-              <div style={{ color: '#EF535055', fontSize: 7, marginBottom: 3 }}>
+              <div style={{ color: '#EF535055', fontSize: 10, marginBottom: 3 }}>
                 연속 실패 임계값 초과 → 에이전트 격리됨. 정상화 후 리셋 버튼으로 복구.
               </div>
               {hoverNode.lastError && (
@@ -5431,7 +5992,7 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
             <div style={{
               background: '#0a1929', border: '1px solid #29B6F633',
               borderRadius: 5, padding: '5px 8px', marginBottom: 8,
-              fontSize: 8, color: '#29B6F6', lineHeight: 1.5,
+              fontSize: 11, color: '#29B6F6', lineHeight: 1.6,
             }}>
               <span style={{ color: '#29B6F688', marginRight: 4 }}>▶</span>
               {hoverNode.id.startsWith('fleet:') && hoverNode.nodeType === 'provider' ? (
@@ -5449,9 +6010,9 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
           {/* 진행 중 태스크 */}
           {hoverTasks.running.length > 0 && (
             <div style={{ marginBottom: 6 }}>
-              <div style={{ color: '#2196F3', fontSize: 7.5, marginBottom: 3, letterSpacing: 1 }}>▶ 진행 중</div>
+              <div style={{ color: '#2196F3', fontSize: 10, marginBottom: 3, letterSpacing: .5 }}>▶ 진행 중</div>
               {hoverTasks.running.map(t => (
-                <div key={t.id} style={{ color: '#4fc3f7', fontSize: 7.5, padding: '1px 0', overflow: 'hidden', whiteSpace: 'nowrap', textOverflow: 'ellipsis' }}>
+                <div key={t.id} style={{ color: '#4fc3f7', fontSize: 11, padding: '2px 0', overflow: 'hidden', whiteSpace: 'nowrap', textOverflow: 'ellipsis' }}>
                   · {t.prompt?.slice(0, 50)}
                 </div>
               ))}
@@ -5461,9 +6022,9 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
           {/* 대기 태스크 */}
           {hoverTasks.pending.length > 0 && (
             <div style={{ marginBottom: 6 }}>
-              <div style={{ color: '#FFB74D', fontSize: 7.5, marginBottom: 3, letterSpacing: 1 }}>⏳ 대기 중</div>
+              <div style={{ color: '#FFB74D', fontSize: 10, marginBottom: 3, letterSpacing: .5 }}>⏳ 대기 중</div>
               {hoverTasks.pending.map(t => (
-                <div key={t.id} style={{ color: '#FFB74D88', fontSize: 7.5, padding: '1px 0', overflow: 'hidden', whiteSpace: 'nowrap', textOverflow: 'ellipsis' }}>
+                <div key={t.id} style={{ color: '#FFB74D88', fontSize: 11, padding: '2px 0', overflow: 'hidden', whiteSpace: 'nowrap', textOverflow: 'ellipsis' }}>
                   · {t.prompt?.slice(0, 50)}
                 </div>
               ))}
@@ -5473,9 +6034,9 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
           {/* 완료 태스크 */}
           {hoverTasks.completed.length > 0 && (
             <div style={{ marginBottom: 4 }}>
-              <div style={{ color: '#5a6a7a', fontSize: 7.5, marginBottom: 3, letterSpacing: 1 }}>✓ 최근 완료</div>
+              <div style={{ color: '#5a6a7a', fontSize: 10, marginBottom: 3, letterSpacing: .5 }}>✓ 최근 완료</div>
               {hoverTasks.completed.map(t => (
-                <div key={t.id} style={{ color: '#6a7a8a', fontSize: 7.5, padding: '1px 0', overflow: 'hidden', whiteSpace: 'nowrap', textOverflow: 'ellipsis' }}>
+                <div key={t.id} style={{ color: '#6a7a8a', fontSize: 11, padding: '2px 0', overflow: 'hidden', whiteSpace: 'nowrap', textOverflow: 'ellipsis' }}>
                   · {t.prompt?.slice(0, 50)}
                 </div>
               ))}
@@ -5485,9 +6046,9 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
           {/* 실패 태스크 */}
           {hoverTasks.failed.length > 0 && (
             <div>
-              <div style={{ color: '#EF535088', fontSize: 7.5, marginBottom: 3, letterSpacing: 1 }}>✗ 최근 실패</div>
+              <div style={{ color: '#EF535088', fontSize: 10, marginBottom: 3, letterSpacing: .5 }}>✗ 최근 실패</div>
               {hoverTasks.failed.map(t => (
-                <div key={t.id} style={{ color: '#EF535055', fontSize: 7.5, padding: '1px 0', overflow: 'hidden', whiteSpace: 'nowrap', textOverflow: 'ellipsis' }}>
+                <div key={t.id} style={{ color: '#EF535055', fontSize: 11, padding: '2px 0', overflow: 'hidden', whiteSpace: 'nowrap', textOverflow: 'ellipsis' }}>
                   · {t.prompt?.slice(0, 50)}
                 </div>
               ))}
@@ -5497,10 +6058,145 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
           {/* 태스크가 전혀 없는 경우 */}
           {hoverTasks.running.length === 0 && hoverTasks.pending.length === 0 &&
            hoverTasks.completed.length === 0 && hoverTasks.failed.length === 0 && (
-            <div style={{ color: '#4a5a6a', fontSize: 8, textAlign: 'center', paddingTop: 4 }}>태스크 기록 없음</div>
+            <div style={{ color: '#4a5a6a', fontSize: 11, textAlign: 'center', paddingTop: 4 }}>태스크 기록 없음</div>
           )}
           </>
           )}
+          {(hoverNode.nodeType === 'task'
+            || hoverNode.nodeType === 'subagent'
+            || !!hoverNode.fullPrompt
+            || !!hoverNode.currentTask) && (
+            <button
+              type="button"
+              data-open-node-detail
+              onClick={event => {
+                event.stopPropagation();
+                detailOpenerRef.current = event.currentTarget;
+                clearHoverClose();
+                setExpandedDetailId(hoverNode.id);
+              }}
+              style={{
+                width: '100%', marginTop: 8, border: '1px solid #22d3ee55', borderRadius: 4,
+                background: '#0a1929', color: '#67e8f9', padding: '5px 8px', cursor: 'pointer',
+                font: "10px/1.3 var(--nco-font-mono)", letterSpacing: 0.3,
+              }}
+            >
+              ↗ 전체 내용 보기
+            </button>
+          )}
+        </div>
+      )}
+
+      {expandedDetailNode && (
+        <div
+          data-node-detail-overlay
+          className="graph-detail-overlay"
+          onMouseDown={event => {
+            if (event.target === event.currentTarget) closeExpandedDetail();
+          }}
+        >
+          <section
+            ref={detailDialogRef}
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="graph-node-detail-title"
+            aria-describedby="graph-node-detail-help"
+            className="graph-detail-drawer"
+            onMouseDown={event => event.stopPropagation()}
+            onWheel={event => event.stopPropagation()}
+            onKeyDown={handleDetailDialogKeyDown}
+          >
+            <header className="graph-detail-header">
+              <span className="graph-detail-mark" style={{ color: expandedDetailNode.nodeType === 'team' ? '#a78bfa' : '#22d3ee' }}>
+                {expandedDetailNode.nodeType === 'team' ? '▣' : '◈'}
+              </span>
+              <div className="graph-detail-heading">
+                <h2 id="graph-node-detail-title">
+                  {expandedDetailNode.label}
+                </h2>
+                <div>
+                  {expandedDetailNode.nodeType === 'team'
+                    ? 'TEAM · 작업 현황'
+                    : `${expandedDetailNode.nodeType.toUpperCase()} · ${expandedDetailNode.provider || expandedDetailNode.role || '작업 상세'}`}
+                </div>
+              </div>
+              <span className="graph-detail-status" style={{ color: STATUS_COLOR[expandedDetailNode.status] ?? '#94a3b8' }}>
+                {expandedDetailNode.status}
+              </span>
+              <button
+                ref={detailCloseButtonRef}
+                type="button"
+                aria-label="전체 내용 닫기"
+                className="graph-detail-close"
+                onClick={closeExpandedDetail}
+              >
+                ×
+              </button>
+            </header>
+
+            <div
+              ref={detailScrollRef}
+              data-node-detail-scroll
+              tabIndex={0}
+              onKeyDown={handleScrollableKeyDown}
+              className="graph-detail-body"
+            >
+              {expandedDetailNode.nodeType === 'team' ? (
+                <div className="team-detail-content">
+                  <div className="team-detail-summary" aria-label="팀 태스크 요약">
+                    <span><small>실행</small><strong style={{ color: '#22d3ee' }}>{expandedTeamTasks.filter(task => task.isExecuting && !task.isStale).length}</strong></span>
+                    <span><small>검토/대기</small><strong style={{ color: '#a78bfa' }}>{expandedTeamTasks.filter(task => !task.isExecuting).length}</strong></span>
+                    <span><small>stale</small><strong style={{ color: '#f59e0b' }}>{expandedTeamTasks.filter(task => task.isStale).length}</strong></span>
+                  </div>
+                  {expandedTeamScore ? (
+                    <div className="team-detail-score">
+                      운영 품질점수 <strong style={{ color: '#e2e8f0' }}>{expandedTeamScore.grade} {expandedTeamScore.score}</strong>
+                      {' '}· 완료율 {expandedTeamScore.completion}% · {expandedTeamScore.sample ?? 'all'} n={expandedTeamScore.n ?? 0}
+                    </div>
+                  ) : expandedDetailNode.isActive === false ? (
+                    <div className="team-detail-inactive">비활성 팀 · 점수 집계 제외</div>
+                  ) : null}
+                  <div className="team-detail-workflow" aria-label="워크플로우 단계 현황">
+                    {TEAM_STAGES.map(stage => {
+                      const value = expandedDetailNode.teamWorkflow?.[stage];
+                      return (
+                        <div key={stage} className="team-detail-stage">
+                          <div>{TEAM_STAGE_LABEL[stage]}</div>
+                          <div>
+                            <span style={{ color: value?.running ? '#22d3ee' : undefined }}>▶{value?.running ?? 0}</span>
+                            {' '}<span style={{ color: value?.completed ? '#4CAF50' : undefined }}>✓{value?.completed ?? 0}</span>
+                            {' '}<span style={{ color: value?.failed ? '#ef4444' : undefined }}>✗{value?.failed ?? 0}</span>
+                            {' '}⏸{value?.pending ?? 0}
+                          </div>
+                        </div>
+                      );
+                    })}
+                  </div>
+                  <div className="team-detail-section-heading">
+                    <span>프로바이더 작업</span>
+                    <small>작업을 선택하면 원문과 실행 근거를 확인합니다</small>
+                  </div>
+                  {renderExpandedTeamTaskRows(expandedTeamTasks)}
+                </div>
+              ) : (
+                <div className="graph-detail-copy-wrap">
+                  <div className="graph-detail-copy-label">전체 작업 내용</div>
+                  <pre className="graph-detail-copy">
+                    {expandedDetailNode.fullPrompt || expandedDetailNode.currentTask || expandedDetailNode.label || '(내용 없음)'}
+                  </pre>
+                  {(expandedDetailNode.taskId || expandedDetailNode.parentTaskId) && (
+                    <div className="graph-detail-task-id">
+                      task · {expandedDetailNode.taskId || expandedDetailNode.parentTaskId}
+                    </div>
+                  )}
+                </div>
+              )}
+            </div>
+
+            <footer id="graph-node-detail-help" className="graph-detail-footer">
+              휠/트랙패드 · PageUp/PageDown · Home/End로 이동 · Esc로 닫기
+            </footer>
+          </section>
         </div>
       )}
     </div>

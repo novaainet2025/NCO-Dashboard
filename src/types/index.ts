@@ -212,7 +212,16 @@ export interface TaskEntry {
   prompt: string;
   provider: string;
   assigned_to: string;
-  status: 'pending' | 'running' | 'completed' | 'failed' | 'cancelled' | 'assigned' | 'queued' | 'streaming';
+  status: 'pending' | 'running' | 'completed' | 'failed' | 'cancelled' | 'assigned' | 'queued' | 'streaming' | 'reviewing' | 'lease_expired' | 'timed_out';
+  /** NCO가 보고한 실제 진행률. 값이 없을 때 UI에서 추정 퍼센트를 만들지 않는다. */
+  progress?: number | null;
+  currentStep?: string | null;
+  workflow_stage?: string | null;
+  liveness?: string | null;
+  lastActivityAt?: string | null;
+  last_activity_at?: string | null;
+  evidence_json?: unknown;
+  result_json?: unknown;
   response?: string;
   error?: string;
   created_at: string;

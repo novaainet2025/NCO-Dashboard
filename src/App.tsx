@@ -39,6 +39,9 @@ const COLLAB_WS = 'ws://127.0.0.1:6201';
 const INTER_SESSION_GRAPH_HISTORY_MS = 24 * 60 * 60 * 1000;
 const GRAPH_LAYOUT_CONTROLS_KEY = 'nco-graph-layout-controls';
 const GRAPH_DETAIL_MODE_KEY = 'nco-graph-detail-mode';
+const GRAPH_HOVER_INSPECTOR_KEY = 'nco-graph-hover-inspector';
+const GRAPH_UI_STATE_VERSION_KEY = 'nco-graph-ui-state-version';
+const GRAPH_UI_STATE_VERSION = '3';
 // 첫 화면은 전체 흐름을 읽는 compact overview로 시작한다. 필요한 경우 슬라이더로 즉시 확장한다.
 const DEFAULT_GRAPH_LAYOUT_CONTROLS: GraphLayoutControls = { spacing: 75, motion: 100, size: 100 };
 const GRAPH_OVERLAY_PANELS_KEY = 'nco-graph-overlay-panels';
@@ -124,6 +127,9 @@ export default function App() {
   const layoutFitFrameRef = useRef<number | null>(null);
   const [showAlertSettings, setShowAlertSettings] = useState(false);
   const [panelWidth, setPanelWidth] = useState(() => Math.max(220, Math.min(700, parseInt(localStorage.getItem('nco-panel-width') ?? '300', 10))));
+  const graphUiStateNeedsMigrationRef = useRef(
+    localStorage.getItem(GRAPH_UI_STATE_VERSION_KEY) !== GRAPH_UI_STATE_VERSION,
+  );
   // 좁은 화면에서는 그래프가 먼저 보여야 한다. 데스크톱에서 열린 패널 상태를
   // 그대로 복원하면 첫 진입부터 캔버스가 한 손가락 폭으로 줄어든다.
   const [panelCollapsed, setPanelCollapsed] = useState(() => {
@@ -133,6 +139,7 @@ export default function App() {
   const [panelDragging, setPanelDragging] = useState(false);
   const [collabEvents, setCollabEvents] = useState<CollabRealtimeEvent[]>([]);
   const [graphLayoutControls, setGraphLayoutControls] = useState<GraphLayoutControls>(() => {
+    if (graphUiStateNeedsMigrationRef.current) return DEFAULT_GRAPH_LAYOUT_CONTROLS;
     try {
       const stored = JSON.parse(localStorage.getItem(GRAPH_LAYOUT_CONTROLS_KEY) ?? '{}');
       return {
@@ -143,9 +150,15 @@ export default function App() {
     } catch { return DEFAULT_GRAPH_LAYOUT_CONTROLS; }
   });
   const [showInactiveDetailNodes, setShowInactiveDetailNodes] = useState(
-    () => localStorage.getItem(GRAPH_DETAIL_MODE_KEY) === '1',
+    () => !graphUiStateNeedsMigrationRef.current && localStorage.getItem(GRAPH_DETAIL_MODE_KEY) === '1',
+  );
+  // 밀집 그래프에서는 포인터가 여러 노드를 연속 통과하므로 호버 정보창은 기본 비활성화한다.
+  // 필요한 운영자만 도크에서 켜고, 선택은 세션 간 유지한다.
+  const [hoverInspectorEnabled, setHoverInspectorEnabled] = useState(
+    () => localStorage.getItem(GRAPH_HOVER_INSPECTOR_KEY) === '1',
   );
   const [graphOverlayPanels, setGraphOverlayPanels] = useState<GraphOverlayPanels>(() => {
+    if (graphUiStateNeedsMigrationRef.current) return DEFAULT_GRAPH_OVERLAY_PANELS;
     try {
       const stored = JSON.parse(localStorage.getItem(GRAPH_OVERLAY_PANELS_KEY) ?? '{}');
       return {
@@ -179,6 +192,12 @@ export default function App() {
   }, []);
 
   useEffect(() => {
+    if (!graphUiStateNeedsMigrationRef.current) return;
+    graphUiStateNeedsMigrationRef.current = false;
+    localStorage.setItem(GRAPH_UI_STATE_VERSION_KEY, GRAPH_UI_STATE_VERSION);
+  }, []);
+
+  useEffect(() => {
     localStorage.setItem(GRAPH_LAYOUT_CONTROLS_KEY, JSON.stringify(graphLayoutControls));
   }, [graphLayoutControls]);
 
@@ -187,12 +206,41 @@ export default function App() {
   }, [showInactiveDetailNodes]);
 
   useEffect(() => {
+    localStorage.setItem(GRAPH_HOVER_INSPECTOR_KEY, hoverInspectorEnabled ? '1' : '0');
+  }, [hoverInspectorEnabled]);
+
+  useEffect(() => {
     localStorage.setItem(GRAPH_OVERLAY_PANELS_KEY, JSON.stringify(graphOverlayPanels));
   }, [graphOverlayPanels]);
 
   const toggleGraphOverlayPanel = useCallback((panel: keyof GraphOverlayPanels) => {
     setGraphOverlayPanels(previous => ({ ...previous, [panel]: !previous[panel] }));
   }, []);
+
+  const resetGraphView = useCallback(() => {
+    setGraphLayoutControls({ ...DEFAULT_GRAPH_LAYOUT_CONTROLS });
+    setGraphOverlayPanels({ ...DEFAULT_GRAPH_OVERLAY_PANELS });
+    setShowInactiveDetailNodes(false);
+    setHoverInspectorEnabled(false);
+    localStorage.setItem(GRAPH_UI_STATE_VERSION_KEY, GRAPH_UI_STATE_VERSION);
+    fitAfterGroupLayout();
+  }, [fitAfterGroupLayout]);
+
+  // Absolute overlays and the right panel alter the usable graph viewport without
+  // changing graph topology. Refit after React commits the panels and once more
+  // after the 220ms panel-width transition, without rebuilding the simulation.
+  useEffect(() => {
+    let innerFrame: number | null = null;
+    const outerFrame = window.requestAnimationFrame(() => {
+      innerFrame = window.requestAnimationFrame(() => fitAllRef.current?.());
+    });
+    const settleTimer = window.setTimeout(() => fitAllRef.current?.(), 280);
+    return () => {
+      window.cancelAnimationFrame(outerFrame);
+      if (innerFrame !== null) window.cancelAnimationFrame(innerFrame);
+      window.clearTimeout(settleTimer);
+    };
+  }, [graphOverlayPanels, panelCollapsed, showInactiveDetailNodes]);
 
   const updateGraphLayoutControl = useCallback((key: keyof GraphLayoutControls, value: number) => {
     setGraphLayoutControls(previous => ({ ...previous, [key]: value }));
@@ -2040,7 +2088,7 @@ export default function App() {
           <div className={`main-layout ${panelCollapsed ? 'right-panel-collapsed' : 'right-panel-open'}`}>
         <div className="graph-wrap" style={{ position: 'relative' }}>
           {/* 그래프를 가리지 않는 작은 도크. 각 HUD는 필요할 때만 펼친다. */}
-          <div className={`graph-overlay-dock${graphOverlayPanels.memory ? ' with-memory' : ''}`} role="toolbar" aria-label="그래프 오버레이 표시 제어">
+          <div className={`graph-overlay-dock${graphOverlayPanels.memory ? ' with-memory' : ''}`} data-graph-fit-edge="top" role="toolbar" aria-label="그래프 오버레이 표시 제어">
             <button
               type="button"
               title={showInactiveDetailNodes ? '종료·실패 subagent 상세 숨기기' : '종료·실패 subagent 상세 보기'}
@@ -2059,6 +2107,18 @@ export default function App() {
             <button type="button" aria-pressed={graphOverlayPanels.memory} onClick={() => toggleGraphOverlayPanel('memory')}>
               {graphOverlayPanels.memory ? '▾ MEM' : '▸ MEM'}
             </button>
+            <button
+              type="button"
+              title={hoverInspectorEnabled ? '노드 호버 정보창 끄기' : '노드 호버 정보창 켜기'}
+              aria-label={hoverInspectorEnabled ? '노드 호버 정보창 끄기' : '노드 호버 정보창 켜기'}
+              aria-pressed={hoverInspectorEnabled}
+              onClick={() => setHoverInspectorEnabled(enabled => !enabled)}
+            >
+              {hoverInspectorEnabled ? '● HOVER' : '○ HOVER'}
+            </button>
+            <button type="button" className="graph-view-reset" onClick={resetGraphView} title="그래프 레이아웃과 오버레이를 기본 상태로 복원">
+              기본 보기
+            </button>
             {dataState === 'unavailable' && mergedGraphData.nodes.length > 0 && (
               <div className="graph-recovery-notice" role="status" aria-live="polite">
                 <span>응답 지연 · 마지막 snapshot 유지</span>
@@ -2069,20 +2129,20 @@ export default function App() {
 
           {/* 우상단 — 이 Mac 통합 메모리 사용량 */}
           {graphOverlayPanels.memory && (
-            <div className="graph-memory-overlay">
+            <div className="graph-memory-overlay" data-graph-fit-edge="right">
               <MacMemoryPanel />
             </div>
           )}
 
           {/* LIVE는 좌상단·하단을 쓰고, HUD는 그 오른쪽/아래에 쌓아 서로 가리지 않는다. */}
           {graphOverlayPanels.activity && (
-            <div className="graph-activity-ticker">
+            <div className="graph-activity-ticker" data-graph-fit-edge="bottom">
               <ActivityTicker fleetData={augmentedFleetData} />
             </div>
           )}
 
           {graphOverlayPanels.hud && (
-            <div className={`graph-hud-stack${graphOverlayPanels.activity ? ' with-activity' : ''}`}>
+            <div className={`graph-hud-stack${graphOverlayPanels.activity ? ' with-activity' : ''}`} data-graph-fit-edge="left">
               <div className="graph-communication-legend" aria-label="그래프 통신 관계 범례">
                 <span><i className="legend-line legend-subagent" />subagent</span>
                 <span><i className="legend-line legend-direct" />inter-session</span>
@@ -2132,7 +2192,7 @@ export default function App() {
 
           {/* Working Now 오버레이 — 좌하단 */}
           {graphOverlayPanels.activity && workingNow.length > 0 && (
-            <div className="graph-working-now" style={{
+            <div className="graph-working-now" data-graph-fit-edge="left" style={{
               position: 'absolute', bottom: 14, left: 14, zIndex: 10,
               background: '#07071499', backdropFilter: 'blur(6px)',
               border: '1px solid #1a2a3a', borderRadius: 6,
@@ -2194,6 +2254,7 @@ export default function App() {
               groupLayoutFitRequest={groupLayoutFitRequest}
               showLiveActivityFeed={graphOverlayPanels.activity}
               showInactiveDetailNodes={showInactiveDetailNodes}
+              hoverInspectorEnabled={hoverInspectorEnabled}
             />
           ) : (
             <div className="loading-overlay" role="status" aria-live="polite">

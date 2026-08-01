@@ -5,6 +5,8 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc && vite build",
+    "test:graph-performance": "node --test scripts/graph-frame-budget.test.ts scripts/team-live-status.test.ts scripts/vite-port-contract.test.ts",
+    "test:graph-ui": "node scripts/graph-hover-ui.test.ts",
     "test:communication": "node scripts/verify-communication.mjs",
     "preview": "vite preview"
   },

@@ -254,10 +254,28 @@ function mergeCollaborationState(base: CollaborationSummary[], events: CollabRea
 }
 
 function buildFeedItems(events: CollabRealtimeEvent[], discussions: DiscussionView[], collaborations: CollaborationSummary[]): FeedItem[] {
+  const seenEventKeys = new Set<string>();
   const liveFeed = events
     .slice()
     .sort((a, b) => eventMs(b.timestamp) - eventMs(a.timestamp))
-    .map((event, index) => {
+    .flatMap((event, index) => {
+      // WebSocket reconnect/replay can deliver the same collaboration event
+      // more than once.  Keep genuinely concurrent provider events distinct,
+      // but collapse byte-equivalent replay identities before rendering so
+      // React never reuses a sibling key or duplicates a feed row.
+      const eventKey = [
+        event.type,
+        event.id ?? '',
+        event.sessionId ?? '',
+        event.collaborationId ?? '',
+        event.contributionId ?? '',
+        event.agentId ?? '',
+        event.round ?? '',
+        event.status ?? '',
+        event.timestamp,
+      ].join(':') || `collab-event:${index}`;
+      if (seenEventKeys.has(eventKey)) return [];
+      seenEventKeys.add(eventKey);
       if (event.type.startsWith('discussion:')) {
         const topic = event.topic ?? event.sessionId ?? 'discussion';
         const detail = [
@@ -265,13 +283,13 @@ function buildFeedItems(events: CollabRealtimeEvent[], discussions: DiscussionVi
           typeof event.consensusRate === 'number' ? percentLabel(event.consensusRate) : '',
           event.agentId ?? '',
         ].filter(Boolean).join(' · ');
-        return {
-          key: `${event.type}:${event.sessionId ?? index}:${event.timestamp}`,
+        return [{
+          key: eventKey,
           label: event.type.replace('discussion:', 'discussion/'),
           detail: trimText(`${topic}${detail ? ` · ${detail}` : ''}`, 88),
           tone: '#26C6DA',
           timestamp: event.timestamp,
-        };
+        }];
       }
 
       const detail = [
@@ -280,13 +298,13 @@ function buildFeedItems(events: CollabRealtimeEvent[], discussions: DiscussionVi
         event.contentPreview ? trimText(event.contentPreview, 42) : '',
         event.resultPreview ? trimText(event.resultPreview, 42) : '',
       ].filter(Boolean).join(' · ');
-      return {
-        key: `${event.type}:${event.collaborationId ?? event.id ?? index}:${event.timestamp}`,
+      return [{
+        key: eventKey,
         label: event.type.replace('collab:', 'collab/'),
         detail,
         tone: '#FFB74D',
         timestamp: event.timestamp,
-      };
+      }];
     });
 
   if (liveFeed.length > 0) return liveFeed.slice(0, 10);
