@@ -1,4 +1,4 @@
-import { defineConfig } from 'vite';
+import { defineConfig, loadEnv, type UserConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 import { execSync } from 'node:child_process';
 import type { Plugin } from 'vite';
@@ -118,39 +118,50 @@ function macMemoryPlugin(): Plugin {
   };
 }
 
-export default defineConfig({
-  plugins: [react(), macMemoryPlugin()],
+export function createViteConfig(env: Record<string, string | undefined> = process.env): UserConfig {
+  const apiTarget = env.NCO_DEV_API_URL || 'http://127.0.0.1:6200';
+  const wsTarget = env.NCO_DEV_WS_URL || 'ws://127.0.0.1:6201';
+  const host = env.NCO_DASHBOARD_HOST || '127.0.0.1';
+
+  return {
+    plugins: [react(), macMemoryPlugin()],
   // Graph는 D3를 첫 화면에서 즉시 쓰므로 lazy로 미루지 않는다. 대신 거의 변하지 않는
   // React/D3 런타임을 앱 코드와 분리해 병렬 다운로드·브라우저 캐시 재사용을 가능하게 한다.
-  build: {
-    rollupOptions: {
-      output: {
-        manualChunks: {
-          'vendor-react': ['react', 'react-dom', 'react-router-dom'],
-          'vendor-d3': ['d3'],
+    build: {
+      rollupOptions: {
+        output: {
+          manualChunks: {
+            'vendor-react': ['react', 'react-dom', 'react-router-dom'],
+            'vendor-d3': ['d3'],
+          },
         },
       },
     },
-  },
-  server: {
-    port: 5173,
-    strictPort: true,
-    proxy: {
-      '/api': {
-        // macOS에서 localhost가 ::1로 우선 해석되면 IPv4 NCO(:6200)에 연결되지 않는다.
-        target: 'http://127.0.0.1:6200',
-        changeOrigin: true,
-      },
-      '/ws': {
-        target: 'ws://127.0.0.1:6201',
-        ws: true,
-        changeOrigin: true,
-      },
-      // useNCOGraph의 fetch('/health')가 index.html을 받아 null로 떨어지는 버그 수정
-      '/health': {
-        target: 'http://127.0.0.1:6200',
-        changeOrigin: true,
+    server: {
+      host,
+      port: 5173,
+      strictPort: true,
+      proxy: {
+        '/api': {
+          target: apiTarget,
+          changeOrigin: true,
+        },
+        '/ws': {
+          target: wsTarget,
+          ws: true,
+          changeOrigin: true,
+        },
+        // useNCOGraph의 fetch('/health')가 index.html을 받아 null로 떨어지는 버그 수정
+        '/health': {
+          target: apiTarget,
+          changeOrigin: true,
+        },
       },
     },
-  },
-});
+  };
+}
+
+export default defineConfig(({ mode }) => createViteConfig({
+  ...loadEnv(mode, process.cwd(), ''),
+  ...process.env,
+}));

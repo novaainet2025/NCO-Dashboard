@@ -1,13 +1,17 @@
 {
   "name": "nco-dashboard",
-  "version": "1.0.0",
+  "version": "1.0.3",
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "typecheck": "tsc --noEmit",
     "build": "tsc && vite build",
-    "test:graph-performance": "node --test scripts/graph-frame-budget.test.ts scripts/team-live-status.test.ts scripts/vite-port-contract.test.ts",
+    "test": "npm run test:graph-performance && npm run test:provider-gates && npm run test:communication && npm run test:deployment",
+    "test:graph-performance": "node --test scripts/graph-frame-budget.test.ts scripts/team-live-status.test.ts scripts/vite-port-contract.test.ts scripts/responsive-layout-contract.test.ts",
+    "test:provider-gates": "node --test scripts/provider-gate-display.test.ts scripts/provider-control-display.test.ts",
     "test:graph-ui": "node scripts/graph-hover-ui.test.ts",
     "test:communication": "node scripts/verify-communication.mjs",
+    "test:deployment": "node --test scripts/deployment-contract.test.ts",
     "preview": "vite preview"
   },
   "dependencies": {

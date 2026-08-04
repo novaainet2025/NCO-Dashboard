@@ -13,6 +13,8 @@ import { MacMemoryPanel } from './components/panels/MacMemoryPanel';
 import { TeamEditorModal } from './components/modals/TeamEditorModal';
 import { OrganizationModal } from './components/modals/OrganizationModal';
 import { STATUS_COLOR } from './types';
+import { normalizeSessionHostIdentity, selectInferredProviderIds } from './graphHostIdentity';
+import { getNcoWebSocketUrl } from './deployment.ts';
 
 // Graph가 운영 콘솔의 첫 화면이다. 업무보고·목표·성과는 명시적으로 이동할 때만 내려받아
 // 초기 대시보드의 스크립트/파싱 비용을 늘리지 않는다.
@@ -33,13 +35,13 @@ const STANDARD_PROVIDER_IDS = [
   'openrouter', 'ollama', 'gemini', 'hermes', 'nvidia', 'higgsfield',
   'agy', 'openclaw',
 ];
-const COLLAB_WS = 'ws://127.0.0.1:6201';
 // 그래프는 실시간 흐름뿐 아니라 직전 근무 주기의 통신 흔적도 보여야 한다.
 // 패널 메시지 보관분과 달리 2시간만 남기면 잠깐 비활성인 팀의 실제 연결선이 사라진다.
 const INTER_SESSION_GRAPH_HISTORY_MS = 24 * 60 * 60 * 1000;
 const GRAPH_LAYOUT_CONTROLS_KEY = 'nco-graph-layout-controls';
 const GRAPH_DETAIL_MODE_KEY = 'nco-graph-detail-mode';
 const GRAPH_HOVER_INSPECTOR_KEY = 'nco-graph-hover-inspector';
+const GRAPH_GROUP_ALIGNMENT_KEY = 'nco-graph-group-alignment';
 const GRAPH_UI_STATE_VERSION_KEY = 'nco-graph-ui-state-version';
 const GRAPH_UI_STATE_VERSION = '3';
 // 첫 화면은 전체 흐름을 읽는 compact overview로 시작한다. 필요한 경우 슬라이더로 즉시 확장한다.
@@ -157,6 +159,11 @@ export default function App() {
   const [hoverInspectorEnabled, setHoverInspectorEnabled] = useState(
     () => localStorage.getItem(GRAPH_HOVER_INSPECTOR_KEY) === '1',
   );
+  // 자유 물리 배치가 기본이다. 회사별 격자 정렬은 운영자가 명시적으로 켠 경우에만
+  // 적용하고, 선택은 새로고침 뒤에도 유지한다.
+  const [groupAlignmentEnabled, setGroupAlignmentEnabled] = useState(
+    () => localStorage.getItem(GRAPH_GROUP_ALIGNMENT_KEY) === '1',
+  );
   const [graphOverlayPanels, setGraphOverlayPanels] = useState<GraphOverlayPanels>(() => {
     if (graphUiStateNeedsMigrationRef.current) return DEFAULT_GRAPH_OVERLAY_PANELS;
     try {
@@ -172,6 +179,16 @@ export default function App() {
     try { return { ...DEFAULT_THRESHOLDS, ...JSON.parse(localStorage.getItem(ALERT_LS_KEY) ?? '{}') }; }
     catch { return DEFAULT_THRESHOLDS; }
   });
+
+  useEffect(() => {
+    const narrowViewport = window.matchMedia('(max-width: 760px)');
+    const collapseForNarrowViewport = (event: MediaQueryListEvent | MediaQueryList) => {
+      if (event.matches) setPanelCollapsed(true);
+    };
+    collapseForNarrowViewport(narrowViewport);
+    narrowViewport.addEventListener('change', collapseForNarrowViewport);
+    return () => narrowViewport.removeEventListener('change', collapseForNarrowViewport);
+  }, []);
   // 임계값 변경 시 localStorage 저장
   const updateThreshold = useCallback((key: keyof AlertThresholds, val: number) => {
     setAlertThresholds(prev => {
@@ -210,6 +227,10 @@ export default function App() {
   }, [hoverInspectorEnabled]);
 
   useEffect(() => {
+    localStorage.setItem(GRAPH_GROUP_ALIGNMENT_KEY, groupAlignmentEnabled ? '1' : '0');
+  }, [groupAlignmentEnabled]);
+
+  useEffect(() => {
     localStorage.setItem(GRAPH_OVERLAY_PANELS_KEY, JSON.stringify(graphOverlayPanels));
   }, [graphOverlayPanels]);
 
@@ -222,6 +243,7 @@ export default function App() {
     setGraphOverlayPanels({ ...DEFAULT_GRAPH_OVERLAY_PANELS });
     setShowInactiveDetailNodes(false);
     setHoverInspectorEnabled(false);
+    setGroupAlignmentEnabled(false);
     localStorage.setItem(GRAPH_UI_STATE_VERSION_KEY, GRAPH_UI_STATE_VERSION);
     fitAfterGroupLayout();
   }, [fitAfterGroupLayout]);
@@ -270,7 +292,7 @@ export default function App() {
 
     const connect = () => {
       try {
-        ws = new WebSocket(COLLAB_WS);
+        ws = new WebSocket(getNcoWebSocketUrl());
         ws.onmessage = (event) => {
           try {
             const msg = JSON.parse(event.data);
@@ -697,28 +719,21 @@ export default function App() {
           return { ...n, data: { ...n.data, host: localHostname } } as typeof n;
         }
       }
-      // 로컬 CLI 세션 (host='cli'): 로컬 hull에 통합
-      if (n.type === 'session' && n.data.host === 'cli') {
-        return { ...n, data: { ...n.data, host: localHostname } } as typeof n;
-      }
-      // 'nco' host 세션만 로컬로 귀속 — 나머지 원격 세션(kangnote/subnote/snt 등)은
-      // 각자의 host 값을 유지해 PhysicsGraph hull 그룹핑이 원격 클러스터를 올바르게 표시
-      if (n.type === 'session' && n.data.host === 'nco') {
-        return { ...n, data: { ...n.data, host: localHostname } } as typeof n;
-      }
-      // '<LOCAL_HOSTNAME>-*' 로 시작하는 로컬 모니터 세션 host는 원격으로 오인되므로
-      // 기존 cli/nco 패턴과 동일하게 로컬 호스트 hull로 재귀속
-      if (
-        n.type === 'session' &&
-        typeof n.data.host === 'string' &&
-        n.data.host.toLowerCase().startsWith(localHostnamePrefix)
-      ) {
-        return { ...n, data: { ...n.data, host: localHostname } } as typeof n;
-      }
-      // 중복이 아닌 bare 'claude-N' 세션: host가 이름 그대로라 단독 hull을 만드므로
-      // 이 NCO의 로컬 mesh 세션으로 귀속
-      if (n.type === 'session' && /^claude-\d+$/.test((n.data.host as string) ?? '')) {
-        return { ...n, data: { ...n.data, host: localHostname } } as typeof n;
+      if (n.type === 'session') {
+        // cli/nco/bare claude 이름과 이 머신의 pre-device-prefix `mac-claude-N`
+        // 클라이언트를 로컬로 정규화한다. 실제 fleet 보고가 있는 동일명 원격 host는 보존한다.
+        const originalHost = (n.data.host as string | null) ?? '';
+        const normalizedHost = normalizeSessionHostIdentity({
+          host: originalHost,
+          label: (n.data.label as string | null) ?? '',
+          cwd: (n.data.cwd as string | null) ?? '',
+          localHostname,
+          localUserRoot: '/Users/nova-ai',
+          hasExplicitFleetHost: fleetHostNames.has(originalHost.toLowerCase()),
+        });
+        if (normalizedHost !== originalHost) {
+          return { ...n, data: { ...n.data, host: normalizedHost } } as typeof n;
+        }
       }
       return n;
     });
@@ -1544,20 +1559,27 @@ export default function App() {
     const mirrorEdges: typeof graphData.edges = [];
     combinedRemoteHosts.forEach(remoteHost => {
       const hostKey = remoteHost.toLowerCase();
-      // fleet API가 실제 에이전트 목록을 보고한 호스트는 미러 생략 —
-      // fleet:host:* 실측 노드와 mirror:host:* 추정 노드가 이중으로 그려져
-      // 호스트당 22개(11×2)로 부풀던 버그 수정. 미러는 실측 미보고 호스트 전용.
-      if (validFleetHostNames.has(hostKey)) return;
+      // 세션 존재만으로 "모든 NCO provider가 이 host에서 실행 중"이라고 추정하지 않는다.
+      // 실측 fleet agent는 fleet:* 경로에서 그려지고, 미보고 host는 live task가 실제로
+      // 귀속한 provider만 mirror로 표시한다. 따라서 유휴 legacy 세션이 7개 복제 노드를
+      // 만드는 현상을 차단하면서 실제 원격 협업은 보존한다.
+      const inferredProviderIds = selectInferredProviderIds({
+        hasMeasuredFleetAgents: validFleetHostNames.has(hostKey),
+        availableProviderIds: ncoProviders.map(provider => provider.id),
+        evidencedProviderIds: hostWorkingProviders.get(hostKey) ?? new Set<string>(),
+      });
+      if (inferredProviderIds.length === 0) return;
+      const inferredProviderIdSet = new Set(inferredProviderIds);
       const fleetHostId = `fleet:${hostKey}`;
       const fp = fleetHostPos.get(hostKey) ?? { x: localCx, y: localCy };
       const hostWorking = hostWorkingProviders.get(hostKey);
-      ncoProviders.forEach((provider, i) => {
+      ncoProviders.filter(provider => inferredProviderIdSet.has(provider.id)).forEach((provider, i) => {
         const mirrorId = `mirror:${hostKey}:${provider.id}`;
         // 미러 상태: 해당 세션이 요청한 작업일 때만 working, 아니면 online
         const isWorkingForHost = hostWorking?.has(provider.id) ?? false;
         const mirrorStatus = isWorkingForHost ? 'working' : 'online';
         // 원형 배치: fleet 호스트 위치 기준 반경 70px
-        const angle = (2 * Math.PI * i) / ncoProviders.length - Math.PI / 2;
+        const angle = (2 * Math.PI * i) / inferredProviderIds.length - Math.PI / 2;
         const radius = 70;
         mirrorNodes.push({
           id: mirrorId,
@@ -1891,6 +1913,7 @@ export default function App() {
         {/* Fleet 갱신 버튼 */}
         <button
           onClick={fleetRefresh}
+          className="top-bar-fleet-refresh"
           title="원격 Fleet 상태 갱신 (inter-session broadcast)"
           style={{
             background: 'none', border: '1px solid #1a1a3e', borderRadius: 3,
@@ -2013,6 +2036,20 @@ export default function App() {
           className="refresh-btn"
           style={{ marginRight: 2 }}
         >⊡ fit</button>
+        <button
+          type="button"
+          onClick={() => {
+            setGroupAlignmentEnabled(enabled => !enabled);
+            fitAfterGroupLayout();
+          }}
+          title={groupAlignmentEnabled
+            ? '회사별 격자 정렬 끄기 — 기존 자유 물리 배치로 복귀'
+            : '회사별 격자 정렬 켜기 — 회사와 소속 팀을 행·열로 정돈'}
+          aria-label="회사별 그룹 정렬"
+          aria-pressed={groupAlignmentEnabled}
+          className={`refresh-btn group-alignment-toggle${groupAlignmentEnabled ? ' is-active' : ''}`}
+          style={{ marginLeft: 0, marginRight: 2 }}
+        >▦ <span className="top-bar-btn-text">그룹 정렬</span></button>
         <button
           onClick={() => {
             collapseAllGroupsRef.current?.();
@@ -2293,6 +2330,7 @@ export default function App() {
               organizationScores={organizationScores}
               invocations={invocations}
               layoutControls={graphLayoutControls}
+              groupAlignmentEnabled={groupAlignmentEnabled}
               groupLayoutFitRequest={groupLayoutFitRequest}
               showLiveActivityFeed={graphOverlayPanels.activity}
               showInactiveDetailNodes={showInactiveDetailNodes}

@@ -42,6 +42,13 @@ assert.match(app, /graph-communication-status/, 'the graph must state its observ
 assert.match(app, /fitAfterGroupLayout/, 'both group actions must use the same post-layout fit path');
 assert.match(app, /setGroupLayoutFitRequest\(previous => previous \+ 1\)/, 'group layout actions must issue an explicit settle-fit request');
 assert.match(app, /groupLayoutFitRequest=\{groupLayoutFitRequest\}/, 'the graph must receive group-layout settle-fit requests');
+assert.match(app, /aria-label="회사별 그룹 정렬"/, 'operators need an explicit company matrix toggle');
+assert.match(app, /aria-pressed=\{groupAlignmentEnabled\}/, 'the company matrix toggle must expose its state');
+assert.match(app, /setGroupAlignmentEnabled\(false\)/, 'the default view reset must restore free physics');
+assert.match(graph, /computeGroupAlignmentLayout/, 'aligned groups must use deterministic matrix geometry');
+assert.match(graph, /groupAlignmentEnabled \? groupAlignmentForce : null/, 'free mode must remove the matrix force');
+assert.match(graph, /if \(!groupAlignmentEnabled \|\| dragLeader\.active\) return;/, 'matrix gravity must yield during relationship dragging');
+assert.match(graph, /freeLayoutPositionsRef/, 'turning alignment off must restore the saved free layout');
 assert.match(app, /그래프 노드 간격/, 'operators must be able to tune graph spacing');
 assert.match(app, /그래프 움직임 세기/, 'operators must be able to tune graph motion');
 assert.match(app, /그래프 크기/, 'operators must be able to tune graph size');

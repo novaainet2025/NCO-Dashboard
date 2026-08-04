@@ -128,6 +128,20 @@ html, body {
   border-color: #4CAF5066;
 }
 
+/* 회사별 matrix 정렬은 자유 배치와 구분되는 운영 모드다. 과한 네온 대신
+   현재 cyan 데이터 계열을 얇은 inset signal로만 사용한다. */
+.group-alignment-toggle.is-active {
+  color: #67e8f9;
+  border-color: #22d3ee88;
+  background: #082f4938;
+  box-shadow: inset 0 -2px 0 #22d3ee;
+}
+
+.group-alignment-toggle.is-active:hover {
+  color: #a5f3fc;
+  border-color: #67e8f9aa;
+}
+
 /* 긴 한글 라벨은 aria-label/title로 유지하고, 좁은 데스크톱에서만 축약 표시 */
 .top-bar-btn-text { display: inline; }
 
@@ -424,14 +438,8 @@ html, body {
   }
   .panel-collapse-toggle.is-open { right: min(86vw, 340px); }
   .top-bar {
-    height: 40px;
-    padding: 0 8px;
-    gap: 6px;
-    overflow-x: auto;
-    scrollbar-width: none;
+    padding: 4px 6px;
   }
-  .top-bar::-webkit-scrollbar { display: none; }
-  .top-bar-stat { flex: 0 0 auto; }
   .graph-overlay-dock.with-memory { right: 14px; top: 46px; }
   .graph-memory-overlay { transform: scale(.84); transform-origin: top right; }
   .graph-hud-stack { left: 14px; top: 52px; }
@@ -1398,6 +1406,57 @@ html, body {
   }
   .top-bar-title {
     font-size: 9px;
+  }
+}
+
+@media (max-width: 900px) {
+  .top-bar {
+    height: auto;
+    min-height: 40px;
+    flex-wrap: wrap;
+    align-content: center;
+    overflow: visible;
+    gap: 4px;
+    padding: 4px 6px;
+  }
+  .top-bar-title {
+    order: 1;
+    flex: 0 0 auto;
+    letter-spacing: 1.5px;
+  }
+  .top-bar-navigation {
+    order: 2;
+    flex: 1 1 auto;
+    min-width: 0;
+    justify-content: flex-end;
+    margin-left: 0;
+  }
+  .top-bar-nav-button {
+    min-width: 0;
+    padding-inline: 5px !important;
+  }
+  .top-bar-stat,
+  .top-bar-fleet-refresh,
+  .top-bar-optional {
+    display: none !important;
+  }
+  .top-bar-actions {
+    order: 4;
+    width: 100%;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 3px;
+    white-space: normal;
+  }
+  .top-bar-actions .refresh-btn {
+    padding: 3px 6px;
+  }
+  .top-bar > .ws-dot {
+    order: 3;
+  }
+  .main-layout {
+    height: auto;
+    min-height: 0;
   }
 }
 

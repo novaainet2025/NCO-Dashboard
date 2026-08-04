@@ -12,6 +12,8 @@ import {
   type GraphFrameBudgetState,
 } from '../src/components/canvas/graphFrameBudget.ts';
 import { computeGraphSafeViewport } from '../src/components/canvas/graphViewport.ts';
+import { computeGroupAlignmentLayout } from '../src/components/canvas/groupAlignmentLayout.ts';
+import { normalizeSessionHostIdentity, selectInferredProviderIds } from '../src/graphHostIdentity.ts';
 
 const graphSource = readFileSync(
   new URL('../src/components/canvas/PhysicsGraph.tsx', import.meta.url),
@@ -199,4 +201,111 @@ test('collapsed company quality, subagent lineage, and reported token telemetry 
   assert.match(graphSource, /const VOLATILE_PREFIX = \/\^\(file:\|sel-task:\|sel-proj:\)\//);
   assert.doesNotMatch(graphSource, /VOLATILE_PREFIX = \/\^\(task:/);
   assert.doesNotMatch(graphSource, /estimatedTokens|tokenEstimate|추정 토큰/);
+});
+
+test('optional group alignment produces stable, non-overlapping company slots', () => {
+  const nodes = [
+    { id: 'org:zeta', label: 'Zeta', nodeType: 'org' },
+    { id: 'team:z-2', label: 'Second', nodeType: 'team', orgId: 'zeta' },
+    { id: 'team:z-1', label: 'First', nodeType: 'team', orgId: 'zeta' },
+    { id: 'org:alpha', label: 'Alpha', nodeType: 'org' },
+    { id: 'team:a-1', label: 'Alpha One', nodeType: 'team', orgId: 'alpha' },
+    { id: 'team:unowned', label: 'Unowned', nodeType: 'team' },
+  ] as const;
+  const options = { centerX: 720, centerY: 450, viewportAspect: 1.6 };
+  const forward = computeGroupAlignmentLayout(nodes, options);
+  const reversed = computeGroupAlignmentLayout([...nodes].reverse(), options);
+
+  assert.deepEqual([...forward.targets], [...reversed.targets], 'API order must not change the matrix');
+  assert.equal(forward.targets.has('team:unowned'), false, 'unowned teams stay in the free graph');
+  assert.equal(forward.groups.length, 2);
+  const [alphaBounds, zetaBounds] = forward.groups;
+  const overlapWidth = Math.max(0, Math.min(alphaBounds.x + alphaBounds.width, zetaBounds.x + zetaBounds.width)
+    - Math.max(alphaBounds.x, zetaBounds.x));
+  const overlapHeight = Math.max(0, Math.min(alphaBounds.y + alphaBounds.height, zetaBounds.y + zetaBounds.height)
+    - Math.max(alphaBounds.y, zetaBounds.y));
+  assert.equal(overlapWidth * overlapHeight, 0, 'company slots must not overlap');
+
+  const alphaTeam = forward.targets.get('team:a-1');
+  const zetaTeams = [forward.targets.get('team:z-1'), forward.targets.get('team:z-2')];
+  assert.equal(alphaTeam?.groupKey, 'org:alpha');
+  assert.ok(zetaTeams.every(target => target?.groupKey === 'org:zeta'));
+  assert.ok(zetaTeams.every(target => target?.groupColumn === forward.targets.get('org:zeta')?.groupColumn));
+
+  const expandedNodes = Array.from({ length: 16 }, (_, index) => [
+    { id: `org:${index}`, label: `Company ${String(index).padStart(2, '0')}`, nodeType: 'org' },
+    { id: `team:${index}`, label: `Team ${String(index).padStart(2, '0')}`, nodeType: 'team', orgId: String(index) },
+  ]).flat();
+  const expanded = computeGroupAlignmentLayout(expandedNodes, options);
+  const middleRow = Math.floor(expanded.rows / 2);
+  const occupiedMiddleColumns = expanded.groups
+    .filter(group => group.row === middleRow)
+    .map(group => group.column);
+  assert.deepEqual(occupiedMiddleColumns, [0, 1, 4, 5], 'expanded matrix must preserve a center lane for the live provider mesh');
+  expanded.groups.forEach(group => {
+    const peers = expanded.groups
+      .filter(candidate => candidate.row === group.row)
+      .sort((a, b) => a.x - b.x);
+    const index = peers.findIndex(candidate => candidate.groupKey === group.groupKey);
+    if (index < 1) return;
+    const previous = peers[index - 1];
+    const gap = group.x - (previous.x + previous.width);
+    // Exactly one wide middle-row lane is reserved for providers; every other
+    // visual company-to-company gap must remain dense.
+    if (gap < 100) assert.equal(gap, 32);
+  });
+});
+
+test('group alignment stays opt-in and yields to the existing drag physics', () => {
+  assert.match(appSource, /GRAPH_GROUP_ALIGNMENT_KEY = 'nco-graph-group-alignment'/);
+  assert.match(appSource, /localStorage\.getItem\(GRAPH_GROUP_ALIGNMENT_KEY\) === '1'/);
+  assert.match(appSource, /aria-label="회사별 그룹 정렬"/);
+  assert.match(appSource, /aria-pressed=\{groupAlignmentEnabled\}/);
+  assert.match(appSource, /groupAlignmentEnabled=\{groupAlignmentEnabled\}/);
+  assert.match(graphSource, /freeLayoutPositionsRef/);
+  assert.match(graphSource, /groupAlignmentEnabled \? groupAlignmentForce : null/);
+  assert.match(graphSource, /if \(!groupAlignmentEnabled \|\| dragLeader\.active\) return/);
+  assert.match(graphSource, /data-group-alignment=\{groupAlignmentEnabled \? 'on' : 'off'\}/);
+  assert.match(graphSource, /data-hull-shape/);
+  assert.match(graphSource, /rect\.hull-panel/);
+});
+
+test('legacy local session aliases cannot create a fake remote provider group', () => {
+  const legacyLocal = {
+    host: 'mac',
+    label: 'mac-claude-1',
+    cwd: '/Users/nova-ai/project/cli-extensions',
+    localHostname: 'nova-macstudio',
+    localUserRoot: '/Users/nova-ai',
+    hasExplicitFleetHost: false,
+  } as const;
+  assert.equal(normalizeSessionHostIdentity(legacyLocal), 'nova-macstudio');
+  assert.equal(normalizeSessionHostIdentity({
+    ...legacyLocal,
+    cwd: '/Users/remote/project',
+  }), 'mac', 'a similarly named session outside the local user root stays remote');
+  assert.equal(normalizeSessionHostIdentity({
+    ...legacyLocal,
+    hasExplicitFleetHost: true,
+  }), 'mac', 'an explicit fleet report wins over the compatibility alias');
+
+  const availableProviderIds = ['claude-code', 'codex', 'opencode'];
+  assert.deepEqual(selectInferredProviderIds({
+    hasMeasuredFleetAgents: false,
+    availableProviderIds,
+    evidencedProviderIds: new Set(),
+  }), [], 'session presence alone is not provider evidence');
+  assert.deepEqual(selectInferredProviderIds({
+    hasMeasuredFleetAgents: false,
+    availableProviderIds,
+    evidencedProviderIds: new Set(['codex']),
+  }), ['codex'], 'live task attribution exposes only the evidenced provider');
+  assert.deepEqual(selectInferredProviderIds({
+    hasMeasuredFleetAgents: true,
+    availableProviderIds,
+    evidencedProviderIds: new Set(['codex']),
+  }), [], 'measured fleet nodes must not receive inferred mirrors');
+
+  assert.match(appSource, /normalizeSessionHostIdentity/);
+  assert.match(appSource, /selectInferredProviderIds/);
 });

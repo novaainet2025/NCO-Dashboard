@@ -23,6 +23,9 @@ import {
   getDragOverlayMinIntervalMs,
 } from './graphFrameBudget';
 import { computeGraphSafeViewport, type GraphFitEdge } from './graphViewport';
+import { computeGroupAlignmentLayout } from './groupAlignmentLayout';
+import { describeProviderGate } from './providerGateDisplay';
+import { providerControlSelectionId } from '../../providerControl';
 import {
   collectTeamTaskDetails,
   collectLiveTeamActivity,
@@ -213,18 +216,6 @@ function getRemoteTaskSummary(d: any): string {
   return `[${provider}] ${slicedPrompt}${elapsedStr}`;
 }
 
-// 게이트 차단 사유 표기 — NCO gate.reason(circuit-breaker-registry) 값을 그대로 옮긴다.
-// 'quota'/'rate-limit'만 사용량 리밋이고, 'auth'는 자격증명 차단, 'generic'은 오류성 쿨다운이다.
-// 전부 "리밋"으로 찍으면 인증 오류·품질 쿨다운이 사용량 소진으로 오독된다.
-const GATE_REASON_LABEL: Record<string, string> = {
-  quota: '리밋',
-  'rate-limit': '리밋',
-  auth: '인증',
-  generic: '쿨다운',
-};
-// 빨강(하드 블록: 사용량 소진·자격증명) vs 앰버(자가복구되는 오류성 쿨다운)
-const HARD_BLOCK_GATE_REASONS = new Set(['quota', 'rate-limit', 'auth']);
-
 // 리밋 해제 카운트다운: "13:07 해제 ·27m" (해제 시각 + 남은 시간)
 function fmtCooldown(until: string | null | undefined): string {
   if (!until) return '';
@@ -339,6 +330,13 @@ interface SimNode extends d3.SimulationNodeDatum {
   errorCount?: number;
   qualityGrade?: string;
   qualitySampleSize?: number;
+  alignmentTargetX?: number;
+  alignmentTargetY?: number;
+  alignmentGroupKey?: string;
+  alignmentGroupRow?: number;
+  alignmentGroupColumn?: number;
+  alignmentItemRow?: number;
+  alignmentItemColumn?: number;
 }
 
 interface SimLink extends d3.SimulationLinkDatum<SimNode> {
@@ -641,6 +639,8 @@ interface PhysicsGraphProps {
   organizationScores?: Record<string, OrganizationScoreEntry>;
   invocations?: InvocationEntry[];
   layoutControls?: GraphLayoutControls;
+  /** 회사→팀 카드를 회사별 독립 격자 슬롯에 정렬하는 선택 모드. 기본은 자유 배치다. */
+  groupAlignmentEnabled?: boolean;
   /** 전체 그룹 접기/펼치기 뒤 최종 정착 좌표로 다시 맞추는 요청 토큰. */
   groupLayoutFitRequest?: number;
   showLiveActivityFeed?: boolean;
@@ -657,6 +657,7 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
     collapseAllGroupsRef, expandAllGroupsRef, sessionStatusMap = new Map(),
     teamScores = {}, organizationScores = {}, invocations = [],
     layoutControls = DEFAULT_LAYOUT_CONTROLS,
+    groupAlignmentEnabled = false,
     groupLayoutFitRequest = 0,
     showLiveActivityFeed = false, showGraphLegend = false, showInactiveDetailNodes = false,
     hoverInspectorEnabled = true,
@@ -693,6 +694,8 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
   // d3 link/collision/charge는 accessor 결과를 내부 캐시한다. 슬라이더 변경 때 이 함수를 호출해
   // 실제 거리·충돌 반경·반발력을 재계산해야 조절값이 화면에 강하게 반영된다.
   const refreshLayoutForcesRef = useRef<(() => void) | null>(null);
+  const freeLayoutPositionsRef = useRef<Map<string, { x: number; y: number }>>(new Map());
+  const groupAlignmentWasEnabledRef = useRef(false);
   // 슬라이더 조작마다 SVG/시뮬레이션을 재생성하지 않는다. force는 ref에서 최신 값을 읽어
   // 긴 실행 중에도 깜빡임이나 zoom reset 없이 즉시 새 간격·움직임을 반영한다.
   const layoutControlsRef = useRef(layoutControls);
@@ -2031,6 +2034,57 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
     // 표시할 노드만 필터링 + 접힌 host/org 그룹 합성 노드 추가
     const filteredSimNodes = simNodes.filter(n => visibleNodeIds.has(n.id));
     filteredSimNodes.push(...collapsedGroupNodes);
+
+    // 정렬 진입 직전의 자유 좌표를 한 번만 보관한다. 정렬 도중 telemetry polling으로
+    // effect가 재생성돼도 snapshot을 덮지 않고, OFF 전환 시 사용자가 보던 자유 배치로
+    // 정확히 되돌린다. 새로 생긴 노드는 snapshot이 없으므로 현재 좌표에서 자연 정착한다.
+    if (groupAlignmentEnabled && !groupAlignmentWasEnabledRef.current) {
+      freeLayoutPositionsRef.current = new Map(filteredSimNodes.map(node => [
+        node.id,
+        { x: node.x ?? w / 2, y: node.y ?? h / 2 },
+      ]));
+    } else if (!groupAlignmentEnabled && groupAlignmentWasEnabledRef.current) {
+      filteredSimNodes.forEach(node => {
+        const freePosition = freeLayoutPositionsRef.current.get(node.id);
+        if (!freePosition) return;
+        node.x = freePosition.x;
+        node.y = freePosition.y;
+        node.vx = node.vy = 0;
+      });
+      freeLayoutPositionsRef.current.clear();
+    }
+    groupAlignmentWasEnabledRef.current = groupAlignmentEnabled;
+
+    const groupAlignmentLayout = groupAlignmentEnabled
+      ? computeGroupAlignmentLayout(filteredSimNodes, {
+          centerX: w / 2,
+          centerY: h / 2,
+          viewportAspect: w / Math.max(h, 1),
+          spacing: Math.max(1, layoutSpacingScale(layoutControlsRef.current.spacing)),
+          teamWidth: TEAM_NODE_W,
+          teamHeight: TEAM_NODE_H,
+          orgRadius: ORG_NODE_R,
+        })
+      : null;
+    const groupAlignmentBoundsByKey = new Map(
+      (groupAlignmentLayout?.groups ?? []).map(bounds => [bounds.groupKey, bounds]),
+    );
+    filteredSimNodes.forEach(node => {
+      const target = groupAlignmentLayout?.targets.get(node.id);
+      node.alignmentTargetX = target?.x;
+      node.alignmentTargetY = target?.y;
+      node.alignmentGroupKey = target?.groupKey;
+      node.alignmentGroupRow = target?.groupRow;
+      node.alignmentGroupColumn = target?.groupColumn;
+      node.alignmentItemRow = target?.itemRow;
+      node.alignmentItemColumn = target?.itemColumn;
+      if (!target) return;
+      // 좌표를 즉시 안정된 matrix seed로 옮긴 뒤 fit transition이 화면 전환을 담당한다.
+      // 이후 force는 링크/충돌이 슬롯을 밀어도 같은 target으로 복귀시킨다.
+      node.x = target.x;
+      node.y = target.y;
+      node.vx = node.vy = 0;
+    });
     const nodeById = new Map(filteredSimNodes.map(n => [n.id, n]));
 
     const edgeTypePriority: Record<NonNullable<SimLink['edgeType']>, number> = {
@@ -2199,6 +2253,10 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
       const hosts = [...hostCentroids.keys()];
       for (let i = 0; i < hosts.length; i++) {
         for (let j = i + 1; j < hosts.length; j++) {
+          // 정렬 모드의 회사 슬롯은 이미 비겹침 geometry를 갖는다. 전역 클러스터
+          // 반발이 그 matrix를 다시 흐트러뜨리지 않도록 회사가 낀 pair만 건너뛴다.
+          if (groupAlignmentEnabled
+            && (hosts[i].startsWith('orggrp:') || hosts[j].startsWith('orggrp:'))) continue;
           const ha = hostCentroids.get(hosts[i])!;
           const hb = hostCentroids.get(hosts[j])!;
           const minDist = ha.radius + hb.radius + PADDING;
@@ -2309,6 +2367,7 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
       const overviewRadius = Math.min(w, h) * Math.min(0.62, 0.34 + spacing * 0.16);
       const maxRadius = Math.max(overviewRadius, teamDensityRadius);
       filteredSimNodes.forEach(n => {
+        if (groupAlignmentEnabled && n.alignmentTargetX != null && n.alignmentTargetY != null) return;
         if (dragLeader.hostGroupKey && n.host?.toLowerCase() === dragLeader.hostGroupKey) return;
         const dx = (n.x ?? cx) - cx;
         const dy = (n.y ?? cy) - cy;
@@ -2685,6 +2744,7 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
       filteredSimNodes.forEach(n => {
         if (dragLeader.active && dragFollowerIds.has(n.id)) return;
         if (n.nodeType !== 'team' || !n.orgId) return;  // org 노드는 중심 역할, team만 응집
+        if (groupAlignmentEnabled && n.alignmentTargetX != null && n.alignmentTargetY != null) return;
         const c = orgCentroids.get(n.orgId);
         if (!c) return;
         // 목표 반경: 팀 수에 비례하되 overview를 벗어나지 않게 컴팩트하게 유지.
@@ -2917,6 +2977,20 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
       });
     };
 
+    // 선택형 회사 matrix force. 드래그 중에는 완전히 멈춰 기존 관계 기반 follower가
+    // 단독으로 선·노드를 이동시키고, 드롭 뒤에만 원래 슬롯으로 부드럽게 복귀한다.
+    const groupAlignmentForce = () => {
+      if (!groupAlignmentEnabled || dragLeader.active) return;
+      filteredSimNodes.forEach(node => {
+        if (node.alignmentTargetX == null || node.alignmentTargetY == null) return;
+        // 링크·collision은 먼저 계산되지만 이 force가 마지막 슬롯 좌표를 확정한다.
+        // 드래그 중에는 위 early return으로 해제되므로 선/팔로워 물리는 그대로 살아 있다.
+        node.x = node.alignmentTargetX;
+        node.y = node.alignmentTargetY;
+        node.vx = node.vy = 0;
+      });
+    };
+
     const sim = d3.forceSimulation<SimNode, SimLink>(filteredSimNodes)
       .force('link', d3.forceLink<SimNode, SimLink>(simLinks)
         .id(d => d.id).distance(linkDistanceFn).strength(linkStrengthFn))
@@ -2930,6 +3004,7 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
       .force('centerRing', centerRingForce)
       .force('localSessionSeparation', localSessionSeparationForce)
       .force('boundary', boundaryForce)
+      .force('z-group-alignment', groupAlignmentEnabled ? groupAlignmentForce : null)
       .force('zz-drag-spring', dragSpringForce)
       .force('zzz-lowpass', velLowPass)
       .force('zzzz-drag-followers', dragFollowerForce) // 마지막: 다른 힘 이후 spring-damper로 순차 견인.
@@ -3053,15 +3128,23 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
       .join('g')
       .attr('cursor', 'pointer')
       .attr('data-node-id', d => d.id)
+      .attr('data-node-type', d => d.nodeType)
+      .attr('data-organization-id', d => d.orgId ?? (d.nodeType === 'org' ? d.id.replace(/^org:/, '') : null))
+      .attr('data-alignment-group', d => d.alignmentGroupKey ?? null)
+      .attr('data-alignment-group-row', d => d.alignmentGroupRow ?? null)
+      .attr('data-alignment-group-column', d => d.alignmentGroupColumn ?? null)
+      .attr('data-alignment-item-row', d => d.alignmentItemRow ?? null)
+      .attr('data-alignment-item-column', d => d.alignmentItemColumn ?? null)
       .on('click', (event, d) => {
         event.stopPropagation();
         // 클릭 시 팝콘 버스트
         const sc = STATUS_COLOR[d.status] ?? '#29B6F6';
         emitBurst(d.x ?? 0, d.y ?? 0, 8, sc);
+        const selectionId = providerControlSelectionId(d);
         if (event.ctrlKey || event.metaKey) {
-          onCompare?.(d.id === compareId ? null : d.id);
+          onCompare?.(selectionId === compareId ? null : selectionId);
         } else {
-          onSelect(d.id === selectedId ? null : d.id);
+          onSelect(selectionId === selectedId ? null : selectionId);
         }
       })
       .on('mouseenter', (event, d) => {
@@ -4656,6 +4739,9 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
       const orgNodes = allSimNodes.filter(n => n.nodeType === 'org');
       orgNodes.forEach(orgNode => {
         const groupKey = getOrgGroupKey(orgNode.id);
+        const alignedBounds = groupAlignmentEnabled
+          ? groupAlignmentBoundsByKey.get(groupKey)
+          : undefined;
         const groupNodes = orgGroups.get(groupKey) ?? [orgNode];
         const visibleGroupNodes = visibleOrgGroups.get(groupKey) ?? [];
         const isCollapsed = collapsedGroups.has(groupKey);
@@ -4668,11 +4754,19 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
         if (visibleGroupNodes.length < 1) return;
         const xs = visibleGroupNodes.map(n => n.x ?? 0);
         const ys = visibleGroupNodes.map(n => n.y ?? 0);
-        const cx = xs.reduce((a, b) => a + b, 0) / xs.length;
-        const cy = ys.reduce((a, b) => a + b, 0) / ys.length;
+        const cx = alignedBounds
+          ? alignedBounds.x + alignedBounds.width / 2
+          : xs.reduce((a, b) => a + b, 0) / xs.length;
+        const cy = alignedBounds
+          ? alignedBounds.y + alignedBounds.height / 2
+          : ys.reduce((a, b) => a + b, 0) / ys.length;
         const pad = 70;
-        const rx = Math.max(...xs.map(x => Math.abs(x - cx))) + pad;
-        const ry = Math.max(...ys.map(y => Math.abs(y - cy))) + pad;
+        const rx = alignedBounds
+          ? alignedBounds.width / 2
+          : Math.max(...xs.map(x => Math.abs(x - cx))) + pad;
+        const ry = alignedBounds
+          ? alignedBounds.height / 2
+          : Math.max(...ys.map(y => Math.abs(y - cy))) + pad;
         const minR = 90;
         hullData.push({
           key: groupKey,
@@ -4682,9 +4776,11 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
           name: orgNode.label,
           cx,
           cy,
-          rx: Math.max(rx, minR),
-          ry: Math.max(ry, minR),
-          labelY: cy - Math.max(ry, minR) - (workingCount > 0 ? 14 : 6),
+          rx: alignedBounds ? rx : Math.max(rx, minR),
+          ry: alignedBounds ? ry : Math.max(ry, minR),
+          labelY: alignedBounds
+            ? alignedBounds.y + 17
+            : cy - Math.max(ry, minR) - (workingCount > 0 ? 14 : 6),
           labelText: `▼ ${orgNode.label} ·${groupNodes.length}${workingCount > 0 ? ` ▶${workingCount}` : ''}`,
           isCollapsed,
           fillOpacity: hasWorking ? 0.07 : 0.04,
@@ -4709,6 +4805,11 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
             // steal clicks or drags from the cards and nodes rendered inside it.
             hullEnter.append('ellipse')
               .attr('class', 'hull-ellipse')
+              .style('pointer-events', 'none');
+            hullEnter.append('rect')
+              .attr('class', 'hull-panel')
+              .attr('rx', 12)
+              .attr('ry', 12)
               .style('pointer-events', 'none');
             hullEnter.append('rect')
               .attr('class', 'hull-label-hitbox')
@@ -4750,6 +4851,10 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
       hullSelection.each(function(d) {
         const hull = d3.select(this);
         const labelVisible = !d.isCollapsed;
+        const rectangularCompanyPanel = groupAlignmentEnabled && d.kind === 'org';
+        hull
+          .attr('data-hull-shape', rectangularCompanyPanel ? 'rect' : 'ellipse')
+          .attr('data-hull-group', d.groupKey);
 
         hull.select<SVGEllipseElement>('ellipse.hull-ellipse')
           .attr('cx', d.cx)
@@ -4764,7 +4869,22 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
           .attr('stroke-dasharray', d.strokeDasharray)
           .attr('stroke-dashoffset', 0)
           .classed('org-hull-working', d.kind === 'org' && d.workingCount > 0)
-          .style('display', labelVisible ? 'inline' : 'none');
+          .style('display', labelVisible && !rectangularCompanyPanel ? 'inline' : 'none');
+
+        hull.select<SVGRectElement>('rect.hull-panel')
+          .attr('x', d.cx - d.rx)
+          .attr('y', d.cy - d.ry)
+          .attr('width', d.rx * 2)
+          .attr('height', d.ry * 2)
+          .attr('fill', d.color)
+          .attr('fill-opacity', Math.min(d.fillOpacity, 0.055))
+          .attr('stroke', d.color)
+          .attr('stroke-width', d.strokeWidth)
+          .attr('stroke-opacity', Math.max(d.strokeOpacity, 0.28))
+          .attr('stroke-dasharray', d.workingCount > 0 ? '0' : '8,5')
+          .attr('stroke-dashoffset', 0)
+          .classed('org-hull-working', d.kind === 'org' && d.workingCount > 0)
+          .style('display', labelVisible && rectangularCompanyPanel ? 'inline' : 'none');
 
         const label = hull.select<SVGTextElement>('text.hull-label')
           .attr('x', d.cx)
@@ -5051,7 +5171,7 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
       initialFitPassRef.current += 1;
       doFitAll();
     };
-    const initialFitTopologyKey = `${nodeIdKey}|${[...collapsedGroups].sort().join(',')}|${showInactiveDetailNodes ? 'history' : 'flow'}`;
+    const initialFitTopologyKey = `${nodeIdKey}|${[...collapsedGroups].sort().join(',')}|${showInactiveDetailNodes ? 'history' : 'flow'}|${groupAlignmentEnabled ? 'aligned' : 'free'}`;
     if (!userViewportChangedRef.current && initialFitTopologyRef.current !== initialFitTopologyKey) {
       initialFitTopologyRef.current = initialFitTopologyKey;
       // 부분 응답·상세 전환 뒤에도 초기/정착 fit을 다시 수행하되, 사용자가 팬/줌한 화면은 건드리지 않는다.
@@ -5081,7 +5201,7 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
       if (refreshLayoutForcesRef.current === refreshLayoutForces) refreshLayoutForcesRef.current = null;
     };
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [nodeIdKey, dims.w, dims.h, collapsedGroups, scoresKey, invocationTelemetryKey, showInactiveDetailNodes, groupLayoutFitRequest]);
+  }, [nodeIdKey, dims.w, dims.h, collapsedGroups, scoresKey, invocationTelemetryKey, showInactiveDetailNodes, groupAlignmentEnabled, groupLayoutFitRequest]);
 
   // ── 에이전트 상태 실시간 업데이트 ──────────────────────────────
   // nodes prop → nodeDataMap (fleet 노드 포함 최신 상태)
@@ -5287,14 +5407,16 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
       el.selectAll('.cooldown-badge').remove();
       if (isProv && d.limited) {
         const cd = fmtCooldown(d.cooldownUntil);
-        const reasonLabel = GATE_REASON_LABEL[d.gateReason ?? ''] ?? '차단';
-        const badgeText = cd ? `⛔ ${reasonLabel} ${cd}` : `⛔ ${reasonLabel}`;
-        const isHardBlock = HARD_BLOCK_GATE_REASONS.has(d.gateReason ?? '');
-        const bc = isHardBlock ? '#ef4444' : '#FFA726';
+        const gateDisplay = describeProviderGate(d.gateReason, d.lastError);
+        const badgeText = cd ? `⛔ ${gateDisplay.badgeLabel} ${cd}` : `⛔ ${gateDisplay.badgeLabel}`;
+        const bc = gateDisplay.hardBlock ? '#ef4444' : '#FFA726';
         const bw = Array.from(badgeText).reduce((w, ch) => w + (/[가-힣⛔]/.test(ch) ? 7.2 : 4.2), 0) + 12;
         const bNodeR = d.id.startsWith('mirror:') ? NODE_R * 0.7 : NODE_R;
         const by = -bNodeR - 14;
-        const badge = el.append('g').attr('class', 'cooldown-badge');
+        const badge = el.append('g')
+          .attr('class', 'cooldown-badge')
+          .attr('data-gate-kind', gateDisplay.kind);
+        badge.append('title').text(gateDisplay.detail);
         badge.append('rect')
           .attr('x', -bw / 2).attr('y', by - 7)
           .attr('width', bw).attr('height', 14)
@@ -5841,6 +5963,9 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
   const hoverNode = hoverInspectorEnabled && hoverId
     ? simRef.current?.nodes().find(n => n.id === hoverId)
     : null;
+  const hoverGateDisplay = hoverNode?.nodeType === 'provider' && hoverNode.limited
+    ? describeProviderGate(hoverNode.gateReason, hoverNode.lastError)
+    : null;
   const hoverTeamScore = hoverNode?.nodeType === 'team'
     ? (teamScores[hoverNode.id] || teamScores[hoverNode.id.replace(/^team:/, '')])
     : undefined;
@@ -6100,6 +6225,7 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
         ref={svgRef}
         width="100%"
         height="100%"
+        data-group-alignment={groupAlignmentEnabled ? 'on' : 'off'}
         style={{ background: 'transparent', display: 'block' }}
         onMouseMove={handleSvgMouseMove}
       />
@@ -6564,6 +6690,14 @@ export function PhysicsGraph(props: PhysicsGraphProps) {
               <div style={{ color: '#EF535055', fontSize: 10, marginBottom: 3 }}>
                 연속 실패 임계값 초과 → 에이전트 격리됨. 정상화 후 리셋 버튼으로 복구.
               </div>
+              {hoverGateDisplay && (
+                <div
+                  data-gate-kind={hoverGateDisplay.kind}
+                  style={{ color: hoverGateDisplay.hardBlock ? '#EF5350aa' : '#FFB74D', fontSize: 10, marginBottom: 3 }}
+                >
+                  게이트 분류: {hoverGateDisplay.badgeLabel} · {hoverGateDisplay.detail}
+                </div>
+              )}
               {hoverNode.lastError && (
                 <div style={{ color: '#EF535088', wordBreak: 'break-all' }}>
                   ✗ {hoverNode.lastError.slice(0, 80)}{hoverNode.lastError.length > 80 ? '…' : ''}

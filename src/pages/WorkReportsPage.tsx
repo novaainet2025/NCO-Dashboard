@@ -84,7 +84,7 @@ export default function WorkReportsPage() {
       updated_at: (r.updatedAt as string | null) ?? null,
     });
     let cancelled = false;
-    fetch(`http://localhost:6200/api/work-reports/range?from=${fromDate}&to=${toDate}`)
+    fetch(`/api/work-reports/range?from=${fromDate}&to=${toDate}`)
       .then(res => (res.ok ? res.json() : null))
       .catch(() => null)
       .then((result: { reports?: ApiReport[] } | null) => {

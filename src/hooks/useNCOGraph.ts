@@ -1,5 +1,6 @@
 import { useState, useEffect, useCallback, useRef } from 'react';
 import type { GraphResponse, AgentEntry, TaskEntry, SessionEntry, TeamEntry, OrganizationEntry, SubagentEntry, InvocationEntry } from '../types';
+import { getNcoWebSocketUrl } from '../deployment.ts';
 
 export interface TeamScoreEntry {
   teamId: string;
@@ -216,11 +217,6 @@ export function parseNcoTs(ts: string | null | undefined): number {
   const iso = ts.includes('T') ? ts : ts.replace(' ', 'T') + 'Z';
   return new Date(iso).getTime();
 }
-// 127.0.0.1 강제(IPv4): Chromium은 localhost를 IPv6(::1)로 먼저 해석하는데
-// WS 브리지는 127.0.0.1(IPv4)에만 바인딩 → 'ws://localhost'는 브라우저에서 연결 실패,
-// 5초 폴백 폴링으로 저하된다. IPv4 명시로 실시간 WS 복구.
-const NCO_WS = 'ws://127.0.0.1:6201';
-
 export interface MlxLatency {
   local:  { latencyMs: number; online: boolean };
   remote: { latencyMs: number; online: boolean };
@@ -900,7 +896,7 @@ export function useNCOGraph() {
     const connect = () => {
       if (disposed || !mountedRef.current) return;
       try {
-        const ws = new WebSocket(NCO_WS);
+        const ws = new WebSocket(getNcoWebSocketUrl());
         wsRef.current = ws;
 
         ws.onopen = () => {

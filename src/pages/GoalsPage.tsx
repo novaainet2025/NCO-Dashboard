@@ -237,7 +237,7 @@ export default function GoalsPage() {
         <div style={{ fontSize: 11, color: C.sub, marginBottom: 8 }}>새 목표 추가 · {subject?.name ?? '대상 선택'} · {PERIODS.find(p => p.key === period)?.label} ({periodKey})</div>
         <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
           <select value={setterId} onChange={e => setSetterId(e.target.value)} title="목표 설정 책임 주체"
-            style={{ flex: '1 1 190px', background: C.bg, color: C.ink, border: `1px solid ${C.line}`, borderRadius: 6, padding: '7px 8px', fontSize: 12 }}>
+            style={{ flex: '1 1 190px', minWidth: 0, maxWidth: '100%', background: C.bg, color: C.ink, border: `1px solid ${C.line}`, borderRadius: 6, padding: '7px 8px', fontSize: 12 }}>
             {eligibleSetters.map(candidate => <option key={`${candidate.kind}:${candidate.id}`} value={candidate.id}>설정: {candidate.name}</option>)}
           </select>
           <input placeholder="목표 (예: 태스크 성공률 95% 달성)" value={form.title} onChange={e => setForm({ ...form, title: e.target.value })}

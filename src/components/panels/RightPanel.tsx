@@ -7,6 +7,7 @@ import { CollabPanel, type CollabRealtimeEvent } from './CollabPanel';
 import { CommunicationPanel } from './CommunicationPanel';
 import { SparklineChart } from './SparklineChart';
 import { SectionToggle, SectionBody } from './Collapsible';
+import { ProviderControlPanel } from './ProviderControlPanel';
 
 interface AgentMemStats { total: number; semantic_count: number; avg_importance: number; indexLoaded: boolean; latest?: string; total_accesses: number }
 interface AgentEvolStats { suggestedTone: string; suggestedFocus: string; successRate: number; avgDurationMs: number; totalTasks: number }
@@ -1118,6 +1119,8 @@ export function RightPanel({ agents, tasks, sessions, heatmap, isMessages, fleet
             <span>산하 팀: {selectedOrg.teamCount}개</span>
           </div>
 
+          <ProviderControlPanel scope={{ type: 'organization', id: selectedOrg.id }} />
+
           {/* 조직 액션 버튼 */}
           <div style={{ display: 'flex', gap: 6, marginTop: 12, borderTop: '1px solid #1a1a3e', paddingTop: 8 }}>
             <button
@@ -1199,6 +1202,8 @@ export function RightPanel({ agents, tasks, sessions, heatmap, isMessages, fleet
               </span>
             )}
           </div>
+
+          <ProviderControlPanel scope={{ type: 'team', id: selectedTeam.id }} />
 
           {/* 상시 임무 (charter) — team-runner 자동 디스패치 대상 */}
           {selectedTeam.charter && (
