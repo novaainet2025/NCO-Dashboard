@@ -57,6 +57,14 @@ function validateLoopbackUrl(value) {
   return url
 }
 
+function validateLoopbackWebSocketUrl(value) {
+  const url = value instanceof URL ? value : new URL(value)
+  if (url.protocol !== 'ws:' || !['127.0.0.1', 'localhost', '::1'].includes(url.hostname) || url.username || url.password) {
+    throw new Error('NCO_WS_URL must use unauthenticated loopback WebSocket')
+  }
+  return url
+}
+
 function hasUnsafeRawPath(requestUrl) {
   try {
     const decoded = decodeURIComponent(String(requestUrl || '/').split('?', 1)[0]).replaceAll('\\', '/')
@@ -73,6 +81,7 @@ function createDashboardServer(options = {}) {
   const revision = options.revision || process.env.NCO_DASHBOARD_REVISION || process.env.NOVA_DASHBOARD_REVISION || 'unknown'
   const suiteVersion = options.suiteVersion || process.env.NOVA_SUITE_VERSION || 'standalone'
   const ncoUrl = validateLoopbackUrl(options.ncoUrl || process.env.NCO_URL || 'http://127.0.0.1:6200')
+  const ncoWsUrl = validateLoopbackWebSocketUrl(options.ncoWsUrl || process.env.NCO_WS_URL || 'ws://127.0.0.1:6201')
   const protocol = 'nova-suite-service/v1'
 
   if (!existsSync(join(root, 'index.html'))) throw new Error('NCO_DASHBOARD_ROOT must contain index.html')
@@ -127,7 +136,45 @@ function createDashboardServer(options = {}) {
     request.pipe(upstream)
   }
 
-  return createServer((request, response) => {
+  function proxyNcoUpgrade(request, socket, head, url) {
+    const upstream = httpRequest({
+      hostname: ncoWsUrl.hostname,
+      port: ncoWsUrl.port || 80,
+      method: request.method,
+      path: `${url.pathname}${url.search}`,
+      headers: {
+        ...withoutHopByHopHeaders(request.headers),
+        host: ncoWsUrl.host,
+        connection: 'Upgrade',
+        upgrade: 'websocket',
+      },
+    })
+
+    upstream.once('upgrade', (upstreamResponse, upstreamSocket, upstreamHead) => {
+      socket.write(`HTTP/${upstreamResponse.httpVersion} ${upstreamResponse.statusCode} ${upstreamResponse.statusMessage}\r\n`)
+      for (let index = 0; index < upstreamResponse.rawHeaders.length; index += 2) {
+        socket.write(`${upstreamResponse.rawHeaders[index]}: ${upstreamResponse.rawHeaders[index + 1]}\r\n`)
+      }
+      socket.write('\r\n')
+      if (upstreamHead.length > 0) socket.write(upstreamHead)
+      if (head.length > 0) upstreamSocket.write(head)
+      upstreamSocket.once('error', () => socket.destroy())
+      upstreamSocket.once('close', () => socket.destroy())
+      socket.once('error', () => upstreamSocket.destroy())
+      socket.once('close', () => upstreamSocket.destroy())
+      upstreamSocket.pipe(socket)
+      socket.pipe(upstreamSocket)
+    })
+    upstream.once('response', (upstreamResponse) => {
+      upstreamResponse.resume()
+      socket.end(`HTTP/1.1 ${upstreamResponse.statusCode || 502} ${upstreamResponse.statusMessage || 'Bad Gateway'}\r\nConnection: close\r\n\r\n`)
+    })
+    upstream.once('error', () => socket.destroy())
+    socket.once('close', () => upstream.destroy())
+    upstream.end()
+  }
+
+  const server = createServer((request, response) => {
     applySecurityHeaders(response, ncoUrl)
     if (hasUnsafeRawPath(request.url)) return sendJson(response, 400, { error: 'invalid_path' })
     const url = new URL(request.url || '/', `http://${host}`)
@@ -158,6 +205,23 @@ function createDashboardServer(options = {}) {
     if (request.method === 'HEAD') response.end()
     else createReadStream(target).pipe(response)
   })
+
+  server.on('upgrade', (request, socket, head) => {
+    let url
+    try {
+      url = new URL(request.url || '/', `http://${host}`)
+    } catch {
+      socket.end('HTTP/1.1 400 Bad Request\r\nConnection: close\r\n\r\n')
+      return
+    }
+    if (url.pathname !== '/ws' && !url.pathname.startsWith('/ws/')) {
+      socket.end('HTTP/1.1 404 Not Found\r\nConnection: close\r\n\r\n')
+      return
+    }
+    proxyNcoUpgrade(request, socket, head, url)
+  })
+
+  return server
 }
 
 function startDashboardServer(options = {}) {

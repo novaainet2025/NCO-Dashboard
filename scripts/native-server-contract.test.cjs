@@ -3,6 +3,7 @@ const { mkdtempSync, writeFileSync } = require('node:fs')
 const { tmpdir } = require('node:os')
 const { join } = require('node:path')
 const { createServer, get } = require('node:http')
+const { connect } = require('node:net')
 const test = require('node:test')
 const { createDashboardServer } = require('../server.cjs')
 
@@ -14,7 +15,13 @@ function listen(server) {
 }
 
 function close(server) {
-  return new Promise(resolve => server.close(resolve))
+  return new Promise((resolve, reject) => {
+    server.close(error => {
+      if (error && error.code !== 'ERR_SERVER_NOT_RUNNING') reject(error)
+      else resolve()
+    })
+    server.closeAllConnections?.()
+  })
 }
 
 function rawStatus(port, path) {
@@ -27,6 +34,40 @@ function rawStatus(port, path) {
   })
 }
 
+function rawUpgrade(port, path = '/ws') {
+  return new Promise((resolve, reject) => {
+    const socket = connect(port, '127.0.0.1')
+    let response = ''
+    const timeout = setTimeout(() => {
+      socket.destroy()
+      reject(new Error('WebSocket upgrade timed out'))
+    }, 2000)
+    socket.once('connect', () => {
+      socket.write([
+        `GET ${path} HTTP/1.1`,
+        `Host: 127.0.0.1:${port}`,
+        'Connection: Upgrade',
+        'Upgrade: websocket',
+        'Sec-WebSocket-Key: dGVzdC1uY28tZGFzaGJvYXJk',
+        'Sec-WebSocket-Version: 13',
+        '',
+        '',
+      ].join('\r\n'))
+    })
+    socket.on('data', chunk => {
+      response += chunk.toString('utf8')
+      if (!response.includes('ws-ready')) return
+      clearTimeout(timeout)
+      socket.destroy()
+      resolve(response)
+    })
+    socket.once('error', error => {
+      clearTimeout(timeout)
+      reject(error)
+    })
+  })
+}
+
 test('native server preserves proxy, SPA, metadata, and security contracts', async () => {
   const root = mkdtempSync(join(tmpdir(), 'nco-dashboard-native-'))
   writeFileSync(join(root, 'index.html'), '<!doctype html><title>NCO native marker</title>')
@@ -35,9 +76,19 @@ test('native server preserves proxy, SPA, metadata, and security contracts', asy
     response.end(JSON.stringify({ method: request.method, url: request.url }))
   })
   const upstreamPort = await listen(upstream)
+  let upgradedPath
+  let upgradedSocket
+  const upstreamWs = createServer()
+  upstreamWs.on('upgrade', (request, socket) => {
+    upgradedPath = request.url
+    upgradedSocket = socket
+    socket.write('HTTP/1.1 101 Switching Protocols\r\nConnection: Upgrade\r\nUpgrade: websocket\r\n\r\nws-ready')
+  })
+  const upstreamWsPort = await listen(upstreamWs)
   const dashboard = createDashboardServer({
     root,
     ncoUrl: `http://127.0.0.1:${upstreamPort}`,
+    ncoWsUrl: `ws://127.0.0.1:${upstreamWsPort}`,
     version: 'test-version',
     revision: 'test-revision',
     suiteVersion: 'test-suite',
@@ -69,8 +120,15 @@ test('native server preserves proxy, SPA, metadata, and security contracts', asy
     assert.equal(rejected.headers.get('allow'), 'GET, HEAD')
 
     assert.equal(await rawStatus(dashboardPort, '/%2e%2e%2f%2e%2e%2fetc/passwd'), 400)
+
+    const upgrade = await rawUpgrade(dashboardPort)
+    assert.match(upgrade, /101 Switching Protocols/)
+    assert.match(upgrade, /ws-ready/)
+    assert.equal(upgradedPath, '/ws')
   } finally {
+    upgradedSocket?.destroy()
     await close(dashboard)
     await close(upstream)
+    await close(upstreamWs)
   }
 })
