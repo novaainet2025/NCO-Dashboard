@@ -5,7 +5,7 @@ const { join } = require('node:path')
 const { createServer, get } = require('node:http')
 const { connect } = require('node:net')
 const test = require('node:test')
-const { createDashboardServer } = require('../server.cjs')
+const { createDashboardServer, shouldStartDashboardServer } = require('../server.cjs')
 
 function listen(server) {
   return new Promise((resolve, reject) => {
@@ -67,6 +67,12 @@ function rawUpgrade(port, path = '/ws') {
     })
   })
 }
+
+test('native server starts under direct Node and PM2 module loading', () => {
+  assert.equal(shouldStartDashboardServer(true, {}), true)
+  assert.equal(shouldStartDashboardServer(false, { pm_id: '7' }), true)
+  assert.equal(shouldStartDashboardServer(false, {}), false)
+})
 
 test('native server preserves proxy, SPA, metadata, and security contracts', async () => {
   const root = mkdtempSync(join(tmpdir(), 'nco-dashboard-native-'))

@@ -237,11 +237,15 @@ function startDashboardServer(options = {}) {
   return server
 }
 
-if (require.main === module) {
+function shouldStartDashboardServer(moduleIsMain = require.main === module, env = process.env) {
+  return moduleIsMain || Object.prototype.hasOwnProperty.call(env, 'pm_id')
+}
+
+if (shouldStartDashboardServer()) {
   const server = startDashboardServer()
   const shutdown = () => server.close(() => process.exit(0))
   process.once('SIGINT', shutdown)
   process.once('SIGTERM', shutdown)
 }
 
-module.exports = { createDashboardServer, startDashboardServer }
+module.exports = { createDashboardServer, shouldStartDashboardServer, startDashboardServer }
