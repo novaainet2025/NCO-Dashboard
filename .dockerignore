@@ -1,0 +1,10 @@
+.git
+.playwright-cli
+.env*
+context_history
+dist
+node_modules
+output
+test-results
+*.log
+.DS_Store

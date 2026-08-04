@@ -1,0 +1,39 @@
+:{$PORT:8080} {
+	encode zstd gzip
+
+	header {
+		X-Content-Type-Options nosniff
+		X-Frame-Options DENY
+		Referrer-Policy no-referrer
+	}
+
+	@assets path /assets/*
+	header @assets Cache-Control "public, max-age=31536000, immutable"
+
+	route {
+		@dashboard_health path /dashboard-health
+		respond @dashboard_health "ok" 200
+
+		@nco_api path /api /api/*
+		reverse_proxy @nco_api {$NCO_API_URL:http://host.docker.internal:6200} {
+			header_up Host {upstream_hostport}
+		}
+
+		@nco_health path /health
+		reverse_proxy @nco_health {$NCO_API_URL:http://host.docker.internal:6200} {
+			header_up Host {upstream_hostport}
+		}
+
+		@nco_websocket path /ws /ws/*
+		reverse_proxy @nco_websocket {$NCO_WS_URL:http://host.docker.internal:6201} {
+			header_up Host {upstream_hostport}
+		}
+
+		@local_memory path /local/mac-memory
+		respond @local_memory "{\"ok\":false,\"error\":\"available only in local development\"}" 404
+
+		root * {$DASHBOARD_ROOT:/srv}
+		try_files {path} /index.html
+		file_server
+	}
+}

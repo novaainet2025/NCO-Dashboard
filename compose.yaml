@@ -1,0 +1,13 @@
+services:
+  dashboard:
+    build:
+      context: .
+    ports:
+      - "${DASHBOARD_PORT:-8080}:${PORT:-8080}"
+    environment:
+      PORT: "${PORT:-8080}"
+      NCO_API_URL: "${NCO_API_URL:-http://host.docker.internal:6200}"
+      NCO_WS_URL: "${NCO_WS_URL:-http://host.docker.internal:6201}"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    restart: unless-stopped
