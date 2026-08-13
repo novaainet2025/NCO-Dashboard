@@ -31,7 +31,7 @@ interface AlertThresholds {
 const DEFAULT_THRESHOLDS: AlertThresholds = { failedLast24h: 5, successRateMin: 0 };
 
 const STANDARD_PROVIDER_IDS = [
-  'claude-code', 'codex', 'opencode', 'cursor-agent', 'copilot',
+  'claude-code', 'codex', 'opencode', 'grok', 'copilot',
   'openrouter', 'ollama', 'gemini', 'hermes', 'nvidia', 'higgsfield',
   'agy', 'openclaw',
 ];

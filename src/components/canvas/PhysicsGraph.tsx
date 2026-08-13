@@ -52,7 +52,7 @@ const PROVIDER_LOGO: Record<string, string> = {
   'codex':        '/logos/openai.svg',    // Codex CLI by OpenAI
   'gemini':       '/logos/google.svg',    // Gemini CLI (Google)
   'aider':        '/logos/aider.svg',
-  'cursor-agent': '/logos/cursor.svg',
+  'grok':         '/logos/grok.svg',      // xAI Grok CLI
   'copilot':      '/logos/copilot.svg',
   'openrouter':   '/logos/openrouter.svg',
   'ollama':       '/logos/ollama.svg',
